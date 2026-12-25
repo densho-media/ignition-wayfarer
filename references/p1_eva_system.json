@@ -5,36 +5,36 @@
  "dimensions": {
   "astronaut_docked": {
    "min": [
-    -0.641,
-    -0.267,
-    -0.017
+    -0.619,
+    -0.248,
+    -0.029
    ],
    "max": [
-    0.641,
-    0.457,
-    1.829
+    0.619,
+    0.467,
+    1.825
    ],
    "size": [
-    1.282,
-    0.724,
-    1.846
+    1.237,
+    0.714,
+    1.854
    ]
   },
   "astronaut": {
    "min": [
-    -0.641,
-    -0.267,
-    -0.017
+    -0.619,
+    -0.248,
+    -0.029
    ],
    "max": [
-    0.641,
-    0.296,
-    1.829
+    0.619,
+    0.306,
+    1.825
    ],
    "size": [
-    1.282,
-    0.563,
-    1.846
+    1.237,
+    0.554,
+    1.854
    ]
   },
   "module": {
@@ -45,12 +45,12 @@
    ],
    "max": [
     0.209,
-    0.295,
+    0.305,
     1.539
    ],
    "size": [
     0.417,
-    0.34,
+    0.35,
     0.6
    ]
   },
@@ -68,7 +68,7 @@
    "size": [
     0.468,
     0.548,
-    0.197
+    0.196
    ]
   },
   "stature_m": 1.78,
@@ -98,14 +98,14 @@
    "arm_A_vs_arm_B": 0,
    "tools_vs_drone": {},
    "drone_vs_astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "drone_vs_module": {
@@ -124,13 +124,13 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": false,
-    "palm_to_grip_mm": 501.0,
+    "palm_to_grip_mm": 553.0,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.4
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 61.5
    }
   },
   "walk": {
@@ -144,7 +144,7 @@
     "limb": 0
    },
    "module_vs_outer": {
-    "trunk": 0,
+    "trunk": 8,
     "limb": 0
    },
    "arm_A_vs_drone": {},
@@ -152,19 +152,19 @@
    "arm_A_vs_arm_B": 0,
    "tools_vs_drone": {},
    "drone_vs_astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "drone_vs_module": {
     "DOCK_Drone_Load_Pad_UR x LS_INSTRUCTOR_Module": 9,
-    "DOCK_Drone_Load_Pad_UL x LS_INSTRUCTOR_Module": 8,
+    "DOCK_Drone_Load_Pad_UL x LS_INSTRUCTOR_Module": 9,
     "DOCK_Drone_Load_Pad_LR x LS_INSTRUCTOR_Module": 7,
     "DOCK_Drone_Load_Pad_LL x LS_INSTRUCTOR_Module": 7
    },
@@ -175,13 +175,13 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": false,
-    "palm_to_grip_mm": 619.4,
+    "palm_to_grip_mm": 688.8,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 71.7
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 78.4
    }
   },
   "reach": {
@@ -203,14 +203,14 @@
    "arm_A_vs_arm_B": 0,
    "tools_vs_drone": {},
    "drone_vs_astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "drone_vs_module": {
@@ -226,13 +226,13 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": false,
-    "palm_to_grip_mm": 487.1,
+    "palm_to_grip_mm": 564.3,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.4
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 46.4
    }
   },
   "crouch": {
@@ -260,8 +260,8 @@
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "drone_vs_module": {
@@ -277,13 +277,13 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": false,
-    "palm_to_grip_mm": 716.1,
+    "palm_to_grip_mm": 755.4,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.3
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 81.8
    }
   },
   "climb": {
@@ -305,12 +305,12 @@
    "arm_A_vs_arm_B": 0,
    "tools_vs_drone": {},
    "drone_vs_astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
-    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
@@ -328,13 +328,13 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": false,
-    "palm_to_grip_mm": 519.1,
+    "palm_to_grip_mm": 531.8,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 73.5
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 40.9
    }
   },
   "flight": {
@@ -356,14 +356,14 @@
    "arm_A_vs_arm_B": 0,
    "tools_vs_drone": {},
    "drone_vs_astronaut": {
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "drone_vs_module": {
@@ -382,13 +382,13 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": true,
-    "palm_to_grip_mm": 52.6,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 56.0,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.2
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 9.2
    }
   },
   "detached": {
@@ -449,13 +449,13 @@
    },
    "hand_controller": {
     "deployed": true,
-    "palm_to_grip_mm": 52.1,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 54.7,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.0
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 8.1
    }
   },
   "arms": {
@@ -518,13 +518,13 @@
    },
    "hand_controller": {
     "deployed": true,
-    "palm_to_grip_mm": 52.1,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 54.7,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.0
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 8.1
    }
   },
   "maintenance": {
@@ -552,10 +552,10 @@
    "suit_reserve": "isolated",
    "suit_plume_hits": {},
    "drone_vs_hull": {
-    "DOCK_Drone_Bolt_PU x HULL_Service_Socket_Rail_S": 12,
     "DOCK_Drone_Bolt_PL x HULL_Service_Socket_Rail_S": 12,
-    "DOCK_Drone_Bolt_SU x HULL_Service_Socket_Rail_P": 12,
-    "DOCK_Drone_Bolt_SL x HULL_Service_Socket_Rail_P": 12
+    "DOCK_Drone_Bolt_SL x HULL_Service_Socket_Rail_P": 12,
+    "DOCK_Drone_Bolt_PU x HULL_Service_Socket_Rail_S": 12,
+    "DOCK_Drone_Bolt_SU x HULL_Service_Socket_Rail_P": 12
    },
    "drone_joint_limit_violations": [],
    "sensor_fov": {
@@ -587,13 +587,13 @@
    },
    "hand_controller": {
     "deployed": true,
-    "palm_to_grip_mm": 52.1,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 54.7,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.0
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 8.1
    }
   },
   "burn": {
@@ -615,8 +615,8 @@
    "arm_A_vs_arm_B": 0,
    "tools_vs_drone": {},
    "drone_vs_astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
@@ -638,13 +638,13 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": false,
-    "palm_to_grip_mm": 734.1,
+    "palm_to_grip_mm": 695.6,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 73.9
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 81.8
    }
   },
   "chase": {
@@ -666,14 +666,14 @@
    "arm_A_vs_arm_B": 0,
    "tools_vs_drone": {},
    "drone_vs_astronaut": {
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
-    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
+    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "drone_vs_module": {
@@ -692,13 +692,13 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": true,
-    "palm_to_grip_mm": 52.5,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 55.8,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.2
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 9.0
    }
   },
   "approach": {
@@ -731,13 +731,13 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": false,
-    "palm_to_grip_mm": 501.0,
+    "palm_to_grip_mm": 553.0,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.4
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 61.5
    }
   },
   "assist": {
@@ -759,14 +759,14 @@
    "arm_A_vs_arm_B": 0,
    "tools_vs_drone": {},
    "drone_vs_astronaut": {
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
-    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
+    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "drone_vs_module": {
@@ -782,27 +782,27 @@
    "drone_joint_limit_violations": [],
    "hand_controller": {
     "deployed": false,
-    "palm_to_grip_mm": 501.0,
+    "palm_to_grip_mm": 553.0,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.4
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 61.5
    }
   }
  },
  "pair_contacts": {
   "ready": {
    "astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "module": {
@@ -814,33 +814,33 @@
   },
   "walk": {
    "astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "module": {
     "DOCK_Drone_Load_Pad_UR x LS_INSTRUCTOR_Module": 9,
-    "DOCK_Drone_Load_Pad_UL x LS_INSTRUCTOR_Module": 8,
+    "DOCK_Drone_Load_Pad_UL x LS_INSTRUCTOR_Module": 9,
     "DOCK_Drone_Load_Pad_LR x LS_INSTRUCTOR_Module": 7,
     "DOCK_Drone_Load_Pad_LL x LS_INSTRUCTOR_Module": 7
    }
   },
   "reach": {
    "astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "module": {
@@ -858,8 +858,8 @@
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "module": {
@@ -871,12 +871,12 @@
   },
   "climb": {
    "astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
-    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
@@ -890,14 +890,14 @@
   },
   "flight": {
    "astronaut": {
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "module": {
@@ -921,8 +921,8 @@
   },
   "burn": {
    "astronaut": {
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
     "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
@@ -940,14 +940,14 @@
   },
   "chase": {
    "astronaut": {
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
-    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
-    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
+    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "module": {
@@ -963,14 +963,14 @@
   },
   "assist": {
    "astronaut": {
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
-    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SU": 24,
-    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PU": 24,
+    "DOCK_Drone_Bolt_PU x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_PL": 24,
-    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
+    "DOCK_Drone_Bolt_PL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Bolt_Socket_SL": 24,
+    "DOCK_Drone_Bolt_SL x DOCK_INSTRUCTOR_Suit_Channel": 24,
     "DOCK_Drone_Keel x DOCK_INSTRUCTOR_Suit_Capture_Tongue": 18
    },
    "module": {
@@ -997,38 +997,38 @@
   "stops": {
    "yaw_deg": [
     0.0,
-    150.58
+    154.95
    ],
    "slide_m": [
-    0.2747,
-    0.4694
+    0.3098,
+    0.5397
    ]
   },
-  "reach_m": 0.469,
+  "reach_m": 0.54,
   "grip_local": [
-   0.4423,
-   -0.1553,
-   0.4403
+   0.455,
+   -0.0325,
+   0.5419
   ],
   "hinge_world": [
    0.2345,
-   -0.0195,
-   1.0794
+   -0.0278,
+   1.1646
   ],
   "hinge_axis": [
-   -0.4336,
-   -0.1418,
-   -0.8899
+   -0.2626,
+   -0.1518,
+   -0.9529
   ],
-  "seat_from_palm_mm": 52.6,
+  "seat_from_palm_mm": 56.0,
   "grip_r_m": 0.018,
   "grip_axis_link": [
-   -0.21302,
-   0.37771,
-   -0.90109
+   -0.11118,
+   0.23787,
+   -0.96491
   ],
-  "swing_deg": 150.6,
-  "telescope_m": 0.195,
+  "swing_deg": 154.9,
+  "telescope_m": 0.23,
   "controls": {
    "yaw": "HCM_Link_1 rotation_euler.z (rad, about the skewed hinge axis), stowed 0",
    "slide": "HCM_Link_2 location.x (m)"
@@ -1036,133 +1036,133 @@
   "states": {
    "ready": {
     "deployed": false,
-    "palm_to_grip_mm": 501.0,
+    "palm_to_grip_mm": 553.0,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.4
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 61.5
    },
    "walk": {
     "deployed": false,
-    "palm_to_grip_mm": 619.4,
+    "palm_to_grip_mm": 688.8,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 71.7
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 78.4
    },
    "reach": {
     "deployed": false,
-    "palm_to_grip_mm": 487.1,
+    "palm_to_grip_mm": 564.3,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.4
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 46.4
    },
    "crouch": {
     "deployed": false,
-    "palm_to_grip_mm": 716.1,
+    "palm_to_grip_mm": 755.4,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.3
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 81.8
    },
    "climb": {
     "deployed": false,
-    "palm_to_grip_mm": 519.1,
+    "palm_to_grip_mm": 531.8,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 73.5
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 40.9
    },
    "flight": {
     "deployed": true,
-    "palm_to_grip_mm": 52.6,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 56.0,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.2
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 9.2
    },
    "detached": {
     "deployed": true,
-    "palm_to_grip_mm": 52.1,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 54.7,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.0
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 8.1
    },
    "arms": {
     "deployed": true,
-    "palm_to_grip_mm": 52.1,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 54.7,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.0
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 8.1
    },
    "maintenance": {
     "deployed": true,
-    "palm_to_grip_mm": 52.1,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 54.7,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.0
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 8.1
    },
    "burn": {
     "deployed": false,
-    "palm_to_grip_mm": 734.1,
+    "palm_to_grip_mm": 695.6,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 73.9
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 81.8
    },
    "chase": {
     "deployed": true,
-    "palm_to_grip_mm": 52.5,
-    "yaw_deg": 150.58,
-    "slide_m": 0.4694,
+    "palm_to_grip_mm": 55.8,
+    "yaw_deg": 154.95,
+    "slide_m": 0.5397,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 7.2
+    "to_release_mm": 51.1,
+    "grip_gap_mm": 9.0
    },
    "approach": {
     "deployed": false,
-    "palm_to_grip_mm": 501.0,
+    "palm_to_grip_mm": 553.0,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.4
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 61.5
    },
    "assist": {
     "deployed": false,
-    "palm_to_grip_mm": 501.0,
+    "palm_to_grip_mm": 553.0,
     "yaw_deg": 0.0,
-    "slide_m": 0.2747,
+    "slide_m": 0.3098,
     "vs_suit": {},
     "vs_drone": {},
-    "to_release_mm": 49.3,
-    "grip_gap_mm": 74.4
+    "to_release_mm": 51.0,
+    "grip_gap_mm": 61.5
    }
   }
  },
@@ -1609,7 +1609,7 @@
   "authority_drone_free": {
    "+Fx": {
     "ok": true,
-    "max": 18.57,
+    "max": 18.58,
     "unit": "N",
     "residual": 0.0
    },
@@ -1633,13 +1633,13 @@
    },
    "+Fz": {
     "ok": true,
-    "max": 18.08,
+    "max": 18.09,
     "unit": "N",
     "residual": 0.0
    },
    "-Fz": {
     "ok": true,
-    "max": 17.52,
+    "max": 17.53,
     "unit": "N",
     "residual": 0.0
    },
@@ -1726,7 +1726,7 @@
    },
    "+Fy": {
     "ok": true,
-    "max": 12.46,
+    "max": 12.45,
     "unit": "N",
     "residual": 0.0
    },
@@ -1738,13 +1738,13 @@
    },
    "+Fz": {
     "ok": true,
-    "max": 8.63,
+    "max": 8.64,
     "unit": "N",
     "residual": 0.0
    },
    "-Fz": {
     "ok": true,
-    "max": 18.24,
+    "max": 18.25,
     "unit": "N",
     "residual": 0.0
    },
@@ -1822,7 +1822,7 @@
     },
     "+Fy": {
      "ok": true,
-     "max": 12.46,
+     "max": 12.45,
      "unit": "N",
      "residual": 0.0
     },
@@ -1834,13 +1834,13 @@
     },
     "+Fz": {
      "ok": true,
-     "max": 8.63,
+     "max": 8.64,
      "unit": "N",
      "residual": 0.0
     },
     "-Fz": {
      "ok": true,
-     "max": 18.24,
+     "max": 18.25,
      "unit": "N",
      "residual": 0.0
     },
@@ -2408,7 +2408,7 @@
     "detect_s": 0.25,
     "dv_m_s": 0.0379,
     "suitward_dv_m_s": 0.0375,
-    "spin_deg_s": 18.39,
+    "spin_deg_s": 18.4,
     "angle_deg": 2.3,
     "gas_g": 1.57
    },
@@ -2422,25 +2422,25 @@
   },
   "com_docked": [
    0.001,
-   -0.006,
+   -0.002,
    1.116
   ],
   "com_suit": [
    0.0,
-   -0.07,
+   -0.068,
    1.096
   ],
-  "com_shift_vs_suit_m": 0.068,
+  "com_shift_vs_suit_m": 0.069,
   "authority_docked": {
    "+Fx": {
     "ok": true,
-    "max": 4.69,
+    "max": 4.6,
     "unit": "N",
     "residual": 0.0004
    },
    "-Fx": {
     "ok": true,
-    "max": 4.69,
+    "max": 4.6,
     "unit": "N",
     "residual": 0.0004
    },
@@ -2458,13 +2458,13 @@
    },
    "+Fz": {
     "ok": true,
-    "max": 10.45,
+    "max": 10.25,
     "unit": "N",
     "residual": 0.0
    },
    "-Fz": {
     "ok": true,
-    "max": 5.45,
+    "max": 5.34,
     "unit": "N",
     "residual": 0.0004
    },
@@ -2508,13 +2508,13 @@
   "authority_suit_reserve": {
    "+Fx": {
     "ok": true,
-    "max": 7.88,
+    "max": 7.72,
     "unit": "N",
-    "residual": 0.0
+    "residual": 0.0001
    },
    "-Fx": {
     "ok": true,
-    "max": 9.4,
+    "max": 9.15,
     "unit": "N",
     "residual": 0.0
    },
@@ -2526,31 +2526,31 @@
    },
    "-Fy": {
     "ok": true,
-    "max": 15.2,
+    "max": 15.14,
     "unit": "N",
     "residual": 0.0
    },
    "+Fz": {
     "ok": true,
-    "max": 10.73,
+    "max": 10.65,
     "unit": "N",
     "residual": 0.0
    },
    "-Fz": {
     "ok": true,
-    "max": 10.75,
+    "max": 10.46,
     "unit": "N",
     "residual": 0.0
    },
    "+Tx": {
     "ok": true,
-    "max": 3.28,
+    "max": 3.27,
     "unit": "N m",
     "residual": 0.0
    },
    "-Tx": {
     "ok": true,
-    "max": 6.09,
+    "max": 6.1,
     "unit": "N m",
     "residual": 0.0
    },
@@ -2606,8 +2606,8 @@
   "frames": "Blender: suit frame (faces -Y, +Z up, +X left, origin between the feet); drone LOCAL (+Y nose, +Z dorsal, -Z dock face)",
   "drone_com_local": [
    -0.0042,
-   0.0138,
-   0.0568
+   0.0139,
+   0.057
   ],
   "drone_nozzles": [
    {
@@ -2979,8 +2979,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_UP_FWD",
     "p": [
-     0.23762,
-     0.16071,
+     0.23969,
+     0.17088,
      1.58663
     ],
     "e": [
@@ -2992,8 +2992,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_UP_AFT",
     "p": [
-     0.24738,
-     0.24444,
+     0.24945,
+     0.25461,
      1.57501
     ],
     "e": [
@@ -3005,8 +3005,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_UP_OUT",
     "p": [
-     0.2752,
-     0.18975,
+     0.27728,
+     0.19992,
      1.57285
     ],
     "e": [
@@ -3018,8 +3018,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_UP_VERT",
     "p": [
-     0.24342,
-     0.20251,
+     0.24549,
+     0.21268,
      1.62074
     ],
     "e": [
@@ -3031,8 +3031,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_US_FWD",
     "p": [
-     -0.15564,
-     0.24097,
+     -0.15357,
+     0.25114,
      1.58663
     ],
     "e": [
@@ -3044,8 +3044,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_US_AFT",
     "p": [
-     -0.13181,
-     0.32183,
+     -0.12974,
+     0.332,
      1.57501
     ],
     "e": [
@@ -3057,8 +3057,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_US_OUT",
     "p": [
-     -0.17884,
-     0.28241,
+     -0.17676,
+     0.29258,
      1.57285
     ],
     "e": [
@@ -3070,8 +3070,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_US_VERT",
     "p": [
-     -0.1446,
-     0.2817,
+     -0.14253,
+     0.29187,
      1.62074
     ],
     "e": [
@@ -3083,8 +3083,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_LP_FWD",
     "p": [
-     0.23942,
-     0.1735,
+     0.24141,
+     0.18323,
      1.04632
     ],
     "e": [
@@ -3096,8 +3096,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_LP_AFT",
     "p": [
-     0.23968,
-     0.25248,
+     0.24166,
+     0.2622,
      1.05107
     ],
     "e": [
@@ -3109,8 +3109,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_LP_OUT",
     "p": [
-     0.26671,
-     0.19815,
+     0.26869,
+     0.20787,
      1.05285
     ],
     "e": [
@@ -3122,8 +3122,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_LP_VERT",
     "p": [
-     0.23558,
-     0.21303,
+     0.23756,
+     0.22275,
      1.00543
     ],
     "e": [
@@ -3135,8 +3135,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_LS_FWD",
     "p": [
-     -0.15229,
-     0.25344,
+     -0.15031,
+     0.26317,
      1.04632
     ],
     "e": [
@@ -3148,8 +3148,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_LS_AFT",
     "p": [
-     -0.12158,
-     0.3262,
+     -0.11959,
+     0.33593,
      1.05107
     ],
     "e": [
@@ -3161,8 +3161,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_LS_OUT",
     "p": [
-     -0.16774,
-     0.28681,
+     -0.16575,
+     0.29653,
      1.05285
     ],
     "e": [
@@ -3174,8 +3174,8 @@
    {
     "name": "NZ_INSTRUCTOR_SUIT_LS_VERT",
     "p": [
-     -0.13327,
-     0.2883,
+     -0.13128,
+     0.29802,
      1.00543
     ],
     "e": [
@@ -3187,7 +3187,7 @@
   ],
   "suit_pack_centre": [
    0.0,
-   0.24014,
+   0.25013,
    1.24261
   ],
   "suit_body_com": [
@@ -3206,7 +3206,7 @@
     0.0,
     0.0,
     1.0,
-    0.30327
+    0.31326
    ],
    [
     -0.0,
@@ -3223,7 +3223,7 @@
   ],
   "dock_centre": [
    0.0,
-   0.30327,
+   0.31326,
    1.2144
   ]
  },
@@ -3394,7 +3394,7 @@
  },
  "helmet": {
   "points": 36936,
-  "min_distance_m": 0.0245,
+  "min_distance_m": 0.0246,
   "points_outside_shell": 0,
   "semi_axes_m": [
    0.1404,
@@ -3405,8 +3405,8 @@
   "exponent": 2.25
  },
  "docked_arm_assistance": {
-  "arms_to_helmet_mm": 272.4,
-  "arms_to_emergency_items_mm": 221.7,
+  "arms_to_helmet_mm": 275.3,
+  "arms_to_emergency_items_mm": 221.2,
   "emergency_items": [
    "CTRL_INSTRUCTOR_Forearm_Emergency_Guard",
    "CTRL_INSTRUCTOR_Manual_Release",
@@ -3426,45 +3426,45 @@
   "flange_world": [
    [
     -0.4,
-    0.143,
+    0.153,
     1.514
    ],
    [
     0.4,
-    0.143,
+    0.153,
     1.514
    ]
   ],
   "tool_point_world": [
    [
     -0.43,
-    0.082,
+    0.092,
     1.514
    ],
    [
     0.423,
-    0.067,
+    0.077,
     1.536
    ]
   ],
   "tool_point_azimuth_from_face_deg": {
-   "A": 106.3,
-   "B": 104.7
+   "A": 107.5,
+   "B": 106.0
   },
   "visor_half_width_deg": 108.0,
   "reaction": {
    "A": {
     "force_n": 20.0,
-    "lever_m": 0.585,
-    "dock_moment_nm": 11.7,
-    "free_body_spin_deg_s2": 44.69,
+    "lever_m": 0.586,
+    "dock_moment_nm": 11.72,
+    "free_body_spin_deg_s2": 44.77,
     "within_dock_rating": true
    },
    "B": {
     "force_n": 60.0,
-    "lever_m": 0.583,
-    "dock_moment_nm": 34.98,
-    "free_body_spin_deg_s2": 133.61,
+    "lever_m": 0.585,
+    "dock_moment_nm": 35.1,
+    "free_body_spin_deg_s2": 134.07,
     "within_dock_rating": true
    }
   },
@@ -3479,7 +3479,7 @@
    "kind": "AUTOMATED",
    "result": "PASS",
    "measured": {
-    "meshes": 419,
+    "meshes": 347,
     "nan_vertices": 0,
     "zero_area_faces": 0,
     "worst": {}
@@ -3516,7 +3516,7 @@
     "drone_size_m": [
      0.468,
      0.548,
-     0.197
+     0.196
     ],
     "docked_depth_beyond_module_m": 0.162
    },
@@ -3719,107 +3719,107 @@
    "measured": {
     "ready": [
      false,
-     501.0,
-     74.4,
+     553.0,
+     61.5,
      0,
      0,
-     49.3
+     51.0
     ],
     "walk": [
      false,
-     619.4,
-     71.7,
+     688.8,
+     78.4,
      0,
      0,
-     49.3
+     51.0
     ],
     "reach": [
      false,
-     487.1,
-     74.4,
+     564.3,
+     46.4,
      0,
      0,
-     49.3
+     51.0
     ],
     "crouch": [
      false,
-     716.1,
-     74.3,
+     755.4,
+     81.8,
      0,
      0,
-     49.3
+     51.0
     ],
     "climb": [
      false,
-     519.1,
-     73.5,
+     531.8,
+     40.9,
      0,
      0,
-     49.3
+     51.0
     ],
     "flight": [
      true,
-     52.6,
-     7.2,
+     56.0,
+     9.2,
      0,
      0,
-     49.3
+     51.1
     ],
     "detached": [
      true,
-     52.1,
-     7.0,
+     54.7,
+     8.1,
      0,
      0,
-     49.3
+     51.1
     ],
     "arms": [
      true,
-     52.1,
-     7.0,
+     54.7,
+     8.1,
      0,
      0,
-     49.3
+     51.1
     ],
     "maintenance": [
      true,
-     52.1,
-     7.0,
+     54.7,
+     8.1,
      0,
      0,
-     49.3
+     51.1
     ],
     "burn": [
      false,
-     734.1,
-     73.9,
+     695.6,
+     81.8,
      0,
      0,
-     49.3
+     51.0
     ],
     "chase": [
      true,
-     52.5,
-     7.2,
+     55.8,
+     9.0,
      0,
      0,
-     49.3
+     51.1
     ],
     "approach": [
      false,
-     501.0,
-     74.4,
+     553.0,
+     61.5,
      0,
      0,
-     49.3
+     51.0
     ],
     "assist": [
      false,
-     501.0,
-     74.4,
+     553.0,
+     61.5,
      0,
      0,
-     49.3
+     51.0
     ]
    },
    "rule": "fold-out controller: deployed in flight / drone-deployed / chase with the grip axis <= 60 mm from the left palm centre and the glove <= 10 mm from the grip (hand at the grip, no contact); stowed otherwise; never touching the suit or the drone, >= 20 mm from the manual release; yaw and telescope inside their stops in every state"
@@ -4003,12 +4003,12 @@
    "kind": "AUTOMATED",
    "result": "PASS",
    "measured": {
-    "+Fx": 18.57,
+    "+Fx": 18.58,
     "-Fx": 18.58,
     "+Fy": 16.07,
     "-Fy": 7.02,
-    "+Fz": 18.08,
-    "-Fz": 17.52,
+    "+Fz": 18.09,
+    "-Fz": 17.53,
     "+Tx": 4.06,
     "-Tx": 4.06,
     "+Ty": 2.87,
@@ -4023,12 +4023,12 @@
    "kind": "AUTOMATED",
    "result": "PASS",
    "measured": {
-    "+Fx": 4.69,
-    "-Fx": 4.69,
+    "+Fx": 4.6,
+    "-Fx": 4.6,
     "+Fy": 5.76,
     "-Fy": 12.45,
-    "+Fz": 10.45,
-    "-Fz": 5.45,
+    "+Fz": 10.25,
+    "-Fz": 5.34,
     "+Tx": 1.93,
     "-Tx": 3.59,
     "+Ty": 4.33,
@@ -4043,14 +4043,14 @@
    "kind": "AUTOMATED",
    "result": "PASS",
    "measured": {
-    "+Fx": 7.88,
-    "-Fx": 9.4,
+    "+Fx": 7.72,
+    "-Fx": 9.15,
     "+Fy": 6.94,
-    "-Fy": 15.2,
-    "+Fz": 10.73,
-    "-Fz": 10.75,
-    "+Tx": 3.28,
-    "-Tx": 6.09,
+    "-Fy": 15.14,
+    "+Fz": 10.65,
+    "-Fz": 10.46,
+    "+Tx": 3.27,
+    "-Tx": 6.1,
     "+Ty": 4.83,
     "-Ty": 4.57,
     "+Tz": 2.81,
@@ -4067,10 +4067,10 @@
     "axes": {
      "+Fx": 18.05,
      "-Fx": 18.05,
-     "+Fy": 12.46,
+     "+Fy": 12.45,
      "-Fy": 6.94,
-     "+Fz": 8.63,
-     "-Fz": 18.24,
+     "+Fz": 8.64,
+     "-Fz": 18.25,
      "+Tx": 3.61,
      "-Tx": 1.92,
      "+Ty": 1.73,
@@ -4114,7 +4114,7 @@
      "detect_s": 0.25,
      "dv_m_s": 0.0379,
      "suitward_dv_m_s": 0.0375,
-     "spin_deg_s": 18.39,
+     "spin_deg_s": 18.4,
      "angle_deg": 2.3,
      "gas_g": 1.57
     }
@@ -4225,7 +4225,7 @@
    "result": "PASS",
    "measured": {
     "points": 36936,
-    "min_distance_m": 0.0245,
+    "min_distance_m": 0.0246,
     "points_outside_shell": 0,
     "semi_axes_m": [
      0.1404,
@@ -4242,8 +4242,8 @@
    "kind": "AUTOMATED",
    "result": "PASS",
    "measured": {
-    "helmet_mm": 272.4,
-    "emergency_mm": 221.7,
+    "helmet_mm": 275.3,
+    "emergency_mm": 221.2,
     "contacts": {}
    },
    "rule": "docked assistance pose: arms and tools >= 30 mm from the helmet, >= 50 mm from the release handle, reserve valve, gauge and tether hooks, no contact with the astronaut"
@@ -4253,8 +4253,8 @@
    "kind": "AUTOMATED",
    "result": "PASS",
    "measured": {
-    "A": 106.3,
-    "B": 104.7
+    "A": 107.5,
+    "B": 106.0
    },
    "rule": "both tool working points inside the visor's horizontal field (azimuth from straight ahead <= the visor half-width)"
   },

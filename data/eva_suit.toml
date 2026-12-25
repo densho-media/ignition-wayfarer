@@ -454,19 +454,24 @@ helmet_base_t = -0.62              # helmet starts at 62 % of its half-height be
 helmet_back_trim = 0.92
 head_motion_deg = { yaw = 25.0, pitch_down = 15.0, pitch_up = 20.0, roll = 10.0 }   # head_in_helmet 20 deg plus margin
 visor = { az_max_deg = 108.0, el_centre_deg = -2.0, el_half_deg = 33.0, side_drop_deg = 10.0, power = 2.6 }
-crest = { width_m = 0.030, height_m = 0.010 }   # brow-to-hatch service rib: light / camera harness, visor-frame load path
+brow = { depth = 1.5, az_max_deg = 86.0 }   # brow band above the window: depth in visor superellipse units at the centre, tapering to nothing at az_max
+crest = { width_m = 0.026, height_m = 0.0085 }   # brow-to-hatch service rib: light / camera harness, visor-frame load path
 bearing_minor_m = 0.009
 scye_minor_m = 0.012
 scye_axis_deg = [20.0, 10.0]       # scye bearing axis: outboard, tilted down and forward (degrees), PROTOTYPE
 scye_sleeve = { clearance_m = 0.022, convolutes = 6, rib_m = 0.004, end_t = 0.60 }   # shoulder convolute: scye bearing to the upper-arm bearing, PROTOTYPE
 neck_ring = { section_m = [0.016, 0.010], collar_m = 0.006 }   # helmet-to-yoke neck ring: flange section (axial, radial) and lock collar, PROTOTYPE
 wrist_minor_m = 0.010
+hip_least_m = 0.017                # the soft layer over the hips and crotch is faired smooth but stays this far outside the body, PROTOTYPE
+joint_proud_m = { crotch = 0.006, elbow = 0.016, knee = 0.006 }   # extra soft-layer depth round a joint, against thinning in deep flexion
+limb = { arm_roundness = 0.8, leg_roundness = 0.6, seat_half_m = 0.014, wrist_t = 0.93, boot_top_t = 0.74, forearm_control_t = 0.50, webbing_half_m = 0.010 }   # how far a limb's section swells toward the circle gas pressure gives it; round seats for the wrist and boot bearings, PROTOTYPE
+convolute = { ribs = 6, rib_m = 0.0045, elbow_half_m = 0.052, knee_half_m = 0.068, waist_pitch_m = 0.018, waist_drop_m = 0.055, waist_gap_m = 0.012 }   # ribbed folds that let a joint bend at nearly constant volume, PROTOTYPE
 # Fold-out hand controller (MMU armrest class, PROTOTYPE): hinged on the life-support module's left front corner, a yaw link and a
 # telescoping link swing forward and down about one skewed hinge to the left hand's free-flight grip; stowed back along the module side,
 # hinge_rise_m above the grip height (above the lumbar cluster's plumes). The grip is seated against the evaluated glove: seat_gap_m clear
 # in the flight pose; deployed, its axis stays within seat_max_m of the palm centre (hand half-thickness, glove, grip radius) and the
 # glove within grip_gap_max_m of it.
-hand_controller = { standoff_m = 0.026, hinge_rise_m = 0.10, seat_gap_m = 0.003, seat_max_m = 0.06, grip_gap_max_m = 0.010, grip_rise_m = 0.05, link_m = 0.24, slide_min_m = 0.02, link_r_m = [0.012, 0.0095], stop_deg = 2.0, deploy_poses = ["flight", "deployed", "chase"] }
+hand_controller = { standoff_m = 0.026, hinge_rise_m = 0.06, seat_gap_m = 0.003, seat_max_m = 0.06, grip_gap_max_m = 0.010, grip_rise_m = 0.05, link_m = 0.24, slide_min_m = 0.02, link_r_m = [0.012, 0.0095], stop_deg = 2.0, deploy_poses = ["flight", "deployed", "chase"] }
 # Rear-entry life-support module (the torso's hatch; the SP-12 donning stands hang the suit on it). It replaces the 0.50 x 0.22 x 0.62 m
 # PLSS display envelope and the ASSET-10 compact study; packaging is shown to fit by volume only ([module]), never by capability.
 plss_size_m = [0.43, 0.125, 0.60]         # 0.125 deep: the life-support budget ([life_support]) needs 27.0 L packed

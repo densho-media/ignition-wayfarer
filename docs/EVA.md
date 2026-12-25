@@ -111,22 +111,22 @@ a work-site handhold on a short stanchion at hip height beside the rail, a PROTO
 **Pressure continuity** (ASSET-03). In every frame of every action, every body vertex must lie inside the pressure boundary: a ray
 along the posed skin normal meets a pressure surface within 0.12 m, or the vertex is enclosed (all 96 rays of a sphere meet one within
 3.0 m, longer than any chord through the suit). The pressure surfaces are the soft layers and the modelled rigid-to-soft parts: cuirass,
-helmet, neck ring, cuirass seal skirt, scye bearings and sleeves, module and gloves ([WAYFARER_EVA_SYSTEM.md](WAYFARER_EVA_SYSTEM.md)
+helmet, neck ring, cuirass seal skirt, scye bearings and sleeves, boots, module and gloves ([WAYFARER_EVA_SYSTEM.md](WAYFARER_EVA_SYSTEM.md)
 "Pressure boundary"). The head must also stay inside the helmet. The check also runs the nine system poses and intermediate frames of the
 transitions between them, and a negative control that cuts holes in the thigh, upper arm and sternum must find them.
 
 - All fifteen EVA actions, the nine system poses, every intermediate sweep frame and the shared `idle`, `walk`, `sit` and `climb` pass
   for both suits.
 - The shared `crawl` fails: the interior crawl's 35° head lift takes the head out of the torso-fixed helmet. Interior motion is not suit
-  motion (EVA-040/041); the report marks each action `use` EVA or NOT_SUITED_EVA and gives `eva_coverage_pass` beside `coverage_pass`.
+  motion (EVA-040/041). The shared `run` shows two vertex-frames of the newcomer's ankle fold and is not suit motion either. The report marks each action `use` EVA or NOT_SUITED_EVA and gives `eva_coverage_pass` beside `coverage_pass`.
 
 **Torso envelope** (RUN-010, 45 G-01/G-02). The suited torso cross-section with the life-support module, arms along the body, about its
 bounding-box centre. The owner's quoted figures (0.64 × 0.80 m and a 0.91 m circle for the instructor at 1.78 m, 0.60 × 0.77 m and 0.885 m
 for the newcomer at 1.70 m) were measured on the earlier PLSS suit; the EVA system suit's readbacks are in `references/p1_eva_fit.json`
 after `workflow.py eva`, and the access study below measures the smallest circles.
 
-**Holds in the vehicle** (QA-02). The suited bodies posed at the training route's five holds are CLEAR of the vehicle meshes, with
-0.035–0.082 m least clearance. Renders are in `runs/renders/p1/eva/fit/`.
+**Holds in the vehicle** (QA-02). Of the suited bodies posed at the training route's five holds, three touch only what they hold or
+stand in (gloves on the handrails, boots in the foot restraints) and two are clear by 0.023-0.024 m. Renders are in `runs/renders/p1/eva/fit/`.
 
 Passing checks are not certification (EVA-033, QA-03, EVA-049).
 

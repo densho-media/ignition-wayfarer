@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "c71c61a",
+ "git_revision": "d2c0699",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -509,7 +509,7 @@
    ],
    "files": {
     "sim-flight-480.webp": {
-     "bytes": 6764,
+     "bytes": 7704,
      "quality": 78,
      "size": [
       480,
@@ -517,7 +517,7 @@
      ]
     },
     "sim-flight-960.webp": {
-     "bytes": 12976,
+     "bytes": 14852,
      "quality": 78,
      "size": [
       960,
@@ -525,8 +525,8 @@
      ]
     }
    },
-   "revision": "98b0bc4",
-   "figure": "da2286f8a9fd"
+   "revision": "b503fc1",
+   "figure": "e8f5ff75da42"
   },
   "sim-fortress": {
    "class": "SIM",
@@ -565,7 +565,7 @@
    ],
    "files": {
     "sim-first-ignition-480.webp": {
-     "bytes": 10396,
+     "bytes": 10932,
      "quality": 78,
      "size": [
       480,
@@ -573,7 +573,7 @@
      ]
     },
     "sim-first-ignition-960.webp": {
-     "bytes": 19788,
+     "bytes": 20926,
      "quality": 78,
      "size": [
       960,
@@ -581,8 +581,8 @@
      ]
     }
    },
-   "revision": "98b0bc4",
-   "figure": "da2286f8a9fd"
+   "revision": "b503fc1",
+   "figure": "e8f5ff75da42"
   },
   "sim-fiji": {
    "class": "SCHEMATIC",
@@ -692,7 +692,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "d2c0699",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -709,7 +709,7 @@
      "digest": "385a07d288e9"
     }
    },
-   "figure": "da2286f8a9fd"
+   "figure": "e8f5ff75da42"
   },
   "aboard-outside": {
    "class": "MODEL",
@@ -721,7 +721,7 @@
    ],
    "files": {
     "aboard-outside-360.webp": {
-     "bytes": 9092,
+     "bytes": 9146,
      "quality": 78,
      "size": [
       360,
@@ -729,7 +729,7 @@
      ]
     },
     "aboard-outside-600.webp": {
-     "bytes": 10056,
+     "bytes": 9984,
      "quality": 36,
      "size": [
       600,
@@ -737,7 +737,7 @@
      ]
     }
    },
-   "revision": "c71c61a",
+   "revision": "d2c0699",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -754,7 +754,7 @@
      "digest": "385a07d288e9"
     }
    },
-   "figure": "da2286f8a9fd"
+   "figure": "e8f5ff75da42"
   },
   "first-look": {
    "class": "MODEL",

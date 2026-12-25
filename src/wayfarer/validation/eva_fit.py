@@ -75,13 +75,13 @@ AXES = (Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)), Vector((-1, 0, 
 
 
 PRESSURE_PARTS = ('_Torso_Shell', '_Helmet_Shell', '_Helmet_Brow', '_Visor', '_Neck_Ring', '_Scye_Bearing_l', '_Scye_Bearing_r', '_Scye_Sleeve_l',
-                  '_Scye_Sleeve_r', '_Scye_Housing_l', '_Scye_Housing_r', '_Cuirass_Seal')
+                  '_Scye_Sleeve_r', '_Scye_Housing_l', '_Scye_Housing_r', '_Cuirass_Seal', '_Boot_Shell_l', '_Boot_Shell_r')
 SWEEP = (.25, .5, .75)            # intermediate fractions of each system-pose transition
 
 
 def pressure_parts(objs):
     """The modelled pressure-bearing structure that closes the soft layer where it ends: the cuirass and its rolled edge, the helmet
-    (shell, brow structure, visor), the neck ring, the scye housings, bearings and sleeves, and the life-support module (the rear hatch)."""
+    (shell, brow structure, visor), the neck ring, the scye housings, bearings and sleeves, the boots, and the life-support module (the rear hatch)."""
     return [o for o in objs if o.type == 'MESH' and (o.name.endswith(PRESSURE_PARTS) or '_Cuirass_Edge' in o.name
                                                      or (o.name.startswith('LS_') and o.name.endswith('_Module')))]
 

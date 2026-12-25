@@ -53,21 +53,53 @@ separate system and is untouched. The EVA drone reuses only the fleet's GU-SIF i
 ### Pressure architecture
 
 The suit is a hybrid: gas pressure everywhere in one continuous bladder, and a rigid composite **cuirass** over the chest and back with
-an integral helmet bonded on. The rear-entry hatch is the life-support module. The limbs carry a slim patterned restraint (lines of
-non-extension, shown as helical cords) and low-profile bearings at the scye, upper arm, wrist, hip and ankle. This is the right answer
-for a fast-don suit that carries a drone on its back.
+an integral helmet bonded on. The rear-entry hatch is the life-support module. The limbs carry a slim patterned restraint and
+low-profile bearings at the scye, upper arm, wrist and boot top. This is the right answer for a fast-don suit that carries a drone on
+its back.
 
 - **Pressure.** Sizing uses 40 kPa, the upper end of the 30-40 kPa trade, with proof 1.5 and burst 2.0. This is a sizing assumption,
   never a setpoint: EVA-004 `suit_pressure_kpa` stays OPEN.
 - **Cuirass.** Its superellipse section (exponent 2.15) follows the anatomy of chest and back. The shell stops in an arch over the
   abdomen (±104°, 20 mm above spine_03) with a rolled graphite edge, so the waist bends and the chest stays rigid.
+  Seen from the front it widens steadily to the arms and then rounds over the shoulders into the neck ring without a ledge
+  (`eva_surface.shoulder_profile`), so nothing catches on a hatch edge.
+- **Joints.** Gas holds a limb round, so bare fabric bends only by losing volume, which the wearer has to push against. The shoulder,
+  elbow, knee and waist are therefore ribbed convolutes: each fold opens on one side as it closes on the other. Straight webbing down
+  the outside of thigh, shin and forearm carries the pressure load past them.
 - **Helmet.** An asymmetric superellipsoid (exponent 2.25) fitted separately at the front, back and crown. It sits closer at the face
-  and is fuller at the back for the head sweep. One wrap-around visor covers ±108° azimuth with a 10° side drop. A graphite brow carries
-  two work lights and two cameras, and a low dorsal crest carries the harness. Design clearance is 22 mm around the head over its whole
+  and is fuller at the back for the head sweep. One wrap-around visor covers ±108° azimuth with a 10° side drop. Two work lights and
+  three cameras lie flush in a graphite brow band, and a flat dorsal strip carries the harness. Design clearance is 22 mm around the head over its whole
   motion envelope (yaw 25°, pitch −15/+20°, roll 10°).
-- **Layers**, outward along the body normal: cooling garment 4 mm, bladder 11 mm, restraint plus thermal/MMOD outer 20 mm, gloves 8 mm,
-  boots 16 mm. They are skinned with the wearer's MPFB weights, so every existing action drives them. The outer layer stands 6 mm
-  prouder at the crotch and knees and 22 mm at the elbows, where the restraint gathers into a fold.
+- **View out**, cast from the wearer's eye point with the head still: 131-132° to each side, 55-56° up, 60-62° down. The flush brow and
+  the slimmer frame leave it as it was before the form was refined (within 1°, 6.2-6.3 sr clear).
+- **Layers**, outward along the body normal: cooling garment 4 mm, bladder 11 mm, restraint plus thermal/MMOD outer 20 mm, gloves 8 mm.
+  They are skinned with the wearer's MPFB weights, so every existing action drives them. The outer layer is rounded as pressure would
+  round it, stands 6 mm prouder at the crotch and knees and 16 mm at the elbows, and is faired over the hips but never closer than 17 mm
+  to the body. Plates, folds and bands are part of its mesh and bend with it.
+- **Boots.** One closed shell per foot (heel, arch, toe and shaft) with a flat sole, a toe-hook bail and a heel
+  fitting for foot restraints. It takes the skin weights of the foot inside it, so it folds at the ankle and ball where the foot does.
+- **Gloves.** Dark grip pads on the palm and fingertips; a wrist disconnect the thickness of the cuff.
+
+### Heat route
+
+Body heat goes from the skin into the tubes of the cooling garment, up two risers at the back, through the hatch into the evaporator
+(SWME class) and leaves as water vapour through the louvres on the module's side. The tubes and lines are cut-away internals
+(`LS_…`, hidden in the walk). The white outer layer and the insulation keep sunlight out; the joints are darker because fold and grip
+materials are, not to radiate. The balance is in the life-support budget below.
+
+### What is assumed to be smaller than today
+
+The suit is slim because of the assumptions below. None is demonstrated, and none adds new physics: the energy, oxygen and water
+balances are the ones in the budget.
+
+| Assumption | Today | Class |
+| --- | --- | --- |
+| Life support in a 0.43 × 0.125 × 0.60 m module (27 L packed) | Early Apollo design tables give 9 × 15.5 × 25 in, about 57 L, for the main pack alone; the parts here are present-day classes, packed with a factor of only 1.25 | EXTRAPOLATION |
+| Heat, humidity and CO₂ handled in 6.5 L (evaporator and swing bed) | Water-membrane evaporators and amine swing beds exist as hardware; these volumes are estimates | EXTRAPOLATION |
+| 34 mm nominal from skin to outer surface (`[layers]`), including cooling, bladder, restraint, insulation and debris protection | Present suits stack more than ten layers and stand clearly further off the body | EXTRAPOLATION: needs thinner insulation and debris fabric; protection is not calculated |
+| Ribbed joints with a low bending effort at the 40 kPa sizing pressure | Convolutes and bearings are present practice; their torque here is unknown | OPEN |
+| Lights, cameras, displays and radio flush with the shell | Present consumer electronics already reach this size; vacuum and radiation tolerance are assumed | EXTRAPOLATION |
+
 
 ### Pressure boundary
 
@@ -78,7 +110,7 @@ Every soft-to-rigid junction is a modelled pressure-bearing component, and the c
 - **Cuirass seal skirt** (`Cuirass_Seal`). Where the fabric ends at the cuirass rim, a clamped skirt runs from each fabric edge vertex
   to the shell 2.5 mm proud of it. It takes the fabric's weights on its fabric side and the torso's on its shell side, so it stretches
   with the waist rather than leaving a crack between the abdomen and the rolled edge.
-- **Scye sleeve.** A six-convolute sleeve (rib 4 mm, 22 mm clear of the arm) runs from the scye bearing to the upper-arm bearing. Its
+- **Scye sleeve.** A ribbed sleeve of fine folds runs from the scye bearing to the upper-arm bearing. Its
   weights rise smoothly over the first 18 % of its length, so the sleeve turns with the upper arm and the bearing takes the rotation.
   The gap between bearing race and arm is 18 mm.
 - **Elbow limit and hinge.** Flexion is held to 115°. Beyond it the restraint fold closes on the forearm faster than the 22 mm fold
@@ -87,8 +119,10 @@ Every soft-to-rigid junction is a modelled pressure-bearing component, and the c
   the suit solver swivels the elbow round the shoulder-wrist axis until it bends within 45° of the hinge, moving it at most 3 cm a frame.
   The hand path is unchanged (`human.Solver(hinge_elbows=True)`, EVA suits only).
 
+- **Boot.** The soft layer ends 10 mm inside the boot shaft. Below that the boot shell is the pressure boundary; it is a closed mesh.
+
 **Coverage check** (`validation/eva_fit.py`). Each body vertex casts a ray along its normal. It is covered if a pressure surface (the
-soft layers, cuirass, helmet, neck ring, seal skirt, scye bearings and sleeves, module and gloves; listed in `PRESSURE_PARTS`) lies within
+soft layers, cuirass, helmet, neck ring, seal skirt, scye bearings and sleeves, boots, module and gloves; listed in `PRESSURE_PARTS`) lies within
 0.12 m, or if all 96 rays of a sphere hit one before 3.0 m (the vertex is enclosed). 3.0 m is longer than any chord through the suit: a ray
 from the neck can run inside the suit to the boots, so the old 1.2 m flagged enclosed vertices as exposed. A ray that escapes to open
 space is still an exposure. The check runs every frame and every body vertex of the 15 EVA actions, the five inherited ones, the nine system poses and
@@ -97,7 +131,7 @@ sternum and must find the hole.
 
 **Result, both wearers:** 0 exposed vertices in every EVA action, every system pose and every intermediate sweep frame; the negative
 control finds all three planted holes in both suits. The inherited interior `crawl` still fails (the head lifts out of the torso-fixed helmet: 1680 and
-1872 head-vertex frames outside it, plus 7 newcomer pelvis vertices at the hip break): it is unsuited motion, marked NOT_SUITED_EVA, and no suited state uses it ([ACCESSORIES.md](ACCESSORIES.md)).
+1872 head-vertex frames outside it, plus 8 instructor vertices at the hip break), and in `run` two newcomer vertex-frames show at the ankle fold: both are unsuited motion, marked NOT_SUITED_EVA, and no suited state uses them ([ACCESSORIES.md](ACCESSORIES.md)).
 
 ### Articulation (fix 4.2)
 
@@ -117,8 +151,9 @@ states.
   faces at the arm's boundary, meets the cuirass or the module is turned at the shoulder: outward 0-48° and forward or back ±40°. Of the
   turns that clear it, the one that moves the hand least is chosen, and its keys are rewritten. The result per pose is in the suit report
   (`shoulder_clearance`).
-  - The corrections are 6° and 54 mm at the hand for ready, and 12-18° and 44 mm for Burnbrow.
-  - The other poses need 12-36° and move the hands by 136-316 mm.
+  - Flight, drone-deployed and chase share one turn per arm, so the left hand stays on the hand controller.
+  - The corrections are at most 6° and 50 mm at the hand for ready, and 6-12° and 38-58 mm for Burnbrow.
+  - The other poses need 6-42° and move the hands by 35-346 mm.
   - A cross-body reach cannot be cleared at any turn in range. The left hand on the right forearm's drone keys is an example, so that
     pose was dropped. The forearm keys are for short presses, not a held control pose.
 
@@ -197,16 +232,16 @@ The translation / rotation hand controller is a fold-out arm of the MMU-armrest 
   vertical rubber grip and a thumb puck. One skewed hinge axis, perpendicular to both end positions, swings it from stowed to deployed.
 - **Stowed.** The arm stands upright along the module's front edge: behind the hanging arm, clear of the dock and out of the lumbar
   thrusters' plumes.
-- **Deployed.** It swings forward and down (150.6° about the hinge for the instructor) and telescopes out 0.195 m, so the grip stands vertical
+- **Deployed.** It swings forward and down (154.9° about the hinge for the instructor) and telescopes out 0.23 m, so the grip stands vertical
   beside the left palm of the free-flight pose. The grip is seated against the evaluated glove: its axis is the nearest vertical line to
   the palm centre that clears the glove by 3 mm along the grip's whole height. The hand reaches it in flight, drone-deployed and chase
   without moving the arm.
 - **Stops and animation.** Two hard stops on the hinge (stowed and deployed) and two on the telescope. `HCM_Link_1` rotation about its Z
   is the swing and `HCM_Link_2` location along X the telescope; `EVA_SYSTEM_POSES` keys them per pose and `<link>_STATES` per system
   state. The values and stops are in the suit's `eva_hand_controller` property and the runtime manifest.
-- **Release.** The yellow mechanical drone-release T-handle sits below the hinge, never under the folding arm (49 mm from it).
-- **Checked** (`hand_controller`, every state): deployed in flight, drone-deployed and chase with the grip axis 52-53 mm from the palm
-  centre and the glove 7 mm from the grip; stowed otherwise; no contact with the suit or the drone; inside its stops.
+- **Release.** The yellow mechanical drone-release T-handle sits below the hinge, never under the folding arm (51 mm from it).
+- **Checked** (`hand_controller`, every state): deployed in flight, drone-deployed and chase with the grip axis 55-56 mm from the palm
+  centre and the glove 8-9 mm from the grip; stowed otherwise; no contact with the suit or the drone; inside its stops.
 
 ## Companion drone
 
@@ -580,8 +615,9 @@ Engineering colour carries the function:
 - small red emergency items;
 - cyan only on the lidar edge and the status light.
 
-Joint bands follow the bone axes, and arbitrary plates are removed. The helical restraint cords show the load path. Markings are role
-bands and identification, without decorative glow. The Solid viewport keeps object colours by system.
+White is shell and straight fabric, grey is what bends or grips, so the joints can be read from a distance. Plates lie over the shin and
+forearm only, webbing shows the load path. Markings are the role band on each arm and the ship's name on the chest, without decorative
+glow. The Solid viewport keeps object colours by system.
 
 ## Validation
 
@@ -617,7 +653,7 @@ owner rows), structural loads (no FE or test), the docked-arm assistance (its in
 The suit's own checks (`validation/eva_fit.py`, `references/p1_eva_fit.json`) add pressure coverage on every frame and every body vertex
 of every action, system pose and sweep, the suited envelopes and the access study.
 
-**Result of the 2026-11-04 build: 28 PASS, 2 PROVISIONAL, 4 UNVERIFIED, 0 FAIL.** Pressure coverage passes for both wearers in every
+**Result of the 2026-12-24 build: 28 PASS, 2 PROVISIONAL, 4 UNVERIFIED, 0 FAIL.** Pressure coverage passes for both wearers in every
 EVA action, system pose and sweep. The worst plume pressure on anything inside the envelope is 0.8 Pa (no core hit, nothing on a
 sensitive surface). The current result is in `references/p1_eva_system.json` (`summary`).
 
@@ -633,7 +669,7 @@ sensitive surface). The current result is in `references/p1_eva_system.json` (`s
   0.3; the anchor gripper holds only within 15° of its axis.
 - The suit reserve alone keeps 9 of 12 axes after a single failure (rescue use only). Docked, the suit reserve is isolated, so a drone
   failure while docked is handled by releasing the drone and flying the reserve.
-- The hand controller's grip sits beside the flight-pose palm (7 mm gap); the fingers are not posed around it, and no grasp force is
+- The hand controller's grip sits beside the flight-pose palm (8-9 mm gap); the fingers are not posed around it, and no grasp force is
   claimed. In Burnbrow the palms are 47 mm from the grab bar's surface: close, but no grasp is claimed. The restraint-pattern mobility
   torques and the scye and hip limits in extreme poses are unknown.
 - The inherited interior `crawl` lifts the head out of the helmet; it is not suited motion and is locked in the runtime.
