@@ -116,10 +116,13 @@ func _life() -> void:
 	body.figure.socket("sole_l")
 	m.kept["met"] = true
 	await walker._walk_to(WfLine.g(h.stages["circuit"]["RING_A"]["landing_m"][1]), 0.3)
-	await _until(func(): return body.arrived(), 20.0, "the engineer at the ladder")
-	if m.talk == "":
-		await _beside_the_engineer("weight")
-		await _press("exc.use")
+	await _until(func(): return m.crew.member("engineer").on_shift, 150.0, "the engineer back at work")
+	await _at_the_engineers_work("fab_filter")
+	await _press("exc.use")
+	_expect(m.crew.beat == "doing", "the engineer at work does not answer: Use says '%s', target %s (%s)" % [h.use_label(), h._walk_target(), str(m.record())])
+	await _press("exc.use")
+	await _press("exc.ops")
+	await _press("exc.use")
 	_expect(m.talk == "menu", "the engineer has nothing more to offer (%s)" % str(m.record()))
 	await _press("exc.use")
 	_expect(m.heading_for == "life", "the engineer does not lead the way")
@@ -227,8 +230,12 @@ func _go_round_to(at: Vector3, within_m: float) -> void:
 		await _step_round(signf(left))
 	h.walk_override = Vector3.ZERO
 
-func _beside_the_engineer(which: String) -> void:
-	await _go_round_to(h.mentor._stand_of(which)["at"], 1.0)
+func _at_the_engineers_work(duty: String) -> void:
+	var engineer: WfRingCrew.Member = h.mentor.crew.member("engineer")
+	while engineer.now.walking or engineer.duty()["id"] != duty:
+		h.mentor.crew._put_forward(engineer, engineer.now.left_s + 1e-3)
+	h._stand_at(h._feet_on(WfLine.g(engineer.duty()["from_passage_m"][1])))
+	h._last_pos = Vector3.ZERO
 	await _ticks(20)
 
 func _to_lever(name: String) -> void:

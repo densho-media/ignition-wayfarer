@@ -115,13 +115,13 @@ worked alone with the engineer on the headset. Use and Ops do everything; the ca
 
 - **Places** come from `src/wayfarer/habitat_mentor.py` (`wf_habitat_mentor.json` in the package): the standing places and levers are placed
   against the fit-out's own records, PROTOTYPE.
-- **The figure** (`deck_engineer.gd`) hangs on ring A's pivot and walks the corridor lane, opens doors ahead, and waits when the visitor falls
+- **The figure** (`deck_person.gd`) hangs on ring A's pivot and walks the corridor lane, opens doors ahead, and waits when the visitor falls
   behind. The decks are flat, so their radius runs from 28.0 to 28.152 m; the feet follow the circuit's line, not one radius.
 - **Seeing it.** The view turns to the engineer when they set off and the walk's marker stays on them; it turns to a lever the visitor
   steps up to, and shows the lever close by for 2.4 s while it moves. During a lesson Use belongs to the engineer: no learning point or
   ladder is offered beside it.
 - **Certainty.** The card marks physics, ship design and what is open (the area the ring's own heat-rejecting surfaces need).
-- **Limits.** Ring A only. Without the engineer's pack the walk is unchanged. The visitor's own hand doesn't visibly take the lever.
+- **Limits.** The lessons are on ring A only. Without the engineer's pack the walk is unchanged. The visitor's own hand doesn't visibly take the lever.
 
 **Check** `-- --check-mentor [--only=weight|life] [--shots=DIR]` (`check_mentor.gd`, WF_GODOT_MENTOR, in the web package's native checks):
 
@@ -133,6 +133,44 @@ worked alone with the engineer on the headset. Use and Ops do everything; the ca
 | CO₂ limit after the stop; heat limit after the stop | 9.6 h; 17 min |
 | the engineer's hand on the ball and under the lamp | 0.0 m off |
 | leading: widest gap, distance on arrival | 6.0 m, 4.0 m |
+
+### The crew's rounds in both rings
+
+Four crew roles work, maintain and rest in the rings (#244, SIMULATION_ONLY, PROTOTYPE): the engineer and a grower in ring A, a fabricator
+and a medic in ring B. They are roles, never named persons. Each goes round three duties in about 190 s and starts again.
+
+| Role | Duties | Hands on |
+| --- | --- | --- |
+| engineer | air unit, water unit, workshop filter | handle and wrench, handle, filter frame |
+| grower | upper trays, table, berths | seedlings, seated rest, blanket |
+| fabricator | glove box, parts bins, wash-room door | glove ports, bin labels, door pull |
+| medic | treatment couch, resource board, table | straps, air and water columns, seated rest |
+
+- **One document.** `src/wayfarer/crew_routines.py` writes `wf_crew_routines.json`: standing places, ways and hand contacts read off the
+  fit-out's own elements. Run alone, it prints what stands in the way of a round; `tests/test_crew_routines.py` holds that empty.
+- **Worked out, not simulated.** `crew_shift.gd` gives place, duty and way for any moment from the person's own time: the ship's clock less
+  the time they stood still for the visitor (kept in `WfSession.habitat`). Nobody is stepped while out of sight, and an interruption only
+  stops that time, so the round goes on from the same place (rule from #283).
+- **Figures only for whom one can see.** `ring_crew.gd` draws a figure within 24 m in the visitor's own ring; beyond that the ring's ceiling
+  hides the deck. The two crew models (1.7 MB each) load after the walk has opened. The role's colour replaces the blue of the shared
+  outfit in the shader (`crew_dress.gdshader`), without another model.
+- **Beside somebody.** Use talks (what they do, why), shows the hands at work close by for 6.5 s, then walks along to the next duty; Ops
+  lets them carry on. They hold doors open, wait for a visitor who falls behind and stop before one who stands in the way. While
+  somebody talks, Use belongs to the talk and no other hint is shown. The ring map has a dot in each person's colour.
+- **The engineer's lessons** interrupt the same round. A visitor who doesn't answer the greeting within 45 s isn't waited for; beside the
+  engineer at work, "What can I try?" offers the lessons.
+- **Limits.** The figures aren't solid. The glove box, filter, blanket and seedlings don't move under the hands; the wrench does. Crew
+  don't react to the trainings' failures, change rings or meet each other.
+
+**Check** `-- --check-crew-routines [--ring=A|B] [--shots=DIR]` (`check_crew_routines.gd`, WF_GODOT_CREW, in the web package's native checks):
+
+| check | result (2026-12-25, native in the cloud) |
+| --- | --- |
+| the same moment 40 rounds later | within 0.01 mm |
+| a body swept along every way against the walk's own surfaces, doors apart | touches nothing |
+| settled hands against what they should touch, every duty | within 12 mm |
+| talk, watch the hands, walk along, let go | the round goes on from where it stood still |
+| all four rounds with nobody in sight | about 0.03 ms a frame, no figure processed |
 
 ## Movement design (LOCO-003): why the first walk read as a robot
 

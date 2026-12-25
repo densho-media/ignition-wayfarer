@@ -24,7 +24,7 @@ const LEVER_SEEN_FROM_M := Vector3(0.62, 0.22, 0.80)      # beside, above and in
 const LEVER_COLOR := Color(1.0, 0.72, 0.16)
 
 var host: WfExcursion
-var engineer: WfDeckEngineer
+var engineer: WfDeckPerson
 var model: WfRingServices = null
 var state := {}
 var places := {}
@@ -40,7 +40,7 @@ var _lever_seen := ""
 var _lever_seen_left_s := 0.0
 var _was_at_lever := false
 
-func _init(of: WfExcursion, by: WfDeckEngineer, doc: Dictionary) -> void:
+func _init(of: WfExcursion, by: WfDeckPerson, doc: Dictionary) -> void:
 	host = of
 	engineer = by
 	places = doc
@@ -88,6 +88,9 @@ func lever_wanted() -> String:
 	if beat in ["air", "air_off", "air_limit"]:
 		return "air"
 	return "cooling" if beat in ["heat", "heat_off", "heat_limit"] else ""
+
+func sends_the_visitor() -> bool:
+	return lever_wanted() != "" and not at_lever()
 
 func at_lever() -> bool:
 	var name := lever_wanted()

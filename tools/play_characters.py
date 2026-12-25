@@ -4,7 +4,7 @@ built from tracked inputs on a clean checkout, for `workflow.py web --characters
 character loop without the in-vehicle fit (build/human.py -> rig review -> human_gltf.py -> Godot character check) -> EVA suit build
 (build/eva_suit.py) -> drone (build/eva_drone.py) -> EVA system (build/eva_scene.py) -> EVA export (export/eva_gltf.py). DIR then holds
 what the play package copies into generated/characters: the player (data/characters.toml [locomotion] player, its textures and
-characters.json), the systems engineer who works on ring A (crew_engineer_mobile.glb), the Y155 instructor suit and the drone
+characters.json), the systems engineer who works on ring A (crew_engineer_mobile.glb), the second crew figure (crew_trainee_mobile.glb), the Y155 instructor suit and the drone
 (eva_instructor.glb, eva_drone.glb, its distance version eva_drone_far.glb, eva_characters.json) and the same person lying
 on the acceleration couch for the web pages (export/couch_crew.py, crew_couch.glb) and the suited workers of the Luna Yard visit
 (export/yard_worker.py, yard_worker.glb). Nothing here
@@ -26,6 +26,7 @@ COUCH_FILE = 'crew_couch.glb'
 YARD_WORKER_FILE = 'yard_worker.glb'
 WEB_PAGE_FILES = (COUCH_FILE, YARD_WORKER_FILE)
 ENGINEER_FILE = 'crew_engineer_mobile.glb'
+CREW_FILE = 'crew_trainee_mobile.glb'
 
 
 def run(root, out):
@@ -39,7 +40,7 @@ def run(root, out):
     rd = root / chars['run_dir']
     player = tomllib.loads((root / 'data/characters.toml').read_text()).get('locomotion', {}).get('player', 'newcomer')
     for p in sorted((rd / 'glb').iterdir()):
-        if p.name in ('characters.json', ENGINEER_FILE) or p.name.startswith(player + '.') or p.name.startswith(player + '_'):
+        if p.name in ('characters.json', ENGINEER_FILE, CREW_FILE) or p.name.startswith(player + '.') or p.name.startswith(player + '_'):
             shutil.copy2(p, out / p.name)
     eva = rd / 'eva'
     eva.mkdir()

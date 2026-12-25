@@ -217,7 +217,7 @@ bones; `stage` stays S004A) and `locomotion` (`data/characters.toml [locomotion]
 
 Two unnamed roles for scenes in which people work: a trainee and a systems engineer. `WfCrewFigure` (`godot/scripts/characters/crew/`) builds
 both at run time from the crew models above; it adds no model, clip or bone of its own. The
-engineer works on ring A in the walk ([LOCOMOTION.md](LOCOMOTION.md) "The engineer on ring A"); no scene uses the trainee yet. All depiction and motion is
+engineer works on ring A in the walk ([LOCOMOTION.md](LOCOMOTION.md) "The engineer on ring A"); the trainee's figure, in role colours, is the grower and the medic of the crew's rounds there. All depiction and motion is
 PROTOTYPE.
 
 | Role | Model | Told apart by |
