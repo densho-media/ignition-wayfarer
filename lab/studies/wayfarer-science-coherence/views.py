@@ -54,6 +54,11 @@ QUANTITIES = (
         ('protection', f'Every kilogram carries {NUMBER} TJ', 1), ('protection', f'as much as {NUMBER} t of TNT', cases.TNT_J_KG / 1e9),
         ('protection', f'Energy of a 1 µg grain .{{1,12}}? {NUMBER} kJ', 1), ('dust', f'Energy of a 1 µg grain .{{1,12}}? {NUMBER} kJ', 1),
         ('dust', f'carries the energy of {NUMBER} g of TNT', cases.TNT_J_KG / 1e6))),
+    Quantity('Spin gravity at the ring floor', 'g', lambda: cases.spin_gravity_g(28.0), (
+        ('start', f'from the axis pulls at {NUMBER} g', 1), ('ship-state', f'Gravity at the ring floor {NUMBER} g', 1),
+        ('walk-inside', f'\\( ?{NUMBER} g at the feet', 1), ('engineering', f'live for years in {NUMBER} g of spin gravity', 1))),
+    Quantity('From the axis to the ring floor', 'm', lambda: cases.habitat_ring.floor(cases.spec()), (
+        ('start', f'the floor {NUMBER} m from the axis', 1), ('start', f'rpm, floor {NUMBER} m from the axis', 1), ('ship-state', f'Ring floor radius {NUMBER} m', 1), ('walk-inside', f'at the feet, {NUMBER} m from the axis', 1))),
     Quantity('Departure mass of today\'s ship', 't', ship('departure_mass_kg', 1e-3), (
         ('fiji-drive', f'today\'s {NUMBER} t ship', 1), ('mission', f'flies today\'s ship: {NUMBER} t', 1), ('fusion-ignition', f'approved {NUMBER} t ship', 1))),
     Quantity('Exhaust speed of today\'s ship', 'km/s', ship('exhaust_velocity_m_s', 1e-3), (
@@ -68,11 +73,11 @@ QUANTITIES = (
     Quantity('Jet power of today\'s ship', 'TW', ship('peak_jet_power_W', 1e-12), (
         ('fusion', f'operating point \\({NUMBER} TW of jet\\)', 1), ('fusion', f'Jet power the ship asks for .{{1,12}}? {NUMBER} TW', 1), ('fusion-ignition', f'At {NUMBER} TW of jet power', 1))),
     Quantity('Fusion power per engine of today\'s ship', 'TW', ship('peak_fusion_power_W', 1e-12 / 4), (
-        ('ignition', f'Today\'s ship asks for {NUMBER} TW', 1), ('ignition', f'TW {NUMBER} TW for today\'s ship', 1), ('fusion-ignition', f'{NUMBER} TW each', 1))),
+        ('ignition', f'times at the {NUMBER} TW today\'s ship asks for', 1), ('ignition', f'TW {NUMBER} TW for today\'s ship', 1), ('fusion-ignition', f'{NUMBER} TW each', 1))),
     Quantity('Heat over radiators at start-up, from the burn', 'times', ignition('reference', 'burn_ratio'), (
         ('ignition', f'takes {NUMBER} times more heat', 1), ('ignition', f'from the burn .{{1,12}}? {NUMBER}×', 1))),
     Quantity('The same at today\'s power', 'times', ignition('today', 'burn_ratio'), (
-        ('ignition', f'still {NUMBER} times too much heat', 1), ('ignition', f'{NUMBER}× at today\'s power, ', 1))),
+        ('ignition', f'carry, and {NUMBER} times at the', 1), ('ignition', f'{NUMBER}× at today\'s power, ', 1))),
     Quantity('Start-up with the driver\'s heat: time to 1000 K hotter', 'ms', lambda: 1e3 * ignition('reference', 'melt_s')(), (
         ('ignition', f'{NUMBER} ms with the heat of the driver', 1), ('fusion-ignition', f'hotter after {NUMBER} ms with the drivers', 1))),
     Quantity('Neutron share, steady burn at 100 keV and 1:1 fuel', '%', lambda: 100 * cases.neutron_share(0.5, 100.0), (
@@ -86,8 +91,11 @@ QUANTITIES = (
 )
 
 
+OTHER_AREAS = {'start': 'index.html', 'ship-state': 'status/index.html', 'walk-inside': 'interior/index.html', 'engineering': 'engineering/index.html'}
+
+
 def page(site, name):
-    return (site / 'engineering' / name / 'index.html').read_text()
+    return (site / OTHER_AREAS.get(name, f'engineering/{name}/index.html')).read_text()
 
 
 def plain(markup):

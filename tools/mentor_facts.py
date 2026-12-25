@@ -21,6 +21,7 @@ import spec as ship_spec  # noqa: E402
 
 OUTPUT = ROOT / 'web/play/mentor-facts.json'
 SIGNIFICANT_DIGITS = 9
+DAY_S = 86400
 NASA_MOON = 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html'
 NASA_EARTH = 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'
 NIST_CONSTANTS = 'https://www.nist.gov/pml/fundamental-physical-constants'
@@ -39,6 +40,11 @@ def _inspection_standoff_m():
     return tomllib.loads((ROOT / 'data/eva_ops.toml').read_text())['brow_inspection']['standoff_m']
 
 
+def _helm_days_to_mars():
+    flown = json.loads((ROOT / 'references/evidence/helm_voyage_202.json').read_text())
+    return flown['flights_from_the_first_day']['results']['MARS']['days']
+
+
 def _flight(plan, ship):
     burn_s = plan['tau2']
     mass_at_braking_kg = ship['m0_kg'] - ship['mdot_kg_s'] * plan['tau1']
@@ -53,7 +59,9 @@ def facts():
     eva, flight = _record('wf_eva_ops.json'), _record('wf_flight_v1.json')
     plan = flight['plan']
     speed_to_lose_m_s, braking_m_s2 = _flight(plan, flight['ship'])
+    study = flight['ship']
     ship, drone, mars = 'data/wayfarer_3d.toml', 'data/simulations/wf_eva_ops.json', 'data/simulations/wf_flight_v1.json'
+    helm = 'references/evidence/helm_voyage_202.json'
     point = 'src/wayfarer/operating_point.py'
     return {
         'standardGravity_m_s2': _fact('Earth gravity, 1 g', habitat_ring.G0, 'm/s²', 'phys', NIST_CONSTANTS),
@@ -75,11 +83,14 @@ def facts():
         'driveHeat_W': _fact('Drive heat the radiators are planned for', burn['peak_absorbed_heat_W'], 'W', 'target', point),
         'jetPower_W': _fact('Power in the exhaust', burn['peak_jet_power_W'], 'W', 'target', point),
         'exhaustSpeed_m_s': _fact('Exhaust speed', burn['exhaust_velocity_m_s'], 'm/s', 'fic', point),
-        'departureMass_kg': _fact('Ship at departure', burn['departure_mass_kg'], 'kg', 'target', point),
+        'departureMass_kg': _fact('Today’s ship at departure', burn['departure_mass_kg'], 'kg', 'target', f'{point} · {operating_point.mission(spec)["source"]}'),
         'cruiseSpeed_m_s': _fact('Target speed, 0.016 c', burn['delta_v_m_s'], 'm/s', 'target', ship),
         'brakingSpeed_m_s': _fact('Speed to lose before Mars', speed_to_lose_m_s, 'm/s', 'model', mars),
         'brakingRate_m_s2': _fact('Average braking on that flight', braking_m_s2, 'm/s²', 'model', mars),
         'flightTime_s': _fact('First ignition to arrival at Mars', plan['t_arr'] - plan['t_ign'], 's', 'model', mars),
+        'studyDepartureMass_kg': _fact('Earlier ship of the flight study at departure', study['m0_kg'], 'kg', 'model',
+                                       f'{mars} · {study["config"]} {flight["source"]["fiji_inputs_hash"][:8]}'),
+        'helmFlightTime_s': _fact('The same trip at the helm, today’s ship', _helm_days_to_mars() * DAY_S, 's', 'model', helm),
         'marsSpeed_m_s': _fact('Speed of Mars round the Sun', math.hypot(*plan['target']['v']), 'm/s', 'model', mars),
     }
 

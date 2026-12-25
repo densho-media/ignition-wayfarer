@@ -137,11 +137,11 @@
    "source": "src/wayfarer/operating_point.py"
   },
   "departureMass_kg": {
-   "label": "Ship at departure",
+   "label": "Today’s ship at departure",
    "value": 16355927.8,
    "unit": "kg",
    "mark": "target",
-   "source": "src/wayfarer/operating_point.py"
+   "source": "src/wayfarer/operating_point.py · architecture WSI-1.1 ledger"
   },
   "cruiseSpeed_m_s": {
    "label": "Target speed, 0.016 c",
@@ -170,6 +170,20 @@
    "unit": "s",
    "mark": "model",
    "source": "data/simulations/wf_flight_v1.json"
+  },
+  "studyDepartureMass_kg": {
+   "label": "Earlier ship of the flight study at departure",
+   "value": 18810819.1,
+   "unit": "kg",
+   "mark": "model",
+   "source": "data/simulations/wf_flight_v1.json · FICTIONAL_PRODUCTION 3940e6e3"
+  },
+  "helmFlightTime_s": {
+   "label": "The same trip at the helm, today’s ship",
+   "value": 440640.0,
+   "unit": "s",
+   "mark": "model",
+   "source": "references/evidence/helm_voyage_202.json"
   },
   "marsSpeed_m_s": {
    "label": "Speed of Mars round the Sun",

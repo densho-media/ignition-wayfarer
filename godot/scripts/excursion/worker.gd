@@ -189,8 +189,9 @@ func use_station() -> String:
 		"drums": [host.drum[0]["mode"], host.drum[1]["mode"]], "profile": rows, "catch": catch_rec}
 	mark("station")
 	save()
-	var on_the_deck: float = rows[0][1] if not rows.is_empty() else 0.0
-	return "Checked in, shift done. You weighed %.2f g on the deck and nothing here: only the ring gives weight.%s" % [on_the_deck, WfInspection.station_text()]
+	var on_the_deck: Array = rows[0] if not rows.is_empty() else [0.0, 0.0]
+	return "Checked in, shift done. Standing on the deck your middle was %.1f m from the axis and felt %.2f g. Here you feel nothing: only the ring gives weight.%s" % [
+		on_the_deck[0], on_the_deck[1], WfInspection.station_text()]
 
 ## A few points of the measured profile, deck to trunk: [radius m, g at rest].
 func profile_rows() -> Array:

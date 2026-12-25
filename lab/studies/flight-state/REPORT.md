@@ -3,6 +3,9 @@
 Program #84, depends on #85. Study, CANDIDATE: nothing here is canon or production. Numbers come from `results/flight.json`, written
 by `python3 lab/studies/flight-state/flight_state.py` (state hash `45b2d4dc777f3694`).
 
+**Historical ship (#248).** All numbers here belong to the 18,811 t ship of section 2. Today's ship leaves at 16,356 t (WSI-1.1 ledger) and flies its own
+scenario at the helm (#202).
+
 ## 1. Result
 
 One headless flight state carries G.U. WAYFARER 001 from a lunar-distance Earth parking orbit to a 20,000 km Mars orbit in 9 days on

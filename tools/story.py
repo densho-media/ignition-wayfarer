@@ -344,15 +344,13 @@ def lab_story(folder, flag='--json'):
 
 def ship_numbers(spec):
     import first_ignition
+    import habitat_ring
     import operating_point
     op = operating_point.report(spec)
     fi = first_ignition.result(spec)
-    h = spec['habitat']
-    omega = h['rpm'] * 2 * math.pi / 60
-    floor = h['floor_radius']['value']
     burn = op['operating_point']
     mission = op['mission']
-    return {'op': op, 'fi': fi, 'burn': burn, 'mission': mission, 'spin_g': omega ** 2 * floor / G0, 'floor_r': floor,
+    return {'op': op, 'fi': fi, 'burn': burn, 'mission': mission, 'spin_g': habitat_ring.floor_gravity_g(spec), 'floor_r': habitat_ring.floor(spec),
             'dv_m_s': burn['delta_v_m_s'], 've_m_s': burn['exhaust_velocity_m_s']}
 
 

@@ -6,6 +6,7 @@ extends Control
 signal skip_pressed
 
 const SWEEP_DEG := 240.0
+const SHOWN_RADIUS_STEP_M := 0.1
 const INK := Color(0.95, 0.96, 0.97)
 const TRACK := Color(1.0, 1.0, 1.0, 0.22)
 const LOAD := Color(1.0, 0.78, 0.25)
@@ -13,13 +14,16 @@ const BACK := Color(0.05, 0.06, 0.07, 0.62)
 
 var deck_g := 0.5
 var g := 0.0
+var radius_m := 0.0
 var hint := ""
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-func show_field(now_g: float, full_g: float, skip_hint: String) -> void:
-	g = now_g
+## Weight follows the radius, so the value shown is the field at the radius shown beside it, not a few centimetres off it.
+func show_field(now_g: float, full_g: float, from_axis_m: float, skip_hint: String) -> void:
+	radius_m = snappedf(from_axis_m, SHOWN_RADIUS_STEP_M)
+	g = now_g * radius_m / from_axis_m if from_axis_m > SHOWN_RADIUS_STEP_M else now_g
 	deck_g = maxf(full_g, 0.01)
 	hint = skip_hint
 	mouse_filter = Control.MOUSE_FILTER_STOP if hint != "" else Control.MOUSE_FILTER_IGNORE
@@ -44,7 +48,7 @@ func _draw() -> void:
 	var needle := Vector2.from_angle(from + sweep * part)
 	draw_line(c + needle * r * 0.62, c + needle * (r + 5.0), INK, 3.0, true)
 	_centred(font, "%.2f g" % g, c.y + 7.0, 20)
-	_centred(font, "spin gravity", c.y + r * 0.72 + 8.0, 12)
+	_centred(font, "%.1f m from axis" % radius_m, c.y + r * 0.72 + 8.0, 12)
 	if hint != "":
 		_centred(font, hint, size.y - 10.0, 13)
 

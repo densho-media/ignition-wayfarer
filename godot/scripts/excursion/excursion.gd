@@ -2503,7 +2503,7 @@ func _show_gravity_dial() -> void:
 	var under_the_buttons := ring_map.position + Vector2(ring_map.size.x - gravity_dial.size.x, ring_map.size.y + SET_VIEW_BUTTON_ROW_PX)
 	var fits_below := WfInput.compact() and _upright() or under_the_buttons.y + gravity_dial.size.y < get_viewport().get_visible_rect().size.y * 0.6
 	gravity_dial.position = under_the_buttons if fits_below else ring_map.position + Vector2(-gravity_dial.size.x - 10.0, GOAL_LINE_ROW_PX)
-	gravity_dial.show_field(actor.field_now.length() / 9.80665, _deck_load() / 9.80665,
+	gravity_dial.show_field(actor.field_now.length() / 9.80665, _deck_load() / 9.80665, Vector2(actor.global_position.y, actor.global_position.z).length(),
 		"%s skip the climb" % key("exc.jump") if can_skip_climb() else "")
 
 # ---- record ----------------------------------------------------------------------------------------------------------------------------------

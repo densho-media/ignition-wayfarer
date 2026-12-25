@@ -3,7 +3,6 @@ extends RefCounted
 ## Apparent weight in the spinning ring, tried out: a ball let go beside a "straight down" mark, a walk with and against the spin, and a
 ## climb past marks at a fraction of the deck's radius. The numbers are the rig's ring rate and floor radius, or read on the visitor's body.
 
-const STANDARD_GRAVITY := 9.80665
 const BALL_RADIUS_M := 0.045
 const TRAIL_EVERY_S := 0.05
 const BALL_LEAVES_THE_HAND_AFTER_S := 1.6
@@ -33,6 +32,7 @@ var complete := false
 var spin_rad_s := 0.0
 var floor_radius_m := 0.0
 var standing_g := 0.0
+var standing_at_m := 0.0                 # from the axis to the middle of the visitor's body
 var walked_g := {"with": 0.0, "against": 0.0}
 var climbed_g := {}
 var _t := 0.0
@@ -58,7 +58,7 @@ func _init(of: WfExcursion, by: WfDeckPerson, places: Dictionary) -> void:
 	props.visible = false
 
 func felt_g(radius_m: float, spinward_m_s := 0.0) -> float:
-	return pow(spin_rad_s * radius_m + spinward_m_s, 2.0) / radius_m / STANDARD_GRAVITY
+	return WfFrames.spin_gravity_g(host.dyn, 0, radius_m, spinward_m_s)
 
 func begin() -> void:
 	props.visible = true
@@ -120,6 +120,7 @@ func card() -> Dictionary:
 			var both: bool = walked_g["with"] > 0.0 and walked_g["against"] > 0.0
 			return {"words": "Now you. Walk along the ring, then turn and walk back. %s" % ("Against the spin you are lighter: you cancel some of the turning." if both else "Which way are you lighter?"),
 				"bars": [_bar("Standing", standing_g), _bar("With the spin", walked_g["with"]), _bar("Against it", walked_g["against"])],
+				"certainty": _where_it_is_read(),
 				"use": "Next: the ladder", "ops": "Enough for now"}
 		"climb":
 			return {"words": "Climb the ladder and pass the yellow rings. Your weight fades as you near the middle." if host.move != "WALK" else "Now up the ladder in the landing. Three yellow rings mark the way to the middle.",
@@ -132,8 +133,13 @@ func card() -> Dictionary:
 func _bar(name: String, g: float) -> Array:
 	return [name, g / 0.6, "%.2f g" % g if g > 0.0 else "try it", -1.0]
 
+func _where_it_is_read() -> String:
+	if standing_at_m <= 0.0:
+		return ""
+	return "Read at your middle, %.1f m from the axis. The deck under your feet, %d m out: %.2f g." % [standing_at_m, roundi(floor_radius_m), felt_g(floor_radius_m)]
+
 func _climb_bars() -> Array:
-	var bars := [_bar("Deck", standing_g)]
+	var bars := [_bar("Deck, %s" % _mark_name(floor_radius_m), felt_g(floor_radius_m))]
 	for m in tube_marks_m:
 		bars.append([_mark_name(m), float(climbed_g.get(m, 0.0)) / 0.6, "%.2f g" % climbed_g[m] if climbed_g.has(m) else "climb", -1.0])
 	return bars
@@ -296,6 +302,7 @@ func _read_the_walk(dt: float) -> void:
 	var radius := Vector2(body.global_position.y, body.global_position.z).length()
 	if body.linear_velocity.length() < 0.1:
 		standing_g = felt_g(radius)
+		standing_at_m = radius
 	for way in ["with", "against"]:
 		var walks := spinward > WALKING_M_S if way == "with" else spinward < -WALKING_M_S
 		_steady_s[way] = _steady_s[way] + dt if walks else 0.0
@@ -303,8 +310,6 @@ func _read_the_walk(dt: float) -> void:
 			walked_g[way] = felt_g(radius, spinward)
 
 func _start_climb() -> void:
-	if standing_g <= 0.0:
-		standing_g = felt_g(floor_radius_m - float(host.actor.profile["height_m"]) * 0.5)
 	beat = "climb"
 	plumb.visible = false
 	_clear_trail()
