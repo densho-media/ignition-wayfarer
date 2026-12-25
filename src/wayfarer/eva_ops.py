@@ -233,6 +233,30 @@ def ship(s):
                 route=route)
 
 
+def _through(keys, share):
+    """Catmull-Rom through the key rows at `share` (0..1 of the way along the rows)."""
+    at = share*(len(keys)-1); i = min(int(at), len(keys)-2); f = at-i
+    a, b, c, d = (keys[max(0, min(len(keys)-1, k))] for k in (i-1, i, i+1, i+2))
+    return [0.5*(2*q+(r-p)*f+(2*p-5*q+4*r-w)*f*f+(3*q-p-3*r+w)*f**3) for p, q, r, w in zip(a, b, c, d)]
+
+
+def passage(c, route, cabin_kpa, step_m=0.05):
+    """The way out through the EVA airlock: chamber, hatches and pressures, and its handrail as rows [u, radius, forward, lean], where u is
+    the outside rail's own x at the far end and falls by the rail's length on the way in."""
+    fine = [_through(c['rail'], k/2000) for k in range(2001)]; run = [0.0]
+    for a, b in zip(fine, fine[1:]):
+        run.append(run[-1]+math.hypot(b[0]-a[0], b[1]-a[1]))
+    joins_x = route['hatch'][0]+c['rail'][-1][1]; rows = math.ceil(run[-1]/step_m); rail = []
+    for k in range(rows+1):
+        i = min(range(len(run)), key=lambda j: abs(run[j]-run[-1]*k/rows)); r, forward, lean = fine[i]
+        rail.append([round(joins_x-run[-1]+run[i], 4), round(r, 4), round(forward, 4), round(math.radians(lean), 4)])
+    u_at = lambda r: min(rail, key=lambda q: abs(q[1]-r)+(9.0 if q[2] > 0.95 else 0.0))[0]
+    fitting = route['collider']['fitting']; keep = {k: v for k, v in c.items() if k not in ('rail', 'handholds_r_m')}
+    return dict(keep, status='PROTOTYPE training passage; SP-11 lock size, doors and cycle OPEN; FLIGHT_EVA stays HOLD', cabin_kpa=cabin_kpa,
+                x=fitting['x'], theta_deg=fitting['theta_deg'], shell_radius_m=fitting['radius_m'], shell_r_m=[fitting['r_inner'], fitting['r_outer']],
+                rail=[' '.join(f'{v:g}' for v in q) for q in rail], joins_u=rail[-1][0], suit_up_u=u_at(c['suit_up_r_m']), handholds_u=[u_at(r) for r in c['handholds_r_m']])
+
+
 def hazards(rig, sh, route, s):
     """Keep-out volumes (Godot axes): from the rig proxies and anchors and the route's ring sweep. Warning-and-recovery only."""
     A = {a['name']: a for a in rig['anchors']}; out = []
@@ -287,6 +311,7 @@ def build(root=ROOT, layout_path=LAYOUT):
     ops = tomllib.loads((root/'data/eva_ops.toml').read_text()); rig = json.loads((root/'data/simulations/wf_sim_rig.json').read_text())
     suit, drone, dock = bodies(layout); b = ev.budget(); sh = ship(s); alloc = tables(suit, drone, dock)
     net, space = eva_tour.network(s, ops['tour'], ops['exit']['hold_from_hatch_m'])
+    cabin_kpa = tomllib.loads((root/'data/eva_suit.toml').read_text())['telemetry']['cabin_pressure_kpa']['value']
     modes = {}
     for k, m in ops['modes'].items():
         a_g = m['accel_g'] if 'accel_g' in m else rig['dynamics']['modes'][m['rig_mode']]['demo_ship_accel_g']
@@ -299,7 +324,8 @@ def build(root=ROOT, layout_path=LAYOUT):
                          usable_fraction=ev.P['usable_fraction'], n2_density_kg_m3=b['n2_density_kg_m3']),
                 suit=suit, drone=drone, dock=dock, allocation=alloc, cartridge=cartridge(ops['cartridge']), station=ops['station'], modes=modes,
                 rules=ops['rules'], assist=ops['assist'], mag_boots=mag_boots(ops['mag_boots'], sh['route'], s, root),
-                backpack=backpack(ops['backpack'], suit), tour=tour(s, ops['tour'], net),
+                backpack=backpack(ops['backpack'], suit),
+                passage=passage(ops['passage'], sh['route'], cabin_kpa), tour=tour(s, ops['tour'], net),
                 exit={k: anchor_at(sh['route'], ops['exit'][f'{k}_from_hatch_m']) for k in ('hold', 'first_goal')},
                 first_flight=dict(surface_goal=anchor_at(sh['route'], ops['first_flight']['surface_goal_from_hatch_m'])), work_site=work_site(s, ops['work_site']),
                 brow_inspection=brow_inspection(s, space, ops['brow_inspection'], ops['first_flight']['surface_goal_from_hatch_m']), engines=engines(s), tank_names=tank_names(s),

@@ -152,7 +152,23 @@ drone's thruster layout, so rerun `eva_ops.py` after either changes.
 
 **Hand over hand** (`eva_rail_grip.gd`). Held on the rail, the stick or Along the rail swings the body prone and moves it along the rail.
 The physics body takes that pose, so the docked drone and its docking approach follow. Letting go swings it upright first. A strut of the
-forward frame crosses the rail near x 108 m and stops the hands there.
+forward frame crosses the rail near x 108 m and stops the hands there; the way back stays free. The speed shown on the rail is the hands'.
+
+**Through the airlock (#243).** In the walk, Use at the forward end of the trunk opens the inner hatch and Use in the chamber puts the suit
+on; the spacewalk then starts inside (`airlock/airlock_passage.gd`, start kind `AIRLOCK`), clipped on, with the drone in its socket at the
+station. One button at a time leads on: Depressurise, Open hatch, Along the rail. One handrail runs from the chamber over the hatch rim into
+the rail outside (package `passage`, `airlock/hand_path.gd`), so the hands never let go. At the station X takes the drone and stows it again;
+the hatch is too narrow with it on the back. Back inside, Shut hatch also lets the air in, and Suit off leads into the trunk.
+
+- `airlock/airlock_cycle.gd` holds the interlocks: never both hatches open, the outer one only in vacuum, the inner one only at cabin
+  pressure. Every step can be cancelled. A tow or a coming burn holds the suit-up, the depressurising and the outer hatch, never the way in.
+- A checkpoint is set at cabin pressure and in vacuum. A reload in the same tab goes on at the same place on the rail, with the same pressure.
+- Motion cues: hands on the rail, wall tags that stream while air moves and hang still in vacuum (calm with reduced motion), a gauge, the rim
+  light of each hatch and a line of text for every state.
+- The direct starts (Explore Exterior, the walkway, the hatch, F9) are unchanged and keep the solid fitting.
+- All of it is PROTOTYPE and SIMULATION_ONLY. The 12 s cycle is a training pace. The SP-11 lock's size, doors and cycle stay OPEN, and the
+  chamber is drawn by the runtime, not built in the vehicle.
+- Check: `scenes/excursion.tscn -- --check-airlock --tour` (`check_airlock.gd`, `WF_GODOT_AIRLOCK`).
 
 ## Experience
 
