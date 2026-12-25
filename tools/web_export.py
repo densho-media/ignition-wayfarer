@@ -492,7 +492,7 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
         'files': files,
         'site_bytes': sum(f['bytes'] for f in files.values()),
     }
-    (site / 'release.json').write_text(json.dumps(release, indent=1) + '\n')
+    (site / 'release.json').write_text(json.dumps(release, separators=(',', ':')) + '\n')
     return release
 
 

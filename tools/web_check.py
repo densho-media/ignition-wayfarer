@@ -2126,7 +2126,7 @@ def record_release(site, release, results, metrics, version):
             'result': 'PASS' if all(r['ok'] for r in equivalence) else 'FAIL',
             'note': f"browser vs native on the same package: the walk check at a fixed 60 fps, {(eq.get('web') or {}).get('physics_frames', '-')} "
                     f"physics frames in the browser vs {(eq.get('native') or {}).get('physics_frames', '-')} natively, same result and milestones"}
-    (site / 'release.json').write_text(json.dumps(release, indent=1) + '\n')
+    (site / 'release.json').write_text(json.dumps(release, separators=(',', ':')) + '\n')
 
 
 def merge(site, part_dirs, out, record=False):

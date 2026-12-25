@@ -22,7 +22,8 @@ func _process(_dt: float) -> void:
 func _draw() -> void:
 	if host == null or host.tour == null or not host.tour.guide_on or camera == null:
 		return
-	var w: Dictionary = host.tour.waypoint()
+	var mentor = host.get("mentor")
+	var w: Dictionary = mentor.pointer() if mentor != null and mentor.has_the_word() else host.tour.waypoint()
 	if w.is_empty():
 		return
 	var target: Vector3 = host.tour.waypoint_world(w)

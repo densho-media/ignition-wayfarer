@@ -1,0 +1,263 @@
+class_name WfLifeLesson
+extends RefCounted
+## Breathing and keeping cool on ring A, tried out on a training copy of the ring services (WfRingServices, the model the watch trainings
+## run on): the visitor stops the CO2 unit and the cabin's cooling at their own levers, sees how long the air lasts, and starts them again.
+## The walk's real equipment is never touched.
+
+const PEOPLE := {"A": 6, "B": 0}
+const HOUR_S := 3600.0
+const MINUTE_S := 60.0
+const AIR_RATE := HOUR_S                # ship seconds per second while the air changes
+const HEAT_RATE := 2.0 * MINUTE_S
+const COOLING_RATE := 10.0 * MINUTE_S
+const LONGEST_STEP_S := 120.0
+const SETTLE_STEPS := 24
+const SETTLE_STEP_S := 600.0
+const LEVER_REACH_M := 1.1
+const LEVER_THROW_DEG := 55.0
+const AIR_CLEAR_SHARE := 1.25           # shown as recovered this near to where the unit holds it
+const COOL_AGAIN_K := 1.0
+const CELSIUS_K := 273.15
+const LEVER_COLOR := Color(1.0, 0.72, 0.16)
+
+var host: WfExcursion
+var engineer: WfDeckEngineer
+var model: WfRingServices = null
+var state := {}
+var places := {}
+var levers := {}                        # name -> {node, handle, at}
+var beat := ""
+var complete := false
+var clock_s := 0.0
+var limit_after_s := 0.0
+var steady_x := 0.0
+var steady_k := 0.0
+var leaves_w := {}
+
+func _init(of: WfExcursion, by: WfDeckEngineer, doc: Dictionary) -> void:
+	host = of
+	engineer = by
+	places = doc
+	for name in doc["levers"]:
+		levers[name] = _lever(doc["levers"][name], {"air": "CO₂", "cooling": "COOLING"}[name])
+
+func begin() -> void:
+	_load()
+	beat = "air"
+
+func resume() -> void:
+	_load()
+	if beat == "":
+		beat = "air"
+
+func pause() -> void:
+	engineer.figure.release("r")
+	if beat == "outside":
+		beat = "chain"
+
+func _load() -> void:
+	if model != null:
+		return
+	model = WfRingServices.load_package()
+	state = model.start(PEOPLE)
+	for i in SETTLE_STEPS:
+		model.step(state, SETTLE_STEP_S)
+	steady_x = co2_share()
+	steady_k = warmth_k()
+	var coil := model.coil_now(state, "A")
+	leaves_w = {"crew": float(model.p["q_sens"]) * float(PEOPLE["A"]), "machines": 0.0, "pump": float(coil["W_hp"])}
+	leaves_w["machines"] = float(coil["Q_s"]) - leaves_w["crew"]
+
+func co2_share() -> float:
+	return model.x_co2(state["ring"]["A"]["T"], state["ring"]["A"]["m_c"])
+
+func warmth_k() -> float:
+	return state["ring"]["A"]["T"]
+
+# What to do -------------------------------------------------------------------------------------------------------------------------------
+
+## The lever the visitor's hand has to be at for the next step, "" when none.
+func lever_wanted() -> String:
+	if beat in ["air", "air_off", "air_limit"]:
+		return "air"
+	return "cooling" if beat in ["heat", "heat_off", "heat_limit"] else ""
+
+func at_lever() -> bool:
+	var name := lever_wanted()
+	return name != "" and host.move == "WALK" and engineer.between_m(host.actor.global_position, levers[name]["at"]) < LEVER_REACH_M
+
+func use() -> void:
+	match beat:
+		"air":
+			_throw("air", false)
+			beat = "air_off"
+		"air_off", "air_limit":
+			_throw("air", true)
+			beat = "air_back"
+		"air_clear":
+			beat = "heat"
+			_warm_the_hand()
+		"heat":
+			engineer.figure.release("r")
+			_throw("cooling", false)
+			beat = "heat_off"
+		"heat_off", "heat_limit":
+			_throw("cooling", true)
+			beat = "heat_back"
+		"heat_cool": beat = "chain"
+		"chain": beat = "outside"
+		"outside":
+			beat = "chain"
+			complete = true
+
+func ops() -> void:
+	match beat:
+		"air", "air_back", "air_clear":
+			_throw("air", true)
+			beat = "heat"
+			_warm_the_hand()
+		"heat", "heat_back", "chain":
+			complete = true
+
+func _throw(name: String, on: bool) -> void:
+	model.set_on(state, "A", {"air": "CO2", "cooling": "CHX"}[name], on)
+	clock_s = 0.0
+	_pose_lever(name, on)
+
+func remote_camera() -> Dictionary:
+	return places["outside_view"] if beat == "outside" else {}
+
+func card() -> Dictionary:
+	match beat:
+		"air":
+			return {"words": "We breathe out CO₂, and this unit takes it away. How long would the air last without it? Try it: this lever only stops a training copy.",
+				"use": "Stop the unit" if at_lever() else "", "ops": "Skip to heat", "bars": [_co2_bar()]}
+		"air_off":
+			return {"words": "Nobody would notice at first. The ring holds a lot of air, so CO₂ climbs slowly.", "bars": [_co2_bar()], "certainty": _clock("after the stop", HOUR_S, "h", AIR_RATE)}
+		"air_limit":
+			return {"words": "%d hours to the limit. That is time to repair it, not time to forget it. Start the unit again." % roundi(limit_after_s / HOUR_S), "bars": [_co2_bar()],
+				"use": "Start the unit" if at_lever() else ""}
+		"air_back":
+			return {"words": "It takes the CO₂ out faster than we breathe it out.", "bars": [_co2_bar()], "certainty": _clock("after the start", HOUR_S, "h", AIR_RATE), "ops": "Skip to heat"}
+		"air_clear":
+			return {"words": "Clean again, %d hours later. Air is slow. Heat is not: shall we try?" % roundi(clock_s / HOUR_S), "bars": [_co2_bar()], "use": "Now the heat", "ops": "Skip to heat",
+				"certainty": "Model: the ring's air as one well mixed room, with this ship's design values."}
+		"heat":
+			return {"words": "Feel how warm these lamps are. All the power we use here ends as heat. Now stop the cabin's cooling.",
+				"use": "Stop the cooling" if at_lever() else "", "ops": "Enough for now", "bars": [_warmth_bar()]}
+		"heat_off":
+			return {"words": "Out here nothing cools us by itself. There is no air outside to carry the heat away.", "bars": [_warmth_bar()], "certainty": _clock("after the stop", MINUTE_S, "min", HEAT_RATE)}
+		"heat_limit":
+			return {"words": "%d minutes to the limit. The air gave us hours." % roundi(limit_after_s / MINUTE_S), "bars": [_warmth_bar()],
+				"use": "Start the cooling" if at_lever() else ""}
+		"heat_back":
+			return {"words": "Cold water takes the heat out of the air again. It is slow work: we keep making new heat all the while.", "bars": [_warmth_bar()], "certainty": _clock("after the start", MINUTE_S, "min", COOLING_RATE), "ops": "Enough for now"}
+		"heat_cool":
+			return {"words": "Comfortable again, after %.1f hours. But the heat is still aboard, in the water. Where does it go?" % (clock_s / HOUR_S), "bars": [_warmth_bar()], "use": "Follow the heat"}
+		"chain":
+			return {"words": "A heat pump warms a second loop to %d °C. That loop runs through surfaces on the ring, and they glow it away as light you cannot see." % roundi(float(model.p["T_rad"]) - CELSIUS_K),
+				"bars": _heat_bars(), "use": "See it outside", "ops": "Enough for now"}
+		"outside":
+			return {"words": "This is our ring. In space heat leaves only as light. The three long blades do the same for the engine, much hotter.",
+				"use": "Back inside", "certainty": "Physics: heat radiation. Open: how large the ring's own surfaces must be."}
+	return {}
+
+func _clock(since: String, unit_s: float, unit: String, rate: float) -> String:
+	return "%.1f %s %s, shown %d times faster" % [clock_s / unit_s, unit, since, roundi(rate)]
+
+func _co2_bar() -> Array:
+	var limit := float(model.p["co2_max"])
+	return ["CO₂", co2_share() / (limit * 1.2), "%.2f %%" % (co2_share() * 100.0), 1.0 / 1.2]
+
+func _warmth_bar() -> Array:
+	var from := CELSIUS_K + 20.0
+	var top := float(model.p["T_max"]) + 1.0
+	return ["Cabin", (warmth_k() - from) / (top - from), "%.1f °C" % (warmth_k() - CELSIUS_K), (float(model.p["T_max"]) - from) / (top - from)]
+
+func _heat_bars() -> Array:
+	var total: float = leaves_w["crew"] + leaves_w["machines"] + leaves_w["pump"]
+	return [["Six people", leaves_w["crew"] / total, "%.1f kW" % (leaves_w["crew"] / 1000.0), -1.0],
+		["Lamps, machines", leaves_w["machines"] / total, "%.1f kW" % (leaves_w["machines"] / 1000.0), -1.0],
+		["Heat pump", leaves_w["pump"] / total, "%.1f kW" % (leaves_w["pump"] / 1000.0), -1.0],
+		["Must leave", 1.0, "%.1f kW" % (total / 1000.0), -1.0]]
+
+# The training copy runs -------------------------------------------------------------------------------------------------------------------
+
+func step(dt: float) -> void:
+	match beat:
+		"air_off":
+			_run(dt * AIR_RATE)
+			if co2_share() >= float(model.p["co2_max"]):
+				limit_after_s = clock_s
+				beat = "air_limit"
+		"air_back":
+			_run(dt * AIR_RATE)
+			if co2_share() <= steady_x * AIR_CLEAR_SHARE:
+				beat = "air_clear"
+		"heat_off":
+			_run(dt * HEAT_RATE)
+			if warmth_k() >= float(model.p["T_max"]):
+				limit_after_s = clock_s
+				beat = "heat_limit"
+		"heat_back":
+			_run(dt * COOLING_RATE)
+			if warmth_k() <= steady_k + COOL_AGAIN_K:
+				beat = "heat_cool"
+
+func _run(ship_s: float) -> void:
+	clock_s += ship_s
+	while ship_s > 1e-6:
+		var part := minf(ship_s, LONGEST_STEP_S)
+		model.step(state, part)
+		ship_s -= part
+
+# Hands and levers -------------------------------------------------------------------------------------------------------------------------
+
+## The engineer's open hand under a grow light.
+func _warm_the_hand() -> void:
+	var lamp := WfLine.g(places["warm_hand_m"])
+	engineer.figure.reach("r", func() -> Transform3D:
+		var up := engineer.up_at(lamp)
+		var away := lamp - engineer.here()
+		away = (away - up * away.dot(up)).normalized()
+		return Transform3D(engineer.pivot.global_basis * Basis(away.cross(up), away, up), engineer.in_world(lamp)), WfCrewMotion.Kind.PALM)
+
+func _lever(place: Dictionary, name: String) -> Dictionary:
+	var at := WfLine.g(place["at_m"])
+	var out := WfLine.g(place["out"])
+	var up := engineer.up_at(at)
+	out = (out - up * out.dot(up)).normalized()
+	var root := Node3D.new()
+	root.transform = Transform3D(Basis(up.cross(out), up, out), at - engineer.rest)
+	var plate := _box(Vector3(0.10, 0.20, 0.012), Color(0.10, 0.12, 0.15))
+	root.add_child(plate)
+	var handle := Node3D.new()
+	handle.position.z = 0.02
+	var bar := _box(Vector3(0.022, 0.13, 0.022), LEVER_COLOR)
+	bar.position = Vector3(0.0, 0.055, 0.03)
+	handle.add_child(bar)
+	root.add_child(handle)
+	var sign := Label3D.new()
+	sign.text = name
+	sign.font_size = 40
+	sign.pixel_size = 0.0011
+	sign.outline_size = 8
+	sign.position = Vector3(0.0, 0.16, 0.01)
+	root.add_child(sign)
+	engineer.pivot.add_child(root)
+	return {"node": root, "handle": handle, "at": at}
+
+func _pose_lever(name: String, on: bool) -> void:
+	var turn := engineer.create_tween()
+	turn.tween_property(levers[name]["handle"], "rotation:z", 0.0 if on else deg_to_rad(-LEVER_THROW_DEG * 2.0), 0.25)
+
+static func _box(size: Vector3, color: Color) -> MeshInstance3D:
+	var box := MeshInstance3D.new()
+	var shape := BoxMesh.new()
+	shape.size = size
+	box.mesh = shape
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = color
+	paint.roughness = 0.6
+	box.material_override = paint
+	return box
