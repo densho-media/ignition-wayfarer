@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { applyHeroLook, HERO_SKY } from '../viewer/hero-look.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
 import { patchShield } from '../viewer/shield.js';
+import { createViewControls, showHelp } from '../viewer/view-controls.js';
 import { batchStaticMeshes } from './batch.js';
 
 const OPENING_DIRECTION = new THREE.Vector3(0.95, 0.2, 0.5).normalize();
@@ -12,8 +13,6 @@ const PORTRAIT_AZIMUTHS_RAD = [20, 25, 30, 35, 40, 45, 50].map(THREE.MathUtils.d
 const BATCH_CELL_M = 40;
 const FRAME_MARGIN = 1.08;
 const ACTIVE_AFTER_CHANGE_MS = 1500;
-const KEY_TURN_RAD = THREE.MathUtils.degToRad(6);
-const KEY_ZOOM_FACTOR = 1.15;
 const MAX_PIXEL_RATIO = 2;
 const STILL_POSE_FRACTION = 1e-6;
 const MIN_DISTANCE_OF_RADIUS = 0.03;
@@ -78,7 +77,6 @@ if (renderer) {
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.12;
-  controls.enablePan = false;
   controls.zoomToCursor = true;
 
   let shipBox = null;
@@ -157,10 +155,16 @@ if (renderer) {
     wake();
   }
 
+  function flyToShip() {
+    const centre = shipBox.getCenter(new THREE.Vector3());
+    const { direction, distance } = closestFraming(centre);
+    moveCamera(centre.clone().addScaledVector(direction, distance), centre);
+  }
+
   function frameShip() {
     const centre = shipBox.getCenter(new THREE.Vector3());
     const { direction, distance } = closestFraming(centre);
-    controls.minDistance = shipRadiusM * MIN_DISTANCE_OF_RADIUS;
+    view.setNearest(shipRadiusM * MIN_DISTANCE_OF_RADIUS);
     controls.maxDistance = distance * 3;
     camera.near = Math.max(0.05, controls.minDistance / 20);
     camera.far = distance * 3 + shipRadiusM * 4;
@@ -188,48 +192,32 @@ if (renderer) {
     for (const link of fullViewerLinks) link.href = `../viewer/#${viewerPose()}`;
   }
 
-  function orbitBy(azimuthRad, polarRad) {
-    const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
-    spherical.theta += azimuthRad;
-    spherical.phi = THREE.MathUtils.clamp(spherical.phi + polarRad, 0.01, Math.PI - 0.01);
-    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(spherical));
-    updateWithoutDamping();
+  function letGo() {
+    if (!sheet.hidden) closeSheet();
   }
 
-  function zoomBy(factor) {
-    const offset = camera.position.clone().sub(controls.target);
-    offset.setLength(THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance));
-    camera.position.copy(controls.target).add(offset);
-    updateWithoutDamping();
+  function goToSpot(ray) {
+    const spot = surfaceAlong(ray);
+    if (!spot) return;
+    const distance = Math.max(controls.minDistance, ray.origin.distanceTo(spot) / 2);
+    moveCamera(spot.clone().addScaledVector(ray.direction, -distance), spot);
   }
 
-  const KEY_ACTIONS = {
-    ArrowLeft: () => orbitBy(-KEY_TURN_RAD, 0),
-    ArrowRight: () => orbitBy(KEY_TURN_RAD, 0),
-    ArrowUp: () => orbitBy(0, -KEY_TURN_RAD),
-    ArrowDown: () => orbitBy(0, KEY_TURN_RAD),
-    '+': () => zoomBy(1 / KEY_ZOOM_FACTOR),
-    '=': () => zoomBy(1 / KEY_ZOOM_FACTOR),
-    '-': () => zoomBy(KEY_ZOOM_FACTOR),
-    Home: frameShip,
-  };
+  const view = createViewControls({
+    THREE, camera, controls, canvas, bounds: () => shipBox, whole: () => { frameShip(); wake(); }, letGo, goTo: goToSpot, changed: wake,
+  });
+  document.querySelector('.explore-tools').append(view.modeButtons());
+  showHelp(hint, { pick: true });
 
   function hideHint() {
     hint.hidden = true;
   }
 
-  canvas.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !sheet.hidden) { event.preventDefault(); closeSheet(); return; }
-    const action = shipBox && KEY_ACTIONS[event.key];
-    if (!action || event.altKey || event.ctrlKey || event.metaKey) return;
-    event.preventDefault();
-    hideHint();
-    action();
-    wake();
-  });
+  canvas.addEventListener('keydown', hideHint);
   canvas.addEventListener('pointerdown', hideHint);
   canvas.addEventListener('wheel', hideHint, { passive: true });
   controls.addEventListener('change', wake);
+  controls.addEventListener('start', () => { flight = null; });
   for (const link of fullViewerLinks) {
     for (const type of ['pointerdown', 'focus', 'click']) link.addEventListener(type, () => { if (shipBox) carryPoseToFullViewer(); });
   }
@@ -315,28 +303,51 @@ if (renderer) {
     return pickMaterials.get(code);
   }
 
-  function partAt(clientX, clientY) {
-    const rect = canvas.getBoundingClientRect();
-    const view = camera.view?.enabled ? { ...camera.view } : null;
-    camera.setViewOffset(rect.width, rect.height, (view?.offsetX ?? 0) + clientX - rect.left, (view?.offsetY ?? 0) + clientY - rect.top, 1, 1);
+  // Draws one pixel of the ship with other materials: the merged meshes keep no triangles in memory a ray could meet.
+  function pixelOf(eye, materialOf, clearColour) {
     const drawn = pickables.map((mesh) => mesh.material);
-    pickables.forEach((mesh) => { mesh.material = pickMaterial(mesh.userData.part); });
+    pickables.forEach((mesh) => { mesh.material = materialOf(mesh); });
     const background = scene.background;
     const sky = scene.getObjectByName(HERO_SKY);
     scene.background = null;
     if (sky) sky.visible = false;
     renderer.setRenderTarget(pickTarget);
-    renderer.setClearColor(0x000000, 1);
+    renderer.setClearColor(clearColour, 1);
     renderer.clear();
-    renderer.render(scene, camera);
+    renderer.render(scene, eye);
     renderer.readRenderTargetPixels(pickTarget, 0, 0, 1, 1, pickPixel);
     renderer.setRenderTarget(null);
+    renderer.setClearColor(0x000000, 1);
     scene.background = background;
     if (sky) sky.visible = true;
     pickables.forEach((mesh, i) => { mesh.material = drawn[i]; });
-    if (view) camera.setViewOffset(view.fullWidth, view.fullHeight, view.offsetX, view.offsetY, view.width, view.height);
+    return pickPixel;
+  }
+
+  function partAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const shown = camera.view?.enabled ? { ...camera.view } : null;
+    camera.setViewOffset(rect.width, rect.height, (shown?.offsetX ?? 0) + clientX - rect.left, (shown?.offsetY ?? 0) + clientY - rect.top, 1, 1);
+    const [code] = pixelOf(camera, (mesh) => pickMaterial(mesh.userData.part), 0x000000);
+    if (shown) camera.setViewOffset(shown.fullWidth, shown.fullHeight, shown.offsetX, shown.offsetY, shown.width, shown.height);
     else camera.clearViewOffset();
-    return parts.parts[pickPixel[0] - 1]?.id ?? null;
+    return parts.parts[code - 1]?.id ?? null;
+  }
+
+  const depthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
+  function surfaceAlong(ray) {
+    const entry = shipBox.containsPoint(ray.origin) ? ray.origin : ray.intersectBox(shipBox, new THREE.Vector3());
+    if (!entry) return null;
+    const near = Math.max(camera.near, 0.9 * ray.origin.distanceTo(entry)), far = near + 3 * shipRadiusM;
+    const probe = new THREE.PerspectiveCamera(0.05, 1, near, far);
+    probe.position.copy(ray.origin);
+    probe.lookAt(ray.origin.clone().add(ray.direction));
+    probe.updateMatrixWorld();
+    const packed = pixelOf(probe, () => depthMaterial, 0xffffff);
+    const depth = packed[0] / 256 + packed[1] / 256 ** 2 + packed[2] / 256 ** 3 + packed[3] / 255 / 256 ** 3;
+    if (depth >= 1 - 1e-7) return null;
+    const alongM = (near * far) / (far - depth * (far - near));
+    return ray.origin.clone().addScaledVector(ray.direction, alongM);
   }
 
   function sheetDocked() {
@@ -490,9 +501,11 @@ if (renderer) {
     sheet.hidden = true;
     stage.classList.remove('sheet-open');
     partsButton.setAttribute('aria-expanded', 'false');
+    const hadPart = explore.selected;
     explore.selected = null;
     setHighlight(null);
     applySheetOffset();
+    if (hadPart) flyToShip();
     explore.sheet = null;
     const back = opener?.isConnected && !sheet.contains(opener) ? opener : canvas;
     opener = null;
@@ -538,7 +551,7 @@ if (renderer) {
   canvas.addEventListener('click', () => {
     const at = tapAt;
     tapAt = null;
-    if (!at || !parts || !explore.model) return;
+    if (!at || !parts || !explore.model || view.wasDoubleTap()) return;
     const id = partAt(...at);
     if (id) selectPart(id, { from: canvas });
     else if (!sheet.hidden) closeSheet();

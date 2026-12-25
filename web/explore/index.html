@@ -19,19 +19,20 @@
 <h1 class="sr-only">First look: G.U. WAYFARER 001 in 3D</h1>
 <div class="explore-stage" id="stage">
   <div class="explore-still"><!--wos:thumb first-look small--></div>
-  <canvas id="view" tabindex="0" role="img" aria-label="The ship in 3D. Drag or use the arrow keys to turn it; pinch, scroll or plus and minus to zoom; Home resets the view; tap a part, or open Parts, to learn what it does." aria-describedby="hint"></canvas>
+  <canvas id="view" tabindex="0" role="img" aria-label="The ship in 3D. Drag or use the arrow keys to turn it, Shift with an arrow key to move it; pinch, scroll or plus and minus to zoom; Home shows the whole ship; tap a part, or open Parts, to learn what it does." aria-describedby="hint"></canvas>
   <p id="model" class="explore-model" hidden></p>
   <div class="explore-tools" aria-label="View tools" role="toolbar">
     <button type="button" class="explore-tool" id="parts-open" aria-controls="sheet" aria-expanded="false">Parts</button>
     <button type="button" class="explore-tool" id="reset-view" title="Reset the view (Home)">Reset</button>
   </div>
   <p id="status" class="explore-status" role="status">Loading the ship…</p>
-  <p id="hint" class="explore-hint" hidden><span class="fine">Drag or arrow keys to turn · scroll or + − to zoom · click a part</span><span class="coarse">Drag to turn · pinch to zoom · tap a part</span></p>
+  <p id="hint" class="explore-hint" hidden></p>
   <nav class="explore-go" aria-label="Explore the ship">
     <a id="go-ship" href="#" aria-current="page">First look</a>
     <a id="go-full" href="../viewer/" title="Ship 3D with every engineering tool, at this view">Ship 3D</a>
     <a id="go-walk" href="../interior/" aria-describedby="cost">Inside</a>
     <a id="go-outside" href="../exterior/" aria-describedby="cost">Outside</a>
+    <a id="go-sets" href="../sets/">Sets</a>
   </nav>
   <section class="explore-sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-title" data-size="half" hidden>
     <button type="button" class="explore-grip" id="sheet-grip" aria-label="Sheet size: half. Press to change"></button>
