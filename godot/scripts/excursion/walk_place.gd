@@ -17,6 +17,8 @@ static func of(host: WfExcursion) -> Dictionary:
 		return {"on": host.line.zone}
 	if host.line.id == WfHelmVisit.LINE_ID:
 		return {"on": "HELM"} if host.helm_visit.inside() else {"on": "RAIL", "s": float(host.lines["BOARD"].marks[WfHelmVisit.LINE_ID])}
+	if host.line.id == WfAirlockVisit.LINE_ID:
+		return {"on": WfAirlockVisit.LINE_ID} if host.airlock_visit.inside() else {"on": "RAIL", "s": float(host.lines["BOARD"].marks[WfAirlockVisit.LINE_ID])}
 	return {"on": "RAIL", "s": host.ls} if host.where() == "trunk" else {}
 
 static func _on_deck(zone: String, at: Vector3, heading: Vector3) -> Dictionary:

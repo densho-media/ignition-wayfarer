@@ -23,7 +23,10 @@ var _head_along_the_rail := Vector3(0, 0.3, 0.6)
 var _x := 0.0
 var _from := Transform3D()
 var _gripping := false
+var _blocked_toward := 0.0
+var hand_speed_m_s := 0.0
 var _then := Callable()
+var _path: WfHandPath = null         # the way through the airlock, where the visitor came through it
 
 func _init(o) -> void:
 	ops = o
@@ -60,8 +63,36 @@ func can_take() -> bool:
 	return ops.suit.held and (on() or _anchor_of(ops.hold_id) != {})
 
 func basis() -> Basis:
+	if _on_the_path(_x):
+		return _path.basis(_x)
+	return _basis_outside()
+
+func _basis_outside() -> Basis:
 	var up: Vector3 = ops.world.rail_up
 	return Basis(up.cross(Vector3.RIGHT), up, Vector3.RIGHT)
+
+func place() -> float:
+	return _x
+
+func follow(path: WfHandPath) -> void:
+	_path = path
+
+func _on_the_path(x: float) -> bool:
+	return _path != null and _path.leads(x)
+
+static func place_of(hold: Dictionary) -> float:
+	return float(hold.get("u", (hold["p"] as Vector3).x))
+
+## Where a hand of the rail clip, which knows only a straight rail, grips this one.
+func bend(hand: Transform3D) -> Transform3D:
+	var straight := Transform3D(basis(), rail_point())
+	var local := straight.affine_inverse() * hand
+	var there := _x + local.origin.z
+	var on_the_bend := Transform3D(_path.basis(there), _point(there)) if _on_the_path(there) else Transform3D(_basis_outside(), _point(there))
+	return on_the_bend * Transform3D(local.basis, Vector3(local.origin.x, local.origin.y, 0.0))
+
+func bends_here() -> bool:
+	return _path != null and _x < _path.joins_u + 1.0
 
 func eye_point(standing: Vector3) -> Vector3:
 	var lying := Transform3D(basis(), rail_point()) * (_head_along_the_rail + Vector3.BACK * EYE_AHEAD_OF_HEAD_M)
@@ -71,6 +102,8 @@ func rail_point() -> Vector3:
 	return _point(_x)
 
 func _point(x: float) -> Vector3:
+	if _on_the_path(x):
+		return _path.point(x)
 	return Vector3(x, 0, 0) + ops.world.rail_up * float(ops.pkg["ship"]["route"]["rail_radius_m"])
 
 func upright_frame() -> Transform3D:
@@ -80,7 +113,7 @@ func _along_frame() -> Transform3D:
 	return Transform3D(basis(), rail_point()) * clip_to_body.affine_inverse()
 
 func _anchor_of(id: String) -> Dictionary:
-	return ops.world.hold_by_id(id) if id.begins_with("ANC_") else {}
+	return ops.world.hold_by_id(id) if id.begins_with("ANC_") or id in WfAirlockPassage.HOLDS else {}
 
 func take() -> bool:
 	if _gripping:
@@ -88,7 +121,7 @@ func take() -> bool:
 	var anchor := _anchor_of(ops.hold_id)
 	if not ops.suit.held or anchor.is_empty():
 		return false
-	_x = (anchor["p"] as Vector3).x
+	_x = place_of(anchor)
 	_from = ops.suit_frame()
 	_gripping = true
 	_then = Callable()
@@ -99,6 +132,13 @@ func settle_at_the_anchor() -> void:
 	if take():
 		swing = 1.0
 		ops.place_suit(_along_frame())
+
+func settle_at(x: float) -> void:
+	if take():
+		swing = 1.0
+		_x = x
+		ops.place_suit(_along_frame())
+		ops.suit.hold_anchor = rail_point()
 
 func go_to(x: float) -> void:
 	if take():
@@ -116,6 +156,8 @@ func let_go(then: Callable) -> void:
 	_then = then
 
 func drop() -> void:
+	_blocked_toward = 0.0
+	hand_speed_m_s = 0.0
 	_gripping = false
 	swing = 0.0
 	goal_x = null
@@ -144,36 +186,55 @@ func step(stick: float, dt: float) -> void:
 	ops.suit.carried_to = frame * Transform3D(Basis.IDENTITY, ops.body_offset())
 
 func _move(stick: float, dt: float) -> void:
+	hand_speed_m_s = 0.0
 	if absf(stick) > STICK_MOVES:
 		goal_x = null
 	elif goal_x != null:
 		stick = signf(goal_x - _x)
 	if absf(stick) <= STICK_MOVES:
 		return
-	if ops.suit.carried_to != null and ops.suit.global_position.distance_to((ops.suit.carried_to as Transform3D).origin) > SLACK_M:
+	if _something_in_the_way(signf(stick)):
 		goal_x = null
-		ops.say("Something stands in your way here. Let go (%s) and fly round it." % ops.key("evaops.grab"), false)
+		ops.say("Something stands in your way here. Move back along the rail, or let go (%s) and fly round it." % ops.key("evaops.grab"), false)
 		return
 	var run := _run()
+	if _path != null and goal_x == null:
+		ops.airlock.at_the_end_of(run, stick)
 	var step_m := float(ops.pkg["rules"]["rail_pace_m_s"]) * dt * (1.0 if goal_x != null else clampf(absf(stick), 0.0, 1.0))
 	var was := _x
 	_x = move_toward(_x, goal_x if goal_x != null else (run[1] if stick > 0.0 else run[0]), step_m)
 	moving = int(signf(_x - was))
+	hand_speed_m_s = absf(_x - was) / dt
 	_tell_the_anchor()
 	if goal_x != null and absf(goal_x - _x) < AT_GOAL_M:
 		goal_x = null
 
+## The body hangs back where a part of the ship holds it: that way is closed, the way back stays free.
+func _something_in_the_way(toward: float) -> bool:
+	var hangs_back: bool = ops.suit.carried_to != null and ops.suit.global_position.distance_to((ops.suit.carried_to as Transform3D).origin) > SLACK_M
+	if not hangs_back:
+		_blocked_toward = 0.0
+	elif _blocked_toward == 0.0:
+		_blocked_toward = toward
+	return hangs_back and toward == _blocked_toward
+
 ## The runs forward and aft of the hatch lie on one line: where that rail begins and ends.
 func _run() -> Array:
+	if _path != null:
+		return ops.airlock.run()
 	var ends: Array = ops.pkg["ship"]["route"]["runs"].values()
-	return [ends.map(func(run): return float(run[0])).min(), ends.map(func(run): return float(run[1])).max()]
+	return [ends.map(func(run): return float(run[0])).min(), far_end()]
+
+func far_end() -> float:
+	return ops.pkg["ship"]["route"]["runs"].values().map(func(run): return float(run[1])).max()
 
 func _tell_the_anchor() -> void:
 	var nearest := {}
 	for h in ops.world.holds:
-		if str(h["id"]).begins_with("ANC_") and (nearest.is_empty() or absf(h["p"].x - _x) < absf(nearest["p"].x - _x)):
+		if (str(h["id"]).begins_with("ANC_") or h["id"] in WfAirlockPassage.HOLDS) \
+				and (nearest.is_empty() or absf(place_of(h) - _x) < absf(place_of(nearest) - _x)):
 			nearest = h
-	if nearest.is_empty() or nearest["id"] == ops.hold_id or absf(nearest["p"].x - _x) > SLACK_M:
+	if nearest.is_empty() or nearest["id"] == ops.hold_id or absf(place_of(nearest) - _x) > SLACK_M:
 		return
 	ops.hold_id = nearest["id"]
 	ops.took_hold(nearest)

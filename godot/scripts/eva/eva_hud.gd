@@ -125,6 +125,9 @@ func _gas() -> Array:
 		return [ops.cartridge_seated.tank.usable(), ops.cartridge_seated.tank.fraction()]
 	return [ops.reserve.usable(), ops.reserve.fraction()]
 
+func _speed_m_s() -> float:
+	return ops.rail.hand_speed_m_s if ops.rail.on() else ops.suit.linear_velocity.length()
+
 func _contact() -> String:
 	var s: WfEvaBody = ops.suit
 	var out := []
@@ -143,7 +146,7 @@ func _next_stop() -> String:
 func _brief_suit() -> Array:
 	var s: WfEvaBody = ops.suit
 	var gas := _gas()
-	var out := ["ASTRONAUT" + (" · you steer" if ops.active == "suit" and not ops.drone_parked else ""), "Speed %.2f m/s" % s.linear_velocity.length(),
+	var out := ["ASTRONAUT" + (" · you steer" if ops.active == "suit" and not ops.drone_parked else ""), "Speed %.2f m/s" % _speed_m_s(),
 		"Nitrogen %.2f kg (%.0f %%)" % [gas[0], gas[1] * 100.0], _sentence(_contact())]
 	if _next_stop() != "":
 		out.append(_next_stop())
@@ -202,7 +205,7 @@ func _refresh_details() -> void:
 	lines.append("Δv available: %.2f m/s · mass %.1f kg" % [s.dv_left(), s.total_mass()])
 	lines.append("Control: %s%s%s" % ["MANUAL" if ops.suit_ctl.mode == WfEvaControl.Mode.MANUAL else "ASSISTED",
 		" · att hold" if ops.suit_ctl.attitude_hold and ops.suit_ctl.mode == WfEvaControl.Mode.ASSIST else "", " · pos hold" if ops.suit_ctl.hold_pos else ""])
-	lines.append("v rel ship %.3f m/s · rate %.1f °/s" % [s.linear_velocity.length(), rad_to_deg(s.angular_velocity.length())])
+	lines.append("v rel ship %.3f m/s · rate %.1f °/s" % [_speed_m_s(), rad_to_deg(s.angular_velocity.length())])
 	var contact := []
 	if s.held:
 		contact.append("holding " + (ops.hold_id if ops.hold_id != "" else "hold"))
@@ -238,6 +241,8 @@ func _refresh_details() -> void:
 func _card() -> String:
 	if ops.scenario.running:
 		return ops.scenario.card()
+	if ops.airlock.has_a_card():
+		return ops.airlock.card()
 	if WfInspection.active():
 		return WfInspection.card(ops)
 	return ops.tour.card() if ops.tour.touring else ops.scenario.card()
@@ -246,7 +251,7 @@ func _card() -> String:
 func _refresh_compact() -> void:
 	card.text = WfKeyText.rich(_card())
 	var gas := _gas()
-	var brief := ["%.2f m/s · nitrogen %.0f %% · %s" % [ops.suit.linear_velocity.length(), gas[1] * 100.0, _contact()]]
+	var brief := ["%.2f m/s · nitrogen %.0f %% · %s" % [_speed_m_s(), gas[1] * 100.0, _contact()]]
 	if not ops.drone_parked:
 		brief.append("Drone %s · nitrogen %.0f %%" % ["docked" if ops.docked else str(ops.dops.name()).to_lower(), ops.drone_gas.fraction() * 100.0])
 	if shows_details:
@@ -274,6 +279,9 @@ func _refresh_compact() -> void:
 
 func _main_keys() -> String:
 	var k = func(id): return ops.key(id)
+	if ops.airlock.inside():
+		return "%s%s along the rail · %s %s · %s camera · %s all readings and keys" % [k.call("evaops.fwd"), k.call("evaops.back"),
+			k.call("evaops.interact"), ops.airlock.use_label().to_lower() if ops.airlock.use_label() != "" else "use", k.call("evaops.camera"), k.call("evaops.details")]
 	var out := "%s%s%s%s move · %s%s turn · %s brake · %s %s · %s camera" % [k.call("evaops.fwd"), k.call("evaops.left"), k.call("evaops.back"),
 		k.call("evaops.right"), k.call("evaops.yaw_left"), k.call("evaops.yaw_right"), k.call("evaops.brake"), k.call("evaops.grab"),
 		"let go of the rail" if ops.suit.held else "hold on", k.call("evaops.camera")]

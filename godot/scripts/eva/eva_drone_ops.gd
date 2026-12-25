@@ -12,6 +12,8 @@ extends RefCounted
 ## CARRY to the astronaut -> PRESENT: arm B seats it in the empty dock channel) or SHARE (approach and dock: the pair then flies on the
 ## drone's gas). Success only when the suit's available delta-v has actually risen. Every refusal names its reason.
 
+const SOCKET_GATE_M := 0.8
+
 enum Mode { MANUAL, HOLD, FOLLOW, RETURN_ASTRONAUT, RETURN_SHIP, RESCUE, TO_SITE }
 const MODE_NAMES := ["MANUAL", "HOLD", "FOLLOW", "RETURN TO ASTRONAUT", "RETURN TO SHIP", "RESCUE", "FLYING TO THE SHIELD FIXTURE"]
 
@@ -148,7 +150,7 @@ func step(dt: float) -> void:
 			_dock_approach(dt)
 		Mode.RETURN_SHIP:
 			var st: Dictionary = ops.world.station
-			var goal: Vector3 = st["socket"] + st["out"] * 0.8
+			var goal: Vector3 = st["socket"] + st["out"] * SOCKET_GATE_M
 			var dist := _goto(goal, Vector3.ZERO, -st["out"], dt)
 			if dist < 0.1 and d.linear_velocity.length() < 0.03:
 				set_mode(Mode.HOLD)

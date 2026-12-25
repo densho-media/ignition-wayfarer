@@ -153,7 +153,8 @@ geometry is still reported. Ring B's 0.90 m port: UNSUITED CLEAR; EVA_SUITED BLO
 circle, 45 G-04) and CLEAR by 0.015 m for the newcomer (G-05, not usable); EVA_OPERATIONAL and RESCUE BLOCKED for both.
 
 The SP-12 entrance from the trunk is the existing airlock branch (`Crew_Connector_Airlock_EVA`, a PROTOTYPE solid rod): taken
-shirt-sleeve, its hollow passage is not built yet.
+shirt-sleeve, its hollow passage is not built in the vehicle yet. The walk and the spacewalk draw a training passage there
+(docs/EVA_OPERATIONS.md, "Through the airlock").
 
 ## SP-11 door and chamber study (43 EVA-043/044, 44 EVA2-003)
 
