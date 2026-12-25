@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { createYardScene } from './yard-scene.js';
 import { createBatches } from '../viewer/batch.js';
 import { createVisitRoute } from '../play/trainee-route.js';
+import { inServiceLink } from './fixture-identity.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -50,7 +51,7 @@ function standInShip() {
 export function createVisit({ trace, onStage, onChange }) {
   let yard = createYardScene(THREE, standInShip());
   let view = null;                          // the page's 3D view while it is lent to the visit
-  let progress = 0, scenario = 'pass', playing = false, following = false, looking = false, state = null, still_s = 0, shown = {};
+  let progress = 0, scenario = 'pass', playing = false, following = false, looking = false, state = null, still_s = 0, shown = {}, comeBackTo = null;
   const stops = yard.stops;
 
   // ---- the clock ------------------------------------------------------------------------------------------------------------------------
@@ -74,7 +75,7 @@ export function createVisit({ trace, onStage, onChange }) {
     present();
     onChange();
   }
-  function go(next) { looking = false; still_s = 0; seek(next); onChange(); }
+  function go(next) { looking = false; comeBackTo = null; still_s = 0; seek(next); onChange(); }
   function step(by) {
     const i = state.index, here = entry(i);
     if (by > 0) {
@@ -109,10 +110,13 @@ export function createVisit({ trace, onStage, onChange }) {
 
   // ---- captions and controls --------------------------------------------------------------------------------------------------------------
   const write = (id, html) => { if (shown[id] === html) return; shown[id] = html; $(id).innerHTML = html; };
+  // Without 3D there is no ship to check the number against, so the words follow the page's data; with it, the piece found on this ship.
+  const numberOfPiece = () => view ? state.set.number : trace?.fixtures?.followed ?? null;
+  const pieceName = () => numberOfPiece() === null ? 'One fixture' : `Fixture ${numberOfPiece()}`;
   function partLine() {
     if (state.index < stopOf('fabrication')) return 'Bar stock for the fixtures, on its way as lunar freight.';
     const { holder, placed, count } = state.set;
-    if (state.installed) return `All ${count} fixtures are on the ship.`;
+    if (state.installed) return `All ${count} fixtures are on the ship${numberOfPiece() === null ? '' : `, number ${numberOfPiece()} among them`}.`;
     if (holder === 'setters') return `${count} fixtures, ${HOLDERS.setters}: ${placed} of ${count} fitted.`;
     if (state.index < stopOf('inspection') && !state.travelling) return `${count} fixtures in one tray, waiting at the workshop.`;
     return `${count} fixtures in one tray, ${HOLDERS[holder] ?? 'carried to the ship'}.`;
@@ -129,7 +133,7 @@ export function createVisit({ trace, onStage, onChange }) {
     const records = state.inspection.records.map(r => `<li>${esc(r.process)}: ${esc(r.outcome)}</li>`).join('');
     const record = records ? `<details><summary>The set’s record</summary><ol>${records}</ol></details>` : '';
     if (refused) {
-      const [next, label, why] = scenario === 'hold' ? ['repair', 'Repair it and scan again', 'One fixture has a crack, so the whole set stays in quarantine and the ship’s bay stays empty.']
+      const [next, label, why] = scenario === 'hold' ? ['repair', 'Repair it and scan again', `${pieceName()} has a crack, so the whole set stays in quarantine and the ship’s bay stays empty.`]
         : ['pass', 'Send it through the scan', 'Nobody has looked at this set, so the gate to the ship stays shut.'];
       write('vscan', `<p>${why}</p><button type="button" class="primary" data-repair="${next}">${label}</button>${record}`);
     } else if (atScan) {
@@ -138,8 +142,9 @@ export function createVisit({ trace, onStage, onChange }) {
         `<button type="button" data-scan="${id}" aria-pressed="${id === picked}">${label}</button>`).join('')}</div>${record}`);
     } else if (state.stop === stops.at(-1).id && !state.travelling && state.installed) {
       const link = trace?.stage.find(s => s.id === 'service')?.link;
-      write('vscan', `<p>The fixtures you followed are in service on this ship.</p>${link ? `<a class="button" href="${esc(link[0])}">${esc(link[1])}</a>` : ''}
-        <a href="#trace-service">See them on the finished ship</a>`);
+      const number = numberOfPiece();
+      write('vscan', `<p>${number === null ? 'The fixtures you followed are' : scenario === 'repair' ? `Fixture ${number}, repaired at the Yard, is` : `Fixture ${number}, sound from the first scan, is`} in service on this ship.</p>${link ? `<a class="button" href="${esc(link[0])}">${esc(link[1])}</a>` : ''}
+        ${number === null ? '<a href="#trace-service">See them on the finished ship</a>' : `<a href="../../viewer/${inServiceLink(number, scenario)}">Look closely at fixture ${number} in Ship 3D</a>`}`);
     } else write('vscan', '');
     $('vscan').hidden = !shown.vscan;
   }
@@ -182,7 +187,7 @@ export function createVisit({ trace, onStage, onChange }) {
   }
   function lend(lent) {
     const { scene, ship, idOf, component, renderer, camera, controls, lights } = lent;
-    const real = createYardScene(THREE, { ship, idOf, component });
+    const real = createYardScene(THREE, { ship, idOf, component, numbered: trace?.fixtures });
     const was = { exposure: renderer.toneMappingExposure, clear: renderer.getClearColor(new THREE.Color()).getHex(), environment: scene.environmentIntensity, fov: camera.fov };
     yard.dispose();
     yard = real;
@@ -194,6 +199,16 @@ export function createVisit({ trace, onStage, onChange }) {
     view = { ...lent, was, batch: drawTogether(lent), set: yard.group.getObjectByName('TRACKED_FIXTURES'), stock: yard.group.getObjectByName('tracked_lot'), window: yard.group.getObjectByName('LIFT_WINDOW') };
     controls.addEventListener('change', look);
     seek(progress);
+    if (comeBackTo) {
+      camera.position.fromArray(comeBackTo.eye);
+      controls.target.fromArray(comeBackTo.target);
+      camera.fov = comeBackTo.fov;
+      camera.updateProjectionMatrix();
+      controls.update();
+      comeBackTo = null;
+      looking = true;
+      present();
+    }
   }
   const oneFixture = new THREE.Matrix4(), partBox = new THREE.Box3(), middle = new THREE.Vector3(), extent = new THREE.Vector3(), ahead = new THREE.Vector3();
   const beingFitted = () => state.set.holder === 'setters';     // the scene's own camera rides with the machine that holds the fixtures
@@ -201,7 +216,7 @@ export function createVisit({ trace, onStage, onChange }) {
     partBox.makeEmpty();
     if (state.installed) {
       view.set.updateWorldMatrix(true, false);
-      view.set.getMatrixAt(view.set.count - 1, oneFixture);
+      view.set.getMatrixAt(state.set.piece, oneFixture);
       middle.setFromMatrixPosition(oneFixture).applyMatrix4(view.set.matrixWorld);
       return FOLLOW.onShip_m;
     }
@@ -310,6 +325,8 @@ export function createVisit({ trace, onStage, onChange }) {
     open(at = {}) {
       if (['pass', 'repair', 'hold', 'unchecked'].includes(at.scenario)) scenario = at.scenario;
       const i = stopAt(at.stop ?? route.resumeAt);
+      following = at.following === true;
+      comeBackTo = at.look ?? null;
       for (const [id, event, run, capture] of handlers) $(id).addEventListener(event, run, { capture: !!capture, passive: true });
       seek(Number.isFinite(at.progress) ? at.progress : entry(Math.max(0, i)));
       if (cameByLink()) $('stage').scrollIntoView({ block: 'start' });
@@ -320,7 +337,8 @@ export function createVisit({ trace, onStage, onChange }) {
     refresh: () => seek(progress),
     to: id => { const i = stopAt(id); if (i >= 0) { playing = false; go(entry(i)); } },
     playing: () => playing, lively: () => playing || looking,
-    where: () => ({ stop: state.stop, progress, scenario }),
+    where: () => ({ stop: state.stop, progress, scenario, following,
+      look: comeBackTo ?? (looking && view ? { eye: view.camera.position.toArray(), target: view.controls.target.toArray(), fov: view.camera.fov } : null) }),
     report: () => ({ ...state, playing, following, looking, live: !!view, together: view?.batch.together ?? 0 }),
   };
 }

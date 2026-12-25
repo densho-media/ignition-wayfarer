@@ -13,6 +13,7 @@ export function createCaptions(holder, items) {
     return { ...item, element };
   });
   return {
+    remove() { for (const { element } of captions) element.remove(); },
     show(on) { for (const { element } of captions) element.hidden = !on; },
     place(camera, width, height) {
       for (const { at, below, element } of captions) {
