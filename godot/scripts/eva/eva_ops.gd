@@ -98,6 +98,8 @@ func _ready() -> void:
 	solar.with_light = false                        # EVA keeps its own lighting (its training presets set the scene)
 	solar.model = WfSession.flight
 	add_child(solar)
+	if solar.names != null:
+		solar.names.hidden_toward = _ship_stands_before
 	world = WfEvaWorld.new()
 	world.show_surfaces = ship == null
 	world.name = "EvaWorld"
@@ -1788,6 +1790,11 @@ func start_walkway(announce: bool) -> void:
 		key("evaops.fwd"), key("evaops.back"), key("evaops.yaw_left"), key("evaops.yaw_right"), key("evaops.push")])
 	if announce:
 		scenario_event("start:walkway")
+
+const PAST_THE_SHIP_M := 500.0
+
+func _ship_stands_before(direction: Vector3) -> bool:
+	return not ray(cam.global_position, cam.global_position + direction * PAST_THE_SHIP_M).is_empty()
 
 func ray(a: Vector3, b: Vector3) -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(a, b, WfEvaWorld.LAYER_WORLD)

@@ -7,6 +7,7 @@ extends Node3D
 const LAYER_WORLD := 1
 const SEG := 64
 const NUMBERS_SEEN_FROM_M := 11.0
+const NUMBERS_FILL_THE_VIEW_WITHIN_M := 1.2
 const TANK_LETTERS := Color(0.09, 0.10, 0.12)
 const TANK_LETTER_M := 2.2
 const TANK_LETTER_LIFT_M := 0.12         # the flat letters clear the round skin
@@ -462,6 +463,7 @@ func _anchor_number(p: Vector3, number: int) -> void:
 	tag.pixel_size = 0.004
 	tag.modulate = Color(1.0, 0.85, 0.3)
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	tag.visibility_range_begin = NUMBERS_FILL_THE_VIEW_WITHIN_M
 	tag.visibility_range_end = NUMBERS_SEEN_FROM_M
 	tag.position = p + rail_up * 0.24
 	add_child(tag)
