@@ -323,7 +323,7 @@ def build(root=ROOT, layout_path=LAYOUT):
                 gas=dict(isp_s=ev.P['isp_s'], g0=ev.G0, ve_m_s=round(ev.P['isp_s']*ev.G0, 4), tank_pressure_pa=ev.P['tank_pressure_pa'],
                          usable_fraction=ev.P['usable_fraction'], n2_density_kg_m3=b['n2_density_kg_m3']),
                 suit=suit, drone=drone, dock=dock, allocation=alloc, cartridge=cartridge(ops['cartridge']), station=ops['station'], modes=modes,
-                rules=ops['rules'], assist=ops['assist'], mag_boots=mag_boots(ops['mag_boots'], sh['route'], s, root),
+                rules=ops['rules'], assist=ops['assist'], easy_flight=ops['easy_flight'], mag_boots=mag_boots(ops['mag_boots'], sh['route'], s, root),
                 backpack=backpack(ops['backpack'], suit),
                 passage=passage(ops['passage'], sh['route'], cabin_kpa), tour=tour(s, ops['tour'], net),
                 exit={k: anchor_at(sh['route'], ops['exit'][f'{k}_from_hatch_m']) for k in ('hold', 'first_goal')},

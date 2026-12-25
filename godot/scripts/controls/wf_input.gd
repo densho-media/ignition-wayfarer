@@ -8,7 +8,7 @@ extends Node
 ## hold actions through set_virtual() (read by strength()), press actions through trigger() (an InputEventAction that reaches the same
 ## scene handlers as the key) and looking through add_look() / take_look(); it never calls physics or bypasses a scene's own checks.
 
-const SCHEMA := 5                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
+const SCHEMA := 6                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
 										# 4: CTRL-001 [setup] confirmed (the essential actions the player chose) and shared bindings; 5: moved keys (MOVED_KEYS)
 const PROFILE := "user://wayfarer_controls.cfg"
 const BENCHMARK_PROFILE := "user://wayfarer_benchmark_controls.cfg"
@@ -290,7 +290,7 @@ const SCENE_ACTIONS := [
 		["evaops.astronaut", "Control astronaut", [KEY_1], "EVA Operations: take control of the astronaut (the drone keeps flying).", [], "press"],
 		["evaops.drone", "Control drone", [KEY_2], "EVA Operations: take control of the drone (the astronaut keeps drifting).", [], "press"],
 		["evaops.camera", "Camera", [KEY_C], "EVA Operations: next camera of the controlled body.", [], "press"],
-		["evaops.assist", "Manual / assisted", [KEY_M], "EVA Operations: switch between manual and assisted flight control.", [], "press"],
+		["evaops.assist", "Easy / real flight", [KEY_M], "EVA Operations: easy flight (you brake by yourself), real flight (true thrust), or by hand (you open the valves).", [], "press"],
 		["evaops.att_hold", "Attitude hold", [KEY_H], "EVA Operations (assisted): attitude hold on or off.", [], "press"],
 		["evaops.pos_hold", "Position hold", [KEY_P], "EVA Operations (assisted): keep station here (uses gas).", [], "press"],
 		["evaops.grab", "Grab / release hold", [KEY_G], "EVA Operations: grip the hold in reach or let go (rail anchor, Bow Shield fixture, station).", [], "press"],
@@ -315,7 +315,7 @@ const SCENE_ACTIONS := [
 		["evaops.frame", "Drift / burn", [KEY_F2], "EVA Operations: next ship condition (drift, burn training presets).", [], "press"],
 		["evaops.training", "Operational / training", [KEY_F3], "EVA Operations: operational EVA rules or training simulation.", [], "press"],
 		["evaops.scenario", "First Flight / free", [KEY_F4], "EVA Operations: start First Flight or free exploration.", [], "press"],
-		["evaops.reset", "Training reset", [KEY_F5], "EVA Operations: TRAINING RESET, refill every vessel (not an in-world resupply).", [], "press"],
+		["evaops.reset", "Restart", [KEY_BACKSPACE], "EVA Operations (training): in First Flight, begin the current step again; otherwise refill the tanks and start again.", [], "press"],
 		["evaops.checkpoint", "Return to checkpoint", [KEY_F6], "EVA Operations: back to the last checkpoint (training).", [], "press"],
 		["evaops.fault", "Inject valve fault", [KEY_F7], "EVA Operations (training): fail one drone valve closed.", [], "press"],
 		["evaops.exit", "Back to the walk", [KEY_F8], "EVA Operations: leave and open the station-to-ring walk.", [], "press"],
@@ -365,7 +365,7 @@ const LESSONS := [
 
 # Suggested keys that moved to another key, with the schema that moved them: a saved key still on the old suggestion follows, a key the
 # player chose stays.
-const MOVED_KEYS := {5: {"exc.next": KEY_TAB, "evaops.next": KEY_TAB, "evaops.gripper": KEY_N}}
+const MOVED_KEYS := {5: {"exc.next": KEY_TAB, "evaops.next": KEY_TAB, "evaops.gripper": KEY_N}, 6: {"evaops.reset": KEY_F5}}
 
 # Raw keys still read directly by a scene of a context, which a binding may not take. Since ACI-10 every player-facing key is a
 # registry action, so the table is empty; a scene that adds a raw key again lists it here until it becomes an action.
@@ -534,21 +534,21 @@ func configured(id: String) -> bool:
 func setup_missing(exp: String) -> Array:
 	return setup_ids(exp).filter(func(i): return not configured(i))
 
-## CTRL-001: a playable experience starts. Its scene calls this in _ready: the essential actions the profile has not configured take
+## CTRL-001: a playable experience starts (the spacewalk names its keys on its own first card). Its scene calls this in _ready: the essential actions the profile has not configured take
 ## their suggested keys at once (owner 2026-12-22), and a notice names them and the Controls menu that changes them; the step-by-step
 ## setup stays behind the Controls menu (Set up again, Clear all). Checks, autoplay and touch-first devices start without the notice.
 func begin(exp: String) -> void:
 	experience = exp
 	if setup_needed():
 		suggest_missing(exp)
-		overlay.call_deferred("toast", suggested_keys_text(exp))
+		if SUGGESTED_KEYS_TEXT.has(exp):
+			overlay.call_deferred("toast", suggested_keys_text(exp))
 	elif not storage_ok or not persistent():
 		overlay.call_deferred("toast", storage_text())
 	publish_state()
 
 const SUGGESTED_KEYS_TEXT := {
 	"interior": "{player.move_forward} {player.move_left} {player.move_back} {player.move_right} walk · {exc.run} runs · {exc.jump} jumps · {exc.view} changes the view",
-	"exterior": "{evaops.yaw_left} {evaops.yaw_right} turn · {evaops.go} flies you to the next stop · {evaops.map} map",
 }
 
 func suggested_keys_text(exp: String) -> String:
@@ -891,11 +891,11 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.up": "Up", "evaops.down": "Down", "evaops.pitch_up": "turn stick up", "evaops.pitch_down": "turn stick down",
 	"evaops.yaw_left": "turn stick left", "evaops.yaw_right": "turn stick right", "evaops.roll_left": "More > Roll", "evaops.roll_right": "More > Roll",
 	"evaops.fine": "More > Fine", "evaops.brake": "Brake", "evaops.astronaut": "Astronaut", "evaops.drone": "Drone", "evaops.details": "More > All readings", "evaops.camera": "More > Camera",
-	"evaops.assist": "More > Assist", "evaops.att_hold": "More > Att hold", "evaops.pos_hold": "More > Pos hold", "evaops.grab": "Grab",
+	"evaops.assist": "More > Flying", "evaops.att_hold": "More > Att hold", "evaops.pos_hold": "More > Pos hold", "evaops.grab": "Grab",
 	"evaops.tether": "Tether", "evaops.push": "Push off", "evaops.boots": "Boots", "evaops.dock": "Dock", "evaops.autopilot": "Drone mode",
 	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "More > Drift / burn",
 	"evaops.map": "Map", "evaops.go": "Fly there", "evaops.speed": "More > Travel speed", "evaops.fast": "Time", "evaops.guide": "More > Pointer",
-	"evaops.backpack": "More > Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Reset", "evaops.checkpoint": "More > Checkpoint",
+	"evaops.backpack": "More > Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Restart", "evaops.checkpoint": "More > Checkpoint",
 	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "More > Helm", "exc.helm": "Helm",
 	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
 	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.go": "Go to", "helm.preview": "More > Look ahead",

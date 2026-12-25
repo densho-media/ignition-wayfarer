@@ -78,6 +78,8 @@ var pointer: WfFlightPointer
 var rail: WfRailGrip
 var airlock: WfAirlockPassage
 var drone_station: WfDroneStation
+var easy: WfEasyFlight
+var feel: WfContactFeel
 var hand_reach: WfHandReach = null
 var drone_sockets := {}
 var ship_map: WfExteriorMap
@@ -117,6 +119,8 @@ func _ready() -> void:
 	rail = WfRailGrip.new(self)
 	airlock = WfAirlockPassage.new(self)
 	drone_station = WfDroneStation.new(self)
+	easy = WfEasyFlight.new(self)
+	feel = WfContactFeel.new(self)
 	cam = Camera3D.new()
 	cam.near = 0.05
 	cam.far = 4000.0
@@ -203,7 +207,7 @@ func _shots(dir: String) -> void:
 ## The view at every stop of the flight round the ship as a still picture without readings (-- --stop-stills=<dir>, needs a rendering display).
 func _stop_stills(dir: String) -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
-	hud.visible = false
+	hud.shown = false
 	pointer.visible = false
 	suit_vis.visible = false
 	drone_vis.visible = false
@@ -244,12 +248,23 @@ func _shadows_near_the_astronaut() -> void:
 	sun.shadow_normal_bias = 1.0
 
 func _environment() -> void:
-	var hero := WfHeroLook.record()
+	var hero := _light_on_the_hatch_side(WfHeroLook.record())
 	var we := WorldEnvironment.new()
 	we.environment = WfHeroLook.environment(hero)
 	add_child(we)
 	add_child(WfHeroLook.key_light(hero))
 	add_child(WfHeroLook.fill_light(hero))
+
+const PORT_SIDE_FILL := 5.0           # the rings and the radiators are seen from the side the sun leaves dark
+
+## The hero look lights the port side; the hatch, where every spacewalk begins, lies to starboard between two tanks.
+func _light_on_the_hatch_side(hero: Dictionary) -> Dictionary:
+	var mirrored := hero.duplicate()
+	for direction in ["sun_runtime", "fill_runtime"]:
+		if hero.has(direction):
+			mirrored[direction] = [hero[direction][0], hero[direction][1], -hero[direction][2]]
+	mirrored["fill_energy"] = float(hero.get("fill_energy", 0.0)) * PORT_SIDE_FILL
+	return mirrored
 
 func _ship() -> void:
 	for p in ["res://generated/wayfarer_docked.glb"]:
@@ -608,6 +623,7 @@ func place_suit(frame: Transform3D, v := Vector3.ZERO) -> void:
 	PhysicsServer3D.body_set_state(suit.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, suit.global_transform)
 	PhysicsServer3D.body_set_state(suit.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, v)
 	PhysicsServer3D.body_set_state(suit.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
+	suit_ctl.face(suit.global_transform.basis)
 
 func place_drone(body: Transform3D) -> void:
 	_set_body(drone, body, Vector3.ZERO, Vector3.ZERO)
@@ -702,6 +718,7 @@ func undock() -> void:
 	var vd := v + w.cross(r_d - pc) + u * sep * ms / (ms + md)
 	_set_body(suit, frame * Transform3D(Basis.IDENTITY, com_suit), vs, w)
 	suit_vis.position = -com_suit
+	easy.coasting["drone"] = true
 	_drone_passenger(false)
 	_set_body(drone, (frame * dock_local) * Transform3D(Basis.IDENTITY, drone_com), vd, w)
 	drone.alloc = a_near
@@ -735,14 +752,32 @@ func cartridge_in_reach(sh: Vector3, reach: float):
 			return "The station rack is empty."
 		if drone.linear_velocity.length() > 0.05:
 			return "Hold still at the rack (%.3f m/s)." % drone.linear_velocity.length()
-		world.station["cartridges"] = int(world.station["cartridges"]) - 1
-		var c := WfCartridge.new("RC1-%d" % (cartridges.size() + 1), pkg["cartridge"])
-		c.node = _cart_node()
-		add_child(c.node)
-		c.node.global_position = rack
-		cartridges.append(c)
-		return c
+		return _take_from_the_rack()
 	return null
+
+func _take_from_the_rack() -> WfCartridge:
+	world.station["cartridges"] = int(world.station["cartridges"]) - 1
+	var c := WfCartridge.new("RC1-%d" % (cartridges.size() + 1), pkg["cartridge"])
+	c.node = _cart_node()
+	add_child(c.node)
+	c.node.global_position = world.station["rack"]
+	cartridges.append(c)
+	return c
+
+const RACK_SPACING_M := 0.17
+const RACK_TOP_M := -0.13
+var rack_stock: Array[Node3D] = []
+
+func _show_the_rack_stock() -> void:
+	while rack_stock.size() < int(pkg["station"]["cartridges"]):
+		var stored := _cart_node()
+		add_child(stored)
+		var along := (rack_stock.size() - (int(pkg["station"]["cartridges"]) - 1) * 0.5) * RACK_SPACING_M
+		var out := world.rail_up
+		stored.global_transform = Transform3D(Basis(Vector3.RIGHT, out, Vector3.RIGHT.cross(out)), world.station["rack"] + Vector3.RIGHT * along + out * RACK_TOP_M)
+		rack_stock.append(stored)
+	for i in rack_stock.size():
+		rack_stock[i].visible = i < int(world.station["cartridges"])
 
 func _cart_node() -> Node3D:
 	var n := Node3D.new()
@@ -799,6 +834,12 @@ func seat_cartridge(c: WfCartridge) -> void:
 	suit.feeds = [c.tank, reserve]
 	scenario_event("seated")
 
+## A step of the training that begins with a cartridge in the dock channel takes a full one from the rack.
+func seat_a_fresh_cartridge() -> void:
+	var c := _take_from_the_rack()
+	attach_cartridge_to_drone(c)
+	seat_cartridge(c)
+
 func _unseat(c: WfCartridge) -> void:
 	suit.carried_kg -= c.hardware_kg
 	suit.onboard.erase(c.tank)
@@ -843,6 +884,13 @@ func _physics_process(dt: float) -> void:
 	var fine := WfInput.held("evaops.fine")
 	var k := 0.25 if fine else 1.0
 	var braking := WfInput.held("evaops.brake")
+	suit.alloc.strength = 1.0
+	drone.alloc.strength = 1.0
+	if t_in != Vector3.ZERO or r_in != Vector3.ZERO or braking:
+		hud.begin()
+	if _view_swings_back(t_in, r_in):
+		t_in = Vector3.ZERO
+		r_in = Vector3.ZERO
 	airlock.step(dt)
 	drone_station.step(dt)
 	_let_go_to_fly(t_in, dt)
@@ -872,7 +920,7 @@ func _physics_process(dt: float) -> void:
 		_suit_auto_only()
 		drone_ctl.step_goto(check.drone_goal, Vector3.ZERO, check.drone_face, check.drone_vmax, check.drone_up)
 	elif held_active == "suit":
-		if ship_map != null and ship_map.visible:
+		if map_is_open():
 			_suit_step(Vector3.ZERO, Vector3.ZERO, k, true)
 		else:
 			_suit_step(t_in, r_in, k, braking)
@@ -885,7 +933,7 @@ func _physics_process(dt: float) -> void:
 		elif dops.mode == WfDroneOps.Mode.MANUAL:
 			drone_ctl.throttle = k
 			drone_ctl.brake = braking or (check != null and check.brake)
-			drone_ctl.step_player(t_in, r_in)
+			_fly(drone_ctl, t_in, r_in)
 			dops.step(dt)
 		else:
 			_drone_auto(dt)
@@ -916,6 +964,7 @@ func _physics_process(dt: float) -> void:
 	if not tour.travelling:
 		tour.pace(dt, drone, _only_the_drone_is_under_way())
 	WfInspection.step_exterior(self)
+	feel.step(dt)
 	if check != null:
 		check.tick(dt)
 
@@ -971,7 +1020,22 @@ func _suit_step(t_in: Vector3, r_in: Vector3, k: float, braking: bool) -> void:
 	else:
 		suit.walk_cmd = Vector3.ZERO
 		suit.turn_rate = 0.0
-		suit_ctl.step_player(t_in, r_in)
+		_fly(suit_ctl, t_in, r_in)
+
+func _check_moves_the_body_itself() -> bool:
+	return check != null and check.drives_input and not check.flies_by_the_view
+
+## The stick flies along the view: forward is the middle of the picture, whichever way the body or the drone's nose points.
+func _fly(ctl: WfEvaControl, t_in: Vector3, r_in: Vector3) -> void:
+	if _check_moves_the_body_itself():
+		ctl.step_player(t_in, r_in)
+		return
+	var view := cam.global_transform.basis.orthonormalized()
+	var push := (view.y * t_in.y - view.x * t_in.x - view.z * t_in.z).limit_length(1.0)
+	if easy.flies(ctl):
+		easy.step(ctl, push, r_in)
+	else:
+		ctl.step_player(ctl.stick_along(push), r_in)
 
 ## The astronaut while the player flies the drone: assisted holds continue (they fire thrusters), manual means nothing fires.
 func _suit_auto_only() -> void:
@@ -979,7 +1043,7 @@ func _suit_auto_only() -> void:
 	suit.turn_rate = 0.0
 	if suit_ctl.mode == WfEvaControl.Mode.ASSIST:
 		suit_ctl.brake = false
-		suit_ctl.step_player(Vector3.ZERO, Vector3.ZERO)
+		_fly(suit_ctl, Vector3.ZERO, Vector3.ZERO)
 	else:
 		suit_ctl.idle()
 
@@ -987,7 +1051,7 @@ func _drone_auto(dt: float) -> void:
 	if dops.mode == WfDroneOps.Mode.MANUAL:
 		if drone_ctl.mode == WfEvaControl.Mode.ASSIST:
 			drone_ctl.brake = false
-			drone_ctl.step_player(Vector3.ZERO, Vector3.ZERO)
+			_fly(drone_ctl, Vector3.ZERO, Vector3.ZERO)
 		else:
 			drone_ctl.idle()
 	dops.step(dt)
@@ -997,6 +1061,7 @@ var _page_t := 0.0
 func _process(dt: float) -> void:
 	if pkg.is_empty():
 		return
+	_show_the_rack_stock()
 	_camera()
 	if solar != null and is_instance_valid(cam):
 		solar.position = cam.global_position           # WF-9: the sky follows the eye (true angular sizes)
@@ -1013,7 +1078,7 @@ func _process(dt: float) -> void:
 			"scenario": scenario.running, "training": training, "t": snappedf(t_sim, 0.1), "start": start_kind, "model": suit_model_ok,
 			"clip": suit_rig.current if suit_model_ok else "", "boots": suit.boots.record() if suit.boots != null else {},
 			"tether": suit.tether_on, "standing": suit.standing, "backpack": backpack.worn, "tour": tour.record(),
-			"map": ship_map != null and ship_map.visible, "inspection": WfInspection.record()})
+			"map": map_is_open(), "inspection": WfInspection.record()})
 
 # -------------------------------------------------------------------------------------------------------------------------- camera
 const ASTRONAUT_FOV_DEG := 70.0
@@ -1028,6 +1093,8 @@ func _place_the_camera() -> void:
 	var lk := WfInput.take_look()
 	if lk != Vector2.ZERO:
 		framing = false
+		hud.begin()
+	_swing_the_view_back()
 	cam_yaw -= lk.x
 	cam_pitch = clampf(cam_pitch - lk.y, -1.4, 1.4)
 	cam.fov = ASTRONAUT_FOV_DEG
@@ -1077,6 +1144,7 @@ func _orbit(body: Vector3, b: Basis, dist: float, beside := Vector2.ZERO) -> voi
 	if not ray(body, target).is_empty():
 		target = body
 	var p := _in_front_of_obstacles(target, target + back)
+	p += feel.camera_push()
 	cam.global_transform = Transform3D(Basis.IDENTITY, p).looking_at(p - back, b.y)
 
 ## At a stop the view settles on the part the stop shows, seen past the astronaut, until the visitor looks around or flies on.
@@ -1088,6 +1156,8 @@ func _view_axes(b: Basis) -> Basis:
 	var dt := get_process_delta_time() / maxf(Engine.time_scale, 1.0)
 	if tour.viewing < 0:
 		framing = false
+	if not view_leaves.is_empty():
+		return b.slerp(tour.view_facing, framed)
 	framed = move_toward(framed, 1.0 if tour.viewing >= 0 and (framing or framed > 0.0) else 0.0, dt / FRAMING_S)
 	if framing:
 		var k := minf(1.0, dt * 2.5)
@@ -1096,13 +1166,40 @@ func _view_axes(b: Basis) -> Basis:
 		cam_dist = lerpf(cam_dist, FRAMING_DISTANCE_M, k)
 	return b.slerp(tour.view_facing, smoothstep(0.0, 1.0, framed)) if framed > 0.0 else b
 
-const OVER_THE_SHOULDER := Vector2(0.24, 0.13)
+const OVER_THE_SHOULDER := Vector2(0.5, 0.2)
 const UPRIGHT_SHOULDER := 0.4
 const FRAMING_S := 2.0
 const FRAMING_DISTANCE_M := 5.0
 
 var framing := false
 var framed := 0.0
+
+const VIEW_BEHIND := {"yaw": 0.0, "pitch": -0.2}
+const VIEW_SWINGS_BACK_S := 0.7
+var view_leaves := {}                # the view at a stop as the visitor left it, while it swings back behind the astronaut
+var view_left_s := 0.0
+
+## At a stop the view stands beside the astronaut: the first move swings it back behind them, and only then the stick flies.
+func _view_swings_back(t_in: Vector3, r_in: Vector3) -> bool:
+	if _check_moves_the_body_itself():
+		return false
+	if view_leaves.is_empty() and active == "suit" and framed > 0.0 and tour.takes_stick(t_in, r_in):
+		framing = false
+		suit_ctl.hold_pos = false
+		view_left_s = 0.0
+		view_leaves = {"yaw": wrapf(cam_yaw, -PI, PI), "pitch": cam_pitch, "framed": smoothstep(0.0, 1.0, framed)}
+	return not view_leaves.is_empty()
+
+func _swing_the_view_back() -> void:
+	if view_leaves.is_empty():
+		return
+	view_left_s += get_process_delta_time() / maxf(Engine.time_scale, 1.0)
+	var k := smoothstep(0.0, 1.0, view_left_s / VIEW_SWINGS_BACK_S)
+	cam_yaw = lerpf(view_leaves["yaw"], VIEW_BEHIND["yaw"], k)
+	cam_pitch = lerpf(view_leaves["pitch"], VIEW_BEHIND["pitch"], k)
+	framed = lerpf(view_leaves["framed"], 0.0, k)
+	if view_left_s >= VIEW_SWINGS_BACK_S:
+		view_leaves = {}
 
 const UPRIGHT_CAMERA_PULL_BACK := 1.6
 const CAMERA_CLEARANCE_M := 0.3
@@ -1155,6 +1252,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			cam_dist = minf(40.0, cam_dist * 1.1)
 	if not WfInput.pressed(e):
 		return
+	hud.begin()
 	for id in ["evaops.astronaut", "evaops.drone", "evaops.camera", "evaops.assist", "evaops.att_hold", "evaops.pos_hold", "evaops.grab",
 			"evaops.tether", "evaops.push", "evaops.boots", "evaops.dock", "evaops.autopilot", "evaops.arms", "evaops.gripper", "evaops.interact", "evaops.help",
 			"evaops.frame", "evaops.training", "evaops.scenario", "evaops.reset", "evaops.checkpoint", "evaops.fault", "evaops.exit", "evaops.helm",
@@ -1213,10 +1311,7 @@ func do_action(id: String) -> void:
 			cam_mode[active] = (cam_mode[active] + 1) % CAMS[active].size()
 			say("Camera: " + CAMS[active][cam_mode[active]])
 		"evaops.assist":
-			var c := _ctl()
-			c.mode = WfEvaControl.Mode.MANUAL if c.mode == WfEvaControl.Mode.ASSIST else WfEvaControl.Mode.ASSIST
-			say(("Manual: the stick drives the valves; nothing stops you but your own counter-thrust." if c.mode == WfEvaControl.Mode.MANUAL
-				else "Assisted: rate damping, attitude hold, brake %s and position hold %s. Every correction uses gas." % [key("evaops.brake"), key("evaops.pos_hold")]))
+			_next_way_to_fly()
 		"evaops.att_hold":
 			var c := _ctl()
 			c.attitude_hold = not c.attitude_hold
@@ -1274,7 +1369,10 @@ func do_action(id: String) -> void:
 			else:
 				scenario.start()
 		"evaops.reset":
-			training_reset()
+			if scenario.running:
+				scenario.restart_stage()
+			else:
+				training_reset()
 		"evaops.checkpoint":
 			to_checkpoint()
 		"evaops.fault":
@@ -1303,7 +1401,7 @@ func do_action(id: String) -> void:
 func touch_state() -> Dictionary:
 	if pkg.is_empty():
 		return {}
-	if ship_map != null and ship_map.visible:
+	if map_is_open():
 		return {"move": "", "look": false, "actions": [], "utility": [["evaops.map", "Close map"]], "probe": touch_probe}
 	if airlock.inside():
 		return airlock.touch_state()
@@ -1369,7 +1467,7 @@ func touch_state() -> Dictionary:
 		["evaops.speed", "Travel speed: %.1f m/s" % tour.speed_m_s()],
 		["evaops.guide", "Pointer and stops: %s" % ("on" if tour.guide_on else "off")],
 		["evaops.scenario", "Free exploration" if scenario.running else "Start First Flight"],
-		["evaops.assist", "Flight help: %s" % ("on" if assisted else "off")],
+		["evaops.assist", "Flying: %s" % way_to_fly()],
 		["evaops.att_hold", "Attitude hold: %s" % ("on" if c.attitude_hold else "off")],
 		["evaops.pos_hold", "Position hold: %s" % ("on" if c.hold_pos else "off")]])
 	if not drone_parked:
@@ -1377,12 +1475,12 @@ func touch_state() -> Dictionary:
 	menu.append_array([
 		["evaops.frame", "Ship: next drift / burn preset"],
 		["evaops.training", "Strict rules" if training else "Training rules"],
-		["evaops.reset", "Refill and start again"],
+		["evaops.reset", "Restart this step" if scenario.running else "Refill and start again"],
 		["evaops.checkpoint", "Back to checkpoint"]])
 	var help := [
 		"Left thumb: fly forward, back and sideways; on magnetic boots it walks.",
 		"Right thumb: turn; on the boots it turns your feet. More switches it to looking around.",
-		"Every push of the thrusters uses nitrogen. Brake stops you relative to the ship.",
+		"Lift your thumb and you brake by yourself. Real flight, without that help, is under More.",
 		"Buttons appear only when they can act: Grab near a hold, Release while holding on."]
 	return {"move": "2d", "look": true, "turn": ["evaops.yaw_left", "evaops.yaw_right", "evaops.pitch_up", "evaops.pitch_down"],
 		"actions": acts, "utility": util, "menu": menu, "help": help, "probe": touch_probe, "panels": hud.panels(),
@@ -1394,6 +1492,25 @@ func touch_probe() -> Dictionary:
 		"boots": suit.boots.armed if suit.boots != null else false, "scenario": scenario.running,
 		"v_suit": snappedf(suit.linear_velocity.length(), 0.001), "cam_yaw": snappedf(cam_yaw, 0.001),
 		"pos": [snappedf(suit.global_position.x, 0.001), snappedf(suit.global_position.y, 0.001), snappedf(suit.global_position.z, 0.001)]}
+
+func way_to_fly() -> String:
+	if _ctl().mode == WfEvaControl.Mode.MANUAL:
+		return "by hand"
+	return "easy" if WfEasyFlight.on else "real"
+
+func _next_way_to_fly() -> void:
+	match way_to_fly():
+		"easy":
+			WfEasyFlight.on = false
+			say("Real flight: the thrusters are as weak as the real ones and nothing stops you by itself. Hold %s to brake; from 2 m/s that takes about 25 s." % key("evaops.brake"))
+		"real":
+			_ctl().mode = WfEvaControl.Mode.MANUAL
+			say("By hand: the stick opens the valves, for turning too. Only your own counter-thrust stops you.")
+		_:
+			WfEasyFlight.on = true
+			suit_ctl.mode = WfEvaControl.Mode.ASSIST
+			drone_ctl.mode = WfEvaControl.Mode.ASSIST
+			say("Easy flight: you fly where you look and brake by yourself when you let go of the stick.")
 
 func _ctl() -> WfEvaControl:
 	return suit_ctl if active == "suit" or docked or drone_parked else drone_ctl
@@ -1460,6 +1577,16 @@ func let_go_for_flight() -> void:
 	hold_id = ""
 	rail.drop()
 
+## Said at the first input, when the opening card gives way to the readings.
+func greet() -> void:
+	for m in messages:
+		m["at"] = t_sim
+	if active == "suit" and easy.flies(suit_ctl) and not scenario.running and not airlock.inside():
+		say("Easy flight: you brake by yourself when you let go of the keys. %s changes to real flight." % key("evaops.assist"))
+
+func map_is_open() -> bool:
+	return ship_map != null and ship_map.visible
+
 func toggle_map() -> void:
 	if ship_map == null:
 		ship_map = WfExteriorMap.new(self)
@@ -1477,6 +1604,7 @@ func _release_the_hold() -> void:
 
 ## The hands have a new hold: at a grab, or at the next anchor along the rail.
 func took_hold(h: Dictionary) -> void:
+	easy.coasting["suit"] = false
 	suit.hold_anchor = h["p"]
 	_checkpoint()
 	scenario_event("held:" + h["kind"] + ":" + h["id"])
@@ -1539,7 +1667,8 @@ func toggle_boots() -> bool:
 		say("Boot magnets off. You float beside the ship.")
 	else:
 		suit.boots.arm(true)
-		say("Boot magnets on. They hold when your soles touch the walkway.")
+		say("Boot magnets on. Your thrusters bring you down to the walkway." if easy.flies(suit_ctl) and easy.comes_down()
+			else "Boot magnets on. They hold when your soles touch the walkway.")
 	scenario_event("boots:" + ("on" if suit.boots.armed else "off"))
 	return true
 
@@ -1548,8 +1677,9 @@ func push_off() -> bool:
 		# release both pads, then the legs push the body off the plate along its normal (the same push the hands give at a hold)
 		var n := suit.boots.normal
 		suit.boots.arm(false)
+		easy.coasting["suit"] = true
 		suit.add_impulse(n * float(pkg["rules"]["push_dv_m_s"]))
-		say("Boots released and pushed off the walkway at %.2f m/s. Nothing slows you now except thrust, a hold or the tether." % float(pkg["rules"]["push_dv_m_s"]))
+		say("Boots released and pushed off the walkway at %.2f m/s. You coast until you steer or brake (%s)." % [float(pkg["rules"]["push_dv_m_s"]), key("evaops.brake")])
 		scenario_event("boots:push")
 		return true
 	if not suit.held:
@@ -1562,8 +1692,9 @@ func _push_off_the_hold() -> void:
 	suit.held = false
 	hold_id = ""
 	var dirn := -cam.global_transform.basis.z if active == "suit" else suit.global_transform.basis.z
+	easy.coasting["suit"] = true
 	suit.add_impulse(dirn.normalized() * float(pkg["rules"]["push_dv_m_s"]))
-	say("Pushed off at %.2f m/s. Nothing slows you now except thrust or a hold." % float(pkg["rules"]["push_dv_m_s"]))
+	say("Pushed off at %.2f m/s. You coast until you steer or brake (%s)." % [float(pkg["rules"]["push_dv_m_s"]), key("evaops.brake")])
 
 func tether() -> bool:
 	if suit.tether_on:
@@ -1700,7 +1831,7 @@ func _redock_training() -> void:
 
 # ---------------------------------------------------------------------------------------------------------------- resets / checkpoint
 func _checkpoint() -> void:
-	checkpoint = {"suit": rail.upright_frame() if rail.on() else suit_frame(), "hold": hold_id, "vs": Vector3.ZERO, "docked": docked, "backpack": backpack.worn, "drone": drone_frame(), "frame": frame_mode,
+	checkpoint = {"suit": rail.upright_frame() if rail.on() else suit_frame(), "hold": hold_id, "held": suit.held, "vs": Vector3.ZERO, "docked": docked, "backpack": backpack.worn, "drone": drone_frame(), "frame": frame_mode,
 		"parked": drone_station.waits_for_the_astronaut(), "airlock": airlock.record() if airlock.inside() else {}}
 
 func to_checkpoint() -> void:
@@ -1728,7 +1859,7 @@ func to_checkpoint() -> void:
 		airlock.leave_open()
 	place_suit(checkpoint["suit"])
 	hold_id = checkpoint["hold"]
-	suit.held = true
+	suit.held = checkpoint["held"]
 	suit.hold_anchor = suit.global_position
 	airlock.back_to(checkpoint["airlock"])
 	if not docked and not drone_parked:
@@ -1740,10 +1871,7 @@ func training_reset() -> void:
 	if not training:
 		say("Operational rules: no training reset. Resupply only through the drone or the station.", false)
 		return
-	reserve.training_reset()
-	drone_gas.training_reset()
-	backpack.tank.training_reset()
-	world.station["cartridges"] = int(pkg["station"]["cartridges"])
+	refill()
 	start_free(true)
 	if start_kind == "WALKWAY":
 		start_walkway(false)
@@ -1754,6 +1882,12 @@ func training_reset() -> void:
 	else:
 		scenario.offer_first_goal()
 	say("Tanks refilled for training.")
+
+func refill() -> void:
+	reserve.training_reset()
+	drone_gas.training_reset()
+	backpack.tank.training_reset()
+	world.station["cartridges"] = int(pkg["station"]["cartridges"])
 
 func start_free(announce: bool) -> void:
 	for c in cartridges:
@@ -1795,6 +1929,8 @@ func start_free(announce: bool) -> void:
 		suit.boots.arm(false)
 	suit_ctl.hold_pos = false
 	suit_ctl.mode = WfEvaControl.Mode.ASSIST
+	easy.coasting = {"suit": false, "drone": false}
+	view_leaves = {}
 	active = "suit"
 	_checkpoint()
 	if scenario != null:
@@ -1820,13 +1956,10 @@ func start_tour() -> void:
 	tour.take_up(WfSession.spacewalk)
 	_view_from_outside_the_hatch()
 	_checkpoint()
-	var seen := "" if tour.done_count() == 0 else "%d of %d stops seen. " % [tour.done_count(), tour.checkpoints.size()]
-	say("%sYou wear a flight backpack with %.1f kg of nitrogen. %s flies you to the next stop, your %s fly you anywhere, %s opens the map." % [
-		seen, backpack.tank.usable(), key("evaops.go"), WfInput.movers(), key("evaops.map")])
 
 func _view_from_outside_the_hatch() -> void:
-	cam_yaw = -0.6
-	cam_pitch = -0.6
+	cam_yaw = VIEW_BEHIND["yaw"]
+	cam_pitch = VIEW_BEHIND["pitch"]
 	cam_dist = 3.0
 
 ## The walkway start (LOCO-002): Wayfarer in DRIFT (no field at all), the astronaut standing on the magnetic walkway beside the rail with
@@ -1850,8 +1983,6 @@ func start_walkway(announce: bool) -> void:
 	cam_yaw = 0.6
 	cam_pitch = -0.3
 	_checkpoint()
-	say("Nothing pulls you down out here: the magnets in your boots hold you to the walkway. %s and %s walk, %s and %s turn, %s pushes off." % [
-		key("evaops.fwd"), key("evaops.back"), key("evaops.yaw_left"), key("evaops.yaw_right"), key("evaops.push")])
 	if announce:
 		scenario_event("start:walkway")
 

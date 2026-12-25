@@ -9,6 +9,7 @@ extends RefCounted
 
 var ops
 var drives_input := true
+var flies_by_the_view := false        # the stick goes the visitor's way: along the view, easy or real
 var t_in := Vector3.ZERO
 var r_in := Vector3.ZERO
 var brake := false
@@ -21,7 +22,7 @@ var drone_face := Vector3.ZERO
 var drone_vmax := 0.5
 var drone_up := Vector3.UP
 var results := {}
-const CHECKS := 54                    # 34 EVA Operations checks, 10 magnetic-boot checks (LOCO-002), 10 for the backpack and the flight round the ship
+const CHECKS := 65                    # 34 EVA Operations checks, 10 magnetic-boot checks (LOCO-002), 10 for the backpack and the flight round the ship, 11 for the visitor's flying
 var fails: Array = []
 var t0 := 0
 
@@ -31,6 +32,7 @@ func run(o) -> void:
 	suit_up = ops.world.rail_up
 	drone_up = ops.world.rail_up
 	ops.training = true
+	WfEasyFlight.on = false
 	await _steps(5)
 	if _want("momentum"): await _momentum()
 	if _want("thrust"): await _thrust()
@@ -51,6 +53,7 @@ func run(o) -> void:
 	if _want("first_flight"): await _first_flight()
 	if _want("backpack"): await _backpack()
 	if _want("exterior_tour"): await _exterior_tour()
+	if _want("easy_flight"): await WfEvaEasyCheck.new(self).run()
 	_ledger()
 	if only == "" and results.size() < CHECKS:
 		fails.append("only %d of %d checks ran" % [results.size(), CHECKS])

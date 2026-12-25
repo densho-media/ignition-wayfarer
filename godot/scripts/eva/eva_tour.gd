@@ -372,7 +372,7 @@ func toggle_travel() -> bool:
 	if travelling:
 		stop_travel()
 		host.say("Travel assist off: braking. You have the controls.")
-		host.suit_ctl.hold_pos = true
+		host.suit_ctl.hold_pos = not host.easy.flies(host.suit_ctl)
 		host.suit_ctl.hold_point = host.suit.global_position
 		return true
 	if not host.backpack.worn:
@@ -553,7 +553,7 @@ func step(dt: float) -> void:
 
 func waypoint() -> Dictionary:
 	if not touring:
-		return WfInspection.waypoint(host)
+		return WfInspection.waypoint(host) if WfInspection.active() else host.scenario.waypoint()
 	if resting() or viewing >= 0 or way.size() < 2:
 		return {}
 	var c := cost()

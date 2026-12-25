@@ -196,9 +196,8 @@ func _after_field(state: PhysicsDirectBodyState3D, a_field: Vector3) -> void:
 		w = Vector3.ZERO
 		if carried_to != null:
 			var goal: Transform3D = carried_to
-			var turn := Quaternion(goal.basis.orthonormalized() * r.transposed()).normalized()
 			v = ((goal.origin - state.transform.origin) / dt).limit_length(CARRIED_SPEED_MAX_M_S)
-			w = (turn.get_axis() * (turn.get_angle() / dt)).limit_length(CARRIED_TURN_MAX_RAD_S) if absf(turn.w) < 1.0 - 1e-9 else Vector3.ZERO
+			w = (rotation_vector(r, goal.basis.orthonormalized()) / dt).limit_length(CARRIED_TURN_MAX_RAD_S)
 	# ---- tether: inextensible line at full length
 	tether_taut = false
 	if tether_on:
@@ -212,6 +211,15 @@ func _after_field(state: PhysicsDirectBodyState3D, a_field: Vector3) -> void:
 			tether_taut = true
 	state.linear_velocity = v
 	state.angular_velocity = w
+
+## The turn from one attitude to another as axis times angle (rad). Quaternion.get_axis() is no unit vector below half a degree.
+static func rotation_vector(from: Basis, to: Basis) -> Vector3:
+	var turn := Quaternion(to * from.transposed()).normalized()
+	if turn.w < 0.0:
+		turn = -turn
+	var half_sine := Vector3(turn.x, turn.y, turn.z)
+	var length := half_sine.length()
+	return half_sine * (2.0 * atan2(length, turn.w) / length) if length > 1e-9 else Vector3.ZERO
 
 ## A momentum exchange with something much heavier (the ship): the body gains dv (world) at the next step.
 func add_impulse(dv: Vector3) -> void:

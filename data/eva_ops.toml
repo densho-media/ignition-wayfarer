@@ -77,6 +77,20 @@ autopilot_brake_fraction = 0.5     # plan braking at this fraction of the axis a
 follow_offset_m = [1.5, 0.6, 1.5]  # drone follow station behind, above and to the side of the astronaut (suit frame)
 approach_gate_m = 0.50             # final docking approach starts here (eva_drone.toml near_suit approach_m[0])
 
+# The easy way to fly, on until the visitor picks the real one: the stick asks for a speed along the view and the suit brakes when nobody
+# asks. Every push is still thrust through the same nozzles and burns the same nitrogen per metre per second; the one assumption beyond the
+# published hardware is thrusters this many times stronger, because the MMU's own need about 25 s to stop from 2.2 m/s. Real flight keeps the
+# rated thrust. All values are PROTOTYPE training values.
+[easy_flight]
+top_speed_m_s = 3.0
+stop_s = 5.0                       # from the top speed to rest
+top_speed_share_of_dv = 0.13       # never faster than this share of the speed changes the nitrogen still buys
+thruster_strength = 8.0            # times the rated thrust, astronaut only
+drone_top_speed_m_s = 1.0
+settle_s = 0.4                     # time constant of the last part of a stop
+landing_from_m = 1.5               # boots on, soles this near the walkway: the suit comes down by itself ...
+landing_speed_m_s = 0.2            # ... at this speed
+
 # LOCO-002 magnetic boots (Explore Exterior). A PROTOTYPE mechanism, not canon: FLIGHT_EVA stays HOLD and no IGNITION owner row
 # defines suit boots. Each Y155 boot carries one electro-permanent magnet pad in its sole (switched by a current pulse, holding with no
 # power): it holds only on the designated walkway below, never on the hull skin, the Brow or the rails. Both values that decide what a
@@ -122,7 +136,7 @@ centre_suit_m = [0.0, 1.16, -0.36] # in the suit frame (origin between the feet,
 # forward of it, and the ways out start there.
 [exit]
 hold_from_hatch_m = 3.25
-first_goal_from_hatch_m = 9.25     # the hatch start's first goal: the anchor this far forward along the same rail
+first_goal_from_hatch_m = 5.75     # the hatch start's first goal: the anchor this far forward, before the frame strut that crosses the rail
 
 # The way out through the EVA airlock: trunk, chamber, outer hatch, and one unbroken handrail to the equipment station. The runtime draws it
 # inside the engineering model's solid airlock fitting (its outside size is kept). Lock size, doors, interior and cycle time are OPEN in the
