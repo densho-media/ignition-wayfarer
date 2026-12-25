@@ -257,15 +257,18 @@ export function showRouteOnStartPage({ root, engineerRoot, page, siteRoot = '../
 }
 
 // ---- on a simulation's page -------------------------------------------------------------------------------------------------------------
-export function showRouteOnSimulation({ root, engineerRoot, slug, siteRoot, trainee = openTrainee() }) {
+export function showRouteOnSimulation({ root, engineerRoot, placeLink, slug, siteRoot, trainee = openTrainee() }) {
   const atExperiments = () => isTrainee(trainee) && trainee.state.at === 'experiments';
   const left = placeAboard(shipSession());
-  if (!atExperiments() && !left) return;
+  if (!atExperiments()) {
+    if (left) Object.assign(placeLink, { hidden: false, href: siteRoot + left.href, title: `The ship keeps your place: ${left.where}` });
+    return;
+  }
   const backAboard = link(siteRoot + (left ?? ABOARD.interior).href, 'Back aboard', 'route-quiet');
 
   function draw() {
     engineerRoot.hidden = !atExperiments();
-    if (!atExperiments()) return left ? placeKept(left) + actions(backAboard) : '';
+    if (!atExperiments()) return '';
     const next = experimentAfter(slug), step = SUGGESTED.indexOf(slug) + 1;
     return `<p class="route-at" tabindex="-1"><b>Trainee route, part ${order('experiments') + 1} of ${CHECKPOINTS.length}:</b> ${
       step ? `experiment ${step} of ${SUGGESTED.length}. ${EXPERIMENTS[slug][1]}.` : NAMES.experiments}</p>${actions(
@@ -277,7 +280,7 @@ export function showRouteOnSimulation({ root, engineerRoot, slug, siteRoot, trai
     fly: () => goOn(experimentAfter(slug) ? trainee.skip : trainee.complete),
     leave: () => trainee.exploreFreely(),
   });
-  if (atExperiments() && trainee.state.stops.experiments !== slug) trainee.reachStop(slug);
+  if (trainee.state.stops.experiments !== slug) trainee.reachStop(slug);
   refresh();
-  if (atExperiments()) bringEngineer(engineerRoot, { siteRoot, checkpoint: 'experiments', stop: slug });
+  bringEngineer(engineerRoot, { siteRoot, checkpoint: 'experiments', stop: slug });
 }

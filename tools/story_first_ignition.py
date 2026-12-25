@@ -53,11 +53,11 @@ def build(out_dir, revision, built, page):
     (out_dir / 'first_ignition.json').write_text(json.dumps(d, separators=(',', ':')) + '\n')
     body = f'''<header><p class="eyebrow">Simulations · training scenario</p><h1>{SIM_NAME["first-ignition"]}</h1>
 <p class="lead">Light the four engines of the Fiji Drive from a couch on the burn deck. Then the drive runs away, the shutdown does not work, and you have to stop it by hand
-before the ship is too fast to stop.</p></header>
+before the ship is too fast to stop. It is a what-if, not part of the official design.</p></header>
 <section class="burn ig" id="ig" data-phase="ready">
   <div class="b-main">
     <div class="b-stage" id="ig-stage"><canvas id="ig-gl" aria-label="First-person view from the burn couch, with the drive display over your chest"></canvas><div id="b-veil" aria-hidden="true"></div>
-      <p class="b-tag">TRAINING SIMULATION · a what-if, not part of the official design · the room is a picture of the ship model</p></div>
+      <p class="b-tag">Training simulation · a what-if</p></div>
     <div class="b-side">
       <div class="ig-status" id="ig-status" aria-live="polite"></div>
       <ol class="ig-log" id="ig-log" aria-label="Ship channel" aria-live="polite"></ol>

@@ -3,6 +3,7 @@
 // Presentation only: the physics is the studies'. Blender frame (x bow, y, z dorsal) -> three (x, z, -y).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { cyl, mat, rod, v3 } from './ship-shapes.js';
 const $ = s => document.querySelector(s);
 const DATA = 'fortress.json';
 const G0 = 9.80665;
@@ -45,18 +46,6 @@ const level = u => (u <= 0.8 ? 'ok' : u <= 1.0 ? 'near' : 'over');
 const COL = { ok: 0x3fae6a, near: 0xe0a83a, over: 0xe0523f, neutral: 0x8a8f99, new: 0x5aa9ff, req: 0xd36bd0 };
 
 // ---- geometry, all from fortress.json ----
-const v3 = (x, y, z) => new THREE.Vector3(x, z, -y);                          // Blender frame -> three
-function cyl(r, x0, x1, mat, y = 0, z = 0, seg = 24) {
-  const g = new THREE.CylinderGeometry(r, r, x1 - x0, seg, 1, false); g.rotateZ(Math.PI / 2);
-  const m = new THREE.Mesh(g, mat); m.position.copy(v3((x0 + x1) / 2, y, z)); return m;
-}
-function rod(a, b, r, mat) {
-  const A = v3(...a), B = v3(...b), d = B.clone().sub(A), L = d.length();
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 6), mat);
-  m.position.copy(A).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m;
-}
-const mat = (c, o = 1) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.65, metalness: 0.15, transparent: o < 1, opacity: o });
-
 function build() {
   const G = D.geometry, root = new THREE.Group();
   const aft = G.x_aft, deck = G.farm_x[0];

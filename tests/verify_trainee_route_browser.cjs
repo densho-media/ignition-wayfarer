@@ -156,7 +156,7 @@ server.listen(0, '127.0.0.1', async () => {
     await press(page, 'Leave the route');
     await page.reload(); await page.waitForSelector('#route .route-at');
     assert.match(await page.locator('#route').textContent(), /keeps your place: at the helm/);
-    await page.goto(`${base}engineering/burn/`); await page.waitForSelector('#trainee-route .route-at');
+    await page.goto(`${base}engineering/burn/`); await page.waitForSelector('#ship-place');
     assert.equal(await page.getByRole('link', { name: 'Back aboard' }).getAttribute('href'), '../../exterior/');
     await page.evaluate(() => sessionStorage.clear());
     await page.goto(`${base}exterior/`); await page.waitForLoadState('networkidle');

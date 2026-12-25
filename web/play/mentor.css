@@ -46,5 +46,5 @@
 /* On a simulation's page the route takes the place of the guided tour's strip. */
 #trainee-route { max-width: none; padding: 4px 14px; border-width: 0 0 1px 3px; border-left-color: var(--accent); border-radius: 0; }
 #trainee-route .route-act { align-items: center; }
-#trainee-route:not([hidden]) ~ .wos-journey { display: none; }
+body:has(#trainee-route:not([hidden])) .wos-journey { display: none; }
 #trainee-engineer { padding: 8px 14px; }

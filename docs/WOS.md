@@ -79,8 +79,13 @@ the turning rings. The push and the heat link to the engine page `engineering/ve
 are labelled on a picture of the model's own engine geometry, drawn at build time (`tools/engine_picture.py`); three.js and the geometry load only
 when a visitor asks to turn it. The label points on the whole ship are places in the `ship-side` thumbnail, so a new capture keeps its framing.
 
+**Finding things.** Discover shows what a visitor can enter first (walk inside, go outside, fly the ship, Luna Yard, film sets), then the ride, the
+world and the background. The simulations stand in four groups (`wos.SIM_GROUPS`); the section row shows the group of the open page, the sheet all of
+them. `tools/story_related.py` links every study with its simulations and its neighbours; a new record joins a subject there.
+
 **Visitor words.** Outside a closed Source fold a page carries plain words and the five marks only. `tools/visitor_words.py` rewrites the built
 pages and fails the site build on a code name, record number, canon, owner or working-status word, a capital G for gravity, or an SVG that does not open.
+A Source fold is marked *For the team*.
 
 ## 3. Layout profiles
 
@@ -99,9 +104,12 @@ screen and the rail 76 px of a landscape one. `body.wos[data-kind]` names the wo
   to the window. Picking uses the canvas rectangle. Full screen hides the shell.
 - `overview` (Discover, Simulations): a band and card grids that use the width; the page scrolls; one column of horizontal cards on a
   terminal.
-- `launch` (Interior, Exterior): the picture, one line, a "Try this" strip, the start panel; Controls and About behind disclosures.
+- `launch` (Interior, Exterior): the picture, one line, a "Try this" strip, the start panel; Controls and About behind disclosures. Go outside
+  has two pictures side by side, the spacewalk and the helm, each with its own starts (`web/exterior/ways.css`).
 - `sim` (Fusion Ignition, Ignition, Dust, The Burn, Human limits): on a workstation the width limit goes, the stage takes the remaining height and the side panel docks right;
   on a terminal the stage is sticky (about 46 % of the height) and every control scrolls beneath it. No control is hidden at any size.
+  Every simulation page has one layout (`tools/story_sim.py`, `web/engineering/sim.css`): a title line, the simulation on the first screen, the
+  text and the labels below it. Text that changes while it runs has a box of fixed height, so the picture and the controls stay where they are.
 - `record` (Status, Engineering): long reading pages keep a reading width and scroll. The ship-state table reads as rows on a terminal
   (name and value, then class and status).
 
