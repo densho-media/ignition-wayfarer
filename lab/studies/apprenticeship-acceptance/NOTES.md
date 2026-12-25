@@ -6,7 +6,7 @@
 | Question | Does the whole trainee route, from the Moon through Luna Yard and the ship to the helm, hold on a phone in both orientations, and what happens when the network, the graphics or an impatient thumb interrupts it? |
 | Model base | main 550b8e0 (`baseline_ship_detail_2026_12_24`, geometry unchanged) |
 | Open owner questions | none; the real phone is #144 |
-| Review | the live site: *I want to come aboard* on the start page; results in `references/evidence/apprenticeship_acceptance_205.json` |
+| Review | the live site: *Visit Luna Yard* on the start page; results in `references/evidence/apprenticeship_acceptance_205.json` |
 
 # The whole apprenticeship on a phone (#205)
 

@@ -10,6 +10,8 @@ const STATUS_ROW_PX := 44.0
 const DESKTOP_FONT := 17
 const COMPACT_FONTS := [16, 15, 14, 13]
 const ROW_PX := 24.0
+const KEYS_GAP_PX := 5
+const BESIDE_THE_CARD_SHARE := 0.24
 const PLACINGS_UNTIL_THE_TEXT_HAS_ITS_SIZE := 3
 const BACK := Color(0.02, 0.04, 0.08, 0.90)
 const EDGE := Color(0.95, 0.62, 0.16)
@@ -56,7 +58,7 @@ func show_words(speaker: String, words: String, actions: String, certainty: Stri
 	if certainty != "":
 		out += "\n[color=#%s]%s[/color]" % [QUIET.to_html(false), certainty]
 	if actions != "":
-		out += "\n" + WfKeyText.rich(actions)
+		out += "\n[font_size=%d] [/font_size]\n" % KEYS_GAP_PX + WfKeyText.rich(actions)
 	if out != _shown:
 		_shown = out
 		text.text = out
@@ -124,3 +126,12 @@ func _draw_chart() -> void:
 		if limit >= 0.0:
 			chart.draw_rect(Rect2(x0 + wide * limit - 1.0, y + ROW_PX * 0.5 - 8.0, 2.0, 16.0), LIMIT)
 		chart.draw_string(font, Vector2(chart.size.x - value_px, base), r[2], HORIZONTAL_ALIGNMENT_LEFT, -1, px, INK)
+
+## A view (WfLine.vehicle axes) turned aside on a phone held sideways, so what it shows stands beside the card and not behind it.
+static func beside_the_card(view: Dictionary, upright: bool) -> Dictionary:
+	if view.is_empty() or not WfInput.compact() or upright:
+		return view
+	var eye := WfLine.g(view["eye"])
+	var target := WfLine.g(view["target"])
+	var over := (target - eye).cross(-view.get("up", Vector3.UP)).normalized() * eye.distance_to(target) * BESIDE_THE_CARD_SHARE * 2.0
+	return view.merged({"target": WfLine.vehicle(target + over)}, true)

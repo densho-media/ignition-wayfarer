@@ -20,7 +20,9 @@ var catch_rec := {}                 # the last handhold catch: {anchor, speed_m_
 var log_rec := {}                   # the work station's check-in record
 var station_x := INF
 var station_n := Vector3.ZERO
-var marker: Label3D = null
+var _stood_at_station := false
+var marker: Node3D = null
+var guide_on := true
 
 func _init(h) -> void:
 	host = h
@@ -36,15 +38,62 @@ func _init(h) -> void:
 			var th := deg_to_rad(float(o["theta_deg"]))
 			station_n = Vector3(0, sin(th), -cos(th))
 	if station_x < INF:
-		marker = Label3D.new()
-		marker.text = "WORK STATION\nstoreroom port"
-		marker.font_size = 40
-		marker.pixel_size = 0.0025
-		marker.modulate = Color(1.0, 0.82, 0.35)
-		marker.outline_size = 8
-		marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		marker.position = Vector3(station_x, 0, 0) + station_n * 0.45
+		marker = _work_station()
 		host.world.add_child(marker)
+
+const STATION_DEG := 100.0          # PROTOTYPE: on the free wall between the storeroom port and the handrail
+const STATION_WALL_M := 0.72
+const PANEL_M := Vector3(0.46, 0.05, 0.34)
+const SCREEN_M := Vector3(0.34, 0.012, 0.20)
+
+## A panel on the trunk's wall with a screen, a lamp and two hand loops, readable from the rail.
+func _work_station() -> Node3D:
+	var out := Vector3(0, sin(deg_to_rad(STATION_DEG)), -cos(deg_to_rad(STATION_DEG)))
+	var root := Node3D.new()
+	root.transform = Transform3D(Basis(Vector3.RIGHT, -out, Vector3.RIGHT.cross(-out)), Vector3(station_x, 0, 0) + out * STATION_WALL_M)
+	_station_part(root, PANEL_M, Vector3.ZERO, host._mat(Color(0.13, 0.15, 0.18)))
+	_station_part(root, SCREEN_M, Vector3(0.0, 0.03, -0.03), host._mat(Color(0.20, 0.55, 0.75), 0.9))
+	_station_part(root, Vector3(0.40, 0.02, 0.03), Vector3(0.0, 0.035, 0.12), host._mat(Color(1.0, 0.82, 0.35), 1.6))
+	for side in [-1.0, 1.0]:
+		_station_part(root, Vector3(0.025, 0.09, 0.22), Vector3(side * 0.27, 0.03, 0.0), host._mat(Color(0.95, 0.62, 0.16)))
+	var name_plate := Label3D.new()
+	name_plate.text = "WORK STATION"
+	name_plate.font_size = 48
+	name_plate.pixel_size = 0.0008
+	name_plate.outline_size = 0
+	name_plate.transform = Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(0.0, 0.038, -0.03))
+	root.add_child(name_plate)
+	return root
+
+static func _station_part(root: Node3D, size: Vector3, at: Vector3, paint: Material) -> void:
+	var part := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	part.mesh = box
+	part.position = at
+	part.material_override = paint
+	root.add_child(part)
+
+# The marker ------------------------------------------------------------------------------------------------------------------------------
+
+## Where the next step is, for the walk's pointer; {} where the rail and the prompts lead by themselves.
+func waypoint() -> Dictionary:
+	if complete():
+		return {}
+	if host.move == "WALK":
+		var k := WfFrames.ring_index(host.walk_zone)
+		return WfDeckWay.waypoint(host, k, WfDeckWay.ladder_foot(host, k), "Ladder to the trunk")
+	if host.move == "LINE" and host.line.zone != "SHIP":
+		return {"p": host.line.at(float(host.line.marks["port"]))[0], "frame": host._frame_pivot(), "label": "Opening to the trunk"}
+	if next_step() == "station":
+		return {"p": marker.position, "frame": host.frames["STATIONARY"], "label": "Work station"}
+	return {}
+
+func waypoint_world(w: Dictionary) -> Vector3:
+	return WfDeckWay.world_place(w)
+
+func wants_the_station() -> bool:
+	return next_step() == "station" and station_x < INF
 
 func is_done(step: String) -> bool:
 	return done.has(step)
@@ -109,6 +158,13 @@ func step() -> void:
 		mark("trunk")
 	if host.move == "FLOAT" and is_done("trunk"):
 		mark("float")
+	_look_at_the_station_on_stopping()
+
+func _look_at_the_station_on_stopping() -> void:
+	var there: bool = wants_the_station() and station_in_reach() and host.actor.linear_velocity.length() < 0.05
+	if there and not _stood_at_station:
+		host.draw_the_eye_to(marker.position)
+	_stood_at_station = there
 
 func on_catch(anchor: String, speed: float, impulse: float) -> void:
 	catch_rec = {"anchor": anchor, "speed_m_s": snappedf(speed, 0.001), "impulse_n_s": snappedf(impulse, 0.01), "clock_s": snappedf(WfSession.clock_s, 0.01)}
@@ -133,11 +189,8 @@ func use_station() -> String:
 		"drums": [host.drum[0]["mode"], host.drum[1]["mode"]], "profile": rows, "catch": catch_rec}
 	mark("station")
 	save()
-	var parts: Array = []
-	for r in rows:
-		parts.append("%.0f m %.2f g" % [r[0], r[1]])
-	return "WORK STATION (storeroom port): checked in at ship time %s. Mode %s, rings %.1f rpm, drums A %s and B %s. Your transfer: %s.%s" % [
-		WfSession.clock_text(), host.ctl.mode, log_rec["ring_rpm"], host.drum[0]["mode"], host.drum[1]["mode"], ", ".join(parts), WfInspection.station_text()]
+	var on_the_deck: float = rows[0][1] if not rows.is_empty() else 0.0
+	return "Checked in, shift done. You weighed %.2f g on the deck and nothing here: only the ring gives weight.%s" % [on_the_deck, WfInspection.station_text()]
 
 ## A few points of the measured profile, deck to trunk: [radius m, g at rest].
 func profile_rows() -> Array:
@@ -171,7 +224,7 @@ func step_text() -> String:
 	var catch_key: String = host.key("exc.use")
 	match next_step():
 		"climb" when host.move == "WALK":
-			return "Walk to the ladder in ring A."
+			return "Follow the marker to the ladder. It is in %s." % WfDeckWay.ladder_room(host, WfFrames.ring_index(host.walk_zone))
 		"float":
 			return "Let go of the rail: %s pushes you off the way you look." % host.key("exc.jump") if host.float_push_label() != "" else ""
 		"catch":
@@ -182,7 +235,7 @@ func step_text() -> String:
 			return "Press %s: pull yourself back onto the rail." % catch_key
 		"station":
 			return "Press %s: check in at the work station." % catch_key if station_in_reach() \
-				else "Float to the work station with the yellow tag and stop there."
+				else "Pull yourself to the work station: you stop there by yourself."
 	return ""
 
 func lines() -> Array:

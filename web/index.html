@@ -25,18 +25,46 @@
       <p class="dv-hook">A crewed fusion ship, designed as if it had to fly.</p>
       <p class="dv-act"><a class="button" href="explore/" id="go-explore"><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/></svg>Explore the ship</a></p>
       <p class="dv-meta" id="explore-meta">Interactive 3D model, loads when you open it</p>
-      <p class="dv-links"><a href="#start-here" id="go-science">Where to start <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="dv-links"><a href="#aboard" id="go-science">Go aboard <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="dv-down" href="#ambition">Scroll for the story <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
     </div>
   </section>
 
+  <section class="dv-ch" id="aboard" aria-labelledby="dv-aboard">
+    <div class="dv-duo">
+      <a class="dv-pic" href="interior/" id="pic-interior" data-play="#interior" tabindex="-1"><img src="thumbs/aboard-inside-600.webp" srcset="thumbs/aboard-inside-360.webp 360w, thumbs/aboard-inside-600.webp 600w"
+        sizes="(max-width: 699px) and (min-height: 500px) 50vw, (min-width: 1700px) 400px, (min-width: 1100px) 25vw, 50vw" width="600" height="675" loading="lazy" decoding="async"
+        alt="Inside ring A: the newcomer in the grey issued induction suit with a visitor band and the instructor in dark Great Union test gear with an orange harness, standing in the habitation aisle"><span class="dv-tc">Model</span><span class="dv-go">Walk inside <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="dv-pic" href="exterior/" id="pic-exterior" data-play="#exterior" tabindex="-1"><img src="thumbs/aboard-outside-600.webp" srcset="thumbs/aboard-outside-360.webp 360w, thumbs/aboard-outside-600.webp 600w"
+        sizes="(max-width: 699px) and (min-height: 500px) 50vw, (min-width: 1700px) 400px, (min-width: 1100px) 25vw, 50vw" width="600" height="675" loading="lazy" decoding="async"
+        alt="Outside on the hull: the instructor in the Y155 EVA suit standing on a fuel tank in mag boots, the companion drone hovering beside the shoulder"><span class="dv-tc">Model</span><span class="dv-go">Go outside <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="dv-ch-t">
+      <p class="dv-eyebrow">Life aboard</p>
+      <h2 id="dv-aboard">Half Earth gravity, from spin</h2>
+      <p>Two rings turn at <!--wos:value ring_rpm-->, so the floor <!--wos:value floor_radius--> from the axis pulls at
+        <!--wos:value spin_gravity-->, for a design crew of <!--wos:value crew_rated-->. Walk the ring as the newcomer beside your
+        instructor, or suit up and step outside with the companion drone.</p>
+      <ul class="dv-ev" aria-label="Evidence">
+        <li class="ev ev-phys"><span aria-hidden="true">●</span> Physics: spin gravity</li>
+        <li class="ev ev-target"><span aria-hidden="true">◇</span> Target: <!--wos:value crew_rated--> crew</li>
+      </ul>
+      <p class="dv-act"><a class="button secondary" href="interior/" id="go-interior"><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.5 20.5h17"/></svg><span>Walk inside</span></a>
+        <a href="exterior/" id="go-exterior"><span>Go outside</span> <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <p class="dv-meta" id="play-meta">Interactive · touch or keyboard · inside and out in one session</p>
+    </div>
+  </section>
+
   <section class="dv-start" id="start-here" aria-labelledby="dv-start">
-    <h2 id="dv-start" class="sr-only">Start here</h2>
+    <h2 id="dv-start">More to try right away</h2>
+    <ul class="dv-doors dv-doors-pic">
+      <li><a href="exterior/" id="go-helm" data-play="#helm"><img src="thumbs/fly-ship-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><span class="dv-tc">Model</span><b>Fly the ship</b><span>Take the helm at Luna Yard and set course for a planet.</span></a></li>
+      <li><a href="engineering/build/#visit-surface" id="go-yard"><img src="thumbs/luna-yard-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><span class="dv-tc">Model</span><b>Visit Luna Yard</b><span>Start on the Moon as a trainee and ride the lift to the yard where the ship is built.</span></a></li>
+      <li><a href="sets/" id="go-sets"><img src="thumbs/film-sets-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><span class="dv-tc">Model</span><b>Film sets</b><span>Look round each room through its saved cameras and take the picture with you.</span></a></li>
+    </ul>
     <ul class="dv-doors">
-      <li><a href="explore/"><b>I want to look</b><span>Turn the ship in 3D, walk inside, go outside.</span></a></li>
       <li><a href="simulations/"><b>I want to understand</b><span>Five questions, each with a simulation to try.</span></a></li>
       <li><a href="engineering/"><b>I want to check your work</b><span>The engineering records, sources and open problems.</span></a></li>
-      <li><a href="engineering/build/#visit-surface"><b>I want to come aboard</b><span>Start on the Moon as a trainee, then inspect the ship, live in it and fly it.</span></a></li>
     </ul>
     <div class="dv-legend" id="labels"><p>Every claim on this site starts with one of these marks:</p>
       <!--wos:key--></div>
@@ -44,7 +72,7 @@
 
   <div class="dv-ride" id="ride">
     <h2>Ride through the ship in 60 seconds</h2>
-    <figure><video id="ride-film" muted playsinline controls preload="none" poster="ride/ride.webp" width="1280" height="720" aria-label="A 60-second ride: round the outside, in through the docking port, along the trunk, down the crew tube, through the garden and out to the engines">
+    <figure><video id="ride-film" muted playsinline controls preload="none" data-poster="ride/ride.webp" width="1280" height="720" aria-label="A 60-second ride: round the outside, in through the docking port, along the trunk, down the crew tube, through the garden and out to the engines">
       <source src="ride/ride-small.mp4" type="video/mp4" media="(max-width: 699px)"><source src="ride/ride.mp4" type="video/mp4">
       <track kind="captions" src="ride/ride.vtt" srclang="en" label="English"></video><span class="dv-tc">Model</span></figure>
   </div>
@@ -53,7 +81,7 @@
     <p class="dv-eyebrow"><span class="dv-fic">✦ Fiction</span></p>
     <h2 id="dv-world">The world it belongs to</h2>
     <p>IGNITION is a hard-science-fiction universe by <a href="https://densho.media" rel="noopener">Densho</a>. In it, Wayfarer flies on the
-      Fiji drive: four fusion engines that start from the Vertex research engine on the science pages and add a fictional lattice
+      Fiji drive: four fusion engines that start from the research engine on the science pages and add a fictional lattice
       technology. G.U. stands for the Great Union, the society that built it. The story and the rest of the universe come later; this
       site is about the ship and the science behind it.</p>
     <p>Fictional technology may extend what engineering can do there, but it never removes a physical limit.</p>
@@ -64,7 +92,7 @@
       sizes="(max-width: 699px) and (min-height: 500px) 225vw, (min-width: 1100px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async"
       alt="The drive engines at the stern of Wayfarer, their exhaust cones drawn behind them, the radiator wing beside the spine"><span class="dv-tc">Model</span></span>
     <div class="dv-ch-t">
-      <p class="dv-eyebrow">1 · The ambition</p>
+      <p class="dv-eyebrow">The ambition</p>
       <h2 id="dv-ambition">Out at <!--wos:value cruise_speed_km_s-->, and home again</h2>
       <p>The target is a crewed return trip at <!--wos:value target_speed--> (c is the speed of light) on four fusion engines: first to the
         Kuiper belt, then on to the Oort cloud, and home again within <!--wos:value mission_duration-->. No drive design reaches that speed
@@ -87,37 +115,12 @@
     </div>
   </section>
 
-  <section class="dv-ch" id="aboard" aria-labelledby="dv-aboard">
-    <div class="dv-duo">
-      <a class="dv-pic" href="interior/" id="pic-interior" data-play="#interior" tabindex="-1"><img src="thumbs/aboard-inside-600.webp" srcset="thumbs/aboard-inside-360.webp 360w, thumbs/aboard-inside-600.webp 600w"
-        sizes="(max-width: 699px) and (min-height: 500px) 50vw, (min-width: 1700px) 400px, (min-width: 1100px) 25vw, 50vw" width="600" height="675" loading="lazy" decoding="async"
-        alt="Inside ring A: the newcomer in the grey issued induction suit with a visitor band and the instructor in dark Great Union test gear with an orange harness, standing in the habitation aisle"><span class="dv-tc">Model</span><span class="dv-go">Walk inside <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <a class="dv-pic" href="exterior/" id="pic-exterior" data-play="#exterior" tabindex="-1"><img src="thumbs/aboard-outside-600.webp" srcset="thumbs/aboard-outside-360.webp 360w, thumbs/aboard-outside-600.webp 600w"
-        sizes="(max-width: 699px) and (min-height: 500px) 50vw, (min-width: 1700px) 400px, (min-width: 1100px) 25vw, 50vw" width="600" height="675" loading="lazy" decoding="async"
-        alt="Outside on the hull: the instructor in the Y155 EVA suit standing on a fuel tank in mag boots, the companion drone hovering beside the shoulder"><span class="dv-tc">Model</span><span class="dv-go">Go outside <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    </div>
-    <div class="dv-ch-t">
-      <p class="dv-eyebrow">2 · Life aboard</p>
-      <h2 id="dv-aboard">Half Earth gravity, from spin</h2>
-      <p>Two rings turn at <!--wos:value ring_rpm-->, so the floor <!--wos:value floor_radius--> from the axis pulls at
-        <!--wos:value spin_gravity-->, for a design crew of <!--wos:value crew_rated-->. Walk the ring as the newcomer beside your
-        instructor, or suit up and step outside with the companion drone.</p>
-      <ul class="dv-ev" aria-label="Evidence">
-        <li class="ev ev-phys"><span aria-hidden="true">●</span> Physics: spin gravity</li>
-        <li class="ev ev-target"><span aria-hidden="true">◇</span> Target: <!--wos:value crew_rated--> crew</li>
-      </ul>
-      <p class="dv-act"><a class="button secondary" href="interior/" id="go-interior"><svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.5 20.5h17"/></svg><span>Walk inside</span></a>
-        <a href="exterior/" id="go-exterior"><span>Go outside</span> <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-      <p class="dv-meta" id="play-meta">Interactive · touch or keyboard · inside and out in one session</p>
-    </div>
-  </section>
-
   <section class="dv-ch" id="hull" aria-labelledby="dv-hull">
     <span class="dv-pic dv-pic-hull"><img src="thumbs/engineering-960.webp" srcset="thumbs/engineering-480.webp 480w, thumbs/engineering-960.webp 960w"
       sizes="(max-width: 699px) and (min-height: 500px) 225vw, (min-width: 1100px) 50vw, 100vw" width="960" height="540" loading="lazy" decoding="async"
       alt="Wayfarer in subsystem colours: the radiator wings along the spine, the habitat rings and the tank farm, each subsystem in its own colour"><span class="dv-tc">Model</span></span>
     <div class="dv-ch-t">
-      <p class="dv-eyebrow">3 · Inside the hull</p>
+      <p class="dv-eyebrow">Inside the hull</p>
       <h2 id="dv-hull">Every system, in its own colour</h2>
       <p>Shield, fuel, rings, radiators and drive as they sit in the current design, and the open problems that show where it still fails.</p>
       <ul class="dv-ev" aria-label="Evidence">
@@ -163,6 +166,10 @@ fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).t
 }).catch(() => {});
 const ride = document.getElementById('ride-film');
 ride.addEventListener('play', () => { ride.textTracks[0].mode = 'showing'; }, { once: true });
+new IntersectionObserver((entries, near) => {
+  if (!entries.at(-1).isIntersecting) return;
+  ride.poster = ride.dataset.poster; near.disconnect();
+}, { rootMargin: '600px' }).observe(ride);
 const savesData = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 if (!savesData && 'IntersectionObserver' in window) {
   let pausedByVisitor = false, scrolledAway = false;

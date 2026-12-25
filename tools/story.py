@@ -57,9 +57,11 @@ import story_engine
 import story_fold
 import story_how
 import story_records
+import story_related
+import story_sim
 import visitor_words
 import web_identity
-from wos import SIM_NAME, THUMB_CLASS, THUMBS, thumb
+from wos import SIM_BY_TITLE, SIM_NAME, THUMB_CLASS, THUMBS, thumb
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
@@ -383,9 +385,14 @@ def page(title, description, body, depth, revision, built, head='', kind='record
     name = title.split(' · ')[0]
     breadcrumb = '' if name == crumb[0] else (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{up}{crumb[1]}">{crumb[0]}</a> › '
                                              f'<span aria-current="page">{esc(name)}</span></nav>\n')
-    if guide:                       # the guidance strip sits right under the page's own header (Level 1 of the page)
-        body = body.replace('</header>', '</header>\n' + guide_strip(*guide), 1) if '</header>' in body else guide_strip(*guide) + body
+    simulation = SIM_BY_TITLE[name] if crumb[0] == 'Simulations' else None
     body = body.replace('</header>', marks.key_line(up) + '\n</header>', 1)
+    if simulation:
+        breadcrumb = ''
+        head += f'\n<link rel="stylesheet" href="{up}engineering/sim.css">'
+        body = story_sim.arrange(body, esc(simulation['line']), guide_strip(*guide) if guide else '')
+    elif guide:
+        body = body.replace('</header>', '</header>\n' + guide_strip(*guide), 1) if '</header>' in body else guide_strip(*guide) + body
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -405,7 +412,7 @@ def page(title, description, body, depth, revision, built, head='', kind='record
 <footer>
   <span>Generated from <a href="{REPO}/tree/{revision}" rel="noopener"><code>{revision[:7]}</code></a> · {built}</span>
   <a href="{up}viewer/">Ship 3D</a>
-  <a href="{up}simulations/">Simulations</a>
+  <a href="{up}simulations/">Science &amp; engineering</a>
   <a href="{up}status/">Status</a>
   <a href="{REPO}" rel="noopener">Source</a>
 </footer>
@@ -688,7 +695,7 @@ def build_trace(seq):
                      f'<button type="button" aria-controls="build-view"><b>{i}</b><span class="t">{esc(sg["name"])}</span>'
                      f'<span class="og og-{og}" title="{esc(BUILD_ORIGINS.get(og, ""))}">{esc(og)}</span></button>'
                      f'<p>{part}{link}</p>'
-                     f'<details class="fold basis"><summary>Source</summary><p>{tag(sg["status"])} {esc(sg["ref"])}</p><p>{esc(sg["chain"])}</p>'
+                     f'<details class="fold basis"><summary>Source{story_fold.FOR_THE_TEAM}</summary><p>{tag(sg["status"])} {esc(sg["ref"])}</p><p>{esc(sg["chain"])}</p>'
                      + (f'<ul class="plain">{opens}</ul>' if opens else '') + '</details></li>')
     sup = seq.get('supply', {})
     legend = ' '.join(f'<span class="og og-{k}">{k}</span> {esc(v)}.' for k, v in BUILD_ORIGINS.items() if k != 'both')
@@ -821,6 +828,7 @@ def without_study_refs(value):
         return [without_study_refs(v) for v in value]
     if not isinstance(value, str):
         return value
+    value = re.sub(r'[\d,]+x more heat arrives', 'Far more heat arrives', value)
     value = re.sub(r'\s*\(1\.\d[AB]?(?:[ ,][^()]*)?\)', '', value).replace(' 4e-5 to be', ' 0.004 % to be')
     return re.sub(r'(?<=\d)x(?=[ ,.])', '×', value)
 
@@ -874,12 +882,13 @@ def ignition_page(e, d, out_dir, revision, built):
         story_certainty.ignition_rows(d))
     body = f'''<header><p class="eyebrow">Simulation · open problem</p><h1>{SIM_NAME["ignition"]}</h1>
 <p class="lead">Switch on four compact fusion engines twice at once: on the left as the design hopes, on the right with the physics we know.
-The right side takes {r["burn_ratio"]:,.0f} times more heat than its radiators can carry.</p>
-<p class="meta">The engine was studied at {tw(K["Pf"])} of fusion power, for an earlier ship. Today's ship asks for {tw(d["today"]["P_W"])}: still {d["today"]["burn_ratio"]:,.0f} times too much heat.</p></header>
+The right side takes far more heat than its radiators can carry.</p></header>
+<ul class="keynums" aria-label="The heat problem in one number"><li>{science_values.heat_on_todays_ship()}</li></ul>
+<details class="fold"><summary>Why other numbers for the heat appear</summary><p>The engine in this simulation is an earlier design, studied at {tw(K["Pf"])} of fusion power. It takes
+{r["burn_ratio"]:,.0f} times more heat than its radiators carry, and {d["today"]["burn_ratio"]:,.0f} times at the {tw(d["today"]["P_W"])} today's ship asks for. The <a href="../fiji-drive/">Fiji Drive</a>
+of today's ship hides most of its parts from the burn.</p></details>
 <section class="ign">
   <div class="ign-modes" role="tablist" aria-label="Scenario">{modes}</div>
-  {assumes}<p class="assumes" data-scn="design"><b>Everything together:</b> each failure is shown at its own time, as if the earlier ones had not
-    stopped the burn.</p>
   <div class="stage" id="stage">
     <canvas id="ign-view" aria-label="The Vertex cluster at ignition: as budgeted and as measured"></canvas>
     <div class="side side-a" id="side-a">As the budget assumes<small>{100 * d["canon_absorbed_fraction"]:.3g} % of the fusion power absorbed</small></div><div class="side side-b" id="side-b">As the physics measures</div>
@@ -887,13 +896,15 @@ The right side takes {r["burn_ratio"]:,.0f} times more heat than its radiators c
       <span class="meta">0.4 MB download</span></div>
     <div class="cstatus" id="cstatus" hidden></div>
   </div>
-  <div class="stage-data"><div class="evcap" id="evcap" aria-live="polite"></div><div class="hud" id="hud" hidden></div></div>
+  {assumes}<p class="assumes" data-scn="design"><b>Everything together:</b> each failure is shown at its own time, as if the earlier ones had not
+    stopped the burn.</p>
   <div class="itools">
     <span class="nav" role="toolbar" aria-label="Playback"><button id="play" aria-label="Pause">❚❚</button><button id="restart" aria-label="Restart">↺</button></span>
     <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Physical time">
     <span class="clock" id="clock">t = 0 s</span>
     <span class="views" role="toolbar" aria-label="View"><button data-split="split" aria-pressed="true">Side by side</button><button data-split="b" aria-pressed="false">Failure only</button></span>
   </div>
+  <div class="stage-data"><div class="evcap" id="evcap" aria-live="polite"></div><div class="hud" id="hud" hidden></div></div>
   <div class="ign-side" role="region" aria-label="Simulation events, controls and results">
   <ol class="events" id="events">{events}</ol>
   <div class="design" id="design">
@@ -1008,10 +1019,6 @@ shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shie
     <button role="tab" data-mode="trip" aria-selected="false"><b>The trip</b><span>Every grain the ship meets, phase by phase</span></button>
     <button role="tab" data-mode="shield" aria-selected="false"><b>Your shield</b><span>Move the layers, steer better, see what holds</span></button></div>
   <p class="cases" role="group" aria-label="Dust environment">Dust: {case_btns}</p>
-  <p class="assumes case-note" id="case-note"></p>
-  <p class="assumes trip-note">This trip was calculated for an earlier flight plan with four burns of {nom["meta"]["burn_d"]:.0f} days. Today's ship burns for
-    {listed_burns}, so its own count differs: about {cnt(leg["expected"])} grains through the front layer on each one-way leg.</p>
-  <p class="assumes trip-note">At 7 km/s our shield rule stops {test["stricter"]:.0f} times less mass than a shield NASA has tested, so the counts are probably too high.</p>
   <div class="stage" id="stage" data-view="grain">
     <canvas id="dust-view" aria-label="A dust grain striking the Bow Shield stack, or the ship flying through the dust"></canvas>
     <div class="side side-a" id="side-a">At 7 km/s, where shields are tested<small></small></div><div class="side side-b" id="side-b">At your speed<small></small></div>
@@ -1019,13 +1026,17 @@ shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shie
       <span class="meta">Starts at once, no model to download</span></div>
     <div class="cstatus" id="cstatus" hidden></div>
   </div>
-  <div class="stage-data"><div class="evcap" id="evcap" aria-live="polite"></div><div class="hud" id="hud" hidden></div></div>
+  <p class="assumes case-note" id="case-note"></p>
+  <p class="assumes trip-note">This trip was calculated for an earlier flight plan with four burns of {nom["meta"]["burn_d"]:.0f} days. Today's ship burns for
+    {listed_burns}, so its own count differs: about {cnt(leg["expected"])} grains through the front layer on each one-way leg.</p>
+  <p class="assumes trip-note">At 7 km/s our shield rule stops {test["stricter"]:.0f} times less mass than a shield NASA has tested, so the counts are probably too high.</p>
   <div class="itools">
     <span class="nav" role="toolbar" aria-label="Playback"><button id="play" aria-label="Pause">❚❚</button><button id="restart" aria-label="Replay">↺</button></span>
     <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">
     <span class="clock" id="clock"></span>
     <span class="views" role="toolbar" aria-label="View"><button data-split="split" aria-pressed="true">Side by side</button><button data-split="b" aria-pressed="false">Your speed only</button></span>
   </div>
+  <div class="stage-data"><div class="evcap" id="evcap" aria-live="polite"></div><div class="hud" id="hud" hidden></div></div>
   <div class="ign-side" role="region" aria-label="Simulation controls and results">
   <div class="grain-ctl">
     <div class="lever"><label for="g-speed">Impact speed <output id="g-speed-o"></output></label>
@@ -1151,9 +1162,9 @@ and not into neutrons, X-rays and heat inside the ship. Change the fuel and see 
 <ul class="keynums" aria-label="The burn in three numbers">
   <li><b>{pc(L["thrust"])}</b>of the energy becomes thrust</li>
   <li><b>{pc(L["photon"])}</b>leaves as X-rays</li>
-  <li><b>{L["radiator_multiple"]:,.0f}×</b>more heat than the radiators can take</li></ul>
-<p class="meta">{L["radiator_multiple"]:,.0f}× is a plain burn in the older engine, whose own parts stand in the light. The <a href="../fiji-drive/">Fiji Drive</a>
-hides most of its parts and still takes {fiji_radiation_gap():,.0f}× what it is allowed.</p>
+  <li>{science_values.heat_on_todays_ship()}</li></ul>
+<details class="fold"><summary>Why other numbers for the heat appear</summary><p>{L["radiator_multiple"]:,.0f}× is a plain burn in an earlier engine, whose own parts
+stand in the light. The <a href="../fiji-drive/">Fiji Drive</a> of today's ship hides most of its parts and still takes {science_values.fiji_radiation_gap():,.0f}× what it is allowed.</p></details>
 <section class="ign fus" data-mode="reaction">
   <div class="ign-modes" role="tablist" aria-label="View">
     <button role="tab" data-mode="reaction" aria-selected="true"><b>Reactions</b><span>Which nuclei fuse, and what comes out</span></button>
@@ -1162,11 +1173,11 @@ hides most of its parts and still takes {fiji_radiation_gap():,.0f}× what it is
   <div class="stage live" id="stage">
     <canvas id="fusion-view" role="img" aria-label="Animated diagram of the fusion engine; the same numbers are in the readouts beside it"></canvas>
   </div>
-  <div class="stage-data"><div class="evcap" id="evcap"></div></div>
   <div class="itools">
     <span class="nav" role="toolbar" aria-label="Playback"><button id="play" aria-label="Pause">❚❚</button></span>
     <span class="meta">Moving dots are a picture of the shares, not individual nuclei.</span>
   </div>
+  <div class="stage-data"><div class="evcap" id="evcap"></div></div>
   <div class="ign-side" role="region" aria-label="Controls and results">
     <div class="levers">
       <div class="lever"><label for="c-d">Fuel mix: deuterium share <output id="o-d">50 %</output></label>
@@ -1180,7 +1191,7 @@ hides most of its parts and still takes {fiji_radiation_gap():,.0f}× what it is
       <p class="presets" role="group" aria-label="Spin polarisation">{pol_btns}</p>
       <div class="lever"><label for="c-x">X-rays that hit the ship <output id="o-x">{round(100 * C["photon_exposure_ref"])} %</output></label>
         <input type="range" id="c-x" min="0" max="100" step="1" value="{round(100 * C["photon_exposure_ref"])}"><span class="meta">Share of the
-        X-rays that strike coils, shield and structure. {round(100 * C["photon_exposure_ref"])} % is what the Vertex engine's own parts intercept.
+        X-rays that strike coils, shield and structure. {round(100 * C["photon_exposure_ref"])} % is what the parts of our research engine intercept.
         Neutrons: {round(100 * C["neutron_absorbed"])} % are absorbed by the engine and shield.</span></div>
       <p class="presets"><button id="ref">Reset to the reference point</button><button id="share">Copy a link to this setting</button></p>
     </div>
@@ -1203,7 +1214,7 @@ hides most of its parts and still takes {fiji_radiation_gap():,.0f}× what it is
 <div class="fcards">
   <div class="fcard good"><p class="eq">D + ³He → ⁴He + p</p><p>{E["dhe3"]} MeV, all of it in two charged particles: an alpha particle
     ({E["alpha"]} MeV) and a proton ({E["proton"]} MeV). Magnetic fields can hold, steer and aim charged particles, so this energy can become
-    exhaust. That is why D–³He is the fuel of the Vertex drive.</p></div>
+    exhaust. That is why D–³He is the fuel of the Fiji Drive.</p></div>
   <div class="fcard"><p class="eq">Why it is hard</p><p>D and ³He repel each other. They fuse well only at around a billion degrees, and even
     then most close encounters just bounce. At those temperatures the electrons radiate X-rays, and some deuterons meet other deuterons.</p></div>
 </div></section>
@@ -2723,11 +2734,6 @@ FIJI_CROWN = {'commit': '5ec0568', 'report': 'lab/studies/fiji-drive-architectur
 EMERGENCY_G = 10            # the design case of issue #27: an emergency acceleration, no duration and no sustained capability implied
 
 
-def fiji_radiation_gap():
-    crown = json.loads((ROOT / 'data/architecture/fiji_crown.json').read_text())
-    return crown['radiation']['gap']['photons_and_neutrons']
-
-
 def targets_section(spec, revision):
     """The two design targets at the top of the Engineering page (issue #27): what physics supports, what the models reach and what the
     fiction assumes, each line linked to its study. Values come from the parameters and committed study results."""
@@ -2757,7 +2763,7 @@ def targets_section(spec, revision):
         <strong>{fc["four_burn_c"]} c</strong> on a full return, close to the target but not proof of it. One way, {v} c works.</dd>
       <dt>Fiction</dt>
       <dd>The Fiji Drive is a declared advance beyond today's technology: <a href="fusion/">where its energy goes</a>.
-        In today's physics its machinery takes {fiji_radiation_gap():,.0f}× the radiation it is allowed.
+        In today's physics its machinery takes {science_values.fiji_radiation_gap():,.0f}× the radiation it is allowed.
         <a href="{reg_link}" rel="noopener">The list of declared advances</a>.</dd></dl>'''
     push = f'''<dl>
       <dt>Physics today</dt>
@@ -3088,6 +3094,7 @@ def build(root, site, revision=None, built=None, play=True):
     problems_page(problem['entry'], problem['data'], spec, out / 'problems', revision, built)
     pages.append('engineering/problems/index.html')
     main_page(Path(site), spec, engine, entries, dropped, problem, revision, built, play, lab2, seq, vertex)
+    story_related.connect(out)
     for slug in PLAIN_PAGES:
         if (out / slug / 'index.html').exists():
             plain_words.rewrite(out / slug)

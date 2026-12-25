@@ -117,6 +117,9 @@ worked alone with the engineer on the headset. Use and Ops do everything; the ca
   against the fit-out's own records, PROTOTYPE.
 - **The figure** (`deck_engineer.gd`) hangs on ring A's pivot and walks the corridor lane, opens doors ahead, and waits when the visitor falls
   behind. The decks are flat, so their radius runs from 28.0 to 28.152 m; the feet follow the circuit's line, not one radius.
+- **Seeing it.** The view turns to the engineer when they set off and the walk's marker stays on them; it turns to a lever the visitor
+  steps up to, and shows the lever close by for 2.4 s while it moves. During a lesson Use belongs to the engineer: no learning point or
+  ladder is offered beside it.
 - **Certainty.** The card marks physics, ship design and what is open (the area the ring's own heat-rejecting surfaces need).
 - **Limits.** Ring A only. Without the engineer's pack the walk is unchanged. The visitor's own hand doesn't visibly take the lever.
 
@@ -185,9 +188,14 @@ recover onto the rail, check in at the work station. Everything is the walk's ex
   (30 N·s at 0.4 m/s). Holding, Space pushes off again.
 - **Recover** (E holding a rail; touch "Back to the rail"): the hands draw the body onto the trunk's line at the line's pace, as from
   the ladder foot, and hand over hand resumes.
-- **Work station** (PROTOTYPE placement): the storeroom port (`Crew_Store_Port`, its two port rails are the holds), tagged in yellow.
+- **The way.** On the deck the tour's marker leads round the ring to the landing room's ladder (`deck_way.gd`), and says when the place is
+  behind the visitor. The other two ladders of each ring carry a "Hatch shut" plate: only the landing sector has a crew tube.
+- **Work station** (PROTOTYPE placement): a panel with a screen, a lamp and hand loops beside the storeroom port (`Crew_Store_Port`, its two
+  port rails are the holds). Hand over hand, the figure stops there by itself.
   Used only while holding on (stopped on the rail, or gripping a rail within 0.6 m): in free fall a press would push the worker away.
   Its check-in shows the ship time, the mode, the rings' rpm, both drums and the worker's measured gravity profile.
+- **Ending** (`ending.gd`, the habitat tour has the same): once the visitor stands still after the last step, the view draws back from the
+  rings to the whole ship and a card offers what is next (the inspection or the spacewalk, the helm). Ops or the first step leads back.
 - **Continuity.** The steps, the profile and the last catch live in the session (`WfSession.worker`, kept in the page's session
   store), so Outside and back, or a reload, resume them; the rings' phase on the ring start is the session clock times their rate, so
   the spin outside continues across a switch. The walk itself restarts at the ring A landing.

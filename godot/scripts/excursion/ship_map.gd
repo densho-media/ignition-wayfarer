@@ -188,7 +188,7 @@ func _add_line(pts: Array, r: float, c: Color, closed := false) -> void:
 func _build_static() -> void:
 	var t = host.tour
 	for k in 2:
-		_add_line(t._circuit_points(k), TUBE_M, RING_COLORS[k], true)
+		_add_line(WfDeckWay.circuit_points(t.host, k), TUBE_M, RING_COLORS[k], true)
 		var access: WfLine = host.lines["ACCESS_" + "AB"[k]]
 		_add_line(access.p, TUBE_M, RING_COLORS[k].darkened(0.25))
 		var c: Dictionary = t._circuit(k)
@@ -370,7 +370,7 @@ func _update_path() -> void:
 	var pts: Array = t.path_to(cp)
 	path_node.mesh = tube_mesh(pts, PATH_M * mark_scale()) if pts.size() >= 2 else null
 	path_node.material_override = _flat(WfHabitatTour.COLOR_NEXT)
-	var state := place_state(cp, WfHabitatTour.path_length(pts))
+	var state := place_state(cp, WfDeckWay.length_m(pts))
 	caption.text = "%s%s · %s" % [cp["title"], (" · " + str(cp["caption"])) if str(cp["caption"]) != "" else "", state]
 	go.visible = can_guide(i)
 
