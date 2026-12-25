@@ -8,37 +8,42 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0A0F15">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="ways.css">
 </head>
 <body class="wos" data-kind="launch">
 <!--wos:bar-->
 <main class="wrap" id="wos-work">
-  <div class="wos-launch">
-  <!--wos:thumb exterior launch-->
-  <div class="wos-launch-t">
+  <div class="wos-launch ways">
     <h1>Go outside</h1>
-    <p class="lead">Fly round the whole ship with a backpack of thrusters.</p>
-    <aside class="wos-guide" data-guide="exterior" aria-label="Try this">
-      <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>
-      <p><b>Try this:</b> Fly round the ship: a marker leads you past ten stops, and you can fly anywhere.</p>
-      <button type="button" class="secondary" data-wos-dismiss>Hide</button>
-    </aside>
-  <div id="route" hidden></div>
-  <section class="panel">
-    <p id="size">The engine and the ship package download when you press Start.</p>
-    <div class="wos-starts">
-      <button id="start" type="button" disabled>Fly round the ship</button>
-      <button class="secondary" type="button" data-start-hash="#exterior-walkway" disabled>Magnetic boots on the hull</button>
-      <button class="secondary" type="button" data-start-hash="#helm" disabled>Fly the ship</button>
-      <button class="secondary" type="button" data-start-hash="#helm-training" disabled>Mars training flight</button>
-      <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>Guided first flight</button>
-      <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the airlock hatch</button>
+    <p class="lead">Fly round the whole ship with a backpack of thrusters, or take the helm and fly the ship itself.</p>
+    <div id="route" hidden></div>
+    <section class="way" aria-labelledby="way-suit">
+      <!--wos:thumb exterior launch-->
+      <h2 id="way-suit">Spacewalk</h2>
+      <p>A marker leads you past ten stops, and you can fly anywhere.</p>
+      <div class="wos-starts">
+        <button id="start" type="button" disabled>Fly round the ship</button>
+        <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>Guided first flight</button>
+        <button class="secondary" type="button" data-start-hash="#exterior-walkway" disabled>Magnetic boots on the hull</button>
+        <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the airlock hatch</button>
+      </div>
+    </section>
+    <section class="way" id="helm" aria-labelledby="way-helm">
+      <!--wos:thumb fly-ship launch-->
+      <h2 id="way-helm">Fly the ship</h2>
+      <p>Tugs pull you out of Luna Yard; then you choose a planet and light the engines.</p>
+      <div class="wos-starts">
+        <button class="secondary helm-start" type="button" data-start-hash="#helm" disabled>Fly the ship</button>
+        <button class="secondary" type="button" data-start-hash="#helm-training" disabled>Mars training flight</button>
+      </div>
+      <p><button id="new-flight" class="secondary" type="button" hidden>Bring the ship back to the Yard</button></p>
+    </section>
+    <div class="way-notes">
+      <p id="size">The engine and the ship package download when you press Start.</p>
+      <p id="cap" class="note"></p>
+      <p class="wos-alt">Prefer something else? <a href="../interior/">Walk inside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../engineering/build/#visit-surface">Visit Luna Yard</a> · <a href="../sets/">Film sets</a></p>
     </div>
-    <p><button id="new-flight" class="secondary" type="button" hidden>Bring the ship back to the Yard</button></p>
-    <p id="cap" class="note"></p>
-    <p class="wos-alt">Prefer something else? <a href="../interior/">Walk inside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../simulations/">Simulations</a></p>
-  </section>
-  <div id="engineer" hidden></div>
-  </div>
+    <div id="engineer" hidden></div>
   </div>
   <section aria-labelledby="stops-title"><h2 id="stops-title">Ten stops round the ship</h2>
   <!--wos:stops--></section>

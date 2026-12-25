@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "d2c0699",
+ "git_revision": "b878d8f",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -184,11 +184,11 @@
    "method": "Chrome: engineering/dust/#autostart, stage",
    "source_size": [
     1107,
-    666
+    532
    ],
    "files": {
     "sim-dust-480.webp": {
-     "bytes": 7550,
+     "bytes": 4066,
      "quality": 78,
      "size": [
       480,
@@ -196,14 +196,15 @@
      ]
     },
     "sim-dust-960.webp": {
-     "bytes": 23142,
+     "bytes": 10734,
      "quality": 78,
      "size": [
       960,
       540
      ]
     }
-   }
+   },
+   "revision": "b878d8f"
   },
   "sim-ignition": {
    "class": "SIM",
@@ -211,11 +212,11 @@
    "method": "Chrome: engineering/ignition/#autostart, overload, stage",
    "source_size": [
     1107,
-    666
+    532
    ],
    "files": {
     "sim-ignition-480.webp": {
-     "bytes": 23264,
+     "bytes": 17456,
      "quality": 78,
      "size": [
       480,
@@ -223,18 +224,19 @@
      ]
     },
     "sim-ignition-960.webp": {
-     "bytes": 57836,
-     "quality": 66,
+     "bytes": 48478,
+     "quality": 78,
      "size": [
       960,
       540
      ]
     }
-   }
+   },
+   "revision": "b878d8f"
   },
   "sim-build": {
    "class": "MODEL",
-   "alt": "The Build sequence: the ship partly assembled",
+   "alt": "The ship partly assembled at Luna Yard",
    "method": "Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half",
    "source_size": [
     1076,
@@ -321,16 +323,16 @@
    }
   },
   "sim-lab": {
-   "class": "ILLUSTRATIVE",
-   "alt": "The Breakthrough Lab: assumed breakthroughs switched on against the design gaps",
-   "method": "Chrome: engineering/breakthrough-lab/, the builder",
+   "class": "MODEL",
+   "alt": "The four engines from astern, the part of the ship that the breakthroughs would change most",
+   "method": "Chrome: viewer/, the four engines from astern, Standard style, interface hidden",
    "source_size": [
-    1280,
-    720
+    1600,
+    900
    ],
    "files": {
     "sim-lab-480.webp": {
-     "bytes": 12330,
+     "bytes": 11924,
      "quality": 78,
      "size": [
       480,
@@ -338,12 +340,29 @@
      ]
     },
     "sim-lab-960.webp": {
-     "bytes": 38836,
+     "bytes": 34898,
      "quality": 78,
      "size": [
       960,
       540
      ]
+    }
+   },
+   "revision": "b878d8f",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_ship_detail_2026_12_24",
+     "digest": "385a07d288e9"
     }
    }
   },
@@ -393,15 +412,15 @@
   },
   "sim-fusion": {
    "class": "SIM",
-   "alt": "The Fusion engine explainer: the energy budget of a D-3He burn, from fusion power to thrust and heat",
-   "method": "Chrome: engineering/fusion/#budget, stage",
+   "alt": "The Energy budget simulation: fuel enters the burn, charged particles leave as exhaust, X-rays and neutrons strike the shield",
+   "method": "Chrome: engineering/fusion/#engine, stage",
    "source_size": [
     1107,
-    666
+    532
    ],
    "files": {
     "sim-fusion-480.webp": {
-     "bytes": 3860,
+     "bytes": 5116,
      "quality": 78,
      "size": [
       480,
@@ -409,18 +428,19 @@
      ]
     },
     "sim-fusion-960.webp": {
-     "bytes": 9644,
+     "bytes": 10914,
      "quality": 78,
      "size": [
       960,
       540
      ]
     }
-   }
+   },
+   "revision": "b878d8f"
   },
   "sim-fusion-ignition": {
    "class": "SIM",
-   "alt": "The Fusion Ignition simulation: the Vertex engine cluster with its field lines and particle paths",
+   "alt": "The Fusion Ignition simulation: the four engines with their field lines and particle paths",
    "method": "Chrome: engineering/fusion-ignition/?autostart, Thrust stage, stage",
    "source_size": [
     1122,
@@ -474,7 +494,7 @@
   },
   "sim-burn": {
    "class": "ILLUSTRATIVE",
-   "alt": "The Burn: a chest lying on a burn couch at 6 G in 3D, ribs, lungs with air and blood, heart and vessels",
+   "alt": "The Burn: a chest lying on a burn couch at 6 g in 3D, ribs, lungs with air and blood, heart and vessels",
    "method": "Chrome: engineering/burn/, the chest at 6 G, side view",
    "source_size": [
     680,
@@ -501,15 +521,15 @@
   },
   "sim-flight": {
    "class": "SIM",
-   "alt": "The High-g flight couch view: the pilot's tactical display with the debris cloud and the ship's path",
-   "method": "Chrome: engineering/flight/, Fortress-F with the Burn Stack at 95 s, the couch view",
+   "alt": "High-g flight from outside: the ship turning in front of the red debris cloud",
+   "method": "Chrome: engineering/flight/, the ship turning in front of the debris cloud, the outside view",
    "source_size": [
     680,
     382
    ],
    "files": {
     "sim-flight-480.webp": {
-     "bytes": 7704,
+     "bytes": 14604,
      "quality": 78,
      "size": [
       480,
@@ -517,7 +537,7 @@
      ]
     },
     "sim-flight-960.webp": {
-     "bytes": 14852,
+     "bytes": 33850,
      "quality": 78,
      "size": [
       960,
@@ -525,12 +545,12 @@
      ]
     }
    },
-   "revision": "b503fc1",
+   "revision": "b878d8f",
    "figure": "e8f5ff75da42"
   },
   "sim-fortress": {
    "class": "SIM",
-   "alt": "Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 G",
+   "alt": "Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 g",
    "method": "Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view",
    "source_size": [
     757,
@@ -783,6 +803,226 @@
     }
    },
    "revision": "c71c61a",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_ship_detail_2026_12_24",
+     "digest": "385a07d288e9"
+    }
+   }
+  },
+  "engines": {
+   "class": "MODEL",
+   "alt": "The four fusion engines from behind, set round the Stern Shield, with the radiators running forward along the spine",
+   "method": "Chrome: viewer/, the four engines from behind and beside, Standard style, interface hidden",
+   "source_size": [
+    1600,
+    900
+   ],
+   "files": {
+    "engines-480.webp": {
+     "bytes": 19656,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "engines-960.webp": {
+     "bytes": 54216,
+     "quality": 72,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "b878d8f",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_ship_detail_2026_12_24",
+     "digest": "385a07d288e9"
+    }
+   }
+  },
+  "radiators": {
+   "class": "MODEL",
+   "alt": "The radiators along the spine: rows of dark panels on both sides of the white walkway with the name G.U. WAYFARER 001",
+   "method": "Chrome: viewer/, the radiators along the spine, Standard style, interface hidden",
+   "source_size": [
+    1600,
+    900
+   ],
+   "files": {
+    "radiators-480.webp": {
+     "bytes": 23322,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "radiators-960.webp": {
+     "bytes": 56356,
+     "quality": 60,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "b878d8f",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_ship_detail_2026_12_24",
+     "digest": "385a07d288e9"
+    }
+   }
+  },
+  "luna-yard": {
+   "class": "MODEL",
+   "alt": "Luna Yard on the Moon: a cargo pod at the foot of the lift, inside a ring of lattice towers under a black sky",
+   "method": "Chrome: engineering/build/, Visit Luna Yard, the first stop on the Moon, the stage",
+   "source_size": [
+    1076,
+    574
+   ],
+   "files": {
+    "luna-yard-480.webp": {
+     "bytes": 9560,
+     "quality": 42,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "luna-yard-960.webp": {
+     "bytes": 41796,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "b878d8f",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_ship_detail_2026_12_24",
+     "digest": "385a07d288e9"
+    }
+   }
+  },
+  "fly-ship": {
+   "class": "MODEL",
+   "alt": "The pilot's place in the helm room: the console, the wide window with the stars, the ship and the Moon at the sides",
+   "method": "Godot: the walk's Set view, helm room, from the seat, daylight (web/sets/)",
+   "source_size": [
+    720,
+    405
+   ],
+   "files": {
+    "fly-ship-480.webp": {
+     "bytes": 9110,
+     "quality": 72,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "fly-ship-960.webp": {
+     "bytes": 21572,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "b878d8f",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_ship_detail_2026_12_24",
+     "digest": "385a07d288e9"
+    }
+   }
+  },
+  "film-sets": {
+   "class": "MODEL",
+   "alt": "The workshop and care bay as a film set: the treatment table with its patient lights, tool wall and instruments",
+   "method": "Godot: the walk's Set view, workshop and care bay, whole room, daylight (web/sets/)",
+   "source_size": [
+    720,
+    405
+   ],
+   "files": {
+    "film-sets-480.webp": {
+     "bytes": 9890,
+     "quality": 66,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "film-sets-960.webp": {
+     "bytes": 26636,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "b878d8f",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",

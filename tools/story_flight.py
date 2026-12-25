@@ -85,19 +85,21 @@ def build(hum, out_dir, revision, built, page):
                    f'<td class="num">{x["propellant_t"]:.0f} t</td><td class="num">{100 * x["peak_structure_use"]:.0f} %</td></tr>' for x in d['runs'])
     ships = ''.join(f'<option value="{k}"{" selected" if k == "fortress_f" else ""}>{esc(v["name"])}</option>' for k, v in C.items())
     body = f'''<header><p class="eyebrow">Simulation · ship and pilot</p><h1>{SIM_NAME["flight"]}</h1>
-<p class="lead">Fly Wayfarer out of the path of a debris cloud from the pilot's couch. The ship sets the acceleration, the acceleration sets what your body can do, and what you can still do sets what the ship does next.</p></header>
+<p class="lead">Fly Wayfarer out of the path of a debris cloud from the pilot's couch. The ship sets the acceleration, the acceleration sets what your body can do, and what you can still do sets what the ship does next. It is a what-if, not part of the official design.</p></header>
 <section class="burn flight" id="flight" data-stage="setup" data-view="station">
-  <form class="f-setup" id="f-setup" aria-label="Set up the run">
-    <label>Ship <select id="f-ship">{ships}</select></label>
-    <label>Your body <select id="f-body"><option value="natural">Natural human</option><option value="journey">The Burn Stack from The Burn</option><option value="stack">The full Burn Stack</option></select></label>
-    <label>Where you are <select id="f-posture"><option value="couch">Strapped to the couch</option><option value="upright">Caught upright, in a console seat</option></select></label>
-    <button type="button" id="f-go">Start the approach</button> <button type="button" class="secondary" id="f-skip">Run it to the end</button>
-  </form>
   <div class="b-main">
     <div class="b-stage" id="b-stage"><canvas id="b-gl" aria-label="First-person view from the pilot's couch in the hub, with the tactical display above"></canvas><div id="b-veil" aria-hidden="true"></div>
-      <p class="b-tag">Training simulation · a what-if, not part of the official design</p></div>
+      <p class="b-tag">Training simulation · a what-if</p>
+      <p class="f-views" id="f-views" role="group" aria-label="Where you watch from"><button type="button" value="follow" aria-pressed="true">Follow the flight</button><button type="button" value="couch" aria-pressed="false">Couch</button><button type="button" value="outside" aria-pressed="false">Outside</button></p>
+      <p class="f-scale">Ship and cloud edge to scale, debris dots enlarged</p></div>
     <div class="b-side">
       <div class="b-guide"><div class="b-who" aria-hidden="true">FC</div><div><p class="eyebrow" id="f-who">Wayfarer flight computer</p><p id="b-line" aria-live="polite">Loading the flight deck.</p><p id="b-actions"></p></div></div>
+      <form class="f-setup" id="f-setup" aria-label="Set up the run">
+        <label>Ship <select id="f-ship">{ships}</select></label>
+        <label>Your body <select id="f-body"><option value="natural">Natural human</option><option value="journey">The Burn Stack from The Burn</option><option value="stack">The full Burn Stack</option></select></label>
+        <label>Where you are <select id="f-posture"><option value="couch">Strapped to the couch</option><option value="upright">Caught upright, in a console seat</option></select></label>
+        <button type="button" id="f-go">Start the approach</button> <button type="button" class="secondary" id="f-skip">Run it to the end</button>
+      </form>
       <canvas id="f-tac" aria-label="Tactical display: the ship, where its nose points, its velocity, its path, and the debris cloud ahead"></canvas>
       <ul id="b-fx" aria-label="What you are feeling, and why"></ul>
     </div>

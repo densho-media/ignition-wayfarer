@@ -17,17 +17,24 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 
+## Who leads the visitor here: the tour or flight, else the crew shift.
+func _guide():
+	if host == null:
+		return null
+	return host.tour if host.tour != null else host.get("worker")
+
 func _process(_dt: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if host == null or host.tour == null or not host.tour.guide_on or camera == null:
+	var guide = _guide()
+	if guide == null or not guide.guide_on or camera == null:
 		return
 	var mentor = host.get("mentor")
-	var w: Dictionary = mentor.pointer() if mentor != null and mentor.has_the_word() else host.tour.waypoint()
+	var w: Dictionary = mentor.pointer() if mentor != null and mentor.has_the_word() else guide.waypoint()
 	if w.is_empty():
 		return
-	var target: Vector3 = host.tour.waypoint_world(w)
+	var target: Vector3 = guide.waypoint_world(w)
 	var body = host.get("actor")
 	var dist: float = body.global_position.distance_to(w["p"]) if body != null else camera.global_position.distance_to(target)
 	var vp := get_viewport_rect().size
@@ -43,7 +50,7 @@ func _draw() -> void:
 	var inner := _marker_area(vp)
 	if inner.size.x < SMALLEST_AREA_PX or inner.size.y < SMALLEST_AREA_PX:
 		return
-	var text := "%s · %d m%s" % [w["label"], int(round(float(w.get("distance_m", dist)))), w.get("note", "")]
+	var text := "%s · %d m%s%s" % [w["label"], int(round(float(w.get("distance_m", dist)))), w.get("note", ""), " · behind you" if behind else ""]
 	var font := ThemeDB.fallback_font
 	var fs := 15 if WfInput.compact() else 17
 	var obstacles := _obstacles()

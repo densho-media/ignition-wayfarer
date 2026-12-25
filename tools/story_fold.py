@@ -9,6 +9,7 @@ import re
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 TAG = re.compile(r'<!--.*?-->|<(/?)([a-zA-Z][\w-]*)((?:[^<>"\']|"[^"]*"|\'[^\']*\')*)>', re.S)
 RAW = ('script', 'style')
+FOR_THE_TEAM = '<span class="fold-team">For the team</span>'
 ASSETS = ('\n<link rel="stylesheet" href="{up}engineering/folds.css">', '\n<script src="{up}engineering/folds.js" defer></script>')
 
 
@@ -55,7 +56,7 @@ def plain(markup):
 def fold(title, content, anchor='', basis=False, heading='h3'):
     """One closed fold. `basis` marks a source record, which keeps the engineering codes that the open page leaves out."""
     mark = f' id="{html.escape(anchor, quote=True)}"' if anchor else ''
-    return (f'<details class="fold{" basis" if basis else ""}"{mark}><summary><{heading}>{title}</{heading}></summary>'
+    return (f'<details class="fold{" basis" if basis else ""}"{mark}><summary><{heading}>{title}</{heading}>{FOR_THE_TEAM if basis else ""}</summary>'
             f'<div class="fold-body">{content}</div></details>')
 
 

@@ -10,6 +10,7 @@ import json
 import math
 import re
 
+import science_values
 import story_fold
 
 from wos import SIM_NAME
@@ -123,7 +124,7 @@ def stage_texts(d):
       <p>The ship carries D–³He fusion fuel and separate hydrogen reaction mass ({n["propellant_t"]:,.0f} t in all), and it must survive
       its own engine: the design budget lets only {n["absorbed_fraction"] * 1e5:g} watts in every 100,000 of fusion stay in the hardware as heat
       ({W(n["hot_budget_W"])} for the whole drive).</p>''', ['SPEC'])
-    out['hardware'] = ('''<p>Four Vertex engines sit in one cluster at the stern. Each one is a pulsed fusion engine: a small D–³He target is fired
+    out['hardware'] = ('''<p>This chapter opens the ship\'s earlier engine, the one before the Fiji Drive. Four of them sit in one cluster at the stern. Each one is a pulsed fusion engine: a small D–³He target is fired
       to a burn point behind a shadow shield, drivers heat and compress it until it burns, and a magnetic nozzle of six superconducting
       coils catches the burning plasma and throws it aft. Pick a group to see its parts; the colours are functions, not materials.</p>''', ['SPEC'])
     out['magnets'] = (f'''<p>The engine starts cold and dark. Electrical power arrives at the engine bay; the cryogenic circuit holds the windings near
@@ -170,7 +171,7 @@ def stage_texts(d):
       {g10["gain"]:.1f}. <b>How the target is compressed that far is not modelled:</b> {chip("OPEN")}.</p>
       <p><b>Modeled behavior:</b> the drivers must put at least {lp["heat_in_J"] / 1e6:.0f} MJ into every target: {W(lp["driver_abs_W"])} per engine at the
       design rate, {W(lp["driver_elec_W"])} of electric power at {lg["wallplug"] * 100:.0f} % efficiency, while the budgeted pulse bank delivers
-      {W(st["steps"][0]["value"]["bank_W"])}. The engine takes up {X(lp["heat_over"])} the radiator share (coupled ledger). The earlier ignition-failures
+      {W(st["steps"][0]["value"]["bank_W"])}. The engine takes up thousands of times its radiator share (coupled ledger). The earlier ignition-failures
       study, run at 71.6 TW, found the hardware 1000 K hotter after {T(md["melt_s"])} with the drivers' heat counted ({T(md["burn_melt_s"])} from the burn alone) and the {md["coil"]} superconductor ended by neutrons in
       {T(md["coil_life_s"])} {chip("IMPORTED")}.</p>''', ['CALCULATED', 'OPEN'])
     out['nozzle'] = (f'''<p>The products leave at {nu["products"]["alpha"]["v_c"] * 100:.1f} % (⁴He) and {nu["products"]["p"]["v_c"] * 100:.1f} % (proton) of the speed of light. Each charged particle spirals round a field line (a 14.7 MeV proton on a
@@ -185,7 +186,7 @@ def stage_texts(d):
     out['losses'] = (f'''<p>Every joule of fusion goes somewhere. In the coupled ledger one pulse ({le["fusion_J"] / 1e9:.2f} GJ, {W(lp["fusion_W"])} per engine) sends
       {lp["xray_J"] / lp["fusion_J"] * 100:.0f} % out as X-rays and {lp["neutron_J"] / lp["fusion_J"] * 100:.1f} % with neutrons; of the plasma energy left, the C1 nozzle
       directs {lg["nozzle"]["C1|1"]["eta"] * 100:.0f} % and {lg["nozzle"]["C1|1"]["hit"] * 100:.0f} % strikes loops and shield. The engine takes up
-      {W(lp["engine_heat_W"])} per engine against a radiator share of {W(lp["budget_W"])}: <b class="bad">{X(lp["heat_over"])}</b> (ENG-030). The windings
+      {W(lp["engine_heat_W"])} per engine against a radiator share of {W(lp["budget_W"])}: <b class="bad">thousands of times too much</b> (ENG-030). The windings
       take {X(c1["winding_over"])} their neutron limit; the burns put {W(c1["ship_lit_W"])} on the ship (both from the compact study).</p>
       <p class="meta">Model state: the compact study that registered these problems used the mission power and a steady-plasma radiation split (X-rays
       {(S_["STEADY"]["xray_share"] + S_["STEADY"]["sync_share"]) * 100:.1f} %), which gives {X(c1["over"])} for C1 and {X(c4["over"])} for C4. That split
@@ -294,7 +295,7 @@ def chapter_texts(d):
       ({ts["C"]["mass_t"]:,.0f} t) is the archived comparison.</p>''', ['IMPORTED'])
     out['heating'] = (f'''<p>Each mechanism heats different parts. X-rays heat whatever surface they meet first; neutrons heat deep inside, in shields and windings;
       charged strikes heat the coil noses and the shield face where field lines end. The coupled pulse puts {W(lp["engine_heat_W"])} into one engine:
-      X-rays {W(lp["x_abs_J"] * lp["Hz"])}, neutrons {W(lp["n_abs_J"] * lp["Hz"])}, strikes {W(lp["hit_J"] * lp["Hz"])}, {X(lp["heat_over"])} its radiator share.</p>''', ['CALCULATED', 'IMPORTED'])
+      X-rays {W(lp["x_abs_J"] * lp["Hz"])}, neutrons {W(lp["n_abs_J"] * lp["Hz"])}, strikes {W(lp["hit_J"] * lp["Hz"])}, thousands of times its radiator share.</p>''', ['CALCULATED', 'IMPORTED'])
     out['cooling'] = (f'''<p>The cooling mesh grows from the hottest face outward: channels under the faces, heat sinks, collector manifolds, the hot lithium circuit
       ({th_["inlet_K"]:.0f} → {th_["outlet_K"]:.0f} K), the warm NaK circuit for blade roots and optics, heat exchangers and the ship's radiators, with the coolant
       circulating. The cooling is part of the structure: the blades carry their own lithium.</p>
@@ -317,7 +318,7 @@ def chapter_texts(d):
     out['operate'] = (old['losses'][0] + '''<p>Every layer can be switched on its own: field, fusion, charged particles, photons, neutrons, mirrors, heating,
       coolant, cryogenics, exhaust and thrust. Intended shows what the engine is meant to do; Modeled shows what today's models predict.</p>''', ['CALCULATED', 'IMPORTED'])
     ig = ch['integration']
-    out['ship'] = ('<p>Four Vertex engines at the stern of the Wayfarer, close behind the shadow shield, inside the compact silhouette. What the cluster needs from the ship:</p><ul class="plain">'
+    out['ship'] = ('<p>Four engines at the stern of the Wayfarer, close behind the shadow shield, inside the compact silhouette. What the cluster needs from the ship:</p><ul class="plain">'
                    + ''.join(f'<li><b>{esc(r["label"])}.</b> {esc(r["value"])}</li>' for r in ig['rows']) + f'</ul><p class="meta">{esc(ig["rejected"])}</p>', ['SPEC', 'IMPORTED'])
     out['lab'] = (old['lab'][0] + f'''<p>The comparison table below the levers ranks every supported configuration on thrust, exhaust speed, heat, deposited mass and
       X-rays, with its maturity and its problems. None closes; the best heat found is {min(r["heat_over"] for r in cp["rows"] if r["id"] != "DESIGN"):,.0f}× the radiator share.</p>''', ['CALCULATED', 'IMPORTED', 'MODEL-BASED'])
@@ -533,14 +534,14 @@ def build(e, d, out_dir, revision, built, page):
 <p class="lead">Follow a fusion engine in six chapters, from two atomic nuclei meeting to four engines pushing the ship. Physics allows each step;
 the whole engine does not work yet, and every chapter shows why.</p></header>
 <ul class="keynums" aria-label="The engine in three numbers">
-  <li><b>{X(lp["heat_over"])}</b>the heat its radiators can take</li>
+  <li>{science_values.heat_on_todays_ship()}</li>
   <li><b>{4 * lp["thrust_N"] / 1e6:.1f} of {nf["thrust_N"] / 1e6:.1f} MN</b>thrust reached, four engines</li>
   <li><b>{lp["exhaust_m_s"] / 1e3:,.0f} of {d["ledger"]["need"]["exhaust_m_s"] / 1e3:,.0f} km/s</b>exhaust speed reached</li></ul>
 <section class="ign fi" id="fi" data-stage="need" data-view="concept">
   <div class="fi-chapters" role="tablist" aria-label="Chapters">{ctabs}</div>
   <div class="fi-stages" role="tablist" aria-label="Stages in this chapter">{tabs}</div>
   <div class="stage" id="stage">
-    <canvas id="fi-view" aria-label="The Vertex drive in 3D, stage by stage; the same numbers are in the text beside it"></canvas>
+    <canvas id="fi-view" aria-label="The fusion drive in 3D, stage by stage; the same numbers are in the text beside it"></canvas>
     <canvas id="fi-2d" class="fi-2d" aria-hidden="true"></canvas>
     <div class="fi-scale" id="scale" aria-live="polite"></div>
     <div class="fi-tip" id="tip" hidden></div>
@@ -549,7 +550,6 @@ the whole engine does not work yet, and every chapter shows why.</p></header>
       <span class="meta">1.2 MB download</span></div>
     <div class="cstatus" id="cstatus" hidden></div>
   </div>
-  <div class="stage-data"><div class="fi-ctl" id="fictl" hidden></div><div class="evcap" id="evcap" aria-live="polite"></div><div class="hud" id="hud" hidden></div></div>
   <div class="itools">
     <span class="nav" role="toolbar" aria-label="Guided presentation"><button id="prev" aria-label="Previous stage">◀</button>
       <button id="play" aria-label="Play">▶</button><button id="next" aria-label="Next stage">▶|</button></span>
@@ -558,6 +558,7 @@ the whole engine does not work yet, and every chapter shows why.</p></header>
     <button id="graphs" aria-pressed="false" hidden title="Show the calculations behind this scene">Graphs</button>
     <span class="views" role="group" aria-label="What is shown"><button data-view="concept" aria-pressed="true" title="What the engine is meant to do">Intended</button><button data-view="model" aria-pressed="false" title="What today's models predict">Modeled</button><button data-view="exp" aria-pressed="false" title="Your experimental configuration">Experiment</button></span>
   </div>
+  <div class="stage-data"><div class="fi-ctl" id="fictl" hidden></div><div class="evcap" id="evcap" aria-live="polite"></div><div class="hud" id="hud" hidden></div></div>
   <div class="ign-side fi-side" role="region" aria-label="Stage text, layers and controls">
     <div class="fi-texts">{panels}</div>
     <div class="fi-tools">
@@ -614,6 +615,6 @@ the whole engine does not work yet, and every chapter shows why.</p></header>
     (out_dir / 'index.html').write_text(page(SIM_NAME['fusion-ignition'],
                                              'The flagship simulation of the Vertex fusion drive in six chapters and 24 stages: from one D-3He reaction to the assembled, running engine, with the modeled failures shown.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('fusion-ignition', 'The Vertex drive in six chapters, from one nuclear reaction to the running engine, with what the models predict.',
+                                             guide=('fusion-ignition', 'The fusion drive in six chapters, from one nuclear reaction to the running engine, with what the models predict.',
                                                     'Pick a chapter, press Play to be guided, or jump to any stage; switch between Intended and Modeled.', ('Open problems', '#problems'))))
     return True

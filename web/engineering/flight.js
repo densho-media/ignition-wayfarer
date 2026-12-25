@@ -13,12 +13,12 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const mmss = t => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 const STACK_KEY = 'wf-burnstack';            // written by The Burn (burn.js) when a Burnmod is fitted: the journey's body
-const DT = 0.1, END_AFTER = 20;
-const HUMAN = '../human-g/human_g.json', FLIGHT = 'flight.json', NEXT = '../ignition/';   // relative to the page (engineering/flight/), not to this script              // model step; the run ends this long after the cloud has crossed
+const DT = 0.1, END_AFTER = 20, PAST_LIMIT = 1.02;
+const HUMAN = '../human-g/human_g.json', FLIGHT = 'flight.json', SHIP_SHAPE = '../fortress/fortress.json', NEXT = '../ignition/';   // relative to the page (engineering/flight/), not to this script              // model step; the run ends this long after the cloud has crossed
 
-let H, FD, THREE, renderer, station;
+let H, FD, THREE, renderer, station, outside;
 const ui = { stage: 'setup', sound: false, voice: false, vision: true, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
-  speed: 1, run: null, acc: 0, last: 0, said: new Set(), cmd: { decide: null, extend: false, cut: false }, hist: [] };
+  speed: 1, view: 'follow', run: null, acc: 0, last: 0, said: new Set(), cmd: { decide: null, extend: false, cut: false }, hist: [] };
 const sound = new Sound(), voice = new Voice();
 
 function journeyStack() { try { const v = JSON.parse(localStorage.getItem(STACK_KEY)); return Array.isArray(v) ? H.mod_order.filter(m => v.includes(m)) : []; } catch { return []; } }
@@ -90,6 +90,16 @@ function narrate(Fl, r) {
   }
 }
 
+const SURGE_SHIPS = ['fortress_f', 'fortress_s'];
+function besideTheOtherShip(Fl, o) {
+  const otherId = SURGE_SHIPS.find(id => id !== Fl.cfgId), other = FD.configs[otherId];
+  if (!Fl.c.surge || !other) return '';
+  const theirs = runCase(otherId, Fl.mods, Fl.posture, Fl.plan), tonnes = v => `${v.toFixed(v < 10 ? 1 : 0)} t`;
+  const same = Math.abs(theirs.y_cross_km - o.y_cross_km) < 1;
+  return `<p><b>What the ship changes:</b> ${other.name} ${same ? 'would have flown the same path, because both ships push as hard as the pilot asks' : `with an attentive pilot gets ${theirs.y_cross_km.toFixed(0)} km off the track`}.
+It pays differently: ${tonnes(theirs.propellant_t)} of reaction mass where this ship used ${tonnes(o.propellant_t)}.</p>`;
+}
+
 function finish() {
   const Fl = ui.run, o = outcome(Fl), P = ui.peak, c = Fl.c;
   $('#flight').dataset.stage = ui.stage = 'done';
@@ -102,6 +112,7 @@ function finish() {
 <div><dt>Heat Debt, peak</dt><dd>${(100 * P.h).toFixed(1)} %</dd></div><div><dt>Your lowest capability</dt><dd>${P.capLow.toFixed(2)}</dd></div></dl>
 <p class="meta">Loads are shares of the limit the structure is designed for (dynamic ramp load included). Heat Debt is the share of the hot loop's buffer used. TRAINING SIMULATION, research scenario.</p>
 <p><button id="f-again">Fly it again</button> <button class="secondary" id="f-other">${mods === 7 ? 'Fly it as a natural human' : 'Fly it with the full Burn Stack'}</button> <a class="button secondary" href="${NEXT}">Next: First Ignition</a></p>`;
+  $('#f-out').insertAdjacentHTML('beforeend', besideTheOtherShip(Fl, o));
   $('#f-again').onclick = () => start(); $('#f-other').onclick = () => { $('#f-body').value = mods === 7 ? 'natural' : 'stack'; start(); };
   say(o.clears ? `Clear by ${o.clear_km.toFixed(0)} km. The ship made the thrust; the pilot made the decision.` : `Short by ${Math.abs(o.clear_km).toFixed(0)} km. ${!c.surge ? 'This ship cannot push harder than its own drive.' : Fl.guardian && !o.extended ? 'The ship had the thrust. The pilot could not ask for it.' : 'Too little, too late.'}`, [], o.clears ? 'Wayfarer flight computer' : 'Ship\'s physician');
 }
@@ -149,7 +160,7 @@ function instruments(Fl, r) {
     ['Reaction mass used', sh ? `${(sh.used / 1e3).toFixed(1)} t` : '0 t', sh ? clamp(sh.used / 1e5) : 0, 'ship'],
     ['Capability', r ? r.capability.toFixed(2) : '1.00', r ? r.capability : 1, 'body'], ['Blood oxygen', r ? `${Math.round(r.body.sat)} %` : '98 %', r ? (r.body.sat - 60) / 40 : 1, 'body'],
     ['Heart rate', r ? `${Math.round(r.body.hr)} /min` : '70 /min', r ? r.body.hr / 200 : 0.35, 'body'], ['Pressure at the eye', r ? `${Math.round(r.body.p_eye)} mmHg` : '–', r ? clamp(r.body.p_eye / 100) : 0.8, 'body']];
-  $('#f-inst').innerHTML = rows.map(([k, v, f, g]) => `<div class="${g}${(g === 'ship' ? f > 0.95 : f < 0.5) && k !== 'Acceleration' && k !== 'Reaction mass used' && k !== 'Heart rate' && k !== 'Surge reserve' ? ' warn' : ''}"><dt>${k}</dt><dd>${v}</dd><i style="width:${(100 * clamp(f)).toFixed(0)}%"></i></div>`).join('');
+  $('#f-inst').innerHTML = rows.map(([k, v, f, g]) => `<div class="${g}${(g === 'ship' ? f > (k === 'Heat Debt' ? 0.95 : PAST_LIMIT) : f < 0.5) && k !== 'Acceleration' && k !== 'Reaction mass used' && k !== 'Heart rate' && k !== 'Surge reserve' ? ' warn' : ''}"><dt>${k}</dt><dd>${v}<i style="width:${(100 * clamp(f)).toFixed(0)}%"></i></dd></div>`).join('');
 }
 
 // ---- the 3D couch bay in the hub: the pilot's couch, the instrument arch carrying the tactical display, the hull ----
@@ -195,7 +206,7 @@ function drawPanel(cv, Fl, r) {
   c.fillStyle = '#7F93AA'; c.font = '600 24px system-ui, sans-serif'; c.fillText(cfg.id === 'wsi' ? "TODAY'S SHIP" : cfg.id === 'fortress_f' ? 'BRACED SHIP' : '3 g SHIP', 24, 20);
   c.fillStyle = g > 6 ? '#FFB14A' : '#DCE8F5'; c.font = '700 120px ui-monospace, monospace'; c.fillText(g.toFixed(1), 20, 60); const gw = c.measureText(g.toFixed(1)).width; c.font = '600 40px system-ui'; c.fillText('g', 32 + gw, 130);
   const bar = (y, lab, f, warn) => { c.fillStyle = '#16222F'; c.fillRect(24, y + 26, w - 48, 18); c.fillStyle = warn ? '#FF6B5E' : '#6FB6E8'; c.fillRect(24, y + 26, (w - 48) * clamp(f), 18); c.fillStyle = '#7F93AA'; c.font = '500 20px system-ui'; c.fillText(lab, 24, y); };
-  bar(210, 'STRUCTURE', r ? r.structure_use : 0, r && r.structure_use > 0.95); bar(270, 'SIDEWAYS AT THE ENDS', r ? r.lateral_use : 0, r && r.lateral_use > 0.95); bar(330, 'PILOT CAPABILITY', r ? r.capability : 1, r && r.capability < FD.operate_cap);
+  bar(210, 'STRUCTURE', r ? r.structure_use : 0, r && r.structure_use > PAST_LIMIT); bar(270, 'SIDEWAYS AT THE ENDS', r ? r.lateral_use : 0, r && r.lateral_use > PAST_LIMIT); bar(330, 'PILOT CAPABILITY', r ? r.capability : 1, r && r.capability < FD.operate_cap);
   c.fillStyle = Fl && Fl.guardian ? '#FFB14A' : '#5B6E84'; c.font = '700 26px system-ui'; c.fillText(Fl && Fl.guardian ? 'FLIGHT COMPUTER HOLDS PLAN' : Fl && Fl.phase !== 'detect' ? `PHASE: ${Fl.phase.toUpperCase()}` : 'STANDBY', 24, 400);
   c.fillStyle = '#5B6E84'; c.font = '500 20px ui-monospace, monospace'; c.fillText(`T+ ${mmss(Fl ? Fl.sh.t : 0)}  TRAINING`, 24, 450);
 }
@@ -211,9 +222,16 @@ function updateStation(S, Fl, r, P, dt) {
   if ((S.n = (S.n || 0) + 1) % 3 === 0) { drawTac(S.tac, Fl, true); drawPanel(S.pan, Fl, r); S.tacTex.needsUpdate = S.panTex.needsUpdate = true; }
 }
 
+const OUTSIDE_BEFORE_CROSSING_S = 14;
+function seesOutside(Fl) {
+  if (!outside || ui.view !== 'follow') return Boolean(outside) && ui.view === 'outside';
+  return ui.stage !== 'run' || Fl.phase === 'turn' || Fl.sh.t > Fl.S.cross_s - OUTSIDE_BEFORE_CROSSING_S;
+}
+
 function resize() {
   const box = $('#b-stage').getBoundingClientRect(); if (renderer && box.width) {
     renderer.setPixelRatio(Math.min(box.width < 600 ? 1.5 : 1.75, devicePixelRatio || 1)); renderer.setSize(box.width, box.height, false);
+    if (outside) { outside.camera.aspect = box.width / box.height; outside.camera.updateProjectionMatrix(); }
     station.camera.aspect = box.width / box.height; station.camera.fov = box.width < box.height ? 100 : 80; station.camera.updateProjectionMatrix();
   }
   const t = $('#f-tac'), tb = t.getBoundingClientRect(); t.width = Math.round(tb.width * Math.min(2, devicePixelRatio || 1)); t.height = Math.round(t.width * 0.62);
@@ -224,7 +242,13 @@ function frame(now) {
   if (ui.stage === 'run') advance(dt * ui.speed);
   const Fl = ui.run, r = Fl && Fl.last, P = r && ui.stage === 'run' ? perceive(r.body, Fl.body, Fl.p.body) : null;
   ui.phases = sound.update(P, ui.stage === 'run' && Fl ? clamp(Fl.sh.g / 10) : 0, dt);
-  if (renderer) { updateStation(station, Fl, r, P, dt); applyVision($('#b-gl'), $('#b-veil'), P, ui.vision); renderer.render(station.scene, station.camera); }
+  if (renderer) {
+    const watching = seesOutside(Fl), shown = watching ? outside : station;
+    if (outside) outside.update(Fl, FD.scenario, dt * ui.speed);
+    if (!watching) updateStation(station, Fl, r, P, dt);
+    applyVision($('#b-gl'), $('#b-veil'), watching ? null : P, ui.vision); renderer.render(shown.scene, shown.camera);
+    $('#flight').dataset.camera = watching ? 'outside' : 'couch';
+  }
   if ((ui.n = (ui.n || 0) + 1) % 3 === 0) { drawTac($('#f-tac'), Fl); instruments(Fl, r);
     const fx = $('#b-fx'); fx.innerHTML = P ? P.active.map(e => `<li><b>${e.label}</b> <span class="cls ${e.cls}">${e.cls}</span><br><span>${e.why}</span></li>`).join('') : '';
     $('#b-clock').textContent = `Simulated time ${mmss(Fl ? Fl.sh.t : 0)}${ui.speed > 1 ? ' · clock ×' + ui.speed + ' (sound stays in real time)' : ''}`; }
@@ -244,7 +268,10 @@ async function boot() {
     THREE = await import('three');
     renderer = new THREE.WebGLRenderer({ canvas: $('#b-gl'), antialias: true, powerPreference: 'high-performance' });
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; station = buildStation();
+    const [{ buildOutside }, shape] = await Promise.all([import('./flight-outside.js'), fetch(SHIP_SHAPE).then(r => r.json())]);
+    outside = buildOutside(shape.geometry);
   } catch (e) { renderer = null; $('#flight').dataset.view = 'none'; ui.failed = String(e); }
+  for (const b of $$('#f-views button')) b.onclick = () => { ui.view = b.value; for (const o of $$('#f-views button')) o.setAttribute('aria-pressed', String(o === b)); };
   addEventListener('resize', resize); resize();
   say(`Approach to the station, 2 km/s. Choose the ship, the body you fly it with, and where you are when the alarm sounds. Then start the approach.${n ? ` Your Burn Stack from The Burn is loaded: ${n} of 7 Burnmods.` : ''}`);
   ui.last = performance.now(); requestAnimationFrame(frame);
