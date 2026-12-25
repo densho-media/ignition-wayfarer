@@ -547,6 +547,13 @@ once by the first perspective (`WfSession.ship_scene()`, `manifest()`) and reuse
 (the walk's Outside touch button or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
 perspective, place, the place left from, switch times, loads); the `walk` part of `web_check.py` checks the round trip on a phone.
 
+**Streaming (#122, #204).** `web/play/shell.html` downloads the resource packs and `WfPacks` (`scripts/packs.gd`) mounts them. Ten seconds after the
+start the page fetches the other perspectives' packs into the browser's cache only (one at a time, 16 MB at most, two tries, not on a metered,
+cellular or slow link nor while the page is hidden); a press joins such a fetch. A press shows its answer (`wayfarerLeavingFor`) one frame before the
+scene changes; while a pack still downloads the present scene goes on and *Stay here* cancels. A failed download offers Retry, a file that the site
+no longer has (a newer release) the way to the new version. The ship pack's file leaves the page's memory once its scene is loaded and held. Check:
+`tests/test_play_shell.py` (the shell with a stand-in engine); measurement: `lab/studies/journey-streaming`.
+
 **Continuity (#203).** A scene writes its part into the session on `WfSession.keeping` (before the record is written and before a change of
 perspective): `walk` (`WfWalkPlace`), `habitat` (tour and engineer), `spacewalk`, `on_shift`, beside `inspection`, `worker` and `flight`. The page
 reads that record and never writes progress into it: `web/play/trainee-route.js` moves the visitor's own route (`wayfarer-trainee`) on from it, puts the
