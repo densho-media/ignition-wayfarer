@@ -794,7 +794,7 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
 - [ ] **J07 — Guided tours and the 3-D map in both experiences (owner brief 2026-12-22; plan Doc "Wayfarer experiences: EVA flight,
   habitat walk and 3D map").** Built: the Habitat Tour and the ship map in the walk (`#interior-tour`, docs/LOCOMOTION.md). The flight round the
   whole ship with the MMU-class backpack, pointer and the same map (`#exterior-tour`, docs/EVA_OPERATIONS.md). Left: the owner's hands-on
-  tours on desktop and phone (both are the default starts since 2026-12-23, owner), the EVA's place and sun angle (22!A21 OPEN), presence (sound, with `NO_SOUND_YET` in `web/play/shell.html` replaced by a pause while hidden; helmet), the frame time of the astronaut's shadow on real hardware; the hardened frame
+  tours on desktop and phone (both are the default starts since 2026-12-23, owner), the EVA's place and sun angle (22!A21 OPEN), presence (the helmet; the sound of #245 heard on a real phone), the frame time of the astronaut's shadow on real hardware; the hardened frame
   that crosses about 1 m above the EVA hatch (geometry unchanged, the runtime starts 3.25 m forward of it); the drawn EVA handrail, whose
   hold positions are still absolute. **Done when:** a person completes both tours on
   desktop and phone and the owner accepts them.

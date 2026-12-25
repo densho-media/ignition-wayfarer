@@ -1628,7 +1628,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             CTL = 'window.wayfarerControls'
             KEYS = {'ArrowUp': ('ArrowUp', 38), 'ArrowDown': ('ArrowDown', 40), 'ArrowLeft': ('ArrowLeft', 37), 'ArrowRight': ('ArrowRight', 39),
                     ' ': ('Space', 32), 'Shift': ('ShiftLeft', 16), ',': ('Comma', 188), '.': ('Period', 190), '9': ('Digit9', 57),
-                    'w': ('KeyW', 87), 'v': ('KeyV', 86), 'F10': ('F10', 121), 'Enter': ('Enter', 13), 'Escape': ('Escape', 27)}
+                    'w': ('KeyW', 87), 'a': ('KeyA', 65), 'v': ('KeyV', 86), 'F10': ('F10', 121), 'Enter': ('Enter', 13), 'Escape': ('Escape', 27)}
 
             def press(k, hold=0.15):
                 code, vk = KEYS[k]
@@ -1642,6 +1642,20 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                   f"window.wayfarerWalk.z - {before['z']}) > {metres}" if before else 'false', timeout)
                 page.send('Input.dispatchKeyEvent', {'type': 'keyUp', 'key': k, 'code': code, 'windowsVirtualKeyCode': vk})
                 return bool(moved), before, page.js('window.wayfarerWalk')
+
+            SOUND = 'window.wayfarerSound && window.wayfarerSound.state()'
+            HEARD = f'({SOUND} || {{}}).level > 0.0005'
+
+            def sound_asked_for(mark):
+                return [u for u, *_ in traffic.since(mark)[0] if '/play/sound.js' in u]
+
+            def switch_all_sound(patience_s):
+                press('F10')
+                opened = page.wait(f"{CTL} && {CTL}.state === 'codex'", patience_s)
+                press('a')
+                opened = opened and page.wait(f"{CTL} && {CTL}.state === 'sound'", patience_s)
+                press('Enter')
+                return bool(opened)
 
             def launcher(name):
                 mark = traffic.mark()
@@ -1769,6 +1783,22 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              state=restored, walked=moved_r)
                 fps = page.js(RAF_FPS.replace('{ms}', '8000'), timeout=120)
                 page.screenshot(out / 'interior_running.png')
+                unasked = sound_asked_for(mark)
+                switched = switch_all_sound(patience(60))
+                heard = page.wait(HEARD, patience(60)) and page.js(SOUND)
+                page.screenshot(out / 'interior_sound_menu.png')
+                press('Enter')
+                muted = page.wait(f"{SOUND}.context === 'suspended'", patience(30))
+                press('Enter')
+                heard_again = page.wait(HEARD, patience(60))
+                press('Escape')
+                paused = page.wait(f"{CTL}.state === 'codex' && {SOUND}.context === 'suspended'", patience(30))
+                press('Escape')
+                resumed = page.wait(HEARD, patience(60)) and page.js(SOUND)
+                record_check('sound: the walk is silent and downloads no sound until asked; mute and pause stop it, one sound output serves throughout',
+                             not unasked and switched and bool(heard and muted and heard_again and paused and resumed)
+                             and resumed['contextsMade'] == 1 and 'ventilation:air' in resumed['voices'] and len(sound_asked_for(mark)) == 1,
+                             unasked=unasked, switched=switched, heard=heard, muted=muted, heard_again=heard_again, paused=paused, resumed=resumed)
                 reqs = after(mark, 'interior')
                 metrics['play'] = {'interactive_s': play_s, 'transferred_bytes': sum(b for _, _, b, _ in reqs), 'requests': len(reqs),
                                    'raf': fps, 'start_ms': page.js('window.wayfarerPlay.start_ms'), 'renderer_rss_mb': rss(chrome.process.pid, 'renderer'),
@@ -1787,6 +1817,13 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              and flight.get('model') is True and not flight['docked'] and not flight['scenario'], state=flight)
                 metrics['exterior'] = {'interactive_s': play_s, 'start_ms': page.js('window.wayfarerPlay.start_ms'),
                                        'renderer_rss_mb': rss(chrome.process.pid, 'renderer'), 'renderer': f'{webgl_label(binary)}, 1280x800 CSS px at device pixel ratio {FRAME_BOUND_DESKTOP_RATIO}'}
+                press('F10')
+                page.wait(f"{CTL} && {CTL}.state === 'codex'", 60)
+                press('Escape')
+                outside = page.wait(HEARD, 60) and page.js(SOUND)
+                record_check('sound: a new visit outside keeps the choice, brings suit sounds only and replays nothing',
+                             bool(outside) and 'breath:breath' in outside['voices'] and not outside['played'] and outside['contextsMade'] == 1
+                             and all(voice.split(':')[0] in ('breath', 'suit_fan', 'thrusters') for voice in outside['voices']), state=outside)
                 after(mark, 'exterior')
             leave('exterior')
 
