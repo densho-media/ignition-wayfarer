@@ -14,6 +14,8 @@ WfPacks="*res://scripts/packs.gd"
 WfInput="*res://scripts/controls/wf_input.gd"
 ; WF-5 (#89): the one ship session the perspectives share (clock, component IDs, the ship loaded once).
 WfSession="*res://scripts/session.gd"
+; #245: what is heard, spoken and captioned; silent, and nothing downloaded, until the visitor switches it on.
+WfSound="*res://scripts/sound/wf_sound.gd"
 
 [display]
 window/size/viewport_width=1280
