@@ -30,7 +30,8 @@ var H_FG := 0.0
 var CP_AIR := 0.0
 var CP_W := 0.0
 var M_AIR := 0.0
-var ITER := 4
+var COIL_TOLERANCE_K := 0.0
+var COIL_MAX_ITERATIONS := 0
 
 static func load_package(path := "res://generated/wf_ring_services.json") -> WfRingServices:
 	if not FileAccess.file_exists(path):
@@ -41,7 +42,8 @@ static func load_package(path := "res://generated/wf_ring_services.json") -> WfR
 	a.k = a.doc["constants"]
 	a.R = float(a.k["R"]); a.R_V = float(a.k["R_V"]); a.M_CO2 = float(a.k["M_CO2"]); a.H_FG = float(a.k["H_FG"])
 	a.CP_AIR = float(a.k["CP_AIR"]); a.CP_W = float(a.k["CP_W"]); a.M_AIR = float(a.k["M_AIR"])
-	a.ITER = int(a.doc["iterations"])
+	a.COIL_TOLERANCE_K = float(a.doc["coil_solver"]["tolerance_K"])
+	a.COIL_MAX_ITERATIONS = int(a.doc["coil_solver"]["max_iterations"])
 	a.slots = a.doc["slots"]
 	a.conv_slots = a.doc["converter_slots"]
 	a.lru = a.doc["lru"]
@@ -60,6 +62,10 @@ func p_sat(T: float) -> float:
 
 func rho_sat(T: float) -> float:
 	return p_sat(T) / (R_V * T)
+
+func rho_sat_slope(T: float) -> float:
+	var t := T - 273.15 + 243.04
+	return rho_sat(T) * (17.625 * 243.04 / (t * t) - 1.0 / T)
 
 func rho_air(T: float) -> float:
 	return float(p["P_Pa"]) * M_AIR / (R * T)
@@ -99,19 +105,35 @@ func coil(T: float, m_w: float, fan: bool, pumps: int, hp_on: bool, T_s0 = null)
 	var eps := eps_counterflow(float(p["UA"]) / cmin, cmin / cmax)
 	var rho_v := m_w / float(p["V_m3"])
 	var ts0: float = float(p["T_s"]) if T_s0 == null else float(T_s0)
-	var T_s := ts0
-	var cond := 0.0
-	var Q_s := 0.0
-	var T_coil := T_s
 	var hp_max := float(p["hp_max"])
-	for _i in ITER:
-		Q_s = eps * cmin * maxf(T - T_s, 0.0)
-		var latent := H_FG * cond
-		if Q_s + latent > hp_max:
-			T_s = maxf(ts0, T - maxf(hp_max - latent, 0.0) / (eps * cmin))
-			Q_s = eps * cmin * maxf(T - T_s, 0.0)
-		T_coil = T_s + (Q_s + latent) / (2.0 * Cc)
-		cond = Qa * eps * maxf(rho_v - rho_sat(T_coil), 0.0)
+	var conductance := eps * cmin
+	var Q_s_at_setpoint := conductance * maxf(T - ts0, 0.0)
+	var Q_s := minf(Q_s_at_setpoint, hp_max)
+	var T_s := ts0 if Q_s == Q_s_at_setpoint else T - Q_s / conductance
+	var T_coil := T_s + Q_s / (2.0 * Cc)
+	var cond := Qa * eps * maxf(rho_v - rho_sat(T_coil), 0.0)
+	if cond > 0.0:
+		var below := T_coil
+		var above := T_coil + H_FG * cond * maxf(1.0 / (2.0 * Cc), 1.0 / conductance)
+		for _i in COIL_MAX_ITERATIONS:
+			cond = Qa * eps * maxf(rho_v - rho_sat(T_coil), 0.0)
+			var latent := H_FG * cond
+			Q_s = minf(Q_s_at_setpoint, maxf(hp_max - latent, 0.0))
+			var at_setpoint := Q_s == Q_s_at_setpoint
+			T_s = ts0 if at_setpoint else T - Q_s / conductance
+			var excess := T_s + (Q_s + latent) / (2.0 * Cc) - T_coil
+			if excess > 0.0:
+				below = T_coil
+				above = minf(above, T_coil + excess)
+			else:
+				above = T_coil
+				below = maxf(below, T_coil + excess)
+			var K_per_latent_W := 1.0 / (2.0 * Cc) if at_setpoint or Q_s == 0.0 else 1.0 / conductance
+			var latent_slope := H_FG * Qa * eps * rho_sat_slope(T_coil) if cond > 0.0 else 0.0
+			var T_next := T_coil + excess / (1.0 + K_per_latent_W * latent_slope)
+			if absf(T_next - T_coil) < COIL_TOLERANCE_K:
+				break
+			T_coil = T_next if below < T_next and T_next < above else 0.5 * (below + above)
 	var Q_hp := Q_s + H_FG * cond
 	var cop := float(p["eta_hp"]) * T_s / (float(p["T_rad"]) - T_s)
 	return {"Q_s": Q_s, "cond": cond, "Q_hp": Q_hp, "W_hp": Q_hp / cop, "T_s": T_s, "T_coil": T_coil, "f": f}

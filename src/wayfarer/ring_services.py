@@ -28,8 +28,10 @@ The coil is a counterflow exchanger, effectiveness by epsilon-NTU with a fixed U
 C_cool = mdot cp_w (pumps running x each pump's flow). One pump halves C_cool: less heat leaves the cabin and the coolant returns warmer,
 so the coil's mean surface temperature rises toward the cabin's dew point and condensation falls. Condensation:
     mdot_cond = Q_air eps max(0, rho_v - rho_v,sat(T_coil)),   T_coil = T_s + (Q_s + h_fg mdot_cond) / (2 C_cool)
-solved by a fixed number of substitutions (Godot repeats them). The heat pump's capacity is finite: past it, the supply temperature
-rises until the heat it takes equals its capacity. Without its power the coil carries no heat at all.
+The heat pump's capacity is finite: past it, the supply temperature rises until the heat it takes equals its capacity. T_coil is the root
+of the second equation: a warmer surface condenses less, so the right side never rises with T_coil and there is exactly one root. A
+Newton iteration kept inside a shrinking bracket finds it to COIL_TOLERANCE_K (Godot repeats it). Without the heat pump's power the coil
+carries no heat at all.
 
 Electricity (PROTOTYPE architecture on the spec's two generators and buses A and B, BASELINE): generator G1 feeds bus A and G2 bus B
 while the fusion plant runs; the main battery (2 MWh usable, WORKING) feeds each bus through its own converter (BC-A, BC-B, each a part
@@ -60,7 +62,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 FILE = 'wf_ring_services.json'
 SCHEMA = 'WF_RING_SERVICES'
-VERSION = 1
+VERSION = 2
 TOLERANCE = {'rel': 1e-9, 'abs': 1e-9}
 RINGS = ('A', 'B')
 BUSES = ('A', 'B')
@@ -71,7 +73,8 @@ H_FG = 2.454e6            # J/kg, latent heat of vaporization of water at 20 C
 CP_AIR = 1005.0           # J/(kg K)
 CP_W = 4186.0             # J/(kg K), the coolant (water)
 M_AIR = 0.02897           # kg/mol
-ITERATIONS = 4            # substitutions of the coil temperature, condensation and the heat pump's capacity
+COIL_TOLERANCE_K = 1e-10
+COIL_MAX_ITERATIONS = 60
 DAY = 86400.0
 
 # External references (not Wayfarer canon; applied as published)
@@ -193,6 +196,11 @@ def rho_sat(T):
     return p_sat(T)/(R_V*T)
 
 
+def rho_sat_slope(T):
+    t = T - 273.15 + 243.04
+    return rho_sat(T)*(17.625*243.04/(t*t) - 1.0/T)
+
+
 def rho_air(p, T):
     return p['P_Pa']*M_AIR/(R*T)
 
@@ -234,16 +242,31 @@ def coil(p, T, m_w, fan, pumps, hp_on, T_s0=None):
     eps = eps_counterflow(p['UA']/cmin, cmin/cmax)
     rho_v = m_w/p['V_m3']
     T_s0 = p['T_s'] if T_s0 is None else T_s0
-    T_s = T_s0; cond = 0.0; Q_s = 0.0; T_coil = T_s
-    for _ in range(ITERATIONS):
-        Q_s = eps*cmin*max(T - T_s, 0.0)
-        latent = H_FG*cond
-        if Q_s + latent > p['hp_max']:
-            # past the heat pump's capacity the supply warms until it takes no more than its capacity
-            T_s = max(T_s0, T - max(p['hp_max'] - latent, 0.0)/(eps*cmin))
-            Q_s = eps*cmin*max(T - T_s, 0.0)
-        T_coil = T_s + (Q_s + latent)/(2.0*Cc)
-        cond = Qa*eps*max(rho_v - rho_sat(T_coil), 0.0)
+    conductance = eps*cmin
+    Q_s_at_setpoint = conductance*max(T - T_s0, 0.0)
+    Q_s = min(Q_s_at_setpoint, p['hp_max'])
+    T_s = T_s0 if Q_s == Q_s_at_setpoint else T - Q_s/conductance
+    T_coil = T_s + Q_s/(2.0*Cc)
+    cond = Qa*eps*max(rho_v - rho_sat(T_coil), 0.0)
+    if cond > 0.0:
+        below = T_coil; above = T_coil + H_FG*cond*max(1.0/(2.0*Cc), 1.0/conductance)
+        for _ in range(COIL_MAX_ITERATIONS):
+            cond = Qa*eps*max(rho_v - rho_sat(T_coil), 0.0)
+            latent = H_FG*cond
+            Q_s = min(Q_s_at_setpoint, max(p['hp_max'] - latent, 0.0))
+            at_setpoint = Q_s == Q_s_at_setpoint
+            T_s = T_s0 if at_setpoint else T - Q_s/conductance
+            excess = T_s + (Q_s + latent)/(2.0*Cc) - T_coil
+            if excess > 0.0:
+                below = T_coil; above = min(above, T_coil + excess)
+            else:
+                above = T_coil; below = max(below, T_coil + excess)
+            K_per_latent_W = 1.0/(2.0*Cc) if at_setpoint or Q_s == 0.0 else 1.0/conductance
+            latent_slope = H_FG*Qa*eps*rho_sat_slope(T_coil) if cond > 0.0 else 0.0
+            T_next = T_coil + excess/(1.0 + K_per_latent_W*latent_slope)
+            if abs(T_next - T_coil) < COIL_TOLERANCE_K:
+                break
+            T_coil = T_next if below < T_next < above else 0.5*(below + above)
     Q_hp = Q_s + H_FG*cond
     cop = p['eta_hp']*T_s/(p['T_rad'] - T_s)
     return dict(Q_s=Q_s, cond=cond, Q_hp=Q_hp, W_hp=Q_hp/cop, T_s=T_s, T_coil=T_coil, f=f)
@@ -697,7 +720,8 @@ def contract(s=None, reg=None):
                 notice='SIMULATION: both rings\' cabin heat, humidity and CO2, their cooling chain, the buses and stores, and their parts. '
                        'Architecture and values are PROTOTYPE unless stated; nothing here is canon.',
                 params=p, prototype=PROTOTYPE, bvad=BVAD, limits=LIMITS, equipment=EQUIPMENT, lru=LRU, slots=SLOTS,
-                converter_slots=CONVERTER_SLOTS, tolerance=TOLERANCE, iterations=ITERATIONS,
+                converter_slots=CONVERTER_SLOTS, tolerance=TOLERANCE,
+                coil_solver=dict(tolerance_K=COIL_TOLERANCE_K, max_iterations=COIL_MAX_ITERATIONS),
                 constants=dict(R=R, R_V=R_V, M_CO2=M_CO2, H_FG=H_FG, CP_AIR=CP_AIR, CP_W=CP_W, M_AIR=M_AIR),
                 proof=dict(events=[list(e) for e in PROOF_EVENTS], end_s=PROOF_END_S, every_s=PROOF_EVERY_S, dt_s=PROOF_DT_S,
                            checkpoints=checkpoints(p)))
