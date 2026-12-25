@@ -73,7 +73,7 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   drum cannot turn the body round. While the body moves, the view turns along the path unless the visitor has just turned it. Without a
   tour the view decides, as before, once per key press.
 - **Ladder.** Use at the landing-well foot takes the crew-tube ladder. The camera looks along the tube with the ladder in view; the gravity
-  dial (`gravity_dial.gd`) shows the measured field at the body and its distance from the axis, from 0.49 g at 27 m towards 0 g at the axis; toward the top the hands move faster
+  dial (`gravity_dial.gd`) shows the measured field at the body and its distance from the axis (both for the distance shown, in steps of 0.1 m), from 0.49 g at 27 m towards 0 g at the axis; toward the top the hands move faster
   and the body swings more loosely. After one whole climb the dial offers to skip the rest of any later one (Jump key, or a tap). The
   climb clip's speed is its vertical travel (0.36 m/s). The ring has one deck: there are no stairs (owner, 2026-11-12: ladder only).
 

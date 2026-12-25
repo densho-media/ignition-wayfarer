@@ -6,6 +6,7 @@ extends Control
 signal skip_pressed
 
 const SWEEP_DEG := 240.0
+const SHOWN_RADIUS_STEP_M := 0.1
 const INK := Color(0.95, 0.96, 0.97)
 const TRACK := Color(1.0, 1.0, 1.0, 0.22)
 const LOAD := Color(1.0, 0.78, 0.25)
@@ -19,9 +20,10 @@ var hint := ""
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+## Weight follows the radius, so the value shown is the field at the radius shown beside it, not a few centimetres off it.
 func show_field(now_g: float, full_g: float, from_axis_m: float, skip_hint: String) -> void:
-	g = now_g
-	radius_m = from_axis_m
+	radius_m = snappedf(from_axis_m, SHOWN_RADIUS_STEP_M)
+	g = now_g * radius_m / from_axis_m if from_axis_m > SHOWN_RADIUS_STEP_M else now_g
 	deck_g = maxf(full_g, 0.01)
 	hint = skip_hint
 	mouse_filter = Control.MOUSE_FILTER_STOP if hint != "" else Control.MOUSE_FILTER_IGNORE
