@@ -192,8 +192,8 @@ technical user; nothing is gated by experience level.
   with the step, the step before and after and the visited steps, closed with "Hide" like any guidance and never a second
   navigation. A new step is an existing module page added to that list; the visited marks are kept by page (`data-j`), so a new step
   never shifts them. The Science entry carries no journey strip: its first question leads into the journey's first step.
-- **One set of 3D controls** (`web/viewer/view-controls.js`): First look, Ship 3D, The Burn's body, the engine view, Dust impacts and
-  What breaks at start-up answer the same input. A drag turns, a right drag or two fingers move, the wheel or a pinch zooms within limits,
+- **One set of 3D controls** (`web/viewer/view-controls.js`): every 3D page answers the same input: First look, Ship 3D, Build, Compare, Three
+  ships, the fusion drive, The Burn's body, the engine view, Dust impacts and What breaks at start-up. A drag turns, a right drag or two fingers move, the wheel or a pinch zooms within limits,
   a double click goes to that spot; arrow keys turn, Shift with an arrow key moves, + and − zoom, Esc lets go of a part, Home shows the
   whole. The Turn and Move buttons choose what a drag does, Reset stands beside them, and `showHelp` writes the help line. A page supplies
   its subject (`bounds`, `whole`, `letGo`) and never handles these keys itself. The turning point stays inside the subject's outline.

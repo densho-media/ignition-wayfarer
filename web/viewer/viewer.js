@@ -21,6 +21,7 @@ import { createBatches, createEdges } from './batch.js';
 import { volumePlume } from './plume.js';
 import { createViewControls, showHelp } from './view-controls.js';
 import { ENGINE_WORDS, leadingState } from './engine-words.js';
+import { findRooms, roomAround, walkInto } from './rooms.js';
 import { partName } from './part-names.js';
 
 const canvas = document.getElementById('view');
@@ -503,9 +504,20 @@ function showPick() {
   tools.append(toolsName, scopes, actions, looks);
   if (kind === FIXTURE_KIND) actions.append(button('Its history', () => openFixture({ component }), { data: { act: 'history' } }));
   if (BLADE_PART.test(component) && buildInfo?.blade_file) actions.append(button('How it works', () => openBlade(selected), { data: { act: 'blade' } }));
-  pickBox.append(title, line, tools, record);
+  pickBox.append(title, line, waysOn(r, sub), tools, record);
   pickBox.hidden = false;
   makeRoom({ refit: false });
+}
+
+let roomPlaces = null;
+function waysOn(record, sub) {
+  roomPlaces ??= findRooms({ records, labels }).places;
+  const room = roomAround(roomPlaces, record);
+  const pages = (sub?.pages || []).filter(({ href }) => !(room && href === 'interior/')).map(({ label, href }) => [label, `../${href}`]);
+  const ways = Object.assign(document.createElement('p'), { className: 'pick-ways', hidden: !room && !pages.length });
+  for (const [label, href] of [...(room ? [[`Walk into this room: ${room.text}`, walkInto(room.sector)]] : []), ...pages])
+    ways.append(Object.assign(document.createElement('a'), { href, textContent: label }));
+  return ways;
 }
 
 function chipLabel(text) {
