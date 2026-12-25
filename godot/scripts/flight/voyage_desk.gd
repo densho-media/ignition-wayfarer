@@ -4,6 +4,7 @@ extends PanelContainer
 ## (arrows choose, Enter sets the course). It asks the flight for estimates and hands the choice back; it changes nothing itself.
 
 signal course_wanted(id: String)
+signal wait_wanted(id: String, days: int)
 signal look_wanted(id: String)
 signal closed
 
@@ -49,7 +50,7 @@ func setup(model: WfVoyage) -> WfVoyageDesk:
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 8)
 	column.add_child(buttons)
-	_button(_go, "Set course", func(): course_wanted.emit(chosen))
+	_button(_go, "Set course", _go_or_wait)
 	_button(_look, "Look ahead", func(): look_wanted.emit(chosen))
 	var close := Button.new()
 	_button(close, "Close", func(): closed.emit())
@@ -69,6 +70,25 @@ static func _dress(button: Button, edge: Color) -> void:
 	for look in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var bright: bool = look in ["hover", "pressed"]
 		button.add_theme_stylebox_override(look, WfReviewGuide._box(Color("2c3036") if bright else Color("1d2024"), CHOSEN if look == "focus" else edge, 8, 8))
+
+## The one button that moves the visit on: large and in the colour of what is chosen.
+static func dress_main(button: Button) -> void:
+	button.add_theme_font_size_override("font_size", 21)
+	button.add_theme_color_override("font_color", Color("141518"))
+	for look in ["font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(look, Color("141518"))
+	for look in ["normal", "hover", "pressed", "focus"]:
+		button.add_theme_stylebox_override(look, WfReviewGuide._box(CHOSEN.lightened(0.15) if look == "hover" else CHOSEN, CHOSEN, 12, 10))
+
+func _go_or_wait() -> void:
+	var days := _days_to_wait()
+	if days > 0:
+		wait_wanted.emit(chosen, days)
+	else:
+		course_wanted.emit(chosen)
+
+func _days_to_wait() -> int:
+	return int(plans.get(chosen, {}).get("opens_in_days", 0)) if voyage.phase in WfVoyage.STANDING else 0
 
 func _button(button: Button, text: String, act: Callable) -> void:
 	button.text = text
@@ -131,8 +151,8 @@ func _reckon(id: String) -> void:
 static func _numbers(plan: Dictionary) -> String:
 	if plan["ok"]:
 		return "%s · %s t" % [WfVoyage.days_text(plan["days"]), WfFlightModel._num(roundf(plan["propellant_t"]))]
-	if plan["why"].contains("opens in "):
-		return "opens in %s" % plan["why"].get_slice("opens in ", 1).trim_suffix(".")
+	if plan.get("opens_in_days", 0) > 0:
+		return "opens in %d days" % plan["opens_in_days"]
 	return "here" if plan["why"] == "You are here." else "not now"
 
 func _process(_dt: float) -> void:
@@ -148,7 +168,9 @@ func _process(_dt: float) -> void:
 func _tell() -> void:
 	var d: Dictionary = voyage.destinations[chosen]
 	var plan: Dictionary = plans.get(chosen, {})
-	_go.disabled = not plan.get("ok", false)
+	var days := _days_to_wait()
+	_go.disabled = not plan.get("ok", false) and days == 0
+	_go.text = "Wait %d days" % days if days > 0 else "Set course"
 	_dress(_go, PLAIN if _go.disabled else CHOSEN)
 	var stops := {"ORBIT": "Stops in an orbit %s from its centre: %s." % [WfFlightModel.dist_text(float(d["radius_m"])), d["why"]],
 		"HOLD": "Stops %s away: %s." % [WfFlightModel.dist_text(float(d["radius_m"])), d["why"]], "POINT": "Stops at %s." % d["why"]}

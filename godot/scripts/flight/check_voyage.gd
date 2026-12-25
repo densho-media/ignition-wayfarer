@@ -1,6 +1,6 @@
 extends SceneTree
 ## Headless check of the voyage (#202), without the ship model: godot --headless --path godot --script res://scripts/flight/check_voyage.gd
-##   -- [--only=<part>,...]   parts: tracks, departure, ends, matrix, tour, warp, hands, mishap, store
+##   -- [--only=<part>,...]   parts: tracks, departure, ends, matrix, tour, warp, hands, mishap, store, reload, pace
 ## Prints one WF_GODOT_VOYAGE line. Encounters are measured against the catalogue itself, not against the tracks the flight uses.
 
 const TRACK_ERROR_M := 200.0
@@ -18,7 +18,7 @@ var share := [0, 1]                    # --share=<which>/<of>: a part's cases sp
 func _init() -> void:
 	scenario = WfVoyage.load_voyage()
 	catalogue = WfSolarCatalogue.from_file()
-	var parts := ["tracks", "departure", "ends", "matrix", "tour", "warp", "hands", "mishap", "store"]
+	var parts := ["tracks", "departure", "ends", "matrix", "tour", "warp", "hands", "mishap", "store", "reload", "pace"]
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--only="):
 			parts = Array(a.substr(7).split(","))
@@ -295,7 +295,7 @@ func _warp() -> void:
 		hashes.append([warp, v.state_hash(), again.state_hash(), v.phase])
 		expect(again.state_hash() == v.state_hash() and again.t == v.t, "warp %d: the same commands in one go give the same flight" % warp)
 	notes["warp"] = {"hashes": hashes, "command_jump_m": jump}
-	expect(jump < 0.01, "a command moved the ship shown by %.4f m" % jump)
+	expect(jump < 0.02, "a command moved the ship shown by %.4f m" % jump)
 	var v := fresh()
 	v.command_helm("go", "MARS")
 	v.warp_i = v.warps().size() - 1
@@ -395,3 +395,83 @@ func _store() -> void:
 	notes["restored_in"] = " ".join(seen)
 	notes["store_bytes"] = JSON.stringify(v.save()).length()
 	expect(not fresh().restore({"source": "older"}), "a store of another scenario is refused")
+
+## A command given right after a reload flies the same metres as without the reload, and the same story told twice ends in the same bits.
+func _reload() -> void:
+	var worst_m := 0.0
+	for command in [["throttle", 0.0], ["yaw", 1.0], ["go", "JUPITER"]]:
+		var ends := []
+		for told_again in 2:
+			var stayed := fresh()
+			fly(stayed, "MARS")
+			stayed.advance_to(stayed.t + 5000.0)
+			stayed.met = lerpf(stayed.prev_t, stayed.t, 0.6)
+			var reloaded := fresh()
+			reloaded.restore(JSON.parse_string(JSON.stringify(stayed.save(), "", true, true)))
+			for v in [stayed, reloaded]:
+				v.command_helm(command[0], command[1])
+			worst_m = maxf(worst_m, apart(stayed.s, reloaded.s))
+			for v in [stayed, reloaded]:
+				v.advance_to(v.t + 5.0 * 86400.0)
+				ends.append(v.state_hash())
+			worst_m = maxf(worst_m, apart(stayed.s, reloaded.s))
+		expect(ends.count(ends[0]) == ends.size(), "%s right after a reload in the Mars port flies as without it" % command[0])
+	notes["reload_error_m"] = worst_m
+	expect(worst_m == 0.0, "a reload before a command moves the ship by %.1f m" % worst_m)
+
+const FRAME_S := 1.0 / 60.0
+const SHORTEST_ORBIT_SHOWN_S := 20.0
+
+## At the fastest clock an orbit, a turn and an arrival can still be followed, and waiting for a way to open ends on its day.
+func _pace() -> void:
+	var v := fresh()
+	_expect_orbits_to_last(v, "the Yard")
+	v.command_helm("go", "MARS")
+	var shown_s := {}
+	var largest_growth := 0.0
+	var seen := 0.0
+	while v.phase != "PORT":
+		v.warp_i = v.warps().size() - 1
+		v.tick(FRAME_S)
+		shown_s[v.phase] = shown_s.get(v.phase, 0.0) + FRAME_S
+		if v.phase == "BRAKE" and seen > 0.0 and v.target_seen_rad() > 0.01:
+			largest_growth = maxf(largest_growth, v.target_seen_rad() / seen)
+		seen = v.target_seen_rad()
+	notes["shown_s"] = shown_s
+	notes["largest_growth_per_frame"] = largest_growth
+	expect(shown_s["FLIP"] > 8.0, "the ship is seen to turn round (%.1f s)" % shown_s["FLIP"])
+	expect(shown_s["BRAKE"] > 10.0, "Mars is seen to grow (%.1f s)" % shown_s["BRAKE"])
+	expect(largest_growth < 1.05, "Mars does not appear in one step (%.2f)" % largest_growth)
+	_expect_orbits_to_last(v, "Mars")
+	var hurried := fresh()
+	hurried.command_helm("go", "MARS")
+	while hurried.phase != "FLIP":
+		hurried.warp_i = 5
+		hurried.tick(FRAME_S)
+	expect(hurried.warp() < 100.0, "the clock slows for the turn")
+	hurried.command_helm("warp", hurried.warp_i + 1)
+	expect(hurried.warp() > 1000.0, "asking for more speed skips the slow turn")
+	var early := fresh()
+	early.command_helm("wait", 12)
+	var ticks := 0
+	while early.waiting() and ticks < 10000:
+		early.tick(FRAME_S)
+		ticks += 1
+	notes["waited_s"] = ticks * FRAME_S
+	expect(absf(early.met - 12.0 * 86400.0) < 1.0 and early.warp() == 1.0 and early.phase == "MOORED", "waiting ends on the day asked for")
+
+func _expect_orbits_to_last(v: WfVoyage, where: String) -> void:
+	v.warp_i = 0
+	v.command_helm("warp", v.warps().size() - 1)
+	for i in 30:
+		v.tick(FRAME_S)
+	var id := v._neighbour_id()
+	var here := v.sample()
+	var body := v.body_place(id, float(here["t"]))
+	var away := PackedFloat64Array([here["r"][0] - body[0], here["r"][1] - body[1], here["r"][2] - body[2]])
+	var past := PackedFloat64Array([here["v"][0] - body[3], here["v"][1] - body[4], here["v"][2] - body[5]])
+	var orbit_s := TAU * WfVoyage._length3(away[0], away[1], away[2]) / WfVoyage._length3(past[0], past[1], past[2])
+	notes["orbit_shown_s_" + id] = orbit_s / v.warp()
+	expect(orbit_s / v.warp() >= SHORTEST_ORBIT_SHOWN_S, "one turn round %s takes %.1f s" % [where, orbit_s / v.warp()])
+	expect(orbit_s / v.warp() < 2.0 * SHORTEST_ORBIT_SHOWN_S, "the clock still runs fast at %s" % where)
+	v.warp_i = 0

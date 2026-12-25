@@ -26,7 +26,8 @@ STANDS = {
 }
 BALL_HELD_AT = dict(x_m=-0.84, z_m=0.98, height_m=1.45)
 MARKED_TUBE_SHARES = (0.75, 0.5, 0.25)
-OUTSIDE_VIEW_FROM_RING_M = (-34.0, 54.0, 30.0)
+OUTSIDE_VIEW_FROM_RING_M = (-6.0, 84.0, 52.0)
+OUTSIDE_VIEW_TO_RING_M = (-40.0, 0.0, -8.0)
 
 
 def extent(points):
@@ -69,6 +70,12 @@ def warm_hand(s):
     return dict(sector=3, x_m=x1-0.40, z_m=z0-0.03, height_m=-bar_y-0.05)
 
 
+def heat_surfaces(s):
+    """The temperature each kind of heat-shedding surface reaches at most, by the start of its parts' names."""
+    zones = {f"Radiator_Zone_{q['id']}_": q['T_K'] for q in s['radiators']['zones']['sections']}
+    return dict(rings=s['thermal']['loops']['cold']['temperature_K'], Blade_Cell_=s['radiators']['temperature']['value'], **zones)
+
+
 def document(s):
     stands = {k: dict(floor_m=in_ship(s, q['sector'], q['x_m'], 0.0, q['z_m']), faces=direction_in_ship(s, q['sector'], *q['faces']))
               for k, q in STANDS.items()}
@@ -82,7 +89,8 @@ def document(s):
                 ball_held_at_m=in_ship(s, 1, BALL_HELD_AT['x_m'], BALL_HELD_AT['height_m'], BALL_HELD_AT['z_m']),
                 warm_hand_m=in_ship(s, lamp['sector'], lamp['x_m'], lamp['height_m'], lamp['z_m']),
                 tube_marks_m=[round(share*s['habitat']['floor_radius']['value'], 4) for share in MARKED_TUBE_SHARES],
-                outside_view=dict(eye=[round(centre_x+OUTSIDE_VIEW_FROM_RING_M[0], 3), *OUTSIDE_VIEW_FROM_RING_M[1:]], target=[round(centre_x, 3), 0.0, 0.0]))
+                outside_view=dict(eye=[round(centre_x+OUTSIDE_VIEW_FROM_RING_M[0], 3), *OUTSIDE_VIEW_FROM_RING_M[1:]], target=[round(centre_x+OUTSIDE_VIEW_TO_RING_M[0], 3), *OUTSIDE_VIEW_TO_RING_M[1:]]),
+                surfaces_at_most_K=heat_surfaces(s))
 
 
 def write(root, path):
