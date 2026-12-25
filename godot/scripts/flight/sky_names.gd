@@ -16,6 +16,7 @@ const RINGED_BELOW_PX := 12.0
 var marks := []                         # [{"id", "text", "dir", "radius_px"}, ...]
 var keep_clear := Callable()            # returns the screen rects a name may not cover
 var hull := AABB()                     # the ship: a body behind it gets no name
+var hidden_toward := Callable()        # for an eye among the ship's parts: whether something stands before a direction
 var _sky: WfCelestialView
 var _paper: Control
 
@@ -55,7 +56,8 @@ func _draw_names() -> void:
 	for body in bodies:
 		if taken.size() - kept_clear >= MOST_NAMES:
 			break
-		if not body["id"] in marked and not _behind(solid, camera, body["direction"]) and body["radius_px"] < LARGEST_NAMED_SHARE * _paper.size.y:
+		if not body["id"] in marked and not _behind(solid, camera, body["direction"]) and body["radius_px"] < LARGEST_NAMED_SHARE * _paper.size.y \
+				and not (hidden_toward.is_valid() and hidden_toward.call(body["direction"])):
 			_name(camera, str(_sky.states.catalogue.bodies[body["id"]]["name"]), body["direction"], maxf(float(body["radius_px"]) * 0.75, 5.0), INK, taken)
 
 static func _behind(solid: AABB, camera: Camera3D, direction: Vector3) -> bool:

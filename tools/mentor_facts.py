@@ -7,8 +7,8 @@ A lesson carries no ship value of its own: each fact here names its value, unit,
 """
 import json
 import math
-import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,8 +36,7 @@ def _record(name):
 
 
 def _inspection_standoff_m():
-    script = (ROOT / 'godot/scripts/inspection.gd').read_text()
-    return float(re.search(r'const STANDOFF_M := ([\d.]+)', script).group(1))
+    return tomllib.loads((ROOT / 'data/eva_ops.toml').read_text())['brow_inspection']['standoff_m']
 
 
 def _flight(plan, ship):
@@ -69,7 +68,7 @@ def facts():
         'droneMass_kg': _fact('Drone with gas', eva['budget']['drone_wet_kg'], 'kg', 'target', drone),
         'droneBrakingForce_N': _fact('Drone, full backward push', eva['allocation']['drone_free']['axes']['-Fx']['max'], 'N', 'model', drone),
         'droneGasSpeed_m_s': _fact('Drone gas jet speed', eva['gas']['ve_m_s'], 'm/s', 'model', drone),
-        'inspectionStandoff_m': _fact('Drone stand-off at the fixture', _inspection_standoff_m(), 'm', 'target', 'godot/scripts/inspection.gd'),
+        'inspectionStandoff_m': _fact('Drone stand-off at the fixture', _inspection_standoff_m(), 'm', 'target', 'data/eva_ops.toml'),
         'radiatorArea_m2': _fact('Effective hot radiator area', radiators['effective_area']['value'], 'm²', 'model', ship),
         'radiatorEmissivity': _fact('Radiator emissivity', radiators['emissivity']['value'], '', 'target', ship),
         'radiatorTemperature_K': _fact('Hot radiator temperature', radiators['temperature']['value'], 'K', 'target', ship),

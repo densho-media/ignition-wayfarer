@@ -4,7 +4,8 @@ built from tracked inputs on a clean checkout, for `workflow.py web --characters
 character loop without the in-vehicle fit (build/human.py -> rig review -> human_gltf.py -> Godot character check) -> EVA suit build
 (build/eva_suit.py) -> drone (build/eva_drone.py) -> EVA system (build/eva_scene.py) -> EVA export (export/eva_gltf.py). DIR then holds
 what the play package copies into generated/characters: the player (data/characters.toml [locomotion] player, its textures and
-characters.json), the systems engineer who works on ring A (crew_engineer_mobile.glb), the Y155 instructor suit and the drone (eva_instructor.glb, eva_drone.glb, eva_characters.json) and the same person lying
+characters.json), the systems engineer who works on ring A (crew_engineer_mobile.glb), the Y155 instructor suit and the drone
+(eva_instructor.glb, eva_drone.glb, its distance version eva_drone_far.glb, eva_characters.json) and the same person lying
 on the acceleration couch for the web pages (export/couch_crew.py, crew_couch.glb). Nothing here
 checks pressure coverage or the in-vehicle fit: that is `workflow.py eva` and `characters` with the fit, which this does not replace.
 """
@@ -19,7 +20,7 @@ import character_loop
 import external
 import pipeline
 
-EVA_FILES = ('eva_instructor.glb', 'eva_drone.glb', 'eva_characters.json')
+EVA_FILES = ('eva_instructor.glb', 'eva_drone.glb', 'eva_drone_far.glb', 'eva_characters.json')
 COUCH_FILE = 'crew_couch.glb'
 ENGINEER_FILE = 'crew_engineer_mobile.glb'
 
@@ -45,7 +46,8 @@ def run(root, out):
                        ('eva-drone', pipeline.blender(root / 'src/wayfarer/build/eva_drone.py')),
                        ('eva-system', pipeline.blender(root / 'src/wayfarer/build/eva_scene.py')),
                        ('couch-crew', pipeline.blender(root / 'src/wayfarer/export/couch_crew.py', '--out', eva / COUCH_FILE)),
-                       ('eva-export', pipeline.blender(root / 'src/wayfarer/export/eva_gltf.py', '--out', eva))]:
+                       ('eva-export', pipeline.blender(root / 'src/wayfarer/export/eva_gltf.py', '--out', eva)),
+                       ('eva-drone-far', pipeline.blender(root / 'src/wayfarer/export/eva_drone_far.py', '--out', eva))]:
         log = rd / f'{name}.log'
         s = time.monotonic()
         with open(log, 'w') as f:

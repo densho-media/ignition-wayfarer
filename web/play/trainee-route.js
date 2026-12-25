@@ -8,8 +8,8 @@ const FIRST_ABOARD = 'inspection';
 const NAMES = { luna: 'On the Moon', lift: 'Up Luna Lift', harbor: 'Through Luna Harbor', yard: 'At Luna Yard', inspection: 'Your first inspection',
   habitats: 'The habitats', experiments: 'The experiments', flight: 'Flying the ship' };
 export const INSPECTION_LABELS = { select: 'select the inspection at the work station', suit: 'suit up at the EVA airlock', exit: 'go outside',
-  handoff: 'hand control to the drone', observe: 'observe the component with the drone', return: 'take control back',
-  recover: 'recover the drone onto the suit', reenter: 're-enter at the airlock' };
+  handrail: 'reach the handrail anchor', handoff: 'hand control to the drone', observe: 'observe the component with the drone',
+  return: 'take control back', recover: 'recover the drone onto the suit', reenter: 're-enter at the airlock' };
 const INSPECTION_STEPS = Object.keys(INSPECTION_LABELS);
 const LAUNCHER_WORDS = { habitats: 'Walk both rings and see where the crew lives and works. The habitat tour below shows the way.',
   flight: 'Take the helm on the training flight to Mars.' };
@@ -35,8 +35,8 @@ export function stageToResume(trainee) {
 export function inspectionStepsDone(openStorage = () => globalThis.sessionStorage) {
   let steps = null;
   try { steps = JSON.parse(openStorage().getItem(SHIP_SESSION_KEY))?.inspection?.steps; } catch { steps = null; }
-  const firstOpen = INSPECTION_STEPS.findIndex(step => !Object.hasOwn(steps ?? {}, step));
-  return firstOpen < 0 ? INSPECTION_STEPS : INSPECTION_STEPS.slice(0, firstOpen);
+  const lastDone = INSPECTION_STEPS.findLastIndex(step => Object.hasOwn(steps ?? {}, step));
+  return INSPECTION_STEPS.slice(0, lastDone + 1);
 }
 
 export function takeOverInspection(trainee, stepsDone) {
@@ -133,7 +133,7 @@ export function createVisitRoute({ root, engineerRoot, siteRoot, goToStage, paus
 function inspectionWords(stepsDone, remembered) {
   if (stepsDone.length) return `Your inspection is open: ${stepsDone.length} of ${INSPECTION_STEPS.length} steps are done. Next: ${INSPECTION_LABELS[INSPECTION_STEPS[stepsDone.length]]}.`;
   const again = remembered ? ` Last time you got as far as “${INSPECTION_LABELS[remembered]}”. That was in another browser tab, so the shift starts from the ring again.` : '';
-  return `At the Yard you saw every part checked before it flies. Now check one in service: join the crew shift, suit up and look at a fixture on a tank with your drone.${again}`;
+  return `At the Yard you saw every part checked before it flies. Now check one in service: join the crew shift, suit up and send your drone to a fixture behind the Bow Shield.${again}`;
 }
 const inspectionList = stepsDone => `<details><summary>The inspection, step by step</summary><ol>${INSPECTION_STEPS.map(step =>
   `<li>${INSPECTION_LABELS[step]}${stepsDone.includes(step) ? ' <b>✓ done</b>' : ''}</li>`).join('')}</ol></details>`;

@@ -161,8 +161,24 @@ def distance_m(solid, p):
 def bow_shield(s):
     """The Bow Shield and Dust Lance as plain envelopes, for flight paths only: the runtime already builds their real faces."""
     st = forward_shield.stations(s); p = forward_shield.prototype(s)
-    return [disc('Bow_Shield', SHIELD, st['truss_aft'], st['face']+2.0, 0.0, st['shield_r']),
+    return [disc(BOW_SHIELD, SHIELD, st['truss_aft'], st['face']+2.0, 0.0, st['shield_r']),
             cylinder('Dust_Lance', SHIELD, (st['face'], 0.0, 0.0), (st['lance_tip'], 0.0, 0.0), p['lance_base_radius_m'])]
+
+
+RING_FACETS = 48
+BOW_SHIELD = 'Bow_Shield'
+
+
+def bow_truss(s):
+    """The Bow Shield's truss behind its skin, member by member."""
+    t = forward_shield.truss(s); r = t['member_radius']; members = []
+    for spoke in t['spokes']:
+        members += [(f"Truss_Spoke_{spoke['index']:02}_{role}", points) for role, points in spoke['members']]
+    for k, ring in enumerate(t['rings']):
+        turn = [2*math.pi*i/RING_FACETS for i in range(RING_FACETS+1)]
+        members.append((f'Truss_Ring_{k+1:02}', [(ring['x'], ring['radius']*math.cos(a), ring['radius']*math.sin(a)) for a in turn]))
+    members = [(name, points) for name, points in members if name not in t['removed']]+[(q['name'], q['pts']) for q in t['alternate']]
+    return [tube for name, points in members for tube in _polyline(dict(name=name, points=points, r=r), SHIELD)]
 
 
 def hull(s):

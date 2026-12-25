@@ -102,9 +102,9 @@ export const LESSONS = freeze([
     facts: ['aluminiumExpansion_1_K'],
   },
   {
-    id: 'stopping-the-drone', checkpoint: 'inspection', stop: 'observe', topic: 'drone inspection', part: 'S06', component: 'Fuel_Tank_I1_D2',
+    id: 'stopping-the-drone', checkpoint: 'inspection', stop: 'observe', topic: 'drone inspection', part: 'S01', component: 'Brow_Panel_Fixtures_02',
     title: 'Bring the drone in, and stop it',
-    prompt: 'Nothing slows a drone in space except its own gas jets. How fast may it come in and still stop at the fixture on the tank?',
+    prompt: 'Nothing slows a drone in space except its own gas jets. How fast may it come in and still stop at the fixture behind the Bow Shield?',
     control: { label: 'Speed when braking starts', unit: 'm/s', min: 0.1, max: 3, step: 0.05, start: 2.5, digits: 2 },
     goal: f => `The brakes come on ${number(f.inspectionStandoff_m, 1)} m before the fixture. Find the fastest approach that still stops in time.`,
     measure: (x, f) => ({ stopping_m: P.stoppingDistance_m(x, droneBraking_m_s2(f)), room_m: f.inspectionStandoff_m, gas_kg: f.droneMass_kg * x / f.droneGasSpeed_m_s }),
@@ -113,7 +113,7 @@ export const LESSONS = freeze([
     result: m => (m.stopping_m <= m.room_m ? `It stops after ${number(m.stopping_m, 2)} m and uses ${number(m.gas_kg * 1000)} g of gas.`
       : `It needs ${number(m.stopping_m, 2)} m to stop and hits the fixture.`),
     learned: () => 'Twice the speed needs four times the distance. That is the limit with full jets; in real work you come in far slower, because a late or weak jet must not cost you the drone.',
-    onShip: 'Take the crew shift: suit up, release the drone and look at the yellow-tagged fixture.',
+    onShip: 'Take the crew shift: suit up, release the drone and look at the same fixture behind the Bow Shield.',
     why: 'The jets take away the same speed every second. A faster drone needs more seconds, and covers more ground in each of them.',
     maths: 'Stopping distance = speed² / (2 × braking). Braking = force / mass.',
     claims: [['phys', 'The motion follows Newton’s laws, also in the spacewalk itself.'], ['target', 'The drone’s mass, jets and stand-off are design values of this project.'],

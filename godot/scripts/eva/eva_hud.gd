@@ -138,7 +138,7 @@ func _contact() -> String:
 
 func _next_stop() -> String:
 	var w: Dictionary = ops.tour.waypoint()
-	return "" if w.is_empty() else "Next stop %s, %d m" % [w["label"], roundi(w["distance_m"])]
+	return "" if w.is_empty() or not ops.tour.touring else "Next stop %s, %d m" % [w["label"], roundi(w["distance_m"])]
 
 func _brief_suit() -> Array:
 	var s: WfEvaBody = ops.suit

@@ -12,6 +12,9 @@ extends WfFreeBody
 ## Rotation integrates Euler's equations with the body's inertia tensor (gyroscopic term included). Nothing is frozen or damped
 ## unless a modelled controller fires thrusters to do it.
 
+const CARRIED_SPEED_MAX_M_S := 1.5
+const CARRIED_TURN_MAX_RAD_S := 2.0
+
 var kind := ""                      # "suit" / "drone" / "cartridge"
 var ve := 637.4                     # effective exhaust velocity, from the package (Isp g0)
 var dry_kg := 1.0
@@ -34,6 +37,7 @@ var walk_friction := 0.6
 var support_cos := 0.5
 var turn_rate := 0.0                # yaw request while standing (rad/s), feet torque
 var hold_anchor := Vector3.ZERO     # world point of the grip
+var carried_to = null               # Transform3D the hands on a rail bring the body to (WfRailGrip), or null: it hangs still
 var tether_on := false
 var tether_anchor := Vector3.ZERO
 var tether_len := 15.0
@@ -190,6 +194,11 @@ func _after_field(state: PhysicsDirectBodyState3D, a_field: Vector3) -> void:
 	if held:
 		v = Vector3.ZERO
 		w = Vector3.ZERO
+		if carried_to != null:
+			var goal: Transform3D = carried_to
+			var turn := Quaternion(goal.basis.orthonormalized() * r.transposed()).normalized()
+			v = ((goal.origin - state.transform.origin) / dt).limit_length(CARRIED_SPEED_MAX_M_S)
+			w = (turn.get_axis() * (turn.get_angle() / dt)).limit_length(CARRIED_TURN_MAX_RAD_S) if absf(turn.w) < 1.0 - 1e-9 else Vector3.ZERO
 	# ---- tether: inextensible line at full length
 	tether_taut = false
 	if tether_on:

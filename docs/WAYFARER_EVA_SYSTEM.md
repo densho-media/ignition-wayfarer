@@ -340,8 +340,8 @@ mass model does not read it. All of it is PROTOTYPE appearance.
 The wrist camera sits 31 mm off the wrist axis. At its earlier 20 mm the tool flange covered three quarters of its frame.
 
 **Distance version.** `DRN_FAR` is the whole stowed drone as one mesh within 5 mm of the full outline. Use it from 8 m, where 5 mm is under
-one pixel of a 1080-line picture at 70°. It is in the drone's own frame, whereas `eva_drone.glb` keeps the docked placement. No scene loads
-it yet.
+one pixel of a 1080-line picture at 70°. It is in the drone's own frame, whereas `eva_drone.glb` keeps the docked placement. EVA
+Operations draws it from that distance on.
 
 | Drone | Objects | Surfaces | Triangles | GLB |
 | --- | --- | --- | --- | --- |

@@ -6,6 +6,7 @@ parts (eva_ship.py) by the distances in data/eva_ops.toml [tour]. PROTOTYPE trai
 The runtime flies along these lanes and joins them from wherever the astronaut is; it computes no ship geometry of its own.
 Ship frame, metres, +X bow, +Z dorsal; azimuth about the ship axis from +Y towards +Z.
 """
+import functools
 import heapq
 import math
 
@@ -21,6 +22,7 @@ LANE_SPACING_M = 35.0
 JOIN_CANDIDATES = 10
 EXIT_HALF_LENGTH_M = 14
 EXIT_HALF_WIDTH_M = 8
+RAIL_CLEAR_R_M = 8
 HOME = 'HOME'
 
 
@@ -90,44 +92,72 @@ def _bounds(p):
     return [p['centre'][i]-half[i] for i in range(3)], [p['centre'][i]+half[i] for i in range(3)]
 
 
-def way_out(s, space, tour, exit_dx):
-    """From the exit hold beside the hatch out between the tanks and the frames' members to the flight lanes: the shortest way on a 1 m grid that keeps the exit
-    clearance, with its straight runs joined. It starts at the clear point nearest the hold."""
-    margin = tour['exit_clearance_m']; hatch_x = places(s)['hatch']; a = math.radians(s['prototype']['airlock_angle_deg'])
-    out, side = (0.0, math.cos(a), math.sin(a)), (0.0, -math.sin(a), math.cos(a)); r0, r1 = 8, round(tour['lane_r_m'])
-    point = lambda c: tuple((hatch_x+c[0], 0.0, 0.0)[i]+out[i]*c[1]+side[i]*c[2] for i in range(3))
-    near = [p for p, _, (lo, hi) in space.parts if lo[0]-margin <= hatch_x+EXIT_HALF_LENGTH_M and hi[0]+margin >= hatch_x-EXIT_HALF_LENGTH_M]
-    known = {}
-    def room(c):
-        if c not in known:
-            q = point(c); known[c] = all(eva_ship.distance_m(p, q) >= margin for p in near)
-        return known[c]
-    def clear(p, q):
-        return all(eva_ship.segment_clearance_m(k, p, q, 0.5) >= margin for k in near)
-    start = min((c for c in ((x, r, w) for x in range(-6, 7) for r in range(r0, r0+6) for w in range(-4, 5)) if room(c)),
-                key=lambda c: math.dist(point(c), point((exit_dx, r0, 0))))
+def _shortest_cells(start, arrived, room):
+    """The shortest way over neighbouring cells of a 1 m grid from `start` to the first cell that has `arrived`, through cells with `room`."""
     steps = [(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1) if (i, j, k) != (0, 0, 0)]
     best, came, queue = {start: 0.0}, {}, [(0.0, start)]
     while queue:
         d, c = heapq.heappop(queue)
-        if c[1] >= r1:
-            break
+        if arrived(c):
+            cells = [c]
+            while cells[-1] != start:
+                cells.append(came[cells[-1]])
+            return cells[::-1]
         for step in steps:
-            e = tuple(c[i]+step[i] for i in range(3))
-            if abs(e[0]) > EXIT_HALF_LENGTH_M or abs(e[2]) > EXIT_HALF_WIDTH_M or e[1] < r0 or not room(e):
-                continue
-            w = d+math.hypot(*step)
-            if w < best.get(e, math.inf):
+            e = tuple(c[i]+step[i] for i in range(3)); w = d+math.hypot(*step)
+            if room(e) and w < best.get(e, math.inf):
                 best[e] = w; came[e] = c; heapq.heappush(queue, (w, e))
-    else:
-        raise AssertionError('no clear way out from the hatch')
-    cells = [c]
-    while cells[-1] != start:
-        cells.append(came[cells[-1]])
-    points = [point(k) for k in reversed(cells)]; way = points[:1]; i = 0
+    raise AssertionError(f'no clear way from {start}')
+
+
+def _straight_runs(points, clear):
+    way = points[:1]; i = 0
     while i < len(points)-1:
         i = max(j for j in range(i+1, len(points)) if j == i+1 or clear(points[i], points[j])); way.append(points[i])
     return way
+
+
+def _beside(s, x):
+    """Cells of a 1 m grid to ship axes: along the ship from x, outward on the hatch's azimuth, and across it."""
+    a = math.radians(s['prototype']['airlock_angle_deg']); out, across = (0.0, math.cos(a), math.sin(a)), (0.0, -math.sin(a), math.cos(a))
+    return lambda c: tuple((x+c[0], 0.0, 0.0)[i]+out[i]*c[1]+across[i]*c[2] for i in range(3))
+
+
+def way_out(s, space, tour, exit_dx):
+    """From the exit hold beside the hatch out between the tanks and the frames' members to the flight lanes: the shortest way on a 1 m grid that keeps the exit
+    clearance, with its straight runs joined. It starts at the clear point nearest the hold."""
+    margin = tour['exit_clearance_m']; hatch_x = places(s)['hatch']; point = _beside(s, hatch_x); r0, r1 = 8, round(tour['lane_r_m'])
+    near = [p for p, _, (lo, hi) in space.parts if lo[0]-margin <= hatch_x+EXIT_HALF_LENGTH_M and hi[0]+margin >= hatch_x-EXIT_HALF_LENGTH_M]
+    clear_at = functools.cache(lambda c: all(eva_ship.distance_m(p, point(c)) >= margin for p in near))
+    def room(c):
+        return abs(c[0]) <= EXIT_HALF_LENGTH_M and abs(c[2]) <= EXIT_HALF_WIDTH_M and c[1] >= r0 and clear_at(c)
+    def clear(p, q):
+        return all(eva_ship.segment_clearance_m(k, p, q, 0.5) >= margin for k in near)
+    start = min((c for c in ((x, r, w) for x in range(-6, 7) for r in range(r0, r0+6) for w in range(-4, 5)) if room(c)),
+                key=lambda c: math.dist(point(c), point((exit_dx, r0, 0))))
+    return _straight_runs([point(c) for c in _shortest_cells(start, lambda c: c[1] >= r1, room)], clear)
+
+
+def brow_site(s, space, c, release_dx):
+    """The panel fixture behind the Bow Shield that the drone inspects, and its way there from the handrail where the astronaut waits: the shortest way
+    on a 1 m grid between the tanks, the frames and the shield's truss, with its straight runs joined, to a stand-off straight aft of the fixture."""
+    fixture = forward_shield.brow_panel_fixture_grips(s)[c['assembly']][c['fixture']]; margin = c['way_clearance_m']
+    stand = (fixture[0]-c['standoff_m'], *fixture[1:]); hatch_x = places(s)['hatch']; point = _beside(s, hatch_x); r_max = math.hypot(*fixture[1:])+c['way_half_width_m']
+    solids = [p for p, _, _ in space.parts if p['id'] != eva_ship.BOW_SHIELD]+eva_ship.bow_truss(s)
+    near = [q for q in ((p, *_bounds(p)) for p in solids) if q[2][0]+margin >= hatch_x]
+    def keeps(a, b, gap):
+        lo, hi = [min(a[i], b[i])-gap for i in range(3)], [max(a[i], b[i])+gap for i in range(3)]
+        return all(eva_ship.segment_clearance_m(p, a, b, 0.25) >= gap for p, plo, phi in near
+                   if plo[0] <= hi[0] and phi[0] >= lo[0] and plo[1] <= hi[1] and phi[1] >= lo[1] and plo[2] <= hi[2] and phi[2] >= lo[2])
+    clear_at = functools.cache(lambda cell: keeps(point(cell), point(cell), margin))
+    def room(cell):
+        return point(cell)[0] <= stand[0] and RAIL_CLEAR_R_M <= cell[1] <= r_max and abs(cell[2]) <= c['way_half_width_m'] and clear_at(cell)
+    release = (release_dx, RAIL_CLEAR_R_M, 0)
+    start = min((e for e in ((round(release_dx)+x, RAIL_CLEAR_R_M+r, w) for x in range(-4, 5) for r in range(6) for w in range(-4, 5)) if room(e)), key=lambda e: math.dist(e, release))
+    def arrived(cell):
+        return math.dist(point(cell), stand) < 1.5 and keeps(point(cell), stand, c['standoff_clearance_m'])
+    way = _straight_runs([point(e) for e in _shortest_cells(start, arrived, room)], lambda a, b: keeps(a, b, margin))
+    return dict(p=fixture, way=way+[stand])
 
 
 def work_site(s, c):

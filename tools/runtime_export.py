@@ -193,7 +193,8 @@ def run(root, eye_layout=None):
         suits = sorted((root / 'assets/characters').glob('WF_EVA_*.blend'))
         if humans and suits:
             identity.update({str(h.relative_to(root)): pipeline.sha256(h) for h in suits})
-            commands[4:4] = [('export-eva', pipeline.blender(root / 'src/wayfarer/export/eva_gltf.py', '--out', work / 'godot/generated/characters'))]
+            commands[4:4] = [('export-eva', pipeline.blender(root / 'src/wayfarer/export/eva_gltf.py', '--out', work / 'godot/generated/characters')),
+                             ('export-eva-drone-far', pipeline.blender(root / 'src/wayfarer/export/eva_drone_far.py', '--out', work / 'godot/generated/characters'))]
         # The MPFB humans are required package content: a missing asset fails the export instead of skipping its checks.
         if not humans or not any(p.name == 'WF_EVA_SYSTEM.blend' for p in suits):
             return {'result': 'FAIL', 'step': 'assets', 'reason': 'required runtime assets missing: characters and EVA suits (python3 tools/workflow.py characters, then eva)',

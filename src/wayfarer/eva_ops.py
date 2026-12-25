@@ -15,6 +15,7 @@ faces +Z, +Y up, +X left, origin between the feet. Drone body frame: nose -Z, do
 are measured from that body's mass centre.
 """
 import argparse
+import itertools
 import json
 import math
 from pathlib import Path
@@ -170,9 +171,8 @@ def solids(s):
     return dict(status='PROTOTYPE collision proxies from the shared formulas (src/wayfarer/eva_ship.py), never the visual mesh', tubes=tubes, discs=discs, boxes=boxes)
 
 
-def tour(s, c, exit_dx):
+def tour(s, c, net):
     """The flight round the ship: stops, flight lanes and speeds (src/wayfarer/eva_tour.py), Godot axes."""
-    net, _ = eva_tour.network(s, c, exit_dx)
     return dict(status='PROTOTYPE training flight; FLIGHT_EVA stays HOLD', speeds_m_s=c['speeds_m_s'], start_speed=c['start_speed'], fast_forward=c['fast_forward'],
                 reach_m=c['reach_m'], path_clearance_m=c['path_clearance_m'], exit_clearance_m=c['exit_clearance_m'],
                 stops=[dict(id=q['id'], title=q['title'], caption=q['caption'], node=net['stop_node'][q['id']], p=g(net['nodes'][net['stop_node'][q['id']]]), look=g(q['look']))
@@ -203,27 +203,22 @@ def work_site(s, c):
                 fixtures=[dict(p=g(p), n=g(n)) for p, n in site['fixtures']])
 
 
+def brow_inspection(s, space, c, handrail_dx):
+    """The Bow Shield fixture that the drone inspects and its way there from the handrail (src/wayfarer/eva_tour.py), Godot axes."""
+    site = eva_tour.brow_site(s, space, c, handrail_dx); grips = forward_shield.brow_panel_fixture_grips(s)
+    ahead = itertools.takewhile(lambda name: name != c['assembly'], grips)
+    return dict(status='PROTOTYPE training task on a real handling fixture; FLIGHT_EVA stays HOLD', component=c['assembly'],
+                fixture=sum(len(grips[name]) for name in ahead)+c['fixture'], p=g(site['p']), standoff=g(site['way'][-1]), way=[g(p) for p in site['way']],
+                way_clearance_m=c['way_clearance_m'], cruise_m_s=c['cruise_m_s'], corner_m_s=c['corner_m_s'])
+
+
 def ship(s):
     """Brow, truss, body and hull route in Godot axes from the shared formulas."""
     st = forward_shield.stations(s); p = forward_shield.prototype(s); R = st['shield_r']
     prof = [0.0, st['hub_opening_r'], st['cone_r']]+[st['cone_r']+(R-st['cone_r'])*k/8 for k in range(1, 9)]
     face = [[round(r, 4), round(forward_shield.face_x_at(s, r), 4), round(forward_shield.skin_aft_at(s, r), 4)] for r in prof]
-    t = forward_shield.truss(s); segs = []
-    for sp in t['spokes']:
-        for role, pts in sp['members']:
-            if f"Truss_Spoke_{sp['index']:02}_{role}" in t['removed']:
-                continue
-            for a, b in zip(pts, pts[1:]):
-                segs.append([g(a), g(b)])
-    for a in t['alternate']:
-        for A, B in zip(a['pts'], a['pts'][1:]):
-            segs.append([g(A), g(B)])
-    fixtures = []
-    for f in forward_shield.brow_panel_fixtures(s):
-        v = f['vertices']
-        for k in range(0, len(v), 48):                    # one fixture: post (2 x 12) then flange (2 x 12); the grip is the flange's far ring
-            ring = v[k+36:k+48]; c = [sum(q[i] for q in ring)/12 for i in range(3)]
-            fixtures.append(g(c))
+    member_r = forward_shield.truss(s)['member_radius']; segs = [[g(m['a']), g(m['b'])] for m in eva_ship.bow_truss(s)]
+    fixtures = [g(p) for grips in forward_shield.brow_panel_fixture_grips(s).values() for p in grips]
     rt = eva_route.runtime(ROOT)
     route = {k: rt[k] for k in ('mode', 'modes', 'flight', 'configuration', 'rail_up', 'hatch', 'runs', 'rail_radius_m', 'rail_azimuth_deg', 'anchors',
                                 'collider', 'tether_reach_m', 'tether_reach_status', 'ring_sweep', 'suit_sweep_radius_m')}
@@ -232,7 +227,7 @@ def ship(s):
                 shield=dict(radius_m=R, face_profile_r_xface_xskinaft=face, truss_aft_rim_x=st['truss_aft'], truss_aft_hub_x=st['truss_aft_hub'],
                             spine_end_x=st['spine_end'], hub_r=st['hub_r'], lance=dict(x0=st['face'], x1=st['lance_tip'], r0=p['lance_base_radius_m'],
                                                                                      r1=p['lance_tip_radius_m']),
-                            truss_member_radius_m=t['member_radius'], truss_segments=segs, fixtures=fixtures,
+                            truss_member_radius_m=member_r, truss_segments=segs, fixtures=fixtures,
                             fixture_status='S04 Bow Shield panel handling fixtures on the skin aft face (forward_shield.brow_panel_fixtures, PROTOTYPE)',
                             service_rule='Bow Shield service only from the protected aft side (14 regenerative_brow, 50!AG-A02); the ram face is never a work site'),
                 route=route)
@@ -291,6 +286,7 @@ def build(root=ROOT, layout_path=LAYOUT):
     rep = json.loads(Path(layout_path).read_text()); layout = rep['runtime_layout']
     ops = tomllib.loads((root/'data/eva_ops.toml').read_text()); rig = json.loads((root/'data/simulations/wf_sim_rig.json').read_text())
     suit, drone, dock = bodies(layout); b = ev.budget(); sh = ship(s); alloc = tables(suit, drone, dock)
+    net, space = eva_tour.network(s, ops['tour'], ops['exit']['hold_from_hatch_m'])
     modes = {}
     for k, m in ops['modes'].items():
         a_g = m['accel_g'] if 'accel_g' in m else rig['dynamics']['modes'][m['rig_mode']]['demo_ship_accel_g']
@@ -303,8 +299,10 @@ def build(root=ROOT, layout_path=LAYOUT):
                          usable_fraction=ev.P['usable_fraction'], n2_density_kg_m3=b['n2_density_kg_m3']),
                 suit=suit, drone=drone, dock=dock, allocation=alloc, cartridge=cartridge(ops['cartridge']), station=ops['station'], modes=modes,
                 rules=ops['rules'], assist=ops['assist'], mag_boots=mag_boots(ops['mag_boots'], sh['route'], s, root),
-                backpack=backpack(ops['backpack'], suit), tour=tour(s, ops['tour'], ops['exit']['hold_from_hatch_m']), exit={k: anchor_at(sh['route'], ops['exit'][f'{k}_from_hatch_m']) for k in ('hold', 'first_goal')},
-                first_flight=dict(surface_goal=anchor_at(sh['route'], ops['first_flight']['surface_goal_from_hatch_m'])), work_site=work_site(s, ops['work_site']), engines=engines(s), tank_names=tank_names(s),
+                backpack=backpack(ops['backpack'], suit), tour=tour(s, ops['tour'], net),
+                exit={k: anchor_at(sh['route'], ops['exit'][f'{k}_from_hatch_m']) for k in ('hold', 'first_goal')},
+                first_flight=dict(surface_goal=anchor_at(sh['route'], ops['first_flight']['surface_goal_from_hatch_m'])), work_site=work_site(s, ops['work_site']),
+                brow_inspection=brow_inspection(s, space, ops['brow_inspection'], ops['first_flight']['surface_goal_from_hatch_m']), engines=engines(s), tank_names=tank_names(s),
                 budget={k: b[k] for k in ('drone_wet_kg', 'suited_crew_wet_kg', 'docked_kg', 'dv_drone_alone_m_s', 'dv_docked_drone_gas_m_s',
                                           'dv_suit_reserve_alone_m_s', 'total_impulse_drone_ns', 'total_impulse_reserve_ns')},
                 ship=dict(sh, solids=solids(s)), hazards=hazards(rig, sh, sh['route'], s), standard_gravity_m_s2=rig['dynamics']['standard_gravity_m_s2'])
