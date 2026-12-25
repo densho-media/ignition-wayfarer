@@ -35,8 +35,9 @@ Two experiences consume the generated package; neither computes spacecraft geome
   styles (`representation.py holo-style`, `shots/m5_subsystems.toml`). A picked part shows its source name, geometry status, source
   status and source reference; a PROTOTYPE geometry label is never promoted by a sourced reference. Its buttons form two groups, Views
   and Look inside. A tool (drive, engine parts, fuel flow) moves the camera to its part and keeps it in the area no panel covers; closing
-  the tool returns the view. **Cut-away** opens both habitat rings at their mid-plane and turns everything ahead of them faint
-  (`cutaway.js`); **Size comparison** sets the ship beside a 71 m airliner and a 1.75 m person at the same scale, both illustrative
+  the tool returns the view. **Cut-away** opens habitat ring A from the stern at its mid-plane and turns everything aft of it faint;
+  its three rooms are the furnished files of the Sets page (`tools/room_files.py`), each with a person, an arrow for "down" and, close by, a
+  link that starts the walk in that room (`cutaway.js`); **Size comparison** sets the ship beside a 71 m airliner and a 1.75 m person at the same scale, both illustrative
   (`scale.js`). Both change only what is drawn. The public name of the drive is Fiji Drive; "Vertex" stays with the engine history.
 - **Explore Interior** (`godot/scenes/excursion.tscn`, "Station-to-ring excursion" below): the Godot project's main scene, on the
   DOCKED package and the rig. Start puts the newcomer on ring A's deck in spin gravity (walk, run, jump, LOCO-001; working doors, the ladder and the
@@ -2085,8 +2086,9 @@ The finished spaces double as film sets (issue 60, PROTOTYPE presentation; `film
 medical, Berths, Corridor, Climbing tube and drum, Station and airlock, Helm, Lookout, and the outside. Each set has a wide camera, one across and one along
 the room, defined in its own frame and resolved to the ship; the rooms add one camera with the aft wall and one with the ceiling taken away
 (`cut_m`, where the picture begins), so no dimension changes. The runtime manifest carries them with four light moods (day, night, alarm,
-engines on) for the walk's Set view (`set_view.gd`, F8 or `#interior-sets-<set>`), which hides text and figure and saves 4K pictures: as seen,
-the set without walls and background, or depth. `godot-4 --path godot -- --set-stills=<dir>` writes them all; `tools/room_files.py` cuts one GLB
+engines on) for the walk's Set view (`set_view.gd`, F8 or `#interior-sets-<set>`), which hides text and people and saves 4K pictures: as seen,
+the set without walls and background, or depth. People come back on request, the camera can drift in a closed ten second loop, and outside
+the sun shines at half its hero strength so that white hull keeps its detail. `godot-4 --path godot -- --set-stills=<dir>` writes them all; `tools/room_files.py` cuts one GLB
 per room from the runtime package with ceiling, floor and each wall as a separate group. The Sets page (`web/sets/`, `tools/set_cards.py`) lists
 size and state. In the walk `interior_look.gd` adds procedural surface detail and contact
 shadows, display only.

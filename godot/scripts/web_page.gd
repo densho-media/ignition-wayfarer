@@ -66,6 +66,14 @@ static func reduced_motion() -> bool:
 static func reloaded() -> bool:
 	return _web() and bool(JavaScriptBridge.eval("(performance.getEntriesByType('navigation')[0] || {}).type === 'reload'", true))
 
+## The room of ring A the page asked the walk to start in ("A1" for #interior-room-a1, Ship 3D's cut-away), or "".
+static func start_room() -> String:
+	if not _web():
+		return ""
+	var h = JavaScriptBridge.eval("location.hash", true)
+	var s := String(h).to_upper() if h != null else ""
+	return s.get_slice("-ROOM-", 1) if s.contains("-ROOM-") else ""
+
 ## Tell the page which experience and start variant now run (it updates its title, Exit link and the address hash, which a reload opens).
 static func scene(experience: String, variant := "") -> void:
 	if _web():

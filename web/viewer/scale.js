@@ -59,7 +59,7 @@ function buildAirliner() {
   return plane;
 }
 
-function buildPerson() {
+export function buildPerson() {
   const suit = new THREE.MeshStandardMaterial({ color: 0xffa45c, roughness: 0.7 });
   const skin = new THREE.MeshStandardMaterial({ color: 0xb9866a, roughness: 0.8 });
   const person = new THREE.Group();
