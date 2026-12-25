@@ -216,9 +216,10 @@ func _out_of_the_picture(root: Node) -> void:
 			if not n is Light3D:
 				n.layers = GUIDE_LAYER
 
-## The visitor, the ship's posed figures and the engineer, who may still be loading when the set opens.
+## The visitor, the ship's posed figures and the crew, who may still be loading when the set opens.
 func _people() -> Array:
-	return ([host.body_vis, host.mentor.engineer if host.mentor != null else null] + _posed_figures).filter(func(p): return p != null)
+	var crew: Array = host.mentor.people() if host.mentor != null else []
+	return ([host.body_vis] + crew + _posed_figures).filter(func(p): return p != null)
 
 func show_people(shown: bool) -> void:
 	people_shown = shown
