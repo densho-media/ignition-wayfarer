@@ -4,6 +4,7 @@
 //   ship          the host's ship, unscaled, in the space the scene's group is added to; shown at the yard only and handed back by dispose()
 //   idOf(object)  component id of an object of the ship; component = the id of the part the visitor follows
 //   port          component id of the ship's own docking port, the last stop
+//   numbered      optional { first, followed, at } from the page's data: the numbers and places of the set's fixtures (fixture-identity.js)
 //   createFigure  optional (slot) => Object3D standing at its origin, +Y up, facing -Z; replaces the simple stand-in workers
 //   parts         optional { bounds, brow, followed, port: { position, outward } } for a host without component ids
 // scene.seek(progress, { scenario, aspect, reducedMotion, insets }) -> state      a pure function of its arguments: play, pause, rewind
@@ -19,6 +20,7 @@ import { createYardFabrication } from './yard-fabrication.js';
 import { createYardHandling, YARD_HANDLING_PHASES } from './yard-handling.js';
 import { createYardInspection, inspectionAt, phaseStops, SCENARIOS, stationLayout } from './yard-inspection.js';
 import { createYardVisit } from './yard-visit.js';
+import { pieceNumbered, separateFixtures } from './fixture-identity.js';
 
 export { SCENARIOS };
 export const LOT = 'LY-179 · Brow panel fixtures';
@@ -181,37 +183,6 @@ function readShip(THREE, ship, idOf, component, port) {
   const position = ring.getCenter(new THREE.Vector3()), outward = position.clone().setX(0).normalize();
   outward.applyAxisAngle(new THREE.Vector3(1, 0, 0), -CLEAR_VIEW_OF_PORT.up_rad).applyAxisAngle(new THREE.Vector3(0, 1, 0), -CLEAR_VIEW_OF_PORT.aft_rad);
   return { bounds: plain(bounds), brow: plain(brow), followed, port: { position: position.toArray(), outward: outward.toArray() } };
-}
-
-// The followed component is one mesh of many small fixtures; each is found by the distance between them, much larger than one fixture.
-function separateFixtures(THREE, meshes) {
-  const FIXTURE_REACH_M = 0.6, found = [], v = new THREE.Vector3(), n = new THREE.Vector3(), normalMatrix = new THREE.Matrix3();
-  for (const mesh of meshes) {
-    const { position, normal } = mesh.geometry.attributes, owner = new Int32Array(position.count), index = mesh.geometry.index;
-    normalMatrix.getNormalMatrix(mesh.matrixWorld);
-    const first = found.length;
-    for (let i = 0; i < position.count; i++) {
-      v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
-      let k = found.findIndex((f, at) => at >= first && f.seed.distanceTo(v) < FIXTURE_REACH_M);
-      if (k < 0) { k = found.length; found.push({ seed: v.clone(), box: new THREE.Box3(), points: [], normals: [], renamed: new Map(), index: [] }); }
-      const f = found[k];
-      owner[i] = k;
-      f.renamed.set(i, f.points.length / 3);
-      f.points.push(v.x, v.y, v.z);
-      n.fromBufferAttribute(normal, i).applyMatrix3(normalMatrix).normalize();
-      f.normals.push(n.x, n.y, n.z);
-      f.box.expandByPoint(v);
-    }
-    const count = index ? index.count : position.count;
-    for (let i = 0; i < count; i++) { const vertex = index ? index.getX(i) : i, f = found[owner[vertex]]; f.index.push(f.renamed.get(vertex)); }
-  }
-  const centres = found.map(f => f.box.getCenter(new THREE.Vector3())), [sample] = found;
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(sample.points, 3));
-  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(sample.normals, 3));
-  geometry.setIndex(sample.index);
-  geometry.translate(...centres[0].clone().negate().toArray());
-  return { geometry, centres, size: sample.box.getSize(new THREE.Vector3()) };
 }
 
 function createPen(THREE, own, materials) {
@@ -424,7 +395,7 @@ function createSky(THREE, own) {
   return { sky, moon };
 }
 
-export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fixtures_02', port = 'Dock_Primary_Capture_Ring', parts = null, createFigure = null }) {
+export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fixtures_02', port = 'Dock_Primary_Capture_Ring', numbered = null, parts = null, createFigure = null }) {
   const { bounds, brow, followed, port: airlock } = parts ?? readShip(THREE, ship, idOf, component, port);
   const owned = new Set(), own = x => { owned.add(x); return x; };
   const group = new THREE.Group();
@@ -485,7 +456,8 @@ export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fix
   const onCarrier = { parent: tray.parent, position: tray.position.clone() };
   handling.group.getObjectByName('YARD_HANDLING_CRADLE').visible = false;
 
-  const cracked = count - 1, flange = 0.025;
+  // The simulated crack sits on the fixture that the spacewalk inspects, where the ship's data names it on this very mesh.
+  const named = numbered && pieceNumbered(numbered.followed, fixtures.centres, numbered), cracked = named ? named.index : count - 1, flange = 0.025;
   const inspection = createYardInspection(THREE, { payload: tray, lot: LOT, items: seats.map(({ x, z }) => ({ x, z, radius: 0.16 })), flawAt: [seats[cracked].x, TRAY.size[1] + flange, seats[cracked].z] });
   inspection.group.position.set(...stationAt);
   const onPallet = { parent: tray.parent, position: tray.position.clone() }, pallet = inspection.group.getObjectByName('INSPECTION_CARRIER');
@@ -774,7 +746,7 @@ export function createYardScene(THREE, { ship, idOf, component = 'Brow_Panel_Fix
       caption: captionFor(captionIndex, held && captionIndex === installation.index ? HELD_CAPTIONS[scenario] : null),
       camera: { eye: pose.eye, yaw: pose.yaw, pitch: pose.pitch, fov: pose.fov, near: pose.near, far: Math.max(pose.far, 24000) }, veil: pose.veil,
       inspection: { active: chapter.stop === 'inspection' && !at.travelling, phase: scan.phase, title: scan.title, text: scan.text, result: scan.inspection, released: scan.released, complete: scan.complete, records: scan.records },
-      set: { lot: LOT, component, holder: installed ? 'ship' : fitting > 0 ? 'setters' : tray.parent === courier ? 'courier' : tray.parent === onPallet.parent ? 'pallet' : handled.heldBy.join('+'), placed, count },
+      set: { lot: LOT, component, holder: installed ? 'ship' : fitting > 0 ? 'setters' : tray.parent === courier ? 'courier' : tray.parent === onPallet.parent ? 'pallet' : handled.heldBy.join('+'), placed, count, piece: cracked, number: named ? numbered.followed : null },
       installed, complete: installed && at.p === 1,
     };
     return state;
