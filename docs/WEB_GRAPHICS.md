@@ -135,6 +135,9 @@ for mobile (ETC2/ASTC off), which matters once the pack carries image textures (
 - Available and already used: PBR `MeshStandardMaterial` from glTF, PMREM environment, AgX tone mapping, stencil, logarithmic depth,
   Draco, `renderer.info`.
 - Used by the viewer and the Build page: `BatchedMesh` with vertices already in place (`batch.js`, #193; it relies on fields of this exact version).
+- Shaders drawn through these batches carry no `flat` varying. On a Mac (ANGLE on Metal) `flat` rewrites the shared index list again for
+  every part, so memory grew with the ship's 6,653 parts until an 8 GB laptop froze (measured on an M1, 2026-12-25; SwiftShader and
+  lavapipe do not show it). A value constant over a part needs no `flat`: the interpolation returns it unchanged.
 - Available, not used yet: `InstancedMesh`, `reverseDepthBuffer`
   (r170: only when the browser exposes `EXT_clip_control`; otherwise it silently stays off), shadow maps, `KHR_mesh_quantization` / meshopt decoding.
 - Cost to know: logarithmic depth writes `gl_FragDepth` in every fragment shader, which disables early depth rejection, so overdraw costs
