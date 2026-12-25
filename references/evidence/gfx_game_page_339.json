@@ -1,0 +1,21 @@
+{
+ "task": "#339 game page repairs: start downloads, compiled engine, silent sound, held keys, graphics object numbers",
+ "evidence_class": "EMU+SW",
+ "machine": "cloud container, 4 cores, Chrome with software WebGL, 844x390 emulated phone; no real phone; relative only",
+ "base": "site of 550b8e0 (program #260 control); 'after' is the same package with the new page and engine JavaScript",
+ "start_s": {
+  "link": "60 Mbit/s, 150 ms round trip; press on the launcher to first handled look, builds alternating",
+  "cold_control_median": {"before": 17.97, "after": 17.79, "n": 4},
+  "return_control_median_range": {"before": [8.27, 7.54, 8.83], "after": [7.27, 6.86, 8.19], "n": 12},
+  "return_scene_ready_median_range": {"before": [3.39, 3.04, 3.83], "after": [2.68, 2.51, 3.10], "n": 12}
+ },
+ "broken_start_downloads": "engine, core and ship packs cut half way: each recovers by itself once transfers are whole; ship pack cut for 38 s: message, Retry, runs",
+ "hidden_tab_clicked_before": {"page_process_wakeups_per_s": {"before": 740.6, "after": 2.3}, "window_s": 20},
+ "held_key": "W held during a tab change: before, the visitor walks on 5.9 m in 4.6 s after coming back; after, stands still; a new key press walks and stops as usual",
+ "js_heap_mb_by_round": {
+  "round": "walk, outside, back; forced collection; drawing stubbed",
+  "before": [14.38, 16.07, 16.81, 17.12, 17.94, 17.95, 17.96, 19.84, 19.57, 19.59, 22.99, 22.25, 21.97, 21.99],
+  "after": [14.18, 15.52, 15.55, 15.86, 15.59, 15.62, 15.64, 15.92, 15.63, 15.67, 15.93, 15.93, 15.65, 15.65]
+ },
+ "pictures": "7 views over 3 rounds with real software drawing: at most 0.42 % of pixels differ by more than 8 of 255 (moving figures), 0.02 % outside; no WebGL error in either"
+}
