@@ -15,4 +15,4 @@
   .view-bar .coarse { display: inline; }
 }
 .ign .stage canvas:focus-visible, .burn #b-gl:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.eng-view .view-bar { padding: 6px 8px; }
+.eng .view-bar { padding: 6px 8px; }
