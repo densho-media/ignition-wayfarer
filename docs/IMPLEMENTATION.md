@@ -589,6 +589,22 @@ shown or a near body sweeps the sky; the pacing sets only the tick's mission tim
 pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`). Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
 parallel runs; the `matrix` part, five start dates by seven destinations, runs on demand) and `check_voyage_helm.gd` (`scenes/helm.tscn -- --check-voyage-helm`).
 
+**Sound (#245).** The ship is silent, and nothing for sound is downloaded, until the visitor asks: *Start with sound* on a phone's first panel,
+the Sound button beside Controls, or Controls › Sound and captions (A). The switches are independent and kept on the device: all sound, volume,
+ship and machines, suit and radio, departure music, spoken guidance, sound captions (these also work with sound off). `WfSound`
+(`scripts/sound/wf_sound.gd`, autoload) holds them and, while one is on, watches the running perspective through one listener:
+`WfWalkSounds`, `WfSpacewalkSounds` or `WfHelmSounds`. The scenes themselves know nothing of sound. A listener names every sound with what carries it.
+Air brings a sound from its place, fainter and duller as the airlock's pressure falls, and nothing in vacuum; the structure that a hand, a boot or
+the seat touches brings only its low part, from no direction. So a drone that flies free is silent, and outside there is breath, suit fan, radio
+and contact. A change is an event only when it is seen to happen: a perspective that opens replays nothing. About sixteen times a second
+the names go to `web/play/sound.js`, which the shell loads once (`wayfarerLoadSound`, named by its content) and which computes every sound with Web
+Audio; there is no recording, sample or music file, and the departure music is written as chords in that file. A voice left out of a frame
+fades, so none can play twice or go on by itself; the page's one audio context is suspended while muted, paused or hidden. Loudness and pitch are chosen by
+ear for recognition (PROTOTYPE, a depiction), not computed acoustics of the ship. Spoken guidance reads the text already on screen with an English
+voice stored on the device, never one from the network; without such a voice the switch says so. The native game has captions and no sound. Checks: `--check-sound` (what is
+named, `check_sound.gd`), `tests/test_sound_maker.py` (measured output, mute, pause, hidden, duplicates), `web_check` main-play (the whole
+path in the browser).
+
 **Solar System renderer (#197).** `scripts/celestial/` draws the #192 catalogue at true directions and sizes around an eye given in float64
 (the helm and the spacewalk use it on the voyage). `celestial_states.gd` turns the catalogue into places, axes and sunlight relative to the eye;
 `celestial_view.gd` picks at most 20 bodies and draws each as a dot, an exact ellipsoid solved per pixel (`celestial_body.gdshader`) or, for a

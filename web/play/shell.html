@@ -84,6 +84,7 @@ $GODOT_HEAD_INCLUDE
 const GODOT_CONFIG = $GODOT_CONFIG;
 const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
 const WAYFARER_PACKS = {"files": {}, "needs": {}};
+const WAYFARER_SOUND = "sound.js";
 (function () {
   const status = document.getElementById('status');
   const detail = document.getElementById('detail');
@@ -116,6 +117,14 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   }
   showExperience(experience);
   window.wayfarerScene = showExperience;          // called by the engine when a scene change switches the experience
+  window.wayfarerLoadSound = () => {
+    if (document.getElementById('sound-maker')) return;
+    const script = document.createElement('script');
+    script.id = 'sound-maker';
+    script.src = WAYFARER_SOUND;
+    script.onerror = () => setTimeout(() => script.remove(), 5000);
+    document.head.append(script);
+  };
   const ALLOWED = ['--disable-render-loop', '--fixed-fps', '30', '60', '--', '--touch', '--no-touch', '--touch-probe', '--check-excursion',
                    '--eva', '--check-eva-ops', '--check-locomotion', '--excursion', '--hatch', '--first-flight',
                    '--systems', '--check-systems', '--deadship', '--check-deadship', '--airflow', '--check-airflow', '--shared-air', '--check-shared-air',

@@ -62,6 +62,7 @@ WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--ch
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-journey', '--tour']   # #203: one place, tour and flight through walk, helm and spacewalk
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
+SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
 VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #202: encounter geometry and continuity of the flight itself
@@ -76,6 +77,8 @@ SPLIT_PACKS = True                # #122: the Web package as a core pack and res
 PACK_NEEDS = {'interior': ['ship', 'interior'], 'exterior': ['ship', 'eva'], 'helm': ['ship']}
 PACK_INDEX = 'generated/packs.json'
 SHELL_PACKS = 'const WAYFARER_PACKS = {"files": {}, "needs": {}};'
+SOUND_MAKER = Path(__file__).resolve().parents[1] / 'web/play/sound.js'
+SHELL_SOUND = 'const WAYFARER_SOUND = "sound.js";'
 INTERIOR_CHARACTERS = ('newcomer',)
 EVA_CHARACTERS = ('eva_',)
 WEB_PRESET = '''[preset.{index}]
@@ -347,6 +350,10 @@ def airlock_result(log):
     return marked_result(log, 'WF_GODOT_AIRLOCK')
 
 
+def sound_result(log):
+    return marked_result(log, 'WF_GODOT_SOUND')
+
+
 def flight_result(log):
     """The flight check (flight/check_flight.gd, WF-9) from its log: result, failures and its measured notes."""
     text = Path(log).read_text(errors='replace')
@@ -431,6 +438,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),
+    NativeCheck('sound', [], SOUND_CHECK, sound_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
     NativeCheck('flight', [], FLIGHT_CHECK, flight_result, False),
@@ -603,7 +611,8 @@ REDUCED_FIDELITY = []
 def content_named(export, out, packs=None):
     """Give the export content-unique names (Pages caches every file for 10 minutes, and the shell, engine and pack must come from
     one export): engine-<hash>.{js,wasm,audio*.js} and walk-<hash>.{pck,html}; the resource packs `packs` ({name: path}, already
-    named by their inputs) are copied beside them and listed in the shell's WAYFARER_PACKS. Returns {kind: site file name}."""
+    named by their inputs) are copied beside them and listed in the shell's WAYFARER_PACKS, as is the sound
+    maker's content in WAYFARER_SOUND. Returns {kind: site file name}."""
     out.mkdir(parents=True, exist_ok=True)
     html = (export / 'wayfarer.html').read_text()
     engine = 'engine-' + hashlib.sha256((export / 'wayfarer.wasm').read_bytes() + (export / 'wayfarer.js').read_bytes()).hexdigest()[:12]
@@ -624,6 +633,9 @@ def content_named(export, out, packs=None):
     needs = {x: [n for n in names if n in packs] for x, names in PACK_NEEDS.items()} if packs else {}
     html = html.replace(SHELL_PACKS, 'const WAYFARER_PACKS = ' + json.dumps(
         {'files': {n: p.name for n, p in packs.items()}, 'needs': needs}, separators=(',', ':')) + ';')
+    if html.count(SHELL_SOUND) != 1:
+        raise ValueError('shell: the WAYFARER_SOUND line not found')
+    html = html.replace(SHELL_SOUND, f'const WAYFARER_SOUND = "sound.js?v={sha(SOUND_MAKER)[:12]}";')
     if html.count('<script src="wayfarer.js">') != 1:
         raise ValueError('shell: engine script tag not found')
     html = html.replace('<script src="wayfarer.js">', f'<script src="{engine}.js">')

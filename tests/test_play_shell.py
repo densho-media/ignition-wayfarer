@@ -146,6 +146,15 @@ class PlayShellTest(unittest.TestCase):
         time.sleep(1.5)
         self.assertEqual(self.eva_requests(), 0)
 
+    def test_the_sound_maker_comes_once_and_only_when_asked_for(self):
+        (self.root / 'play/sound.js').write_text('window.soundMakers = (window.soundMakers || 0) + 1;')
+        self.open_walk()
+        self.assertNotIn('play/sound.js', self.site.names_since(self.mark))
+        self.page.js('window.wayfarerLoadSound(); window.wayfarerLoadSound()')
+        self.assertTrue(self.page.wait('window.soundMakers === 1', 20))
+        self.page.js('window.wayfarerLoadSound()')
+        self.assertEqual(self.site.names_since(self.mark).count('play/sound.js'), 1)
+
     def test_the_visitor_can_stay_and_go_later(self):
         self.open_walk()
         self.site.downlink_bytes_s = SLOW_LINK_BYTES_S
