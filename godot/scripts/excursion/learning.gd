@@ -10,6 +10,7 @@ const STEPS := ["WHAT", "WHY", "SHOW ME"]
 var doc := {}
 var stations: Array = []          # {rec, mesh}
 var open := -1                    # index of the open station, -1 none
+var _outside_view_before := false
 var step := 0                     # 0 WHAT, 1 WHY, 2 SHOW ME
 var done := {}                    # station id -> true once its SHOW ME was seen
 var panel := PanelContainer.new()
@@ -113,7 +114,9 @@ func title(i: int) -> String:
 ## Use at station i: open at WHAT, then WHY, SHOW ME, close. Returns the step now shown ("" closed).
 func advance(i: int) -> String:
 	if open != i:
+		close()
 		open = i
+		_outside_view_before = host != null and host.view_out
 		step = 0
 	elif step < 2:
 		step += 1
@@ -126,10 +129,10 @@ func advance(i: int) -> String:
 	return STEPS[step]
 
 func close() -> void:
+	if open >= 0 and host != null:
+		host.view_out = _outside_view_before
 	open = -1
 	panel.visible = false
-	if host != null:
-		host.set("view_out", false)
 
 ## The remote camera of the open station's SHOW ME (ship frame, Blender axes: +X bow, +Z dorsal), {} when none is showing.
 func remote_camera() -> Dictionary:
@@ -183,8 +186,6 @@ func _render() -> void:
 	map_doc = rec["show_me"].get("map", {}) if step == 2 else {}
 	map.visible = not map_doc.is_empty()
 	map.queue_redraw()
-	out.append("")
-	out.append("[font_size=12][color=#8090a0]Sources: %s. Status: %s.[/color][/font_size]" % ["; ".join(rec["sources"]), rec["status"]])
 	text.text = "\n".join(out)
 	panel.visible = true
 	panel.reset_size()
