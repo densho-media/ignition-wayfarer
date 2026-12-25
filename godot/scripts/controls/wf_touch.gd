@@ -827,6 +827,7 @@ func _show_panel() -> void:
 			panel_title.text = "TOUCH CONTROLS"
 			panel_body.text = _welcome_words() + "\n?: this help and your settings." + ("\n\nHold the phone sideways for the widest view." if narrow() else "")
 			_panel_button("Start", finish_welcome.bind("SUGGESTED"), true)
+			_panel_button("Start with sound", _start_with_sound)
 		"help":
 			panel_title.text = "CONTROLS"
 			var lines := []
@@ -864,8 +865,15 @@ func _show_panel() -> void:
 			_panel_button("Tips: %s" % ("on" if I.preference != "EXPERIENCED" else "off"), _cycle_tips)
 			_panel_button("Touch controls: %s" % I.touch_controls, _cycle_controls)
 			_panel_button("Graphics: %s" % I.quality.setting_label(), func(): I.quality.next_setting(); _show_panel())
+			_panel_button("Sound and captions", _open.bind("sound"))
 			_panel_button("Replay lessons", func(): I.replay_lessons(); _show_panel())
 			_panel_button("Keyboard / controller keys", func(): close_panel(); I.overlay.open_codex())
+		"sound":
+			panel_title.text = "SOUND"
+			panel_body.text = WfSound.ABOUT
+			_panel_button("Close", close_panel, true)
+			for row in WfSound.ROWS:
+				_panel_button(WfSound.row_text(row), _press_sound_row.bind(row[0]))
 		"menu":
 			panel_title.text = "MORE"
 			panel_body.text = "Everything the keyboard can do here that has no button on screen."
@@ -881,6 +889,15 @@ func _show_panel() -> void:
 func _menu_pick(id: String) -> void:
 	close_panel()
 	_fire({"id": id})
+
+func _press_sound_row(row: String) -> void:
+	WfSound.press(row)
+	_show_panel()
+
+func _start_with_sound() -> void:
+	if not WfSound.on:
+		WfSound.press("on")
+	finish_welcome("SUGGESTED")
 
 func _cycle_look() -> void:
 	var i: int = I.TOUCH_LOOKS.find(I.touch_look)

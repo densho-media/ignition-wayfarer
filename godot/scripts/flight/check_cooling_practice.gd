@@ -51,6 +51,10 @@ func _nominal(helm) -> void:
 	var flight: WfCoolingVoyage = helm.practice.voyage
 	expect(helm.model == flight and helm.solar.model == flight and flight != own, "the helm shows the practice flight")
 	expect(helm.practice.beat == "cruise" and flight.phase == "BURN" and flight.engine_share() == 1.0, "it begins under full engine (%s)" % flight.phase)
+	var ears := WfHelmSounds.new(helm)
+	ears.listen(0.1)
+	expect(ears.voices.any(func(sound): return sound["id"] == "engine") and ears.events.is_empty(), "the practice engine is heard")
+	expect(ears.guidance != "" and ears.guidance == helm.practice.card.words, "the engineer's words can be read aloud")
 	expect(flight.drive_heat_w() < flight.limit_w() and flight.loop_k_now() < float(flight.heat["sheet_K"]), "three blades carry the full engine's heat")
 	await _until(func(): return helm.practice.kept["arrivals"].has("planned"), FLOWN_WITHIN_S)
 	expect(helm.practice.kept["arrivals"].has("planned"), "the planned arrival is flown out")
