@@ -13,6 +13,7 @@ func _init() -> void:
 const RING_RADIUS_PX := 24.0
 const RING_WIDTH_PX := 6.0
 const RING_AT_HEIGHT := 0.36
+const TURNING_WORDS := "Turning toward the next stop…"
 
 func _draw() -> void:
 	text_box = Rect2()
@@ -47,4 +48,8 @@ func _draw_turn(done: float) -> void:
 	draw_circle(at, RING_RADIUS_PX + RING_WIDTH_PX, Color(0, 0, 0, 0.55))
 	draw_arc(at, RING_RADIUS_PX, 0.0, TAU, 48, Color(1, 1, 1, 0.25), RING_WIDTH_PX, true)
 	draw_arc(at, RING_RADIUS_PX, -PI * 0.5, -PI * 0.5 + TAU * maxf(done, 0.01), 48, COLOR, RING_WIDTH_PX, true)
-	_text(ThemeDB.fallback_font, at + Vector2(0, RING_RADIUS_PX + 24.0), "Turning toward the next stop…", 15 if WfInput.compact() else 17)
+	var font := ThemeDB.fallback_font
+	var font_size := 15 if WfInput.compact() else 17
+	var beside := Vector2(-RING_RADIUS_PX - 24.0 - font.get_string_size(TURNING_WORDS, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x * 0.5, 0)
+	var is_low_screen := WfInput.compact() and area.size.x > area.size.y
+	_text(font, at + (beside if is_low_screen else Vector2(0, RING_RADIUS_PX + 24.0)), TURNING_WORDS, font_size)

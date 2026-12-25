@@ -1,0 +1,121 @@
+{
+ "task": "#205 the whole apprenticeship on a phone (program #182)",
+ "evidence_class": "EMU+SW: phone emulation 390x844 and 844x390 at DPR 2 with touch, SwiftShader on 4 cores. HW PENDING (#144)",
+ "machine": "Claude Code cloud container; the times say that a step ends, never how fast a phone is",
+ "build": "walk-81587eb6f5de.html on the ship baseline_ship_detail_2026_12_24@385a07d288e9; geometry diff 0; play files 88.56 of 90 MB",
+ "method": "lab/studies/apprenticeship-acceptance: journey.mjs per orientation, faults.mjs per interruption (portrait)",
+ "journeys": {
+  "portrait": {
+   "reduced_motion": false,
+   "yard_stops": 13,
+   "changes_of_view": [
+    {
+     "clock_s": 19.93,
+     "from": "interior",
+     "ms": 4171,
+     "to": "exterior"
+    },
+    {
+     "clock_s": 31.93,
+     "from": "exterior",
+     "ms": 1310,
+     "to": "interior"
+    }
+   ],
+   "failures": [],
+   "page_errors": 0,
+   "refused_requests": 0
+  },
+  "landscape": {
+   "reduced_motion": true,
+   "yard_stops": 13,
+   "changes_of_view": [
+    {
+     "clock_s": 17.72,
+     "from": "interior",
+     "ms": 5023,
+     "to": "exterior"
+    },
+    {
+     "clock_s": 30.78,
+     "from": "exterior",
+     "ms": 1260,
+     "to": "interior"
+    }
+   ],
+   "failures": [],
+   "page_errors": 0,
+   "refused_requests": 0
+  }
+ },
+ "interruptions": {
+  "offline_start": {
+   "failure": null,
+   "said": "The ship package could not be reached (Failed to fetch). Check your connection, then press a start button again.",
+   "page_errors": 1
+  },
+  "slow_and_back": {
+   "failure": null,
+   "said": "Loading the engine and the Wayfarer package… 13 % of 76 MB",
+   "page_errors": 0
+  },
+  "engine_cut": {
+   "failure": null,
+   "message": {
+    "shown": true,
+    "text": "Failed to fetch\n\nReload to try again, or go back and open Ship 3D, which needs only WebGL.",
+    "button": "Reload",
+    "state": "failed"
+   },
+   "page_errors": 3
+  },
+  "view_cut": {
+   "failure": null,
+   "message": {
+    "shown": true,
+    "text": "The next view needs more of the ship: the eva package did not download (Failed to fetch).",
+    "button": "Retry",
+    "state": "running"
+   },
+   "page_errors": 1
+  },
+  "graphics_lost": {
+   "failure": null,
+   "message": {
+    "shown": true,
+    "text": "The device took the graphics away, so the picture stopped. Your place in the ship is kept.",
+    "button": "Go on from here",
+    "state": "graphics lost"
+   },
+   "clock_s": [
+    2.67,
+    4.55
+   ],
+   "page_errors": 9
+  },
+  "double_taps": {
+   "failure": null,
+   "switches": [
+    "interior > exterior",
+    "exterior > interior",
+    "interior > helm",
+    "helm > exterior",
+    "exterior > interior",
+    "interior > helm",
+    "helm > interior"
+   ],
+   "page_errors": 0
+  }
+ },
+ "before": {
+  "yard_arrival": "the page opened at its title; the scene was below the fold in portrait and out of sight in landscape",
+  "kept_place_written_between_two_views": "[0, 0, 0] (check_journey failed on it before the fix)",
+  "lost_graphics": "the engine's browser alert and a dead picture",
+  "double_tap_on_outside": "the second tap pressed Inside and undid the change"
+ },
+ "not_measured": [
+  "a real phone (#144)",
+  "screen readers",
+  "iOS Safari"
+ ]
+}

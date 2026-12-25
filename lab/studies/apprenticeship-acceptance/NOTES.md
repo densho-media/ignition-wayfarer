@@ -4,7 +4,7 @@
 | Kind | Study |
 | Status | ACTIVE (issue #205, last piece of program #182) |
 | Question | Does the whole trainee route, from the Moon through Luna Yard and the ship to the helm, hold on a phone in both orientations, and what happens when the network, the graphics or an impatient thumb interrupts it? |
-| Model base | main b47d730 (`baseline_ship_detail_2026_12_24`, geometry unchanged) |
+| Model base | main 550b8e0 (`baseline_ship_detail_2026_12_24`, geometry unchanged) |
 | Open owner questions | none; the real phone is #144 |
 | Review | the live site: *I want to come aboard* on the start page; results in `references/evidence/apprenticeship_acceptance_205.json` |
 
@@ -34,7 +34,7 @@ node faults.mjs  --base ... --fault offline_start|slow_and_back|engine_cut|view_
 - **The helm:** the cleared view kept the note *Press Go to* although that button is hidden; the readings showed cut off behind the destination
   list; the touch welcome spoke of walking; behind it the camera stood inside a girder.
 - **Words over words:** *drag to look* lay over the figure or the ship, marker names over the panels, the ship map's caption over *Ring B*,
-  room names under the small map's marks; a tooltip appeared on touch (the "loading line" under Exit).
+  room names under the small map's marks, *Turning toward the next stop* over the spacewalk's message sideways; a tooltip appeared on touch (the "loading line" under Exit).
 - **3-D views in a page** could stay black on a slow device after scrolling away and back, because they read the oldest of several visibility reports.
 
 ## What stays

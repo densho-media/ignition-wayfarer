@@ -82,17 +82,18 @@ const faults = {
     seen.clock_s = [before.clock_s, (await phone.shipSession()).clock_s];
   },
   async double_taps() {
-    const RAPID_MS = 40;
     await walk();
-    for (const [id, taps, next] of [['exc.eva', 3, 'eva_ops'], ['evaops.exit', 2, 'excursion'], ['exc.eva', 3, 'eva_ops'], ['evaops.exit', 2, 'excursion']]) {
+    const changes = [['exc.eva', 3, 'eva_ops'], ['evaops.exit', 2, 'excursion'], ['exc.helm', 3, 'helm'], ['helm.outside', 2, 'eva_ops'], ['evaops.exit', 2, 'excursion'],
+      ['exc.helm', 2, 'helm'], ['helm.inside', 3, 'excursion']];
+    for (const [id, taps, next] of changes) {
       const [, , rect] = await until('button ' + id, () => phone.button(id), 60);
-      for (let i = 0; i < taps; i++) await phone.tapRect(rect, RAPID_MS);
+      await phone.rapidTaps(rect, taps);
       await scene(next, 60);
       await phone.answerWelcome();
       await wait(2500);
     }
     seen.switches = (await phone.shipSession()).switches.map(({ from, to }) => `${from} > ${to}`);
-    if (seen.switches.length !== 4) throw new Error('a second tap changed the view again');
+    if (seen.switches.length !== changes.length) throw new Error('a second tap changed the view again');
   },
 };
 

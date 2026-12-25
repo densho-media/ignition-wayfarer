@@ -44,6 +44,16 @@ export async function openPhone({ base, shape, reducedMotion, folder }) {
     await wait(holdMs);
     await fingers('touchEnd', []);
   }
+  async function rapidTaps([x, y, width, height], taps, everyMs = 40) {
+    const sent = [];
+    for (let i = 0; i < taps; i++) {
+      sent.push(fingers('touchStart', [{ x: x + width / 2, y: y + height / 2, id: 1 }]));
+      await wait(everyMs);
+      sent.push(fingers('touchEnd', []));
+      await wait(everyMs);
+    }
+    await Promise.all(sent);
+  }
   async function drag([x0, y0], [x1, y1], ms = 600) {
     await fingers('touchStart', [{ x: x0, y: y0, id: 1 }]);
     for (let i = 1; i <= DRAG_STEPS; i++) {
@@ -81,5 +91,5 @@ export async function openPhone({ base, shape, reducedMotion, folder }) {
     console.log(JSON.stringify(record, null, 1));
     await browser.close();
   }
-  return { page, context, devtools, wait, until, tapRect, drag, touchLayer, shipSession, button, press, scene, answerWelcome, openGame, picture, finish, size: SHAPES[shape] };
+  return { page, context, devtools, wait, until, tapRect, rapidTaps, drag, touchLayer, shipSession, button, press, scene, answerWelcome, openGame, picture, finish, size: SHAPES[shape] };
 }
