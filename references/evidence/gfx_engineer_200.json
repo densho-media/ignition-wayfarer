@@ -1,0 +1,33 @@
+{
+ "task": "#200 The engineer on ring A",
+ "class": "visual quality and content; adds cost, no performance claim",
+ "class_note": "SW: Godot 4.7.2 Compatibility on Mesa llvmpipe, cloud container; relative only, never device performance",
+ "download": {
+  "engineer_pack_bytes": 1807296,
+  "when": "after the walk has opened; blocked with HTTP 503 the walk goes on without the engineer"
+ },
+ "view_844x390": {
+  "where": "ring A start, the engineer 2.5 m away",
+  "with": {
+   "frame_ms_median": 141.1,
+   "draw_calls": 474,
+   "primitives": 190568
+  },
+  "without": {
+   "frame_ms_median": 136.9,
+   "draw_calls": 439,
+   "primitives": 176748
+  },
+  "frames_each": 31
+ },
+ "browser": {
+  "class": "SW, SwiftShader WebGL 2, 390x844 touch emulation",
+  "steps_seen": [
+   "greeting",
+   "ball held",
+   "ball landed"
+  ],
+  "page_errors": 0
+ },
+ "not_measured": "real phones and GPUs (#144, #145)"
+}
