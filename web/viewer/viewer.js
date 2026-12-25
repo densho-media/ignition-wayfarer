@@ -103,6 +103,7 @@ let selected = null;                 // the selected record (picked part)
 let scope = 'node';                  // what the pick box's actions apply to: node | group | assembly | subsystem
 let cameraHash = 'view=threequarter';
 let size = null, scaleModel = null;      // the size comparison while it is shown: { view, comparison }
+let gltfLoader = null;
 let cut = null, cutModel = null;         // the cut-away while it is open
 const highlight = new THREE.MeshStandardMaterial({ color: 0x4fb3ff, emissive: 0x0d4a80, roughness: 0.5, metalness: 0.1 });
 const BACKGROUND = { standard: 0x000000, subsystem: 0x020407, engine: 0x01060a, hybrid: 0x04070b };
@@ -309,7 +310,11 @@ function setOutline() {
 // ---- the resolver applied to the scene ---------------------------------------------------------------------------------------------
 let appliedStyle = 'standard';         // the style the scene shows now (state.style changes before the colours arrive)
 const isDisplayOnly = (r) => !!buildInfo?.hero?.display_kinds.includes(labels[r.id]?.[1]) && selected !== r;
-const cutAwayLook = (r, res) => cut?.isAhead(r) && res.why === 'style' ? { state: 'GHOST', tint: 'ghost', why: 'cut-away' } : res;
+function cutAwayLook(r, res) {
+  if (!cut || res.why !== 'style') return res;
+  if (cut.isReplaced(r)) return { state: 'HIDDEN', why: 'cut-away' };
+  return cut.isInFront(r) ? { state: 'GHOST', tint: 'ghost', why: 'cut-away' } : res;
+}
 function applyAppearance() {
   if (!model) return;
   appliedStyle = state.style;
@@ -415,7 +420,7 @@ const STYLE_NOTES = {
   hybrid: 'Click a part: it stays solid, the rest turns transparent.',
 };
 
-const CUT_NOTE = 'Both rings opened, everything ahead of them faint. Press a room to go closer.';
+const CUT_NOTE = 'Ring A, opened. Press a room to look inside.';
 
 function lightStyle(name) {
   for (const b of document.querySelectorAll('[data-style]')) b.setAttribute('aria-pressed', String(b.dataset.style === name && !cut));
@@ -659,8 +664,16 @@ function makeRoom({ refit = true } = {}) {
 // A camera move the visitor can follow: `move` places the camera at once, then the view travels there from where it was. Touching the ship stops it.
 const GLIDE_MS = 650;
 let flight = null;
-const poseNow = () => ({ position: camera.position.clone(), target: controls.target.clone(), up: camera.up.clone(), near: camera.near, far: camera.far });
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+const orbitAxis = WORLD_UP.clone();
+function orbitAbout(axis) {
+  orbitAxis.copy(axis);
+  controls._quat.setFromUnitVectors(axis, WORLD_UP);
+  controls._quatInverse.copy(controls._quat).invert();
+}
+const poseNow = () => ({ axis: orbitAxis.clone(), position: camera.position.clone(), target: controls.target.clone(), up: camera.up.clone(), near: camera.near, far: camera.far });
 function setPose(p) {
+  orbitAbout(p.axis);
   camera.position.copy(p.position); controls.target.copy(p.target); camera.up.copy(p.up);
   camera.near = p.near; camera.far = p.far;
   camera.updateProjectionMatrix();
@@ -690,10 +703,10 @@ function flyOn(now) {
 
 // A tool brings its part of the ship into view; closing it returns the view, unless the visitor has moved since.
 let viewBeforeTool = null;
-function visit(target, direction) {
+function visit(target, direction, up = WORLD_UP) {
   if (target.isEmpty()) return;
   const before = viewBeforeTool || { pose: poseNow(), hash: cameraHash };
-  glide(() => { fitBox(target, new THREE.Vector3(...direction).normalize(), new THREE.Vector3(0, 1, 0)); bookmark(); });
+  glide(() => { fitBox(target, new THREE.Vector3(...direction).normalize(), up, up); bookmark(); });
   viewBeforeTool = before;
 }
 function returnView() {
@@ -731,8 +744,9 @@ function reach(distance = 0) {
 }
 
 // Fit a box along a view direction: its projection on the camera's right and up axes fills the view.
-function fitBox(target, dir, up) {
+function fitBox(target, dir, up, axis = WORLD_UP) {
   flight = null;
+  orbitAbout(axis);
   const damping = controls.enableDamping;
   stopDrifting();
   controls.enableDamping = false;
@@ -773,7 +787,7 @@ function frameSelection() {
   const t = state.focus || scopeTarget();
   const target = t && boxOfTarget(t);
   if (!target || target.isEmpty()) return;
-  fitBox(target, viewDirection(), camera.up.clone());
+  fitBox(target, viewDirection(), camera.up.clone(), orbitAxis);
   bookmark();
 }
 
@@ -1089,17 +1103,17 @@ async function setCut(on, { move = true } = {}) {
     if (!openDrawerPanel()) returnView();
     return;
   }
-  cutModel ??= import('./cutaway.js').then(m => m.createCutaway({ renderer, records, labels, holder: captionHolder, visit }));
+  cutModel ??= import('./cutaway.js').then(m => m.createCutaway({ renderer, scene, loader: gltfLoader, records, labels, holder: captionHolder, visit, changed: wake }));
   const opened = await cutModel;
   if (openDrawerPanel()) openDrawer(null);
   hideSize();
   cut = opened;
-  cut.captions.show(true);
+  cut.show(true);
   await update(s => { s.style = 'standard'; s.focus = null; });
   if (move) visit(cut.box, cut.direction);
 }
 function closeCut() {
-  cut?.captions.show(false);
+  cut?.show(false);
   cut = null;
 }
 function leaveSize() {
@@ -1329,7 +1343,7 @@ function ensureFuel() {
                           frameIds: ids => {
                             const b = new THREE.Box3();
                             for (const r of records) if (ids.has(r.id)) for (const mesh of r.meshes) b.expandByObject(mesh);
-                            if (!b.isEmpty()) glide(() => { fitBox(b, viewDirection(), camera.up.clone()); bookmark(); });
+                            if (!b.isEmpty()) glide(() => { fitBox(b, viewDirection(), camera.up.clone(), orbitAxis); bookmark(); });
                           } });
     return fuel;
   }).catch(err => { console.error(err); return null; });
@@ -1417,10 +1431,10 @@ async function load() {
   const nodes = packed.table ? Object.fromEntries(Object.entries(packed.nodes).map(([k, [c, ...i]]) => [k, [c, ...i.map(j => packed.table[j])]])) : packed;
   labels = nodes;
   const draco = new DRACOLoader().setDecoderPath('vendor/three/draco/');
-  const loader = new GLTFLoader().setDRACOLoader(draco);
+  gltfLoader = new GLTFLoader().setDRACOLoader(draco);
   // Pages serves the GLB gzip-compressed: e.total is the compressed size, e.loaded counts unpacked bytes.
   const total = build?.glb?.bytes;
-  const gltf = await loader.loadAsync(build?.glb_file || 'model/wayfarer.glb', e => {
+  const gltf = await gltfLoader.loadAsync(build?.glb_file || 'model/wayfarer.glb', e => {
     const downloadMb = ((e.lengthComputable && e.total) || total || e.loaded) / 1e6;
     status.textContent = total && e.loaded >= total ? 'Building the ship from its parts…'
       : `Loading Ship 3D, about ${Math.round(downloadMb)} MB${total ? `… ${Math.round(100 * e.loaded / total)} %` : '…'}`;

@@ -95,6 +95,7 @@ a:hover { text-decoration: underline; }
   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; color: var(--ink); pointer-events: none;
 }
 .style-note { position: absolute; top: 140px; right: 16px; margin: 0; font-size: 13px; color: var(--muted); pointer-events: none; text-align: right; max-width: 40ch; }
+.viewer-work:has(#cut-toggle[aria-pressed="true"]) .style-note { padding: 5px 12px; color: var(--ink); background: var(--panel); border-radius: 4px; }
 .legend { top: 16px; left: 16px; right: auto; width: 290px; max-height: calc(100% - 170px); }
 .legend li button {
   display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; background: transparent; border-color: transparent;
@@ -148,6 +149,7 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 
 .captions { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .caption { position: absolute; left: 0; top: 0; padding: 2px 8px; font-size: 14px; color: var(--ink-strong); background: var(--panel); border-radius: 4px; white-space: nowrap; }
+.caption-leader { position: absolute; left: 0; top: 0; width: 46px; height: 1px; background: var(--ink-strong); transform-origin: 0 0; }
 .viewer-work button.caption { pointer-events: auto; min-height: 44px; padding: 8px 12px; border-color: var(--line-strong); }
 .size-bar { position: absolute; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: min(420px, calc(100% - 32px));
   padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
@@ -176,6 +178,7 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 .inspect .actions { margin-top: 6px; }
 
 @media (max-width: 640px) {
+  .viewer-work { --above-views: 142px; }
   .tools { left: 8px; right: 8px; max-width: none; padding: 6px; gap: 4px; }
   .tools button { padding: 4px 7px; min-height: 44px; font-size: 13px; white-space: nowrap; flex: 1 0 auto; }
   .tools-name { flex-basis: 100%; margin: 0 2px; font-size: 12px; }
@@ -184,22 +187,22 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
   .styles { top: 8px; }
   .styles .tools-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
   .styles button { padding: 2px; font-size: 12px; line-height: 1.2; white-space: normal; }
-  .hint { top: auto; bottom: 130px; font-size: 12px; }
-  .style-note { top: auto; bottom: 92px; left: 16px; right: 16px; max-width: none; text-align: center; font-size: 12px; }
-  .pick { bottom: 92px; }
+  .hint { top: auto; bottom: calc(var(--above-views) + 24px); font-size: 12px; }
+  .style-note { top: auto; bottom: var(--above-views); left: 16px; right: 16px; max-width: none; text-align: center; font-size: 12px; }
+  .pick { bottom: var(--above-views); }
   .pick summary { padding: 12px 0; }
   .viewer-work:has(.pick:not([hidden])) .style-note { display: none; }
   .panel, .legend { top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; max-height: 44%; }
-  .legend.collapsed { bottom: 92px; right: auto; }
+  .legend.collapsed { bottom: var(--above-views); right: auto; }
   .legend:has(~ .pick:not([hidden])) { display: none; }
   .appearance { width: auto; }
   .caption { font-size: 12px; padding: 1px 5px; }
   .viewer-work:has(.panel:not(.legend, [hidden])) :is(.views, .hint, .style-note) { visibility: hidden; }
-  .focusbar { top: auto; bottom: 92px; left: 16px; right: 16px; max-width: none; padding: 4px 6px; }
+  .focusbar { top: auto; bottom: var(--above-views); left: 16px; right: 16px; max-width: none; padding: 4px 6px; }
   .focusbar b { max-width: 40vw; }
-  .focusbar:not([hidden]) ~ .pick { bottom: 180px; }
+  .focusbar:not([hidden]) ~ .pick { bottom: calc(var(--above-views) + 88px); }
   .viewer-work .running { left: 50%; right: auto; top: 148px; bottom: auto; transform: translateX(-50%); width: max-content; }
-  .size-bar { left: 8px; right: 8px; bottom: 92px; max-width: none; }
+  .size-bar { left: 8px; right: 8px; bottom: var(--above-views); max-width: none; }
   .size-bar button { flex: 1; min-height: 44px; }
   #panel:not([hidden]) ~ .pick, #appearance:not([hidden]) ~ .pick, #engine:not([hidden]) ~ .pick, #drive:not([hidden]) ~ .pick { display: none; }
   .inspect { width: auto; }
