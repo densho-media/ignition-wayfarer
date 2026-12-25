@@ -149,6 +149,7 @@ func run(host: WfExcursion) -> void:
 		fail("the training reset left the trainee %.2f m from the landing" % h.actor.global_position.distance_to(h.spawn_at))
 	h.walk_override = Vector3.INF
 	# LOCO-003 doors: every door opened on the way slid its visible leaf, and the leaf of a shut door sits where its collider is
+	await _walk_through_a_door_without_use(fwd)
 	var moved := 0
 	var opened := 0
 	for id in h.circ_doors:
@@ -216,6 +217,41 @@ func run(host: WfExcursion) -> void:
 		"states": L.log.size(), "wall_s": snappedf((Time.get_ticks_msec() - t0) / 1000.0, 0.1), "physics_frames": Engine.get_physics_frames()}
 	print("WF_GODOT_LOCOMOTION " + JSON.stringify(out))
 	h.get_tree().quit(0 if fails.is_empty() else 1)
+
+func _walk_through_a_door_without_use(fwd: Vector3) -> void:
+	var passed := ""
+	var waited_at_it := false
+	h.walk_override = fwd
+	for i in 60 * 30:
+		await h.get_tree().physics_frame
+		h.walk_override = h.loco.heading
+		var id := h._door_in_reach()
+		if id != "" and passed == "":
+			passed = id
+		waited_at_it = waited_at_it or passed != "" and h._door_in_reach() == passed and h.loco.floor_speed() < 0.3
+		if passed != "" and h._door_in_reach() != passed:
+			break
+	await _walk_on(WfAutomaticDoors.OPENS_FROM_M)
+	h.walk_override = Vector3.ZERO
+	for i in int(WfExcursion.CLOSURE_S * 60.0) + 10:
+		await h.get_tree().physics_frame
+	notes["door_by_itself"] = {"door": passed, "stopped_at_it": waited_at_it, "shut_behind": passed != "" and h.circ_doors[passed]["value"] <= 0.0}
+	if passed == "":
+		fail("no door on 30 s of corridor")
+	elif waited_at_it:
+		fail("door %s did not open in time for a walking visitor" % passed)
+	elif h.circ_doors[passed]["value"] > 0.0:
+		fail("door %s stayed open behind the visitor" % passed)
+	h.training_reset()
+	await _ticks(30)
+	h.walk_override = Vector3.INF
+
+func _walk_on(way_m: float) -> void:
+	var left_m := way_m
+	while left_m > 0.0:
+		await h.get_tree().physics_frame
+		h.walk_override = h.loco.heading
+		left_m -= maxf(h.loco.floor_speed(), 0.1) / 60.0
 
 var vmax := 0.0
 var vmax_clip := ""

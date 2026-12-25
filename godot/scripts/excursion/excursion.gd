@@ -33,7 +33,7 @@ const SHOULDER_HALF_WIDTH_M := 0.25
 const LEAN_FREE := 0.6
 const LEAN_RETURN_RAD_S := 1.0
 const ARM_PROBE_HEIGHTS_M := [1.12, 0.95, 0.78]
-const ARM_PROBE_ACROSS_M := [-0.25, -0.12, 0.0, 0.12, 0.25]
+const ARM_PROBE_ACROSS_M := [-0.4, -0.25, -0.12, 0.0, 0.12, 0.25, 0.4]
 const WALK_RADIUS_M := 0.30      # PROTOTYPE: shoulders and arms on a deck; the lines keep the rig profile's radius their clearances are derived for
 const NEAR_M := 0.03
 const LOOK_REST_S := 1.2         # the view turns along the path again this long after the visitor last turned it
@@ -83,6 +83,8 @@ var station_target := 0.0
 var boom_movers := []             # STN-002: [node, retract_m] per boom stage; the head (station_root) retracts by the whole stroke
 var view_root := Node3D.new()
 var body_vis := Node3D.new()
+var _figure_stands_clear := true
+var automatic_doors: WfAutomaticDoors = null
 var camera := Camera3D.new()
 var lamp := OmniLight3D.new()
 var lamps: Array = []
@@ -301,6 +303,8 @@ func _ready() -> void:
 	WfInteriorLook.apply(by_name, manifest)
 	_mechanisms(by_name)
 	_circ_doors(by_name)
+	if not training_requested():
+		automatic_doors = WfAutomaticDoors.new(self)
 	_door_signs()
 	_shut_ladder_signs()
 	add_child(world)
@@ -859,7 +863,6 @@ func _character() -> void:
 		push_warning("LOCO-003: no gait tree (idle, walk or run clip missing): clips crossfade by speed")
 	loco = WfLocomotion.new(actor, char_rig, loco_params)
 	if char_rig.ok:
-		WfSeeThrough.fade_figure_near_camera(char_rig)
 		for skeleton: Skeleton3D in char_rig.find_children("*", "Skeleton3D", true, false):
 			arm_clearance = WfArmClearance.new()
 			skeleton.add_child(arm_clearance)
@@ -1440,6 +1443,8 @@ func _step_drums(dt: float) -> void:
 			df["angle"] = ring["angle"]
 
 func _step_closures(dt: float) -> void:
+	if automatic_doors != null:
+		automatic_doors.step()
 	for name in closures:
 		var c: Dictionary = closures[name]
 		c["value"] = move_toward(c["value"], c["target"], dt / CLOSURE_S)
@@ -2030,6 +2035,7 @@ func _toggle_door(id: String) -> String:
 			return ""
 	if d["target"] < 1.0:
 		d["target"] = 1.0
+		_tell_the_automatic_doors(id)
 		_log("door", {"id": id, "open": true})
 		return "open " + id
 	# never close on the body: the doorway (the leaf's slab and a body radius round it) must be clear
@@ -2040,8 +2046,13 @@ func _toggle_door(id: String) -> String:
 		say("The doorway is occupied: step through before closing the door.")
 		return ""
 	d["target"] = 0.0
+	_tell_the_automatic_doors(id)
 	_log("door", {"id": id, "open": false})
 	return "close " + id
+
+func _tell_the_automatic_doors(id: String) -> void:
+	if automatic_doors != null:
+		automatic_doors.worked_by_hand(id)
 
 ## O: the ship's operating change, asked at a trunk panel (the trainee holding still on a rail inside Wayfarer, in the SHIP frame).
 func ops() -> String:
@@ -2271,6 +2282,7 @@ func _process(dt: float) -> void:
 		camera.fov = way_view["fov_deg"]
 	elif rc.has("fov_deg") and not _upright():
 		camera.fov = rc["fov_deg"]
+	_give_way_to_the_camera()
 	_show_gravity_dial()
 	refusal_t = maxf(refusal_t - dt, 0.0)
 	_update_lamps()
@@ -2413,9 +2425,17 @@ func _follow_camera(look: Basis, up: Vector3, dt: float) -> Transform3D:
 	return follow_cam.follow(get_world_3d().direct_space_state, actor.get_rid(), at, look, up,
 		float(loco_params.get("camera_distance_m", 2.4)), dt)
 
+func _give_way_to_the_camera() -> void:
+	var eye := get_viewport().get_camera_3d().global_position
+	_figure_stands_clear = WfSeeThrough.stands_clear(body_vis, eye, _figure_stands_clear)
+	body_vis.visible = body_vis.visible and _figure_stands_clear
+	if mentor != null:
+		for person: WfDeckPerson in mentor.people():
+			person.give_way_to_the_camera(eye)
+
 func _see_the_figure(eye: Transform3D, up: Vector3, dt: float) -> void:
 	if fittings == null:
-		fittings = WfNearbyFittings.new(self)
+		fittings = WfNearbyFittings.new(self, WfNearbyFittings.LONGEST_FADED_M)
 		see_through = WfSeeThrough.new(fittings)
 	var shown := []
 	if view_out:
@@ -3076,10 +3096,28 @@ func _step_text() -> String:
 
 func _boarding_step() -> String:
 	if where() == "airlock":
-		return "Only one hatch may be open at a time: close the one behind you, open the one ahead, float on."
+		return _airlock_step()
 	if ctl.mode != "DOCKED":
 		return "The hatch opens again when Wayfarer docks."
 	return "" if _homeward() else "There is no floor here: hold %s to pull yourself along the rails to Wayfarer's hatch." % _hold_key(1.0)
+
+## Both hatches of the airlock are never open together, so the one behind is shut before the one ahead opens.
+func _airlock_step() -> String:
+	var way := -1.0 if _homeward() else 1.0
+	var ahead := _hatches_ahead(way)
+	if ahead.is_empty() or hatch[ahead[0]]["target"] >= 1.0:
+		return "Hold %s: float on through the open hatch." % _hold_key(way)
+	var partner := "INNER_HATCH" if ahead[0] == "OUTER_HATCH" else "OUTER_HATCH"
+	var next: String = partner if hatch[partner]["target"] > 0.0 else ahead[0]
+	var step := "close the hatch behind you. Only one of the two may be open at a time." if next == partner else "open the hatch ahead."
+	if _hatch_in_reach() == next:
+		return "Press %s: %s" % [key("exc.use"), step]
+	return "Hold %s: float on to the next hatch." % _hold_key(way) if next == ahead[0] else "Look back at the open hatch and press %s: %s" % [key("exc.use"), step]
+
+func _hatches_ahead(way: float) -> Array:
+	return (["OUTER_HATCH", "INNER_HATCH"] if way > 0.0 else ["INNER_HATCH", "OUTER_HATCH"]).filter(func(id):
+		var gate: Array = hatch[id]["gate"]
+		return ls < float(gate[1]) if way > 0.0 else ls > float(gate[0]))
 
 func _trunk_step() -> String:
 	if branch_to >= 0.0:

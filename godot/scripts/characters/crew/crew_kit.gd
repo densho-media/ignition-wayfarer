@@ -47,8 +47,6 @@ static func recolour(figure: WfCrewFigure, colour: Color) -> void:
 		dress.set_shader_parameter("outfit", worn.albedo_texture)
 		dress.set_shader_parameter("surface", worn.roughness_texture)
 		dress.set_shader_parameter("role_colour", colour)
-		dress.set_shader_parameter("gone_m", WfSeeThrough.FIGURE_GONE_M)
-		dress.set_shader_parameter("whole_m", WfSeeThrough.FIGURE_WHOLE_M)
 		mesh.set_surface_override_material(0, dress)
 
 ## A wrench on a fastener at the origin: the handle along +Y, the panel behind it at +Z.
