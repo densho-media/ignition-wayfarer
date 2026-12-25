@@ -99,7 +99,7 @@ func _ready() -> void:
 	WfWebPage.scene("helm")
 	WfSession.enter("helm", ship, func(): return null)
 	say(WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
-		"The flight check's path from Earth orbit to Mars.")
+		"The flight check's path from Earth orbit to Mars, flown by the flight study's earlier ship of %s t at departure." % WfFlightModel._num(roundf(float(model.sc["ship"]["m0_kg"]) / 1000.0)))
 	_process(0.0)
 	print("WF_HELM ready")
 	for a in OS.get_cmdline_user_args():

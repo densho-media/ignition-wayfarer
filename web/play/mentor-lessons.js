@@ -24,6 +24,8 @@ const CLOSE_TO_MARS_KM = 60000;
 const droneBraking_m_s2 = f => f.droneBrakingForce_N / f.droneMass_kg;
 const weightShare = (f, radius_m, walking_m_s) => P.spinGravity_m_s2(f.ringRate_rpm, radius_m, walking_m_s) / P.spinGravity_m_s2(f.ringRate_rpm, f.floorRadius_m);
 const inEarthG = (f, acceleration_m_s2) => acceleration_m_s2 / f.standardGravity_m_s2;
+const whichShip = f => `These numbers belong to an earlier flight study: a ship of ${number(f.studyDepartureMass_kg / 1000)} t at departure, ${number(f.flightTime_s / DAY_S)} days to Mars. `
+  + `The helm flies today’s ship, ${number(f.departureMass_kg / 1000)} t, and flies faster: about ${number(f.helmFlightTime_s / DAY_S)} days.`;
 const grainMass_kg = micrograms_log10 => 10 ** micrograms_log10 * 1e-9;
 
 export const LESSONS = freeze([
@@ -248,8 +250,8 @@ export const LESSONS = freeze([
     maths: 'Miss = speed of Mars × (flight time − lead).',
     claims: [['phys', 'The planets’ orbits are known far better than this needs.'],
       ['model', 'The path of Mars is drawn straight here. The helm uses its real curve, and the pull of the Sun.'],
-      ['model', 'These numbers come from an earlier flight study with a heavier design of the ship.']],
-    facts: ['flightTime_s', 'marsSpeed_m_s'],
+      ['model', whichShip]],
+    facts: ['flightTime_s', 'marsSpeed_m_s', 'studyDepartureMass_kg', 'departureMass_kg', 'helmFlightTime_s'],
   },
   {
     id: 'brake-in-time', checkpoint: 'flight', stop: null, topic: 'navigation', part: 'S10', component: 'Nozzle_01',
@@ -269,8 +271,8 @@ export const LESSONS = freeze([
     why: 'Losing speed takes the same time and push as gaining it. In space you plan the stop before you start.',
     maths: 'Stopping distance = speed² / (2 × braking).',
     claims: [['phys', 'Newton’s laws.'], ['model', 'Braking is taken as steady and the pull of Mars and the Sun is left out. The helm includes both.'],
-      ['fic', 'The drive that makes this flight possible is assumed. These numbers come from an earlier flight study with a heavier design of the ship.']],
-    facts: ['brakingSpeed_m_s', 'brakingRate_m_s2'],
+      ['fic', 'The drive that makes this flight possible is assumed.'], ['model', whichShip]],
+    facts: ['brakingSpeed_m_s', 'brakingRate_m_s2', 'flightTime_s', 'studyDepartureMass_kg', 'departureMass_kg', 'helmFlightTime_s'],
   },
 ]);
 
@@ -294,5 +296,6 @@ export function attempt(l, x, facts) {
 }
 
 export const goalText = (l, facts) => (typeof l.goal === 'function' ? l.goal(facts) : l.goal);
+export const claimText = ([, text], facts) => (typeof text === 'function' ? text(facts) : text);
 export const settingText = ({ digits, unit, shown }, x) => `${number(shown ? shown(x) : x, digits)} ${unit}`;
 export const factValues = document => Object.fromEntries(Object.entries(document.facts).map(([key, fact]) => [key, fact.value]));

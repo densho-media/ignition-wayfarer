@@ -32,7 +32,7 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 - **Crew shift** (`#interior-shift`, `-- --shift`, `worker.gd`, WF-6): the earlier default, a worker's shift from ring A into the trunk;
   the worker, inspection and locomotion checks start it.
 - **Gravity.** Only the ring frame's field (`WfFrameField` RING_A, COAST): centrifugal ω²r plus Coriolis −2ω×v, about 0.49 g at the
-  body centre (0.50 g at the floor, r 28.15 m). There is no gravity setting.
+  body centre (r 27.2 m; 0.50 g at the floor, r 28 m). There is no gravity setting.
 - **Body.** `WfCrewBody` (`human_iva`, 75 kg capsule) as before. The feet are a friction-limited contact (μ 0.6 × the support load):
   `walk_speed` sets the request, the contact decides what the feet achieve. A **jump** is one impulse m·dv along the body's up, taken
   only from a standing contact (`jump()`); afterwards the body is ballistic in the rotating frame until a floor contact. In the air the
@@ -73,7 +73,7 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   drum cannot turn the body round. While the body moves, the view turns along the path unless the visitor has just turned it. Without a
   tour the view decides, as before, once per key press.
 - **Ladder.** Use at the landing-well foot takes the crew-tube ladder. The camera looks along the tube with the ladder in view; the gravity
-  dial (`gravity_dial.gd`) shows the measured field at the body from the deck's 0.49 g towards 0 g at the axis; toward the top the hands move faster
+  dial (`gravity_dial.gd`) shows the measured field at the body and its distance from the axis, from 0.49 g at 27 m towards 0 g at the axis; toward the top the hands move faster
   and the body swings more loosely. After one whole climb the dial offers to skip the rest of any later one (Jump key, or a tap). The
   climb clip's speed is its vertical travel (0.36 m/s). The ring has one deck: there are no stairs (owner, 2026-11-12: ladder only).
 

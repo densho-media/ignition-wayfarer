@@ -260,7 +260,7 @@ def status(spec=None, register=None):
         'thermal_load': _item('Thermal load', cfg['thermal_load'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
         'ring_rpm': _item('Ring rate', float(h['rpm']), 'rpm', h['canon_status'], h['source_ref'], 'SPEC', '{:.1f}'),
         'spin_gravity': _item('Gravity at the ring floor', round(habitat_ring.floor_gravity_g(s), 3), 'g', 'DERIVED', h['floor_radius']['source_ref'],
-                              'SPEC', '{:.2f}', 'ω² r / g0 at the floor radius (habitat_ring.floor_gravity_g)'),
+                              'SPEC', '{:.2f}', f'ω² r / g0 with ω = {h["rpm"]:g} rpm and r = {h["floor_radius"]["value"]:g} m, the floor under the feet (habitat_ring.floor_gravity_g)'),
         'floor_radius': _item('Ring floor radius', float(h['floor_radius']['value']), 'm', h['floor_radius']['canon_status'],
                               h['floor_radius']['source_ref'], 'SPEC', '{:.0f}'),
         'cabin_pressure': _item('Cabin pressure', float(atm['cabin_pressure_kpa']), 'kPa', atm['canon_status'], atm['source_ref'], 'NOM', '{:.0f}'),
@@ -462,7 +462,7 @@ def facts(st, prefix):
              ('target_speed', 'speed', 'Cruise speed', f'c is light speed: {it["cruise_speed_km_s"]["text"]} km/s, '
                                                             f'Earth to Moon in {EARTH_MOON_DISTANCE_KM / km_s:.0f} s'),
              ('mission_duration', 'mission', 'Mission', 'out and back'),
-             ('spin_gravity', 'habitat', 'Gravity on the ring', f'rings turn at {it["ring_rpm"]["text"]} rpm')]
+             ('spin_gravity', 'habitat', 'Gravity on the ring', f'{it["ring_rpm"]["text"]} rpm, floor {it["floor_radius"]["text"]} m from the axis')]
     out = []
     for key, ic, label, sub in tiles:
         i = it[key]

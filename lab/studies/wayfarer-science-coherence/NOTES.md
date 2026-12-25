@@ -10,7 +10,7 @@
 
 # wayfarer-science-coherence: notes
 
-A study: it reads the pages, the formulas behind them and public sources. Its scripts change none of them; #198 applied its corrections. It adds no model of its own. Each
+A study: it reads the pages, the formulas behind them and public sources. Its scripts change none of them; #198 and #248 applied its corrections. It adds no model of its own. Each
 reference case puts a closed form or a published value beside the number that the existing owner (`src/wayfarer/`, `data/` or another
 study) gives. `REPORT.md` holds the result.
 

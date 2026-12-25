@@ -1,28 +1,4 @@
 [[entry]]
-id = "SC-04"
-kind = "WRONG NUMBER"
-topic = "gravity"
-file = "web/interior/index.html"
-text = '''(about 0.49 g at the feet)'''
-shown = "about 0.49 g at the feet (Walk inside)"
-finding = "The feet stand at 28 m and carry 0.50 g. 0.49 g is the value at the body's centre, as docs/LOCOMOTION.md says."
-fix = "Write 0.50 g at the feet, 0.47 g at the head. This also shows that spin gravity falls with radius."
-cases = ["GRV-1"]
-next = "owner of the walk page"
-
-[[entry]]
-id = "SC-07"
-kind = "TWO SHIPS"
-topic = "flight"
-file = "data/simulations/wf_flight_v1.json"
-text = '''"m0_kg": 18810819.149581503'''
-shown = "The flight to Mars flies 18,811 t at 23.62 Mm/s and starts at 0.118 g"
-finding = "The published ship starts at 0.136 g, 15 % more. The flight is right for its own ship: its speed change, frames and Sun gravity check out."
-fix = "Either write the scenario again from today's ship through lab/studies/flight-state, or label it as the Fiji design wherever it is flown. Do not edit the numbers by hand."
-cases = ["FLT-1", "FLT-2"]
-next = "owner of the flight scenario"
-
-[[entry]]
 id = "SC-17"
 kind = "MODEL LIMIT"
 topic = "shielding"

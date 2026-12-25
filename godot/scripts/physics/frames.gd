@@ -39,6 +39,10 @@ static func ring(dyn: Dictionary, k: int) -> Dictionary:
 static func ring_omega(dyn: Dictionary, k: int, mode: String) -> PackedFloat64Array:
 	return b2g(dyn["modes"][mode]["omega_rad_s"][k])
 
+## Spin gravity (g) at a distance from ring k's axis at the coasting rate, for a body moving spinward along the deck: (w r + v)^2 / r.
+static func spin_gravity_g(dyn: Dictionary, k: int, radius_m: float, spinward_m_s := 0.0) -> float:
+	return pow(absf(float(ring(dyn, k)["omega_rad_s"])) * radius_m + spinward_m_s, 2.0) / radius_m / float(dyn["standard_gravity_m_s2"])
+
 ## Ship frame -> ring frame of a ring at `angle` turning at w: position from the ring centre, and velocity with the rotation removed.
 static func to_ring(r, v, centre_x: float, angle: float, w) -> Array:
 	var rel := sub(r, v3(centre_x, 0.0, 0.0))

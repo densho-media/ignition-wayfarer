@@ -29,6 +29,7 @@ MICROGRAM_KG = 1e-9
 SHIELD_TEST_M_S = 7000.0
 CAR_KG = 1000.0
 SPIN_RPM = 4.0
+VERIFIED_THRUST_N = 21.77e6
 NASA_TEST_STACK = {'bumper_m': 0.00127, 'standoff_m': 0.107, 'wall_m': 0.0032}
 
 
@@ -88,6 +89,20 @@ def fiji_ship():
 
 def flight_ship():
     return record('data/simulations/wf_flight_v1.json')['ship']
+
+
+def study_ledger():
+    ledger = record('data/architecture/fiji_crown.json')
+    return ledger['configurations'][ledger['selected']]
+
+
+def helm_ship():
+    return record('data/simulations/wf_voyage_v1.json')['ship']
+
+
+def study_departure_g():
+    ledger = study_ledger()
+    return VERIFIED_THRUST_N / (ledger['ship']['departure_t'] * 1e3) / G0_M_S2
 
 
 def kinetic_J(mass_kg, speed_m_s):
@@ -315,15 +330,20 @@ CASES = (
          'THEORY', 'mechanics', 'lab/studies/first-ignition-d/ship.py'),
     Case('PRP-6', 'propulsion', 'Pressure of a 132 T field', 'GPa', lambda: 132.0 ** 2 / (2 * K['vacuum_permeability_H_m']) / 1e9,
          lambda: record('data/architecture/fiji_crown.json')['radiation']['magnetic_pressure_GPa'], 0.01, 'exact; the drive study rounds the field to 131.7 T', 'THEORY', 'si', 'data/architecture/fiji_crown.json'),
-    Case('FLT-1', 'flight', 'Exhaust speed of the flight, against today\'s ship', 'Mm/s', lambda: flown()['exhaust_velocity_m_s'] / 1e6,
-         lambda: flight_ship()['ve_m_s'] / 1e6, 0.01, 'both are assumed design values; the difference is two ships', 'CANON', 'mechanics',
+    Case('FLT-1', 'flight', 'Exhaust speed of the earlier Mars flight study, against the ledger of its own ship', 'Mm/s', lambda: study_ledger()['ve_m_s'] / 1e6,
+         lambda: flight_ship()['ve_m_s'] / 1e6, 1e-9, 'an assumed design value of an earlier ship, not of today\'s', 'CANON', 'mechanics',
          'data/simulations/wf_flight_v1.json'),
-    Case('FLT-2', 'flight', 'Acceleration of the flight at ignition, against today\'s ship', 'g', lambda: flown()['accel_g'][0],
-         lambda: flight_ship()['thrust_n'] / flight_ship()['m0_kg'] / G0_M_S2, 0.01, 'both exact for their masses; the difference is two ships', 'CANON',
+    Case('FLT-2', 'flight', 'Acceleration of that flight at ignition, against the ledger of its own 18,811 t ship', 'g', study_departure_g,
+         lambda: flight_ship()['thrust_n'] / flight_ship()['m0_kg'] / G0_M_S2, 1e-9, 'exact for that ship; today\'s starts at 0.136 g', 'CANON',
          'mechanics', 'data/simulations/wf_flight_v1.json'),
     Case('FLT-3', 'flight', 'Speed change bought by the Earth to Mars flight\'s propellant', 'km/s',
          lambda: flight_ship()['ve_m_s'] * math.log(flight_ship()['m0_kg'] / (flight_ship()['m0_kg'] - 1e3 * flight_summary()['propellant_t'])) / 1e3,
          lambda: flight_summary()['dv_thrust_km_s'], 1e-6, 'integration error of the flight below 1e-6', 'THEORY', 'mechanics', 'lab/studies/flight-state'),
+    Case('FLT-4', 'flight', 'Departure mass of the ship at the helm, against today\'s ship', 't', lambda: flown()['departure_mass_kg'] / 1e3,
+         lambda: helm_ship()['m0_kg'] / 1e3, 1e-9, 'one ledger (WSI-1.1)', 'CANON', 'mechanics', 'data/simulations/wf_voyage_v1.json'),
+    Case('FLT-5', 'flight', 'Acceleration at the helm at departure, against today\'s ship', 'g', lambda: flown()['accel_g'][0],
+         lambda: helm_ship()['thrust_n'] / helm_ship()['m0_kg'] / G0_M_S2, 1e-9, 'exact for the assumed thrust', 'CANON', 'mechanics',
+         'data/simulations/wf_voyage_v1.json'),
 )
 
 

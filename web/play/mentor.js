@@ -5,7 +5,7 @@
 //   const mentor = await openMentor(document.querySelector('#mentor'), { siteRoot: '../', checkpoint: 'habitats', stop: 'TUBE_A' });
 //   mentor.show('flight');   // the visitor moved on; an open panel stays open, a closed one stays closed
 import { CHECKPOINTS } from './trainee-state.js';
-import { attempt, factValues, goalText, lessonsAt, nearestSetting, settingText } from './mentor-lessons.js';
+import { attempt, claimText, factValues, goalText, lessonsAt, nearestSetting, settingText } from './mentor-lessons.js';
 
 const FACTS_URL = new URL('./mentor-facts.json', import.meta.url);
 let panels = 0;
@@ -50,7 +50,7 @@ function reasoning(l, record) {
     element('summary', {}, 'Why it works'),
     element('p', {}, l.why),
     element('p', { className: 'mentor-maths' }, l.maths),
-    element('ul', { className: 'mentor-claims' }, ...l.claims.map(([mark, text]) => element('li', {}, claimMark(record.marks, mark), ` ${text}`))),
+    element('ul', { className: 'mentor-claims' }, ...l.claims.map(claim => element('li', {}, claimMark(record.marks, claim[0]), ` ${claimText(claim, factValues(record))}`))),
     element('details', { className: 'mentor-numbers' }, element('summary', {}, 'Numbers and sources'),
       element('ul', {}, ...numbersUsed(l, record), ...sources), element('p', {}, 'Ship part: ', element('code', {}, l.component))));
 }

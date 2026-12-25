@@ -29,7 +29,7 @@ const lessons = L.LESSONS.map(l => {
   const { min, max, start } = l.control;
   const settings = [min, start, L.nearestSetting(l.control, l.answer(f)), max];
   return { id: l.id, component: l.component, sources: l.sources ?? [], words: [l.title, l.prompt, l.control.label, L.goalText(l, f), l.learned(f), l.onShip, l.why, l.maths,
-    ...l.claims.map(c => c[1]), ...settings.map(x => L.attempt(l, x, f).result)], sentence: [l.prompt, l.learned(f), l.why] };
+    ...l.claims.map(c => L.claimText(c, f)), ...settings.map(x => L.attempt(l, x, f).result)], sentence: [l.prompt, l.learned(f), l.why] };
 });
 const physics = {
   floor_g: P.spinGravity_m_s2(f.ringRate_rpm, f.floorRadius_m) / f.standardGravity_m_s2,

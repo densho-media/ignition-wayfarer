@@ -71,7 +71,7 @@ func _weight() -> void:
 	await _until(func(): return lesson.beat == "landed", 5.0, "the second landing")
 	await _press("exc.use")
 	await _ticks(60)
-	var field_g := h.actor.field_now.length() / WfWeightLesson.STANDARD_GRAVITY
+	var field_g := h.actor.field_now.length() / float(h.dyn["standard_gravity_m_s2"])
 	_expect(absf(field_g - lesson.standing_g) < G_TOLERANCE, "standing weight %.3f g, field %.3f g" % [lesson.standing_g, field_g])
 	var here := h.actor.global_position
 	for way in [1.0, -1.0]:
