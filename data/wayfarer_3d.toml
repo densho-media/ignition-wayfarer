@@ -4987,7 +4987,7 @@ name = "Helm"
 frame = "helm"
 state = "Finished set: three stations, wide forward screens with live outside views"
 cameras = [
-  { id = "wide", name = "Wide", at = [0.55, 2.50, -1.30], look = [3.0, 1.55, 0.75], lens_mm = 15.0 },
+  { id = "wide", name = "Wide", at = [0.55, 2.50, 1.90], look = [3.0, 1.55, -0.50], lens_mm = 15.0 },
   { id = "table", name = "Across the stations", at = [0.95, 1.95, -2.45], look = [2.6, 1.55, 1.40], lens_mm = 17.0 },
   { id = "along", name = "From the screens", at = [3.35, 2.45, 1.20], look = [1.0, 1.50, -0.80], lens_mm = 16.0 },
   { id = "seat", name = "At the helm", at = [1.70, 2.33, 0.0], look = [3.60, 2.05, 0.0], lens_mm = 18.0 },
@@ -4998,7 +4998,7 @@ name = "Lookout"
 frame = "lookout"
 state = "Finished set: skylight over two recliners, the rings turn overhead"
 cameras = [
-  { id = "wide", name = "Wide", at = [-0.42, 0.75, -2.0], look = [0.42, 2.25, 0.75], lens_mm = 12.0 },
+  { id = "wide", name = "Wide", at = [-0.05, 1.15, 0.02], look = [0.36, 3.60, 0.03], lens_mm = 14.0 },
   { id = "table", name = "Up through the window", at = [-0.12, 1.60, 0.02], look = [0.36, 3.60, 0.04], lens_mm = 15.0 },
   { id = "along", name = "From a recliner", at = [0.40, 1.05, -1.60], look = [0.33, 2.95, -0.25], lens_mm = 18.0 },
 ]
@@ -5030,7 +5030,7 @@ name = "Station and airlock"
 frame = "station"
 state = "Dressed: light rings, way marks, suit racks"
 cameras = [
-  { id = "wide", name = "Wide", at = [3.75, 160.0, 0.9], look = [0.6, 330.0, 0.5], lens_mm = 15.0 },
+  { id = "wide", name = "Wide", at = [3.85, 195.0, 0.3], look = [0.4, 195.0, 0.2], lens_mm = 12.0 },
   { id = "table", name = "Across the suit rack", at = [2.9, 285.0, 0.95], look = [1.7, 105.0, 1.3], lens_mm = 18.0 },
   { id = "along", name = "Toward the ship", at = [3.8, 195.0, 0.1], look = [-3.0, 195.0, 0.0], lens_mm = 16.0 },
 ]
