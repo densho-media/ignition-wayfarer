@@ -907,8 +907,7 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
     part (6-7 ms SW), to be indexed if a real phone shows the hitch; real-phone switch times and long-session memory are PENDING (HW).
   - Flight and helm (WF-9, #93; lab/studies/flight-state REPORT section 9): the crew perspectives do not feel thrust (the walk and
     EVA keep their gravity while the drive burns; EVA is held instead); E-guidance thrusts until arrival, so guided flights hold EVA
-    to the Mars orbit; away from the helm the flight runs at 1x; the training flight's solar scene has only Earth, Mars and Jupiter on
-    Kepler orbits, and its ship mass is the #88 study's; the epoch, parking orbit, transfer and guidance law are CANDIDATE/PROTOTYPE;
+    to the Mars orbit; away from the helm the flight runs at 1x; the #88 scenario stays only as the reference of check `flight`; the epoch, parking orbit, transfer and guidance law are CANDIDATE/PROTOTYPE;
     the voyage (#202) leaves out the pull of moons other than the Moon, oblateness, plume heating and any released Yard orbit; real-phone sustained frame rate and heat at the helm are PENDING (HW).
   - Navigator glyphs ▶ ◆ ○ render as boxes on Web: ship a font with them or use drawn markers (Godot presentation only).
   - Build time: the site walk (5-8 min under software WebGL) is the longest step.

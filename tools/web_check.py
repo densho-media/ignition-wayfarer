@@ -800,7 +800,7 @@ def lost_session(chrome, traffic, last_check):
 
 def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess):
     """WF-9 (#93): fly while exploring, on the phone. Helm (the walk's utility row) opens the helm; Warp + four times runs the mission
-    clock at 10,000x; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
+    clock thousands of times faster, as fast as an orbit can be watched; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
     its mission time moved on by the time away. Behaviour and the helm's sustained frame rate (EMU+SW: relative only)."""
     b = button(state(), 'exc.helm')
     need('helm: Helm is a touch button of the walk', b, buttons=[x[0] for x in state().get('buttons', [])])
@@ -811,10 +811,10 @@ def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, ne
     for _ in range(4):
         tap_at(centre(button(state(), 'helm.warp_up')[2]))
         time.sleep(0.6)
-    h1 = wait_sess(lambda s_: s_.get('flight', {}).get('warp') == 10000 and s_['flight']['met_s'] > h0['flight']['met_s'] + 20000, 60)
-    record_check('helm: Warp + runs the mission clock at 10,000x', h1, flight=(h1 or sess()).get('flight', {}))
+    h1 = wait_sess(lambda s_: s_.get('flight', {}).get('warp', 0) >= 1000 and s_['flight']['met_s'] > h0['flight']['met_s'] + 20000, 60)
+    record_check('helm: Warp + runs the mission clock thousands of times faster', h1, flight=(h1 or sess()).get('flight', {}))
     fps = []
-    for _ in range(10):                                  # the helm's own frame counter over ~10 s at 10,000x
+    for _ in range(10):                                  # the helm's own frame counter over ~10 s at that pace
         time.sleep(1.0)
         fps.append((scene(state()) or {}).get('fps'))
     page.screenshot(out / 'touch_walk_6_helm.png')

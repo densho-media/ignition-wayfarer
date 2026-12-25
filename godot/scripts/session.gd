@@ -40,7 +40,7 @@ var inspection := {}                    # WF-7 (#91): the inspection task's targ
 ## WF-9 (#93): the ship's flight (WfFlightModel): one heliocentric state on its own mission clock, advanced here every tick in every
 ## perspective (the helm sets throttle, course and time warp; walking away leaves it flying at 1x). clock_s stays the crew's own time
 ## aboard (1x: the rings and the walk run on it); the flight's mission time runs at the helm's warp while someone is at the helm.
-## #202: the ship starts at the Luna Yard and flies anywhere (WfVoyage); the Mars training flight stays its own choice.
+## #202: the ship starts at the Luna Yard and flies anywhere (WfVoyage); the earlier Earth to Mars flight serves the check `flight` only.
 var flight: WfFlightModel = null
 var flight_held := false                # the helm looks ahead: the mission clock waits, the ship stays where it is
 
@@ -58,7 +58,7 @@ var _since_publish := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	fly("training" if WfWebPage.start_variant() == "training" or "--training" in OS.get_cmdline_user_args() else "voyage")
+	fly("training" if "--training" in OS.get_cmdline_user_args() else "voyage")
 	_restore()
 
 func _physics_process(dt: float) -> void:
@@ -70,7 +70,7 @@ func _physics_process(dt: float) -> void:
 	if flight != null and not flight_held and not flight_waits:
 		flight.tick(dt)
 
-## Begins a new flight: "voyage" (moored at the Luna Yard) or "training" (the Mars training flight from the Earth parking orbit).
+## Begins a new flight: "voyage" (moored at the Luna Yard) or "training" (the flight check's path from the Earth parking orbit to Mars).
 func fly(kind: String) -> void:
 	flight = WfFlightModel.new().setup(WfFlightModel.load_scenario()) if kind == "training" else WfVoyage.new().setup(WfVoyage.load_voyage())
 	flight_held = false
@@ -352,13 +352,9 @@ func _restore() -> void:
 			_restore_flight(d["flight"], str(d.get("flight_kind", "training")))
 		restored = true
 
-## The stored flight goes on, unless the page was opened for the training flight and another one is stored.
+## The stored flight goes on. A visit from before there was one flight only may hold the other kind: then a new voyage begins.
 func _restore_flight(stored: Dictionary, kind: String) -> void:
-	if kind != flight_kind():
-		if WfWebPage.start_variant() == "training":
-			return
-		fly(kind)
-	if not flight.restore(stored):
+	if kind == flight_kind() and not flight.restore(stored):
 		fly(kind)
 
 ## WF-9: the flight as the page and the checks read it (window.wayfarerSession.flight).
