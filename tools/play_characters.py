@@ -20,8 +20,10 @@ import tomllib
 import character_loop
 import external
 import pipeline
+import suit_surface
 
-EVA_FILES = ('eva_instructor.glb', 'eva_drone.glb', 'eva_drone_far.glb', 'eva_characters.json')
+SUIT_FILE = 'eva_instructor.glb'
+EVA_FILES = (SUIT_FILE, 'eva_drone.glb', 'eva_drone_far.glb', 'eva_characters.json')
 COUCH_FILE = 'crew_couch.glb'
 YARD_WORKER_FILE = 'yard_worker.glb'
 WEB_PAGE_FILES = (COUCH_FILE, YARD_WORKER_FILE)
@@ -62,6 +64,7 @@ def run(root, out):
             return dict(result='FAIL', step=name, log=str(log.relative_to(root)), tail=pipeline.failure_tail(log))
     for name in (*EVA_FILES, *WEB_PAGE_FILES):
         shutil.copy2(eva / name, out / name)
+    suit_surface.convert(eva / SUIT_FILE, out / SUIT_FILE)
     files = {p.name: p.stat().st_size for p in sorted(out.iterdir())}
     return dict(result='PASS', run_dir=chars['run_dir'], player=player, out=str(out), files=files, mb=round(sum(files.values()) / 1e6, 1),
                 seconds=dict(chars['seconds'], **seconds, total=round(time.monotonic() - t0, 1)))

@@ -1,7 +1,7 @@
 {
   "name": "wayfarer-meshopt",
   "private": true,
-  "description": "Build tool: re-encodes the viewer's Draco GLB with meshopt for the Explore first look (tools/explore_preview.py).",
+  "description": "Build tool: writes Ship 3D's model file (ship3d.mjs) and re-encodes it with meshopt for the Explore first look (encode.mjs, tools/explore_preview.py).",
   "type": "module",
   "dependencies": {
     "@gltf-transform/core": "4.2.1",

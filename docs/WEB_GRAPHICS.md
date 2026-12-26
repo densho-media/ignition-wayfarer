@@ -227,6 +227,50 @@ Godot already shares meshes (RT-005), but each placement is still its own instan
 Budgets apply when textures arrive (none in the ship exports today): power-of-two sizes, mipmaps, a stated per-experience texture
 memory budget, desktop S3TC/BPTC and, for phones, ETC2/ASTC or a KTX2/Basis path in three.js; shared trim sheets over unique maps.
 
+### 6.4 Adding hardware detail: the recipe
+
+Detail is drawn at export and never changes the ship model, a baseline, a node or an ID. Pick the way by where a visitor meets the part.
+
+| | A part looked at closely in Ship 3D | Many small fittings on a wall of the game | A figure or tool with its own textures |
+| --- | --- | --- | --- |
+| Example | the aft Brow's bolts, rims and letters (#349) | ring A's corridor plates (#350) | the spacewalk suit (#348) |
+| Shapes come from | `src/wayfarer/export/ship3d_surface.py`, from the production elements that are there | `src/wayfarer/corridor_fittings.py`, a pure module: kinds, plates, and `RULES` with a reason for every place | the exported figure |
+| Prepared by | `tools/meshopt/ship3d.mjs`: replaces the surface inside its existing nodes, one Draco grid per mesh (16-bit positions, 9-bit normals) | one JSON file; three detail levels per shared plate, state in one small texture | `tools/suit_surface.py`: drops unused colours, crops the sheets, compresses them (UASTC) |
+| Refused when | a node is lost, a shared point comes apart, or the position error passes its limit | a plate lies on a door, sign, rib, lookout or another plate, or stands further out than the handrail | the figure uses something the converter doesn't know |
+| Without it | the plain export, same nodes | the wall as it was | a browser without compressed textures unpacks them itself (`godot/scripts/eva/suit_surface.gd`) |
+
+1. State the function, the place and the reason. Without all three it is filler. Mark it PROTOTYPE, L4_VISUAL_CANDIDATE.
+2. Write the generator in pure Python where possible. Same input, same bytes: run it twice and compare.
+3. Share one mesh per kind. No scene node and no material per small fitting: Godot Compatibility holds 4,096 objects with their own shader value.
+4. Let the generator check the walking width, the hand's room at the rail and overlaps, and stop with an error.
+5. Give Ship 3D detail only to Ship 3D. The game has its own limit, 90 MB for every file, uncompressed.
+6. Do not merge ship parts across places. A joined mesh is drawn whole as soon as one of its places is in view (#310).
+7. Stage a new file for the browser only when the game has its reader, and only in one form (`tools/web_play.py`).
+8. Compare IDs, sizes and pictures before and after, then draw the lists of visible parts again (6.5) if the ship in the game changed.
+
+`tools/shared_json.py` (#352) writes the ship manifest, the rig and the spacewalk data with each distinct value stored once. The JSON stays
+the source; a compact file that does not unpack to exactly its JSON stops the build. The browser gets the compact form once the game has
+`godot/scripts/shared_json.gd`, and the JSON until then.
+
+### 6.5 Lists of visible parts
+
+`tools/visibility.py` (#351) draws the real walk scene with every part in its own colour and keeps, for each place in the rings and for the
+helm's outside view, the parts that can be seen from there. `godot/scripts/visibility/seen_parts.gd` reads them. No list, or a doubt, means that
+everything is drawn. The trunk, the airlock, the helm room and the spacewalk have none.
+
+- **Kept file:** `data/visibility/wf_seen_parts.json`. Drawing it takes about four hours on four cores, so the build only checks it.
+- **Check:** the build starts the walk scene and compares the ship's meshes, every part's place, cuts and visibility, and where doors and rings
+  move, with what the lists were drawn from. **A difference stops the build.** Changing a script without moving a part does not.
+- **When it stops:** draw the lists again, or delete the file, which is always safe: the game then draws every part.
+- **Again:** always last, on the commit that holds every other change of the ship or the walk.
+
+```
+python3 tools/visibility.py bake --project runs/<web run>/play/godot --out <folder> --rounds 3 --settled 0 --test-eyes 8 --test-outside 400
+python3 tools/visibility.py bake --project <same> --out <folder> --resume --rounds 5 --settled 2
+python3 tools/visibility.py test --project <same> --out <folder> --leave-out --seed 9000      # again with new seeds until nothing larger than specks is lost
+cp <folder>/wf_seen_parts.json data/visibility/ && python3 tools/visibility.py check --project <same>
+```
+
 ## 7. Browser performance strategies
 
 Candidates, in the order the evidence suggests; each becomes a TODO task with its own baseline.
@@ -245,7 +289,7 @@ Candidates, in the order the evidence suggests; each becomes a TODO task with it
 4. **Draw calls.** Done in the viewer (#193, §6.2); MultiMesh or merged static detail in
    Godot where nodes are not individually picked or animated.
 5. **Lights and shadows in Godot.** Respect 8 lights per mesh; prefer baked light for static interiors; few shadowed lights.
-6. **Download.** The viewer is at 11.76 MB of its 12 MB budget (WSI-1.1, 2026-12-04: 12.89 MB before a lossless glTF JSON slimming, a packed
+6. **Download.** The viewer is at 10.22 MB of its 12 MB budget since #316 (one Draco grid per mesh, 6.4). It was 11.76 MB (WSI-1.1, 2026-12-04: 12.89 MB before a lossless glTF JSON slimming, a packed
    `nodes.json` and 9-bit Draco normals, `references/evidence/gfx_viewer_wsi11.json`). Meshopt, Draco position quantization and selective
    loading of inspection detail come before any budget increase (budgets are never raised silently). The 39.5 MB engine wasm is 63 % of
    the play download; a custom engine build stays out of scope unless measurements show download is the visitor problem.
@@ -347,8 +391,8 @@ class taken from its valid steps only (`NONE` when there are none).
 ## 12. Known bottlenecks and open evidence
 
 - **No real-hardware frame time** for any experience (TODO P05, P4 S11, FSH, WEB-003/004). Every bottleneck below is a hypothesis.
-- **First look:** 578 draw calls at the whole-ship view since #146 (5,731 before); the CPU gain and the 65 MB of GPU buffers are unmeasured on hardware (#145). 0.45 % wire headroom under 5 MB, so any growth needs margin first (#126).
-- **Viewer:** 229 draw submissions for the whole ship since #193 (6,419 before), 77 MB of GPU buffers (56 before), unmeasured on hardware; a running engine in a ghost or hologram style still draws part by part; log depth on every fragment; DPR up to 2; download at 97.5 % of budget.
+- **First look:** 578 draw calls at the whole-ship view since #146 (5,731 before); the CPU gain and the 65 MB of GPU buffers are unmeasured on hardware (#145). 4.10 of 5 MB on the wire since #316 (#349).
+- **Viewer:** 229 draw submissions for the whole ship since #193 (6,419 before), 77 MB of GPU buffers (56 before), unmeasured on hardware; a running engine in a ghost or hologram style still draws part by part; log depth on every fragment; DPR up to 2; download 10.22 MB of 12 MB (85 %) since #316, which also draws the aft Brow's bolts, rims and letters.
 - **Godot:** lights beyond 8 per mesh are dropped; LDR buffer; no baked light or probes yet; single-threaded physics plus rendering;
   `profile_views.gd` covers the walk only; no frame-time readout in the web build.
 - **Delivery:** engine wasm 39.5 MB (10 MB gzip); since #122 a core pack (6.1 MB) and the ship (24.4 MB), walk (3.9 MB) and suit-and-drone
