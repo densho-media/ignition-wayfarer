@@ -151,7 +151,7 @@ func _scan_on(dt: float) -> void:
 ## The ship scene of the package, loaded on first use and kept for the session (the other perspective reuses it).
 func ship_scene() -> PackedScene:
 	if _ship != null:
-		_note({"what": "ship", "ms": 0, "reused": true})
+		ship_reused()
 		return _ship
 	if not ResourceLoader.exists(SHIP):
 		return null
@@ -179,6 +179,9 @@ func manifest() -> Dictionary:
 			str(lin[0]).trim_prefix("Assembly_") if not lin.is_empty() else ""]
 	_note({"what": "manifest", "ms": roundi((Time.get_ticks_usec() - t0) / 1000.0), "reused": false})
 	return _manifest
+
+func ship_reused() -> void:
+	_note({"what": "ship", "ms": 0, "reused": true})
 
 func _note(rec: Dictionary) -> void:
 	loads.append(rec)

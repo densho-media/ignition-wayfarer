@@ -66,6 +66,7 @@ func change(from: String, to: String, path: String) -> void:
 	tree.current_scene = scene
 	if not fresh:
 		_give_back_the_signals_of(scene)
+		WfSession.ship_reused()
 		scene.resume()
 	_place_for_the_first_picture(scene)
 	log.append({"to": to, "fresh": fresh, "park_ms": snappedf((opened - began) / 1000.0, 0.1), "open_ms": snappedf((Time.get_ticks_usec() - opened) / 1000.0, 0.1)})
