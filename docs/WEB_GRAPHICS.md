@@ -408,6 +408,9 @@ class taken from its valid steps only (`NONE` when there are none).
   1.7 to 1.9 s (2.7 to 3.9) with no new shader. The first frame of a new view still compiles about 27 programs at once, because Godot starts
   them when the scene's materials are first drawn, not when parts are drawn one after another. Views that stay open cost about 30 MB of game memory
   and up to 50 MB of graphics memory; whether a phone has room for them is #144.
+- **First start (SW, emulated phone, #320, `references/evidence/gfx_acceptance_320.json`):** fewer bytes than the program's pinned start (29.6 instead of 42.2 MB on
+  the wire), but the first touch in the walk comes later (9.3 instead of 6.7 s without a slow link), because the looks accepted since need 89 shader programs instead
+  of 50. Solids made in scripts take their paint from `WfShipPaint`: one-sided paint beside the ship's two-sided parts makes Godot build a second set of programs.
 - **Coverage:** Firefox, Safari, Android and iOS untested.
 
 ## 13. Roadmap and acceptance

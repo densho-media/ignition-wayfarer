@@ -356,8 +356,5 @@ static func _box(size: Vector3, color: Color) -> MeshInstance3D:
 	var shape := BoxMesh.new()
 	shape.size = size
 	box.mesh = shape
-	var paint := StandardMaterial3D.new()
-	paint.albedo_color = color
-	paint.roughness = 0.6
-	box.material_override = paint
+	box.material_override = WfShipPaint.matt(color, 0.6)
 	return box

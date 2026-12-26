@@ -103,15 +103,7 @@ static func _rod(sides: int) -> CylinderMesh:
 	return rod
 
 static func _paint(color: Color, glow: float) -> StandardMaterial3D:
-	var paint := StandardMaterial3D.new()
-	paint.albedo_color = color
-	paint.metallic = 0.3
-	paint.roughness = 0.6
-	if glow > 0.0:
-		paint.emission_enabled = true
-		paint.emission = color
-		paint.emission_energy_multiplier = glow
-	return paint
+	return WfShipPaint.glowing(color, glow, 0.6, 0.3) if glow > 0.0 else WfShipPaint.matt(color, 0.6, 0.3)
 
 func _many(mesh: Mesh, places: Array[Transform3D], paint: Material) -> void:
 	var many := MultiMesh.new()

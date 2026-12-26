@@ -1,0 +1,702 @@
+{
+ "issue": 320,
+ "program": 260,
+ "evidence_class": "EMU+SW",
+ "machine": "cloud container, 4 cores, Chromium with SwiftShader, 844x390 emulated phone at pixel ratio 2, graphics Low; relative only, no phone and no graphics chip measured",
+ "builds": {
+  "pinned": "550b8e075bdd62a9616800adb11b1f8d51fa2d87",
+  "matched": "e3e8487 (same features, before the program's pieces)",
+  "today": "dbc79f3 (main, live)",
+  "shared_paint": "dbc79f3 with this change"
+ },
+ "format": "three numbers: median, lowest, highest; two numbers: rounds 2 to 4, last three rounds",
+ "files_mb": {
+  "pinned": {
+   "all": 88.73,
+   "without_engine": 48.93
+  },
+  "matched": {
+   "all": 69.5
+  },
+  "today": {
+   "all": 66.36,
+   "without_engine": 26.55
+  },
+  "stated_start": 89.23
+ },
+ "far_link_150ms_60mbit": {
+  "interior": {
+   "pinned": {
+    "cold_ready": [10067, 9876, 10215],
+    "cold_first_picture": [11452, 11144, 11562],
+    "cold_touch": [13396, 13018, 13503],
+    "cold_wire_mb": [42.2, 42.2, 42.2],
+    "warm_ready": [2329, 2314, 2341],
+    "warm_first_picture": [2910, 2861, 2917],
+    "warm_touch": [4749, 4656, 4820],
+    "warm_wire_mb": [0, 0, 0],
+    "runs": 3
+   },
+   "matched": {
+    "cold_ready": [8086, 8052, 8147],
+    "cold_first_picture": [11058, 10835, 11224],
+    "cold_touch": [13729, 13686, 13850],
+    "cold_wire_mb": [29.3, 29.3, 29.3],
+    "warm_ready": [2807, 2731, 2925],
+    "warm_first_picture": [4494, 4326, 4804],
+    "warm_touch": [8115, 7667, 8644],
+    "warm_wire_mb": [0, 0, 0],
+    "runs": 3
+   },
+   "today": {
+    "cold_ready": [8269, 8150, 8338],
+    "cold_first_picture": [11475, 11214, 11475],
+    "cold_touch": [13944, 13684, 13961],
+    "cold_wire_mb": [29.6, 29.6, 29.6],
+    "warm_ready": [2889, 2853, 3157],
+    "warm_first_picture": [4310, 4222, 4689],
+    "warm_touch": [7528, 7395, 7814],
+    "warm_wire_mb": [0, 0, 0],
+    "runs": 3
+   }
+  },
+  "helm": {
+   "pinned": {
+    "cold_ready": [9419, 9348, 9777],
+    "cold_first_picture": [11153, 11011, 11529],
+    "cold_touch": [12902, 12744, 13544],
+    "cold_wire_mb": [37.0, 37.0, 37.0],
+    "warm_ready": [2379, 2061, 2389],
+    "warm_first_picture": [3018, 2767, 3069],
+    "warm_touch": [4722, 4482, 4986],
+    "warm_wire_mb": [0, 0, 0],
+    "runs": 3
+   },
+   "matched": {
+    "cold_ready": [7779, 7622, 7883],
+    "cold_first_picture": [11339, 11173, 11431],
+    "cold_touch": [14697, 14305, 15145],
+    "cold_wire_mb": [26.5, 26.5, 26.5],
+    "warm_ready": [2619, 2472, 2702],
+    "warm_first_picture": [3724, 3534, 3944],
+    "warm_touch": [7290, 6559, 7476],
+    "warm_wire_mb": [0, 0, 0],
+    "runs": 3
+   },
+   "today": {
+    "cold_ready": [7790, 7606, 7921],
+    "cold_first_picture": [11238, 11208, 11604],
+    "cold_touch": [14159, 14135, 14777],
+    "cold_wire_mb": [26.7, 26.7, 26.7],
+    "warm_ready": [2610, 2517, 2875],
+    "warm_first_picture": [3797, 3655, 4166],
+    "warm_touch": [7102, 6828, 7642],
+    "warm_wire_mb": [0, 0, 0],
+    "runs": 3
+   }
+  }
+ },
+ "visits_3_rounds_alternating": {
+  "0 first touch ms": {
+   "pinned": [6663, 6378, 6826],
+   "matched": [9756, 8916, 10191],
+   "today": [9305, 8986, 10291],
+   "today_views_kept": [9423, 9161, 9999],
+   "pinned_at_airlock": [6373, 6285, 6380],
+   "today_at_airlock": [9854, 9611, 9855]
+  },
+  "0 interior draws": {
+   "pinned": [1468, 1123, 1470],
+   "matched": [1414, 1352, 1440],
+   "today": [693, 661, 709],
+   "today_views_kept": [693, 674, 707],
+   "pinned_at_airlock": [1255, 1255, 1255],
+   "today_at_airlock": [1305, 1263, 1305]
+  },
+  "0 interior game MB": {
+   "pinned": [225.7, 225.7, 225.7],
+   "matched": [239.4, 239.4, 239.4],
+   "today": [233.7, 233.7, 233.7],
+   "today_views_kept": [233.7, 233.7, 233.7],
+   "pinned_at_airlock": [223.8, 223.8, 223.8],
+   "today_at_airlock": [233.2, 233.2, 233.2]
+  },
+  "0 interior graphics MB": {
+   "pinned": [154.3, 154.3, 154.3],
+   "matched": [155.4, 155.4, 155.4],
+   "today": [155.4, 155.4, 155.4],
+   "today_views_kept": [155.4, 155.4, 155.4],
+   "pinned_at_airlock": [153.7, 153.7, 153.7],
+   "today_at_airlock": [157.5, 157.5, 157.5]
+  },
+  "0 interior page_buffers MB": {
+   "pinned": [14.8, 14.8, 14.8],
+   "matched": [36.6, 36.6, 36.6],
+   "today": [35, 35, 35],
+   "today_views_kept": [35, 35, 35],
+   "pinned_at_airlock": [14.8, 14.8, 14.8],
+   "today_at_airlock": [35, 35, 35]
+  },
+  "0 interior rest gap ms": {
+   "pinned": [292.9, 282, 300.2],
+   "matched": [283, 275.7, 299.6],
+   "today": [245.3, 242.4, 255.7],
+   "today_views_kept": [249.8, 248.1, 272.8],
+   "pinned_at_airlock": [257.2, 256.5, 268.1],
+   "today_at_airlock": [226.8, 224.5, 228.4]
+  },
+  "0 programs": {
+   "pinned": [50, 50, 50],
+   "matched": [89, 89, 89],
+   "today": [89, 89, 89],
+   "today_views_kept": [89, 89, 89],
+   "pinned_at_airlock": [50, 50, 50],
+   "today_at_airlock": [100, 100, 100]
+  },
+  "1 exterior draws": {
+   "pinned": [3808, 3808, 3808],
+   "matched": [3505, 3481, 3505],
+   "today": [3465, 3455, 3465],
+   "today_views_kept": [3481, 3465, 3505],
+   "today_at_airlock": [849, 849, 849]
+  },
+  "1 exterior game MB": {
+   "pinned": [214.7, 214.7, 214.7],
+   "matched": [227.9, 227.9, 227.9],
+   "today": [221.3, 221.3, 221.3],
+   "today_views_kept": [254, 254, 254],
+   "today_at_airlock": [222.4, 222.4, 222.4]
+  },
+  "1 exterior graphics MB": {
+   "pinned": [190.3, 190.3, 190.3],
+   "matched": [190.3, 190.3, 190.3],
+   "today": [172.8, 172.8, 172.8],
+   "today_views_kept": [222.6, 222.6, 222.6],
+   "today_at_airlock": [146.6, 146.6, 146.6]
+  },
+  "1 exterior handled": {
+   "pinned": [9332, 9304, 9398],
+   "matched": [9541, 8737, 9639],
+   "today": [3578, 3542, 3726],
+   "today_views_kept": [3930, 3916, 4700],
+   "today_at_airlock": [3352, 3286, 3363]
+  },
+  "1 exterior longest_gap": {
+   "pinned": [4996.5, 4984.5, 4996.8],
+   "matched": [5051.6, 4713.6, 5222.5],
+   "today": [2414.7, 2383.6, 2482.8],
+   "today_views_kept": [2487.3, 2460.5, 3120.5],
+   "today_at_airlock": [2630, 2582.1, 2642.8]
+  },
+  "1 exterior page_buffers MB": {
+   "pinned": [25.4, 25.4, 25.4],
+   "matched": [41.1, 41.1, 41.1],
+   "today": [35, 35, 35],
+   "today_views_kept": [35, 35, 35],
+   "today_at_airlock": [35, 35, 35]
+  },
+  "1 exterior programs": {
+   "pinned": [54, 54, 54],
+   "matched": [55, 55, 55],
+   "today": [42, 42, 42],
+   "today_views_kept": [30, 30, 30],
+   "today_at_airlock": [33, 33, 33]
+  },
+  "1 exterior rest gap ms": {
+   "pinned": [516.8, 507.3, 518.5],
+   "matched": [519.1, 475.8, 533.4],
+   "today": [488.8, 484, 509.8],
+   "today_views_kept": [490.5, 486.1, 593.5],
+   "today_at_airlock": [246.9, 245.5, 247.9]
+  },
+  "2 interior draws": {
+   "pinned": [1397, 1080, 1416],
+   "matched": [1379, 1109, 1466],
+   "today": [700, 632, 712],
+   "today_views_kept": [650, 600, 707],
+   "today_at_airlock": [2068, 1056, 2140]
+  },
+  "2 interior game MB": {
+   "pinned": [227.9, 227.8, 227.9],
+   "matched": [241.5, 241.5, 241.5],
+   "today": [235.8, 235.8, 235.8],
+   "today_views_kept": [254.8, 254.7, 254.8],
+   "today_at_airlock": [234.9, 234.8, 234.9]
+  },
+  "2 interior graphics MB": {
+   "pinned": [188.9, 188.9, 188.9],
+   "matched": [190, 190, 190],
+   "today": [156.7, 156.7, 156.7],
+   "today_views_kept": [189.1, 189.1, 189.1],
+   "today_at_airlock": [163.9, 163.9, 163.9]
+  },
+  "2 interior handled": {
+   "pinned": [3799, 3558, 3849],
+   "matched": [3477, 3277, 3951],
+   "today": [3368, 2936, 3421],
+   "today_views_kept": [2093, 1653, 2432],
+   "today_at_airlock": [1991, 1974, 1996]
+  },
+  "2 interior longest_gap": {
+   "pinned": [1203, 1085.2, 1215.7],
+   "matched": [1316.1, 1170.4, 1445.8],
+   "today": [952.2, 935.7, 955.9],
+   "today_views_kept": [506.9, 488.9, 676.2],
+   "today_at_airlock": [1318.6, 1313, 1336.1]
+  },
+  "2 interior page_buffers MB": {
+   "pinned": [25.4, 25.4, 25.4],
+   "matched": [41.1, 41.1, 41.1],
+   "today": [35, 35, 35],
+   "today_views_kept": [35, 35, 35],
+   "today_at_airlock": [35, 35, 35]
+  },
+  "2 interior programs": {
+   "pinned": [42, 40, 42],
+   "matched": [29, 29, 31],
+   "today": [29, 24, 30],
+   "today_views_kept": [0, 0, 0],
+   "today_at_airlock": [7, 7, 7]
+  },
+  "2 interior rest gap ms": {
+   "pinned": [272.8, 271.7, 284.4],
+   "matched": [275.5, 270.5, 303.8],
+   "today": [240.8, 236.8, 243.5],
+   "today_views_kept": [258.5, 248.2, 261.2],
+   "today_at_airlock": [263.9, 229.2, 268.7]
+  },
+  "3 helm draws": {
+   "pinned": [12517, 12517, 12523],
+   "matched": [12521, 12521, 12527],
+   "today": [8699, 8699, 8699],
+   "today_views_kept": [8699, 8699, 8699]
+  },
+  "3 helm game MB": {
+   "pinned": [198.2, 198.1, 198.2],
+   "matched": [212.2, 212.2, 212.2],
+   "today": [208.9, 208.9, 208.9],
+   "today_views_kept": [260.3, 260.3, 260.3]
+  },
+  "3 helm graphics MB": {
+   "pinned": [151.2, 151.2, 151.2],
+   "matched": [152.1, 152.1, 152.1],
+   "today": [118.8, 118.8, 118.8],
+   "today_views_kept": [192.7, 192.7, 192.7]
+  },
+  "3 helm handled": {
+   "pinned": [2938, 2854, 3221],
+   "matched": [3685, 3305, 4010],
+   "today": [1978, 1913, 2133],
+   "today_views_kept": [1843, 1836, 1853]
+  },
+  "3 helm longest_gap": {
+   "pinned": [1263.4, 1243.9, 1350.1],
+   "matched": [2099.8, 1866.8, 2393.1],
+   "today": [1028.9, 1010.3, 1055.4],
+   "today_views_kept": [856.1, 837.9, 876.9]
+  },
+  "3 helm page_buffers MB": {
+   "pinned": [25.4, 25.4, 25.4],
+   "matched": [41.1, 41.1, 41.1],
+   "today": [35, 35, 35],
+   "today_views_kept": [35, 35, 35]
+  },
+  "3 helm programs": {
+   "pinned": [19, 19, 19],
+   "matched": [19, 19, 19],
+   "today": [14, 14, 14],
+   "today_views_kept": [6, 6, 6]
+  },
+  "3 helm rest gap ms": {
+   "pinned": [328.9, 323.8, 352.8],
+   "matched": [367.5, 333.3, 441.1],
+   "today": [292.5, 291.4, 300.5],
+   "today_views_kept": [295.5, 292.6, 301.1]
+  },
+  "4 interior draws": {
+   "pinned": [1267, 1266, 1267],
+   "matched": [1386, 1010, 1451],
+   "today": [712, 661, 721],
+   "today_views_kept": [702, 697, 953]
+  },
+  "4 interior game MB": {
+   "pinned": [230.4, 230.3, 230.5],
+   "matched": [244.9, 244.9, 245.1],
+   "today": [239.4, 239.4, 239.4],
+   "today_views_kept": [261, 261, 261]
+  },
+  "4 interior graphics MB": {
+   "pinned": [189.1, 189.1, 189.1],
+   "matched": [191.3, 191.3, 191.3],
+   "today": [158, 158, 158],
+   "today_views_kept": [192.6, 192.6, 192.6]
+  },
+  "4 interior handled": {
+   "pinned": [3067, 3000, 3396],
+   "matched": [2828, 2802, 2923],
+   "today": [2554, 2476, 2566],
+   "today_views_kept": [1173, 1131, 1179]
+  },
+  "4 interior longest_gap": {
+   "pinned": [1068, 1057.6, 1124],
+   "matched": [1084.4, 976.4, 1122.6],
+   "today": [1034.7, 875.3, 1328.5],
+   "today_views_kept": [316.7, 312.3, 330.8]
+  },
+  "4 interior page_buffers MB": {
+   "pinned": [25.4, 25.4, 25.4],
+   "matched": [41.1, 41.1, 41.1],
+   "today": [35, 35, 35],
+   "today_views_kept": [35, 35, 35]
+  },
+  "4 interior programs": {
+   "pinned": [36, 35, 37],
+   "matched": [25, 23, 25],
+   "today": [29, 25, 30],
+   "today_views_kept": [0, 0, 0]
+  },
+  "4 interior rest gap ms": {
+   "pinned": [277.5, 272.9, 288.1],
+   "matched": [292.2, 268.1, 307.2],
+   "today": [243.9, 231.6, 248.4],
+   "today_views_kept": [248.6, 244.2, 259]
+  },
+  "5 exterior draws": {
+   "pinned": [3808, 3808, 3820],
+   "matched": [3481, 3481, 3501],
+   "today": [3457, 3448, 3457],
+   "today_views_kept": [3416, 3416, 3416]
+  },
+  "5 exterior game MB": {
+   "pinned": [217.8, 217.7, 217.8],
+   "matched": [231.7, 231.7, 231.8],
+   "today": [225.6, 225.6, 225.7],
+   "today_views_kept": [260.7, 260.7, 260.7]
+  },
+  "5 exterior graphics MB": {
+   "pinned": [190.5, 190.5, 190.5],
+   "matched": [191.6, 191.6, 191.6],
+   "today": [174.4, 174.3, 174.4],
+   "today_views_kept": [226.4, 226.4, 226.4]
+  },
+  "5 exterior handled": {
+   "pinned": [4111, 3970, 4175],
+   "matched": [4479, 4116, 4634],
+   "today": [2497, 2180, 2518],
+   "today_views_kept": [1524, 1502, 1785]
+  },
+  "5 exterior longest_gap": {
+   "pinned": [2218.8, 2168.7, 2285.2],
+   "matched": [2470.9, 2384.4, 2479.4],
+   "today": [1369, 1361.3, 1388.1],
+   "today_views_kept": [558.7, 552.7, 563.2]
+  },
+  "5 exterior page_buffers MB": {
+   "pinned": [25.4, 25.4, 25.4],
+   "matched": [41.1, 41.1, 41.1],
+   "today": [35, 35, 35],
+   "today_views_kept": [35, 35, 35]
+  },
+  "5 exterior programs": {
+   "pinned": [33, 33, 33],
+   "matched": [34, 34, 34],
+   "today": [20, 20, 20],
+   "today_views_kept": [0, 0, 0]
+  },
+  "5 exterior rest gap ms": {
+   "pinned": [517.1, 506.4, 543.9],
+   "matched": [487.6, 475.6, 518.4],
+   "today": [496.2, 486.2, 497.3],
+   "today_views_kept": [485.7, 483.7, 489.9]
+  },
+  "6 interior draws": {
+   "pinned": [991, 987, 1053],
+   "matched": [1130, 1047, 1221],
+   "today": [956, 664, 979],
+   "today_views_kept": [990, 705, 1008]
+  },
+  "6 interior game MB": {
+   "pinned": [230.7, 230.7, 230.8],
+   "matched": [245.6, 245.6, 245.6],
+   "today": [240.1, 240, 240.1],
+   "today_views_kept": [261.7, 261.6, 261.7]
+  },
+  "6 interior graphics MB": {
+   "pinned": [189.1, 189.1, 189.1],
+   "matched": [202.3, 202.3, 202.3],
+   "today": [169.1, 169.1, 169.1],
+   "today_views_kept": [203.7, 203.7, 203.7]
+  },
+  "6 interior handled": {
+   "pinned": [4024, 3623, 4162],
+   "matched": [3047, 3006, 5079],
+   "today": [3141, 3037, 3192],
+   "today_views_kept": [1616, 1573, 1856]
+  },
+  "6 interior longest_gap": {
+   "pinned": [1106.6, 1072.3, 1117.3],
+   "matched": [1039.3, 1024, 1449.8],
+   "today": [1078, 1017.8, 1459.9],
+   "today_views_kept": [496.1, 482.1, 703.7]
+  },
+  "6 interior page_buffers MB": {
+   "pinned": [25.4, 25.4, 25.4],
+   "matched": [41.1, 41.1, 41.1],
+   "today": [35, 35, 35],
+   "today_views_kept": [35, 35, 35]
+  },
+  "6 interior programs": {
+   "pinned": [35, 35, 36],
+   "matched": [25, 24, 25],
+   "today": [24, 23, 25],
+   "today_views_kept": [0, 0, 0]
+  },
+  "6 interior rest gap ms": {
+   "pinned": [265.8, 265.6, 266],
+   "matched": [280.2, 262, 331.8],
+   "today": [244, 242.7, 256.3],
+   "today_views_kept": [248.6, 248, 252.9]
+  }
+ },
+ "hidden_tab_40s": {
+  "pinned exterior silent": {
+   "wakeups_per_s": 720.1,
+   "cpu_cores": 0.084
+  },
+  "pinned helm silent": {
+   "wakeups_per_s": 711.5,
+   "cpu_cores": 0.088
+  },
+  "pinned interior silent": {
+   "wakeups_per_s": 717.9,
+   "cpu_cores": 0.081
+  },
+  "today exterior silent": {
+   "wakeups_per_s": 11.2,
+   "cpu_cores": 0.003
+  },
+  "today exterior sound": {
+   "wakeups_per_s": 10.1,
+   "cpu_cores": 0.003
+  },
+  "today helm silent": {
+   "wakeups_per_s": 6.8,
+   "cpu_cores": 0.002
+  },
+  "today helm sound": {
+   "wakeups_per_s": 9.8,
+   "cpu_cores": 0.002
+  },
+  "today interior silent": {
+   "wakeups_per_s": 6.8,
+   "cpu_cores": 0.002
+  },
+  "today interior sound": {
+   "wakeups_per_s": 20.9,
+   "cpu_cores": 0.007
+  }
+ },
+ "after_hidden_tab_m": {
+  "interior": {
+   "moved_before": 2.514,
+   "drift_after_return": 0.007,
+   "moved_after": 1.157
+  },
+  "exterior": {
+   "moved_before": 0.027,
+   "drift_after_return": 0.011,
+   "moved_after": 0.047
+  }
+ },
+ "long_play": {
+  "today_landscape": {
+   "minutes": 24.7,
+   "legs": 41,
+   "errors": 0,
+   "refused": 0,
+   "missing_files": 0,
+   "interior": {
+    "gap_ms": [241.9, 324.3],
+    "first_input_ms": [3277, 2529],
+    "game_mb": [239.2, 246],
+    "graphics_mb": [161.5, 162],
+    "js_mb": [18.7, 19.5]
+   },
+   "exterior": {
+    "gap_ms": [525.2, 524.5],
+    "first_input_ms": [2527, 2660],
+    "game_mb": [226.5, 232.1],
+    "graphics_mb": [177.9, 178.4],
+    "js_mb": [18.6, 19.4]
+   },
+   "helm": {
+    "gap_ms": [335.3, 302.9],
+    "first_input_ms": [1845, 2153],
+    "game_mb": [210.2, 215.4],
+    "graphics_mb": [122.3, 122.8],
+    "js_mb": [17.9, 18.7]
+   }
+  },
+  "pinned_landscape": {
+   "minutes": 23.2,
+   "legs": 37,
+   "errors": 2,
+   "refused": 0,
+   "missing_files": 0,
+   "interior": {
+    "gap_ms": [291.3, 272.6],
+    "first_input_ms": [3219, 2629],
+    "game_mb": [230.3, 235.1],
+    "graphics_mb": [188.6, 189.1],
+    "js_mb": [22.8, 35.1]
+   },
+   "exterior": {
+    "gap_ms": [512.9, 509.8],
+    "first_input_ms": [5462, 4638],
+    "game_mb": [218.3, 222.5],
+    "graphics_mb": [190, 190.6],
+    "js_mb": [23.4, 29.6]
+   },
+   "helm": {
+    "gap_ms": [346.9, 347.3],
+    "first_input_ms": [2151, 2289],
+    "game_mb": [198.9, 202.9],
+    "graphics_mb": [150.7, 151.2],
+    "js_mb": [22.2, 30.7]
+   }
+  },
+  "today_portrait_reduced_motion_sound": {
+   "minutes": 23.4,
+   "legs": 37,
+   "errors": 0,
+   "refused": 0,
+   "missing_files": 0,
+   "interior": {
+    "gap_ms": [282.8, 255.6],
+    "first_input_ms": [2847, 2707],
+    "game_mb": [239.6, 244],
+    "graphics_mb": [157.3, 157.3],
+    "js_mb": [18.9, 19.4]
+   },
+   "exterior": {
+    "gap_ms": [605, 614.5],
+    "first_input_ms": [2496, 2534],
+    "game_mb": [226.3, 229.8],
+    "graphics_mb": [173.6, 173.6],
+    "js_mb": [18.7, 19.2]
+   },
+   "helm": {
+    "gap_ms": [306.5, 301.1],
+    "first_input_ms": [1797, 1945],
+    "game_mb": [210, 213.3],
+    "graphics_mb": [118, 118],
+    "js_mb": [18.2, 18.6]
+   }
+  }
+ },
+ "interruptions_today": {
+  "faults": ["offline_start", "slow_and_back", "engine_cut", "view_cut", "graphics_lost", "double_taps"],
+  "shapes": ["portrait", "landscape"],
+  "failed": 0
+ },
+ "guided_shift_today": {
+  "portrait": "pass",
+  "landscape_reduced_motion": "pass"
+ },
+ "direct_starts_today": {
+  "tried": 31,
+  "opened": 31
+ },
+ "shared_paint": {
+  "programs_at_helm_start": {
+   "today": 79,
+   "shared_paint": 71
+  },
+  "helm_start_far_link_4_pairs": {
+   "today": {
+    "cold_ready": [8047.0, 7775, 8330],
+    "cold_first_picture": [11664.5, 11387, 12162],
+    "cold_touch": [14638.0, 14421, 15877],
+    "cold_wire_mb": [26.7, 26.7, 26.7],
+    "warm_ready": [2611.0, 2516, 2844],
+    "warm_first_picture": [3765.5, 3643, 4159],
+    "warm_touch": [6946.5, 6799, 7687],
+    "warm_wire_mb": [0.0, 0, 0],
+    "runs": 4
+   },
+   "shared_paint": {
+    "cold_ready": [7873.0, 7643, 8034],
+    "cold_first_picture": [10894.0, 10369, 11106],
+    "cold_touch": [13932.5, 13393, 14571],
+    "cold_wire_mb": [26.7, 26.7, 26.7],
+    "warm_ready": [2577.0, 2529, 3127],
+    "warm_first_picture": [3731.0, 3603, 4442],
+    "warm_touch": [6865.0, 6657, 8020],
+    "warm_wire_mb": [0.0, 0, 0],
+    "runs": 4
+   }
+  },
+  "visit_3_pairs": {
+   "0 first touch ms": {
+    "today": [9953, 9083, 11489],
+    "shared_paint": [9488, 9039, 10563]
+   },
+   "0 interior rest gap ms": {
+    "today": [257.4, 236.9, 265.3],
+    "shared_paint": [241.2, 240.9, 246]
+   },
+   "0 programs": {
+    "today": [89, 89, 89],
+    "shared_paint": [89, 89, 89]
+   },
+   "1 exterior handled": {
+    "today": [3928, 3643, 4004],
+    "shared_paint": [3457, 3103, 3765]
+   },
+   "1 exterior longest_gap": {
+    "today": [2549.5, 2359.8, 2700],
+    "shared_paint": [2057.3, 1704.7, 2103.1]
+   },
+   "1 exterior programs": {
+    "today": [33, 33, 42],
+    "shared_paint": [31, 30, 31]
+   },
+   "1 exterior rest gap ms": {
+    "today": [492.8, 479, 525.1],
+    "shared_paint": [488.6, 485.6, 583]
+   },
+   "2 interior handled": {
+    "today": [3084, 2967, 4123],
+    "shared_paint": [3511, 2940, 3651]
+   },
+   "2 interior longest_gap": {
+    "today": [1178.9, 1057.7, 1221],
+    "shared_paint": [1276.4, 1206.8, 1279.9]
+   },
+   "2 interior programs": {
+    "today": [25, 24, 25],
+    "shared_paint": [24, 24, 25]
+   },
+   "2 interior rest gap ms": {
+    "today": [242.5, 226.5, 245.6],
+    "shared_paint": [235.9, 228.5, 276.9]
+   },
+   "3 helm handled": {
+    "today": [2180, 2140, 2534],
+    "shared_paint": [2426, 1924, 2512]
+   },
+   "3 helm longest_gap": {
+    "today": [1032.9, 1002, 1074.8],
+    "shared_paint": [1157.4, 1016.7, 1400.3]
+   },
+   "3 helm programs": {
+    "today": [14, 14, 19],
+    "shared_paint": [6, 6, 6]
+   },
+   "3 helm rest gap ms": {
+    "today": [299.5, 298.2, 342.3],
+    "shared_paint": [298.7, 296, 390.9]
+   }
+  }
+ }
+}
