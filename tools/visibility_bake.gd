@@ -349,7 +349,7 @@ static func _see_through(m: Material) -> bool:
 
 func _collect_parts() -> void:
 	var figure_kind: String = _game("excursion/set_view").FIGURE_KIND
-	var longest_faded_m: float = _game("excursion/nearby_fittings").LONGEST_M
+	var longest_faded_m: float = _game("excursion/nearby_fittings").LONGEST_FADED_M
 	var index := {}
 	var nodes: Array = walk.manifest["nodes"]
 	for i in nodes.size():
