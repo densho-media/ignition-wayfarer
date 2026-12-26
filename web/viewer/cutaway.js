@@ -5,21 +5,15 @@
 import * as THREE from 'three';
 import { createCaptions } from './captions.js';
 import { buildPerson } from './scale.js';
+import { ROOMS, boxOf, findRooms, walkInto } from './rooms.js';
 
-const PRESSURE_SHELL = 'sector_pressure';
-const SKIN_KINDS = new Set([PRESSURE_SHELL, 'ring_fill', 'ring_frame', 'circulation_corridor', 'sector_interior_overhead', 'crew_vestibule', 'crew_passage']);
-const ROOMS = [
-  { set: 'berths', sector: 'a1', part: /(^|\.)Bunk_1$/, text: 'Berths' },
-  { set: 'workshop', sector: 'a2', part: /(^|\.)Workbench$/, text: 'Workshop and medical' },
-  { set: 'garden', sector: 'a3', part: /(^|\.)Mess$/, text: 'Garden and mess' },
-];
+const SKIN_KINDS = new Set(['sector_pressure', 'ring_fill', 'ring_frame', 'circulation_corridor', 'sector_interior_overhead', 'crew_vestibule', 'crew_passage']);
 const ROOM_FILE = set => `../sets/wayfarer-${set}.glb`;
-const WALK_IN = sector => `../interior/#interior-room-${sector}`;
 const OPEN_GROUPS = ['Wall_Aft', 'Ceiling'];
 const SKIN_SHADE = 0.32;                 // the opened skins are drawn darker, so the rooms stand out
 const ROOM_DIRECTION = { stern: 0.62, up: 0.76, along: 0.14 };
 const VIEW_DIRECTION = [-0.86, 0.3, 0.42];
-const HEADROOM_M = 2.9, DOWN_ARROW_M = 1.1, IN_ROOM_M = 45, ARROW_Y_M = 1.9, LABEL_ROOM_M = 4, ROOM_VIEW_M = 4.4;
+const DOWN_ARROW_M = 1.1, IN_ROOM_M = 45, ARROW_Y_M = 1.9, LABEL_ROOM_M = 4, ROOM_VIEW_M = 4.4;
 
 async function loadRooms(loader) {
   return Promise.all(ROOMS.map(({ set }) => loader.loadAsync(ROOM_FILE(set)).then(gltf => gltf.scene, () => null)));
@@ -32,13 +26,8 @@ function downArrow() {
 }
 
 export async function createCutaway({ renderer, scene, loader, records, labels, holder, visit, changed }) {
-  const boxOf = r => r.meshes.reduce((b, mesh) => b.expandByObject(mesh), new THREE.Box3());
   const kindOf = r => labels[r.id]?.[1];
-  const shells = records.filter(r => kindOf(r) === PRESSURE_SHELL).map(r => ({ r, box: boxOf(r) }));
-  const middleOf = ({ box }) => (box.min.x + box.max.x) / 2;
-  const ringA = Math.min(...shells.map(middleOf));
-  const own = shells.filter(shell => middleOf(shell) - ringA < 3);
-  const ring = own.reduce((b, { box }) => b.union(box), new THREE.Box3());
+  const { ringA, ring, places } = findRooms({ records, labels });
   const plane = new THREE.Plane(new THREE.Vector3(1, 0, 0), -ringA);
   const inner = 0.6 * ring.max.y;
 
@@ -47,32 +36,28 @@ export async function createCutaway({ renderer, scene, loader, records, labels, 
   furnished.name = 'cutaway_rooms';
   furnished.visible = false;
   scene.add(furnished);
-  const rooms = ROOMS.map(({ sector, part, text }, i) => {
-    const key = records.find(r => part.test(labels[r.id]?.[0] || '') && Math.abs(boxOf(r).getCenter(new THREE.Vector3()).x - ringA) < 3);
-    if (!key) return null;
-    const frame = key.meshes[0].matrixWorld.clone();
+  const rooms = places.map(({ set, sector, text, frame, half, inside, intoRoom }) => {
+    const file = files[ROOMS.findIndex(room => room.set === set)];
     const at = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(frame);
     const along = v => new THREE.Vector3(...v).transformDirection(frame);
-    const half = own[0].r.meshes[0].geometry.boundingBox?.max ?? new THREE.Vector3(1.75, 2.98, 0);
-    const inside = new THREE.Box3(new THREE.Vector3(-half.x - 0.1, -half.y - 0.1, -0.9), new THREE.Vector3(half.x + 0.1, half.y + 0.1, HEADROOM_M + 0.4));
     const extent = new THREE.Box3().setFromCenterAndSize(at(0, 0, 0.9), new THREE.Vector3().setScalar(ROOM_VIEW_M));
-    if (files[i]) {
+    if (file) {
       const room = new THREE.Group();
-      files[i].children[0].rotation.set(0, 0, 0);
-      for (const name of OPEN_GROUPS) { const group = files[i].getObjectByName(name); if (group) group.visible = false; }
+      file.children[0].rotation.set(0, 0, 0);
+      for (const name of OPEN_GROUPS) { const group = file.getObjectByName(name); if (group) group.visible = false; }
       const person = new THREE.Group(), figure = buildPerson(), arrow = downArrow();
       figure.rotation.x = Math.PI / 2;
       person.add(figure);
       person.position.set(-half.x + 0.45, 0, 0);
       arrow.position.set(-half.x, ARROW_Y_M, 0);
-      room.add(files[i], person, arrow);
+      room.add(file, person, arrow);
       room.applyMatrix4(frame);
       furnished.add(room);
     }
     const { stern, up, along: side } = ROOM_DIRECTION;
-    return { sector, text, furnished: !!files[i], intoRoom: frame.clone().invert(), inside, extent,
+    return { sector, text, furnished: !!file, intoRoom, inside, extent,
              up: along([0, 0, 1]), direction: along([-stern, side, up]), edge: at(-half.x, 0, -0.7), beyond: at(-half.x, 0, -3), arrowTip: at(-half.x, ARROW_Y_M, 0.7) };
-  }).filter(Boolean);
+  });
   furnished.updateMatrixWorld(true);
 
   const inFurnishedRoom = centre => rooms.some(room => room.furnished && room.inside.containsPoint(centre.clone().applyMatrix4(room.intoRoom)));
@@ -104,7 +89,7 @@ export async function createCutaway({ renderer, scene, loader, records, labels, 
 
   const captions = createCaptions(holder, rooms.flatMap(({ sector, text, extent, direction, up, edge, beyond, arrowTip }) => [
     { text, at: edge, beyond, from_m: IN_ROOM_M, press: () => { visit(extent, direction.toArray(), up); changed(); } },
-    { text: `${text}: walk inside here`, at: edge, beyond, within_m: IN_ROOM_M, press: () => { location.href = WALK_IN(sector); } },
+    { text: `${text}: walk inside here`, at: edge, beyond, within_m: IN_ROOM_M, press: () => { location.href = walkInto(sector); } },
     { text: 'Down', at: arrowTip, within_m: IN_ROOM_M },
   ]));
   renderer.localClippingEnabled = true;

@@ -162,8 +162,8 @@ def problems(parts, source_map):
 
 
 def plain_names():
-    """Subsystem id -> the plain name and sentence the first look and Ship 3D show for its parts."""
-    return {p['id']: {'plain': p['name'], 'line': p['line']} for p in PARTS}
+    """Subsystem id -> the plain name, the sentence and the pages the first look and Ship 3D show for its parts."""
+    return {p['id']: {'plain': p['name'], 'line': p['line'], 'pages': [{'label': label, 'href': href} for label, href in p['actions']]} for p in PARTS}
 
 
 def node_runs(node_names, node_subsystem):

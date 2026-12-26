@@ -259,20 +259,23 @@ export function createVisit({ trace, onStage, onChange }) {
   }
 
   // Dragging or zooming the picture leaves the guided camera: the visitor turns round what stands in the middle of the picture.
+  function inThePicture() {
+    const sky = yard.group.getObjectByName('YARD_SKY'), visible = [];
+    sky.visible = false;
+    yard.group.traverseVisible(o => { if (o.isMesh) visible.push(o); });
+    sky.visible = true;
+    return visible;
+  }
   const ray = new THREE.Raycaster();
   function aim() {
     if (!view || looking) return;
-    const { camera, controls } = view, sky = yard.group.getObjectByName('YARD_SKY');
+    const { camera, controls } = view;
     camera.updateMatrixWorld();
     camera.getWorldDirection(ahead);
     ray.setFromCamera(new THREE.Vector2(), camera);
     ray.far = LOOK.farthest_m;
     ray.layers.enableAll();
-    sky.visible = false;
-    const visible = [];
-    yard.group.traverseVisible(o => { if (o.isMesh) visible.push(o); });
-    const [hit] = ray.intersectObjects(visible, false);
-    sky.visible = true;
+    const [hit] = ray.intersectObjects(inThePicture(), false);
     controls.target.copy(camera.position).addScaledVector(ahead, hit?.distance ?? LOOK.fallback_m);
   }
   function look() {
@@ -280,6 +283,12 @@ export function createVisit({ trace, onStage, onChange }) {
     looking = true;
     playing = false;
     present();
+  }
+
+  function backToRoute() {
+    looking = false;
+    seek(progress);
+    onChange();
   }
 
   function frame(seconds) {
@@ -323,10 +332,10 @@ export function createVisit({ trace, onStage, onChange }) {
     ['vprev', 'click', () => step(-1)], ['vnext', 'click', () => step(1)], ['vplay', 'click', () => play(!playing)],
     ['vscrub', 'input', e => { playing = false; go(+e.target.value / SCRUB_STEPS); }],
     ['vfollow', 'click', () => { following = !following; looking = false; seek(progress); onChange(); }],
-    ['vreset', 'click', reset], ['vback', 'click', () => { looking = false; seek(progress); onChange(); }],
+    ['vreset', 'click', reset], ['vback', 'click', backToRoute],
     ['vstops', 'click', e => { const b = e.target.closest('button'); if (b) { playing = false; go(entry([...$('vstops').querySelectorAll('button')].indexOf(b))); } }],
     ['vscan', 'click', e => { const { scan, repair: next } = e.target.closest('button')?.dataset ?? {}; if (scan) choose(scan); if (next) repair(next); }],
-    ['build-view', 'pointerdown', aim, true], ['build-view', 'wheel', () => { aim(); look(); }, true],
+    ['build-view', 'pointerdown', aim, true], ['build-view', 'keydown', aim, true], ['build-view', 'wheel', () => { aim(); look(); }, true],
   ];
   return {
     open(at = {}) {
@@ -340,7 +349,7 @@ export function createVisit({ trace, onStage, onChange }) {
       route.callEngineer();
     },
     close() { for (const [id, event, run, capture] of handlers) $(id).removeEventListener(event, run, { capture: !!capture }); close(); },
-    lend, frame, step, play, look,
+    lend, frame, step, play, look, backToRoute, inThePicture,
     refresh: () => seek(progress),
     to: id => { const i = stopAt(id); if (i >= 0) { playing = false; go(entry(i)); } },
     playing: () => playing, lively: () => playing || looking,
