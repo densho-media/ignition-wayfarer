@@ -134,6 +134,9 @@ DATA_FILES = 'generated/*.json, generated/characters/*.json, solar/*.json'
 COMPACT_DATA_FILES = f'generated/*{shared_json.SUFFIX}'
 COMPACT_READER = 'scripts/shared_json.gd'
 CORRIDOR_READER = 'scripts/excursion/corridor_fittings.gd'
+SHARED_SHIP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-shared-ship', '--tour']   # #352: six round trips on one ship
+KEPT_VIEWS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-kept-views', '--tour']   # #317: lists that do not fit, room for views
+SHARED_JSON_CHECK = ['--script', 'res://scripts/check_shared_json.gd']   # #352: the compact packages equal their JSON
 LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
@@ -306,6 +309,18 @@ def walk_result(log):
     data = json.loads(line.split(' ', 1)[1])
     return {'result': data.get('result'), 'fails': data.get('fails', []), 'notes': sorted(data.get('notes', {})),
             'physics_frames': data.get('physics_frames'), 'errors': Path(log).read_text(errors='replace').count('ERROR:')}
+
+
+def shared_ship_result(log):
+    return marked_result(log, 'WF_GODOT_SHARED_SHIP')
+
+
+def kept_views_result(log):
+    return marked_result(log, 'WF_GODOT_KEPT_VIEWS')
+
+
+def shared_json_result(log):
+    return marked_result(log, 'WF_GODOT_SHARED_JSON')
 
 
 def loco_result(log):
@@ -481,6 +496,11 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
     NativeCheck('crew_a', [], [*CREW_CHECK, '--ring=A'], crew_result, True),
     NativeCheck('crew_b', [], [*CREW_CHECK, '--ring=B'], crew_result, True),
+    NativeCheck('shared_ship', [], SHARED_SHIP_CHECK, shared_ship_result, False),
+    NativeCheck('kept_views', [], KEPT_VIEWS_CHECK, kept_views_result, False),
+    NativeCheck('kept_views_one_died', [], [*KEPT_VIEWS_CHECK, '--visits-died=1'], kept_views_result, False),
+    NativeCheck('kept_views_two_died', [], [*KEPT_VIEWS_CHECK, '--visits-died=2'], kept_views_result, False),
+    NativeCheck('shared_json', [], SHARED_JSON_CHECK, shared_json_result, False),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('assignments', [], ASSIGNMENTS_CHECK, assignments_result, True),

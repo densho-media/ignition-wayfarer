@@ -570,6 +570,22 @@ perspective): `walk` (`WfWalkPlace`), `habitat` (tour and engineer), `spacewalk`
 reads that record and never writes progress into it: `web/play/trainee-route.js` moves the visitor's own route (`wayfarer-trainee`) on from it, puts the
 button forward that goes on where they left, and shows the way back aboard on a simulation (the button `wos.place_link` in the ship line). Check:
 `scenes/excursion.tscn -- --check-journey --tour` (`check_journey.gd`), and `tests/verify_trainee_route_browser.cjs` for the pages.
+
+**Views that stay open (#317).** `WfKeptViews` (`scripts/kept_views.gd`) puts the view a visitor leaves aside instead of closing it, and all three
+views share one ship under `WfSession`. A view has `park()`, which gives the ship back as every view expects it (materials, visibility, render
+layers), and `resume()`; whatever `_ready` sets up for an arrival has to stand in `resume()` too. An assignment closes everything and opens a new
+ship. `WfMemoryLimit` decides what may stay: phones keep nothing extra until the phone session (#144), and a tab whose last visit ended without
+`pagehide` (`wayfarerVisitsDied` in the shell) keeps no spacewalk the first time and no other view from the second. While the visitor walks the
+game already takes over the spacewalk's file, `WfViewCarry` starts a view's first picture where the last one ended, and `WfBehindTheHatch` leaves
+out what the shut airlock hides and gets its shaders ready. A view that opens for the first time any other way shows the old picture under its own
+readings (`WfHeldPicture`) while it draws one part of each kind at a time.
+
+**Switches and the phone test (#317, #144).** `WfTrial` (`scripts/trial.gd`) lists the parts that can be turned off or on for a comparison:
+`--parts=none`, `--with-<part>`, `--without-<part>`, on the page as `?arg=--&arg=--without-kept-views`. On by themselves: `lists`, `kept-views`
+(computers), `carried-view`, `early-file`, `small-shadow`, `shut-hatch`, `held-picture`. Off: `kept-picture` (the helm draws the resting ship once),
+`sharp-walk` (at least one rendered pixel per CSS pixel indoors), `short-windows` (2 s quality windows), `dense-corridor` (the wall plates of #350:
+drawing only, no use or prompt). `play/<page>.html?phone-test` loads `phone-probe.js` and `phone-test.js`, plays the visit by itself with and without
+the parts, and ends with one text to copy or photograph; without the switch neither file is loaded.
 After a change of perspective the touch buttons answer once the new scene has drawn a few frames and half a second has passed
 (`wf_touch.gd arrive()`), so a second tap cannot press what then lies under the finger. A lost WebGL context shows the shell's own
 message with a way back to the kept place. The whole route on an emulated phone, with pictures, and the faults a visitor can meet:

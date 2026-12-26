@@ -44,13 +44,22 @@ func step(frame: Node3D, eye: Vector3, figure_points: Array, dt: float) -> void:
 		_alpha[mesh] = alpha
 		if alpha >= 1.0:
 			_alpha.erase(mesh)
-			for i in mesh.mesh.get_surface_count():
-				mesh.set_surface_override_material(i, mesh.get_meta("solid_materials")[i])
+			_wear_solid_materials(mesh)
 			continue
 		for i in mesh.mesh.get_surface_count():
 			var fading := mesh.get_surface_override_material(i) as BaseMaterial3D
 			if fading != null:
 				fading.albedo_color.a = alpha
+
+func show_all() -> void:
+	for mesh: MeshInstance3D in _alpha:
+		_wear_solid_materials(mesh)
+	_alpha.clear()
+	_hiding.clear()
+
+func _wear_solid_materials(mesh: MeshInstance3D) -> void:
+	for i in mesh.mesh.get_surface_count():
+		mesh.set_surface_override_material(i, mesh.get_meta("solid_materials")[i])
 
 func faded_count() -> int:
 	return _alpha.size()

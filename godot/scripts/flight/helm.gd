@@ -24,6 +24,7 @@ var layer: CanvasLayer = null
 var texts := Control.new()
 var marker: MeshInstance3D = null
 var engine_glow: WfEngineGlow = null
+var still_ship: WfStillShip = null
 var cam_i := 0
 var yaw := 2.4
 var pitch := -0.32
@@ -53,12 +54,10 @@ func _ready() -> void:
 		return
 	var ps := WfSession.ship_scene()
 	if ps != null:
-		ship = ps.instantiate()
-		add_child(ship)
+		ship = WfSession.views.ship_for(self, ps)
 		var man := WfSession.manifest()
 		if not man.is_empty():                  # the exterior look EVA Operations applies (production layer, fractal shield)
-			WfProductionLayer.apply(ship, man)
-			WfFractalShield.apply(ship, man.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
+			WfSession.views.dress(ship, man)
 		_hide_station(ship)
 	engine_glow = WfEngineGlow.new(WfEvaPkg.load_package().get("engines", {}))
 	add_child(engine_glow)
@@ -101,11 +100,12 @@ func _ready() -> void:
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
 	WfWebPage.scene("helm")
 	WfSession.enter("helm", ship, func(): return null)
-	say(voyage_helm.welcome() if WfFirstShift.under_way() and voyage_helm != null else WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
+	say(voyage_helm.welcome() if _on_the_first_shift() else WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
 		"The flight check's path from Earth orbit to Mars, flown by the flight study's earlier ship of %s t at departure." % WfFlightModel._num(roundf(float(model.sc["ship"]["m0_kg"]) / 1000.0)))
 	_process(0.0)
 	if WfAssignments.at_the_helm():
 		begin_practice()
+	still_ship = WfStillShip.asked_for(self)
 	print("WF_HELM ready")
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
@@ -127,6 +127,37 @@ func _ready() -> void:
 		check.name = "WfFlightCheck"
 		get_tree().root.add_child.call_deferred(check)
 
+func _on_the_first_shift() -> bool:
+	return voyage_helm != null and WfFirstShift.under_way()
+
+var _left_behind: Array[Node3D] = []
+
+func park() -> void:
+	if practice != null:
+		practice.wait()
+		practice.free()
+		practice = null
+		_show_flight(WfSession.flight)
+	if watch.watching():
+		watch.go_to(WfDepartureWatch.FOLLOW)
+	if still_ship != null:
+		still_ship.off()
+	for part in _left_behind:
+		part.visible = true
+
+func resume() -> void:
+	for part in _left_behind:
+		part.visible = false
+	cam.make_current()
+	WfInput.context = "helm"
+	WfInput.touch_provider = touch_state
+	WfWebPage.scene("helm")
+	WfSession.enter("helm", ship, func(): return null)
+	solar.refresh()
+	say(voyage_helm.welcome() if _on_the_first_shift() else WfSession.arrival_line())
+	still_ship = WfStillShip.asked_for(self)
+	print("WF_HELM ready")
+
 func _environment() -> void:
 	var hero := WfHeroLook.record()
 	var we := WorldEnvironment.new()
@@ -139,7 +170,9 @@ func _hide_station(n: Node) -> void:
 	for c in n.get_children():
 		var nm := String(c.name).to_lower()
 		if nm.contains("station") or nm.contains("stn_") or nm.contains("boarding_boom"):
-			(c as Node3D).visible = false if c is Node3D else true
+			if c is Node3D and c.visible:
+				_left_behind.append(c)
+				c.visible = false
 			continue
 		_hide_station(c)
 

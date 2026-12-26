@@ -78,6 +78,12 @@ func keep() -> void:
 func _remembered() -> Dictionary:
 	return {"runs": int(kept["runs"]) + 1}
 
+## The helm is left with the practice still open: it goes on from WfSession.practice when it is asked for again.
+func wait() -> void:
+	keep()
+	WfSession.keeping.disconnect(keep)
+	_clear_away()
+
 func _clear_away() -> void:
 	if _heat != null:
 		_heat.hide()

@@ -25,6 +25,7 @@ var homeward := false
 var left_by_the_walk := false
 var clip := Vector3.ZERO
 var _hatch: CollisionShape3D
+var _behind: WfBehindTheHatch = null
 var _strap: Array[MeshInstance3D] = []
 var _was_inside := false
 var _view_from := Transform3D()
@@ -51,6 +52,7 @@ func open_behind() -> bool:
 
 func start(kept: Dictionary) -> void:
 	_build()
+	left_by_the_walk = false
 	been_out = bool(kept.get("been_out", false))
 	homeward = bool(kept.get("homeward", false))
 	if not cycle.restore(kept.get("cycle", {})):
@@ -70,6 +72,8 @@ func start(kept: Dictionary) -> void:
 	_set_the_view(VIEW_IN_THE_CHAMBER if path.leads(at) else VIEW_AT_THE_STATION)
 	ops.cam_dist = 3.0
 	_step_solids()
+	if _behind != null:
+		_behind.look()
 	ops._checkpoint()
 	if kept.has("u"):
 		ops.say("Back where you were: %s." % (_state_words() if inside() else "outside at the rail, the airlock open behind you"))
@@ -87,6 +91,9 @@ func _build() -> void:
 	ops.add_child(chamber)
 	if ops.ship != null:
 		chamber.take_the_place_of_the_fitting(ops.ship, WfSession.manifest(), true)
+	if WfTrial.on("shut-hatch"):
+		_behind = WfBehindTheHatch.new(self)
+		ops.add_child(_behind)
 	_hatch = chamber.make_solid(WfEvaWorld.LAYER_WORLD)
 	ops.world.open_the_hatch_way(path.joins_u)
 	for i in HOLDS.size():
@@ -356,6 +363,9 @@ func rail_goal() -> String:
 	if ops.hold_id != ops.world.exit_hold["id"] and ops.rail.goal_x == null and (ops.rail.place() > path.joins_u + 1e-3 or not fits_through_the_hatch()):
 		return ops.world.exit_hold["id"]
 	return HOLDS[0] if fits_through_the_hatch() else ""
+
+func belongs_in_the_chamber(item: Node) -> bool:
+	return chamber.is_ancestor_of(item) or ops.suit_vis.is_ancestor_of(item) or item is MeshInstance3D and item in _strap
 
 func go_label() -> String:
 	if other_label() != "":

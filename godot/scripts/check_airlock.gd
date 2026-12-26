@@ -290,7 +290,7 @@ func _straight_outside(walk) -> void:
 	if ops == null:
 		return
 	await _ticks(30)
-	_expect(ops.start_kind == "TOUR" and not ops.airlock.built() and ops.backpack.worn and ops.world.get_node_or_null("AIRLOCK_EVA_FITTING") != null,
+	_expect(ops.start_kind == "TOUR" and not ops.airlock.inside() and ops.backpack.worn and ops.suit.held and ops.hold_id == ops.world.exit_hold["id"],
 		"the direct spacewalk opens as before (%s)" % ops.start_kind)
 	WfInput.trigger("evaops.exit")
 	walk = await _scene("excursion", ops)

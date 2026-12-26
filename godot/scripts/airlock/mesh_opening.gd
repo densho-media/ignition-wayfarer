@@ -12,6 +12,7 @@ static func cut(item: MeshInstance3D, centre: Vector3, axis: Vector3, radius_m: 
 	var reach := AABB(to_mesh * (centre + axis * from_m), Vector3.ZERO).expand(to_mesh * (centre + axis * to_m)).grow(radius_m)
 	var source := item.mesh
 	var opened := ArrayMesh.new()
+	var worn: Array[Material] = []
 	var touched := false
 	for s in source.get_surface_count():
 		var arrays := source.surface_get_arrays(s)
@@ -19,9 +20,12 @@ static func cut(item: MeshInstance3D, centre: Vector3, axis: Vector3, radius_m: 
 		if (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty():
 			continue
 		opened.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		opened.surface_set_material(opened.get_surface_count() - 1, item.get_active_material(s))
+		opened.surface_set_material(opened.get_surface_count() - 1, source.surface_get_material(s))
+		worn.append(item.get_surface_override_material(s))
 	if touched:
 		item.mesh = opened
+		for s in worn.size():
+			item.set_surface_override_material(s, worn[s])
 	return touched
 
 static func _planes(to_mesh: Transform3D, centre: Vector3, axis: Vector3, radius_m: float, from_m: float, to_m: float) -> Array[Plane]:

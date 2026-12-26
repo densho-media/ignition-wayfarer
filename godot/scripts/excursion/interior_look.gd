@@ -2,7 +2,7 @@ class_name WfInteriorLook
 extends RefCounted
 ## Issue 46: surface detail of the walked rooms, made at load from small procedural tiles (nothing to download): panel seams, cloth weave,
 ## deck grip, brushed metal and a slight wear by material class, and a soft contact shadow round every furniture block on a sector deck.
-## Presentation only; no geometry, collider or material property of the ship changes.
+## Presentation only; no geometry or collider changes, and the ship's materials belong to every perspective: the walk wears its own copies.
 
 const SURFACES := {
 	"cloth": ["mattress", "curtain", "blanket", "cushion", "pocket", "strap", "Burn_Couch", "Interior_Common", "mat", "Net"],
@@ -27,11 +27,10 @@ void fragment() {
 	ALPHA = strength * pow(clamp(1.0 - d, 0.0, 1.0), 2.0);
 }"
 
-static func apply(by_name: Dictionary, manifest: Dictionary) -> void:
-	var tiles := {}
-	var dressed := {}
+static func apply(ship: Node3D, by_name: Dictionary, manifest: Dictionary) -> WfWalkMaterials:
 	var shadow := Shader.new()
 	shadow.code = SHADOW_SHADER
+	var rooms: Array[MeshInstance3D] = []
 	for record in manifest["nodes"]:
 		var zone := str(record.get("zone", ""))
 		if not zone.begins_with("INTERIOR") and zone != "SHELL":
@@ -39,20 +38,16 @@ static func apply(by_name: Dictionary, manifest: Dictionary) -> void:
 		var mesh := by_name.get(record["node"]) as MeshInstance3D
 		if mesh == null:
 			continue
-		for i in mesh.mesh.get_surface_count():
-			var m := mesh.get_active_material(i) as BaseMaterial3D
-			if m != null and not dressed.has(m):
-				dressed[m] = true
-				_dress(m, tiles)
+		rooms.append(mesh)
 		if str(record.get("kind", "")) == "sector_interior_zone":
 			_contact_shadow(mesh, shadow)
+	return WfWalkMaterials.new(ship, rooms)
 
-static func _dress(m: BaseMaterial3D, tiles: Dictionary) -> void:
-	if m.emission_enabled or m.albedo_texture != null or m.normal_texture != null:
-		return
+static func takes_a_surface(m: BaseMaterial3D) -> bool:
+	return m.albedo_texture == null and m.normal_texture == null and surface_of(str(m.resource_name)) != ""
+
+static func dress(m: BaseMaterial3D, tiles: Dictionary) -> void:
 	var kind := surface_of(str(m.resource_name))
-	if kind == "":
-		return
 	if not tiles.has(kind):
 		tiles[kind] = _tile(kind)
 	m.uv1_triplanar = true

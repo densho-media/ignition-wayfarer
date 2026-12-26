@@ -43,7 +43,7 @@ Drive workbooks → data/wayfarer_3d.toml → shared formulas (src/wayfarer/*.py
 | --- | --- | --- | --- |
 | Code | `web/viewer/viewer.js`, `batch.js`, `depth.js`, `cards.js`, `appearance.js`, `inspect.js`, `shield.js` | `godot/scenes/excursion.tscn`, `scripts/excursion/` | `godot/scenes/eva_ops.tscn`, `scripts/eva/` |
 | Asset | `model/wayfarer-<hash>.glb`, Draco, COAST | core `walk-<hash>.pck` (scripts, scenes, data) and the resource packs `ship-<key>.pck` (DOCKED scene) and `interior-<key>.pck` (the walk's character), downloaded with the engine (#122); `engineer-<key>.pck` (the mobile engineer, 1.1 MB, 6,688 triangles) is fetched after the walk has opened, and the walk goes on without it when it doesn't arrive; in view it adds about 35 draw calls (#200, `references/evidence/gfx_engineer_200.json`); `crew-<key>.pck` (the second crew figure, 1.1 MB) follows it for the crew's rounds (#244) | the same core and ship pack and `eva-<key>.pck` (suit and drone); a switch from the other experience downloads only its missing pack |
-| Renderer | WebGL 2, `antialias`, `logarithmicDepthBuffer` close up and an ordinary depth range fitted around the ship from about 55 m (`depth.js`, §7), `stencil`; pixel ratio `min(devicePixelRatio, 2)`; the hero look (section 5); no shadows; render on demand (`RENDER_BUDGET`, §7) | `gl_compatibility`, MSAA 3D ×2; AgX tonemap; colour ambient 0.14; one OmniLight per manifest emitter, the 8 nearest within 14 m on (checked every 0.25 s; Compatibility lights 8 per mesh, #148); a dim inspection key light on the exterior and shell meshes only (their own visual layer); screen-space ambient occlusion on the top Graphics rung | same project settings; colour ambient 0.6; a key and a fill DirectionalLight; no shadows set |
+| Renderer | WebGL 2, `antialias`, `logarithmicDepthBuffer` close up and an ordinary depth range fitted around the ship from about 55 m (`depth.js`, §7), `stencil`; pixel ratio `min(devicePixelRatio, 2)`; the hero look (section 5); no shadows; render on demand (`RENDER_BUDGET`, §7) | `gl_compatibility`, MSAA 3D ×4 (the project's value 2 is Godot's name for four samples); AgX tonemap; colour ambient 0.14; one OmniLight per manifest emitter, the 8 nearest within 14 m on (checked every 0.25 s; Compatibility lights 8 per mesh, #148); a dim inspection key light on the exterior and shell meshes only (their own visual layer); screen-space ambient occlusion on the top Graphics rung | same project settings; colour ambient 0.6; a key and a fill DirectionalLight; no shadows set |
 | Materials | the exported glTF PBR factors (no image textures in the ship exports); presentation overrides: ghost, hologram, engine holo, outlines (stencil-limited layers); the exhaust as a volume lit along the view ray (`plume.js`, 4 closed hulls, 32 steps per covered pixel, 18 on touch devices, additive, drawn only while an engine runs); clipping planes on the ring skins in the cut-away | the exported factors, the Phase 4 runtime grammar (`look.exterior.grammar`), the fractal-shield shader | same |
 | Existing optimizations | Draco; content-named files; click-to-load isolation; context release on `pagehide`; render on demand (a still page draws one frame per 2 s, a hovering pointer wakes nothing); parts of one look drawn in one submission, each still culled, hidden and picked alone (`batch.js`, #193); one ghost layer and ≤ 2 hologram layers per pixel by stencil; engine edges made once per geometry and disposed; always-on `stats` and `?diag` | RT-005 shared meshes (2,740 meshes for 3,989 nodes, Phase 4 S11); production-layer visibility ranges (28 m interior, per-tier exterior, `production_layer.gd`); nearest-8 lamp culling; Graphics quality High/Medium/Low/Auto (#124, `wf_quality.gd`, `quality_ladder.gd`): Auto by default on every device; ambient occlusion on the top rung only (#148); rungs of 3-D render scale (1.25 down to 0.75 rendered px per CSS px, never under 0.35) and mesh LOD threshold (1 → 4 px), moved by 10 s frame-time p95 windows; S3TC/BPTC desktop texture compression in the web export | same pack and graphics quality |
 
@@ -118,7 +118,7 @@ documentation says so; each row still needs a check in our actual web export bef
 | VoxelGI, SDFGI, SSIL, SSR, volumetric fog, DOF, TAA, FSR2, FXAA, SMAA | **not supported** | never assume them from native Forward+ or Blender |
 | SSAO | supported (doc); cost on WebGL unmeasured | candidate for ambient contrast; measure first |
 | Glow, tonemapping, adjustments, depth/height fog, fullscreen-quad post | supported | glow for real emitters only; AgX stays the tonemapper unless a review changes it |
-| MSAA 3D | supported, no alpha-to-coverage; SSAA supported | today MSAA ×2 |
+| MSAA 3D | supported, no alpha-to-coverage; SSAA supported | today MSAA ×4 (`msaa_3d=2`) |
 | 3-D resolution scaling | bilinear only (FSR modes need RenderingDevice) | what the touch scale already uses |
 | Colour buffer | **RGBA8, low dynamic range**; no debanding, no HDR output | bright emitters and glow clip; gradients can band; exposure must be set for LDR |
 | Depth buffer | **24-bit, no reverse Z** | camera near/far ranges matter: a 300 m ship seen from 1 m and from 1 km needs bounded clip distances per view |
@@ -255,8 +255,9 @@ the source; a compact file that does not unpack to exactly its JSON stops the bu
 ### 6.5 Lists of visible parts
 
 `tools/visibility.py` (#351) draws the real walk scene with every part in its own colour and keeps, for each place in the rings and for the
-helm's outside view, the parts that can be seen from there. `godot/scripts/visibility/seen_parts.gd` reads them. No list, or a doubt, means that
-everything is drawn. The trunk, the airlock, the helm room and the spacewalk have none.
+helm's outside view, the parts that can be seen from there. `godot/scripts/visibility/seen_parts.gd` reads them and `seen_ship.gd` (#317) chooses
+one for the camera in every frame. No list, or a doubt, means that everything is drawn: the trunk, the airlock, the helm room and the spacewalk have
+none, and a remote picture, the film sets and lists that do not fit the ship's files switch them off. `--without-lists` draws everything.
 
 - **Kept file:** `data/visibility/wf_seen_parts.json`. Drawing it takes about four hours on four cores, so the build only checks it.
 - **Check:** the build starts the walk scene and compares the ship's meshes, every part's place, cuts and visibility, and where doors and rings
@@ -402,6 +403,11 @@ class taken from its valid steps only (`NONE` when there are none).
 - **Delivery:** engine wasm 39.5 MB (10 MB gzip); since #122 a core pack (6.1 MB) and the ship (24.4 MB), walk (3.9 MB) and suit-and-drone
   (8.7 MB) packs: 39.0 MB gzip before the walk's first control, 43.7 MB before EVA's (47.5 MB as one pack), a code fix 6.1 MB for a
   returning visitor; the first Outside from the walk waits for its pack only within the first seconds or on a metered link (#204). Current sizes in each `release.json`.
+- **Changes of view (SW, emulated phone, #317, `references/evidence/gfx_transitions_317.json`):** the first spacewalk stops the picture for 2.5 s
+  (4.2 before) and answers the first touch after 4.1 s (9.0), and shows its own picture only after that; a view that stayed open comes back in
+  1.7 to 1.9 s (2.7 to 3.9) with no new shader. The first frame of a new view still compiles about 27 programs at once, because Godot starts
+  them when the scene's materials are first drawn, not when parts are drawn one after another. Views that stay open cost about 30 MB of game memory
+  and up to 50 MB of graphics memory; whether a phone has room for them is #144.
 - **Coverage:** Firefox, Safari, Android and iOS untested.
 
 ## 13. Roadmap and acceptance

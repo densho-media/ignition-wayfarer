@@ -439,8 +439,9 @@ exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device
     budget silently).
   - 7B Texture budgets, mipmaps and formats (S3TC desktop today; ETC2/ASTC or KTX2 for phones) once textures exist.
   - 7C Cache and wasm start-up cost; reusable material assets; generated render LODs. Deterministic, content-named outputs kept.
-  - 7D A change between the walk, the spacewalk and the helm still holds the page 0.5 to 0.7 s, the first spacewalk 1.5 s (SW, #204,
-    `lab/studies/journey-streaming`): building the next scene over several frames would remove it, once a phone shows that it matters (#144).
+  - 7D The first spacewalk still stops the picture for about 2.5 s (SW, #317, `docs/WEB_GRAPHICS.md` §12), mostly for shaders that the
+    new scene's first frame compiles together: sun and planets, lettering, plume and suit. Left: spread those over frames, and the phone session
+    (#144, `play/<page>.html?phone-test`) that decides whether phones keep the views open too.
 - [ ] **GFX-8 — Cross-browser and devices. AFTER GFX-1D, continuous.** Chromium, Firefox, Safari where accessible, desktop discrete and
   integrated GPUs, Android, iOS; record unsupported, untested and failing separately (absorbs the Firefox/Safari item of P05).
   8D WebGPU and other renderers as separate research only, never a production requirement.
