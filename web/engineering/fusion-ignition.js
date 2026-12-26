@@ -5,6 +5,8 @@
 // (build.engine_file, int16 positions), one InstancedMesh per functional category (12 draw calls for four engines); the field lines are
 // the viewer's lazily fetched vacuum-field file. The nuclear and plasma scales are 2-D drawings on a second canvas (ILLUSTRATIVE).
 // three.js loads only with the 3D view (load()); the 2-D stages, the text and the numbers work without it.
+import { createViewControls } from '../viewer/view-controls.js';
+
 let THREE, OrbitControls, mergeGeometries, toCreasedNormals;
 
 const VIEWER = '../../viewer/';
@@ -165,6 +167,7 @@ function init(bin, field) {
   controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.addEventListener('start', () => { userCam = true; });
   controls.addEventListener('change', () => { dirty = true; });
+  controls.minDistance = 0.6; controls.maxDistance = 2500;
 
   engineMats = M.engines.map(e => new THREE.Matrix4().fromArray(e.matrix));
   burnW = engineMats.map(m => new THREE.Vector3(BURN, 0, 0).applyMatrix4(m));
@@ -182,10 +185,22 @@ function init(bin, field) {
   buildThermal();
   buildResearch(); if (OPT()) setCfg(CFG); else CFG = 'original';
   stars();
+  shareTheControls();
   new ResizeObserver(() => { dirty = true; }).observe(stage);
   canvas.addEventListener('pointermove', hover);
   canvas.addEventListener('click', pick);
   renderer.setAnimationLoop(frame);
+}
+
+const ROUND_THE_SHIP_M = 60;
+let viewControls, viewRow;
+function shareTheControls() {
+  const subject = new THREE.Box3().setFromObject(shipGroup).expandByObject(engineGroup).expandByScalar(ROUND_THE_SHIP_M);
+  viewControls = createViewControls({ THREE, camera, controls, canvas, bounds: () => subject, whole: () => { userCam = false; camGo(SC()); },
+    letGo: () => { focusCat = null; applyCats(); }, meshes: () => Object.values(catMeshes).filter(m => m.material.visible), changed: () => { dirty = true; } });
+  viewRow = viewControls.controlRow({ pick: true });
+  document.querySelector('.itools').append(viewRow);
+  viewRow.hidden = TWO_D.has(SC());
 }
 
 // ---- the ship (SCHEMATIC, from the measured numbers in the data) ----------------------------------------------------------------------------
@@ -592,6 +607,7 @@ function applyScene(first) {
   const flat = TWO_D.has(sc);
   $('replay').hidden = sc !== 'nucleus';
   $('graphs').hidden = !GRAPHS.has(sc);
+  if (viewRow) viewRow.hidden = flat;
   c2.classList.toggle('on', flat);
   stage.classList.toggle('twod', flat);
   stage.classList.toggle('flat', !ready && flat); gate.hidden = ready || flat;
@@ -682,6 +698,7 @@ function camKey(id) {
 }
 function camGo(id) {
   if (!camera) return;
+  viewControls?.cancelFlight();
   const k = camKey(id), asp = camera.aspect || 1.6;
   if (asp < 1.3) k.p = k.t.clone().add(k.p.clone().sub(k.t).multiplyScalar(Math.min(2.6, 1.4 / asp)));   // portrait screens: step back so the frame holds the same subject
   camFrom = { t: controls.target.clone(), p: camera.position.clone() }; camTo = k; camT = reduced || camFrom.p.lengthSq() === 0 ? 1 : 0;
@@ -1906,7 +1923,7 @@ function hover(ev) {
   const c = M.categories.find(x => x.id === h.cat); tip.hidden = false; tip.textContent = c.title; tip.style.transform = `translate(${h.x + 12}px, ${h.y + 12}px)`;
 }
 function pick(ev) {
-  if (!ready || TWO_D.has(SC())) return;
+  if (!ready || TWO_D.has(SC()) || viewControls.wasDoubleTap()) return;
   if (SC() === 'thermal') {
     const r = canvas.getBoundingClientRect(); mouse.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera);
     const hm = ray.intersectObjects(Object.values(thMeshes).filter(m => m.visible), false)[0];
@@ -1987,9 +2004,9 @@ ctlEl.addEventListener('click', ev => { const b = ev.target.closest('button'); i
 ctlEl.addEventListener('input', ev => { if (ev.target.id === 'mir-a') { MIR.psi = 10 ** +ev.target.value; stageReadoutT(); draw2d(); } });
 ctlEl.addEventListener('change', ev => { if (ev.target.id === 'mir-e') { MIR.E = +ev.target.value; stageReadout(); draw2d(); } if (ev.target.id === 'mir-a') stageReadout(); });
 $('replay').addEventListener('click', () => { su = 0.07; syncU(); playing = true; syncPlay(); });
-document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('.itools .views [data-view]').forEach(b => b.addEventListener('click', () => {
   view = b.dataset.view; root.dataset.view = view;
-  document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.itools .views [data-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   stageReadout(); ctlUpdate(); draw2d();
 }));
 document.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('change', () => { layers[b.dataset.layer] = b.checked; dirty = true; }));

@@ -270,6 +270,7 @@ export function createViewControls({
   return {
     modeButtons,
     controlRow,
+    cancelFlight,
     wasDoubleTap: () => doubled,
     setNearest(metres) { nearest = controls.minDistance = metres; },
   };

@@ -84,6 +84,7 @@ $GODOT_HEAD_INCLUDE
 const GODOT_CONFIG = $GODOT_CONFIG;
 const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
 const WAYFARER_PACKS = {"files": {}, "needs": {}};
+const WAYFARER_SOUND = "sound.js";
 (function () {
   const status = document.getElementById('status');
   const detail = document.getElementById('detail');
@@ -116,6 +117,14 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   }
   showExperience(experience);
   window.wayfarerScene = showExperience;          // called by the engine when a scene change switches the experience
+  window.wayfarerLoadSound = () => {
+    if (document.getElementById('sound-maker')) return;
+    const script = document.createElement('script');
+    script.id = 'sound-maker';
+    script.src = WAYFARER_SOUND;
+    script.onerror = () => setTimeout(() => script.remove(), 5000);
+    document.head.append(script);
+  };
   const ALLOWED = ['--disable-render-loop', '--fixed-fps', '30', '60', '--', '--touch', '--no-touch', '--touch-probe', '--check-excursion',
                    '--eva', '--check-eva-ops', '--check-locomotion', '--excursion', '--hatch', '--first-flight',
                    '--systems', '--check-systems', '--deadship', '--check-deadship', '--airflow', '--check-airflow', '--shared-air', '--check-shared-air',
@@ -124,9 +133,8 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
                    '--strategy=shed_dark_b', '--strategy=shed_economy', '--strategy=keep_garden', '--strategy=short_reserve',
                    '--await-player', '--tour', '--shift', '--walkway', '--helm', '--training', '--check-flight', '--check-voyage-helm', '--check-worker', '--check-inspection', '--check-journey', '--check-airlock',
                    '--graphics=auto', '--graphics=high', '--graphics=medium', '--graphics=low', '--benchmark'];   // SYS-001 / DS-1 / SYS-002, WF-6 / WF-7 browser checks
-  // The game has no sound, yet Godot's sound output, once started, wakes a hidden tab about 930 times a second (#291). When the ship gets
-  // sound (#245), remove this and suspend the sound while the page is hidden instead.
-  const NO_SOUND_YET = ['--audio-driver', 'Dummy'];
+  // Godot's sound output, once started, wakes a hidden tab about 930 times a second (#291).
+  const SOUND_COMES_FROM_THE_PAGE = ['--audio-driver', 'Dummy'];
   const asked = new URLSearchParams(location.search).getAll('arg');
   const args = asked.filter(a => ALLOWED.includes(a));
   function stopWith(text, label, action) {
@@ -225,22 +233,32 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
   function download(file, read, priority = 'auto') {
     const aborter = new AbortController();
     const flight = { size: GODOT_CONFIG.fileSizes[file], received: 0, stop: () => aborter.abort() };
-    flight.done = (async () => {
-      const response = await fetch(file, { signal: aborter.signal, priority });
+    const ask = async cache => {
+      flight.received = 0;
+      const response = await fetch(file, { signal: aborter.signal, priority, cache });
       if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { replaced: response.status === 404 });
       return read(response, flight);
-    })();
+    };
+    flight.done = ask('default').catch(e => {
+      if (e instanceof OtherSize) return ask('reload');
+      throw e;
+    });
     return flight;
   }
+
+  class OtherSize extends Error {}
 
   async function countBytes(response, flight, keep = () => {}) {
     const reader = response.body.getReader();
     for (let part = await reader.read(); !part.done; part = await reader.read()) {
-      if (flight.received + part.value.length > flight.size) throw new Error('more data than the package holds');
+      if (flight.received + part.value.length > flight.size) {
+        reader.cancel();
+        throw new OtherSize('more data than the package holds');
+      }
       keep(part.value, flight.received);
       flight.received += part.value.length;
     }
-    if (flight.received !== flight.size) throw new Error('the download ended early');
+    if (flight.received !== flight.size) throw new OtherSize('the download ended early');
   }
 
   async function wholeFile(response, flight) {
@@ -318,7 +336,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
         if (wanted[name] !== want) return;
         delete wanted[name];
         if (optional) packState[name] = 'missing';
-        else if (e.replaced) window.wayfarerPacks.fail(name, 'a newer version of the ship has been published. Your visit is kept', true);
+        else if (e.replaced || e instanceof OtherSize) window.wayfarerPacks.fail(name, 'a newer version of the ship has been published. Your visit is kept', true);
         else window.wayfarerPacks.fail(name, `the ${name} package did not download (${e.message || e})`);
       });
     },
@@ -480,7 +498,7 @@ const WAYFARER_PACKS = {"files": {}, "needs": {}};
       packState[name] = 'ready with the engine';
       return startPack(fileOf(name), packPath(name));
     }),
-  ]).finally(() => clearInterval(startWatch)).then(() => engine.start({ args: ['--main-pack', GODOT_CONFIG.mainPack, ...NO_SOUND_YET, ...args] })).then(() => {
+  ]).finally(() => clearInterval(startWatch)).then(() => engine.start({ args: ['--main-pack', GODOT_CONFIG.mainPack, ...SOUND_COMES_FROM_THE_PAGE, ...args] })).then(() => {
     status.hidden = true;
     window.wayfarerPlay = { state: 'running', args, experience, start_ms: Math.round(performance.now() - started) };
     setTimeout(endFullOffer, FULL_SCREEN_OFFER_MS);

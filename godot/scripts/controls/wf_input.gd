@@ -175,6 +175,9 @@ const SCENE_ACTIONS := [
 		["helm.pause", "Pause", [KEY_P], "Helm: stop the mission clock, or let it run again."],
 		["helm.back", "Back to last stop", [KEY_F7], "Helm: back to the last place the ship stopped, as it was then (asks first)."],
 		["helm.berth", "To the berth", [KEY_B], "Helm: from the holding orbit at the Moon, tugs bring the ship to its berth and fill the tanks (two days)."],
+		["helm.practice", "Practice: a blade stops cooling", [KEY_T], "Helm: a practice flight in which the ship loses part of its cooling, or the end of it. Your own flight waits as it is."],
+		["helm.use", "Practice: do it", [KEY_E], "Helm: do what the engineer suggests in the practice flight."],
+		["helm.ops", "Practice: the other choice", [KEY_O], "Helm: the other choice the engineer offers in the practice flight."],
 		["helm.throttle_up", "Throttle up", [KEY_UP], "Helm: throttle up 10 % (the burn acts from the next physics step, at most 60 s of mission time later)."],
 		["helm.throttle_down", "Throttle down", [KEY_DOWN], "Helm: throttle down 10 %."],
 		["helm.yaw_left", "Course left", [KEY_LEFT], "Helm: turn left about the ecliptic pole by 5 degrees; this gives you the controls."],
@@ -898,7 +901,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "More > Helm", "exc.helm": "Helm",
 	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
 	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.go": "Go to", "helm.preview": "More > Look ahead",
-	"helm.pause": "Pause", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.camera": "Cam",
+	"helm.pause": "Pause", "helm.practice": "More > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.camera": "Cam",
 	"helm.map": "Map", "helm.clear": "Clear view", "helm.test": "More > Distance test", "helm.reset": "More > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
 
 static func describe(d: Dictionary) -> String:

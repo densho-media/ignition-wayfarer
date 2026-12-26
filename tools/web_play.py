@@ -8,6 +8,7 @@ package the walk reads, all from the saved assets and tracked inputs:
   wf_eva_ops.json                                              data/simulations/ (EVA-OPS-001, src/wayfarer/eva_ops.py)
   wf_flight_v1.json                                            data/simulations/ (WF-9 #93: the #88 flight, imported for the helm)
   wf_voyage_v1.json                                            data/simulations/ (#202: src/wayfarer/voyage_scenario.py)
+  wf_cooling_exercise_v1.json                                  data/simulations/ (#249: src/wayfarer/cooling_exercise.py)
   characters/                                                  `workflow.py play-characters` (LOCO-001/002): the player and the Y155
                                                                suit and drone, copied from the directory `--characters` names
 Without that directory the experiences show their CHARACTER MISSING labels and the browser check fails (no silent proxy). In the workspace copy
@@ -62,8 +63,10 @@ WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--ch
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-journey', '--tour']   # #203: one place, tour and flight through walk, helm and spacewalk
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
+SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
+COOLING_PRACTICE_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '40000', '--', '--check-cooling-practice']
 VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #202: encounter geometry and continuity of the flight itself
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
@@ -76,6 +79,8 @@ SPLIT_PACKS = True                # #122: the Web package as a core pack and res
 PACK_NEEDS = {'interior': ['ship', 'interior'], 'exterior': ['ship', 'eva'], 'helm': ['ship']}
 PACK_INDEX = 'generated/packs.json'
 SHELL_PACKS = 'const WAYFARER_PACKS = {"files": {}, "needs": {}};'
+SOUND_MAKER = Path(__file__).resolve().parents[1] / 'web/play/sound.js'
+SHELL_SOUND = 'const WAYFARER_SOUND = "sound.js";'
 ENGINE_NEW_NAME = 'getNewId:table=>{var ret=GL.counter++;'
 ENGINE_REUSED_NAME = ('freeName:(table,id)=>{if(!table[id])return;table[id]=null;(table.freed||=[]).push(id)},'
                       'getNewId:table=>{if(table.freed?.length)return table.freed.pop();var ret=GL.counter++;')
@@ -346,12 +351,20 @@ def voyage_helm_result(log):
     return marked_result(log, 'WF_GODOT_VOYAGE_HELM')
 
 
+def cooling_practice_result(log):
+    return marked_result(log, 'WF_GODOT_COOLING_PRACTICE')
+
+
 def journey_result(log):
     return marked_result(log, 'WF_GODOT_JOURNEY')
 
 
 def airlock_result(log):
     return marked_result(log, 'WF_GODOT_AIRLOCK')
+
+
+def sound_result(log):
+    return marked_result(log, 'WF_GODOT_SOUND')
 
 
 def flight_result(log):
@@ -438,12 +451,14 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),
+    NativeCheck('sound', [], SOUND_CHECK, sound_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
     NativeCheck('flight', [], FLIGHT_CHECK, flight_result, False),
     *(NativeCheck(f'voyage_ends_{part}', [], [*VOYAGE_CHECK, '--only=ends', f'--share={part}/4'], voyage_result, False) for part in range(4)),
     NativeCheck('voyage', [], [*VOYAGE_CHECK, '--only=tracks,departure,tour,warp,hands,mishap,store'], voyage_result, False),
     NativeCheck('voyage_helm', [], VOYAGE_HELM_CHECK, voyage_helm_result, False),
+    NativeCheck('cooling_practice', [], COOLING_PRACTICE_CHECK, cooling_practice_result, False),
     NativeCheck('locomotion', [], LOCO_CHECK, loco_result, True),
 )
 NATIVE_LOGS = {'walk': 'walk', 'eva_ops': 'eva-ops'}
@@ -538,6 +553,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_eva_ops.json', generated / 'wf_eva_ops.json')
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
+    shutil.copy2(root / 'data/simulations/wf_cooling_exercise_v1.json', generated / 'wf_cooling_exercise_v1.json')
     reduced = list(REDUCED_FIDELITY)
     if characters:
         src = Path(characters)
@@ -626,7 +642,8 @@ def reuse_deleted_graphics_names(engine_js):
 def content_named(export, out, packs=None):
     """Give the export content-unique names (Pages caches every file for 10 minutes, and the shell, engine and pack must come from
     one export): engine-<hash>.{js,wasm,audio*.js} and walk-<hash>.{pck,html}; the resource packs `packs` ({name: path}, already
-    named by their inputs) are copied beside them and listed in the shell's WAYFARER_PACKS. Returns {kind: site file name}."""
+    named by their inputs) are copied beside them and listed in the shell's WAYFARER_PACKS, as is the sound
+    maker's content in WAYFARER_SOUND. Returns {kind: site file name}."""
     out.mkdir(parents=True, exist_ok=True)
     html = (export / 'wayfarer.html').read_text()
     engine = 'engine-' + hashlib.sha256((export / 'wayfarer.wasm').read_bytes() + (export / 'wayfarer.js').read_bytes()).hexdigest()[:12]
@@ -647,6 +664,9 @@ def content_named(export, out, packs=None):
     needs = {x: [n for n in names if n in packs] for x, names in PACK_NEEDS.items()} if packs else {}
     html = html.replace(SHELL_PACKS, 'const WAYFARER_PACKS = ' + json.dumps(
         {'files': {n: p.name for n, p in packs.items()}, 'needs': needs}, separators=(',', ':')) + ';')
+    if html.count(SHELL_SOUND) != 1:
+        raise ValueError('shell: the WAYFARER_SOUND line not found')
+    html = html.replace(SHELL_SOUND, f'const WAYFARER_SOUND = "sound.js?v={sha(SOUND_MAKER)[:12]}";')
     if html.count('<script src="wayfarer.js">') != 1:
         raise ValueError('shell: engine script tag not found')
     html = html.replace('<script src="wayfarer.js">', f'<script src="{engine}.js">')

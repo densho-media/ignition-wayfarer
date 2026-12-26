@@ -3,13 +3,14 @@
 // Presentation only: the physics is the studies'. Blender frame (x bow, y, z dorsal) -> three (x, z, -y).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createViewControls } from '../viewer/view-controls.js';
 import { cyl, mat, rod, v3 } from './ship-shapes.js';
 const $ = s => document.querySelector(s);
 const DATA = 'fortress.json';
 const G0 = 9.80665;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const ui = { ship: 'wsi', g: 0.5, bigEngine: false, calm: matchMedia('(prefers-reduced-motion: reduce)').matches };
-let D, renderer, scene, camera, controls, parts = {}, ready = false;
+let D, renderer, scene, camera, controls, ship, parts = {}, ready = false;
 window.__fortress = { ready: false };
 
 // the slider: 0..100 -> 0.05..10 g on a log scale
@@ -114,6 +115,7 @@ function build() {
     nz.rotation.z = Math.PI / 2; nz.position.copy(v3(aft - 6 * pf, 6 * pf * Math.cos(a), 6 * pf * Math.sin(a))); parts.reqDrive.add(nz); }
   root.add(parts.reqDrive);
   scene.add(root);
+  ship = root;
 }
 
 function setColours() {
@@ -155,6 +157,23 @@ function fit() {
   const d = R / Math.sin(Math.min(vf, hf) / 2), dir = camera.position.clone().sub(controls.target).normalize();
   camera.position.copy(controls.target).addScaledVector(dir, d);
 }
+const FIRST_LOOK_FROM = [330, 260, 420];
+function wholeShip() {
+  controls.target.set((D.geometry.x_aft + D.geometry.farm_x[1]) / 2, 0, 0);
+  camera.position.set(...FIRST_LOOK_FROM);
+  fit();
+  controls.update();
+}
+function shareTheControls(canvas) {
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = !ui.calm;
+  controls.minDistance = 40;
+  controls.maxDistance = 1600;
+  const shipBounds = new THREE.Box3().setFromObject(ship);
+  const view = createViewControls({ THREE, camera, controls, canvas, bounds: () => shipBounds, whole: wholeShip, meshes: () => [ship] });
+  $('.fx-view-col').append(view.controlRow());
+  wholeShip();
+}
 function frame() {
   const box = $('#fx-stage').getBoundingClientRect();
   if (renderer && box.width > 0) {
@@ -173,10 +192,10 @@ async function boot() {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
   } catch (e) { $('#fx-tag').textContent = 'This browser cannot draw the 3D view; the panel still answers.'; }
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x070a0f);
-  camera = new THREE.PerspectiveCamera(32, 1.6, 1, 5000); camera.position.set(330, 260, 420);
+  camera = new THREE.PerspectiveCamera(32, 1.6, 1, 5000); camera.position.set(...FIRST_LOOK_FROM);
   scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x20242c, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(200, 400, 300); scene.add(sun);
-  if (renderer) { controls = new OrbitControls(camera, canvas); controls.target.set((D.geometry.x_aft + D.geometry.farm_x[1]) / 2, 0, 0); controls.enableDamping = !ui.calm; controls.minDistance = 40; controls.maxDistance = 1600; }
   build();
+  if (renderer) shareTheControls(canvas);
   for (const b of document.querySelectorAll('.fx-ships button')) b.addEventListener('click', () => {
     ui.ship = b.dataset.ship; for (const x of document.querySelectorAll('.fx-ships button')) x.setAttribute('aria-selected', String(x === b));
     $('#fx-engine').closest('label').hidden = ui.ship !== 'wsi'; setColours(); });

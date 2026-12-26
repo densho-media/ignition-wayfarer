@@ -235,6 +235,15 @@ class PlayShellTest(unittest.TestCase):
         time.sleep(1.5)
         self.assertEqual(self.eva_requests(), 0)
 
+    def test_the_sound_maker_comes_once_and_only_when_asked_for(self):
+        (self.root / 'play/sound.js').write_text('window.soundMakers = (window.soundMakers || 0) + 1;')
+        self.open_walk()
+        self.assertNotIn('play/sound.js', self.site.names_since(self.mark))
+        self.page.js('window.wayfarerLoadSound(); window.wayfarerLoadSound()')
+        self.assertTrue(self.page.wait('window.soundMakers === 1', 20))
+        self.page.js('window.wayfarerLoadSound()')
+        self.assertEqual(self.site.names_since(self.mark).count('play/sound.js'), 1)
+
     def test_the_visitor_can_stay_and_go_later(self):
         self.open_walk()
         self.site.downlink_bytes_s = SLOW_LINK_BYTES_S
@@ -277,6 +286,43 @@ class PlayShellTest(unittest.TestCase):
         self.assertIn('newer version', self.page.js("document.getElementById('detail').textContent"))
         self.page.click(*self.page.centre_of('#retry'))
         self.assertTrue(self.page.wait("document.title === 'exterior'", 10))
+
+    def keep_a_copy_from_the_release_before(self, file, size):
+        now = (self.root / 'play' / file).read_bytes()
+        (self.root / 'play' / file).write_bytes(os.urandom(size))
+        self.page.send('Page.navigate', {'url': self.site.url + 'play/'})
+        self.assertTrue(self.page.wait("document.title === 'play'", 10))
+        self.assertEqual(self.page.js(f"fetch('{file}').then(r => r.arrayBuffer()).then(b => b.byteLength)"), size)
+        (self.root / 'play' / file).write_bytes(now)
+
+    def test_a_kept_copy_of_another_size_is_fetched_anew_at_the_start(self):
+        for difference in (-2, 2):
+            with self.subTest(difference):
+                self.page.send('Network.clearBrowserCache')
+                self.keep_a_copy_from_the_release_before(FILES['ship'], PACK_BYTES['ship'] + difference)
+                self.press_start(retry_after_ms=(NEVER_MS,))
+                self.assert_walk_started()
+                self.assertEqual(self.site.names_since(self.mark).count('play/' + FILES['ship']), 1)
+
+    def test_a_kept_copy_of_another_size_is_fetched_anew_during_the_visit(self):
+        for ahead_after_ms in (NEVER_MS, SOON_MS):
+            with self.subTest(ahead_after_ms):
+                self.page.send('Network.clearBrowserCache')
+                self.keep_a_copy_from_the_release_before(FILES['eva'], PACK_BYTES['eva'] - 2)
+                self.open_walk(ahead_after_ms)
+                if ahead_after_ms == SOON_MS:
+                    self.wait_for_eva_request()
+                self.go_outside()
+                self.assert_eva_ready()
+                self.assertFalse(self.page.js(FAILED))
+                self.assertEqual(self.eva_requests(), 1)
+
+    def test_a_pack_replaced_under_its_name_during_the_visit_leads_to_the_new_release(self):
+        self.open_walk()
+        (self.root / 'play' / FILES['eva']).write_bytes(os.urandom(PACK_BYTES['eva'] + 2))
+        self.go_outside()
+        self.assertTrue(self.page.wait(FAILED, 20))
+        self.assertIn('newer version', self.page.js("document.getElementById('detail').textContent"))
 
     def test_a_damaged_download_is_not_put_into_the_game(self):
         self.open_walk()

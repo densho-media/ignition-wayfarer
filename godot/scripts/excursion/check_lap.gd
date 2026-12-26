@@ -24,6 +24,7 @@ var camera_nearest_m := INF
 var figure_out_of_view := 0
 var arm_turned_deg := 0.0
 var ticks := 0
+var drawn: WfNearbyFittings
 
 func run(host: WfExcursion) -> void:
 	h = host
@@ -114,10 +115,12 @@ func _walk_to(target: Vector3, within_m: float) -> bool:
 func _look() -> void:
 	looks += 1
 	camera_nearest_m = minf(camera_nearest_m, WfLocomotionCheck.camera_gap(h))
-	if h.camera.transform.origin.distance_to(h.follow_cam.pivot) < WfSeeThrough.FIGURE_GONE_M or not h.body_vis.visible:
+	if not h.body_vis.visible:
 		figure_out_of_view += 1
 	if h.arm_clearance == null:
 		return
+	if drawn == null:
+		drawn = WfNearbyFittings.new(h, INF)
 	arm_turned_deg = maxf(arm_turned_deg, rad_to_deg(maxf(h.arm_clearance.turned_rad[0], h.arm_clearance.turned_rad[1])))
 	var skeleton := h.arm_clearance.get_skeleton()
 	var space := h.get_world_3d().direct_space_state
@@ -129,8 +132,8 @@ func _look() -> void:
 		var allowed_m: float = STRIDE_GRAZE_M if foot else GRAZE_M
 		var a: Vector3 = skeleton.global_transform * h.arm_clearance.posed(limb[0])
 		var b: Vector3 = skeleton.global_transform * h.arm_clearance.posed(limb[1])
-		for mesh in h.fittings.around(h.view_root.get_parent(), middle):
-			var met := h.fittings.hit(mesh, a, b)
+		for mesh in drawn.around(h.view_root.get_parent(), middle):
+			var met := drawn.hit(mesh, a, b)
 			if not met.is_empty():
 				_count(inside, "%s in %s" % [limb[1], h.source_name(mesh)], minf(_depth(met, b), mesh.get_aabb().get_shortest_axis_size()), allowed_m)
 		var tip := to_index * b + (up * ANKLE_M if foot else Vector3.ZERO)

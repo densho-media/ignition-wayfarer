@@ -285,7 +285,7 @@ func _words_now() -> Dictionary:
 	match _next_topic():
 		"life": return {"words": "Next I can show you what keeps us breathing and cool. It is in the next room but one, against the spin.", "use": _show_or_lead("life"), "ops": "Not now"}
 		"weight": return {"words": "I can also show you why you can stand here at all. That is best tried by the ladder.", "use": _show_or_lead("weight"), "ops": "Not now"}
-	return {"words": "Spin for weight, a machine for the air, light for the heat. That is this ring. Ask me again any time.", "use": "Weight again", "ops": "Air and heat again"}
+	return {"words": "Spin for weight, a machine for the air, light for the heat. That is this ring. At the helm I can show you what a lost cooling blade does to a flight.", "use": "Weight again", "ops": "Air and heat again"}
 
 func _show_or_lead(which: String) -> String:
 	return "Show me" if engineer.apart_m(_stand_of(which)["at"]) < ALREADY_THERE_M else "Lead the way"
