@@ -48,11 +48,15 @@ func change(from: String, to: String, path: String) -> void:
 	var began := Time.get_ticks_usec()
 	WfViewCarry.leave(tree.root.get_camera_3d())
 	WfSession.seen.look_again()
-	if old.has_method("park"):
+	var stays := WfTrial.on("kept-views")
+	if stays and old.has_method("park"):
 		old.park()
 	tree.root.remove_child(old)
-	_hold_the_signals_of(old)
-	parked[from] = old
+	if stays:
+		_hold_the_signals_of(old)
+		parked[from] = old
+	else:
+		old.free()
 	just_left = from
 	var opened := Time.get_ticks_usec()
 	var fresh := not parked.has(to)

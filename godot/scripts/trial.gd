@@ -3,7 +3,7 @@ extends RefCounted
 ## #315: the parts of the combined build, each switched by the page or the command line: --parts=none, --parts=<part> alone, or
 ## --with-<part> and --without-<part> on top of what is on by itself.
 
-const ON_BY_ITSELF := ["lists", "kept-views", "early-file", "small-shadow", "shut-hatch"]
+const ON_BY_ITSELF := ["lists", "kept-views", "carried-view", "early-file", "small-shadow", "shut-hatch"]
 
 static var _chosen := {}
 

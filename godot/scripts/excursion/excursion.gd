@@ -994,6 +994,7 @@ func _start_where_left() -> void:
 	elif at == "HELM":
 		_trunk_at("HELM", lines[WfHelmVisit.LINE_ID].length())
 	elif at == WfAirlockVisit.LINE_ID and airlock_visit != null:
+		arrival.take_over()
 		_trunk_at(at, lines[at].length())
 	elif at == WfAirlockVisit.LINE_ID:
 		_ring_start()

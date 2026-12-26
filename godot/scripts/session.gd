@@ -237,11 +237,12 @@ func switch(to: String) -> void:
 	_scan = {}
 	WfWebPage.scene(to)
 	# deferred: a switch arrives inside the old scene's input handler, which still marks the event handled after this returns
-	if WfTrial.on("kept-views"):
+	if not WfTrial.on("kept-views"):
+		_index.clear()
+		_indexed = null
+	if WfTrial.on("kept-views") or WfTrial.on("carried-view"):
 		views.change.call_deferred(_switch_from, to, SCENES[to])
 		return
-	_index.clear()
-	_indexed = null
 	get_tree().change_scene_to_file.call_deferred(SCENES[to])
 
 ## The page asked for the spacewalk while eva_hold() forbids it: the walk opens and says why.
