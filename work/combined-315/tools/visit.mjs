@@ -28,7 +28,7 @@ const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '-
 const context = await browser.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 const here = path.dirname(new URL(import.meta.url).pathname);
 if (option('memory')) await context.addInitScript({ path: path.join(here, 'ledger.js') });
-await context.addInitScript({ path: path.join(here, 'probe.js') });
+await context.addInitScript({ path: path.join(here, '../../../web/play/phone-probe.js') });
 if (option('calls')) await context.addInitScript({ path: path.join(here, 'calls.js') });
 const WALK = option('walk') ? JSON.parse(option('walk')) : PLACE ? { on: PLACE } : null;
 if (WALK) await context.addInitScript(walk => { try { if (!sessionStorage.wayfarerSession) sessionStorage.wayfarerSession = JSON.stringify({ schema: 1, clock_s: 60, walk }); } catch {} }, WALK);

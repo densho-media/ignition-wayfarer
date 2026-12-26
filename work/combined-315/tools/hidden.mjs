@@ -17,7 +17,7 @@ const server = http.createServer((ask, answer) => {
 }).listen(0);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const context = await browser.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
-await context.addInitScript({ path: path.join(path.dirname(new URL(import.meta.url).pathname), 'probe.js') });
+await context.addInitScript({ path: path.join(path.dirname(new URL(import.meta.url).pathname), '../../../web/play/phone-probe.js') });
 await context.addInitScript(() => {
   let hidden = false;
   Object.defineProperty(document, 'hidden', { get: () => hidden });

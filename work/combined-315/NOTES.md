@@ -13,8 +13,8 @@ report comment on issue #315; pictures, raw results and the lists of visible par
 | `stage.py` | puts a tree's scripts and data into an already built Godot project |
 | `site.py` | exports that project as the web game and reports its size |
 | `native.py` | runs the native checks of `tools/runtime_export.py`, with switches |
-| `visit.mjs`, `probe.js`, `ledger.js`, `calls.js` | walk the route in an emulated phone and measure it |
+| `visit.mjs`, `web/play/phone-probe.js`, `ledger.js`, `calls.js` | walk the route in an emulated phone and measure it |
 | `clock.mjs`, `clock.gd` | time a whole trip at the helm |
 | `hidden.mjs` | counts wake-ups of a hidden tab |
 | `passage_film.*`, `passage_strip.py` | film the airlock passage frame by frame |
-| `phone_session.js`, `phone.mjs`, `phone.html` | the self-running test behind `?phone-test` |
+| `web/play/phone-test.js`, `phone.mjs`, `phone.html` | the self-running test behind `?phone-test` |

@@ -32,8 +32,8 @@ shutil.rmtree(site, ignore_errors=True)
 files = web_play.content_named(work / 'web', site / 'play', packs)
 shutil.copy2(ROOT / 'web/play/sound.js', site / 'play/sound.js')
 if (ROOT / 'godot/scripts/trial_page.gd').exists():
-    here = Path(__file__).resolve().parent
-    (site / 'play/phone-test.js').write_text((here / 'probe.js').read_text() + (here / 'phone_session.js').read_text())
+    for part in ('phone-probe.js', 'phone-test.js'):
+        shutil.copy2(ROOT / 'web/play' / part, site / 'play' / part)
 sizes = {p.name: p.stat().st_size for p in sorted((site / 'play').iterdir())}
 (site / 'release.json').write_text(json.dumps({'commit': 'scratch', 'experiences': {'play': {'page': 'play/' + files['html']}}}))
 print(json.dumps({'page': files['html'], 'bytes': sum(sizes.values()), 'files': sizes}, indent=1))

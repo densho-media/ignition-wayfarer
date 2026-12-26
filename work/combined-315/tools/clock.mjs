@@ -17,7 +17,7 @@ const server = http.createServer((ask, answer) => {
 }).listen(0);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const context = await browser.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
-await context.addInitScript({ path: path.join(path.dirname(new URL(import.meta.url).pathname), 'probe.js') });
+await context.addInitScript({ path: path.join(path.dirname(new URL(import.meta.url).pathname), '../../../web/play/phone-probe.js') });
 await context.addInitScript(kept => { try { if (!sessionStorage.wayfarerSession) sessionStorage.wayfarerSession = kept; } catch {} }, fs.readFileSync(option('moment'), 'utf8'));
 const page = await context.newPage(), devtools = await context.newCDPSession(page);
 const sleep = ms => new Promise(go => setTimeout(go, ms)), ask = (f, given) => page.evaluate(f, given);
