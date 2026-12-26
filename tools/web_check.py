@@ -2163,13 +2163,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                         record_check('build: the followed part is shown alone as freight, at its installation step and on the finished ship, no overflow', ok, **seen)
                         # The visit to Luna Yard (#180) on the same loaded ship: a refused set never reaches it, a repaired one does; dragging
                         # leaves the route and one button returns; leaving gives the sequence back with nothing of the yard kept in memory
-                        def camera_glides(on):
-                            page.send('Emulation.setEmulatedMedia', {'features': [{'name': 'prefers-reduced-motion', 'value': '' if on else 'reduce'}]})
-                        # A gliding camera draws, and so counts, whichever parts its frames happen to pass: both counts are taken without a glide
-                        camera_glides(False)
-                        page.js("window.buildSeq.trace('service')"); page.frames()
-                        before = page.js('window.buildSeq.stats().geometries')
-                        camera_glides(True)
+                        # A gliding camera counts whichever parts its frames happen to pass; the page leaves the visit with a cut, so the count
+                        # before it is taken without a glide too
+                        motion = lambda value: page.send('Emulation.setEmulatedMedia', {'features': [{'name': 'prefers-reduced-motion', 'value': value}]})
+                        motion('reduce'); page.js("window.buildSeq.trace('service')"); page.frames()
+                        before = page.js('window.buildSeq.stats().geometries'); motion('')
                         tap('[data-mode=visit]')
                         if page.wait('!!(window.buildSeq.visit() && window.buildSeq.visit().live)', 120):
                             visit = lambda: page.js("(() => { const v = window.buildSeq.visit(); return {stop: v.stop, installed: v.installed, looking: v.looking, playing: v.playing}; })()")
@@ -2203,12 +2201,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                             page.touch('touchEnd', []); page.frames(); turned = visit()
                             tap('#vback'); returned = visit()
                             overflow = page.js('document.documentElement.scrollWidth > innerWidth')
-                            camera_glides(False)
                             page.js("document.querySelector('[data-mode=steps]').click()"); time.sleep(1); page.frames()
                             left = page.js("(() => ({visit: window.buildSeq.visit(), geometries: window.buildSeq.stats().geometries, steps: !document.querySelector('#seqview').hidden}))()")
                             record_check('build: dragging leaves the route and one tap returns, and leaving the visit frees the yard, no overflow', turned['looking'] and not returned['looking']
                                          and not overflow and left['visit'] is None and left['steps'] and left['geometries'] <= before, turned=turned, returned=returned, left=left, before=before)
-                            camera_glides(True)
                             # A second visit, on a phone held sideways, reloaded in the middle of a repair: the same place, the 3D view back, and
                             # picture and controls together on the screen (#181)
                             page.send('Emulation.setDeviceMetricsOverride', {'width': 844, 'height': 390, 'deviceScaleFactor': 1, 'mobile': True})
