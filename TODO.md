@@ -407,8 +407,9 @@ exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device
   - 2B Render on demand: done in the viewer (#37, docs/WEB_GRAPHICS.md §7). Left: the Engineering pages that still draw every frame
     when idle (`fortress.js`; `first-ignition.js`, `flight.js` and `burn.js` before a run starts and after it ends), each with its own
     before/after count (the journey pages settled with #24, 1b79fbf).
-  - 2C Depth: bounded near/far per framing, then `reverseDepthBuffer` where `EXT_clip_control` exists, against logarithmic depth;
-    verify overlapping shells, distant parts, picking and the ghost, hologram, outline and shield shaders. Keep log depth as the fallback.
+  - 2C Depth: done for whole-ship views of Ship 3D and the Build steps (#347, #319, docs/WEB_GRAPHICS.md §7). Left: close views and Luna
+    Yard, by `reverseDepthBuffer` where `EXT_clip_control` exists, against logarithmic depth, with overlapping shells, picking and the
+    ghost, hologram, outline and shield shaders verified; the comparison on a real graphics chip (#144).
 - [ ] **GFX-3 — High-fidelity reference prototype. AFTER GFX-1; OWNER review before it spreads.** One interior corridor (spine or a ring A
   sector) and one exterior engineering assembly (a radiator root or the propulsion cluster), in `work/<task>/`, in the Godot web build:
   PMDS appearance consistency, roughness and normal detail, restrained wear, practical and emissive light, baked indirect light where

@@ -12,6 +12,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createBatches } from '../viewer/batch.js';
+import { dressCards } from '../viewer/cards.js';
+import { createDepth } from '../viewer/depth.js';
 import { createViewControls } from '../viewer/view-controls.js';
 
 const VIEWER = '../../viewer/';
@@ -82,14 +84,16 @@ const visitHash = id => '#visit-' + id;
 function remember(hash) {
   history.replaceState({ ...history.state, live: loaded, visit: visit?.where() ?? null }, '', hash);
 }
+// Coming from the visit the picture cuts, as between the visit's own places: a flight would begin with the ship filling the screen.
 function select(i, push) {
+  const fromVisit = visitWanted;
   leaveVisit();
   if (tracing >= 0) leaveTrace();
   cur = Math.max(0, Math.min(seq.steps.length - 1, i));
   caption();
   marks();
   if (push) remember('#' + seq.steps[cur].id);
-  if (loaded) show(true);
+  if (loaded) show(!fromVisit);
 }
 
 // ---- the followed part (WF-8) -------------------------------------------------------------------------------------------------------
@@ -123,6 +127,7 @@ function traceMarks(visited = -1) {
   if (tracing >= 0) $('step-label').innerHTML = `<b>${tracing + 1}</b> ${esc(stages()[tracing].name)} · ${esc(seq.trace.name)}`;
 }
 function trace(i, push) {
+  const fromVisit = visitWanted;
   leaveVisit();
   play(false);
   tracing = Math.max(0, Math.min(stages().length - 1, i));
@@ -134,7 +139,7 @@ function trace(i, push) {
   traceCaption();
   traceMarks();
   if (push) remember('#trace-' + sg.id);
-  if (loaded) show(true);
+  if (loaded) show(!fromVisit);
   if (loaded && matchMedia('(max-width: 760px)').matches) stage.scrollIntoView({ block: 'nearest' });
 }
 function leaveTrace() {
@@ -246,6 +251,7 @@ async function loadShip() {
     if (i >= 0) counts[seq.steps[i].id] = (counts[seq.steps[i].id] || 0) + 1;
   });
   for (const st of seq.steps) counts[st.id] = counts[st.id] || 0;
+  dressCards(ship, THREE);
   let unplaced = 0;
   ship.traverse(o => {
     if (!o.isMesh) return;
@@ -261,28 +267,35 @@ async function loadShip() {
   return unplaced;
 }
 
-let batches = null, alone = [];
+let batches = null, alone = [], depth = null, partsDrawn = [];
 function gatherParts() {
   if (batches) return;
   ship.updateMatrixWorld(true);
   batches = createBatches({ scene, meshes: meshes.filter(m => m.visible && !m.part).map(m => m.o), moves: () => false });
 }
+function extentOf(mesh) {
+  const box = new THREE.Box3().setFromObject(mesh);
+  return { box, sphere: box.getBoundingSphere(new THREE.Sphere()) };
+}
 function drawTogether() {
   const together = batches.assign(({ material, renderOrder }) => material === ghost || !material.transparent ? { material, renderOrder } : null);
   alone = meshes.map(m => m.o).filter(o => o.visible && !together.has(o));
+  partsDrawn = meshes.filter(m => m.o.visible).map(m => (m.extent ??= extentOf(m.o)));
 }
 function freePartBuffers() {
   for (const { o } of meshes) o.geometry.dispose();
 }
 function drawApart() {
+  depth?.letGo();
   batches?.dispose();
   batches = null;
 }
 function draw() {
-  if (!batches) { renderer.render(scene, camera); return; }
+  if (!batches) { renderer.render(scene, camera); return true; }
   const everything = scene.children;
   scene.children = [...everything.filter(o => o !== ship), ...alone];
-  try { renderer.render(scene, camera); } finally { scene.children = everything; }
+  depth ??= createDepth({ renderer, scene, camera });
+  try { return depth.render(partsDrawn); } finally { scene.children = everything; }
 }
 
 function show(animate) {
@@ -369,7 +382,7 @@ function wake() {
 function render(now) {
   raf = 0;
   if (!(drawing() || (visit?.playing() && !loaded))) return;
-  if (!visit || visit.lively() || dirty) raf = requestAnimationFrame(render);
+  if (dirty || (visit ? visit.lively() : tween)) raf = requestAnimationFrame(render);     // damping goes on through the controls' change event
   const seconds = Math.max(0, now - last) / 1000;
   last = now;
   if (visit) {
@@ -389,7 +402,7 @@ function render(now) {
   if (controls.update()) dirty = true;
   if (!dirty) return;
   dirty = false;
-  draw();
+  if (!draw()) wake();
 }
 function layout() {
   renderer.setSize(stage.clientWidth, stage.clientHeight, false);

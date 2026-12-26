@@ -33,10 +33,11 @@ export function rangeOf(parts, camera) {
 
 // render(parts): one frame of `scene` with the depth that suits it. `parts` hold everything drawn, or are null where the logarithmic
 // depth has to stay. The camera keeps its own near and far outside the frame, so picking, captions and controls never notice.
+// Returns whether the picture rests: a page that draws on demand draws one resting frame after a move, which makes the other depth ready.
 export function createDepth({ renderer, scene, camera, sky }) {
   let fitted = null, held = null, range = null, preparing = [], switches = 0;
   const prepared = { fitted: new WeakSet(), logarithmic: new WeakSet() };
-  const drawnFrom = new THREE.Matrix4();
+  const drawnFrom = new THREE.Matrix4(), dressed = new Set();
 
   function materialsDrawn() {
     const drawn = new Set();
@@ -46,8 +47,8 @@ export function createDepth({ renderer, scene, camera, sky }) {
   function dress(materials, on) {
     for (const m of materials) {
       if ((m.defines?.[FITTED] !== undefined) === on) continue;
-      if (on) m.defines = { ...m.defines, [FITTED]: '' };
-      else { const { [FITTED]: _, ...rest } = m.defines; m.defines = Object.keys(rest).length ? rest : undefined; }
+      if (on) { m.defines = { ...m.defines, [FITTED]: '' }; dressed.add(m); }
+      else { dressed.delete(m); const { [FITTED]: _, ...rest } = m.defines; m.defines = Object.keys(rest).length ? rest : undefined; }
       m.needsUpdate = true;
     }
   }
@@ -99,9 +100,11 @@ export function createDepth({ renderer, scene, camera, sky }) {
       }
     }
     if (still) prepareOther(materials);
+    return still;
   }
   return {
     render,
+    letGo() { dress([...dressed], false); fitted = null; },       // every material draws with the renderer's own depth again, for a frame drawn without render()
     hold(value) { held = value; },          // true: fitted, false: logarithmic, null: as the distance asks (checks and comparisons)
     state: () => ({ fitted, switches, ready: ready(), ...(fitted ? range : { near: camera.near, far: camera.far }) }),
   };

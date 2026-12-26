@@ -19,6 +19,7 @@ import { applyHeroLook, HERO_SKY } from './hero-look.js';
 import * as A from './appearance.js';
 import { patchShield } from './shield.js';
 import { createBatches, createEdges } from './batch.js';
+import { CARD_ORDER, dressCards, isCard, tintedCard } from './cards.js';
 import { createDepth } from './depth.js';
 import { volumePlume } from './plume.js';
 import { createViewControls, showHelp } from './view-controls.js';
@@ -309,7 +310,7 @@ function setOutline() {
   for (const l of outlineLines) l.removeFromParent();
   outlineLines = [];
   if (!selected) return;
-  for (const mesh of selected.meshes) for (const material of [outlineBehindMaterial, outlineMaterial]) {
+  for (const mesh of selected.meshes) if (!isCard(mesh.userData.material)) for (const material of [outlineBehindMaterial, outlineMaterial]) {
     const line = new THREE.LineSegments(edgesOf(mesh), material);
     line.name = 'selection_outline';
     line.renderOrder = 3;
@@ -337,8 +338,10 @@ function applyAppearance() {
     for (const mesh of r.meshes) {
       mesh.visible = mesh.userData.visible && !hidden && !(state.style === 'standard' && !state.focus && isDisplayOnly(r));
       if (hidden) continue;
-      mesh.material = materialFor(r, res, mesh);
-      mesh.renderOrder = res.state === 'GHOST' ? 2 : res.state === 'HOLOGRAM' ? 1 : 0;
+      const painted = isCard(mesh.userData.material), card = painted && res.state === 'SOLID';
+      if (painted) mesh.visible &&= card;
+      mesh.material = !card ? materialFor(r, res, mesh) : selected === r && !state.focus && state.style !== 'hybrid' ? tintedCard(mesh.userData.material, highlight) : mesh.userData.material;
+      mesh.renderOrder = card ? CARD_ORDER : res.state === 'GHOST' ? 2 : res.state === 'HOLOGRAM' ? 1 : 0;
       if (res.state === 'HOLOGRAM' && res.tint === 'engine') edged.push(mesh);
     }
   }
@@ -1485,6 +1488,7 @@ async function load() {
   // The fractal shielding on the Brow's ram faces (shield.js); a missing pattern file leaves the exported finishes.
   const glsl = build?.shield_file ? await fetch(build.shield_file).then(r => r.ok ? r.text() : null).catch(() => null) : null;
   stats.shield_materials = patchShield(model, build?.shield, glsl);
+  dressCards(model, THREE);
   scene.add(model);
   box = new THREE.Box3().setFromObject(model);
   radius = box.getSize(new THREE.Vector3()).length() / 2;
