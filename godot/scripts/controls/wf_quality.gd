@@ -13,6 +13,7 @@ const BROWSER_KEY := "wayfarer-graphics"
 const RENDER_DENSITY_MAX := 1.25
 const RENDER_DENSITY_MIN := 0.75
 const SCALE_MIN := 0.35
+const WALK_DENSITY_MIN := 1.0
 const WARM_UP_S := 6.0
 
 var I: Node
@@ -84,10 +85,20 @@ func _apply() -> void:
 	var vp := get_tree().root
 	var r := ladder.current()
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	vp.scaling_3d_scale = float(r.scale)
+	vp.scaling_3d_scale = maxf(float(r.scale), _walk_floor())
 	vp.mesh_lod_threshold = float(r.lod_px)
 	if is_instance_valid(occluded):
 		occluded.ssao_enabled = r.get("ambient_occlusion", false)
+
+## Off unless asked for (--with-sharp-walk): indoors every setting draws at least one rendered pixel per CSS pixel.
+func _walk_floor() -> float:
+	if not WfTrial.on("sharp-walk") or WfSession.perspective != "interior":
+		return 0.0
+	return minf(1.0, WALK_DENSITY_MIN / (I.touch.dpr if I.touch != null else 1.0))
+
+func view_changed() -> void:
+	if WfTrial.on("sharp-walk"):
+		_apply()
 
 ## #148: the walk's environment takes screen-space ambient occlusion while the rung allows it; the rung changes follow it here.
 func ambient_occlusion_on(env: Environment) -> void:

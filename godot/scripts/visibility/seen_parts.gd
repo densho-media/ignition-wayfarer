@@ -2,7 +2,7 @@ class_name WfSeenParts
 extends RefCounted
 ## Draws only the ship parts that can be seen from where the eye is (lists baked by tools/visibility.py). Every doubt draws everything:
 ## no file, another model, an eye outside the baked places, a cut-open or remote picture. A part left out moves to a layer no camera
-## draws, so its lamps, colliders, mechanisms, animation and picking stay as they are. Wired in by nobody yet (#351 hands it to #317).
+## draws, so its lamps, colliders, mechanisms, animation and picking stay as they are. WfSeenShip decides when.
 
 const FILE := "res://generated/wf_seen_parts.json"
 const FORMAT := 1
@@ -69,10 +69,15 @@ static func load_spec(path := FILE) -> Dictionary:
 	var spec = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return spec if spec is Dictionary else {}
 
-func attach(ship: Node, manifest: Dictionary) -> void:
-	everything()
+func forget_the_ship() -> void:
 	_items = {}
 	_layers = {}
+	_hidden = {}
+	shown_list = EVERYTHING
+
+func attach(ship: Node, manifest: Dictionary) -> void:
+	everything()
+	forget_the_ship()
 	if _spec.is_empty():
 		return
 	var index := {}
@@ -136,6 +141,9 @@ func show_only(list: int) -> void:
 			_hidden.erase(part)
 		else:
 			_hidden[part] = true
+
+func left_out() -> int:
+	return _hidden.size()
 
 func everything() -> void:
 	show_only(EVERYTHING)

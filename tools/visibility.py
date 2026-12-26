@@ -134,7 +134,7 @@ def godot(project, job, out, px, *extra, headless=False, engine=None):
     engine = str(engine or os.environ.get('WAYFARER_GODOT', '/snap/bin/godot-4'))
     screen = [engine, '--headless'] if headless else ['xvfb-run', '-a', '-s', f'-screen 0 {px}x24', engine]
     command = [*screen, '--path', str(project), '--fixed-fps', '60', '--resolution', px, '--script', str(BAKER),
-               '--', '--graphics=high', f'--job={job}', f'--out={out}', *extra]
+               '--', '--graphics=high', '--without-lists', f'--job={job}', f'--out={out}', *extra]
     return subprocess.Popen(command, stdout=open(f'{out}.log', 'w'), stderr=subprocess.STDOUT, env={**os.environ, 'LP_NUM_THREADS': '1'})
 
 

@@ -137,6 +137,10 @@ func _look_from_outside() -> void:
 	if heat_view == null:
 		heat_view = WfHeatView.new(host, places["surfaces_at_most_K"])
 
+func set_aside() -> void:
+	if beat == "outside":
+		_back_inside()
+
 func _back_inside() -> void:
 	beat = "chain"
 	heat_view.end()

@@ -9,6 +9,7 @@ extends RefCounted
 ## on the edge of a rung settles instead of swinging.
 
 const WINDOW_S := 10.0
+const SHORT_WINDOW_S := 2.0
 const SLOW_P95_MS := 50.0
 const FAST_P95_MS := 28.0
 const WINDOWS_TO_STEP := 2
@@ -19,6 +20,7 @@ const LOD_FULL_PX := 1.0
 const LOD_REDUCED_PX := 4.0
 
 var rungs: Array = []
+var window_length_s := SHORT_WINDOW_S if WfTrial.on("short-windows") else WINDOW_S
 var rung := 0
 var slow_windows := 0
 var fast_windows := 0
@@ -61,7 +63,7 @@ func feed(frame_ms: float) -> bool:
 	window_ms.append(frame_ms)
 	window_s += frame_ms / 1000.0
 	clock_s += frame_ms / 1000.0
-	if window_s < WINDOW_S:
+	if window_s < window_length_s:
 		return false
 	last_p95_ms = percentile(window_ms, 0.95)
 	window_ms = PackedFloat32Array()

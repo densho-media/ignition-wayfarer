@@ -77,6 +77,7 @@ var engine_glow: WfEngineGlow
 var pointer: WfFlightPointer
 var rail: WfRailGrip
 var airlock: WfAirlockPassage
+var arrival := WfViewCarry.new()
 var drone_station: WfDroneStation
 var easy: WfEasyFlight
 var suit_solid: CollisionShape3D
@@ -136,21 +137,11 @@ func _ready() -> void:
 	WfInput.context = "evaops"
 	WfInput.touch_provider = touch_state          # MOB-002: sticks and contextual buttons on a touch device (wf_touch.gd)
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
-	start_kind = requested_start()
-	start_free(false)
-	if start_kind == "WALKWAY":
-		start_walkway(false)
-	elif start_kind == "TOUR":
-		start_tour()
-	elif start_kind == WfAirlockPassage.START:
-		airlock.start(WfSession.airlock.get("outside", {}))
-	else:
-		_view_from_outside_the_hatch()
-		scenario.offer_first_goal()
+	_begin()
 	WfWebPage.scene("exterior")
 	WfSession.keeping.connect(_keep_in_session)
-	WfSession.engine_waits.connect(func(): say("The ship would fire its main engine now. It waits until you are back inside: a burn would leave you behind."))
-	WfSession.enter("exterior", ship, func(): return (suit.global_position if active == "suit" else drone.global_position) if is_instance_valid(suit) and suit.is_inside_tree() else null)
+	WfSession.engine_waits.connect(_engine_waits)
+	WfSession.enter("exterior", ship, _place_of_the_active_body)
 	if not WfSession.arrived_from.is_empty():
 		say(WfSession.arrival_line())
 	WfInspection.on_exterior(self)                   # WF-7 (#91): the inspection task carried out of the walk
@@ -229,10 +220,46 @@ func _stop_stills(dir: String) -> void:
 		print("WF_EVA_OPS_STILL ", tour.checkpoints[i]["id"])
 	get_tree().quit()
 
+func _engine_waits() -> void:
+	say("The ship would fire its main engine now. It waits until you are back inside: a burn would leave you behind.")
+
+func _place_of_the_active_body():
+	if not is_instance_valid(suit) or not suit.is_inside_tree():
+		return null
+	return suit.global_position if active == "suit" else drone.global_position
+
+func _begin() -> void:
+	start_kind = requested_start()
+	start_free(false)
+	if start_kind == "WALKWAY":
+		start_walkway(false)
+	elif start_kind == "TOUR":
+		start_tour()
+	elif start_kind == WfAirlockPassage.START:
+		airlock.start(WfSession.airlock.get("outside", {}))
+		if WfSession.views.just_left == "interior":
+			arrival.take_over()
+	else:
+		_view_from_outside_the_hatch()
+		scenario.offer_first_goal()
+
+func resume() -> void:
+	WfKeptViews.shadow_map(WfKeptViews.OUTDOOR_SHADOW_PX)
+	_begin()
+	cam.make_current()
+	WfInput.context = "evaops"
+	WfInput.touch_provider = touch_state
+	WfWebPage.scene("exterior")
+	WfSession.enter("exterior", ship, _place_of_the_active_body)
+	say(WfSession.arrival_line())
+	WfInspection.on_exterior(self)
+	WfInput.begin("exterior")
+	print("WF_EVA_OPS ready")
+
 func _json(paths: Array) -> Dictionary:
 	for p in paths:
-		if FileAccess.file_exists(p):
-			var d = JSON.parse_string(FileAccess.get_file_as_string(p))
+		if WfSharedJson.exists(p):
+			var d = WfSharedJson.read(p)
 			if d is Dictionary:
 				return d
 	return {}
@@ -243,6 +270,8 @@ func _shadows_near_the_astronaut() -> void:
 	if lights.is_empty():
 		return
 	var sun := lights[0] as DirectionalLight3D
+	WfKeptViews.shadow_map(WfKeptViews.OUTDOOR_SHADOW_PX)
+	tree_exiting.connect(WfKeptViews.shadow_map.bind(WfKeptViews.INDOOR_SHADOW_PX))
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = SHADOWS_SEEN_TO_M
@@ -271,17 +300,17 @@ func _light_on_the_hatch_side(hero: Dictionary) -> Dictionary:
 func _ship() -> void:
 	for p in ["res://generated/wayfarer_docked.glb"]:
 		if ResourceLoader.exists(p):
-			ship = WfSession.ship_scene().instantiate()   # WF-5: the session's one ship scene, shared with the walk
-			add_child(ship)
+			ship = WfSession.views.ship_for(self, WfSession.ship_scene())
 			var man := WfSession.manifest()
 			if not man.is_empty():
-				WfProductionLayer.apply(ship, man)
+				WfSession.views.dress(ship, man)
 				_turning_rings(man)
-				WfFractalShield.apply(ship, man.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
 			return
 
 ## The rings and their crew tubes turn about the ship's axis exactly as in the walk (manifest mechanisms, the session clock).
 func _turning_rings(man: Dictionary) -> void:
+	if _found_turning(man.get("induction", {}).get("mechanisms", {}).get("rotors", {})):
+		return
 	var by_name := {}
 	for node in ship.find_children("*", "Node3D", true, false):
 		by_name[str(node.name)] = node
@@ -295,6 +324,14 @@ func _turning_rings(man: Dictionary) -> void:
 	for record in man["nodes"]:
 		if rings.has(record.get("frame", "")) and by_name.has(record["node"]):
 			by_name[record["node"]].reparent(rings[record["frame"]]["node"], true)
+
+func _found_turning(rotors: Dictionary) -> bool:
+	for id in rotors:
+		var pivot := ship.get_node_or_null(NodePath(str(id).validate_node_name())) as Node3D
+		if pivot == null:
+			return false
+		rings[id] = {"node": pivot, "axis": WfEvaPkg.v(rotors[id]["axis_runtime"]).normalized(), "rad_per_s": float(rotors[id].get("rad_per_s", 0.0))}
+	return true
 
 func _turn_rings() -> void:
 	for id in rings:
@@ -1093,6 +1130,7 @@ const CAMS := {"suit": ["THIRD PERSON", "HELMET"], "drone": ["CHASE", "SENSOR", 
 func _camera() -> void:
 	_place_the_camera()
 	airlock.ease_the_view(cam, get_process_delta_time())
+	arrival.ease(cam, get_process_delta_time())
 
 func _place_the_camera() -> void:
 	var lk := WfInput.take_look()

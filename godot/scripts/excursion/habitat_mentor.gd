@@ -79,6 +79,10 @@ func _teach_at_once(which: String) -> void:
 func _stand_of(which: String) -> Dictionary:
 	return WfDeckPerson.stand_in(places, which)
 
+func set_aside() -> void:
+	if topic == "life":
+		lesson().set_aside()
+
 func lesson() -> RefCounted:
 	return lessons.get(topic)
 

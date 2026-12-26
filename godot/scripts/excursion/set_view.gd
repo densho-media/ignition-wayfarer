@@ -110,8 +110,8 @@ func _collect_emitters(mesh: MeshInstance3D, light_class: String) -> void:
 		if m != null and m.emission_enabled and not _materials.has(m):
 			_materials[m] = {"class": light_class, "energy": m.emission_energy_multiplier, "color": m.emission}
 
-func _exit_tree() -> void:
-	if is_instance_valid(camera) and camera.get_parent() == null:
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(camera) and camera.get_parent() == null:
 		camera.free()
 
 func _ready() -> void:

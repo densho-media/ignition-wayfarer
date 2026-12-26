@@ -6,6 +6,7 @@ extends RefCounted
 ## and captions come from the rig's circulation stage (sector deck boxes, compartment functions, landing wells, trunk junctions); every
 ## number shown is measured on the body. Presentation and progress only: the motion is the walk's. SIMULATION_ONLY.
 
+const KEPT_TO_M := 1.0 / 1024.0                          # a power of two reads back from the stored text to the last bit
 const REACH_M := 3.0
 const BEACON_HEIGHT_M := 2.2
 const LABEL_BELOW_THE_TOP_M := 0.15
@@ -43,7 +44,7 @@ func kept() -> Dictionary:
 	var walked := {}
 	for ring in host.progress:
 		walked[ring] = Array(host.progress[ring]["bins"])
-	return {"done": seen, "walked": walked, "walked_m": walked_m, "started_s": started_s, "suggested": checkpoints[suggested]["id"]}
+	return {"done": seen, "walked": walked, "walked_m": snappedf(walked_m, KEPT_TO_M), "started_s": started_s, "suggested": checkpoints[suggested]["id"]}
 
 ## Goes on with a tour the session kept; one that was complete begins anew.
 func take_up(was: Dictionary) -> void:

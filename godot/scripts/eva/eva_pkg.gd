@@ -9,8 +9,8 @@ static func load_package() -> Dictionary:
 	var paths: Array = PATHS.duplicate()
 	paths.append(ProjectSettings.globalize_path("res://").path_join("../data/simulations/wf_eva_ops.json"))   # development checkout
 	for p in paths:
-		if FileAccess.file_exists(p):
-			var d = JSON.parse_string(FileAccess.get_file_as_string(p))
+		if WfSharedJson.exists(p):
+			var d = WfSharedJson.read(p)
 			if d is Dictionary and d.get("contract", "") == "wf_eva_ops v1":
 				return d
 	return {}

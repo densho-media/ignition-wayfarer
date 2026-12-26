@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if (/[?&]phone-test\b/.test(location.search)) document.write('<script src="phone-probe.js"><\/script><script src="phone-test.js"><\/script>');</script>
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
 <title>Aboard Wayfarer · G.U. Wayfarer 001</title>
 <meta name="description" content="Walk through G.U. Wayfarer 001, go outside in the EVA suit or fly the ship, in the browser.">
@@ -133,10 +134,11 @@ const WAYFARER_SOUND = "sound.js";
                    '--strategy=shed_dark_b', '--strategy=shed_economy', '--strategy=keep_garden', '--strategy=short_reserve',
                    '--await-player', '--tour', '--shift', '--walkway', '--helm', '--training', '--check-flight', '--check-voyage-helm', '--check-worker', '--check-inspection', '--check-first-shift', '--check-journey', '--check-airlock',
                    '--graphics=auto', '--graphics=high', '--graphics=medium', '--graphics=low', '--benchmark'];   // SYS-001 / DS-1 / SYS-002, WF-6 / WF-7 browser checks
+  const TRIAL = /^--(parts=(none|lists)|with(out)?-[a-z-]{3,24}|probe)$/;   // for comparisons: godot/scripts/trial.gd
   // Godot's sound output, once started, wakes a hidden tab about 930 times a second (#291).
   const SOUND_COMES_FROM_THE_PAGE = ['--audio-driver', 'Dummy'];
   const asked = new URLSearchParams(location.search).getAll('arg');
-  const args = asked.filter(a => ALLOWED.includes(a));
+  const args = asked.filter(a => ALLOWED.includes(a) || TRIAL.test(a));
   function stopWith(text, label, action) {
     const button = document.getElementById('retry');
     status.classList.add('error');
@@ -153,6 +155,12 @@ const WAYFARER_SOUND = "sound.js";
     else stopWith(reason + '\n\nReload to try again, or go back and open Ship 3D, which needs only WebGL.', 'Reload', () => location.reload());
     window.wayfarerPlay = { state: 'failed', error: reason };
   }
+  // A page the browser ends for its memory gets no farewell: the mark of the running visit is still there when the tab opens the page again.
+  const VISIT = 'wayfarerVisitRunning', DIED = 'wayfarerVisitsDied';
+  const inThisTab = (key, value) => { try { value === null ? sessionStorage.removeItem(key) : value !== undefined && sessionStorage.setItem(key, value); return sessionStorage.getItem(key); } catch (e) { return null; } };
+  window.wayfarerVisitsDied = Number(inThisTab(DIED)) + (inThisTab(VISIT) ? 1 : 0);
+  inThisTab(DIED, window.wayfarerVisitsDied || null);
+  inThisTab(VISIT, null);
   let leaving = false;
   document.getElementById('canvas').addEventListener('webglcontextlost', event => {
     event.stopImmediatePropagation();
@@ -219,7 +227,7 @@ const WAYFARER_SOUND = "sound.js";
   const GOING = { interior: 'Going inside…', exterior: 'Going outside…', helm: 'Going to the helm…' };
   const DOWNLOAD_SHOWN_EVERY_MS = 200;
   const AHEAD_AFTER_MS = 10000, AHEAD_TRIES = 2, AHEAD_LIMIT_BYTES = 16e6;
-  const packState = {}, wanted = {}, ahead = {}, aheadTries = {};
+  const packState = {}, wanted = {}, ahead = {}, aheadTries = {}, cached = {};
   const fileOf = name => WAYFARER_PACKS.files[name];
   const sizeOf = name => GODOT_CONFIG.fileSizes[fileOf(name)];
   const packPath = name => '/tmp/wf_packs/' + fileOf(name);
@@ -303,7 +311,10 @@ const WAYFARER_SOUND = "sound.js";
     showDownload();
     going.hidden = false;
   };
-  window.wayfarerArrived = () => requestAnimationFrame(() => requestAnimationFrame(() => { going.hidden = true; }));
+  window.wayfarerArrived = () => {
+    goingTo = '';
+    requestAnimationFrame(() => requestAnimationFrame(() => { going.hidden = goingTo === ''; }));
+  };
 
   function stayHere() {
     for (const name of Object.keys(packState).filter(name => packState[name] === 'failed').concat(awaited())) {
@@ -326,6 +337,7 @@ const WAYFARER_SOUND = "sound.js";
 
   window.wayfarerPacks = {
     state: packState,
+    kept: name => Boolean(cached[name]) && !(name in packState) && linkIsFree(),
     get(name, optional = false) {
       if (packState[name] === 'loading' || String(packState[name]).startsWith('ready')) return;
       packState[name] = 'loading';
@@ -382,7 +394,7 @@ const WAYFARER_SOUND = "sound.js";
       if (!linkIsFree() || name in packState || (aheadTries[name] || 0) >= AHEAD_TRIES) continue;
       aheadTries[name] = (aheadTries[name] || 0) + 1;
       ahead[name] = download(fileOf(name), (response, flight) => countBytes(response, flight), 'low');
-      await ahead[name].done.then(() => { aheadTries[name] = AHEAD_TRIES; }, () => {});
+      await ahead[name].done.then(() => { aheadTries[name] = AHEAD_TRIES; cached[name] = true; }, () => {});
       delete ahead[name];
     }
     fetchingAhead = false;
@@ -484,6 +496,7 @@ const WAYFARER_SOUND = "sound.js";
   const startPack = (file, path) => startFile(file, wholeFile).then(buffer => engine.preloadFile(buffer, path));
   window.addEventListener('pagehide', () => {
     leaving = true;
+    inThisTab(VISIT, null);
     const gl = document.getElementById('canvas').getContext('webgl2');
     if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
   });
@@ -500,6 +513,7 @@ const WAYFARER_SOUND = "sound.js";
     }),
   ]).finally(() => clearInterval(startWatch)).then(() => engine.start({ args: ['--main-pack', GODOT_CONFIG.mainPack, ...SOUND_COMES_FROM_THE_PAGE, ...args] })).then(() => {
     status.hidden = true;
+    if (!leaving) inThisTab(VISIT, 1);
     window.wayfarerPlay = { state: 'running', args, experience, start_ms: Math.round(performance.now() - started) };
     setTimeout(endFullOffer, FULL_SCREEN_OFFER_MS);
     setTimeout(startFetchingAhead, AHEAD_AFTER_MS);
