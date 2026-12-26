@@ -55,7 +55,9 @@ func _join() -> void:
 		return
 	engineer = body
 	lessons = {"weight": WfWeightLesson.new(host, engineer, places), "life": WfLifeLesson.new(host, engineer, places)}
-	if not kept["met"]:
+	if WfAssignments.lesson() != "":
+		_teach_at_once(WfAssignments.lesson())
+	elif not kept["met"]:
 		_come_to_meet_the_visitor()
 	WfPacks.fetch_optional(CREW_PACK)
 
@@ -67,6 +69,13 @@ func _come_to_meet_the_visitor() -> void:
 	engineer.stand_at(engineer.place_of(Vector2(engineer.lane_x, from.y)), -engineer.spinward_at(engineer.place_of(from)))
 	engineer.walk_to(stand["at"], stand["faces"], false)
 
+func _teach_at_once(which: String) -> void:
+	_call_the_engineer()
+	engineer.leaves_by.clear()
+	engineer.stand_at(_stand_of(which)["at"], _stand_of(which)["faces"])
+	_begin(which)
+	_look_at_the_engineer()
+
 func _stand_of(which: String) -> Dictionary:
 	return WfDeckPerson.stand_in(places, which)
 
@@ -74,6 +83,8 @@ func lesson() -> RefCounted:
 	return lessons.get(topic)
 
 func _next_topic() -> String:
+	if WfAssignments.lesson() != "":
+		return WfAssignments.lesson()
 	if WfFirstShift.under_way() and kept["done"].has("weight"):
 		return ""
 	for name in TOPICS:
@@ -105,7 +116,7 @@ func step(dt: float) -> void:
 
 ## Nobody waits by the ladder for a visitor who has other plans: the engineer's round goes on, and Use beside them starts the talk again.
 func _back_to_work_when_idle(dt: float) -> void:
-	if topic != "" or heading_for != "" or talk != "" or crew.member("engineer").on_shift:
+	if WfAssignments.lesson() != "" or topic != "" or heading_for != "" or talk != "" or crew.member("engineer").on_shift:
 		_idle_s = 0.0
 		return
 	_idle_s += dt
@@ -147,8 +158,13 @@ func _teach(dt: float) -> void:
 	if lesson().complete:
 		lesson().pause()
 		kept["done"][topic] = true
+		var taught := topic
 		topic = ""
-		if WfFirstShift.under_way():
+		if taught == WfAssignments.lesson():
+			if lessons[taught].seen() != "":
+				WfAssignments.finish(lessons[taught].seen())
+			WfInput.touch.open_assignments()
+		elif WfFirstShift.under_way():
 			host.say("Engineer: that is all there is to it. The ladder leads on to the trunk, where nothing weighs anything.")
 		else:
 			talk = "menu" if _visitor_within(VOICE_WITHIN_M) else ""

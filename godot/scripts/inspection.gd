@@ -270,7 +270,10 @@ static func step_exterior(ops) -> void:
 			if ops.docked and ops.docked_by_flight:
 				var g0 := float(state().get("drone_gas_kg_at_release", ops.drone_gas.usable()))
 				mark("recover", {"drone_gas_used_kg": snappedf(maxf(0.0, g0 - ops.drone_gas.usable()), 0.0001)})
-				ops.say("Drone recovered and docked on your suit. Go back along the rail to the hatch (%s)." % ops.key("evaops.go"))
+				if WfAssignments.running("fixture"):
+					WfAssignments.finish_outside(seen())
+				else:
+					ops.say("Drone recovered and docked on your suit. Go back along the rail to the hatch (%s)." % ops.key("evaops.go"))
 
 ## The drone's Use: true when it was this task's observation (or a refusal for another fixture).
 static func drone_observe(ops, h: Dictionary) -> bool:
@@ -303,6 +306,10 @@ static func on_exterior_exit(ops) -> void:
 	var ready: bool = next_step() == "reenter" and (at_the_hatch or ops.airlock.inside() and ops.drone_parked)
 	_remember(ops)
 	set_flag("reentering", ready)
+
+static func seen() -> String:
+	return "%s shows no damage from %.1f m away. The drone is back on your suit and used %d g of nitrogen." % [result()["label"], result()["range_m"],
+		roundi(float(state()["drone_gas_used_kg"]) * 1000.0)]
 
 static func wants_hatch() -> bool:
 	return active() and state().get("egress", false)

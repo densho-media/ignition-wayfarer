@@ -121,14 +121,16 @@ function offerNewFlight(button) {
   if (!button) return;
   let session = null;
   try { session = JSON.parse(sessionStorage.getItem('wayfarerSession')); } catch (e) { return; }
-  if (!(session?.flight_days >= 0.1)) return;
+  const ownVisit = session?.assignments?.free ?? session;      // set aside while a short assignment runs on a practice ship
+  if (!(ownVisit?.flight_days >= 0.1)) return;
   button.hidden = false;
   const question = Object.assign(document.createElement('span'), { className: 'sure', hidden: true, textContent: 'Are you sure? The voyage under way ends. ' });
   const choice = (label, act) => Object.assign(document.createElement('button'), { type: 'button', className: 'secondary', textContent: label, onclick: act });
   const ask = asking => { question.hidden = !asking; button.hidden = asking; };
   const keep = choice('Keep flying', () => { ask(false); button.focus(); });
   const bringBack = choice('Yes, bring it back', () => {
-    sessionStorage.setItem('wayfarerSession', JSON.stringify({ ...session, flight: {}, flight_days: 0 }));
+    Object.assign(ownVisit, { flight: {}, flight_days: 0 });
+    sessionStorage.setItem('wayfarerSession', JSON.stringify(session));
     ask(false);
     button.textContent = 'The ship is back at the Yard';
     button.disabled = true;

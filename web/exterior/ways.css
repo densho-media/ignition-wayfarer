@@ -9,7 +9,7 @@
 .way-notes p { margin: 0 0 4px; }
 @media (min-width: 700px), (max-height: 499px) {
   .wos-launch.ways { grid-template-columns: 1fr 1fr; }
-  .ways > h1, .ways > .lead, .ways > #route, .ways > #engineer, .way-notes { grid-column: 1 / -1; }
+  .ways > h1, .ways > .lead, .ways > #route, .ways > #engineer, .way-wide, .way-notes { grid-column: 1 / -1; }
   .ways .wos-thumb { aspect-ratio: 5 / 2; }
   .ways .wos-thumb img { height: 100%; object-fit: cover; }
 }

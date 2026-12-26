@@ -95,6 +95,7 @@ func sends_the_visitor() -> bool:
 func use() -> void:
 	match beat:
 		"hold": _let_go()
+		"landed" when WfAssignments.running("ball"): complete = true
 		"landed":
 			_put_the_ball_away()
 			beat = "walk"
@@ -115,7 +116,7 @@ func card() -> Dictionary:
 			return {"words": "Watch the mark straight below it."}
 		"landed":
 			return {"words": "It lands %d cm beside the mark. The ball flew straight on, and the floor turned under it." % roundi(fall.lands_beside_m() * 100.0),
-				"use": "Feel it yourself", "ops": "Drop it again", "certainty": "Physics. Ring speed and size: ship design."}
+				"use": "Done" if WfAssignments.running("ball") else "Feel it yourself", "ops": "Drop it again", "certainty": "Physics. Ring speed and size: ship design."}
 		"walk":
 			var both: bool = walked_g["with"] > 0.0 and walked_g["against"] > 0.0
 			return {"words": "Now you. Walk along the ring, then turn and walk back. %s" % ("Against the spin you are lighter: you cancel some of the turning." if both else "Which way are you lighter?"),
@@ -129,6 +130,10 @@ func card() -> Dictionary:
 			return {"words": "Half the distance to the middle, half the weight. In the middle you float.",
 				"bars": _climb_bars(), "use": "Got it"}
 	return {}
+
+## What the assignment brought to light, "" before the ball has landed.
+func seen() -> String:
+	return "The ball landed %d cm beside the mark, not on it." % roundi(fall.lands_beside_m() * 100.0) if fall != null else ""
 
 func _bar(name: String, g: float) -> Array:
 	return [name, g / 0.6, "%.2f g" % g if g > 0.0 else "try it", -1.0]

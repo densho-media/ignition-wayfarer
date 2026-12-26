@@ -104,6 +104,8 @@ func _ready() -> void:
 	say(voyage_helm.welcome() if WfFirstShift.under_way() and voyage_helm != null else WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
 		"The flight check's path from Earth orbit to Mars, flown by the flight study's earlier ship of %s t at departure." % WfFlightModel._num(roundf(float(model.sc["ship"]["m0_kg"]) / 1000.0)))
 	_process(0.0)
+	if WfAssignments.running("cooling"):
+		begin_practice()
 	print("WF_HELM ready")
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
@@ -315,6 +317,9 @@ func begin_practice() -> void:
 	_show_flight(practice.voyage)
 
 func end_practice() -> void:
+	if WfAssignments.running("cooling"):
+		WfInput.touch.open_assignments()
+		return
 	practice.close()
 	practice.queue_free()
 	practice = null
@@ -408,6 +413,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not WfInput.pressed(e):
 		return
 	var action: String = WfInput.action_of(e, ["helm"])
+	if WfAssignments.takes(action):
+		get_viewport().set_input_as_handled()
+		return
 	if practice != null and practice.act(action):
 		get_viewport().set_input_as_handled()
 		return

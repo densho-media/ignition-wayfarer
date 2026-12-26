@@ -582,6 +582,14 @@ the page's to write; the game only reads `yard`. A new visit after an ended shif
 with `--yard-scan=25:repair` (guided, by the visitor's own inputs, with a reload) or `--straight-through` (every lesson skipped)
 (`check_first_shift.gd`, WF_GODOT_FIRST_SHIFT), `tests/trainee_state_check.mjs` and `tests/verify_trainee_route_browser.cjs` for the pages.
 
+**Short assignments (#252).** `WfAssignments` (`scripts/assignments.gd`) lists them and holds their state in the session's `assignments`: the one
+under way, what it brought about, how often each was done, and `free`, the visitor's own visit as `WfSession.visit()` returns it. Beginning,
+starting again and ending all open the scene anew (`WfSession.leave_for`) after `take_up_visit()` has put the practice visit or the own one in
+place, so nothing of either can reach the other. The address names the assignment while it runs (`#exterior-assignment-drone`), so a reload goes
+on with it and any other start ends it. Actions that lead away open the panel (`wf_touch.gd`) first. `web/play/trainee-route.js` and `launch.js`
+read `free` meanwhile. Natively `-- --assignment=<id>` with the scene. Check: `-- --check-assignments --tour` (`check_assignments.gd`,
+WF_GODOT_ASSIGNMENTS): all five twice in two orders, with a new start, a reload and an early end between them.
+
 **Flight and helm (WF-9, #93).** `WfSession.flight` (`scripts/flight/flight_model.gd`, `WfFlightModel`) is the ship's flight: it reads
 `generated/wf_flight_v1.json` (copied from `data/simulations/` by `runtime-export` and the web package; written by
 `python3 lab/studies/flight-state/runtime_scenario.py` from the #88 study), integrates in float64 with a Runge-Kutta-Nyström step on the

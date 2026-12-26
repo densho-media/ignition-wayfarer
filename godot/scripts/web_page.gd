@@ -59,6 +59,11 @@ static func start_variant() -> String:
 		return "hatch"
 	return ""
 
+## The short assignment the page asked for ("ball" for #interior-assignment-ball), or "".
+static func assignment() -> String:
+	var hash = ask("location.hash")
+	return str(hash).to_lower().get_slice(WfAssignments.IN_THE_ADDRESS, 1) if hash != null and WfAssignments.IN_THE_ADDRESS in str(hash) else ""
+
 static func reduced_motion() -> bool:
 	return _web() and bool(JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches", true))
 
@@ -77,7 +82,7 @@ static func start_room() -> String:
 ## Tell the page which experience and start variant now run (it updates its title, Exit link and the address hash, which a reload opens).
 static func scene(experience: String, variant := "") -> void:
 	if _web():
-		JavaScriptBridge.eval("window.wayfarerScene && window.wayfarerScene(%s, %s);" % [JSON.stringify(experience), JSON.stringify(variant)], true)
+		JavaScriptBridge.eval("window.wayfarerScene && window.wayfarerScene(%s, %s);" % [JSON.stringify(experience), JSON.stringify(WfAssignments.address(variant))], true)
 
 ## The page answers a press for another perspective at once, before the scene change holds the browser still;
 ## answer_painted() returns in the next frame, once the browser had its chance to draw it.

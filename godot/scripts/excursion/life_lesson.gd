@@ -33,6 +33,8 @@ var beat := ""
 var complete := false
 var clock_s := 0.0
 var limit_after_s := 0.0
+var air_lasts_s := 0.0
+var cool_lasts_s := 0.0
 var steady_x := 0.0
 var steady_k := 0.0
 var leaves_w := {}
@@ -201,6 +203,15 @@ func card() -> Dictionary:
 				"use": "Back inside", "certainty": "The colours show temperature, not what your eyes would see. Open: how large the rings' surfaces must be."}
 	return {}
 
+## What the assignment brought to light, "" before any limit was reached.
+func seen() -> String:
+	var found := []
+	if air_lasts_s > 0.0:
+		found.append("Without the unit the air lasted %d hours." % roundi(air_lasts_s / HOUR_S))
+	if cool_lasts_s > 0.0:
+		found.append("Without the cooling it was too warm after %d minutes." % roundi(cool_lasts_s / MINUTE_S))
+	return " ".join(found)
+
 func _clock(since: String, unit_s: float, unit: String, rate: float) -> String:
 	return "%.1f %s %s, shown %d times faster" % [clock_s / unit_s, unit, since, roundi(rate)]
 
@@ -230,6 +241,7 @@ func step(dt: float) -> void:
 			_run(dt * AIR_RATE)
 			if co2_share() >= float(model.p["co2_max"]):
 				limit_after_s = clock_s
+				air_lasts_s = clock_s
 				beat = "air_limit"
 		"air_back":
 			_run(dt * AIR_RATE)
@@ -239,6 +251,7 @@ func step(dt: float) -> void:
 			_run(dt * HEAT_RATE)
 			if warmth_k() >= float(model.p["T_max"]):
 				limit_after_s = clock_s
+				cool_lasts_s = clock_s
 				beat = "heat_limit"
 		"heat_back":
 			_run(dt * COOLING_RATE)

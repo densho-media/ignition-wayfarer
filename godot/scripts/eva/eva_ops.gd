@@ -154,6 +154,7 @@ func _ready() -> void:
 	if not WfSession.arrived_from.is_empty():
 		say(WfSession.arrival_line())
 	WfInspection.on_exterior(self)                   # WF-7 (#91): the inspection task carried out of the walk
+	WfDroneRecovery.on_exterior(self)
 	WfInput.begin("exterior")                        # CTRL-001: asks only what Explore Exterior still needs (turn, boots; moves are shared)
 	print("WF_EVA_OPS ready")
 	if "--check-eva-ops" in OS.get_cmdline_user_args():
@@ -627,8 +628,8 @@ func place_suit(frame: Transform3D, v := Vector3.ZERO) -> void:
 	PhysicsServer3D.body_set_state(suit.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
 	suit_ctl.face(suit.global_transform.basis)
 
-func place_drone(body: Transform3D) -> void:
-	_set_body(drone, body, Vector3.ZERO, Vector3.ZERO)
+func place_drone(body: Transform3D, moves_m_s := Vector3.ZERO) -> void:
+	_set_body(drone, body, moves_m_s, Vector3.ZERO)
 
 func _set_body(b: RigidBody3D, t: Transform3D, v: Vector3, w: Vector3) -> void:
 	b.global_transform = t
@@ -966,6 +967,7 @@ func _physics_process(dt: float) -> void:
 	if not tour.travelling:
 		tour.pace(dt, drone, _only_the_drone_is_under_way())
 	WfInspection.step_exterior(self)
+	WfDroneRecovery.step(self)
 	feel.step(dt)
 	if check != null:
 		check.tick(dt)
@@ -1270,6 +1272,8 @@ const ENDS_TRAVEL := ["evaops.assist", "evaops.att_hold", "evaops.pos_hold", "ev
 
 ## Every player action, by registry id (the headless check uses the same entry point).
 func do_action(id: String) -> void:
+	if WfAssignments.takes(id):
+		return
 	if airlock.takes(id):
 		return
 	if id == "evaops.dock" and drone_station.use():
@@ -1943,6 +1947,8 @@ static func requested_start() -> String:
 	var args := OS.get_cmdline_user_args()
 	if "--check-eva-ops" in args or "--hatch" in args or "--first-flight" in args or WfWebPage.start_variant() in ["hatch", "first_flight"]:
 		return "HATCH"
+	if WfAssignments.under_way() != "":
+		return "HATCH"
 	if WfAirlockPassage.arriving() and not "--walkway" in args and WfWebPage.start_variant() != "walkway":
 		return WfAirlockPassage.START
 	if WfInspection.wants_hatch():                   # WF-7 (#91): out through the EVA airlock for the inspection
@@ -1987,6 +1993,8 @@ func start_walkway(announce: bool) -> void:
 		scenario_event("start:walkway")
 
 func _keep_in_session() -> void:
+	if not is_inside_tree():
+		return
 	if start_kind == WfAirlockPassage.START and suit != null and suit.is_inside_tree():
 		var kept := airlock.record()
 		WfSession.airlock = {} if kept.is_empty() else {"outside": kept}

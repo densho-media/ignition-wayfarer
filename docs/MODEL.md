@@ -2332,6 +2332,11 @@ utility row.
   Moon, lift, harbor, Yard, aboard with the inspection above, flight. The spacewalk names fixture 25 as the one seen at the Yard, with its scan
   (SIMULATION; a repair is in the record, not drawn), and the shift ends once the tugs have let the ship go. The habitats and the experiments are
   trips beside it that lead back. Nothing is locked, and a visitor who does not join stores nothing.
+- **Short assignments (#252).** Five tasks of a few minutes, in any order and as often as wanted: the falling ball and the air unit on ring A,
+  the fixture's inspection and a loose drone outside, the cold blade at the helm. They reuse the engineer's lessons, the inspection, the drone's own
+  docking and the cooling practice, and each ends with what it brought about. All run on a practice ship at its berth that begins the same way
+  every time; only which blade fails changes from run to run. The visitor's own visit, flight and clock are set aside and come back as they were.
+  SIMULATION; the drone's drift (0.08 m/s from about 11 m away) is PROTOTYPE staging.
 - **A working radiator blade (#247).** Ship 3D (`viewer/#blade=3…`, `web/viewer/blade.js`) shows one of the three HOT blades in place, alone or cut
   across a section, with the drawn lithium route, the service places and one section that can be shut off and opened again. Its data
   (`build.blade_file`, `src/wayfarer/blade_inspection.py`) come from the generators' inputs: section S0 and the six equal H6a sections, the area

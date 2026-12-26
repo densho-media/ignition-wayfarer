@@ -29,6 +29,7 @@ const HELP := {"demo.autoplay": "Let the chapter's body actions run by themselve
 const MOUSE_AFTER_TOUCH_MS := 700   # a real mouse click this soon after a touch at the same place is the browser's echo of it
 const PAGE_FOOT_PX := 48.0     # the page's Exit link and the Controls button in the lower left corner, except on a touch-first device
 const SCENE_SETTLED_FRAMES := 3
+const ASSIGNMENT_MODES := ["assignments", "assignment", "reason"]
 const PAGE_ROW := Vector2(232.0, 58.0)    # the web page's Exit and Full screen buttons over the canvas (shell.html, top left)
 const NARROW_PX := 640.0
 const DESKTOP_DESIGN_CSS_PX := Vector2(1280.0, 800.0)
@@ -49,6 +50,7 @@ var scene_frames := 0          # since the scene first answered: its texts stand
 var shown := false
 var mode := ""                 # "" | welcome | help (modal panels)
 var was_paused := false
+var mouse_before := Input.MOUSE_MODE_VISIBLE
 var stick := Vector2.ZERO      # -1..1 after the dead zone (x right, y down)
 var stick_base := Vector2.ZERO
 var stick_touch := -1
@@ -191,7 +193,10 @@ func visible_controls() -> bool:
 # ---- input -------------------------------------------------------------------------------------------------------------------------
 
 func _input(e: InputEvent) -> void:
-	if e is InputEventScreenTouch:
+	if mode in ASSIGNMENT_MODES and not e.is_echo() and (e.is_action_pressed(WfAssignments.PANEL) or e.is_action_pressed("ui.cancel")):
+		close_panel()
+		get_viewport().set_input_as_handled()
+	elif e is InputEventScreenTouch:
 		if e.pressed:
 			_down(e.index, e.position)
 		else:
@@ -514,6 +519,8 @@ func _fire(b: Dictionary) -> void:
 		open_help()
 	elif id == "touch.menu":
 		_open("menu")
+	elif id == WfAssignments.PANEL:
+		open_assignments()
 	elif id == "touch.right":
 		right_look = not right_look
 		_rstick_release()
@@ -532,7 +539,7 @@ func _press_look(b: Dictionary, down: bool) -> void:
 func _process(dt: float) -> void:
 	_settle(dt)
 	var p = I.touch_provider
-	state = p.call() if p is Callable and p.is_valid() else {}
+	state = WfAssignments.on_screen(p.call()) if p is Callable and p.is_valid() else {}
 	scene_frames = 0 if state.is_empty() else scene_frames + 1
 	if state.is_empty() and stick_touch >= 0:
 		_stick_release()
@@ -784,6 +791,8 @@ func _open(m: String) -> void:
 	_show_panel()
 
 func close_panel() -> void:
+	if mode in ASSIGNMENT_MODES:
+		Input.mouse_mode = mouse_before
 	mode = ""
 	get_tree().paused = was_paused
 	dim.visible = false
@@ -798,6 +807,56 @@ func open_welcome() -> void:
 
 func open_help() -> void:
 	_open("help")
+
+func _assignments_fit_here() -> bool:
+	return WfSession.perspective != "" and not state.is_empty() and not state.get("training", false)
+
+## The short assignments: the list, or the one under way. False where a training has its own lesson plan.
+func open_assignments() -> bool:
+	if not _assignments_fit_here() or I.overlay.is_modal():
+		return false
+	mouse_before = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_open("assignments" if WfAssignments.under_way() == "" else "assignment")
+	return true
+
+func _answered(what_follows: Callable) -> void:
+	close_panel()
+	what_follows.call()
+
+func _list_the_assignments() -> void:
+	panel_title.text = "SHORT ASSIGNMENTS"
+	panel_body.text = WfAssignments.list_words()
+	for job in WfAssignments.offered():
+		_panel_button(("✓ " if WfAssignments.times_done(job["id"]) > 0 else "") + job["title"], _answered.bind(WfAssignments.begin.bind(job["id"])))
+	_panel_button("Close" if WfAssignments.under_way() == "" else "Back", close_panel if WfAssignments.under_way() == "" else _open.bind("assignment"), true)
+
+func _show_the_assignment(with_the_reason: bool) -> void:
+	panel_title.text = WfAssignments.title().to_upper()
+	panel_body.text = WfAssignments.words() + ("\n\n" + WfAssignments.explanation() if with_the_reason else "")
+	var back := ["End, back to your visit", _answered.bind(WfAssignments.end)]
+	var go_on := ["Go on", close_panel]
+	var first: Array = back if WfAssignments.finished() else go_on
+	_panel_button(first[0], first[1], true)
+	if not with_the_reason:
+		_panel_button("Why?", _open.bind("reason"))
+	else:
+		_offer_the_science(WfAssignments.science())
+	_panel_button("Start again", _answered.bind(WfAssignments.begin_again))
+	_panel_button("Another one", _open.bind("assignments"))
+	var last: Array = go_on if WfAssignments.finished() else back
+	_panel_button(last[0], last[1])
+
+func _offer_the_science(page: Array) -> void:
+	if not page.is_empty() and OS.has_feature("web"):
+		_panel_button("Science: " + page[1], func(): _js("void window.open(%s, '_blank', 'noopener')" % JSON.stringify("../" + page[0]), null))
+
+func _hand_the_keyboard_the_first_button() -> void:
+	for b in panel_buttons.get_children():
+		b.focus_mode = Control.FOCUS_ALL
+	var fresh := panel_buttons.get_children().filter(func(b): return not b.is_queued_for_deletion())
+	if not I.uses_touch_labels():
+		fresh[0].grab_focus()
 
 func welcome_due() -> bool:
 	return primary and not I.touch_intro_done and I.prompts_enabled() and not is_modal() and not I.overlay.is_modal()
@@ -823,6 +882,12 @@ func _show_panel() -> void:
 	dim.visible = true
 	panel.visible = true
 	match mode:
+		"assignments", "assignment", "reason":
+			if mode == "assignments":
+				_list_the_assignments()
+			else:
+				_show_the_assignment(mode == "reason")
+			_hand_the_keyboard_the_first_button()
 		"welcome":
 			panel_title.text = "TOUCH CONTROLS"
 			panel_body.text = _welcome_words() + "\n?: this help and your settings." + ("\n\nHold the phone sideways for the widest view." if narrow() else "")
@@ -853,6 +918,8 @@ func _show_panel() -> void:
 				"on" if I.preference != "EXPERIENCED" else "off"])
 			panel_body.text = "\n".join(lines)
 			_panel_button("Close", close_panel, true)
+			if _assignments_fit_here():
+				_panel_button("Short assignments", open_assignments)
 			if state.has("menu"):
 				_panel_button("More actions", _open.bind("menu"))
 			else:

@@ -555,6 +555,8 @@ func step(dt: float) -> void:
 # ---- pointer and words -----------------------------------------------------------------------------------------------------------------------
 
 func waypoint() -> Dictionary:
+	if WfAssignments.running("drone"):
+		return WfDroneRecovery.waypoint(host)
 	if not touring:
 		return WfInspection.waypoint(host) if WfInspection.active() else host.scenario.waypoint()
 	if resting() or viewing >= 0 or way.size() < 2:

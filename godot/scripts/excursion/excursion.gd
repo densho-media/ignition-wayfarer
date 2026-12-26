@@ -395,7 +395,9 @@ func _ready() -> void:
 		var exploring := start_mode == "RING" and (tour_requested() or not shift_requested())
 		if not exploring:
 			worker = WfWorker.new(self)
-		if WfFirstShift.under_way():
+		if WfAssignments.under_way() != "":
+			_bring_the_engineer()
+		elif WfFirstShift.under_way():
 			_add_the_pointer()
 			_bring_the_engineer()
 		elif exploring or WfInspection.complete():
@@ -474,6 +476,10 @@ func _ready() -> void:
 		var journey_check := WfJourneyCheck.new()
 		journey_check.name = "WfJourneyCheck"
 		get_tree().root.add_child.call_deferred(journey_check)
+	if "--check-assignments" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfAssignmentsCheck") == null:
+		var assignments_check := WfAssignmentsCheck.new()
+		assignments_check.name = "WfAssignmentsCheck"
+		get_tree().root.add_child.call_deferred(assignments_check)
 	if "--check-first-shift" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfFirstShiftCheck") == null:
 		var first_shift_check := WfFirstShiftCheck.new()
 		first_shift_check.name = "WfFirstShiftCheck"
@@ -1219,7 +1225,11 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not WfInput.pressed(e):
 		return
 	# CTRL-001: dispatch on the action the player's binding names, never on a key.
-	match WfInput.action_of(e, ["excursion"]):
+	var action: String = WfInput.action_of(e, ["excursion"])
+	if WfAssignments.takes(action):
+		get_viewport().set_input_as_handled()
+		return
+	match action:
 		"exc.use": use()
 		"exc.ops": ops()
 		"exc.view": view_out = not view_out
@@ -3053,6 +3063,8 @@ func _goal_text() -> String:
 		return equipment.goal_text()
 	if ctl.busy():
 		return "Undocking and spinning up the rings" if ctl.target == "COAST" else "Stopping the rings and docking"
+	if WfAssignments.under_way() != "":
+		return WfAssignments.goal_line()
 	if tour != null:
 		return tour.goal_text()
 	var line_out := _excursion_goal()
@@ -3259,6 +3271,11 @@ func use_label() -> String:
 ## MOB-001 touch controls now: the stick along the line (1d) or on the deck (2d), the look drag, Use when something is in reach, Ops at
 ## a trunk panel, View and the ring map (wf_touch.gd draws and routes them; the buttons send the same actions as the keys).
 func touch_state() -> Dictionary:
+	var now := _touch_controls()
+	now["training"] = _training()
+	return now if actor != null else {}
+
+func _touch_controls() -> Dictionary:
 	if actor == null:
 		return {}
 	if ship_map != null and ship_map.visible:
