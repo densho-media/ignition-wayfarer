@@ -106,6 +106,8 @@ static func walk_goal(host) -> String:
 	var t := target()
 	var mv := "%s/%s" % [host.key("player.move_forward"), host.key("player.move_back")]
 	match next_step():
+		"suit" when WfFirstShift.under_way():
+			return "First shift · %s: suit up at the EVA airlock" % t.get("label", "")
 		"suit":
 			return "INSPECTION %s. Float forward along the trunk (%s) to the EVA airlock at its forward end (yellow tag) and press %s: suit up inside it." % [
 				t.get("label", ""), mv, host.key("exc.use")]

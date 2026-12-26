@@ -196,7 +196,7 @@ func use_station() -> String:
 	mark("station")
 	save()
 	var on_the_deck: Array = rows[0] if not rows.is_empty() else [0.0, 0.0]
-	return "Checked in, shift done. Standing on the deck your middle was %.1f m from the axis and felt %.2f g. Here you feel nothing: only the ring gives weight.%s" % [
+	return "Checked in%s. Standing on the deck your middle was %.1f m from the axis and felt %.2f g. Here you feel nothing: only the ring gives weight.%s" % ["" if WfFirstShift.under_way() else ", shift done",
 		on_the_deck[0], on_the_deck[1], WfInspection.station_text()]
 
 ## A few points of the measured profile, deck to trunk: [radius m, g at rest].
