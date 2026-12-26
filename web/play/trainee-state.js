@@ -12,7 +12,7 @@ const buildStage = stop => ({ href: `engineering/build/#visit-${stop}`, start: n
 const launcher = (href, start) => () => ({ href, start });
 
 // Stops reuse the IDs of what they point at: the build page's trace stages (its visit to Luna Yard opens at them), the inspection's steps, the habitat tour's checkpoints
-// and the simulations' addresses. `start` is the launcher button to press ('' is a launcher's main Start). `suggests` are the few stops the route proposes.
+// and the simulations' addresses. The first shift runs from Luna to flight; an `aside` is a trip beside it that leads back. `start` is the launcher button to press ('' is a launcher's main Start). `suggests` are the few stops the route proposes.
 export const CHECKPOINTS = freeze([
   { id: 'luna', stops: ['surface'], open: buildStage },
   { id: 'lift', stops: ['lift'], open: buildStage },
@@ -20,19 +20,22 @@ export const CHECKPOINTS = freeze([
   { id: 'yard', stops: ['yard', 'qa', 'install'], open: buildStage },
   { id: 'inspection', stops: ['select', 'suit', 'exit', 'handrail', 'handoff', 'observe', 'return', 'recover', 'reenter'],
     open: launcher('interior/', '#interior-shift') },
-  { id: 'habitats', stops: ['SECTOR_A1', 'SECTOR_A2', 'SECTOR_A3', 'LAP_A', 'TUBE_A', 'TRUNK', 'DECK_B', 'SECTOR_B1', 'SECTOR_B2',
+  { id: 'flight', stops: [], open: launcher('exterior/', '#helm') },
+  { id: 'habitats', aside: true, stops: ['SECTOR_A1', 'SECTOR_A2', 'SECTOR_A3', 'LAP_A', 'TUBE_A', 'TRUNK', 'DECK_B', 'SECTOR_B1', 'SECTOR_B2',
     'SECTOR_B3', 'LAP_B', 'BACK_A'], open: launcher('interior/', '') },
-  { id: 'experiments', stops: ['fusion-ignition', 'fiji-drive', 'fusion', 'ignition', 'first-ignition', 'human-g', 'burn',
+  { id: 'experiments', aside: true, stops: ['fusion-ignition', 'fiji-drive', 'fusion', 'ignition', 'first-ignition', 'human-g', 'burn',
     'flight', 'fortress', 'dust', 'protection', 'mission', 'compare', 'breakthrough-lab'],
     suggests: ['dust', 'fusion', 'fiji-drive'],
     open: stop => ({ href: `engineering/${stop}/`, start: null }) },
-  { id: 'flight', stops: [], open: launcher('exterior/', '#helm') },
 ]);
 
 const checkpoint = id => CHECKPOINTS.find(c => c.id === id) || null;
-const following = id => CHECKPOINTS[CHECKPOINTS.findIndex(c => c.id === id) + 1]?.id ?? null;
+export const SHIFT = freeze(CHECKPOINTS.filter(c => !c.aside).map(c => c.id));
+const SCANS = ['pass', 'repair'];
 const hasStop = (id, stop) => !!checkpoint(id)?.stops.includes(stop);
 const isRecord = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const following = (id, outcomes) => (checkpoint(id).aside ? SHIFT.find(part => !outcomes[part]) ?? SHIFT.at(-1) : SHIFT[SHIFT.indexOf(id) + 1]);
+const isWitnessed = yard => isRecord(yard) && Number.isInteger(yard.fixture) && SCANS.includes(yard.scan);
 
 export const newState = () => ({ schema: SCHEMA, mode: 'undecided', at: null, route: null, outcomes: {}, stops: {}, trail: [] });
 
@@ -46,7 +49,7 @@ function moveTo(state, id) {
 function leaveCheckpoint(state, outcome) {
   if (!state.at) return state;
   const outcomes = { ...state.outcomes, [state.at]: state.outcomes[state.at] === 'done' ? 'done' : outcome };
-  return state.mode === 'apprentice' ? moveTo({ ...state, outcomes }, following(state.at)) : { ...state, outcomes };
+  return state.mode === 'apprentice' ? moveTo({ ...state, outcomes }, following(state.at, outcomes)) : { ...state, outcomes };
 }
 
 export const actions = freeze({
@@ -54,6 +57,7 @@ export const actions = freeze({
   exploreFreely: (state, id = null) => moveTo({ ...state, mode: 'free' }, id),
   visit: moveTo,
   reachStop: (state, stop) => (hasStop(state.at, stop) ? { ...state, stops: { ...state.stops, [state.at]: stop } } : state),
+  witness: (state, fixture, scan) => (isWitnessed({ fixture, scan }) ? { ...state, yard: { fixture, scan } } : state),
   complete: state => leaveCheckpoint(state, 'done'),
   skip: state => leaveCheckpoint(state, 'skipped'),
   back: state => (state.trail.length ? { ...moveTo(state, state.trail.at(-1)), trail: state.trail.slice(0, -1) } : state),
@@ -86,6 +90,7 @@ export function readState(text) {
     outcomes: known(raw.outcomes, (id, v) => v === 'done' || v === 'skipped'),
     stops: known(raw.stops, hasStop),
     trail: (Array.isArray(raw.trail) ? raw.trail : []).filter(checkpoint).slice(-TRAIL_LIMIT),
+    ...(isWitnessed(raw.yard) && { yard: { fixture: raw.yard.fixture, scan: raw.yard.scan } }),
   };
   return { state, problem: sameContent(state, raw) ? null : 'repaired' };
 }

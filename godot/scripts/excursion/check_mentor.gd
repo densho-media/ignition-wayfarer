@@ -17,10 +17,14 @@ var ladder := WfExcursionCheck.new()
 var shots_dir := ""
 var shot_count := 0
 
-func run(host: WfExcursion) -> void:
+func beside(host: WfExcursion) -> WfMentorCheck:
 	h = host
 	walker.h = host
 	ladder.h = host
+	return self
+
+func run(host: WfExcursion) -> void:
+	beside(host)
 	var started := Time.get_ticks_msec()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
@@ -31,7 +35,8 @@ func run(host: WfExcursion) -> void:
 		_fail("the engineer is not in the walk")
 	else:
 		if not "--only=life" in OS.get_cmdline_user_args():
-			await _weight()
+			await weigh()
+			await _back_down_to_the_deck()
 		if not "--only=weight" in OS.get_cmdline_user_args():
 			await _life()
 			await _wander()
@@ -42,7 +47,7 @@ func run(host: WfExcursion) -> void:
 		"wall_s": snappedf((Time.get_ticks_msec() - started) / 1000.0, 0.1), "physics_frames": Engine.get_physics_frames()}))
 	h.get_tree().quit(0 if fails.is_empty() else 1)
 
-func _weight() -> void:
+func weigh() -> void:
 	var m := h.mentor
 	m.engineer.figure.socket("sole_l")
 	await _until(func(): return m.talk == "greeting", 20.0, "the greeting")
@@ -101,6 +106,8 @@ func _weight() -> void:
 	await _shot("climbed")
 	await _press("exc.use")
 	_expect(m.kept["done"].has("weight") and m.topic == "", "the weight lesson does not end")
+
+func _back_down_to_the_deck() -> void:
 	await ladder.line_to(h.line.length())
 	await _until(func(): return h.move == "WALK", 60.0, "stepping off the ladder")
 

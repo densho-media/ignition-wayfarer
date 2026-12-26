@@ -148,7 +148,7 @@ func _fly_until(phase: String) -> void:
 		voyage.tick(FLIGHT_STEP_S)
 	fail("the voyage did not come to %s (%s)" % [phase, voyage.phase])
 
-func _helm(old: Node) -> Node:
+func _helm(old) -> Node:
 	for i in 60 * 120:
 		await get_tree().physics_frame
 		var scene := get_tree().current_scene

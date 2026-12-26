@@ -35,6 +35,7 @@ var habitat := {}                       # {tour, engineer}: the habitat's places
 var spacewalk := {}                     # the stops seen on the flight round the ship (WfExteriorTour)
 var airlock := {}                       # suited in or beyond the EVA airlock: its pressure cycle and what is outside (WfAirlockPassage)
 var on_shift := false                   # the walk is the crew shift, not the free tour
+var first_shift := {}                   # the optional first shift from ring A to free flight (WfFirstShift): when it began and ended
 var held_inside := ""                   # why the page's spacewalk opened as the walk instead
 var practice := {}                      # the cooling exercise at the helm (WfCoolingExercise): how often it was done and, while it waits, its own flight
 var flight_waits := false               # the mission clock stands: the next burn would start with the visitor outside
@@ -331,11 +332,11 @@ func publish() -> void:
 	var rec := {"schema": SCHEMA, "clock_s": snappedf(clock_s, 0.01), "perspective": perspective, "place": place,
 		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1),
 		"worker_steps": (worker.get("done", {}) as Dictionary).keys(), "inspection": inspection, "flight": flight_record(),
-		"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "airlock": airlock, "on_shift": on_shift, "flight_waits": flight_waits}
+		"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "airlock": airlock, "on_shift": on_shift, "first_shift": first_shift, "flight_waits": flight_waits}
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
 		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "perspective": perspective, "switches": switches.size(), "worker": worker, "inspection": inspection,
-			"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "airlock": airlock, "on_shift": on_shift, "practice": practice,
+			"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "airlock": airlock, "on_shift": on_shift, "first_shift": first_shift, "practice": practice,
 			"flight": flight.save() if flight != null and flight.ok else {}, "flight_kind": flight_kind(),
 			"flight_days": flight.met / 86400.0 if flight != null and flight.ok else 0.0}, "", true, true)   # full precision: the flight resumes bit for bit
 		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
@@ -347,7 +348,7 @@ func _restore() -> void:
 	var d = JSON.parse_string(str(raw)) if raw != null and str(raw) != "" else null
 	if d is Dictionary and int(d.get("schema", 0)) == SCHEMA:
 		clock_s = maxf(0.0, float(d.get("clock_s", 0.0)))
-		for part in ["worker", "inspection", "walk", "habitat", "spacewalk", "airlock", "practice"]:
+		for part in ["worker", "inspection", "walk", "habitat", "spacewalk", "airlock", "practice", "first_shift"]:
 			set(part, d.get(part, {}) if d.get(part, {}) is Dictionary else {})
 		if not WfWebPage.reloaded():
 			airlock = {}

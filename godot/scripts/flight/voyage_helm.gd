@@ -8,6 +8,7 @@ const YARD_NAMED_WITHIN_M := 2.0e9
 const ARRIVAL_SHOWN_S := 20.0
 const TONNE_KG := 1000.0
 const SURE_WITHIN_S := 10.0
+const SHIFT_OVER_SHOWN_S := 45.0
 const FIRST_BUTTON_PX := Vector2(320, 60)
 const PRACTICE_BUTTON_ON_A_PHONE_PX := 236.0
 
@@ -25,6 +26,8 @@ var _asked_left_s := 0.0
 var _waited_for := ""
 var _still_away := []
 var _filmed_before_preview := false
+var shift_over := WfMentorCard.new()
+var _shift_over_left_s := 0.0
 
 func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 	_helm = helm
@@ -36,6 +39,7 @@ func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 	desk.closed.connect(desk.close)
 	desk.wait_wanted.connect(_wait_for_the_way)
 	helm.layer.add_child(desk)
+	helm.layer.add_child(shift_over)
 	_first_button()
 	_offer_practice()
 	var hull := _hull(helm.ship) if helm.ship != null else AABB(Vector3(-190, -45, -45), Vector3(380, 90, 90))
@@ -99,6 +103,8 @@ static func _hull(node: Node) -> AABB:
 	return whole
 
 func welcome() -> String:
+	if WfFirstShift.under_way() and voyage.phase in WfVoyage.STANDING:
+		return "The last part of your first shift: take the ship out. Choose where to go, and tugs pull it clear of its berth."
 	if voyage.phase == "MOORED":
 		return "The ship is moored at the Luna Yard, above the Moon."
 	if voyage.target == "":
@@ -130,6 +136,28 @@ func refresh(dt: float, eye: Vector3) -> void:
 	if voyage.phase != _phase:
 		_phase_changed(_phase)
 		_phase = voyage.phase
+	if WfFirstShift.under_way() and _helm.practice == null and voyage.phase in WfVoyage.UNDER_WAY + ["HAND"]:
+		_end_the_first_shift()
+	if shift_over.visible:
+		_shift_over_left_s -= dt
+		if _shift_over_left_s <= 0.0 or _helm.view_clear or _helm.practice != null:
+			_put_the_card_away()
+		shift_over.place(_helm.get_viewport().get_visible_rect().size)
+		if WfInput.compact() and _helm.held_upright():
+			shift_over.position.y = _helm.hud.position.y
+
+func _end_the_first_shift() -> void:
+	WfFirstShift.end()
+	var minutes := WfFirstShift.minutes()
+	shift_over.show_words("First shift complete", "The ship flies free, %s after you came aboard. It is yours now: set any course, watch from the lookout or the Yard, or go back inside." % [
+		"%d minutes" % minutes if minutes > 1 else "a minute"], "" if WfInput.compact() else "   ".join([_does("helm.go", "New course"), _does("helm.view", "Watch from"), _does("helm.inside", "Inside")]), "", [])
+	_shift_over_left_s = SHIFT_OVER_SHOWN_S
+	_helm.message_t = 0.0
+	_helm._layout()
+
+func _put_the_card_away() -> void:
+	shift_over.visible = false
+	_helm._layout()
 
 func _place_yard(eye: Vector3) -> void:
 	yard.tugs().visible = voyage.under_tow()
@@ -232,6 +260,8 @@ func goal_direction() -> Vector3:
 func act(id: String) -> bool:
 	if desk.visible and id != "helm.go":
 		return true
+	if id != "" and shift_over.visible:
+		_put_the_card_away()
 	match id:
 		"helm.go":
 			if desk.visible:
@@ -369,6 +399,8 @@ func _command(what: String, value = null) -> void:
 
 func _set_course(id: String) -> void:
 	var line := voyage.command_helm("go", id)
+	if WfFirstShift.under_way() and voyage.phase == "TOW":
+		line += " Watch, press %s to let time run faster or %s to skip the tow." % [_key("helm.warp_up"), _key("helm.skip")]
 	desk.close()
 	_helm.say(line)
 
@@ -449,7 +481,7 @@ func _preview_text() -> String:
 func touch_state() -> Dictionary:
 	if desk.visible:
 		return {"move": "", "look": false, "actions": [], "utility": [["helm.go", "Close"]], "panels": [desk]}
-	var panels := [_helm.hud, _helm.map, _helm.note, first, practice]
+	var panels := [_helm.hud, _helm.map, _helm.note, first, practice] + ([shift_over] if shift_over.visible else [])
 	if preview != null:
 		return {"move": "", "look": true, "actions": [["helm.preview", "Back to ship", "primary"], ["helm.go", "Go to", "nav"], ["helm.camera", "Distance", "game"]],
 			"utility": [["helm.map", "Map"], ["helm.clear", "Clear"]], "panels": panels}

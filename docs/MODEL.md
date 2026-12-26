@@ -2231,7 +2231,7 @@ the visual meshes. Blender bakes recorded traces onto proxies
 round a whole habitat ring and back to the station, for either ring and as often as wanted without a reset. It reads the DOCKED
 package and the rig (contract 43: `dynamics.stages.boarding`, `trunk`, `access` / `access_b`, `tube` / `tube_b`, `circuit`); Godot
 computes no spacecraft geometry. It is SIMULATION_ONLY. It is Explore Interior's other start (`#interior-excursion`,
-`-- --excursion`); the default start is the Habitat Tour from ring A's deck: both rings with checkpoints and the 3-D ship map; the crew shift into the trunk is `#interior-shift` ([LOCOMOTION.md](LOCOMOTION.md)). On a touch device (MOB-001) the left thumb's stick moves along the body line (1-D) or
+`-- --excursion`); the default start is the Habitat Tour from ring A's deck: both rings with checkpoints and the 3-D ship map; the first shift's part aboard is `#interior-shift` ([LOCOMOTION.md](LOCOMOTION.md)). On a touch device (MOB-001) the left thumb's stick moves along the body line (1-D) or
 on the deck (2-D), the right thumb drags to look, and Use (labelled with what it works, e.g. "Use · open outer hatch"), Ops at a
 trunk panel, View and Map appear when they apply; a phone layout keeps the goal and prompt top left and the ring map under the
 utility row.
@@ -2328,8 +2328,10 @@ utility row.
   number's place (`web/engineering/fixture-identity.js`, #246). The visit's last stop leads to it in Ship 3D (`viewer/#fixture=25&yard=…`,
   `web/viewer/fixture.js`) with the visit's SIMULATION record; without a match no piece is named. `[trace]` in `lab/studies/assembly-sequence/sequence.toml`; the
   visit in `web/engineering/build-yard.js` and `yard-*.js`. A visitor may take the visit as a trainee (#201, `web/play/trainee-route.js`): the
-  browser keeps the place, the systems engineer's lessons stand beside each stop, and the route goes on at Walk inside, where the start page
-  puts the crew shift forward and shows how far the inspection above has come. Nothing is locked, and a visitor who does not join stores nothing.
+  browser keeps the place and the scan seen at the Yard, and the systems engineer's lessons stand beside each stop. This is the first shift (#251):
+  Moon, lift, harbor, Yard, aboard with the inspection above, flight. The spacewalk names fixture 25 as the one seen at the Yard, with its scan
+  (SIMULATION; a repair is in the record, not drawn), and the shift ends once the tugs have let the ship go. The habitats and the experiments are
+  trips beside it that lead back. Nothing is locked, and a visitor who does not join stores nothing.
 - **A working radiator blade (#247).** Ship 3D (`viewer/#blade=3…`, `web/viewer/blade.js`) shows one of the three HOT blades in place, alone or cut
   across a section, with the drawn lithium route, the service places and one section that can be shut off and opened again. Its data
   (`build.blade_file`, `src/wayfarer/blade_inspection.py`) come from the generators' inputs: section S0 and the six equal H6a sections, the area

@@ -74,6 +74,8 @@ func lesson() -> RefCounted:
 	return lessons.get(topic)
 
 func _next_topic() -> String:
+	if WfFirstShift.under_way() and kept["done"].has("weight"):
+		return ""
 	for name in TOPICS:
 		if not kept["done"].has(name):
 			return name
@@ -146,7 +148,10 @@ func _teach(dt: float) -> void:
 		lesson().pause()
 		kept["done"][topic] = true
 		topic = ""
-		talk = "menu" if _visitor_within(VOICE_WITHIN_M) else ""
+		if WfFirstShift.under_way():
+			host.say("Engineer: that is all there is to it. The ladder leads on to the trunk, where nothing weighs anything.")
+		else:
+			talk = "menu" if _visitor_within(VOICE_WITHIN_M) else ""
 	elif _wandered_off():
 		lesson().pause()
 		topic = ""
@@ -198,7 +203,7 @@ func use_place() -> Vector3:
 	return offer()["at"]
 
 func has_the_word() -> bool:
-	return engineer != null and host.ending.showing == "" and (talk != "" or teaches_or_leads())
+	return engineer != null and not host.ending.showing and (talk != "" or teaches_or_leads())
 
 func teaches_or_leads() -> bool:
 	return topic != "" or heading_for != "" or crew != null and crew.talks()
@@ -280,6 +285,8 @@ func _words_now() -> Dictionary:
 		return {"words": "It is a third of the ring to the life-support bay. We walk against the spin, so your legs carry a little less.", "use": "", "ops": "Stay here"}
 	if heading_for == "weight":
 		return {"words": "Back to the ladder. It is a third of the ring, and all of it is floor.", "use": "", "ops": "Stay here"}
+	if talk == "greeting" and WfFirstShift.under_way():
+		return {"words": "Welcome aboard. I look after the systems on this ring. Before you climb out of its weight, want to find out where that weight comes from?", "use": "Show me", "ops": "Go straight on"}
 	if talk == "greeting":
 		return {"words": "Hello. I look after the systems on this ring. Want to find out why you can stand here? Or look round alone, that is fine too.", "use": "Show me", "ops": "Look round alone"}
 	match _next_topic():

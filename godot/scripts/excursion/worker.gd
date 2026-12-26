@@ -78,14 +78,17 @@ static func _station_part(root: Node3D, size: Vector3, at: Vector3, paint: Mater
 
 ## Where the next step is, for the walk's pointer; {} where the rail and the prompts lead by themselves.
 func waypoint() -> Dictionary:
-	if complete():
+	if WfFirstShift.side_line() != "" and host.move == "LINE" and host.line.id == "BOARD":
+		return {"p": host.line.at(float(host.line.marks[WfFirstShift.side_line()]))[0], "frame": host.frames["STATIONARY"],
+			"label": "Helm room" if WfFirstShift.heads_for_the_helm() else "EVA airlock"}
+	if complete() and not (WfFirstShift.under_way() and host.move != "FLOAT"):
 		return {}
 	if host.move == "WALK":
 		var k := WfFrames.ring_index(host.walk_zone)
 		return WfDeckWay.waypoint(host, k, WfDeckWay.ladder_foot(host, k), "Ladder to the trunk")
 	if host.move == "LINE" and host.line.zone != "SHIP":
 		return {"p": host.line.at(float(host.line.marks["port"]))[0], "frame": host._frame_pivot(), "label": "Opening to the trunk"}
-	if next_step() == "station":
+	if next_step() == "station" or takes_on_the_inspection():
 		return {"p": marker.position, "frame": host.frames["STATIONARY"], "label": "Work station"}
 	return {}
 
@@ -93,7 +96,10 @@ func waypoint_world(w: Dictionary) -> Vector3:
 	return WfDeckWay.world_place(w)
 
 func wants_the_station() -> bool:
-	return next_step() == "station" and station_x < INF
+	return (next_step() == "station" or takes_on_the_inspection()) and station_x < INF
+
+func takes_on_the_inspection() -> bool:
+	return WfFirstShift.under_way() and complete() and not WfInspection.selected()
 
 func is_done(step: String) -> bool:
 	return done.has(step)
@@ -216,6 +222,12 @@ func profile_rows() -> Array:
 
 func goal_text() -> String:
 	var nxt := next_step()
+	if WfFirstShift.under_way():
+		if WfFirstShift.heads_for_the_helm():
+			return "First shift, last part · take the ship out"
+		if nxt == "":
+			return "First shift · next: check a fixture outside"
+		return "First shift · step %d of %d: %s" % [STEPS.find(nxt) + 1, STEPS.size(), LABELS[nxt]]
 	if nxt == "":
 		return "Crew shift done · the ladder leads back down to the ring"
 	return "Crew shift · step %d of %d: %s" % [STEPS.find(nxt) + 1, STEPS.size(), LABELS[nxt]]
@@ -223,6 +235,10 @@ func goal_text() -> String:
 ## What to do for the step; "" where the walk's own step along the ladder and the drum says it.
 func step_text() -> String:
 	var catch_key: String = host.key("exc.use")
+	if WfFirstShift.side_line() != "":
+		return "The ladder leads up to the trunk. Or press %s: straight to the helm." % host.key("exc.helm") if host.move == "WALK" and WfFirstShift.heads_for_the_helm() else ""
+	if takes_on_the_inspection() and host.move != "WALK":
+		return "Press %s: take on the inspection outside." % catch_key if station_in_reach() else "Pull yourself to the work station: the inspection waits there."
 	match next_step():
 		"climb" when host.move == "WALK":
 			return "Follow the marker to the ladder. It is in %s." % WfDeckWay.ladder_room(host, WfFrames.ring_index(host.walk_zone))

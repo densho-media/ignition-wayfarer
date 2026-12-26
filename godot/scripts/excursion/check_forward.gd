@@ -50,7 +50,7 @@ func _tour() -> void:
 		fails.append("the tour is not complete after %.0f s" % limit_s)
 	_hold(false)
 	await _ticks(240)
-	if fails.is_empty() and h.ending.showing != "tour":
+	if fails.is_empty() and not h.ending.showing:
 		fails.append("the finished tour does not show the ship from outside (%s)" % h.where())
 
 func _next() -> Dictionary:

@@ -29,8 +29,9 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 - **Words on the screen.** One goal line (where to), one prompt (what to do now, by what is in view, with its key); a passing message
   stands over the prompt. The step list is folded into Map (M). Rooms go by their names (`rooms.gd`, from each compartment's function);
   the trainings keep the compartment codes, because their texts use them.
-- **Crew shift** (`#interior-shift`, `-- --shift`, `worker.gd`, WF-6): the earlier default, a worker's shift from ring A into the trunk;
-  the worker, inspection and locomotion checks start it.
+- **First shift** (`#interior-shift`, `-- --shift`, `first_shift.gd`, #251): the part aboard of the optional shift from Luna to free flight: the
+  engineer's weight lesson, the climb into the trunk (`worker.gd`, WF-6), the inspection outside, the helm. The marker and the rail lead on;
+  Outside and Helm skip ahead at any time. The worker, inspection and locomotion checks start its walk without the shift's record.
 - **Gravity.** Only the ring frame's field (`WfFrameField` RING_A, COAST): centrifugal ω²r plus Coriolis −2ω×v, about 0.49 g at the
   body centre (r 27.2 m; 0.50 g at the floor, r 28 m). There is no gravity setting.
 - **Body.** `WfCrewBody` (`human_iva`, 75 kg capsule) as before. The feet are a friction-limited contact (μ 0.6 × the support load):
