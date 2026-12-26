@@ -42,6 +42,7 @@ import zipfile
 import godot_pck
 import pipeline
 import play_characters
+import shared_json
 import suit_surface
 
 GODOT = {'version': '4.7.2', 'tag': '4.7.2-stable', 'version_line': '4.7.2.stable.official.ed1daf0bf',
@@ -104,7 +105,7 @@ custom_features=""
 export_filter="{export_filter}"
 export_files=PackedStringArray({export_files})
 include_filter="{include_filter}"
-exclude_filter=""
+exclude_filter="{exclude_filter}"
 export_path=""
 encryption_include_filters=""
 encryption_exclude_filters=""
@@ -129,6 +130,8 @@ progressive_web_app/enabled=false
 
 '''
 DATA_FILES = 'generated/*.json, generated/characters/*.json, solar/*.json'
+COMPACT_DATA_FILES = f'generated/*{shared_json.SUFFIX}'
+COMPACT_READER = 'scripts/shared_json.gd'
 LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
@@ -157,17 +160,23 @@ texture_format/etc2_astc=false
 '''
 
 
-def export_presets(tools, shell, packs=None):
+def left_out_of_the_browser(project):
+    """The browser gets one form of each large data package (#352): the compact one when the staged game can read it, else the JSON."""
+    unread = shared_json.PACKAGES if (project / COMPACT_READER).exists() else [Path(name).stem + shared_json.SUFFIX for name in shared_json.PACKAGES]
+    return ', '.join(f'generated/{name}' for name in unread)
+
+
+def export_presets(tools, shell, packs=None, left_out=''):
     """export_presets.cfg: "Web" (the whole package, or with `packs` {name: [res:// files]} the core without them), "Linux" (always
     the whole package) and one "pack-<name>" per resource pack."""
     heavy = [f for files in (packs or {}).values() for f in files]
     listed = lambda files: ', '.join(f'"{f}"' for f in files)
     text = WEB_PRESET.format(index=0, name='Web', runnable='true', export_filter='exclude' if packs else 'all_resources',
-                             export_files=listed(heavy), include_filter=DATA_FILES)
+                             export_files=listed(heavy), include_filter=f'{DATA_FILES}, {COMPACT_DATA_FILES}', exclude_filter=left_out)
     text += LINUX_PRESET.format(index=1, include_filter=DATA_FILES)
     for i, (name, files) in enumerate((packs or {}).items(), start=2):
         text += '\n' + WEB_PRESET.format(index=i, name=f'pack-{name}', runnable='false', export_filter='resources',
-                                         export_files=listed(files), include_filter='')
+                                         export_files=listed(files), include_filter='', exclude_filter='')
     return text.format(web=tools['web'], linux=tools['linux'], shell=shell)
 
 
@@ -439,7 +448,7 @@ def input_key(project, tools, shell):
                 record['identity'] = {k: v for k, v in record['identity'].items() if k not in ('git_revision', 'git_dirty')}
                 data = json.dumps(record, sort_keys=True).encode()
         h.update(f'{rel}\0{hashlib.sha256(data).hexdigest()}\n'.encode())
-    for extra in (Path(shell), Path(__file__)):
+    for extra in (Path(shell), Path(__file__), Path(shared_json.__file__)):
         h.update(f'{extra.name}\0{sha(extra)}\n'.encode())
     h.update(json.dumps({'godot': tools['version'], 'templates': tools['templates']}, sort_keys=True).encode())
     return h.hexdigest()
@@ -599,12 +608,13 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     if f'run/main_scene="{SCENE}"' not in (project / 'project.godot').read_text():
         raise ValueError(f'project.godot: run/main_scene is not {SCENE}')
     key = input_key(project, tools, root / 'web/play/shell.html')
+    shared_json.stage(generated)         # after the key: the compact files repeat the manifest's commit fields
     godot = str(tools['editor'])
     log = step('import', [godot, '--headless', '--path', str(project), '--editor', '--import'])
     if 'ERROR:' in log.read_text(errors='replace'):
         raise RuntimeError(f'play import reported errors: {pipeline.failure_tail(log)}')
     split = pack_resources(project) if SPLIT_PACKS else None      # after the import, which extracts the characters' textures
-    (project / 'export_presets.cfg').write_text(export_presets(tools, root / 'web/play/shell.html', split))
+    (project / 'export_presets.cfg').write_text(export_presets(tools, root / 'web/play/shell.html', split, left_out_of_the_browser(project)))
     native_ref = None
     if native_check:
         native_ref = verified_checks(key) if reuse else None
