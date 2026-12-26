@@ -480,6 +480,9 @@ func occupied() -> Array:
 			out.append(panel.get_global_rect())
 	return out
 
+func _covers_something(area: Rect2) -> bool:
+	return (_scene_panels() + state.get("keep_clear", [])).any(func(p): return p.is_visible_in_tree() and p.get_global_rect().intersects(area))
+
 func _scene_panels() -> Array:
 	return state.get("panels", []).filter(func(p): return is_instance_valid(p) and p is Control)
 
@@ -715,7 +718,7 @@ func _draw_pad() -> void:
 const LOOK_HINT := "drag to look"
 const LOOK_HINT_FONT_PX := 14
 
-## Above the action buttons, where the right thumb rests; a cleared view has none and stays clear.
+## Above the action buttons, where the right thumb rests; a cleared view has none and stays clear, and words on a panel or button stay readable.
 func _draw_look_hint(vs: Vector2) -> void:
 	var over_buttons := vs.y
 	for b in buttons:
@@ -723,8 +726,11 @@ func _draw_look_hint(vs: Vector2) -> void:
 			over_buttons = minf(over_buttons, _rect(b).position.y)
 	if over_buttons == vs.y:
 		return
-	var width := ThemeDB.fallback_font.get_string_size(LOOK_HINT, HORIZONTAL_ALIGNMENT_LEFT, -1, LOOK_HINT_FONT_PX).x
-	pad.draw_string(ThemeDB.fallback_font, Vector2(vs.x - safe[2] - EDGE - width, over_buttons - GAP), LOOK_HINT,
+	var words := ThemeDB.fallback_font.get_string_size(LOOK_HINT, HORIZONTAL_ALIGNMENT_LEFT, -1, LOOK_HINT_FONT_PX)
+	var at := Vector2(vs.x - safe[2] - EDGE - words.x, over_buttons - GAP)
+	if _covers_something(Rect2(at - Vector2(0, words.y), words)):
+		return
+	pad.draw_string(ThemeDB.fallback_font, at, LOOK_HINT,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, LOOK_HINT_FONT_PX, Color(1, 1, 1, 0.6))
 
 # ---- modal panels: touch welcome and help ------------------------------------------------------------------------------------------
