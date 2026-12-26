@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { createViewControls } from '../viewer/view-controls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -135,7 +136,7 @@ function capsule(p) {
 const SHAPES = { ring, frustum, torus, box, panel, tube, capsule };
 
 // ---- scenes ----------------------------------------------------------------------------------------------------------------------------
-let renderer, camera, controls;
+let renderer, camera, controls, viewControls;
 const sides = { left: null, right: null };
 const ghost = new THREE.MeshBasicMaterial({ color: 0x8a9aa8, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide });
 const shadowMat = new THREE.MeshBasicMaterial({ color: 0x7fd18b, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide });
@@ -304,12 +305,27 @@ const fmt = m => m >= 2000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m
 const VIEWS = { threequarter: [-0.5, 0.72, 0.48], side: [0, 0, 1], top: [0, 1, 0.0001], front: [1, 0.08, 0] };
 let view = 'threequarter', viewChosen = false;
 const PAIR_VIEW = { P11: 'side', P05: 'side' };      // the shield shadow and the shield read from the side
+const NEAREST_OF_FOCUS = 0.05, FARTHEST_OF_FRAMING = 5;
+const comparedBounds = new THREE.Box3();
+let pointedSide = 'left';
+function paneAt(x, y) {
+  const whole = canvas.getBoundingClientRect(), stacked = stage.classList.contains('stacked');
+  const width = stacked ? whole.width : whole.width / 2, height = stacked ? whole.height / 2 : whole.height;
+  const second = stacked ? y > whole.top + height : x > whole.left + width;
+  pointedSide = second ? 'right' : 'left';
+  return new DOMRect(whole.left + (second && !stacked ? width : 0), whole.top + (second && stacked ? height : 0), width, height);
+}
+const solidParts = () => pointedSide === 'left' ? shipMeshes.filter(o => o.visible && o.material !== ghost) : [sides.right.root];
 function frameAll() {
+  viewControls.cancelFlight();
   const r = $('fit').checked ? radii.right : Math.max(radii.left, radii.right);
   const fov = camera.fov * Math.PI / 180, aspect = Math.min(camera.aspect, 1);
   const d = r / Math.sin(fov / 2) / Math.max(aspect, 0.5) * 0.9;
   const dir = new THREE.Vector3(...VIEWS[view]).normalize();
   controls.target.set(0, 0, 0);
+  comparedBounds.setFromCenterAndSize(controls.target, new THREE.Vector3(2 * r, 2 * r, 2 * r));
+  viewControls.setNearest(r * NEAREST_OF_FOCUS);
+  controls.maxDistance = d * FARTHEST_OF_FRAMING;
   camera.position.copy(dir.multiplyScalar(d));
   camera.near = Math.max(0.1, d / 2000);
   camera.far = d * 20;
@@ -365,7 +381,9 @@ async function start() {
   controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.12;
-  controls.screenSpacePanning = true;
+  viewControls = createViewControls({ THREE, camera, controls, canvas, bounds: () => comparedBounds, whole: () => { if (loaded) frameAll(); }, meshes: solidParts, paneAt,
+    changed: () => { dirty = true; } });
+  document.querySelector('.ctools').append(viewControls.controlRow());
   controls.addEventListener('change', () => { dirty = true; });
   layout();
   stage.classList.add('live');

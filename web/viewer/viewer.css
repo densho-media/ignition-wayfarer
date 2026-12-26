@@ -75,6 +75,10 @@ a:hover { text-decoration: underline; }
 .pick b { display: block; color: var(--ink-strong); font-size: 16px; font-weight: 600; }
 .pick-line { margin: 2px 0 6px; }
 .pick-line:empty { display: none; }
+.pick-ways { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; }
+.pick-ways[hidden] { display: none; }
+.pick-ways a { padding: 4px 0; }
+@media (pointer: coarse) { .pick-ways a { min-height: 44px; display: inline-flex; align-items: center; } }
 .pick-record { margin-top: 6px; color: var(--muted); font-size: 12px; }
 .pick summary { cursor: pointer; overflow-wrap: anywhere; }
 .pick-tools > summary { font-size: 13px; }
