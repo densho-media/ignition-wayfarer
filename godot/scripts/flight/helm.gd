@@ -13,6 +13,7 @@ var voyage_helm: WfVoyageHelm = null
 var ship: Node3D = null
 var cam: Camera3D = null
 var view: WfHelmCamera = null
+var watch: WfDepartureWatch = null
 var solar: WfSolarView = null
 var map: WfFlightMap = null
 var hud: Label = null
@@ -69,6 +70,7 @@ func _ready() -> void:
 	cam.current = true
 	var picture := get_viewport().get_visible_rect().size
 	view = WfHelmCamera.new(self)
+	watch = WfDepartureWatch.new(self)
 	_stand(1 if picture.y > picture.x else 0)
 	hand_distance_m = _wanted_distance_m
 	solar = WfSolarView.new()
@@ -113,6 +115,10 @@ func _ready() -> void:
 	if voyage_helm != null and "--check-cooling-practice" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfCoolingPracticeCheck") == null:
 		check = WfCoolingPracticeCheck.new()
 		check.name = "WfCoolingPracticeCheck"
+		get_tree().root.add_child.call_deferred(check)
+	if voyage_helm != null and "--check-departure" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfDepartureCheck") == null:
+		check = WfDepartureCheck.new()
+		check.name = "WfDepartureCheck"
 		get_tree().root.add_child.call_deferred(check)
 	if "--check-flight" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfFlightCheck") == null:
 		check = WfFlightCheck.new()                 # the check spans the walk and the spacewalk, so it lives on the tree root
@@ -243,14 +249,19 @@ func _process(dt: float) -> void:
 		fps_time = 0.0
 	var lk := WfInput.take_look()
 	var drone_looks := practice != null and practice.has_the_camera()
-	if lk != Vector2.ZERO and not drone_looks:
-		take_the_view()
-	yaw -= lk.x
-	pitch = clampf(pitch - lk.y, -1.45, 1.45)
+	if watch.watching():
+		watch.look(-lk)
+	else:
+		if lk != Vector2.ZERO and not drone_looks:
+			take_the_view()
+		yaw -= lk.x
+		pitch = clampf(pitch - lk.y, -1.45, 1.45)
 	hand_distance_m = lerpf(_wanted_distance_m, hand_distance_m, exp(-dt / ZOOM_FOLLOWS_S))
 	if drone_looks:
 		practice.place_camera(cam)
 		view.cut()
+	elif watch.watching():
+		watch.place_camera(dt, cam)
 	else:
 		view.place(dt, cam, {"focus": WfHelmCamera.MIDDLE if test == null else Vector3(100, 0, 0), "up": Vector3.UP, "distance_m": hand_distance_m,
 		"away": Vector3(cos(pitch) * cos(yaw), sin(pitch), cos(pitch) * sin(yaw))})
@@ -295,6 +306,7 @@ func begin_practice() -> void:
 	if not WfCoolingExercise.available():
 		return
 	voyage_helm._end_preview()
+	watch.go_to(WfDepartureWatch.FOLLOW)
 	WfSession.flight_held = true
 	practice = WfCoolingExercise.new().setup(self)
 	add_child(practice)
@@ -385,6 +397,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		WfInput.add_look((e as InputEventMouseMotion).relative * 0.005)
 		return
 	if e is InputEventMouseButton and e.pressed and (e as InputEventMouseButton).button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		if watch.watching():
+			voyage_helm.act("helm.camera")
+			return
 		take_the_view()
 		_stand(clampi(cam_i + (1 if (e as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), 0, CAM_DIST.size() - 1))
 		return

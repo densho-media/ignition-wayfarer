@@ -63,6 +63,7 @@ func set_heat(h: float) -> void:
 	_show()
 
 func _process(dt: float) -> void:
+	_light.omni_range = LIGHT_RANGE_M * scale.x
 	var next := move_toward(maxf(_shown_power, 0.0), power, dt / FOLLOWS_POWER_S)
 	if next != _shown_power:
 		_shown_power = next

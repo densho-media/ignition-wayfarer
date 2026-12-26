@@ -26,6 +26,7 @@ const MOST_DRIFT_RAD := 0.5
 const BESIDE_TURN := 0.55
 
 var filming := false
+var calm := WfWebPage.reduced_motion()
 var _helm: Node3D
 var _shot := ""
 var _shot_s := 0.0
@@ -78,6 +79,8 @@ func phase_changed() -> void:
 ## Places the camera for this frame. `by_hand` is the visitor's own view as a shot.
 func place(dt: float, camera: Camera3D, by_hand: Dictionary) -> void:
 	_dt = dt
+	if calm:
+		_blend_s = 0.0
 	_rested_s += dt
 	_shot_s += dt
 	_phase_s += dt
@@ -137,6 +140,9 @@ static func _distance_for(camera: Camera3D, frame_m: float) -> float:
 
 # --------------------------------------------------------------------------------------------------------------------------------- the film
 
+func _drift_rad() -> float:
+	return 0.0 if calm else DRIFT_RAD_S * _shot_s
+
 func _shot_name() -> String:
 	var voyage: WfVoyage = _helm.model
 	match voyage.phase:
@@ -151,14 +157,14 @@ func _shot_name() -> String:
 
 func _film_shot() -> Dictionary:
 	match _shot.get_slice(" ", 0):
-		"tugs": return {"focus": TUGS, "away": LEAVING_AWAY.normalized().rotated(Vector3.UP, DRIFT_RAD_S * _shot_s), "up": Vector3.UP, "frame_m": TUGS_FRAME_M}
-		"leaving": return {"focus": MIDDLE, "away": LEAVING_AWAY.normalized().rotated(Vector3.UP, DRIFT_RAD_S * _shot_s), "up": Vector3.UP, "frame_m": SHIP_FRAME_M}
+		"tugs": return {"focus": TUGS, "away": LEAVING_AWAY.normalized().rotated(Vector3.UP, _drift_rad()), "up": Vector3.UP, "frame_m": TUGS_FRAME_M}
+		"leaving": return {"focus": MIDDLE, "away": LEAVING_AWAY.normalized().rotated(Vector3.UP, _drift_rad()), "up": Vector3.UP, "frame_m": SHIP_FRAME_M}
 		"turn": return _seen_from_the_ship(_kept(_beside_the_turn))
 		"engines": return {"focus": ENGINES, "away": _on_the_sunny_side(Vector3(-0.72, 0.24, 0.65)), "up": Vector3.UP, "frame_m": ENGINES_FRAME_M}
 		"flight":
 			if _shot == "flight BRAKE":
 				return _toward_the_goal()
-			var drift := minf(DRIFT_RAD_S * _shot_s, MOST_DRIFT_RAD)
+			var drift := minf(_drift_rad(), MOST_DRIFT_RAD)
 			return {"focus": MIDDLE, "away": _on_the_sunny_side(Vector3(-0.62, 0.28, 0.73).rotated(Vector3.UP, drift)), "up": Vector3.UP, "frame_m": SHIP_FRAME_M if _upright() else BURN_FRAME_M}
 	return _kept(_toward_the_goal).duplicate() if _helm.model.phase == "MOORED" else _toward_the_goal()
 
