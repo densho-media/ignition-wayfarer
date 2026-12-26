@@ -403,6 +403,11 @@ class taken from its valid steps only (`NONE` when there are none).
 - **Delivery:** engine wasm 39.5 MB (10 MB gzip); since #122 a core pack (6.1 MB) and the ship (24.4 MB), walk (3.9 MB) and suit-and-drone
   (8.7 MB) packs: 39.0 MB gzip before the walk's first control, 43.7 MB before EVA's (47.5 MB as one pack), a code fix 6.1 MB for a
   returning visitor; the first Outside from the walk waits for its pack only within the first seconds or on a metered link (#204). Current sizes in each `release.json`.
+- **Changes of view (SW, emulated phone, #317, `references/evidence/gfx_transitions_317.json`):** the first spacewalk stops the picture for 2.5 s
+  (4.2 before) and answers the first touch after 4.1 s (9.0), and shows its own picture only after that; a view that stayed open comes back in
+  1.7 to 1.9 s (2.7 to 3.9) with no new shader. The first frame of a new view still compiles about 27 programs at once, because Godot starts
+  them when the scene's materials are first drawn, not when parts are drawn one after another. Views that stay open cost about 30 MB of game memory
+  and up to 50 MB of graphics memory; whether a phone has room for them is #144.
 - **Coverage:** Firefox, Safari, Android and iOS untested.
 
 ## 13. Roadmap and acceptance

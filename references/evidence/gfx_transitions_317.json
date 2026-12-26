@@ -1,0 +1,352 @@
+{
+ "issue": 317,
+ "program": 260,
+ "evidence_class": "EMU+SW",
+ "machine": "cloud container, 4 cores, Chromium with SwiftShader, 844x390 emulated phone at pixel ratio 2, graphics Low; relative only, no phone and no graphics chip measured",
+ "base": "play package of bbc891b; its game files are the same on 254869c",
+ "method": "One visit by the touch buttons, builds alternating, 9 s in each view. first_input_ms: press until a touch is answered in the new view. longest_gap_ms: longest time between two pictures during the change. Values: median, lowest, highest.",
+ "changes_by_button": {
+  "before": {
+   "runs": 3,
+   "legs": [
+    {
+     "to": "exterior",
+     "first_input_ms": [9004, 7382, 9059],
+     "longest_gap_ms": [4222, 3612, 4268],
+     "longest_step_ms": [1629, 1338, 1658],
+     "new_programs": [41, 41, 41],
+     "at_rest_gap_ms": [556, 528, 658],
+     "draws": [3542, 3542, 3557],
+     "memory_mb": {
+      "game": [228, 228, 228],
+      "graphics": [173, 173, 173],
+      "page_buffers": [41, 41, 41]
+     }
+    },
+    {
+     "to": "interior",
+     "first_input_ms": [3926, 3262, 4341],
+     "longest_gap_ms": [1283, 1228, 1420],
+     "longest_step_ms": [835, 790, 951],
+     "new_programs": [25, 24, 26],
+     "at_rest_gap_ms": [301, 288, 302],
+     "draws": [1061, 951, 1503],
+     "memory_mb": {
+      "game": [241, 241, 241],
+      "graphics": [190, 190, 190],
+      "page_buffers": [41, 41, 41]
+     }
+    },
+    {
+     "to": "helm",
+     "first_input_ms": [3391, 3344, 3475],
+     "longest_gap_ms": [2017, 1952, 2073],
+     "longest_step_ms": [1238, 1196, 1295],
+     "new_programs": [19, 19, 19],
+     "at_rest_gap_ms": [386, 378, 417],
+     "draws": [12521, 12521, 12527],
+     "memory_mb": {
+      "game": [212, 212, 212],
+      "graphics": [152, 152, 152],
+      "page_buffers": [41, 41, 41]
+     }
+    },
+    {
+     "to": "interior",
+     "first_input_ms": [2734, 2681, 3282],
+     "longest_gap_ms": [1076, 1035, 1303],
+     "longest_step_ms": [732, 703, 820],
+     "new_programs": [24, 24, 25],
+     "at_rest_gap_ms": [298, 286, 361],
+     "draws": [1090, 1088, 1322],
+     "memory_mb": {
+      "game": [245, 245, 245],
+      "graphics": [191, 191, 191],
+      "page_buffers": [41, 41, 41]
+     }
+    },
+    {
+     "to": "exterior",
+     "first_input_ms": [3814, 3739, 3884],
+     "longest_gap_ms": [1514, 1496, 1632],
+     "longest_step_ms": [631, 610, 632],
+     "new_programs": [20, 20, 20],
+     "at_rest_gap_ms": [548, 531, 622],
+     "draws": [3542, 3542, 3557],
+     "memory_mb": {
+      "game": [232, 232, 232],
+      "graphics": [174, 174, 174],
+      "page_buffers": [41, 41, 41]
+     }
+    }
+   ]
+  },
+  "after_views_kept_open_as_on_computers": {
+   "runs": 3,
+   "legs": [
+    {
+     "to": "exterior",
+     "first_input_ms": [4070, 3649, 4214],
+     "longest_gap_ms": [2519, 2323, 2627],
+     "longest_step_ms": [1452, 1343, 1600],
+     "new_programs": [30, 30, 30],
+     "at_rest_gap_ms": [542, 528, 559],
+     "draws": [3514, 3509, 3523],
+     "memory_mb": {
+      "game": [253, 253, 253],
+      "graphics": [223, 223, 223],
+      "page_buffers": [35, 35, 35]
+     }
+    },
+    {
+     "to": "interior",
+     "first_input_ms": [1675, 1672, 1885],
+     "longest_gap_ms": [534, 521, 554],
+     "longest_step_ms": [92, 89, 140],
+     "new_programs": [0, 0, 0],
+     "at_rest_gap_ms": [267, 261, 282],
+     "draws": [689, 679, 721],
+     "memory_mb": {
+      "game": [254, 254, 254],
+      "graphics": [189, 189, 189],
+      "page_buffers": [35, 35, 35]
+     }
+    },
+    {
+     "to": "helm",
+     "first_input_ms": [1699, 1631, 2158],
+     "longest_gap_ms": [978, 880, 1013],
+     "longest_step_ms": [584, 578, 632],
+     "new_programs": [6, 6, 6],
+     "at_rest_gap_ms": [347, 322, 349],
+     "draws": [8699, 8699, 8705],
+     "memory_mb": {
+      "game": [259, 259, 259],
+      "graphics": [193, 193, 193],
+      "page_buffers": [35, 35, 35]
+     }
+    },
+    {
+     "to": "interior",
+     "first_input_ms": [1900, 1574, 1966],
+     "longest_gap_ms": [470, 335, 471],
+     "longest_step_ms": [97, 88, 125],
+     "new_programs": [0, 0, 0],
+     "at_rest_gap_ms": [294, 265, 297],
+     "draws": [664, 652, 696],
+     "memory_mb": {
+      "game": [260, 260, 260],
+      "graphics": [193, 193, 193],
+      "page_buffers": [35, 35, 35]
+     }
+    },
+    {
+     "to": "exterior",
+     "first_input_ms": [1877, 1665, 2015],
+     "longest_gap_ms": [667, 607, 680],
+     "longest_step_ms": [129, 111, 132],
+     "new_programs": [0, 0, 0],
+     "at_rest_gap_ms": [563, 526, 638],
+     "draws": [3416, 3416, 3416],
+     "memory_mb": {
+      "game": [260, 260, 260],
+      "graphics": [226, 226, 226],
+      "page_buffers": [35, 35, 35]
+     }
+    }
+   ]
+  },
+  "after_as_on_phones": {
+   "runs": 3,
+   "legs": [
+    {
+     "to": "exterior",
+     "first_input_ms": [4016, 3568, 4146],
+     "longest_gap_ms": [2486, 2223, 2681],
+     "longest_step_ms": [1802, 1586, 1922],
+     "new_programs": [42, 41, 42],
+     "at_rest_gap_ms": [543, 529, 572],
+     "draws": [3509, 3509, 3514],
+     "memory_mb": {
+      "game": [220, 220, 220],
+      "graphics": [173, 173, 173],
+      "page_buffers": [35, 35, 35]
+     }
+    },
+    {
+     "to": "interior",
+     "first_input_ms": [3706, 3582, 4481],
+     "longest_gap_ms": [1423, 1077, 1426],
+     "longest_step_ms": [1052, 916, 1214],
+     "new_programs": [24, 24, 25],
+     "at_rest_gap_ms": [285, 264, 289],
+     "draws": [750, 707, 756],
+     "memory_mb": {
+      "game": [235, 235, 235],
+      "graphics": [156, 156, 156],
+      "page_buffers": [35, 35, 35]
+     }
+    },
+    {
+     "to": "helm",
+     "first_input_ms": [2510, 2378, 2526],
+     "longest_gap_ms": [1106, 1098, 1263],
+     "longest_step_ms": [944, 933, 1064],
+     "new_programs": [14, 13, 19],
+     "at_rest_gap_ms": [341, 325, 492],
+     "draws": [8699, 8699, 8705],
+     "memory_mb": {
+      "game": [208, 208, 208],
+      "graphics": [118, 118, 118],
+      "page_buffers": [35, 35, 35]
+     }
+    },
+    {
+     "to": "interior",
+     "first_input_ms": [2883, 2518, 3183],
+     "longest_gap_ms": [1088, 1051, 1273],
+     "longest_step_ms": [925, 913, 926],
+     "new_programs": [24, 23, 25],
+     "at_rest_gap_ms": [259, 257, 267],
+     "draws": [740, 729, 748],
+     "memory_mb": {
+      "game": [238, 238, 238],
+      "graphics": [158, 158, 158],
+      "page_buffers": [35, 35, 35]
+     }
+    },
+    {
+     "to": "exterior",
+     "first_input_ms": [2501, 2448, 2868],
+     "longest_gap_ms": [1460, 1447, 1747],
+     "longest_step_ms": [1030, 1019, 1219],
+     "new_programs": [20, 20, 20],
+     "at_rest_gap_ms": [532, 531, 573],
+     "draws": [3509, 3509, 3509],
+     "memory_mb": {
+      "game": [224, 224, 224],
+      "graphics": [174, 174, 174],
+      "page_buffers": [35, 35, 35]
+     }
+    }
+   ]
+  }
+ },
+ "changes_through_the_airlock": {
+  "before": {
+   "runs": 2,
+   "legs": [
+    {
+     "to": "exterior",
+     "first_input_ms": [6762, 6545, 6980],
+     "longest_gap_ms": [3439, 3347, 3531],
+     "longest_step_ms": [1178, 1079, 1277],
+     "new_programs": [40, 40, 40],
+     "at_rest_gap_ms": [375, 372, 377],
+     "draws": [1411, 1411, 1411]
+    },
+    {
+     "to": "interior",
+     "first_input_ms": [3018, 2798, 3239],
+     "longest_gap_ms": [1499, 1372, 1625],
+     "longest_step_ms": [1013, 891, 1134],
+     "new_programs": [30, 30, 30],
+     "at_rest_gap_ms": [250, 248, 251],
+     "draws": [882, 831, 934]
+    },
+    {
+     "to": "exterior",
+     "first_input_ms": [2964, 2961, 2966],
+     "longest_gap_ms": [1483, 1470, 1496],
+     "longest_step_ms": [689, 685, 692],
+     "new_programs": [20, 20, 20],
+     "at_rest_gap_ms": [371, 368, 373],
+     "draws": [1411, 1411, 1411]
+    }
+   ]
+  },
+  "after_views_kept_open_as_on_computers": {
+   "runs": 2,
+   "legs": [
+    {
+     "to": "exterior",
+     "first_input_ms": [3150, 2890, 3411],
+     "longest_gap_ms": [2244, 2091, 2397],
+     "longest_step_ms": [1252, 1158, 1347],
+     "new_programs": [24, 24, 24],
+     "at_rest_gap_ms": [272, 244, 300],
+     "draws": [717, 708, 726]
+    },
+    {
+     "to": "interior",
+     "first_input_ms": [1006, 970, 1043],
+     "longest_gap_ms": [513, 490, 536],
+     "longest_step_ms": [149, 139, 159],
+     "new_programs": [1, 1, 1],
+     "at_rest_gap_ms": [252, 251, 254],
+     "draws": [824, 752, 897]
+    },
+    {
+     "to": "exterior",
+     "first_input_ms": [828, 808, 848],
+     "longest_gap_ms": [342, 330, 354],
+     "longest_step_ms": [137, 128, 147],
+     "new_programs": [0, 0, 0],
+     "at_rest_gap_ms": [275, 274, 277],
+     "draws": [824, 824, 824]
+    }
+   ]
+  },
+  "after_as_on_phones": {
+   "runs": 2,
+   "legs": [
+    {
+     "to": "exterior",
+     "first_input_ms": [3438, 3428, 3448],
+     "longest_gap_ms": [2603, 2580, 2626],
+     "longest_step_ms": [1530, 1518, 1541],
+     "new_programs": [33, 33, 33],
+     "at_rest_gap_ms": [235, 227, 242],
+     "draws": [850, 845, 855]
+    },
+    {
+     "to": "interior",
+     "first_input_ms": [2172, 2157, 2188],
+     "longest_gap_ms": [1417, 1398, 1437],
+     "longest_step_ms": [999, 981, 1017],
+     "new_programs": [7, 7, 7],
+     "at_rest_gap_ms": [251, 247, 255],
+     "draws": [978, 975, 981]
+    },
+    {
+     "to": "exterior",
+     "first_input_ms": [2332, 2247, 2417],
+     "longest_gap_ms": [1574, 1539, 1609],
+     "longest_step_ms": [1057, 1027, 1087],
+     "new_programs": [13, 13, 13],
+     "at_rest_gap_ms": [274, 268, 280],
+     "draws": [856, 854, 857]
+    }
+   ]
+  }
+ },
+ "parts_left_out_by_the_lists": {
+  "walk_at_the_start": 5380,
+  "helm_from_outside": 1970,
+  "spacewalk": 0,
+  "telescope": 0,
+  "departure_places": 0
+ },
+ "targets_of_315": {
+  "walk_at_rest_gap_215_ms": "missed",
+  "helm_at_rest_gap_250_ms": "missed",
+  "first_airlock_passage_longest_1350_ms": "missed",
+  "later_airlock_changes_900_ms": "met",
+  "later_button_changes_1900_ms": "met with views kept open",
+  "no_new_shaders_on_return": "met with views kept open, one on the first way back in through the airlock"
+ },
+ "tried_and_left_out": {
+  "drawing the held-back kinds four at a time": "longest gap 4.0 to 4.1 s instead of 2.3 s",
+  "loading the crew figures one by one before the first spacewalk": "4 of 44 programs earlier, no gain"
+ }
+}

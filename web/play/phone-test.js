@@ -5,7 +5,7 @@
   const WAY = { interior: { exterior: 'exc.eva', helm: 'exc.helm' }, exterior: { interior: 'evaops.exit' }, helm: { interior: 'helm.inside' } };
   const READY = { interior: 'WF_EXCURSION ready', exterior: 'WF_EVA_OPS ready', helm: 'WF_HELM ready' };
   const NAMES = { interior: 'walk', exterior: 'spacewalk', helm: 'helm' };
-  const HOLD_S = +(new URLSearchParams(location.search).get('hold') || 6), SETTLE_S = 1.2, EXTRA_WORK_MS = 12, TINY_SCALE = 0.1;
+  const HOLD_S = +(new URLSearchParams(location.search).get('hold') || 6), SETTLE_S = 1.2, WELCOME_S = 20, EXTRA_WORK_MS = 12, TINY_SCALE = 0.1;
   const LIMITS = [['as it is'], ['tiny picture', () => set('scale', TINY_SCALE)], ['+12 ms work', () => { P.extraWorkMs = EXTRA_WORK_MS; }], ['drawing skipped', () => { P.holdDrawing = true; }], ['as it is again']];
   const SETTINGS = [['as it is'], ['no occlusion', () => set('occlusion', 0)], ['smoothing 2x', () => set('smoothing', 2)], ['smoothing off', () => set('smoothing', 0)], ['smoothing 4x', () => set('smoothing', 4)], ['all parts drawn', () => set('lists', 0)], ['as it is again']];
   const PLAIN = [['as it is'], ['drawing skipped', () => { P.holdDrawing = true; }]];
@@ -54,12 +54,9 @@
   const doing = what => { kept.doing = what; keep(kept); small(`Part ${kept.part + 1} of ${PARTS.length}: ${what}`); };
 
   async function welcomed() {
-    for (let i = 0; i < 4; i++) {
+    for (const end = now() + WELCOME_S * 1000; now() < end && !window.wayfarerTouch?.buttons.length; await sleep(1.2)) {
       const start = P.panel('Start');
-      if (!start) return;
-      await sleep(0.4);
-      P.tap(start);
-      await sleep(1.2);
+      if (start) P.tap(start);
     }
   }
   const ms = v => v == null ? '-' : v.toFixed(v < 100 ? 1 : 0);
