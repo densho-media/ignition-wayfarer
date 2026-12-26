@@ -38,6 +38,7 @@ var message_t := 0.0
 var fps_frames := 0
 var fps_time := 0.0
 var fps := 0.0
+var clock_reached := WfClockReached.new()
 var check: Node = null
 var view_clear := false
 var practice: WfHelmExercise = null
@@ -146,6 +147,7 @@ func park() -> void:
 		part.visible = true
 
 func resume() -> void:
+	clock_reached = WfClockReached.new()
 	for part in _left_behind:
 		part.visible = false
 	cam.make_current()
@@ -303,6 +305,7 @@ func _process(dt: float) -> void:
 		view.place(dt, cam, {"focus": WfHelmCamera.MIDDLE if test == null else Vector3(100, 0, 0), "up": Vector3.UP, "distance_m": hand_distance_m,
 		"away": Vector3(cos(pitch) * cos(yaw), sin(pitch), cos(pitch) * sin(yaw))})
 	solar.position = cam.position          # the sky follows the eye: bodies keep their true angular size and direction
+	clock_reached.look(model.met, model.warp(), _what_runs())
 	if test != null:
 		test.advance(dt)
 		solar.override_sample = test.sample(model)
@@ -329,6 +332,10 @@ func _process(dt: float) -> void:
 	_place_bottom_texts()
 	if not arrived and _in_mars_orbit():
 		_arrive()
+
+func _what_runs() -> Array:
+	var what := [model, model.warp_i, WfSession.flight_held]
+	return what + [model.paused, model.wait_until_t] if model is WfVoyage else what
 
 func _engine_power() -> float:
 	if practice != null:
@@ -399,7 +406,7 @@ func hud_text() -> String:
 		return "DISTANCE TEST · %s\nSun %s · sector cell %s\nTest marker 400 m ahead: error %.3f mm, frame jump %.3f mm\nNaive float32 frame would be off by %s\nF6 / More > Distance test: next place" % [
 			test.label, WfSolarView.dist_text(r["sun_m"]), str(r["cell"]), float(r["max_err_m"]) * 1000.0, float(r["max_jump_m"]) * 1000.0,
 			("%.1f m" % float(r["naive_err_m"])) if float(r["naive_err_m"]) >= 0.1 else ("%.1f mm" % (float(r["naive_err_m"]) * 1000.0))]
-	var warp_note := " (this device reaches %s×)" % WfFlightModel._num(_eff_warp()) if model.lag_ticks > 0 and _eff_warp() < model.warp() * 0.9 else ""
+	var warp_note := clock_reached.note(model.warp())
 	if practice != null:
 		return practice.readings()
 	if voyage_helm != null:
@@ -421,18 +428,6 @@ func hud_text() -> String:
 	if model.deviated:
 		lines.append("Off the planned path by %s, %.1f m/s" % [WfSolarView.dist_text(on[0]) if on[0] >= 1e6 else "%.1f km" % (on[0] / 1000.0), on[1]])
 	return "\n".join(lines)
-
-var _eff := 0.0
-var _eff_met := -1.0
-func _eff_warp() -> float:
-	return _eff
-
-func _physics_process(dt: float) -> void:
-	if model == null:
-		return
-	if _eff_met >= 0.0:
-		_eff = lerpf(_eff, (model.met - _eff_met) / dt, 0.1)
-	_eff_met = model.met
 
 func _unhandled_input(e: InputEvent) -> void:
 	if model == null or not model.ok:

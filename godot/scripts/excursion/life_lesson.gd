@@ -2,7 +2,8 @@ class_name WfLifeLesson
 extends RefCounted
 ## Breathing and keeping cool on ring A, tried out on a training copy of the ring services (WfRingServices, the model the watch trainings
 ## run on): the visitor stops the CO2 unit and the cabin's cooling at their own levers, sees how long the air lasts, and starts them again.
-## The walk's real equipment is never touched.
+## The levers go into one log (WfServiceLog), which stops at the moment a limit is reached and stays in the session, so the copy goes on
+## where it was after another view or a reload. The walk's real equipment is never touched.
 
 const PEOPLE := {"A": 6, "B": 0}
 const HOUR_S := 3600.0
@@ -10,11 +11,14 @@ const MINUTE_S := 60.0
 const AIR_RATE := HOUR_S                # ship seconds per second while the air changes
 const HEAT_RATE := 2.0 * MINUTE_S
 const COOLING_RATE := 10.0 * MINUTE_S
-const LONGEST_STEP_S := 120.0
+const STEPS_A_TICK := 2
 const SETTLE_STEPS := 24
 const SETTLE_STEP_S := 600.0
 const LEVER_REACH_M := 1.1
 const LEVER_THROW_DEG := 55.0
+const EQUIPMENT := {"air": "CO2", "cooling": "CHX"}
+const STOPPED_IN := {"air": ["air_off", "air_limit"], "cooling": ["heat_off", "heat_limit"]}
+const KEPT_NUMBERS := ["stopped_or_started_s", "limit_after_s", "air_lasts_s", "cool_lasts_s", "steady_x", "steady_k"]
 const AIR_CLEAR_SHARE := 1.25           # shown as recovered this near to where the unit holds it
 const COOL_AGAIN_K := 1.0
 const CELSIUS_K := 273.15
@@ -26,12 +30,16 @@ const LEVER_COLOR := Color(1.0, 0.72, 0.16)
 var host: WfExcursion
 var engineer: WfDeckPerson
 var model: WfRingServices = null
-var state := {}
+var log: WfServiceLog = null
+var kept := {}                          # the session's record of this lesson
 var places := {}
 var levers := {}                        # name -> {node, handle, at}
 var beat := ""
 var complete := false
-var clock_s := 0.0
+var clock_s: float:                      # ship time since the lever was last thrown, as far as the copy has really come
+	get:
+		return log.now_s - stopped_or_started_s if log != null else 0.0
+var stopped_or_started_s := 0.0
 var limit_after_s := 0.0
 var air_lasts_s := 0.0
 var cool_lasts_s := 0.0
@@ -43,12 +51,39 @@ var _lever_seen := ""
 var _lever_seen_left_s := 0.0
 var _was_at_lever := false
 
-func _init(of: WfExcursion, by: WfDeckPerson, doc: Dictionary) -> void:
+var _log_kept_as_of := []
+
+func _init(of: WfExcursion, by: WfDeckPerson, doc: Dictionary, record: Dictionary) -> void:
 	host = of
 	engineer = by
 	places = doc
 	for name in doc["levers"]:
 		levers[name] = _lever(doc["levers"][name], {"air": "CO₂", "cooling": "COOLING"}[name])
+	kept = record
+	_take_up()
+
+func _take_up() -> void:
+	if kept.is_empty():
+		return
+	beat = kept["beat"]
+	complete = kept["complete"]
+	leaves_w = kept["leaves_w"]
+	for number in KEPT_NUMBERS:
+		set(number, float(kept[number]))
+	for name in levers:
+		if beat in STOPPED_IN[name]:
+			levers[name]["handle"].rotation.z = _lever_turn(false)
+
+func keep_in_session() -> void:
+	if log == null:
+		return
+	for number in KEPT_NUMBERS:
+		kept[number] = get(number)
+	kept.merge({"beat": "chain" if beat == "outside" else beat, "complete": complete, "leaves_w": leaves_w}, true)
+	var as_of := [log.now_s, log.entries.size()]
+	if as_of != _log_kept_as_of:
+		_log_kept_as_of = as_of
+		kept["log"] = log.save()
 
 func begin() -> void:
 	_load()
@@ -69,9 +104,14 @@ func _load() -> void:
 	if model != null:
 		return
 	model = WfRingServices.load_package()
-	state = model.start(PEOPLE)
+	if kept.has("log"):
+		log = WfServiceLog.restore(model, kept["log"])
+		return
+	var state := model.start(PEOPLE)
 	for i in SETTLE_STEPS:
 		model.step(state, SETTLE_STEP_S)
+	log = WfServiceLog.new(model, state)
+	stopped_or_started_s = log.now_s
 	steady_x = co2_share()
 	steady_k = warmth_k()
 	var coil := model.coil_now(state, "A")
@@ -79,10 +119,11 @@ func _load() -> void:
 	leaves_w["machines"] = float(coil["Q_s"]) - leaves_w["crew"]
 
 func co2_share() -> float:
-	return model.x_co2(state["ring"]["A"]["T"], state["ring"]["A"]["m_c"])
+	var air := log.glance("A")
+	return model.x_co2(air[0], air[2])
 
 func warmth_k() -> float:
-	return state["ring"]["A"]["T"]
+	return log.glance("A")[0]
 
 # What to do -------------------------------------------------------------------------------------------------------------------------------
 
@@ -146,8 +187,8 @@ func _back_inside() -> void:
 	heat_view.end()
 
 func _throw(name: String, on: bool) -> void:
-	model.set_on(state, "A", {"air": "CO2", "cooling": "CHX"}[name], on)
-	clock_s = 0.0
+	log.add(log.now_s, "switch", ["A", EQUIPMENT[name], on])
+	stopped_or_started_s = log.now_s
 	_pose_lever(name, on)
 	_lever_seen = name
 	_lever_seen_left_s = LEVER_SEEN_FOR_S if at_lever() else 0.0
@@ -265,11 +306,7 @@ func step(dt: float) -> void:
 			heat_view.appear(dt)
 
 func _run(ship_s: float) -> void:
-	clock_s += ship_s
-	while ship_s > 1e-6:
-		var part := minf(ship_s, LONGEST_STEP_S)
-		model.step(state, part)
-		ship_s -= part
+	log.advance_to(minf(log.now_s + ship_s, log.next_event_s()), STEPS_A_TICK)
 
 # Hands and levers -------------------------------------------------------------------------------------------------------------------------
 
@@ -309,7 +346,10 @@ func _lever(place: Dictionary, name: String) -> Dictionary:
 
 func _pose_lever(name: String, on: bool) -> void:
 	var turn := engineer.create_tween()
-	turn.tween_property(levers[name]["handle"], "rotation:z", 0.0 if on else deg_to_rad(-LEVER_THROW_DEG * 2.0), 0.25)
+	turn.tween_property(levers[name]["handle"], "rotation:z", _lever_turn(on), 0.25)
+
+static func _lever_turn(on: bool) -> float:
+	return 0.0 if on else deg_to_rad(-LEVER_THROW_DEG * 2.0)
 
 static func _box(size: Vector3, color: Color) -> MeshInstance3D:
 	var box := MeshInstance3D.new()

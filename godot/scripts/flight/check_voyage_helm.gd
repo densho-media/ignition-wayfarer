@@ -29,6 +29,7 @@ func _run() -> void:
 	expect(helm.voyage_helm.first.is_visible_in_tree() and helm.voyage_helm.first in helm.touch_state()["panels"], "one big button asks where to go")
 	await _press(helm, "helm.throttle_up", false)
 	expect(helm.message.contains("Choose where to go first"), "throttle before leaving says what comes first (%s)" % helm.message)
+	_clock_that_falls_behind()
 	await _look_ahead(helm)
 	await _wait_for_an_opening(helm)
 	await _choose(helm, "MARS")
@@ -88,6 +89,18 @@ func _run() -> void:
 	print("WF_GODOT_VOYAGE_HELM ", JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes}))
 	get_tree().quit(0 if fails.is_empty() else 1)
 
+## Pictures of 0.4 s with Godot's 8 physics steps each at 100,000x, then a clock that hardly moves.
+func _clock_that_falls_behind() -> void:
+	var clock := WfClockReached.new()
+	for picture in 8:
+		clock.look(picture * 8.0 / 60.0 * 1e5, 1e5, [], picture * 400000)
+	expect(clock.note(1e5) == " (this device reaches 33,000×)", "time lost between pictures is counted (%s)" % clock.note(1e5))
+	expect(clock.note(1.0) == " (this device reaches 0.3×)", "a slow device never reaches 0x (%s)" % clock.note(1.0))
+	clock.share = 0.0
+	expect(clock.note(1.0) == " (this device reaches less than 0.1×)", "a clock that stands is told (%s)" % clock.note(1.0))
+	clock.look(0.0, 1e5, ["another"], 0)
+	expect(clock.note(1e5) == "", "another setting is measured anew")
+
 func _look_ahead(helm) -> void:
 	await _press(helm, "helm.go")
 	helm.voyage_helm.desk.choose("NEPTUNE")
@@ -113,6 +126,9 @@ func _wait_for_an_opening(helm) -> void:
 	desk.choose(shut[0])
 	var opens: float = voyage.met + desk.plans[shut[0]]["opens_in_days"] * WfVoyage.DAY_S
 	desk._go.pressed.emit()
+	await _ticks(3)
+	helm.clock_reached.share = 0.25
+	expect(helm.hud_text().contains("Waiting") and helm.hud_text().contains("this device reaches"), "waiting tells the speed the clock really reaches (%s)" % helm.hud_text())
 	await _until(func(): return desk.visible, 120.0)
 	await _ticks(5)
 	expect(voyage.met >= opens - 1.0 and voyage.warp() == 1.0 and voyage.phase == "MOORED", "time runs to the day the way opens and stops there")

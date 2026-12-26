@@ -99,6 +99,11 @@ func step(dt: float) -> void:
 		if m != with:
 			m.body.shut_doors_behind()
 
+func show_at_once() -> void:
+	for m in members:
+		m.in_sight = false
+	step(0.0)
+
 func _speaks(m: Member) -> bool:
 	return m == with and beat in ["doing", "why"]
 
@@ -180,6 +185,12 @@ func send_back(id: String) -> void:
 	if m.now.walking:
 		_put_forward(m, m.now.left_s + 1e-3)
 	m.body.walk_through(_floor_places(m.duty()), WfLine.g(m.duty()["faces"]))
+
+## Off the round while the walk was closed: the round stood still.
+func let_the_round_stand(id: String, for_s: float) -> void:
+	var m := member(id)
+	stood_still_s[id] += for_s
+	m.now = m.shift.moment_at(own_time_s(m))
 
 func on_the_way_back(id: String) -> void:
 	var m := member(id)

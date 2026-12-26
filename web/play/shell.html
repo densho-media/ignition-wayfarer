@@ -411,7 +411,13 @@ const WAYFARER_SOUND = "sound.js";
   const STALLED_AFTER_MS = 30000;
   const START_SHOWN_EVERY_MS = 200;
   const engineFile = GODOT_CONFIG.executable + '.wasm';
-  const startPacks = WAYFARER_PACKS.needs[experience] || [];
+  function packsOfTheVisit() {
+    try {
+      const { engineer } = JSON.parse(inThisTab('wayfarerSession')).habitat;
+      return engineer.off_the_round && fileOf('engineer') ? ['engineer'] : [];
+    } catch (e) { return []; }
+  }
+  const startPacks = [...(WAYFARER_PACKS.needs[experience] || []), ...packsOfTheVisit()];
   const startSize = [engineFile, GODOT_CONFIG.mainPack, ...startPacks.map(fileOf)].reduce((sum, file) => sum + GODOT_CONFIG.fileSizes[file], 0);
   const startFlights = {};
   let startReceived = 0, startMovedAt = performance.now(), askedToRetry = null;

@@ -26,6 +26,9 @@ const EARTH_MOON := "EARTH_MOON_BARYCENTRE"
 const SPEED_BEYOND_SUN_FRAME_M_S := 5e4
 const BURNING_CLEARANCE_RADII := 3.0
 const NEAR_BODY_M := 5e9
+const LEG_ROUNDS := 12
+const FASTEST_BODY_M_S := 1e5
+const SPEED_GROWTH := 1.2
 const PEAK_SPEED_BRAKE_SHARE_MARGIN := 0.05
 const COURSE_STEP_DEG := 5.0
 const OPENING_SEARCH_DAYS := 800
@@ -84,9 +87,36 @@ var _neighbour := ""                     # the body that looks largest from the 
 var _radii_m := {}
 var _sweep_limit := INF
 var _sweep_known_for := []
-var _sources: Array = []                 # [[id, gm], ...] beside the Sun
-var _active: Array = []
-var _starts := {}                        # source id -> its state at the start of the step
+var _source_ids: Array[String] = []      # the bodies that pull beside the Sun; the arrays below follow this order
+var _source_gm := PackedFloat64Array()
+var _pull_reach_m := PackedFloat64Array()
+var _source_tracks: Array[PackedInt32Array] = []
+var _placed_t := PackedFloat64Array()    # the moment each source's place below belongs to
+var _place_x := PackedFloat64Array()
+var _place_y := PackedFloat64Array()
+var _place_z := PackedFloat64Array()
+var _far_until := PackedFloat64Array()   # until then a source can neither pull, be hit, block the way nor shorten a stride
+var _far_at_speed := 0.0                 # the ship speed up to which _far_until holds
+var _watched := PackedInt32Array()
+var _pulling := PackedInt32Array()
+var _track_ids: Array[String] = []
+var _track_span_s := PackedFloat64Array()
+var _track_piece_index := PackedFloat64Array()
+var _track_piece: Array[PackedFloat64Array] = []
+var _pair := -1
+var _earth := -1
+var _moon := -1
+var _largest_radius_m := 0.0
+var _flown_to_t := NAN                   # where the last step ended; anything else means the ship was moved by other hands
+var _flown_to_x := NAN
+var _surveyed_t := NAN
+var _surveyed_s := PackedFloat64Array()
+var _sin_arrival := 0.0
+var _cos_arrival := 0.0
+var _goal := PackedFloat64Array()
+var _goal_t := NAN
+var _goal_target := ""
+var _goal_at := PackedFloat64Array()
 var _nearest_m := INF
 var _yard_x := PackedFloat64Array()
 var _yard_y := PackedFloat64Array()
@@ -128,14 +158,42 @@ func setup_with(scenario: Dictionary, catalogue: WfSolarCatalogue) -> WfVoyage:
 		destinations[d["id"]] = d
 	for id in sc["gm_m3_s2"]:
 		if id != "SUN":
-			_sources.append([id, float(sc["gm_m3_s2"][id])])
-	_sources.append([EARTH_MOON, float(sc["gm_m3_s2"]["EARTH"]) + float(sc["gm_m3_s2"]["MOON"])])
+			_add_source(id, float(sc["gm_m3_s2"][id]))
+	_add_source(EARTH_MOON, float(sc["gm_m3_s2"]["EARTH"]) + float(sc["gm_m3_s2"]["MOON"]))
+	_pair = _source_ids.find(EARTH_MOON)
+	_earth = _source_ids.find("EARTH")
+	_moon = _source_ids.find("MOON")
+	_largest_radius_m = maxf(_largest_radius_m, _radius_m("SUN"))
+	var off_axis := deg_to_rad(float(guidance["arrival_off_axis_deg"]))
+	_sin_arrival = sin(off_axis)
+	_cos_arrival = cos(off_axis)
 	var at := deg_to_rad(float(yard["phase_deg"]))
 	_yard_x = PackedFloat64Array([cos(at), sin(at), 0.0])
 	_yard_y = PackedFloat64Array([-sin(at), cos(at), 0.0])
 	_yard_rate = sqrt(float(sc["gm_m3_s2"]["MOON"]) / pow(float(yard["orbit_radius_m"]), 3.0))
 	reset()
 	return self
+
+func _add_source(id: String, gm: float) -> void:
+	_source_ids.append(id)
+	_source_gm.append(gm)
+	_pull_reach_m.append(1.001 * sqrt(gm / FAINTEST_PULL_M_S2))
+	_largest_radius_m = maxf(_largest_radius_m, _radius_m(id))
+	_source_tracks.append(PackedInt32Array(tracks.chain(id).map(_track_number)))
+	for places: PackedFloat64Array in [_place_x, _place_y, _place_z]:
+		places.append(0.0)
+	_placed_t.append(NAN)
+	_far_until.append(-INF)
+
+func _track_number(id: String) -> int:
+	var at := _track_ids.find(id)
+	if at < 0:
+		at = _track_ids.size()
+		_track_ids.append(id)
+		_track_span_s.append(tracks.piece_s(id))
+		_track_piece_index.append(NAN)
+		_track_piece.append(PackedFloat64Array())
+	return at
 
 func reset() -> void:
 	t = 0.0
@@ -300,36 +358,104 @@ func target_speed_m_s() -> float:
 
 # --------------------------------------------------------------------------------------------------------------------------------- physics
 
-## Every body at the start of a step: which ones pull enough to matter until its end, and how near the nearest is.
+## The same Hermite pieces as WfOrbitTracks.state, places only; tracks on one time grid share the weights.
+func _place_sources(which: PackedInt32Array, tt: float) -> void:
+	var span := 0.0
+	var index := 0.0
+	var w := 0.0
+	var h10 := 0.0
+	var h11 := 0.0
+	for i in which:
+		if _placed_t[i] == tt:
+			continue
+		var x := 0.0
+		var y := 0.0
+		var z := 0.0
+		for track in _source_tracks[i]:
+			if _track_span_s[track] != span:
+				span = _track_span_s[track]
+				index = floorf(tt / span)
+				var u := tt / span - index
+				w = u * u * (3.0 - 2.0 * u)
+				h10 = u * (1.0 - u) * (1.0 - u) * span
+				h11 = u * u * (u - 1.0) * span
+			if _track_piece_index[track] != index:
+				_track_piece[track] = tracks.piece(_track_ids[track], int(index))
+				_track_piece_index[track] = index
+			var p := _track_piece[track]
+			x += p[0] + w * (p[6] - p[0]) + h10 * p[3] + h11 * p[9]
+			y += p[1] + w * (p[7] - p[1]) + h10 * p[4] + h11 * p[10]
+			z += p[2] + w * (p[8] - p[2]) + h10 * p[5] + h11 * p[11]
+		_place_x[i] = x
+		_place_y[i] = y
+		_place_z[i] = z
+		_placed_t[i] = tt
+
+func _earth_and_moon_are_one(x: float, y: float, z: float, tt: float) -> bool:
+	_place_sources(PackedInt32Array([_pair]), tt)
+	return _length3(_place_x[_pair] - x, _place_y[_pair] - y, _place_z[_pair] - z) > EARTH_MOON_AS_ONE_BEYOND_M
+
+func _is_left_out(i: int, pair_as_one: bool) -> bool:
+	return (i == _pair) != pair_as_one and (i == _pair or i == _earth or i == _moon)
+
+## Every body at the start of a step that can matter until its end: which ones pull, how near the nearest is, and the gravity here.
 func _survey() -> void:
-	_starts.clear()
-	_active.clear()
-	_neighbour = ""
-	var largest := 0.0
 	var x := s[0]
 	var y := s[1]
 	var z := s[2]
-	var pair := tracks.state(EARTH_MOON, t)
-	var pair_far := _length3(pair[0] - x, pair[1] - y, pair[2] - z) > EARTH_MOON_AS_ONE_BEYOND_M
+	var speed := _length3(s[3], s[4], s[5])
+	if t != _flown_to_t or x != _flown_to_x or speed > _far_at_speed:
+		_far_until.fill(-INF)
+		_far_at_speed = SPEED_GROWTH * speed + 1.0
+	_surveyed_t = t
+	_surveyed_s = s
+	var pair_as_one := _earth_and_moon_are_one(x, y, z, t)
+	_watched.clear()
+	for i in _source_ids.size():
+		if _far_until[i] <= t and not _is_left_out(i, pair_as_one):
+			_watched.append(i)
+	_place_sources(_watched, t)
+	_pulling.clear()
+	var ship_may_reach_m := 10.0 * STRIDES_S[0] * (SPEED_GROWTH * _far_at_speed + SPEED_BEYOND_SUN_FRAME_M_S) + NEAR_BODY_M + 4.0 * _largest_radius_m
 	_nearest_m = _length3(x, y, z)
-	for source in _sources:
-		var id: String = source[0]
-		if (id == EARTH_MOON) != pair_far and id in ["EARTH", "MOON", EARTH_MOON]:
-			continue
-		var there := pair if id == EARTH_MOON else tracks.state(id, t)
-		var d := _length3(there[0] - x, there[1] - y, there[2] - z)
-		_starts[id] = there
+	for i in _watched:
+		var d := _length3(_place_x[i] - x, _place_y[i] - y, _place_z[i] - z)
 		_nearest_m = minf(_nearest_m, d)
-		if _radius_m(id) > largest * d:
-			largest = _radius_m(id) / d
-			_neighbour = id
-		if float(source[1]) / (d * d) > FAINTEST_PULL_M_S2:
-			_active.append(source)
+		if _source_gm[i] / (d * d) > FAINTEST_PULL_M_S2:
+			_pulling.append(i)
+			continue
+		var spare_m := d - maxf(ship_may_reach_m, _pull_reach_m[i])
+		if spare_m > 0.0:
+			_far_until[i] = t + spare_m / (SPEED_GROWTH * _far_at_speed + FASTEST_BODY_M_S)
+	_evaluate_gravity(t, x, y, z)
+
+## Where the bodies that could be hit, or stand in the way, were when the step began.
+func bodies_at_step_start() -> Dictionary:
+	var out := {}
+	_place_sources(_watched, _surveyed_t)
+	for i in _watched:
+		out[_source_ids[i]] = PackedFloat64Array([_place_x[i], _place_y[i], _place_z[i]])
+	return out
+
+func _largest_in_the_sky(from: PackedFloat64Array, tt: float) -> String:
+	var largest := 0.0
+	var id := ""
+	var pair_as_one := _earth_and_moon_are_one(from[0], from[1], from[2], tt)
+	_place_sources(PackedInt32Array(range(_source_ids.size())), tt)
+	for i in _source_ids.size():
+		if _is_left_out(i, pair_as_one):
+			continue
+		var d := _length3(_place_x[i] - from[0], _place_y[i] - from[1], _place_z[i] - from[2])
+		if _radius_m(_source_ids[i]) > largest * d:
+			largest = _radius_m(_source_ids[i]) / d
+			id = _source_ids[i]
+	return id
 
 static func _length3(x: float, y: float, z: float) -> float:
 	return sqrt(x * x + y * y + z * z)
 
 func _evaluate_gravity(tt: float, x: float, y: float, z: float) -> void:
+	_place_sources(_pulling, tt)
 	var d2 := x * x + y * y + z * z
 	var d := sqrt(d2)
 	var k := gm_sun / (d2 * d)
@@ -338,15 +464,13 @@ func _evaluate_gravity(tt: float, x: float, y: float, z: float) -> void:
 	var az := -k * z
 	var rate_sq := k
 	var phi := -gm_sun / d
-	var known: bool = tt == t and not _starts.is_empty()
-	for source in _active:
-		var there: PackedFloat64Array = _starts[source[0]] if known else tracks.state(source[0], tt)
-		var dx := x - there[0]
-		var dy := y - there[1]
-		var dz := z - there[2]
+	for i in _pulling:
+		var dx := x - _place_x[i]
+		var dy := y - _place_y[i]
+		var dz := z - _place_z[i]
 		d2 = dx * dx + dy * dy + dz * dz
 		d = sqrt(d2)
-		var gm: float = source[1]
+		var gm := _source_gm[i]
 		k = gm / (d2 * d)
 		ax -= k * dx
 		ay -= k * dy
@@ -375,7 +499,6 @@ func step() -> void:
 		t = _grid_after(t, h)
 		return
 	_survey()
-	_evaluate_gravity(t, s[0], s[1], s[2])
 	_decide()
 	if phase == "LOST":
 		return
@@ -396,7 +519,11 @@ func step() -> void:
 	t = tn
 	last_thrust = thrust
 	steps_total += 1
-	_look_for_impact()
+	_flown_to_t = t
+	_flown_to_x = s[0]
+	var reach_m := _length3(s[0] - prev_s[0], s[1] - prev_s[1], s[2] - prev_s[2])
+	if _nearest_m <= 2.0 * (reach_m + _largest_radius_m) + SPEED_BEYOND_SUN_FRAME_M_S * dt:
+		_look_for_impact()
 
 ## Keeps the commanded direction within what the ship can turn in a step; returns the share of the thrust that still points as asked.
 func _steer_no_faster_than_the_ship_turns(dt: float) -> float:
@@ -422,8 +549,10 @@ func _next_knot() -> float:
 
 ## A pass through a body, found on the straight line of the step as the body sees it.
 func _look_for_impact() -> void:
-	for id in _starts.keys() + ["SUN"]:
-		var from := PackedFloat64Array([0.0, 0.0, 0.0]) if id == "SUN" else _starts[id] as PackedFloat64Array
+	var starts := bodies_at_step_start()
+	starts["SUN"] = PackedFloat64Array([0.0, 0.0, 0.0])
+	for id in starts:
+		var from: PackedFloat64Array = starts[id]
 		var radius := _radius_m(id)
 		var a := PackedFloat64Array([prev_s[0] - from[0], prev_s[1] - from[1], prev_s[2] - from[2]])
 		var reach := _length3(s[0] - prev_s[0], s[1] - prev_s[1], s[2] - prev_s[2])
@@ -532,8 +661,9 @@ func why_not_ignite(u: PackedFloat64Array) -> String:
 	var astern := PackedFloat64Array([-u[0], -u[1], -u[2]])
 	if yard_m < NEAR_BODY_M and _angle(astern, to_yard) < plume:
 		return "The Yard is in the way of the exhaust."
-	for id in _starts:
-		var there: PackedFloat64Array = _starts[id]
+	var starts := bodies_at_step_start()
+	for id in starts:
+		var there: PackedFloat64Array = starts[id]
 		var to := PackedFloat64Array([there[0] - s[0], there[1] - s[1], there[2] - s[2]])
 		var d := _length3(to[0], to[1], to[2])
 		if d > NEAR_BODY_M:
@@ -587,56 +717,94 @@ func _brake_due(leg: Dictionary, mass: float) -> float:
 	return (float(leg["distance_m"]) - c * c / (2.0 * accel)) / c - flip_s
 
 ## The way still to go to a destination, as the arrival point sees it: a straight line at a speed that gains on it, burn first, brake last.
-## The destination's motion until then is taken from the catalogue, so the ship aims ahead of a planet.
+## The destination's motion until then is taken from the catalogue, so the ship aims ahead of a planet. The arrival point stands on the near
+## side of the body, off the line of approach, on the side the Sun lights; the orbit carries the ship onward past the body.
 func _leg(id: String, y: PackedFloat64Array, tt: float, guess_s := 0.0) -> Dictionary:
 	var d: Dictionary = destinations[id]
+	var x0 := y[0]
+	var y0 := y[1]
+	var z0 := y[2]
+	var vx := y[3]
+	var vy := y[4]
+	var vz := y[5]
 	var accel := thrust_n / y[6]
 	var brake := (float(guidance["brake_share"]) + PEAK_SPEED_BRAKE_SHARE_MARGIN) * accel
+	var radius := float(d["radius_m"])
+	var is_point: bool = d["kind"] == "POINT"
+	var speed_there := sqrt(float(sc["gm_m3_s2"].get(d["body"], 0.0)) / radius) if d["kind"] == "ORBIT" else 0.0
 	var body := destination_place(id, tt)
-	var straight := PackedFloat64Array([body[0] - y[0], body[1] - y[1], body[2] - y[2]])
-	var time_s := guess_s if guess_s > 0.0 else 2.0 * sqrt(_length3(straight[0], straight[1], straight[2]) / accel)
-	var way := {}
-	var ahead := _unit3(straight)
-	for _k in 12:
+	var lx := body[0] - x0
+	var ly := body[1] - y0
+	var lz := body[2] - z0
+	var distance := sqrt(lx * lx + ly * ly + lz * lz)
+	var time_s := guess_s if guess_s > 0.0 else 2.0 * sqrt(distance / accel)
+	var ux := 1.0
+	var uy := 0.0
+	var uz := 0.0
+	if distance > 0.0:
+		ux = lx / distance
+		uy = ly / distance
+		uz = lz / distance
+	for k in LEG_ROUNDS:
 		var ends := minf(tt + time_s, end_t)
 		body = destination_place(id, ends)
-		var orbit := _arrival_orbit(d, body, ahead)
-		var line := PackedFloat64Array([0.0, 0.0, 0.0])
-		var closing := PackedFloat64Array([0.0, 0.0, 0.0])
-		for i in 3:
-			closing[i] = y[3 + i] - body[3 + i] - orbit["speed_m_s"] * orbit["along"][i]
-			line[i] = body[i] + float(d["radius_m"]) * orbit["at"][i] - (y[3 + i] - closing[i]) * (ends - tt) - y[i]
-		var distance := _length3(line[0], line[1], line[2])
-		ahead = _unit3(line)
-		var c := _dot(closing, ahead)
+		var bx := body[0]
+		var by := body[1]
+		var bz := body[2]
+		var atx := ux
+		var aty := uy
+		var atz := uz
+		var alx := ux
+		var aly := uy
+		var alz := uz
+		if not is_point:
+			var on := -bx * ux + -by * uy + -bz * uz
+			var sx := -bx - on * ux
+			var sy := -by - on * uy
+			var sz := -bz - on * uz
+			var size := sqrt(sx * sx + sy * sy + sz * sz)
+			if size > 0.0:
+				sx /= size
+				sy /= size
+				sz /= size
+			else:
+				sx = 1.0
+				sy = 0.0
+				sz = 0.0
+			atx = _sin_arrival * sx - _cos_arrival * ux
+			aty = _sin_arrival * sy - _cos_arrival * uy
+			atz = _sin_arrival * sz - _cos_arrival * uz
+			alx = _cos_arrival * sx + _sin_arrival * ux
+			aly = _cos_arrival * sy + _sin_arrival * uy
+			alz = _cos_arrival * sz + _sin_arrival * uz
+		var cx := vx - body[3] - speed_there * alx
+		var cy := vy - body[4] - speed_there * aly
+		var cz := vz - body[5] - speed_there * alz
+		var span := ends - tt
+		lx = bx + radius * atx - (vx - cx) * span - x0
+		ly = by + radius * aty - (vy - cy) * span - y0
+		lz = bz + radius * atz - (vz - cz) * span - z0
+		distance = sqrt(lx * lx + ly * ly + lz * lz)
+		if distance > 0.0:
+			ux = lx / distance
+			uy = ly / distance
+			uz = lz / distance
+		else:
+			ux = 1.0
+			uy = 0.0
+			uz = 0.0
+		var c := cx * ux + cy * uy + cz * uz
 		var cap := maxf(cruise_m_s, c)
 		var peak := sqrt((2.0 * distance + c * c / accel) / (1.0 / accel + 1.0 / brake)) if distance > 0.0 else 0.0
 		var speed := minf(peak, cap)
 		var coast_m := maxf(0.0, distance - (speed * speed - c * c) / (2.0 * accel) - speed * speed / (2.0 * brake))
 		var next_s := absf(speed - c) / accel + speed / brake + coast_m / maxf(speed, 1.0)
-		var gain := PackedFloat64Array([speed * ahead[0] - closing[0], speed * ahead[1] - closing[1], speed * ahead[2] - closing[2]])
-		way = {"distance_m": distance, "ahead": ahead, "closing": closing, "closing_m_s": c, "peak_m_s": peak, "cap_m_s": cap, "speed_m_s": speed,
-			"to_gain": gain, "time_s": next_s, "coast_s": coast_m / maxf(speed, 1.0), "at": orbit["at"], "along": orbit["along"]}
-		if absf(next_s - time_s) < 1.0:
-			break
+		if absf(next_s - time_s) < 1.0 or k == LEG_ROUNDS - 1:
+			return {"distance_m": distance, "ahead": PackedFloat64Array([ux, uy, uz]), "closing": PackedFloat64Array([cx, cy, cz]), "closing_m_s": c, "peak_m_s": peak,
+				"cap_m_s": cap, "speed_m_s": speed, "to_gain": PackedFloat64Array([speed * ux - cx, speed * uy - cy, speed * uz - cz]), "time_s": next_s,
+				"coast_s": coast_m / maxf(speed, 1.0), "at": PackedFloat64Array([atx, aty, atz]), "along": PackedFloat64Array([alx, aly, alz])}
 		time_s = next_s
-	return way
-
-## The arrival point stands on the near side of the body, off the line of approach, on the side the Sun lights; the orbit carries the ship onward past the body.
-func _arrival_orbit(d: Dictionary, body: PackedFloat64Array, ahead: PackedFloat64Array) -> Dictionary:
-	if d["kind"] == "POINT":
-		return {"at": ahead, "along": ahead, "speed_m_s": 0.0}
-	var sunward := PackedFloat64Array([-body[0], -body[1], -body[2]])
-	var on := _dot(sunward, ahead)
-	var side := _unit3(PackedFloat64Array([sunward[0] - on * ahead[0], sunward[1] - on * ahead[1], sunward[2] - on * ahead[2]]))
-	var off := deg_to_rad(float(guidance["arrival_off_axis_deg"]))
-	var at := PackedFloat64Array([0.0, 0.0, 0.0])
-	var along := PackedFloat64Array([0.0, 0.0, 0.0])
-	for i in 3:
-		at[i] = sin(off) * side[i] - cos(off) * ahead[i]
-		along[i] = cos(off) * side[i] + sin(off) * ahead[i]
-	var gm := float(sc["gm_m3_s2"].get(d["body"], 0.0))
-	return {"at": at, "along": along, "speed_m_s": sqrt(gm / float(d["radius_m"])) if d["kind"] == "ORBIT" else 0.0}
+	return {}
 
 func _plan_arrival() -> void:
 	var leg := _leg(target, s, t)
@@ -653,12 +821,18 @@ func _plan_arrival() -> void:
 		t_arrive = t + ceilf(2.0 * _length3(line[0], line[1], line[2]) / maxf(_length3(closing[0], closing[1], closing[2]), 1.0))
 
 func arrival_goal(tt: float) -> PackedFloat64Array:
+	if tt == _goal_t and target == _goal_target and arrive_at == _goal_at:
+		return _goal
 	var d: Dictionary = destinations[target]
 	var goal := destination_place(target, tt)
 	var speed := sqrt(float(sc["gm_m3_s2"].get(d["body"], 0.0)) / float(d["radius_m"])) if d["kind"] == "ORBIT" else 0.0
 	for i in 3:
 		goal[i] += float(d["radius_m"]) * arrive_at[i]
 		goal[3 + i] += speed * arrive_along[i]
+	_goal = goal
+	_goal_t = tt
+	_goal_target = target
+	_goal_at = arrive_at
 	return goal
 
 func _brake() -> void:
@@ -731,8 +905,7 @@ static func _unit3(v: PackedFloat64Array) -> PackedFloat64Array:
 	return PackedFloat64Array([v[0] / size, v[1] / size, v[2] / size]) if size > 0.0 else PackedFloat64Array([1.0, 0.0, 0.0])
 
 static func _angle(a: PackedFloat64Array, b: PackedFloat64Array) -> float:
-	var c := WfCelestialStates._cross(a, b)
-	return atan2(_length3(c[0], c[1], c[2]), _dot(a, b))
+	return atan2(_length3(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]), _dot(a, b))
 
 # ------------------------------------------------------------------------------------------------------------------------- choosing a course
 
@@ -940,7 +1113,6 @@ func _cut_step_for_command() -> void:
 		prev_s = yard_state(met) + PackedFloat64Array([s[6], s[7], tau_now])
 	else:
 		_survey_step_start()
-		_evaluate_gravity(prev_t, prev_s[0], prev_s[1], prev_s[2])
 		s = _integrate(prev_t, prev_s, t_command - prev_t, last_dir, last_thrust)
 	t = t_command
 
@@ -952,7 +1124,7 @@ func _survey_step_start() -> void:
 	_survey()
 	t = step_end_t
 	s = step_end_s
-	_starts.clear()
+	_flown_to_t = NAN
 
 func warps() -> Array:
 	return VOYAGE_WARPS
@@ -1040,6 +1212,9 @@ func target_seen_rad() -> float:
 	return _radius_m(d["body"]) / _length3(there[0] - s[0], there[1] - s[1], there[2] - s[2])
 
 func _neighbour_id() -> String:
+	if not _surveyed_s.is_empty():
+		_neighbour = _largest_in_the_sky(_surveyed_s, _surveyed_t)
+		_surveyed_s = PackedFloat64Array()
 	return "MOON" if phase == "MOORED" else _neighbour if _neighbour != "" else str(destinations[port]["body"]) if port != "" and destinations[port]["kind"] != "POINT" else ""
 
 func _neighbour_name() -> String:
@@ -1174,4 +1349,6 @@ func restore(d: Dictionary) -> bool:
 	wait_until_t = 0.0
 	scene_hurried = false
 	_neighbour = ""
+	_surveyed_s = PackedFloat64Array()
+	_flown_to_t = NAN
 	return true
