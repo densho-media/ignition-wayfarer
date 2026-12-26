@@ -1,13 +1,14 @@
 class_name WfSeeThrough
 extends RefCounted
-## Fades the pipes, rails and shelves that stand between the camera and the figure, and the figure itself where the camera comes close to it
-## (docs/LOCOMOTION.md "Camera"). Materials are swapped only while a mesh fades. Display only, PROTOTYPE values.
+## Fades the pipes, rails and shelves that stand between the camera and the figure, and says when a person stands so near the camera that they
+## are not drawn (docs/LOCOMOTION.md "Camera"). Materials are swapped only while a mesh fades. Display only, PROTOTYPE values.
 
 const LOOK_EVERY_S := 0.1
 const FADED_ALPHA := 0.16
 const FADE_S := 0.25
-const FIGURE_GONE_M := 0.30
-const FIGURE_WHOLE_M := 0.70
+const FIGURE_GONE_M := 0.38
+const FIGURE_BACK_M := 0.46
+const FIGURE_HEIGHT_M := 1.75
 
 var _fittings: WfNearbyFittings
 var _alpha := {}
@@ -17,14 +18,14 @@ var _look_in_s := 0.0
 func _init(fittings: WfNearbyFittings) -> void:
 	_fittings = fittings
 
-static func fade_figure_near_camera(figure: Node3D) -> void:
-	for mesh: MeshInstance3D in figure.find_children("*", "MeshInstance3D", true, false):
-		for i in mesh.mesh.get_surface_count():
-			var material := mesh.get_active_material(i) as BaseMaterial3D
-			if material != null:
-				material.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER
-				material.distance_fade_min_distance = FIGURE_GONE_M
-				material.distance_fade_max_distance = FIGURE_WHOLE_M
+## A figure goes and comes as a whole: near the camera a fade by pixels drew it as a pattern of dots and stripes.
+static func stands_clear(figure: Node3D, eye: Vector3, stood_clear: bool) -> bool:
+	if not figure.is_inside_tree():
+		return stood_clear
+	var feet := figure.global_position
+	var head := feet + figure.global_basis.y.normalized() * FIGURE_HEIGHT_M
+	var nearest := Geometry3D.get_closest_point_to_segment(eye, feet, head)
+	return eye.distance_to(nearest) > (FIGURE_GONE_M if stood_clear else FIGURE_BACK_M)
 
 func step(frame: Node3D, eye: Vector3, figure_points: Array, dt: float) -> void:
 	_look_in_s -= dt

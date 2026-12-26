@@ -301,12 +301,18 @@ func _learn_here() -> void:
 var pushed := false
 func _doors_ahead(k: int) -> void:
 	var id := h._door_in_reach()
-	if id == "" or h.circ_doors[id]["target"] >= 1.0:
+	if id == "" or pushed and h.circ_doors[id]["target"] >= 1.0:
 		return
 	var col: Node3D = h.circ_doors[id]["collider"]
 	if not pushed:
-		# the first shut door: walk into it for 2 s; the body must stay on its side of the leaf
+		# the first door has opened by itself: shut by hand it stays shut, and 2 s of walking into it keep the body on its side of the leaf
 		pushed = true
+		h.walk_override = Vector3.ZERO
+		if h.circ_doors[id]["target"] < 1.0:
+			fail("door %s did not open for the visitor walking up to it" % id)
+		else:
+			h.use()
+		await _ticks(int(WfExcursion.CLOSURE_S * 60.0) + 2)
 		var side0 := signf((col.global_transform.affine_inverse() * h.actor.global_position).z)
 		var d := col.global_position - h.actor.global_position
 		d -= h.actor.up_now * d.dot(h.actor.up_now)

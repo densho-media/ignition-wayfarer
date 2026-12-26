@@ -1,9 +1,9 @@
 class_name WfNearbyFittings
 extends RefCounted
-## The drawn furniture, pipes and rails round a point: the interior meshes no longer than LONGEST_M (walls, decks and tubes are longer) of the
-## frame the body is in. The camera fades those that hide the figure; the lap check tests the figure's limbs against them.
+## The drawn furniture, pipes and rails round a point: the interior meshes of the frame the body is in. The camera fades those that hide
+## the figure and are no longer than LONGEST_FADED_M (walls, decks and tubes are longer); the lap check tests the figure's limbs against all.
 
-const LONGEST_M := 3.2
+const LONGEST_FADED_M := 3.2
 const REACH_M := 5.0
 const REFRESH_AFTER_M := 1.0
 
@@ -13,7 +13,7 @@ var _near_frame: Node3D = null
 var _near_at := Vector3.INF
 var _surfaces := {}
 
-func _init(host: WfExcursion) -> void:
+func _init(host: WfExcursion, longest_m: float) -> void:
 	var interior := {}
 	for record in host.manifest["nodes"]:
 		if str(record.get("zone", "")).begins_with("INTERIOR") and not record.has("light"):
@@ -21,7 +21,7 @@ func _init(host: WfExcursion) -> void:
 	for frame in host.frames.values():
 		_by_frame[frame["node"]] = []
 	for mesh: MeshInstance3D in host.ship.find_children("WF_*", "MeshInstance3D", true, false):
-		if not interior.has(str(mesh.name).get_slice(".", 0)) or mesh.get_aabb().get_longest_axis_size() > LONGEST_M:
+		if not interior.has(str(mesh.name).get_slice(".", 0)) or mesh.get_aabb().get_longest_axis_size() > longest_m:
 			continue
 		var frame := _frame_of(mesh)
 		if frame != null:

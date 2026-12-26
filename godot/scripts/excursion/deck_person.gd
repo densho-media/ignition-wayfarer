@@ -73,7 +73,6 @@ func embody(look: Dictionary, records: Dictionary, dir: String) -> bool:
 	figure = body
 	if look.has("colour"):
 		WfCrewKit.recolour(figure, look["colour"])
-	WfSeeThrough.fade_figure_near_camera(figure)
 	figure.stand(pivot)
 	_let_the_eyes_wander(true)
 	return true
@@ -88,6 +87,10 @@ func show_figure(seen: bool) -> void:
 	figure.process_mode = Node.PROCESS_MODE_INHERIT if seen else Node.PROCESS_MODE_DISABLED
 	if not seen:
 		let_go()
+
+func give_way_to_the_camera(eye: Vector3) -> void:
+	if figure != null and figure.visible:
+		figure.rig.visible = WfSeeThrough.stands_clear(figure, eye, figure.rig.visible)
 
 # Deck coordinates ----------------------------------------------------------------------------------------------------------------------
 

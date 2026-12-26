@@ -51,7 +51,8 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 - **Camera** (`follow_camera.gd`). Third person (C toggles first person), over the shoulder with more room. A ball of 0.20 m is swept
   from the body to the camera's place, so it stops 20 cm in front of every surface. Where the place behind the view is blocked it slides round
   the body to the nearest bearing with room, instead of falling back to the eyes. A room opens with a wider view for 2 s.
-  `see_through.gd` fades pipes, rails and shelves that stand between camera and figure, and the figure itself within 0.7 m of the camera.
+  `see_through.gd` fades pipes, rails and shelves that stand between camera and figure, and
+  leaves out a figure, the visitor's own or a crew member's, whose body the camera is within 0.38 m of, as a whole and never in stripes.
 - **Between the rings** (`way_cameras.gd`). In third person the gate, the transfer drum and the tube's bends are shown by chosen cameras
   instead of the free one, in both directions. Gate and bends: from the side, in the plane of the bends, cut open 0.5 m in front of the
   body, so the camera never turns on the way. Drum: along the ship's axis, cut open at the drum's middle, so the drum is seen gaining or
@@ -64,7 +65,9 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 - **Training reset (R).** Back to the landing, standing still; labelled and counted. Only on ring A's deck.
 - **Run** (LOCO-003). Run held runs in any direction but straight back. On a touch screen the stick pushed to its rim (90 % of its
   radius) runs, and a Jump button shows while walking: the phone had neither, so a phone player could only walk.
-- **Doors** (LOCO-003). Use opens or closes the corridor or sector door in reach; the leaf slides aft into its pocket over 1.5 s and the
+- **Doors** (LOCO-003). A ring door opens by itself for a visitor who walks up to it and shuts behind them (`automatic_doors.gd`; not in
+  the trainings). Use opens or closes the corridor or sector door in reach: one opened by hand stays open, one shut by hand stays shut
+  until the visitor has left it; the leaf slides aft into its pocket over 1.5 s and the
   doorway's collider is solid until it is fully open. The leaves are found through the manifest's `source_name` (the package names
   nodes by export id): looked up by source name directly they were never found, so Use only dropped an invisible wall and the shut
   leaf stayed where it was, which read as walking through a closed door.
@@ -100,11 +103,11 @@ package's native reference), measured on 2026-11-08:
 | jump 1.4 m/s | rose 0.202 m (rotating-frame ballistics 0.203 m), landed after 0.85 s, 57 mm Coriolis drift; a second press in the air refused |
 | camera, 12 views all round in the corridor (2026-12-24) | never nearer than 0.20 m to a surface, the figure in view in all 12 |
 | training reset, body jump | back at the landing; at most 0.035 m beyond the body's own motion per step |
-| doors (LOCO-003, 2026-11-12) | the shut door ahead blocks; Use slides its leaf open (every opened leaf moved) |
+| doors (LOCO-003) | a door opens by itself in time for a walking visitor and shuts behind them; one shut by hand blocks; Use slides its leaf open (every opened leaf moved) |
 | ladder (LOCO-003, 2026-11-12) | Use at the foot keeps the trainee on the rungs; forward climbs 1.75 m in 4 s (climb clip); back returns to the deck, standing |
 
 **Check** `-- --check-lap [--ring=B]` (`check_lap.gd`, WF_GODOT_LAP): a lap through every room of a ring, up against the furniture on both
-sides, with the visible figure. It fails when a limb is more than 4 cm (a stepping foot 10 cm) inside a drawn object or behind a collision
+sides, with the visible figure. It fails when a limb is more than 4 cm (a stepping foot 10 cm) inside a drawn object of any length or behind a collision
 surface, when the body gets stuck, or when the camera comes closer to a surface than its own ball.
 
 **Check** `-- --check-return` (`check_return.gd`, WF_GODOT_RETURN): the walk starts at kept places every 2 m round both rings; it fails

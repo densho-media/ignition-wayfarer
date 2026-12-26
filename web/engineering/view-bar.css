@@ -1,5 +1,6 @@
 /* The row of 3D controls under a simulation's picture (../viewer/view-controls.js). */
 .view-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: 1 1 100%; font-size: 13px; }
+.view-bar[hidden] { display: none; }
 .view-bar button { min-height: 34px; padding: 4px 12px; font: 13px var(--mono); color: var(--ink); background: var(--surface-1);
   border: 1px solid var(--line-strong); border-radius: 4px; cursor: pointer; }
 .view-bar button:hover { border-color: var(--accent); background: var(--surface-2); }
@@ -15,4 +16,5 @@
   .view-bar .coarse { display: inline; }
 }
 .ign .stage canvas:focus-visible, .burn #b-gl:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.stage canvas:focus-visible, .fx-stage canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .eng .view-bar { padding: 6px 8px; }

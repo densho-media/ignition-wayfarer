@@ -12,6 +12,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createBatches } from '../viewer/batch.js';
+import { createViewControls } from '../viewer/view-controls.js';
 
 const VIEWER = '../../viewer/';
 const RADIATOR_GLOW = 'WF.THERMAL.GLOW.';   // the ship being built is cold, so its radiators do not glow
@@ -149,6 +150,7 @@ function showMode() {
   $('visit').hidden = !visitWanted;
   $('load').hidden = visitWanted;
   stage.classList.toggle('visiting', visitWanted);
+  placeViewRow();
   canvas.setAttribute('aria-label', visitWanted ? 'The visit to Luna Yard' : 'The ship as built up to the selected step');
   if (renderer) layout();
   for (const b of document.querySelectorAll('.modes button')) b.setAttribute('aria-pressed', String((b.dataset.mode === 'visit') === visitWanted));
@@ -171,6 +173,7 @@ async function openVisit(at, push) {
 }
 function lendShip() {
   tween = null;
+  freeTheZoom();
   drawApart();
   for (const m of meshes) { m.o.material = m.material; m.o.visible = m.visible; m.o.renderOrder = 0; }
   try {
@@ -180,6 +183,11 @@ function lendShip() {
   if (playOnArrival && !matchMedia('(prefers-reduced-motion: reduce)').matches) visit.play(true);
   playOnArrival = false;
   wake();
+}
+function freeTheZoom() {
+  viewControls.cancelFlight();
+  viewControls.setNearest(0);
+  controls.maxDistance = Infinity;
 }
 function leaveVisit() {
   if (!visitWanted) return;
@@ -196,7 +204,7 @@ function endVisit() {
 }
 
 // ---- 3D -----------------------------------------------------------------------------------------------------------------------------
-let renderer, scene, camera, controls, ship;
+let renderer, scene, camera, controls, viewControls, viewRow, ship;
 const lights = [], componentOf = new Map();
 const meshes = [];                                       // {o, step}
 const traceMeshes = [];                                  // the followed part's meshes (seq.trace.component)
@@ -318,12 +326,29 @@ function showTrace(animate) {
   wake();
 }
 
+function placeViewRow() {
+  if (!viewRow) return;
+  if (visitWanted) document.querySelector('.vhint').after(viewRow);
+  else document.querySelector('.btools').append(viewRow);
+}
+
+const NEAREST_OF_FRAMING = 0.04, FARTHEST_OF_SHIP = 4;
+let shipBounds = null;
+function limitTheZoom(framedFrom) {
+  shipBounds ??= new THREE.Box3().setFromObject(ship);
+  viewControls.setNearest(framedFrom * NEAREST_OF_FRAMING);
+  controls.maxDistance = Math.max(framedFrom, FARTHEST_OF_SHIP * shipBounds.getSize(new THREE.Vector3()).length());
+}
+const solidParts = () => meshes.map(m => m.o).filter(o => o.visible && o.material !== ghost);
+
 let tween = null;
 function frame(center, r, animate, fixed) {
   const name = view === 'auto' ? (fixed || seq.steps[cur].view) : view;
   const fov = camera.fov * Math.PI / 180, aspect = Math.min(camera.aspect, 1.6);
   const d = r / Math.sin(fov / 2) / Math.max(Math.min(aspect, 1), 0.55) * 1.05;
   const to = { target: center.clone(), pos: center.clone().add(new THREE.Vector3(...VIEWS[name]).normalize().multiplyScalar(d)) };
+  viewControls.cancelFlight();
+  limitTheZoom(d);
   camera.near = Math.max(0.1, d / 3000);
   camera.far = d * 30;
   camera.updateProjectionMatrix();
@@ -410,9 +435,12 @@ function prepareRenderer() {
   controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.12;
-  controls.screenSpacePanning = true;
   controls.addEventListener('start', () => { tween = null; });
   controls.addEventListener('change', wake);
+  viewControls = createViewControls({ THREE, camera, controls, canvas, bounds: () => visit ? null : shipBounds, whole: () => visit ? visit.backToRoute() : loaded && show(true),
+    meshes: () => visit ? visit.inThePicture() : solidParts(), changed: wake });
+  viewRow = viewControls.controlRow();
+  placeViewRow();
   canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault();
     loaded = false;
@@ -508,7 +536,7 @@ async function init() {
     if (loaded) show(true);
   });
   window.addEventListener('keydown', e => {
-    if (e.target.closest?.('input, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.defaultPrevented || e.target.closest?.('input, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (visitWanted) {
       if (!visit) return;
       if (e.key === 'ArrowRight') visit.step(1);
