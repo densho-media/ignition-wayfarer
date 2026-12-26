@@ -233,22 +233,32 @@ const WAYFARER_SOUND = "sound.js";
   function download(file, read, priority = 'auto') {
     const aborter = new AbortController();
     const flight = { size: GODOT_CONFIG.fileSizes[file], received: 0, stop: () => aborter.abort() };
-    flight.done = (async () => {
-      const response = await fetch(file, { signal: aborter.signal, priority });
+    const ask = async cache => {
+      flight.received = 0;
+      const response = await fetch(file, { signal: aborter.signal, priority, cache });
       if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { replaced: response.status === 404 });
       return read(response, flight);
-    })();
+    };
+    flight.done = ask('default').catch(e => {
+      if (e instanceof OtherSize) return ask('reload');
+      throw e;
+    });
     return flight;
   }
+
+  class OtherSize extends Error {}
 
   async function countBytes(response, flight, keep = () => {}) {
     const reader = response.body.getReader();
     for (let part = await reader.read(); !part.done; part = await reader.read()) {
-      if (flight.received + part.value.length > flight.size) throw new Error('more data than the package holds');
+      if (flight.received + part.value.length > flight.size) {
+        reader.cancel();
+        throw new OtherSize('more data than the package holds');
+      }
       keep(part.value, flight.received);
       flight.received += part.value.length;
     }
-    if (flight.received !== flight.size) throw new Error('the download ended early');
+    if (flight.received !== flight.size) throw new OtherSize('the download ended early');
   }
 
   async function wholeFile(response, flight) {
@@ -326,7 +336,7 @@ const WAYFARER_SOUND = "sound.js";
         if (wanted[name] !== want) return;
         delete wanted[name];
         if (optional) packState[name] = 'missing';
-        else if (e.replaced) window.wayfarerPacks.fail(name, 'a newer version of the ship has been published. Your visit is kept', true);
+        else if (e.replaced || e instanceof OtherSize) window.wayfarerPacks.fail(name, 'a newer version of the ship has been published. Your visit is kept', true);
         else window.wayfarerPacks.fail(name, `the ${name} package did not download (${e.message || e})`);
       });
     },
