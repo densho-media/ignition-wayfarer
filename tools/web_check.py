@@ -710,6 +710,7 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
                 print(f'::warning title=web check::EVA Operations engine exit messages after PASS: {json.dumps(exit_errors[:5])}', flush=True)
         for name, flags, prefix, record, limit_s in (leg for leg in NATIVE_PAIRED_LEGS if leg[0] in legs):
             nat = native.get(record) or {}
+            forget_the_ship_session(page, url)
             mark = traffic.mark()
             t0 = time.monotonic()
             query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', *flags))
@@ -737,6 +738,12 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
 
 
 # WF-6 and WF-7 (#90, #91; #94 F4): checks the native build runs on the same package, repeated in the browser with frames on demand.
+def forget_the_ship_session(page, url):
+    page.send('Page.navigate', {'url': url + 'release.json'})
+    page.wait("location.pathname.endsWith('/release.json') && document.readyState === 'complete'", 60)
+    page.js('sessionStorage.clear()')
+
+
 NATIVE_PAIRED_LEGS = (('worker route', ('--check-worker',), 'WF_GODOT_WORKER ', 'worker', 1200),
                       ('suit and drone inspection', ('--check-inspection',), 'WF_GODOT_INSPECTION ', 'inspection', 1500),
                       ('first shift', ('--check-first-shift', '--shift'), 'WF_GODOT_FIRST_SHIFT ', 'first_shift', 1500))
