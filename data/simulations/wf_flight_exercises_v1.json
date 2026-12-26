@@ -1,0 +1,205 @@
+{
+ "schema": "WF_FLIGHT_EXERCISES",
+ "version": 1,
+ "status": "PROTOTYPE: training on released ship numbers; no real flight, date or crew is named",
+ "classes": {
+  "burn": "MODEL: the helm's flight on the ship's released masses and thrust; TARGET: no engine has shown this exhaust speed",
+  "faults": "MODEL: the ring as one well mixed room with six people, and the cooling exercise's one temperature for all the lithium",
+  "sunlight_w_m2_at_1_au": "MEASURED: total solar irradiance",
+  "sunlight_lux_at_1_au": "MEASURED: sunlight above the air",
+  "coast_load_w": "PROTOTYPE: the power ledger's state with the drive off and the rings turning",
+  "cell_efficiency": "ESTIMATE: good space cells near the Earth; real cells do worse in faint light and cold",
+  "return": "PHYSICS: the rocket equation; TARGET: exhaust speed and tanks; no reserve, no food, wear or dust reckoned",
+  "dust.energy_j": "PHYSICS: kinetic energy",
+  "dust.rule_stops_kg": "MODEL: the published double-wall rule; the ship's own carbon shield has never been tested at any speed",
+  "dust.through_per_leg_between": "OPEN: spread of the rules the dust-shield study tried in the dust it expects"
+ },
+ "burn": {
+  "hours": [
+   1,
+   6,
+   24
+  ],
+  "standard_gravity_m_s2": 9.80665,
+  "full_burn_s": 3188782.980079157,
+  "cruise_m_s": 4796679.328
+ },
+ "delay": {
+  "places": [
+   "LUNA_YARD",
+   "MARS",
+   "JUPITER",
+   "PLUTO",
+   "OORT"
+  ],
+  "faults": [
+   {
+    "id": "blade",
+    "name": "A blade stops cooling",
+    "limit_s": 75.89999999999996
+   },
+   {
+    "id": "heat",
+    "name": "Ring cooling stops",
+    "limit_s": 1040.0
+   },
+   {
+    "id": "air",
+    "name": "Air unit stops",
+    "limit_s": 34560.0
+   }
+  ]
+ },
+ "sunlight": {
+  "places": [
+   "LUNA_YARD",
+   "MARS",
+   "JUPITER",
+   "PLUTO",
+   "OORT"
+  ],
+  "w_m2_at_1_au": 1361.0,
+  "lux_at_1_au": 133000.0,
+  "cell_efficiency": 0.3,
+  "coast_load_w": 3988619.175104067
+ },
+ "return": {
+  "destination": "OORT",
+  "distance_au": 3000.0,
+  "trips": [
+   {
+    "out": {
+     "speed_share_of_c": 0.008,
+     "faster_s": 1693836.6839544477,
+     "coast_s": 185534472.12563935,
+     "slower_s": 1494946.296124709,
+     "faster_share": 0.004431712090881335,
+     "slower_share": 0.004077608137424002,
+     "start_kg": 16355927.77921767,
+     "cruising_kg": 14435413.924405394,
+     "stopped_kg": 12740406.902119761
+    },
+    "home": {
+     "speed_share_of_c": 0.008,
+     "faster_s": 1319409.6275441682,
+     "coast_s": 185886459.05266547,
+     "slower_s": 1164484.4833349239,
+     "faster_share": 0.00345207047090379,
+     "slower_share": 0.0031762421282017406,
+     "start_kg": 12740406.902119761,
+     "cruising_kg": 11244427.68884903,
+     "stopped_kg": 9924106.429341594
+    },
+    "years": 11.949375372945441,
+    "left_share": 0.3776291290408351
+   },
+   {
+    "out": {
+     "speed_share_of_c": 0.016,
+     "faster_s": 3188782.980079157,
+     "coast_s": 90741717.31356834,
+     "slower_s": 2483894.110879092,
+     "faster_share": 0.01633200070100233,
+     "slower_share": 0.013825942972606038,
+     "start_kg": 16355927.77921767,
+     "cruising_kg": 12740406.902119761,
+     "stopped_kg": 9924106.429341594
+    },
+    "home": {
+     "speed_share_of_c": 0.01599999999999998,
+     "faster_s": 1934822.7811685924,
+     "coast_s": 91851317.43513252,
+     "slower_s": 1507125.1138012765,
+     "faster_share": 0.009909588459223505,
+     "slower_share": 0.008389015370958847,
+     "start_kg": 9924106.429341594,
+     "cruising_kg": 7730356.5873169,
+     "stopped_kg": 6021540.920842221
+    },
+    "years": 6.074849156292905,
+    "left_share": 0.0
+   },
+   {
+    "out": {
+     "speed_share_of_c": 0.024,
+     "faster_s": 4508192.607623323,
+     "coast_s": 58615739.952138096,
+     "slower_s": 3099307.264503518,
+     "faster_share": 0.033885842487214206,
+     "slower_share": 0.026391864647809453,
+     "start_kg": 16355927.77921767,
+     "cruising_kg": 11244427.688849032,
+     "stopped_kg": 7730356.5873169
+    },
+    "home": {
+     "speed_share_of_c": 0.007999999999999991,
+     "faster_s": 800563.6699058948,
+     "coast_s": 186374209.58004454,
+     "slower_s": 706561.4438953825,
+     "faster_share": 0.002094574836553576,
+     "slower_share": 0.0019272135063890569,
+     "start_kg": 7730356.5873169,
+     "cruising_kg": 6822657.731649077,
+     "stopped_kg": 6021540.92084222
+    },
+    "years": 8.052088071276357,
+    "left_share": 0.0
+   },
+   {
+    "out": {
+     "speed_share_of_c": 0.032,
+     "faster_s": 5672677.090958247,
+     "coast_s": 42316878.9472961,
+     "slower_s": 3441947.894969872,
+     "faster_share": 0.05560148160862703,
+     "slower_share": 0.03983796761978329,
+     "start_kg": 16355927.77921767,
+     "cruising_kg": 9924106.429341596,
+     "stopped_kg": 6021540.920842219
+    },
+    "home": null,
+    "years": null,
+    "left_share": 0.0
+   }
+  ]
+ },
+ "dust": {
+  "grain_kg": 1e-09,
+  "grain_m": 9.14156299468167e-05,
+  "tests_end_m_s": 10000.0,
+  "through_per_leg_between": [
+   0.003,
+   73420.0
+  ],
+  "impacts": [
+   {
+    "speed_m_s": 7000.0,
+    "energy_j": 0.0245,
+    "one_kg_dropped_m": 0.0024983047217959245,
+    "within_tests": true,
+    "rule_stops_kg": 0.0034194
+   },
+   {
+    "speed_m_s": 10000.0,
+    "energy_j": 0.05,
+    "one_kg_dropped_m": 0.005098581064889642,
+    "within_tests": true,
+    "rule_stops_kg": 0.0016755059999999998
+   },
+   {
+    "speed_m_s": 479667.93279999995,
+    "energy_j": 115.04066287831265,
+    "one_kg_dropped_m": 11.730882908874351,
+    "within_tests": false,
+    "rule_stops_kg": null
+   },
+   {
+    "speed_m_s": 4796679.328,
+    "energy_j": 11504.066287831265,
+    "one_kg_dropped_m": 1173.088290887435,
+    "within_tests": false,
+    "rule_stops_kg": null
+   }
+  ]
+ }
+}

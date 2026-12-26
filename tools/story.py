@@ -998,7 +998,7 @@ def dust_page(e, d, out_dir, revision, built):
     case_btns = ''.join(f'<button data-case="{c}" aria-pressed="{str(c == "NOMINAL").lower()}" title="{esc(cl[c][1])}"'
                         f'{" class=stress" if c == "HIGH" else ""}>{esc(cl[c][0])}</button>' for c in d['cases'])
     case_rows = ''.join(f'<tr><td><b>{esc(cl[c][0])}</b></td><td>{esc(cl[c][1])}.</td></tr>' for c in d['cases'])
-    leg, test = science_values.leg_grains(), science_values.shield_test()
+    leg = science_values.leg_grains()
     certainty = story_certainty.section(
         'Double the speed and a grain hits with four times the energy. That part is certain. What the hit does to a shield at this speed is worked out from tests at a few km/s, and nobody has tested faster.',
         'Move Impact speed from 7 km/s to cruise and watch Energy: that number is exact. Then open The trip and switch the dust from Low to Stress test. The same ship meets a few grains or hundreds of thousands. '
@@ -1019,7 +1019,7 @@ shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shie
   <p class="cases" role="group" aria-label="Dust environment">Dust: {case_btns}</p>
   <div class="stage" id="stage" data-view="grain">
     <canvas id="dust-view" aria-label="A dust grain striking the Bow Shield stack, or the ship flying through the dust"></canvas>
-    <div class="side side-a" id="side-a">At 7 km/s, where shields are tested<small></small></div><div class="side side-b" id="side-b">At your speed<small></small></div>
+    <div class="side side-a" id="side-a">At 7 km/s, a speed at which shields are tested<small></small></div><div class="side side-b" id="side-b">At your speed<small></small></div>
     <div class="gate" id="gate"><button id="load" class="primary">Start the simulation</button>
       <span class="meta">Starts at once, no model to download</span></div>
     <div class="cstatus" id="cstatus" hidden></div>
@@ -1027,7 +1027,7 @@ shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shie
   <p class="assumes case-note" id="case-note"></p>
   <p class="assumes trip-note">This trip was calculated for an earlier flight plan with four burns of {nom["meta"]["burn_d"]:.0f} days. Today's ship burns for
     {listed_burns}, so its own count differs: about {cnt(leg["expected"])} grains through the front layer on each one-way leg.</p>
-  <p class="assumes trip-note">At 7 km/s our shield rule stops {test["stricter"]:.0f} times less mass than a shield NASA has tested, so the counts are probably too high.</p>
+  <p class="assumes trip-note">At test speeds our rule is usually too strict. At cruise nobody knows: the same shield could let through from fewer than one to about 73,000 grains per leg in expected dust.</p>
   <div class="itools">
     <span class="nav" role="toolbar" aria-label="Playback"><button id="play" aria-label="Pause">❚❚</button><button id="restart" aria-label="Replay">↺</button></span>
     <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">

@@ -36,6 +36,8 @@ SUBJECTS = {
         'studies/viewer-performance', 'studies/journey-streaming', 'studies/apprenticeship-acceptance')),
 }
 
+AT_THE_HELM = {'burn': 'A first burn', 'mission': 'Come home again', 'dust': 'A grain of dust'}
+
 
 def title_of(page):
     return re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', page.read_text(), re.S)[1]).strip()
@@ -65,5 +67,8 @@ def connect(engineering):
                    f'<p>Read next:</p><ul>{links(engineering, neighbours, "../../")}</ul></nav>')
     for simulation, subjects in studies_behind.items():
         lists = ''.join(f'<p>{subject}:</p><ul>{links(engineering, records, "../")}</ul>' for subject, records in subjects.items())
+        exercise = AT_THE_HELM.get(simulation)
+        if exercise:
+            insert(engineering / simulation / 'index.html', f'<p class="wos-alt">Try it at the helm: <a href="../../exterior/#distance">{exercise}</a></p>')
         insert(engineering / simulation / 'index.html', f'<nav class="related" aria-label="Studies behind this simulation"><details class="fold">'
                f'<summary><h2>The studies behind this simulation</h2></summary><div class="fold-body">{lists}</div></details></nav>')

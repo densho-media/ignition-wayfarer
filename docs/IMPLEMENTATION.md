@@ -627,6 +627,14 @@ compared arrivals out on copies, a few milliseconds per frame; `blade_heat.gd` c
 flight. Numbers: `generated/wf_cooling_exercise_v1.json` (written by `python3 src/wayfarer/cooling_exercise.py`). Check:
 `scenes/helm.tscn -- --check-cooling-practice` (WF_GODOT_COOLING_PRACTICE), in `runtime-export` and the web package.
 
+**Distance and speed (#253).** `helm_exercise.gd` (`WfHelmExercise`) is what every exercise at the helm shares: card, record, camera, buttons. The
+cooling practice extends it, and so does `flight_exercise.gd` (`WfFlightExercise`): ask, run, result, with the tries in `WfSession.practice`. Each exercise
+is one file (`burn_`, `delay_`, `sunlight_`, `return_`, `dust_exercise.gd`; `places_exercise.gd` for the two that choose a place) and flies
+`practice_voyage.gd` (`WfPracticeVoyage` extends `WfVoyage`: own clock pace, a burn with an end, a place without the trip). They are entries of
+`WfAssignments` in the group `distance`, so start addresses (`#helm-assignment-burn` and so on), leaving and returning work as for the others.
+Numbers: `python3 src/wayfarer/flight_exercises.py`. Check: `scenes/excursion.tscn -- --check-flight-exercises --tour` (WF_GODOT_FLIGHT_EXERCISES), in
+`runtime-export` and the web package.
+
 **Sound (#245).** The ship is silent, and nothing for sound is downloaded, until the visitor asks: *Start with sound* on a phone's first panel,
 the Sound button beside Controls, or Controls › Sound and captions (A). The switches are independent and kept on the device: all sound, volume,
 ship and machines, suit and radio, departure music, spoken guidance, sound captions (these also work with sound off). `WfSound`

@@ -29,7 +29,7 @@ def dust_rows(stopped_range_kg, stopped_kg):
         ('Heaviest grain the Bow Shield stops', values.mass(stopped_kg), ' to '.join(values.mass(kg) for kg in stopped_range_kg), 'model',
          'The same stopped energy at every speed; shields are tested to about 10 km/s'),
         ('Our shield rule against a tested shield', f'{test["rule_g"]:.2g} g', f'NASA\'s fit to its tests: {test["nasa_g"]:.2g} g', 'model',
-         f'At 7 km/s our rule stops {test["stricter"]:.0f} times less mass than the tested double wall. It errs on the safe side, so the counts are probably too high'),
+         f'At 7 km/s our rule stops {test["stricter"]:.0f} times less mass than the tested double wall. It called 15 of 22 walls that held failed, and one of 11 that failed safe'),
         ('Grains past the Bow Shield, one leg of today\'s ship', values.count(leg['expected']), f'{values.count(leg["low"])} to {values.count(leg["high"])}', 'model',
          'Few large grains have ever been counted far from the Sun'),
     ]

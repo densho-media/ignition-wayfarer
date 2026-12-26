@@ -29,7 +29,7 @@ const HELP := {"demo.autoplay": "Let the chapter's body actions run by themselve
 const MOUSE_AFTER_TOUCH_MS := 700   # a real mouse click this soon after a touch at the same place is the browser's echo of it
 const PAGE_FOOT_PX := 48.0     # the page's Exit link and the Controls button in the lower left corner, except on a touch-first device
 const SCENE_SETTLED_FRAMES := 3
-const ASSIGNMENT_MODES := ["assignments", "assignment", "reason"]
+const ASSIGNMENT_MODES := ["assignments", "distance", "assignment", "reason"]
 const PAGE_ROW := Vector2(232.0, 58.0)    # the web page's Exit and Full screen buttons over the canvas (shell.html, top left)
 const NARROW_PX := 640.0
 const DESKTOP_DESIGN_CSS_PX := Vector2(1280.0, 800.0)
@@ -824,11 +824,15 @@ func _answered(what_follows: Callable) -> void:
 	close_panel()
 	what_follows.call()
 
-func _list_the_assignments() -> void:
-	panel_title.text = "SHORT ASSIGNMENTS"
-	panel_body.text = WfAssignments.list_words()
-	for job in WfAssignments.offered():
+func _list_the_assignments(group := "") -> void:
+	panel_title.text = "DISTANCE AND SPEED" if group == WfAssignments.DISTANCE else "SHORT ASSIGNMENTS"
+	panel_body.text = WfAssignments.list_words(group)
+	for job in WfAssignments.offered(group):
 		_panel_button(("✓ " if WfAssignments.times_done(job["id"]) > 0 else "") + job["title"], _answered.bind(WfAssignments.begin.bind(job["id"])))
+	if group != "":
+		_panel_button("More assignments", _open.bind("assignments"))
+	elif not WfAssignments.offered(WfAssignments.DISTANCE).is_empty():
+		_panel_button("Distance and speed", _open.bind(WfAssignments.DISTANCE))
 	_panel_button("Close" if WfAssignments.under_way() == "" else "Back", close_panel if WfAssignments.under_way() == "" else _open.bind("assignment"), true)
 
 func _show_the_assignment(with_the_reason: bool) -> void:
@@ -843,7 +847,7 @@ func _show_the_assignment(with_the_reason: bool) -> void:
 	else:
 		_offer_the_science(WfAssignments.science())
 	_panel_button("Start again", _answered.bind(WfAssignments.begin_again))
-	_panel_button("Another one", _open.bind("assignments"))
+	_panel_button("Another one", _open.bind("assignments" if WfAssignments.group() == "" else WfAssignments.group()))
 	var last: Array = go_on if WfAssignments.finished() else back
 	_panel_button(last[0], last[1])
 
@@ -882,9 +886,9 @@ func _show_panel() -> void:
 	dim.visible = true
 	panel.visible = true
 	match mode:
-		"assignments", "assignment", "reason":
-			if mode == "assignments":
-				_list_the_assignments()
+		"assignments", "distance", "assignment", "reason":
+			if mode in ["assignments", "distance"]:
+				_list_the_assignments("" if mode == "assignments" else mode)
 			else:
 				_show_the_assignment(mode == "reason")
 			_hand_the_keyboard_the_first_button()

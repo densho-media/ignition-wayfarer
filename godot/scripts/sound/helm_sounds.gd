@@ -19,7 +19,7 @@ func _listen(_dt: float) -> void:
 		return
 	if turned("flight", flight.get_instance_id()):
 		_seen.clear()
-	var practice: WfCoolingExercise = helm.practice
+	var practice: WfHelmExercise = helm.practice
 	var held := WfSession.flight_held and practice == null
 	voice("bridge", "console", "ship", IN_AIR, 0.7)
 	voice("ventilation", "air", "ship", IN_AIR, 0.22)

@@ -1040,7 +1040,7 @@ func target_seen_rad() -> float:
 	return _radius_m(d["body"]) / _length3(there[0] - s[0], there[1] - s[1], there[2] - s[2])
 
 func _neighbour_id() -> String:
-	return "MOON" if phase == "MOORED" else _neighbour if _neighbour != "" else str(destinations[port].get("body", "")) if port != "" else ""
+	return "MOON" if phase == "MOORED" else _neighbour if _neighbour != "" else str(destinations[port]["body"]) if port != "" and destinations[port]["kind"] != "POINT" else ""
 
 func _neighbour_name() -> String:
 	var id := body_shown(_neighbour_id())

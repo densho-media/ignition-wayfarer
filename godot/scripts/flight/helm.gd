@@ -39,7 +39,7 @@ var fps_time := 0.0
 var fps := 0.0
 var check: Node = null
 var view_clear := false
-var practice: WfCoolingExercise = null
+var practice: WfHelmExercise = null
 
 func _ready() -> void:
 	model = WfSession.flight
@@ -104,7 +104,7 @@ func _ready() -> void:
 	say(voyage_helm.welcome() if WfFirstShift.under_way() and voyage_helm != null else WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
 		"The flight check's path from Earth orbit to Mars, flown by the flight study's earlier ship of %s t at departure." % WfFlightModel._num(roundf(float(model.sc["ship"]["m0_kg"]) / 1000.0)))
 	_process(0.0)
-	if WfAssignments.running("cooling"):
+	if WfAssignments.at_the_helm():
 		begin_practice()
 	print("WF_HELM ready")
 	for a in OS.get_cmdline_user_args():
@@ -299,7 +299,7 @@ func _process(dt: float) -> void:
 
 func _engine_power() -> float:
 	if practice != null:
-		return practice.voyage.engine_share()
+		return practice.engine_share()
 	return model.last_thrust if model.thrusting() and test == null and not WfSession.flight_held else 0.0
 
 ## The practice flight takes the helm; the ship's own flight stands still until it is given back.
@@ -307,17 +307,18 @@ func begin_practice() -> void:
 	if practice != null:
 		end_practice()
 		return
-	if not WfCoolingExercise.available():
+	var exercise: WfHelmExercise = WfFlightExercise.asked()
+	if exercise == null and not WfCoolingExercise.available():
 		return
 	voyage_helm._end_preview()
 	watch.go_to(WfDepartureWatch.FOLLOW)
 	WfSession.flight_held = true
-	practice = WfCoolingExercise.new().setup(self)
+	practice = (exercise if exercise != null else WfCoolingExercise.new()).setup(self)
 	add_child(practice)
-	_show_flight(practice.voyage)
+	_show_flight(practice.flown())
 
 func end_practice() -> void:
-	if WfAssignments.running("cooling"):
+	if WfAssignments.at_the_helm():
 		WfInput.touch.open_assignments()
 		return
 	practice.close()
@@ -327,14 +328,17 @@ func end_practice() -> void:
 	_show_flight(WfSession.flight)
 	say("Practice over. Your own flight is as you left it.")
 
+func _map_has_a_place() -> bool:
+	return practice == null or practice.shows_the_map() and not WfInput.compact()
+
 func practice_flight_changed() -> void:
-	_show_flight(practice.voyage)
+	_show_flight(practice.flown())
 
 func _show_flight(shown: WfFlightModel) -> void:
 	model = shown
 	solar.model = shown
 	map.follow(shown)
-	map.visible = not view_clear and not (practice != null and WfInput.compact())
+	map.visible = not view_clear and _map_has_a_place()
 	voyage_helm.fly(shown as WfVoyage)
 	message_t = 0.0
 	solar.refresh()
@@ -454,7 +458,7 @@ func held_upright() -> bool:
 func clear_view(clear: bool) -> void:
 	view_clear = clear
 	hud.visible = not clear
-	map.visible = not clear and not (practice != null and WfInput.compact())
+	map.visible = not clear and _map_has_a_place()
 	_layout()
 
 const BODY_OFF_CENTRE_MAX := deg_to_rad(24.0)

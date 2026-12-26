@@ -11,7 +11,6 @@ import shutil
 from pathlib import Path
 from html import escape as esc
 
-import science_values
 import shield_terms
 import story_fold
 from marks import mark
@@ -178,8 +177,8 @@ Braking inbound through the Kuiper belt raises that to {cnt(sc["inbound"]["summa
 The shortest leg stops inside the belt: {cnt(sc["short"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["short"]["summary"]["exposure"]["stern_disc"])}.</li>
 <li>{st("OPEN")} The bow-first Bow Shield count ({cnt(ref["exposure"]["brow"])}) is the existing gap of the dust-impacts study: grains above about 7 µg defeat the 2 m stand-off. It stays open; this replay does not change it
 and does not show that the Bow Shield stops these grains.</li>
-<li>{mark("model")} These counts are probably too high: at 7 km/s our shield rule stops {science_values.shield_test()["stricter"]:.0f} times less mass than a double wall NASA has tested. Nothing
-tests either rule at cruise speed. <a href="../dust/#certainty">How sure is this?</a></li>
+<li>{mark("model")} These counts are not proven. At test speeds our rule is usually too strict.
+At cruise nobody knows: the same shield could let through from fewer than one to about 73,000 grains per leg in expected dust. <a href="../dust/#certainty">How sure is this?</a></li>
 <li>{st("CANDIDATE")} Engine out keeps the thrust: at the verified rating one diagonal pair at {100 * 2 * dr["cap_power_share"]:.0f} % power carries the whole flow, so the
 braking time and the dust count stay the same. Only the plume cover halves, and that cover is credited zero anyway.</li>
 <li>{st("CANDIDATE")} In the power loss ship-wide power is out for {A["power_loss_h"]["value"]:g} h. The first pair then recharges its seed fields, so the ship falls engine
