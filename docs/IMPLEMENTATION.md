@@ -575,6 +575,13 @@ After a change of perspective the touch buttons answer once the new scene has dr
 message with a way back to the kept place. The whole route on an emulated phone, with pictures, and the faults a visitor can meet:
 `lab/studies/apprenticeship-acceptance` (#205).
 
+**First shift (#251).** `WfFirstShift` (`scripts/first_shift.gd`) joins the parts aboard: the session's `first_shift` holds when it began and
+ended, `side_line()` names the trunk's side line the shift leads into next (airlock, then helm), and the helm (`voyage_helm.gd`) ends it when the
+voyage reaches a phase of `WfVoyage.UNDER_WAY`. The page's own record (`trainee-state.js`: `SHIFT`, the asides, `yard` = fixture and scan) stays
+the page's to write; the game only reads `yard`. A new visit after an ended shift begins afresh. Checks: `-- --check-first-shift --shift`
+with `--yard-scan=25:repair` (guided, by the visitor's own inputs, with a reload) or `--straight-through` (every lesson skipped)
+(`check_first_shift.gd`, WF_GODOT_FIRST_SHIFT), `tests/trainee_state_check.mjs` and `tests/verify_trainee_route_browser.cjs` for the pages.
+
 **Flight and helm (WF-9, #93).** `WfSession.flight` (`scripts/flight/flight_model.gd`, `WfFlightModel`) is the ship's flight: it reads
 `generated/wf_flight_v1.json` (copied from `data/simulations/` by `runtime-export` and the web package; written by
 `python3 lab/studies/flight-state/runtime_scenario.py` from the #88 study), integrates in float64 with a Runge-Kutta-Nyström step on the

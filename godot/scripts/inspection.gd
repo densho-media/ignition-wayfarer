@@ -81,10 +81,19 @@ static func select(pkg: Dictionary) -> String:
 	var t := pick_target(pkg)
 	if t.is_empty():
 		return "No inspection available: the EVA package is missing from this build."
+	t["yard_scan"] = WfFirstShift.scan_seen(int(pkg["brow_inspection"]["fixture"]))
 	WfSession.inspection = {"target": t}
 	mark("select")
 	return "INSPECTION SELECTED at ship time %s: %s, a visual check by the drone. Suit up at the EVA airlock at the forward end of the trunk." % [
-		WfSession.clock_text(), t["label"]]
+		WfSession.clock_text(), known_as(t)]
+
+## The target in words, with where the visitor has seen it before.
+static func known_as(t: Dictionary) -> String:
+	var scan := str(t.get("yard_scan", ""))
+	return "%s, %s" % [t["label"], WfFirstShift.SEEN_AT_THE_YARD[scan]] if scan != "" else str(t["label"])
+
+static func yard_record() -> String:
+	return WfFirstShift.YARD_RECORD.get(target().get("yard_scan", ""), "")
 
 static func target() -> Dictionary:
 	return state().get("target", {})
@@ -97,6 +106,8 @@ static func walk_goal(host) -> String:
 	var t := target()
 	var mv := "%s/%s" % [host.key("player.move_forward"), host.key("player.move_back")]
 	match next_step():
+		"suit" when WfFirstShift.under_way():
+			return "First shift · %s: suit up at the EVA airlock" % t.get("label", "")
 		"suit":
 			return "INSPECTION %s. Float forward along the trunk (%s) to the EVA airlock at its forward end (yellow tag) and press %s: suit up inside it." % [
 				t.get("label", ""), mv, host.key("exc.use")]
@@ -165,7 +176,7 @@ static func card(ops) -> String:
 			if ops.dops.mode == WfDroneOps.Mode.TO_SITE:
 				return head + "The drone flies behind the Bow Shield to the fixture%s. Your stick takes over, %s stops it." % [time_note(ops), ops.key("evaops.go")]
 			if ops.inspects(t["id"]):
-				return head + "The fixture is in view. Observe it: %s." % ops.key("evaops.interact")
+				return head + "The fixture is in view%s. Observe it: %s." % [": " + WfFirstShift.SEEN_AT_THE_YARD[t["yard_scan"]] if t.get("yard_scan", "") != "" else "", ops.key("evaops.interact")]
 			return head + "Send the drone to the fixture (%s), or fly it there yourself: nose on it, within 2.5 m." % ops.key("evaops.go")
 		"return":
 			return head + "Observed. Take control back: %s." % ops.key("evaops.astronaut")
@@ -217,7 +228,7 @@ static func on_exterior(ops) -> void:
 	tag.position = WfEvaPkg.v(t["p"]) + ops.world.rail_up * 0.45
 	tag.visibility_range_begin = WORDS_COVER_IT_WITHIN_M
 	ops.add_child(tag)
-	ops.say("INSPECTION: %s. Next: %s." % [t["label"], LABELS[next_step()]])
+	ops.say("INSPECTION: %s. Next: %s." % [known_as(t), LABELS[next_step()]])
 
 ## Where suit and drone are and how much gas they have left, kept so that going inside or a reload does not dock the drone or refill it.
 static func _remember(ops) -> void:
@@ -280,7 +291,8 @@ static func drone_observe(ops, h: Dictionary) -> bool:
 		"clock_s": snappedf(WfSession.clock_s, 0.01), "ship_time": WfSession.clock_text(),
 		"finding": "fixture and the panel behind it in view, no visible damage (visual check; no load test)"}
 	mark("observe", {"result": res})
-	ops.say("OBSERVED %s at %.2f m (%s): %s. Take control back (%s)." % [t["label"], res["range_m"], res["component_id"], res["finding"], ops.key("evaops.astronaut")])
+	var seen: String = "no visible damage (visual check, no load test). " + yard_record() if yard_record() != "" else "%.2f m away (%s): %s." % [res["range_m"], res["component_id"], res["finding"]]
+	ops.say("OBSERVED %s: %s Take control back (%s)." % [t["label"], seen, ops.key("evaops.astronaut")])
 	return true
 
 ## Inside pressed outside: the re-entry counts when the drone is recovered and the astronaut holds the hatch.
@@ -307,8 +319,8 @@ static func on_interior() -> void:
 static func back_inside_line() -> String:
 	if complete():
 		var r := result()
-		return "BACK INSIDE at ship time %s, suit off. Logged: %s, %s. The yellow marker leads down to ring A, where the systems engineer works." % [
-			WfSession.clock_text(), r.get("label", ""), r.get("finding", "")]
+		return "BACK INSIDE at ship time %s, suit off. Logged: %s, %s. The yellow marker leads %s." % [WfSession.clock_text(), r.get("label", ""), r.get("finding", ""),
+			"to the helm: take the ship out" if WfFirstShift.under_way() else "down to ring A, where the systems engineer works"]
 	return "Inside, still suited: the inspection is open (%s). Outside continues it." % LABELS[next_step()]
 
 ## The work station's line for a logged inspection.

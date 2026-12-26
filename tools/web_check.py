@@ -2205,7 +2205,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                          left_at=left_at, back_at=back_at, **fits)
                             page.send('Emulation.setDeviceMetricsOverride', upright)
                             # The trainee's way on from there (#201): joining keeps the place, the airlock ends the lunar parts, and the way aboard
-                            # opens the walk's start page with the crew shift put forward and no game file requested
+                            # opens the walk's start page with the first shift put forward and no game file requested
                             route = "JSON.parse(localStorage.getItem('wayfarer-trainee') || 'null')"
                             unasked = page.js(route)
                             page.js("document.querySelector('#vroute [data-route=join]').click()"); joined = page.js(route)
@@ -2216,7 +2216,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                             "game: performance.getEntriesByType('resource').filter(r => /[.](wasm|pck)$/.test(r.name)).length}))()") if opened else None
                             page.screenshot(out / 'phone_trainee_aboard.png')
                             page.js("localStorage.removeItem('wayfarer-trainee')")
-                            record_check('build: a trainee joins at Luna Yard, keeps the place and is led aboard to the crew shift, no game file yet', unasked is None and bool(joined) and joined['at'] == 'yard'
+                            record_check('build: a trainee joins at Luna Yard, keeps the place and is led aboard to the first shift, no game file yet', unasked is None and bool(joined) and joined['at'] == 'yard'
                                          and aboard['at'] == 'inspection' and bool(start) and start == {'forward': '#interior-shift', 'overflow': False, 'game': 0},
                                          unasked=unasked, joined=joined, aboard=aboard, start=start)
                             page.js('history.back()')

@@ -12,13 +12,33 @@ function memoryStorage(text = null) {
 const visitBy = storage => T.openTrainee(() => storage);
 const read = record => T.readState(JSON.stringify(record));
 
-test('the route runs from Luna to flight and stops there', () => {
+test('the first shift runs from Luna to flight and stops there', () => {
   const t = visitBy(memoryStorage());
   t.followRoute();
-  for (const id of ids) { assert.equal(t.state.at, id); t.complete(); }
+  assert.deepEqual(T.SHIFT, ['luna', 'lift', 'harbor', 'yard', 'inspection', 'flight']);
+  for (const id of T.SHIFT) { assert.equal(t.state.at, id); t.complete(); }
   assert.equal(t.state.at, 'flight');
-  assert.equal(T.nextUnvisited(t.state), null);
-  assert.deepEqual(t.state.outcomes, Object.fromEntries(ids.map(id => [id, 'done'])));
+  assert.deepEqual(t.state.outcomes, Object.fromEntries(T.SHIFT.map(id => [id, 'done'])));
+});
+
+test('every part can be skipped, and a trip beside the shift leads back to the first part left', () => {
+  const t = visitBy(memoryStorage());
+  t.followRoute(); t.skip();
+  t.visit('habitats'); t.skip();
+  assert.deepEqual([t.state.at, t.state.outcomes], ['lift', { luna: 'skipped', habitats: 'skipped' }]);
+  while (t.state.at !== 'flight') t.skip();
+  t.complete(); t.visit('experiments'); t.complete();
+  assert.deepEqual([t.state.at, t.state.outcomes.flight], ['flight', 'done']);
+});
+
+test('the scan seen at the Yard is kept for the spacewalk, and only a real one', () => {
+  const storage = memoryStorage(), t = visitBy(storage);
+  t.followRoute(); t.witness(25, 'repair');
+  assert.deepEqual(visitBy(storage).state.yard, { fixture: 25, scan: 'repair' });
+  assert.equal(visitBy(storage).problem, null);
+  assert.deepEqual(t.witness('25', 'pass').yard, { fixture: 25, scan: 'repair' });
+  assert.equal(t.witness(25, 'hold').yard.scan, 'repair');
+  assert.equal(read({ ...T.newState(), yard: { fixture: 25, scan: 'lost' } }).state.yard, undefined);
 });
 
 test('every checkpoint opens directly on a first visit, without the route', () => {
@@ -210,7 +230,7 @@ test('the inspection of the ship session moves the route on, and a finished one 
   assert.equal(t.state.at, 'inspection');
   assert.equal(t.state.stops.inspection, 'exit');
   takeOverSession(t, sessionWith(...Object.keys(INSPECTION_LABELS)));
-  assert.equal(t.state.at, 'habitats');
+  assert.equal(t.state.at, 'flight');
   assert.equal(t.state.outcomes.inspection, 'done');
 });
 
@@ -228,14 +248,20 @@ test('the habitat tour and the ship leaving the Yard move the route on; a moored
   takeOverSession(t, seen(places.slice(1)));
   assert.equal(t.state.at, 'habitats');
   takeOverSession(t, seen(places));
-  assert.deepEqual([t.state.at, t.state.outcomes.habitats], ['experiments', 'done']);
+  assert.deepEqual([t.state.at, t.state.outcomes.habitats], ['luna', 'done']);
   t.visit('flight');
   const flight = (flight_kind, phase) => ({ flight_kind, flight: { texts: { phase } } });
   takeOverSession(t, flight('voyage', 'MOORED'));
   takeOverSession(t, { flight_kind: 'training', flight: { mode: 'COAST' } });
   assert.equal(t.state.outcomes.flight, undefined);
   takeOverSession(t, flight('voyage', 'TOW'));
+  assert.equal(t.state.outcomes.flight, undefined);
+  takeOverSession(t, flight('voyage', 'CLEAR'));
   assert.equal(t.state.outcomes.flight, 'done');
+  const straight = trainee();
+  straight.visit('inspection');
+  takeOverSession(straight, flight('voyage', 'BURN'));
+  assert.deepEqual([straight.state.at, straight.state.outcomes], ['flight', { inspection: 'skipped', flight: 'done' }]);
 });
 
 test('the place left aboard is found again, and the ship session does nothing for a visitor who has not joined', () => {
@@ -248,7 +274,7 @@ test('the place left aboard is found again, and the ship session does nothing fo
   assert.equal(storage.kept.size, 0);
 });
 
-test('the suggested experiments follow one another and lead on to the flight', () => {
+test('the suggested experiments follow one another and the last one ends the trip', () => {
   const { stops, suggests } = T.CHECKPOINTS.find(c => c.id === 'experiments');
   assert.ok(suggests.every(slug => stops.includes(slug)));
   assert.deepEqual([...suggests.map(experimentAfter), experimentAfter('burn')], [...suggests.slice(1), null, suggests[0]]);

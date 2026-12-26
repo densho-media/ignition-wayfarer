@@ -60,6 +60,10 @@ CHECKS = [
     # #203: the visitor's place, the habitat tour, the engineer's lessons and the flight through walk, helm and spacewalk; WF_GODOT_JOURNEY.
     dict(name='journey', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-journey', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='first_shift', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '200000', '--', '--check-first-shift', '--shift', '--yard-scan=25:repair'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='first_shift_skipped', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-first-shift', '--shift', '--straight-through'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     dict(name='airlock', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-airlock', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # WF-9 (#93): fly while exploring: the runtime flight replays #88, warp leaves it unchanged, the helm's touch buttons fly it, the

@@ -101,7 +101,7 @@ func _ready() -> void:
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
 	WfWebPage.scene("helm")
 	WfSession.enter("helm", ship, func(): return null)
-	say(WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
+	say(voyage_helm.welcome() if WfFirstShift.under_way() and voyage_helm != null else WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
 		"The flight check's path from Earth orbit to Mars, flown by the flight study's earlier ship of %s t at departure." % WfFlightModel._num(roundf(float(model.sc["ship"]["m0_kg"]) / 1000.0)))
 	_process(0.0)
 	print("WF_HELM ready")
@@ -181,6 +181,8 @@ func _layout() -> void:
 	var compact: bool = WfInput.compact()
 	var left := EDGE_PX + (float(WfInput.touch.safe[0]) if compact else 0.0)
 	var wide := vs.x - left - EDGE_PX
+	var ending_told := voyage_helm != null and voyage_helm.shift_over.visible
+	hud.visible = not view_clear and not (compact and ending_told)
 	hud.position = Vector2(left, WfInput.touch.text_top() if compact else EDGE_PX)
 	hud.custom_minimum_size.x = minf(wide, 420.0 if not compact else wide if WfInput.touch.narrow() else vs.x * 0.42)
 	hud.size = Vector2(hud.custom_minimum_size.x, 0)
@@ -190,7 +192,7 @@ func _layout() -> void:
 	keys.visible = not compact and not view_clear
 	_keys_shown = _keys_text()
 	keys.text = WfKeySymbols.rich(_keys_shown, KEY_ICON_PX)
-	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX - (WfMentorCard.WIDE_PX + 60.0 if practice != null else 0.0), 980.0)
+	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX - (WfMentorCard.WIDE_PX + 60.0 if practice != null or ending_told else 0.0), 980.0)
 	keys.size = Vector2(keys.custom_minimum_size.x, 0)
 	_place_bottom_texts()
 	if voyage_helm != null:

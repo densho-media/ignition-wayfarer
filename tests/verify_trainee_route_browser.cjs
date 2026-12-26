@@ -1,7 +1,7 @@
 // On demand (needs Playwright): node tests/verify_trainee_route_browser.cjs <built site or wos.py preview with three.js> [picture folder] [axe.min.js]
 // The trainee's way from the Moon to the start page of the walk, on an emulated phone, read from the captions alone (no 3D is loaded):
-// join, ride, skip, reload, browser Back, hand over to the ship, an inspection under way in the ship session, the three experiments and back aboard, the ship
-// leaving the Yard, leave, and a visitor who never joins.
+// join, ride, skip, reload, browser Back, hand over to the ship, an inspection under way in the ship session, the ship flying free, the habitats and three experiments
+// beside the shift, leave, and a visitor who never joins.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -89,7 +89,7 @@ server.listen(0, '127.0.0.1', async () => {
     console.log('PASS a reload and a new visit go on where the trainee left');
 
     await page.locator('#vstops button').last().evaluate(b => b.click());
-    assert.deepEqual([await stop(page), (await stored(page)).at, (await stored(page)).outcomes.yard], ['airlock', 'inspection', 'done']);
+    assert.deepEqual([await stop(page), (await stored(page)).at, (await stored(page)).outcomes.yard, (await stored(page)).yard], ['airlock', 'inspection', 'done', { fixture: 25, scan: 'pass' }]);
     await look(page, '4_airlock');
     await page.locator('#vscan a.button').tap();
     await page.waitForURL(`${base}interior/`); await page.waitForSelector('#route .route-at');
@@ -100,7 +100,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goBack(); await visitReady(page);
     assert.equal(await stop(page), 'airlock');
     await page.goForward(); await page.waitForSelector('#route .route-at');
-    console.log('PASS the airlock leads to the crew shift, Back returns to it, and nothing heavy was loaded');
+    console.log('PASS the airlock leads to the first shift aboard, Back returns to it, and nothing heavy was loaded');
 
     const aboard = session => page.evaluate(session => sessionStorage.setItem('wayfarerSession', JSON.stringify(session)), session);
     const steps = done => ({ inspection: { steps: Object.fromEntries(done.map(s => [s, 1])) } }), inspect = done => aboard(steps(done));
@@ -117,7 +117,9 @@ server.listen(0, '127.0.0.1', async () => {
     assert.match(await page.locator('#route').textContent(), /another browser tab/);
     await inspect(['select', 'suit', 'exit', 'handrail', 'handoff', 'observe', 'return', 'recover', 'reenter']);
     await page.reload(); await page.waitForSelector('#route .route-at');
-    assert.deepEqual([(await stored(page)).at, (await stored(page)).outcomes.inspection, await forward()], ['habitats', 'done', '']);
+    assert.deepEqual([(await stored(page)).at, (await stored(page)).outcomes.inspection, await page.locator('#route a').first().getAttribute('href')], ['flight', 'done', '../exterior/']);
+    await page.locator('#route summary').tap(); await press(page, 'The habitats');
+    assert.deepEqual([(await stored(page)).at, await forward()], ['habitats', '']);
     await page.goto(`${base}exterior/`); await page.waitForSelector('#route .route-at');
     assert.equal(await page.locator('#route a').first().getAttribute('href'), '../interior/');
     await page.evaluate(() => sessionStorage.clear());
@@ -130,7 +132,9 @@ server.listen(0, '127.0.0.1', async () => {
     await look(page, '7_habitats');
     await aboard(toured(places));
     await page.reload(); await page.waitForSelector('#route .route-at');
-    assert.deepEqual([(await stored(page)).at, await page.locator('.route-try a').count()], ['experiments', 3]);
+    assert.deepEqual([(await stored(page)).at, (await stored(page)).outcomes.habitats], ['flight', 'done']);
+    await page.locator('#route summary').tap(); await press(page, 'The experiments');
+    assert.equal(await page.locator('.route-try a').count(), 3);
     await look(page, '8_experiments');
     await page.getByRole('link', { name: 'Dust impacts' }).tap();
     for (const [slug, next] of [['dust', 'Energy budget'], ['fusion', 'Fiji Drive'], ['fiji-drive', null]]) {
@@ -141,17 +145,17 @@ server.listen(0, '127.0.0.1', async () => {
       await look(page, `9_${slug}`);
       if (next) await page.getByRole('link', { name: `Next: ${next}` }).tap();
     }
-    await press(page, 'Next: fly the ship');
+    await press(page, 'Back to your shift');
     await page.waitForURL(`${base}exterior/`); await page.waitForSelector('#route .route-at');
     assert.deepEqual([(await stored(page)).at, (await stored(page)).outcomes.experiments, await forward()], ['flight', 'done', '#helm']);
     await look(page, '10_flight');
-    await aboard({ perspective: 'helm', flight_kind: 'voyage', flight: { texts: { phase: 'TOW' } } });
+    await aboard({ perspective: 'helm', flight_kind: 'voyage', flight: { texts: { phase: 'CLEAR' } } });
     await page.reload(); await page.waitForSelector('#route .route-at');
     assert.equal((await stored(page)).outcomes.flight, 'done');
-    assert.match(await page.locator('#route').textContent(), /end of the route/);
+    assert.match(await page.locator('#route').textContent(), /First shift complete/);
     await look(page, '11_end');
     assert.deepEqual(heavy, []);
-    console.log('PASS the habitats lead to three experiments, each knows the way back aboard, and the ship leaving the Yard ends the route');
+    console.log('PASS the habitats and three experiments stand beside the shift and lead back, and the ship flying free ends it');
 
     await press(page, 'Leave the route');
     await page.reload(); await page.waitForSelector('#route .route-at');
@@ -180,7 +184,7 @@ server.listen(0, '127.0.0.1', async () => {
     assert.equal(await blind.page.locator('#route li').count(), 9);
     assert.equal(await blind.page.locator('#start').isDisabled(), true);
     await look(blind.page, '12_no_webgl');
-    await press(blind.page, 'Skip this part'); await press(blind.page, 'Skip this part');
+    await press(blind.page, 'Skip this part'); await blind.page.locator('#route summary').tap(); await press(blind.page, 'The experiments');
     await blind.page.getByRole('link', { name: 'Dust impacts' }).tap();
     await blind.page.waitForURL('**/engineering/dust/');
     assert.deepEqual(blind.errors, []);

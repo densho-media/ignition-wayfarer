@@ -90,7 +90,7 @@ measurements and the open items are in [docs/wayfarer-web-experience-plan.md](..
 - `interior/index.html`, `exterior/index.html`: the click-to-load launchers (`play/launch.js` is their shared script); `play/index.html` redirects old links to `explore/`.
 - `play/mentor.js`, `play/mentor.css`: the systems engineer's optional lessons (`play/mentor-lessons.js`), one or more per checkpoint of `play/trainee-state.js`.
   Their numbers come from `play/mentor-facts.json`; run `python3 tools/mentor_facts.py` when the ship's parameters change. They load only with the visit to Luna Yard and on a start page the trainee has reached.
-- `play/trainee-route.js`: shows the optional route on those pages: join, skip, leave, resume, the handoff from Luna Yard to `interior/` (#201), and on the simulations the suggested next one, and a button in the ship line for the way back aboard (#203).
+- `play/trainee-route.js`: shows the optional first shift (#251, six parts from the Moon to free flight, the habitats and experiments beside it) on those pages: join, skip, leave, resume, the handoff from Luna Yard to `interior/` (#201), and on the simulations the suggested next one, and a button in the ship line for the way back aboard (#203).
 - `play/shell.html`: the Godot HTML shell. It is an export input, not a site file. It reads the hash (`#interior`, `#exterior`) for the
   title, the loading hint and the Exit link, and `window.wayfarerScene(name)` (called by `godot/scripts/web_page.gd` on F8/F9) keeps
   them and the hash in step with the running scene. The scenes publish `window.wayfarerWalk` and `window.wayfarerEva` once a second

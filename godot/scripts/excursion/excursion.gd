@@ -224,17 +224,23 @@ static func training_requested() -> bool:
 func _start_tour() -> void:
 	tour = WfHabitatTour.new(self)
 	tour.take_up(WfSession.habitat.get("tour", {}))
-	tour_pointer = WfTourPointer.new()
-	tour_pointer.host = self
-	tour_pointer.camera = camera
-	layer.add_child(tour_pointer)
+	_add_the_pointer()
 	ship_map = WfShipMap.new(self)
 	layer.add_child(ship_map)
 	say("Welcome aboard. The yellow marker leads you round both rings; go anywhere you like." if tour.done_count() == 0 else
 		"Welcome back: %d of %d places visited. The yellow marker leads to the next one." % [tour.done_count(), tour.checkpoints.size()])
 
+func _add_the_pointer() -> void:
+	tour_pointer = WfTourPointer.new()
+	tour_pointer.host = self
+	tour_pointer.camera = camera
+	layer.add_child(tour_pointer)
+
 func _start_exploring() -> void:
 	_start_tour()
+	_bring_the_engineer()
+
+func _bring_the_engineer() -> void:
 	if WfHabitatMentor.available():
 		mentor = WfHabitatMentor.new(self)
 
@@ -243,7 +249,7 @@ static func tour_requested() -> bool:
 
 static func shift_requested() -> bool:
 	var args := OS.get_cmdline_user_args()
-	return WfWebPage.start_variant() == "shift" or WfSession.perspective != "" and WfSession.on_shift or ["--shift", "--check-worker", "--check-inspection", "--check-locomotion"].any(func(a): return a in args)
+	return (WfFirstShift.requested() if WfSession.perspective == "" else WfSession.on_shift) or ["--check-worker", "--check-inspection", "--check-locomotion"].any(func(a): return a in args)
 
 static func requested_start() -> String:
 	var args := OS.get_cmdline_user_args()
@@ -330,6 +336,8 @@ func _ready() -> void:
 		var bins := PackedByteArray()
 		bins.resize(BINS)
 		progress[r] = {"boarded": false, "entered": false, "bins": bins, "circuit": false, "back": false, "returned": false}
+	if WfSession.perspective == "":
+		WfFirstShift.opened_by_the_page()
 	start_mode = requested_start()
 	_spawn()
 	for o in stages["trunk"]["openings"]:
@@ -387,7 +395,10 @@ func _ready() -> void:
 		var exploring := start_mode == "RING" and (tour_requested() or not shift_requested())
 		if not exploring:
 			worker = WfWorker.new(self)
-		if exploring or WfInspection.complete():
+		if WfFirstShift.under_way():
+			_add_the_pointer()
+			_bring_the_engineer()
+		elif exploring or WfInspection.complete():
 			_start_exploring()
 		WfSession.on_shift = worker != null and tour == null
 		_airlock_marker()
@@ -406,6 +417,8 @@ func _ready() -> void:
 		WfSession.held_inside = ""
 	elif not WfSession.arrived_from.is_empty():
 		say(WfSession.arrival_line())
+	elif WfFirstShift.under_way() and WfSession.worker.get("done", {}).is_empty():
+		say(WfFirstShift.welcome())
 	set_view = WfSetView.new(self, by_name)
 	add_child(set_view)
 	if not set_view.active:
@@ -461,6 +474,10 @@ func _ready() -> void:
 		var journey_check := WfJourneyCheck.new()
 		journey_check.name = "WfJourneyCheck"
 		get_tree().root.add_child.call_deferred(journey_check)
+	if "--check-first-shift" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfFirstShiftCheck") == null:
+		var first_shift_check := WfFirstShiftCheck.new()
+		first_shift_check.name = "WfFirstShiftCheck"
+		get_tree().root.add_child.call_deferred(first_shift_check)
 	if "--check-airlock" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfAirlockCheck") == null:
 		var passage_check := WfAirlockCheck.new()
 		passage_check.name = "WfAirlockCheck"
@@ -1488,6 +1505,8 @@ func forward_sign() -> float:
 	return -1.0 if view_along < 0.0 else 1.0
 
 func _route_sign() -> float:
+	if WfFirstShift.side_line() != "" and line.id == "BOARD":
+		return signf(float(line.marks[WfFirstShift.side_line()]) - ls)
 	if tour == null or tour.complete():
 		return 0.0
 	var next: Dictionary = tour.checkpoints[tour.suggested]
@@ -1714,6 +1733,8 @@ func _catch_at_the_place_wanted(cmd: float, pace: float) -> float:
 	return OPENING_PACE_M_S
 
 func _place_wanted_on_the_rail() -> float:
+	if WfFirstShift.side_line() != "":
+		return float(line.marks[WfFirstShift.side_line()])
 	if tour != null:
 		return float(line.marks["RING_B"]) if tour.wants_ring(1) else -1.0
 	return line.nearest_s(Vector3(worker.station_x, 0, 0)) if worker != null and worker.wants_the_station() else -1.0
@@ -1832,6 +1853,7 @@ func _go_outside() -> void:
 	if WfSession.eva_hold() != "":            # WF-9: no spacewalk while the main engine thrusts
 		say(WfSession.eva_hold())
 	else:
+		WfFirstShift.go_straight_outside()
 		WfSession.switch("exterior")             # WF-5: one session; the clock, the loaded ship and the place carry over
 
 ## What the visitor's hands ask for: along a line or over the deck.
@@ -1839,7 +1861,7 @@ func move_input() -> Vector2:
 	return Vector2(WfInput.strength("player.move_right") - WfInput.strength("player.move_left"), WfInput.strength("player.move_forward") - WfInput.strength("player.move_back"))
 
 func use() -> String:
-	var goes_outside := ending.use_label() != ""
+	var goes_outside := ending.showing
 	ending.close()
 	if goes_outside:
 		_go_outside()
@@ -2060,7 +2082,7 @@ func _tell_the_automatic_doors(id: String) -> void:
 
 ## O: the ship's operating change, asked at a trunk panel (the trainee holding still on a rail inside Wayfarer, in the SHIP frame).
 func ops() -> String:
-	if ending.showing != "":
+	if ending.showing:
 		ending.close()
 		return "back inside"
 	if mentor != null and mentor.ops_label() != "":
@@ -2978,7 +3000,7 @@ func _page_hud() -> void:
 	if not _ring_seen and ring_index() >= 0:
 		_ring_seen = true
 		ring_map.visible = true
-	var hide := WfInput.compact() and _page() != null or ending.showing != ""
+	var hide := WfInput.compact() and _page() != null or ending.showing
 	hud_goal.visible = not hide
 	hud_prompt.visible = not hide
 	if hide and ring_map.visible:
@@ -3035,7 +3057,7 @@ func _goal_text() -> String:
 		return tour.goal_text()
 	var line_out := _excursion_goal()
 	if worker != null:
-		var outside := WfInspection.walk_goal(self) if worker.complete() and WfInspection.selected() else ""
+		var outside := WfInspection.walk_goal(self) if WfInspection.selected() and (worker.complete() or WfFirstShift.under_way()) else ""
 		line_out = outside if outside != "" else worker.goal_text()
 	return line_out if WfInput.compact() else "%s   %s %s" % [line_out, key("exc.map"), "hide steps" if steps_open else "steps"]
 
@@ -3133,6 +3155,8 @@ func _trunk_step() -> String:
 		return "Press %s: the rings stop and Wayfarer docks." % key("exc.ops")
 	if tour != null and tour.complete():
 		return ""
+	if WfFirstShift.side_line() != "":
+		return _step_to_the_side_line()
 	if ring_b_in_reach() and (tour == null or tour.wants_ring(1)):
 		return "Press %s: float into ring B's violet opening right beside you." % key("exc.use")
 	if tour != null and tour.wants_ring(1):
@@ -3140,6 +3164,14 @@ func _trunk_step() -> String:
 	if tour != null and tour.wants_ring(0):
 		return "Hold %s: float to the blue opening of ring A at the end of the trunk." % _hold_key(1.0)
 	return "The violet opening leads to ring B, the blue one at the end of the trunk to ring A."
+
+func _step_to_the_side_line() -> String:
+	var to_the_helm := WfFirstShift.side_line() == WfHelmVisit.LINE_ID
+	var visit: Node3D = helm_visit if to_the_helm else airlock_visit
+	var place := "helm room" if to_the_helm else "EVA airlock"
+	if visit != null and visit.in_reach():
+		return "Press %s: into the %s." % [key("exc.use"), place]
+	return "Hold %s: float to the %s." % [_hold_key(signf(float(line.marks[WfFirstShift.side_line()]) - ls)), place]
 
 func ring_b_in_reach() -> bool:
 	return move == "LINE" and line.id == "BOARD" and branch_to < 0.0 and absf(ls - float(line.marks["RING_B"])) < BRANCH_REACH_S
@@ -3176,7 +3208,7 @@ func _nothing_here() -> String:
 
 ## The short label of what E (the Use button) works now, "" when nothing is in reach (the same order as use()).
 func use_label() -> String:
-	if ending.use_label() != "":
+	if ending.showing:
 		return "Use · go outside"
 	if move == "FLOAT":
 		if actor.grip != null:
@@ -3250,8 +3282,8 @@ func touch_state() -> Dictionary:
 			acts.append(["exc.ops", deadship.ops_label(), "game"])
 	elif equipment != null and move == "WALK" and equipment.in_reach(actor.global_position, walk_zone):
 		acts.append(["exc.ops", "Ops · " + equipment.op_label(), "game"])
-	if ending.showing != "":
-		return {"move": "1d" if move == "LINE" else "2d", "look": false, "actions": [["exc.use", u if u != "" else "Inspection", "primary_game"], ["exc.ops", ending.ops_label(), "game"]],
+	if ending.showing:
+		return {"move": "1d" if move == "LINE" else "2d", "look": false, "actions": [["exc.use", u, "primary_game"], ["exc.ops", "Back inside", "game"]],
 			"utility": [["exc.eva", "Outside"], ["exc.helm", "Helm"]], "stick_hint": "back inside", "probe": touch_probe, "panels": [ending.card]}
 	if mentor != null and mentor.ops_label() != "":
 		acts.append(["exc.ops", mentor.ops_label(), "game"])

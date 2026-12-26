@@ -115,7 +115,7 @@ export const LESSONS = freeze([
     result: m => (m.stopping_m <= m.room_m ? `It stops after ${number(m.stopping_m, 2)} m and uses ${number(m.gas_kg * 1000)} g of gas.`
       : `It needs ${number(m.stopping_m, 2)} m to stop and hits the fixture.`),
     learned: () => 'Twice the speed needs four times the distance. That is the limit with full jets; in real work you come in far slower, because a late or weak jet must not cost you the drone.',
-    onShip: 'Take the crew shift: suit up, release the drone and look at the same fixture behind the Bow Shield.',
+    onShip: 'Go aboard on your first shift: suit up, release the drone and look at the same fixture behind the Bow Shield.',
     why: 'The jets take away the same speed every second. A faster drone needs more seconds, and covers more ground in each of them.',
     maths: 'Stopping distance = speed² / (2 × braking). Braking = force / mass.',
     claims: [['phys', 'The motion follows Newton’s laws, also in the spacewalk itself.'], ['target', 'The drone’s mass, jets and stand-off are design values of this project.'],

@@ -327,6 +327,7 @@ export function createVisit({ trace, onStage, onChange }) {
 
   $('vstops').innerHTML = stops.map((s, i) => `<li><button type="button"><b>${i + 1}</b> ${esc(s.caption.title)}<span>${esc(PLACES[s.place])}</span></button></li>`).join('');
   const route = createVisitRoute({ root: $('vroute'), engineerRoot: $('vengineer'), siteRoot: '../../', pause: () => { if (playing) play(false); },
+    scanSeen: () => (passes() && numberOfPiece() !== null ? { fixture: numberOfPiece(), scan: scenario } : null),
     goToStage: stage => { playing = false; if (!passes()) scenario = 'pass'; go(entry(stopAt(stage))); } });
   const handlers = [
     ['vprev', 'click', () => step(-1)], ['vnext', 'click', () => step(1)], ['vplay', 'click', () => play(!playing)],

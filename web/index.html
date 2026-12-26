@@ -58,8 +58,8 @@
   <section class="dv-start" id="start-here" aria-labelledby="dv-start">
     <h2 id="dv-start">More to try right away</h2>
     <ul class="dv-doors dv-doors-pic">
+      <li><a href="engineering/build/#visit-surface" id="go-yard"><img src="thumbs/luna-yard-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><span class="dv-tc">Model</span><b>Start your first shift</b><span>From the Moon to the helm in about 25 minutes. Skip any part, or just visit Luna Yard.</span></a></li>
       <li><a href="exterior/" id="go-helm" data-play="#helm"><img src="thumbs/fly-ship-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><span class="dv-tc">Model</span><b>Fly the ship</b><span>Take the helm at Luna Yard and set course for a planet.</span></a></li>
-      <li><a href="engineering/build/#visit-surface" id="go-yard"><img src="thumbs/luna-yard-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><span class="dv-tc">Model</span><b>Visit Luna Yard</b><span>Start on the Moon as a trainee and ride the lift to the yard where the ship is built.</span></a></li>
       <li><a href="sets/" id="go-sets"><img src="thumbs/film-sets-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><span class="dv-tc">Model</span><b>Film sets</b><span>Look round each room through its saved cameras and take the picture with you.</span></a></li>
     </ul>
     <ul class="dv-doors">
@@ -164,6 +164,13 @@ fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).t
   line.textContent = 'Not in this release · the pages describe them';
   for (const id of ['interior', 'exterior']) document.querySelector(`#go-${id} span`).textContent += ': what it is';
 }).catch(() => {});
+try {
+  const { mode, at } = JSON.parse(localStorage.getItem('wayfarer-trainee')), door = document.getElementById('go-yard');
+  if (mode === 'apprentice') {
+    door.querySelector('b').textContent = 'Continue your first shift';
+    door.href = { inspection: 'interior/', habitats: 'interior/', experiments: 'exterior/', flight: 'exterior/' }[at] ?? door.href;
+  }
+} catch { /* no first shift is kept in this browser */ }
 const ride = document.getElementById('ride-film');
 ride.addEventListener('play', () => { ride.textTracks[0].mode = 'showing'; }, { once: true });
 new IntersectionObserver((entries, near) => {
