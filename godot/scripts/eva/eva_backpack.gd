@@ -183,7 +183,4 @@ func _box(root: Node3D, size: Vector3, at: Vector3, material: Material) -> void:
 	root.add_child(mi)
 
 func _paint(c: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = c
-	m.roughness = 0.7
-	return m
+	return WfShipPaint.matt(c, 0.7)

@@ -510,8 +510,7 @@ func _marker(p: Vector3, r: float) -> void:
 	_marks.append(mi)
 
 func _mat(c: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = c
+	var m := WfShipPaint.matt(c)
 	m.emission_enabled = true
 	m.emission = c * 0.4
 	return m

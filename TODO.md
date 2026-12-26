@@ -442,6 +442,8 @@ exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device
   - 7D The first spacewalk still stops the picture for about 2.5 s (SW, #317, `docs/WEB_GRAPHICS.md` §12), mostly for shaders that the
     new scene's first frame compiles together: sun and planets, lettering, plume and suit. Left: spread those over frames, and the phone session
     (#144, `play/<page>.html?phone-test`) that decides whether phones keep the views open too.
+  - 7E The first start draws later than at program #260's beginning (SW, #320, `docs/WEB_GRAPHICS.md` §12): 89 shader programs, most of them engine
+    variants that are never drawn. Left: fewer kinds of material in the walk, or an own engine build, which is deferred; a phone's figures are #144.
 - [ ] **GFX-8 — Cross-browser and devices. AFTER GFX-1D, continuous.** Chromium, Firefox, Safari where accessible, desktop discrete and
   integrated GPUs, Android, iOS; record unsupported, untested and failing separately (absorbs the Firefox/Safari item of P05).
   8D WebGPU and other renderers as separate research only, never a production requirement.

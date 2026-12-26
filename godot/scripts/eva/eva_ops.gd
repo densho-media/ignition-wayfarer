@@ -630,9 +630,7 @@ func _proxy_drone(root: Node3D) -> void:
 	root.add_child(nose)
 
 func _m(c: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = c
-	return m
+	return WfShipPaint.matt(c)
 
 # ------------------------------------------------------------------------------------------------------------------- frames and poses
 ## The suit frame (origin between the feet, astronaut faces +Z) in the world.

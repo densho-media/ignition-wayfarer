@@ -231,13 +231,7 @@ func _make_ball() -> void:
 	shape.radial_segments = 20
 	shape.rings = 10
 	ball.mesh = shape
-	var paint := StandardMaterial3D.new()
-	paint.albedo_color = Color(0.90, 0.32, 0.12)
-	paint.roughness = 0.55
-	paint.emission_enabled = true
-	paint.emission = paint.albedo_color
-	paint.emission_energy_multiplier = 0.25
-	ball.material_override = paint
+	ball.material_override = WfShipPaint.glowing(Color(0.90, 0.32, 0.12), 0.25, 0.55)
 	props.add_child(ball)
 
 func _mark_below() -> Vector3:
