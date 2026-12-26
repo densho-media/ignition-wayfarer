@@ -75,7 +75,7 @@ func _read() -> Dictionary:
 	var read = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
 	var of_this_ship: bool = read is Dictionary and read.get("ship", "") == _model()
 	if not of_this_ship:
-		push_warning("WF_LISTS none for this ship: everything is drawn")
+		print("WF_LISTS none for this ship: everything is drawn")
 	return read if of_this_ship else {"names": []}
 
 func _model() -> String:
