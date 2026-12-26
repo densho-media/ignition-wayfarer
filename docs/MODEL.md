@@ -2380,7 +2380,7 @@ utility row.
   would need (ESTIMATE: cells that keep 30 %, the 4.0 MW coast load). *Come home again*: the rocket equation with the ship's masses for the way out
   at 0.8, 1.6, 2.4 or 3.2 % of light speed; home after 11.9 years with 38 % left, after 6.1 years on empty tanks, after 8.1 years at 0.8 % home, or
   not at all. Reserve, food, wear and dust are left out, so none of it shows that the return is feasible; the exhaust speed is a TARGET. *A grain of
-  dust*: the energy of a 1 µg grain is physics; the shield rule is quoted only at 7 km/s, where walls were tested, and above 10 km/s the answer is
+  dust*: the energy of a 1 µg grain is physics; the shield rule is quoted only at 7 and 10 km/s, where walls were tested, and above that the answer is
   OPEN (`lab/studies/dust-shield-validity`). Source `src/wayfarer/flight_exercises.py`, file `data/simulations/wf_flight_exercises_v1.json`, check
   `flight-exercises`.
 - **The flight as the visitor sees it (review note 73).** One flight is offered, the voyage. At the Yard and in orbit one button,
