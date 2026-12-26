@@ -2163,7 +2163,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                         record_check('build: the followed part is shown alone as freight, at its installation step and on the finished ship, no overflow', ok, **seen)
                         # The visit to Luna Yard (#180) on the same loaded ship: a refused set never reaches it, a repaired one does; dragging
                         # leaves the route and one button returns; leaving gives the sequence back with nothing of the yard kept in memory
-                        before = page.js('window.buildSeq.stats().geometries')
+                        # A gliding camera counts whichever parts its frames happen to pass; the page leaves the visit with a cut, so the count
+                        # before it is taken without a glide too
+                        motion = lambda value: page.send('Emulation.setEmulatedMedia', {'features': [{'name': 'prefers-reduced-motion', 'value': value}]})
+                        motion('reduce'); page.js("window.buildSeq.trace('service')"); page.frames()
+                        before = page.js('window.buildSeq.stats().geometries'); motion('')
                         tap('[data-mode=visit]')
                         if page.wait('!!(window.buildSeq.visit() && window.buildSeq.visit().live)', 120):
                             visit = lambda: page.js("(() => { const v = window.buildSeq.visit(); return {stop: v.stop, installed: v.installed, looking: v.looking, playing: v.playing}; })()")
