@@ -227,6 +227,50 @@ Godot already shares meshes (RT-005), but each placement is still its own instan
 Budgets apply when textures arrive (none in the ship exports today): power-of-two sizes, mipmaps, a stated per-experience texture
 memory budget, desktop S3TC/BPTC and, for phones, ETC2/ASTC or a KTX2/Basis path in three.js; shared trim sheets over unique maps.
 
+### 6.4 Adding hardware detail: the recipe
+
+Detail is drawn at export and never changes the ship model, a baseline, a node or an ID. Pick the way by where a visitor meets the part.
+
+| | A part looked at closely in Ship 3D | Many small fittings on a wall of the game | A figure or tool with its own textures |
+| --- | --- | --- | --- |
+| Example | the aft Brow's bolts, rims and letters (#349) | ring A's corridor plates (#350) | the spacewalk suit (#348) |
+| Shapes come from | `src/wayfarer/export/ship3d_surface.py`, from the production elements that are there | `src/wayfarer/corridor_fittings.py`, a pure module: kinds, plates, and `RULES` with a reason for every place | the exported figure |
+| Prepared by | `tools/meshopt/ship3d.mjs`: replaces the surface inside its existing nodes, one Draco grid per mesh (16-bit positions, 9-bit normals) | one JSON file; three detail levels per shared plate, state in one small texture | `tools/suit_surface.py`: drops unused colours, crops the sheets, compresses them (UASTC) |
+| Refused when | a node is lost, a shared point comes apart, or the position error passes its limit | a plate lies on a door, sign, rib, lookout or another plate, or stands further out than the handrail | the figure uses something the converter doesn't know |
+| Without it | the plain export, same nodes | the wall as it was | a browser without compressed textures unpacks them itself (`godot/scripts/eva/suit_surface.gd`) |
+
+1. State the function, the place and the reason. Without all three it is filler. Mark it PROTOTYPE, L4_VISUAL_CANDIDATE.
+2. Write the generator in pure Python where possible. Same input, same bytes: run it twice and compare.
+3. Share one mesh per kind. No scene node and no material per small fitting: Godot Compatibility holds 4,096 objects with their own shader value.
+4. Let the generator check the walking width, the hand's room at the rail and overlaps, and stop with an error.
+5. Give Ship 3D detail only to Ship 3D. The game has its own limit, 90 MB for every file, uncompressed.
+6. Do not merge ship parts across places. A joined mesh is drawn whole as soon as one of its places is in view (#310).
+7. Stage a new file for the browser only when the game has its reader, and only in one form (`tools/web_play.py`).
+8. Compare IDs, sizes and pictures before and after, then draw the lists of visible parts again (6.5) if the ship in the game changed.
+
+`tools/shared_json.py` (#352) writes the ship manifest, the rig and the spacewalk data with each distinct value stored once. The JSON stays
+the source; a compact file that does not unpack to exactly its JSON stops the build. The browser gets the compact form once the game has
+`godot/scripts/shared_json.gd`, and the JSON until then.
+
+### 6.5 Lists of visible parts
+
+`tools/visibility.py` (#351) draws the real walk scene with every part in its own colour and keeps, for each place in the rings and for the
+helm's outside view, the parts that can be seen from there. `godot/scripts/visibility/seen_parts.gd` reads them. No list, or a doubt, means that
+everything is drawn. The trunk, the airlock, the helm room and the spacewalk have none.
+
+- **Kept file:** `data/visibility/wf_seen_parts.json`. Drawing it takes about four hours on four cores, so the build only checks it.
+- **Check:** the build starts the walk scene and compares the ship's meshes, every part's place, cuts and visibility, and where doors and rings
+  move, with what the lists were drawn from. **A difference stops the build.** Changing a script without moving a part does not.
+- **When it stops:** draw the lists again, or delete the file, which is always safe: the game then draws every part.
+- **Again:** always last, on the commit that holds every other change of the ship or the walk.
+
+```
+python3 tools/visibility.py bake --project runs/<web run>/play/godot --out <folder> --rounds 3 --settled 0 --test-eyes 8 --test-outside 400
+python3 tools/visibility.py bake --project <same> --out <folder> --resume --rounds 5 --settled 2
+python3 tools/visibility.py test --project <same> --out <folder> --leave-out --seed 9000      # again with new seeds until nothing larger than specks is lost
+cp <folder>/wf_seen_parts.json data/visibility/ && python3 tools/visibility.py check --project <same>
+```
+
 ## 7. Browser performance strategies
 
 Candidates, in the order the evidence suggests; each becomes a TODO task with its own baseline.

@@ -74,7 +74,7 @@ The `.blend` files, renders, runs and Godot imports are generated and are not in
 
 | Path | Contents |
 | --- | --- |
-| `data/`, `data/simulations/` | Production inputs: parameters, source records, scenario data |
+| `data/`, `data/simulations/`, `data/visibility/` | Production inputs: parameters, source records, scenario data; the lists of ship parts visible from each place in the walk |
 | `src/wayfarer/` | Validation, pure geometry, Blender generators, inspection, previews, shots, export |
 | `tools/` | Workflow command line, build pipeline, runtime export |
 | `tests/` | Unit tests for owner numbers and physical invariants, with their own synthetic fixtures |
