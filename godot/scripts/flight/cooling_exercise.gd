@@ -27,7 +27,7 @@ const DRONE_BEATS := ["out", "look", "next", "found"]
 const COLOURED_BEATS := ["look", "next", "found", "back", "relight", "warm"]
 const DECIDING_BEATS := ["choice", "look", "found", "relight", "result"]
 const NOT_IN_THE_EXERCISE := ["helm.go", "helm.preview", "helm.guide", "helm.back", "helm.berth", "helm.throttle_up", "helm.throttle_down", "helm.yaw_left",
-	"helm.yaw_right", "helm.pitch_up", "helm.pitch_down", "helm.warp_up", "helm.warp_down", "helm.test"]
+	"helm.yaw_right", "helm.pitch_up", "helm.pitch_down", "helm.warp_up", "helm.warp_down", "helm.test", "helm.view", "helm.skip"]
 
 var voyage: WfCoolingVoyage
 var card := WfMentorCard.new()

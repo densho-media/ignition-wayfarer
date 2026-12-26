@@ -67,6 +67,7 @@ SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--che
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
 COOLING_PRACTICE_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '40000', '--', '--check-cooling-practice']
+DEPARTURE_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '40000', '--', '--check-departure']
 VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #202: encounter geometry and continuity of the flight itself
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
@@ -353,6 +354,10 @@ def cooling_practice_result(log):
     return marked_result(log, 'WF_GODOT_COOLING_PRACTICE')
 
 
+def departure_result(log):
+    return marked_result(log, 'WF_GODOT_DEPARTURE')
+
+
 def journey_result(log):
     return marked_result(log, 'WF_GODOT_JOURNEY')
 
@@ -457,6 +462,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('voyage', [], [*VOYAGE_CHECK, '--only=tracks,departure,tour,warp,hands,mishap,store'], voyage_result, False),
     NativeCheck('voyage_helm', [], VOYAGE_HELM_CHECK, voyage_helm_result, False),
     NativeCheck('cooling_practice', [], COOLING_PRACTICE_CHECK, cooling_practice_result, False),
+    NativeCheck('departure', [], DEPARTURE_CHECK, departure_result, False),
     NativeCheck('locomotion', [], LOCO_CHECK, loco_result, True),
 )
 NATIVE_LOGS = {'walk': 'walk', 'eva_ops': 'eva-ops'}

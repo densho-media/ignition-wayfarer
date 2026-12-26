@@ -42,6 +42,8 @@ const WAIT_SHOWN_S := 8.0
 const WAIT_SLOWEST_WARP := 1000.0
 const STANDING := ["MOORED", "PORT"]
 const SCENES := ["TURN", "BURN", "FLIP", "BRAKE"]
+const LEAVING := ["TOW", "CLEAR", "TURN"]
+const MOST_SKIPPED_STEPS := 4000
 const UNDER_WAY := ["CLEAR", "TURN", "BURN", "COAST", "FLIP", "BRAKE"]
 const STATE_FIELDS := ["t", "prev_t", "met", "throttle", "last_thrust", "cruise_m_s", "leg_s", "t_arrive", "turn_t0", "turn_t1", "clear_since", "tug_x", "tug_y", "tug_z"]
 const VECTOR_FIELDS := ["s", "prev_s", "last_dir", "dir_before", "turn_from", "turn_to", "arrive_at", "arrive_along", "arrival_s"]
@@ -237,6 +239,49 @@ func destination_place(id: String, tt: float) -> PackedFloat64Array:
 	var lat := deg_to_rad(float(d["latitude_deg"]))
 	var far := float(d["distance_au"]) * float(sc["constants"]["au_m"])
 	return PackedFloat64Array([far * cos(lat) * cos(lon), far * cos(lat) * sin(lon), far * sin(lat), 0.0, 0.0, 0.0])
+
+func yard_distance_m(smp: Dictionary) -> float:
+	var way := rel_yard(smp)
+	return _length3(way[0], way[1], way[2])
+
+## The world that stands between the Yard and the ship, by name; "" when the way is free.
+func hides_the_ship_from_the_yard(smp: Dictionary) -> String:
+	var way := rel_yard(smp)
+	for id in _worlds_that_may_stand_between():
+		var there := rel_body(id, smp)
+		var from_ship := PackedFloat64Array([-there[0], -there[1], -there[2]])
+		var from_yard := PackedFloat64Array([way[0] - there[0], way[1] - there[1], way[2] - there[2]])
+		if _closest_on_line(from_ship, from_yard) < _radius_m(id):
+			return _with_article(id)
+	return ""
+
+func _worlds_that_may_stand_between() -> Array:
+	var worlds := ["SUN", "EARTH", "MOON"]
+	var beside := body_shown(_neighbour_id())
+	return worlds if beside == "" or beside in worlds else worlds + [beside]
+
+## Sunlight at a place: `share` of what falls on the Earth's distance, `lit` the part of the Sun's disc no world covers.
+func sunlight(smp: Dictionary) -> Dictionary:
+	var sun := rel_body("SUN", smp)
+	var sun_m := _length3(sun[0], sun[1], sun[2])
+	var sun_rad := asin(minf(1.0, _radius_m("SUN") / sun_m))
+	var out := {"share": pow(float(sc["constants"]["au_m"]) / sun_m, 2.0), "lit": 1.0, "shaded_by": ""}
+	for id in _worlds_that_may_stand_between():
+		if id == "SUN":
+			continue
+		var there := rel_body(id, smp)
+		var far := _length3(there[0], there[1], there[2])
+		var seen_rad := asin(minf(1.0, _radius_m(id) / far))
+		var apart := _angle(PackedFloat64Array(sun), PackedFloat64Array(there))
+		var covered := clampf((sun_rad + seen_rad - apart) / (2.0 * minf(sun_rad, seen_rad)), 0.0, 1.0) * minf(1.0, pow(seen_rad / sun_rad, 2.0))
+		if far < sun_m and 1.0 - covered < out["lit"]:
+			out["lit"] = 1.0 - covered
+			out["shaded_by"] = _with_article(id)
+	out["share"] *= out["lit"]
+	return out
+
+func _with_article(id: String) -> String:
+	return ("the %s" if id in ["MOON", "SUN"] else "%s") % tracks.catalogue.bodies.get(id, {"name": "Sun"})["name"]
 
 func target_name() -> String:
 	return str(destinations[target]["name"]) if target != "" else str(destinations[port]["name"]) if port != "" else "The Sun"
@@ -803,6 +848,8 @@ func command_helm(what: String, value = null) -> String:
 			line = _go(target) if target != "" else "Choose where to go first."
 		"berth":
 			line = _berth()
+		"skip":
+			line = _skip_ahead()
 		"throttle", "yaw", "pitch":
 			line = _take_the_controls(what, float(value))
 	log.append([t, what, value])
@@ -857,6 +904,19 @@ func _berth() -> String:
 	_moor()
 	last_port = {}
 	return "Two days later: tugs brought the ship to its berth and the tanks are full."
+
+## Runs the departure on to its next part. The flight takes the same steps as when somebody waits; only the watching is left out.
+func _skip_ahead() -> String:
+	if not phase in LEAVING:
+		return ""
+	var before := phase
+	var steps := 0
+	while phase == before and steps < MOST_SKIPPED_STEPS:
+		step()
+		steps += 1
+	met = minf(prev_t + 0.5 * COMMAND_GRID_S, t)
+	warp_i = 0
+	return "On to the next part: %s." % phase_name().to_lower() if phase != before else "Still waiting. %s" % why_waiting
 
 func _back_to_port() -> String:
 	if last_port.is_empty():
@@ -984,7 +1044,7 @@ func _neighbour_id() -> String:
 
 func _neighbour_name() -> String:
 	var id := body_shown(_neighbour_id())
-	return ("the %s" if id == "MOON" else "%s") % tracks.catalogue.bodies[id]["name"]
+	return _with_article(id)
 
 func _sweep_pace() -> float:
 	var id := _neighbour_id()
