@@ -600,6 +600,12 @@ shown or a near body sweeps the sky; the pacing sets only the tick's mission tim
 pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`). Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
 parallel runs; the `matrix` part, five start dates by seven destinations, runs on demand) and `check_voyage_helm.gd` (`scenes/helm.tscn -- --check-voyage-helm`).
 
+**Departure from four places (#250).** `departure_watch.gd` (`WfDepartureWatch`) holds the place, its camera and its readings; it only reads
+`WfVoyage`. From the Yard the ship, glow and tugs are scaled about the origin and the eye comes nearer by the same factor (float32 and the
+camera's far plane), `voyage_helm.gd` puts the cradle and the sky's sample at the Yard. `WfVoyage` adds `sunlight()`,
+`hides_the_ship_from_the_yard()` and the command `skip`, which calls `step()` until the phase changes. Check: `scenes/helm.tscn -- --check-departure`
+(WF_GODOT_DEPARTURE), in `runtime-export` and the web package.
+
 **Cooling practice (#249).** `cooling_voyage.gd` (`WfCoolingVoyage` extends `WfVoyage`) adds the lithium's temperature, the blades that flow and
 the engine power they allow; `cooling_exercise.gd` directs the steps, the engineer's card and the drone's camera at the helm, and flies the
 compared arrivals out on copies, a few milliseconds per frame; `blade_heat.gd` colours the blades. The record lives in `WfSession.practice`, apart from the

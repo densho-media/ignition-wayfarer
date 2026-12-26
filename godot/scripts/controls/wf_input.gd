@@ -187,7 +187,9 @@ const SCENE_ACTIONS := [
 		["helm.warp_up", "Time warp up", [KEY_PERIOD], "Helm: run the mission clock 10 times faster (up to 1,000,000x on a voyage); the flight stays the same. In an orbit one turn takes at least 20 seconds."],
 		["helm.warp_down", "Time warp down", [KEY_COMMA], "Helm: run the mission clock 10 times slower (down to 1x)."],
 		["helm.guide", "Guidance / plan", [KEY_G], "Helm: guidance flies the ship to its destination again."],
-		["helm.camera", "Camera", [KEY_C], "Helm: three distances around the ship, then the camera that follows the flight."],
+		["helm.view", "Watch from", [KEY_K], "Helm: watch the same flight from the helm, the lookout, a drone or the Luna Yard. Only the view changes, never the ship."],
+		["helm.skip", "Skip ahead", [KEY_J], "Helm: while the ship leaves, go on to the next part. The flight takes the same steps as when you wait."],
+		["helm.camera", "Camera", [KEY_C], "Helm: three distances around the ship, then the camera that follows the flight; at the Luna Yard, the telescope."],
 		["helm.map", "Map", [KEY_M], "Helm: show or hide the solar system map."],
 		["helm.clear", "Clear view", [KEY_X], "Helm: put the readings, the map and the buttons away and see only the ship and the sky, or bring them back."],
 		["helm.test", "Distance test", [KEY_F6], "Helm: the floating-origin test at Jupiter, 40 AU, 324 AU and 4.24 light-years (then back to the flight)."],
@@ -901,7 +903,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_fo
 	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "More > Helm", "exc.helm": "Helm",
 	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
 	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.go": "Go to", "helm.preview": "More > Look ahead",
-	"helm.pause": "Pause", "helm.practice": "More > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.camera": "Cam",
+	"helm.pause": "Pause", "helm.practice": "More > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.camera": "Cam", "helm.view": "View", "helm.skip": "Skip",
 	"helm.map": "Map", "helm.clear": "Clear view", "helm.test": "More > Distance test", "helm.reset": "More > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
 
 static func describe(d: Dictionary) -> String:

@@ -2372,6 +2372,16 @@ utility row.
   takes the view over until a later phase. The clock slows by itself while the ship turns, lights its engines and arrives, and one turn round a
   planet takes at least 20 s on screen; the readings say so, and only the display is paced, never the integration. A destination whose way is still
   shut can be waited for at the Yard or in orbit. Ending a voyage by the buttons asks once more. PROTOTYPE presentation.
+- **One departure, watched from four places (#250).** *Watch from* takes the eye to the helm's forward picture, the lookout in ring A, a drone
+  beside the hull and an observation post at the Luna Yard. All four show the one flight: the same clock, tugs and 1,000 km rule; only the camera
+  changes, and steering works from each. The readings give the distance to the Yard, the time a signal takes over it (distance over the speed of
+  light), the angle the ship fills seen from the Yard, and the sunlight at the ship: inverse square of the Sun's distance times the part of the
+  Sun's disc that the Moon, the Earth or the world beside the ship leaves free (CALCULATED; no air, no light from the Moon or Earth). From the
+  Yard the ship is drawn at its true angular size, with a telescope of 8 and 40 times, and hidden while a world stands between. The picture shows
+  the ship where it is now, not where its light left it, and says so from 1 s of delay on. The drone keeps 35 m from the hull's box and flies
+  only with the engine off, so it is home before the turn for a burn. *Skip ahead* runs the tow, the drift and the turn on through the same
+  steps as waiting. With reduced motion no camera glides or drifts. PROTOTYPE: the Yard, its post, the tugs, the clearances and the drone's
+  rules; the rings stand still in the picture. The lookout and helm rooms of the walk do not show the voyage. Check `departure`.
 - **Flight state (WF-9, #93).** The session holds the ship's flight (`godot/scripts/flight/flight_model.gd`), the #88 flight state ported to
   the runtime. It advances every tick in every perspective: at the helm's time warp while someone is at the helm, at 1x otherwise; the crew
   clock stays 1x. A spacewalk is held while the engine thrusts. The distance test places the ship at Jupiter, 40 AU, 324 AU and 4.24 ly in

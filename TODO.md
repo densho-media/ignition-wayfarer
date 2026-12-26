@@ -910,7 +910,8 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   - Flight and helm (WF-9, #93; lab/studies/flight-state REPORT section 9): the crew perspectives do not feel thrust (the walk and
     EVA keep their gravity while the drive burns; EVA is held instead); E-guidance thrusts until arrival, so guided flights hold EVA
     to the Mars orbit; away from the helm the flight runs at 1x; the #88 scenario stays only as the reference of check `flight`; the epoch, parking orbit, transfer and guidance law are CANDIDATE/PROTOTYPE;
-    the voyage (#202) leaves out the pull of moons other than the Moon, oblateness, plume heating and any released Yard orbit; real-phone sustained frame rate and heat at the helm are PENDING (HW).
+    the voyage (#202) leaves out the pull of moons other than the Moon, oblateness, plume heating and any released Yard orbit; the windows of
+    the walk's lookout and helm rooms do not show the voyage (the four places of #250 are pictures at the helm), and light delay is told, not drawn; real-phone sustained frame rate and heat at the helm are PENDING (HW).
   - Navigator glyphs ▶ ◆ ○ render as boxes on Web: ship a font with them or use drawn markers (Godot presentation only).
   - Build time: the site walk (5-8 min under software WebGL) is the longest step.
   - Touch (MOB-001, branch `claude/mobile-touch-controls`, docs/wayfarer-mobile-controls-plan.md): test on a real Android phone

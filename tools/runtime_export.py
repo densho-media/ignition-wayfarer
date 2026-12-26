@@ -73,6 +73,8 @@ CHECKS = [
          scene='scenes/helm.tscn', marker='"result":"PASS"'),
     dict(name='cooling-practice', args=['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '40000', '--', '--check-cooling-practice'],
          scene='scenes/helm.tscn', marker='"result":"PASS"'),
+    dict(name='departure', args=['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '40000', '--', '--check-departure'],
+         scene='scenes/helm.tscn', marker='"result":"PASS"'),
     # SYS-001 Phase 0: the ring A CO2 model reproduces its reference; Ops at the ECLSS bay isolates and restores it; WF_GODOT_SYSTEMS.
     dict(name='systems', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '120000', '--', '--systems', '--check-systems'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),

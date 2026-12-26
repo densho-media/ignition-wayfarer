@@ -116,8 +116,12 @@ func refresh(dt: float, eye: Vector3) -> void:
 		_helm.solar.override_sample = preview.sample()
 	elif voyage.waiting():
 		_helm.solar.override_sample = _still_beside_the_world()
+	elif _watch().from_the_yard():
+		_helm.solar.override_sample = _seen_from_the_yard()
 	visible = preview == null
-	_helm.solar.names.marks = _marks()
+	_helm.solar.names.marks = [] if _watch().place == "lookout" else _marks()
+	if preview == null:
+		_helm.solar.names.hull = AABB(_ship_box.position * _watch().ship_scale, _ship_box.size * _watch().ship_scale)
 	_place_yard(eye)
 	_place_first_button()
 	_asked_left_s -= dt
@@ -129,25 +133,33 @@ func refresh(dt: float, eye: Vector3) -> void:
 
 func _place_yard(eye: Vector3) -> void:
 	yard.tugs().visible = voyage.under_tow()
-	var way := voyage.rel_yard(voyage.sample())
-	var far := WfVoyage._length3(way[0], way[1], way[2])
-	yard.visible = far < YARD_SEEN_WITHIN_M
-	if not yard.visible:
-		return
-	var to_scene: Basis = _helm.solar.ecliptic_to_godot()
-	var moored := _runtime_axes(voyage._yard_y)
-	yard.place(to_scene * Vector3(way[0], way[1], way[2]), to_scene * moored.inverse(), eye)
+	var pose := yard_pose()
+	yard.visible = pose["far_m"] < YARD_SEEN_WITHIN_M or _watch().from_the_yard()
+	if _watch().from_the_yard():
+		yard.place(eye - pose["turned"] * _watch()._post(), pose["turned"], eye)
+	elif yard.visible:
+		yard.place(pose["berth"], pose["turned"], eye)
 
-static func _runtime_axes(bow: PackedFloat64Array) -> Basis:
-	var body := WfSolarView.hci_to_body(bow)
-	var columns: Array = [Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1)].map(func(axis): return body * axis)
-	columns = columns.map(func(b): return Vector3(b.x, b.z, -b.y))
-	return Basis(columns[0], columns[1], columns[2])
+## The Yard in the ship's scene: the way to its berth, its attitude and how far off it is.
+func yard_pose() -> Dictionary:
+	var way := voyage.rel_yard(voyage.sample())
+	var to_scene: Basis = _helm.solar.ship_axes(voyage.bow())
+	return {"berth": to_scene * Vector3(way[0], way[1], way[2]), "turned": to_scene * WfSolarView.ship_axes(voyage._yard_y).inverse(), "far_m": WfVoyage._length3(way[0], way[1], way[2])}
+
+func _watch() -> WfDepartureWatch:
+	return _helm.watch
+
+func _seen_from_the_yard() -> Dictionary:
+	var smp := voyage.sample()
+	var here := voyage.yard_state(float(smp["t"]))
+	return {"t": smp["t"], "r": [here[0], here[1], here[2]], "bow": voyage.bow(float(smp["t"]))}
 
 func _phase_changed(before: String) -> void:
 	_helm.view.phase_changed()
 	if _helm.practice != null:
 		return
+	if _watch().place == "drone" and not _watch().drone_may_fly():
+		_watch_from(WfDepartureWatch.FOLLOW)
 	var text := ""
 	match voyage.phase:
 		"PORT":
@@ -177,16 +189,23 @@ func _phase_changed(before: String) -> void:
 func _marks() -> Array:
 	var out := []
 	var id: String = preview.id if preview != null else voyage.target if voyage.target != "" else voyage.port
-	var smp: Dictionary = preview.sample() if preview != null else voyage.sample()
+	var smp: Dictionary = preview.sample() if preview != null else _seen_from_the_yard() if _watch().from_the_yard() else voyage.sample()
 	var names_a_place := preview == null or not preview.is_point()
 	if names_a_place and id != "" and (id != "LUNA_YARD" or voyage.phase != "MOORED"):
 		out.append(_mark(id, smp))
-	if preview == null and voyage.phase != "MOORED":
+	if preview == null and _watch().from_the_yard():
+		if yard_pose()["far_m"] > yard.reach_m and _watch().hidden_by == "":
+			out.append({"id": "SHIP", "text": "Wayfarer  %s" % WfFlightModel.dist_text(yard_pose()["far_m"]), "dir": -(_helm.cam.position as Vector3).normalized(), "radius_px": _ship_radius_px()})
+	elif preview == null and voyage.phase != "MOORED":
 		var way := voyage.rel_yard(smp)
 		var far := WfVoyage._length3(way[0], way[1], way[2])
 		if far > yard.reach_m and far < YARD_NAMED_WITHIN_M:
 			out.append({"id": "YARD", "text": "Luna Yard  %s" % WfFlightModel.dist_text(far), "dir": _direction(way), "radius_px": 0.0 if far > YARD_SEEN_WITHIN_M / 10.0 else 20.0})
 	return out
+
+func _ship_radius_px() -> float:
+	var seen_rad := atan(0.5 * _ship_box.size.x * _watch().ship_scale / _helm.cam.position.length())
+	return seen_rad / deg_to_rad(_helm.cam.fov) * _helm.get_viewport().get_visible_rect().size.y
 
 func _mark(id: String, smp: Dictionary) -> Dictionary:
 	var d: Dictionary = voyage.destinations[id]
@@ -226,6 +245,8 @@ func act(id: String) -> bool:
 				_helm.say("Back at the ship. Nothing moved while you looked ahead.")
 			else:
 				look_ahead(voyage.target if voyage.target != "" else desk.chosen if desk.chosen != "" else "MARS")
+		"helm.view": _next_view()
+		"helm.skip": _skip()
 		"helm.pause": _command("pause")
 		"helm.practice": _helm.begin_practice()
 		"helm.guide": _command("guide")
@@ -246,11 +267,16 @@ func act(id: String) -> bool:
 				return true
 			_end_preview()
 			voyage.reset()
-			_helm.view.film()
-			_helm.view.cut()
+			if not _watch().watching():
+				_helm.view.film()
+				_helm.view.cut()
 			_helm.say("New voyage: the ship is back at its berth in the Luna Yard on %s." % voyage.date_text())
 		"helm.test": _helm.say("The distance test runs only in the project's own flight check.")
 		"helm.camera":
+			if _watch().watching():
+				if not _watch().next_telescope():
+					_watch_from(WfDepartureWatch.FOLLOW)
+				return true
 			if preview == null:
 				return false
 			preview.nearer_or_farther()
@@ -259,6 +285,25 @@ func act(id: String) -> bool:
 			return false
 		_: return false
 	return true
+
+func _next_view() -> void:
+	if preview != null:
+		_end_preview()
+	_watch().next_place()
+	_helm.view.cut()
+	_helm.say(_watch().welcome())
+
+func _watch_from(place: String) -> void:
+	_watch().go_to(place)
+	_helm.view.film()
+	_helm.view.cut()
+
+func _skip() -> void:
+	if not voyage.phase in WfVoyage.LEAVING:
+		_helm.say("There is nothing to skip now. %s and %s set how fast time runs." % [_key("helm.warp_up"), _key("helm.warp_down")])
+		return
+	_command("skip")
+	_helm.view.cut()
 
 ## Whether the visitor asked for the same thing twice; the first time it says what would be lost.
 func _sure(id: String, what_happens: String) -> bool:
@@ -329,6 +374,7 @@ func _set_course(id: String) -> void:
 
 func look_ahead(id: String) -> void:
 	desk.close()
+	_watch().go_to(WfDepartureWatch.FOLLOW)
 	_filmed_before_preview = _helm.view.filming
 	preview = WfVoyagePreview.new(voyage, id)
 	WfSession.flight_held = true
@@ -359,6 +405,8 @@ static func _tonnes(mass_kg: float) -> String:
 func readings(warp_note: String) -> String:
 	if preview != null:
 		return _preview_text()
+	if _watch().watching():
+		return _watch().readings(_clock_text(warp_note))
 	var lines := [voyage.phase_name(), "%s · T+%s" % [voyage.date_text(), WfFlightModel.met_text(voyage.met)],
 		_clock_text(warp_note)]
 	if voyage.target != "":
@@ -414,6 +462,8 @@ func touch_state() -> Dictionary:
 		actions.append(["helm.berth", "To berth", "nav"])
 	if not voyage.phase in ["LOST", "MOORED", "TOW"]:
 		actions += [["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"], ["helm.yaw_right", "Right", "game"], ["helm.yaw_left", "Left", "game"]]
+	if voyage.phase in WfVoyage.LEAVING:
+		actions.append(["helm.skip", "Skip", "nav"])
 	if voyage.phase == "HAND" and voyage.target != "":
 		actions.append(["helm.guide", "Guide", "game"])
 	var menu := [["helm.map", "Map"], ["helm.preview", "Look ahead"], ["helm.back", "Back to last stop"], ["helm.practice", "Practice: a blade stops cooling"], ["helm.reset", "New voyage"]]
@@ -421,29 +471,32 @@ func touch_state() -> Dictionary:
 		menu.append(["helm.pause", "Run" if voyage.paused else "Pause"])
 	elif voyage.phase != "LOST":
 		menu = [["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"]] + menu
-	var utility := [["helm.camera", "Cam"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
+	var from_the_yard := _watch().from_the_yard()
+	var utility := [["helm.view", "View"], ["helm.clear", "Clear"], ["helm.camera", _watch().camera_button()], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
 	if _helm.held_upright():
-		actions.append(["helm.clear", "Clear", "nav"])
-	else:
-		utility.insert(1, ["helm.clear", "Clear"])
+		utility = utility.slice(3 if from_the_yard else 2)
+		actions += [["helm.clear", "Clear", "nav"], ["helm.view", "View", "nav"]] + ([["helm.camera", _watch().camera_button(), "nav"]] if from_the_yard else [])
 	return {"move": "", "look": true, "actions": actions, "utility": utility, "menu": menu, "panels": panels}
 
 ## The keys that make sense now, on one line; the codex lists them all.
 func keys_text() -> String:
 	var time := "%s %s time faster / slower" % [_key("helm.warp_up"), _key("helm.warp_down")]
 	var steer := "%s %s throttle · %s %s steer" % [_key("helm.throttle_up"), _key("helm.throttle_down"), _key("helm.yaw_left"), _key("helm.yaw_right")]
+	var watching := _does("helm.view", "watch from")
+	var skip := _does("helm.skip", "skip")
+	var camera := _does("helm.camera", "telescope" if _watch().from_the_yard() else "camera")
 	var parts := []
 	if preview != null:
 		return " · ".join([_does("helm.preview", "back to the ship"), _does("helm.camera", "nearer / farther"), _does("helm.go", "where to go")])
 	if _helm.practice != null:
 		return " · ".join([_does("helm.practice", "end the practice"), _does("helm.reset", "start again"), _does("helm.pause", "pause"), _does("helm.camera", "camera")])
 	match voyage.phase:
-		"MOORED": parts = [_does("helm.go", "where to go"), time, _does("helm.practice", "practice"), _does("helm.camera", "camera"), _does("helm.inside", "inside")]
-		"PORT": parts = [_does("helm.berth", "to the berth") if voyage.port == "LUNA_YARD" else _does("helm.go", "where to go next"), time, _does("helm.camera", "camera"), _does("helm.outside", "outside"), _does("helm.inside", "inside")]
-		"TOW": parts = [time, _does("helm.camera", "camera"), _does("helm.pause", "pause"), _does("helm.inside", "inside")]
+		"MOORED": parts = [_does("helm.go", "where to go"), time, _does("helm.practice", "practice"), watching, camera, _does("helm.inside", "inside")]
+		"PORT": parts = [_does("helm.berth", "to the berth") if voyage.port == "LUNA_YARD" else _does("helm.go", "where to go next"), time, watching, camera, _does("helm.outside", "outside"), _does("helm.inside", "inside")]
+		"TOW": parts = [skip, time, watching, camera, _does("helm.pause", "pause"), _does("helm.inside", "inside")]
 		"HAND": parts = [steer, _does("helm.guide", "autopilot"), time]
 		"LOST": parts = [_does("helm.back", "back to the last stop")]
-		_: parts = [time, _does("helm.pause", "pause"), _does("helm.camera", "camera"), steer]
+		_: parts = ([skip] if voyage.phase in WfVoyage.LEAVING else []) + [time, _does("helm.pause", "pause"), watching, camera, steer]
 	return " · ".join(parts + [_does("ui.codex", "all keys")])
 
 static func _does(id: String, what: String) -> String:

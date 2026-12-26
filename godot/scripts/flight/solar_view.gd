@@ -192,8 +192,16 @@ func _place_sky(smp: Dictionary, bow: PackedFloat64Array) -> void:
 		shown[id] = {"dir": body["direction"], "dist_m": body["distance_m"], "ang_rad": body["angular_radius_rad"]}
 	if sun_light != null:
 		var from_sun_au := maxf(WfCelestialStates.length(eye) / WfSolarCatalogue.AU_M, 1e-3)
-		sun_light.light_energy = _full_sunlight * clampf(pow(from_sun_au, -0.25), FAINTEST_SUNLIGHT, 1.0)
+		sun_light.light_energy = _full_sunlight * clampf(pow(from_sun_au, -0.25), FAINTEST_SUNLIGHT, 1.0) * float((model as WfVoyage).sunlight(smp)["lit"])
 		WfHeroLook.aim_sun(get_world_3d().environment, sun_light, _hci_to_godot(Vector3(-eye[0], -eye[1], -eye[2]).normalized()))
+
+## Ecliptic directions in the scene of a ship whose bow points so.
+static func ship_axes(bow: PackedFloat64Array) -> Basis:
+	var body := hci_to_body(bow)
+	var to_scene := func(axis: Vector3) -> Vector3:
+		var b := body * axis
+		return Vector3(b.x, b.z, -b.y)
+	return Basis(to_scene.call(Vector3(1, 0, 0)), to_scene.call(Vector3(0, 1, 0)), to_scene.call(Vector3(0, 0, 1)))
 
 func ecliptic_to_godot() -> Basis:
 	return Basis(_hci_to_godot(Vector3(1, 0, 0)), _hci_to_godot(Vector3(0, 1, 0)), _hci_to_godot(Vector3(0, 0, 1)))
