@@ -90,7 +90,8 @@ func _steps_and_a_door(walk) -> void:
 	_expect(WfSound.told.has("step"), "the steps are named to the sound maker")
 	var door := _nearest_door(walk)
 	for aim in [1.0, 0.0]:
-		walk.circ_doors[door]["target"] = aim
+		if walk.circ_doors[door]["target"] != aim:
+			walk._toggle_door(door)
 		await _until(func(): return walk.circ_doors[door]["value"] == aim, 10.0)
 		await _ticks(10)
 	_expect(heard.has("machine"), "life support is heard from its bay (%s)" % heard)
