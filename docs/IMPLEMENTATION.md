@@ -598,6 +598,12 @@ shown or a near body sweeps the sky; the pacing sets only the tick's mission tim
 pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`). Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
 parallel runs; the `matrix` part, five start dates by seven destinations, runs on demand) and `check_voyage_helm.gd` (`scenes/helm.tscn -- --check-voyage-helm`).
 
+**Cooling practice (#249).** `cooling_voyage.gd` (`WfCoolingVoyage` extends `WfVoyage`) adds the lithium's temperature, the blades that flow and
+the engine power they allow; `cooling_exercise.gd` directs the steps, the engineer's card and the drone's camera at the helm, and flies the
+compared arrivals out on copies, a few milliseconds per frame; `blade_heat.gd` colours the blades. The record lives in `WfSession.practice`, apart from the
+flight. Numbers: `generated/wf_cooling_exercise_v1.json` (written by `python3 src/wayfarer/cooling_exercise.py`). Check:
+`scenes/helm.tscn -- --check-cooling-practice` (WF_GODOT_COOLING_PRACTICE), in `runtime-export` and the web package.
+
 **Sound (#245).** The ship is silent, and nothing for sound is downloaded, until the visitor asks: *Start with sound* on a phone's first panel,
 the Sound button beside Controls, or Controls › Sound and captions (A). The switches are independent and kept on the device: all sound, volume,
 ship and machines, suit and radio, departure music, spoken guidance, sound captions (these also work with sound off). `WfSound`

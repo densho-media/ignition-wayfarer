@@ -14,7 +14,7 @@ import web_play
 MARKERS = {'forward_tour': 'WF_GODOT_FORWARD', 'forward_from_a': 'WF_GODOT_FORWARD', 'forward_from_b': 'WF_GODOT_FORWARD', 'lap_a': 'WF_GODOT_LAP', 'lap_b': 'WF_GODOT_LAP', 'return': 'WF_GODOT_RETURN', 'helm_lookout': 'WF_GODOT_HELM',
            'mentor_weight': 'WF_GODOT_MENTOR', 'mentor_life': 'WF_GODOT_MENTOR', 'crew_a': 'WF_GODOT_CREW_ROUNDS', 'crew_b': 'WF_GODOT_CREW_ROUNDS',
            'walk': 'WF_GODOT_EXCURSION', 'eva_ops': 'WF_GODOT_EVA_OPS', 'inspection': 'WF_GODOT_INSPECTION', 'worker': 'WF_GODOT_WORKER', 'journey': 'WF_GODOT_JOURNEY', 'airlock': 'WF_GODOT_AIRLOCK', 'sound': 'WF_GODOT_SOUND',
-           'flight': 'WF_GODOT_FLIGHT', 'voyage': 'WF_GODOT_VOYAGE', **{f'voyage_ends_{part}': 'WF_GODOT_VOYAGE' for part in range(4)}, 'voyage_helm': 'WF_GODOT_VOYAGE_HELM', 'locomotion': 'WF_GODOT_LOCOMOTION'}
+           'flight': 'WF_GODOT_FLIGHT', 'voyage': 'WF_GODOT_VOYAGE', **{f'voyage_ends_{part}': 'WF_GODOT_VOYAGE' for part in range(4)}, 'voyage_helm': 'WF_GODOT_VOYAGE_HELM', 'cooling_practice': 'WF_GODOT_COOLING_PRACTICE', 'locomotion': 'WF_GODOT_LOCOMOTION'}
 
 
 def passing_reference():

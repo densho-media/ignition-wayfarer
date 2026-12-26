@@ -1,0 +1,64 @@
+{
+ "schema": "WF_COOLING_EXERCISE",
+ "version": 1,
+ "status": "PROTOTYPE: a practice fault on released ship numbers; no real fault, date or crew is named",
+ "classes": {
+  "drive_W": "TARGET: 4 in 100,000 parts of the fusion power reach the ship; the research has not shown a drive that does this",
+  "limit_W": "MODEL: three quarters of what the blades radiate at 1,800 K go to the drive",
+  "lithium_kg": "ESTIMATE: the hot loops of the WSI mass ledger; how much heat the loops may store is OPEN in the canon",
+  "highest_K": "ESTIMATE: 100 K above the working temperature",
+  "freezes_K": "MEASURED: melting point of lithium",
+  "which_blade": "FICTION: the fault and the readings that disagree are the exercise"
+ },
+ "heat": {
+  "thrust_n": 21770763.000706356,
+  "drive_W": 10450604167.236498,
+  "limit_W": 10801125449.17382,
+  "sheet_K": 1800.0,
+  "highest_K": 1900.0,
+  "freezes_K": 453.65,
+  "clock_waits_K": 478.65,
+  "lithium_kg": 565000.0,
+  "lithium_J_kgK": 4200.0
+ },
+ "blades": [
+  {
+   "number": 1,
+   "azimuth_deg": 30.0,
+   "pumps": [
+    "Arch_H6A_30_Aft_PumpA",
+    "Arch_H6A_30_Aft_PumpB"
+   ]
+  },
+  {
+   "number": 2,
+   "azimuth_deg": 150.0,
+   "pumps": [
+    "Arch_H6A_150_Aft_PumpA",
+    "Arch_H6A_150_Aft_PumpB"
+   ]
+  },
+  {
+   "number": 3,
+   "azimuth_deg": 270.0,
+   "pumps": [
+    "Arch_H6A_270_Aft_PumpA",
+    "Arch_H6A_270_Aft_PumpB"
+   ]
+  }
+ ],
+ "drone": {
+  "speed_m_s": 1.0,
+  "out_s": 235.89925719833317,
+  "next_blade_s": 129.8524963483781,
+  "hatch_x_m": 100.8562,
+  "view_x_m": -128.4938,
+  "view_r_m": 21.75,
+  "view_radius_m": 62.0,
+  "view_beside_blade_deg": 48.0
+ },
+ "flight": {
+  "destination": "MARS",
+  "burn_before_the_fault_s": 93600.0
+ }
+}

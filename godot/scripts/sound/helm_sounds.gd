@@ -17,24 +17,29 @@ func _listen(_dt: float) -> void:
 	var flight: WfFlightModel = helm.model
 	if flight == null or not flight.ok:
 		return
+	if turned("flight", flight.get_instance_id()):
+		_seen.clear()
+	var practice: WfCoolingExercise = helm.practice
+	var held := WfSession.flight_held and practice == null
 	voice("bridge", "console", "ship", IN_AIR, 0.7)
 	voice("ventilation", "air", "ship", IN_AIR, 0.22)
-	engine_through_the_ship(1.0)
-	var burns := flight.thrusting() and not WfSession.flight_held
+	var burns := flight.thrusting() and not held
+	if burns:
+		engine_at(helm.engine_glow.power, 1.0)
 	if turned("burns", burns) and burns:
 		event("ignition", "ship", THROUGH_STRUCTURE, 1.0)
 	if flight is WfVoyage:
-		_voyage(flight)
+		_voyage(flight, held)
 	if turned("said", helm.message) and helm.message_t > 0.0:
 		message = helm.message
-	guidance = _opening
+	guidance = practice.card.words if practice != null else _opening
 
-func _voyage(voyage: WfVoyage) -> void:
+func _voyage(voyage: WfVoyage, held: bool) -> void:
 	if voyage.under_tow():
 		voice("tow", "strain", "ship", THROUGH_STRUCTURE, 0.8)
-	if voyage.phase in ["TURN", "FLIP"] and not WfSession.flight_held:
+	if voyage.phase in ["TURN", "FLIP"] and not held:
 		voice("turning", "motor", "ship", THROUGH_STRUCTURE, 0.3, {"tone": 0.6, "caption": "turning"})
-	if turned("phase", voyage.phase) and not WfSession.flight_held:
+	if turned("phase", voyage.phase) and not held:
 		event("chime", "ship", IN_AIR, 0.6)
 		if voyage.phase == "TOW" and LEAVING.has(_phase):
 			event("clamps", "ship", THROUGH_STRUCTURE, 1.0)

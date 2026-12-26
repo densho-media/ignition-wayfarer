@@ -108,7 +108,10 @@ static func breaths_per_minute(work: float) -> float:
 func engine_through_the_ship(gain: float) -> void:
 	var flight := WfSession.flight
 	if flight != null and flight.thrusting() and not WfSession.flight_held:
-		voice("engine", "engine", "ship", THROUGH_STRUCTURE, gain * (0.5 + 0.5 * flight.last_thrust), {"tone": flight.last_thrust})
+		engine_at(flight.last_thrust, gain)
+
+func engine_at(power: float, gain: float) -> void:
+	voice("engine", "engine", "ship", THROUGH_STRUCTURE, gain * (0.5 + 0.5 * power), {"tone": power})
 
 ## The EVA airlock's pumps and hatches. `carried` is the share of the chamber's air sound that reaches the ear (the helmet keeps some
 ## out); what a hand touches is also felt when the air is gone.
