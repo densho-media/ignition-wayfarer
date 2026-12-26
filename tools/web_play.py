@@ -618,7 +618,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     if 'ERROR:' in log.read_text(errors='replace'):
         raise RuntimeError(f'play import reported errors: {pipeline.failure_tail(log)}')
     if visibility.KEPT.exists():
-        why = visibility.install(project, visibility.KEPT, run_dir)
+        why = visibility.install(project, visibility.KEPT, run_dir, godot)
         if why:
             raise ValueError(f'{visibility.KEPT}: {why}. Draw them again (docs/WEB_GRAPHICS.md 6.5) or delete the file: the game then draws every part')
     split = pack_resources(project) if SPLIT_PACKS else None      # after the import, which extracts the characters' textures

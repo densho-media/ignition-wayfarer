@@ -433,9 +433,9 @@ exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device
   natural browser memory use (without a forced collection), peak memory, long-session behaviour and real-GPU performance. The
   retained-memory check (`web_check`: one forced garbage collection, then start + 200 MB) is the standard regression check, not a waiver.
 - [ ] **GFX-7 — Assets and loading. 7A READY after GFX-1A, the rest AFTER GFX-3.**
-  - 7A The viewer download is 11.76 MB of its 12 MB budget (WSI-1.1, 2026-12-04, after JSON slimming, a packed nodes table and 9-bit Draco
-    normals took it from 12.89 MB; `references/evidence/gfx_viewer_wsi11.json`). Only 0.24 MB of headroom: meshopt, position quantization or
-    selective loading of inspection detail, measured, before the next geometry growth (never raise the budget silently).
+  - 7A The viewer download is 11.13 MB of its 12 MB budget since #316 (one Draco grid per mesh, `docs/WEB_GRAPHICS.md` §6.4), with the aft
+    Brow's surface in it. Left: selective loading of inspection detail, measured, before the next large geometry growth (never raise the
+    budget silently).
   - 7B Texture budgets, mipmaps and formats (S3TC desktop today; ETC2/ASTC or KTX2 for phones) once textures exist.
   - 7C Cache and wasm start-up cost; reusable material assets; generated render LODs. Deterministic, content-named outputs kept.
   - 7D A change between the walk, the spacewalk and the helm still holds the page 0.5 to 0.7 s, the first spacewalk 1.5 s (SW, #204,

@@ -289,7 +289,7 @@ Candidates, in the order the evidence suggests; each becomes a TODO task with it
 4. **Draw calls.** Done in the viewer (#193, §6.2); MultiMesh or merged static detail in
    Godot where nodes are not individually picked or animated.
 5. **Lights and shadows in Godot.** Respect 8 lights per mesh; prefer baked light for static interiors; few shadowed lights.
-6. **Download.** The viewer is at 11.76 MB of its 12 MB budget (WSI-1.1, 2026-12-04: 12.89 MB before a lossless glTF JSON slimming, a packed
+6. **Download.** The viewer is at 11.13 MB of its 12 MB budget since #316 (one Draco grid per mesh, 6.4). It was 11.76 MB (WSI-1.1, 2026-12-04: 12.89 MB before a lossless glTF JSON slimming, a packed
    `nodes.json` and 9-bit Draco normals, `references/evidence/gfx_viewer_wsi11.json`). Meshopt, Draco position quantization and selective
    loading of inspection detail come before any budget increase (budgets are never raised silently). The 39.5 MB engine wasm is 63 % of
    the play download; a custom engine build stays out of scope unless measurements show download is the visitor problem.
@@ -391,8 +391,8 @@ class taken from its valid steps only (`NONE` when there are none).
 ## 12. Known bottlenecks and open evidence
 
 - **No real-hardware frame time** for any experience (TODO P05, P4 S11, FSH, WEB-003/004). Every bottleneck below is a hypothesis.
-- **First look:** 578 draw calls at the whole-ship view since #146 (5,731 before); the CPU gain and the 65 MB of GPU buffers are unmeasured on hardware (#145). 0.45 % wire headroom under 5 MB, so any growth needs margin first (#126).
-- **Viewer:** 229 draw submissions for the whole ship since #193 (6,419 before), 77 MB of GPU buffers (56 before), unmeasured on hardware; a running engine in a ghost or hologram style still draws part by part; log depth on every fragment; DPR up to 2; download at 97.5 % of budget.
+- **First look:** 578 draw calls at the whole-ship view since #146 (5,731 before); the CPU gain and the 65 MB of GPU buffers are unmeasured on hardware (#145). 4.10 of 5 MB on the wire since #316 (#349).
+- **Viewer:** 229 draw submissions for the whole ship since #193 (6,419 before), 77 MB of GPU buffers (56 before), unmeasured on hardware; a running engine in a ghost or hologram style still draws part by part; log depth on every fragment; DPR up to 2; download 11.13 MB of 12 MB (92.7 %) since #316, which also draws the aft Brow's bolts, rims and letters.
 - **Godot:** lights beyond 8 per mesh are dropped; LDR buffer; no baked light or probes yet; single-threaded physics plus rendering;
   `profile_views.gd` covers the walk only; no frame-time readout in the web build.
 - **Delivery:** engine wasm 39.5 MB (10 MB gzip); since #122 a core pack (6.1 MB) and the ship (24.4 MB), walk (3.9 MB) and suit-and-drone

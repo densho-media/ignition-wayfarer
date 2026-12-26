@@ -76,13 +76,13 @@ def model_digest(glb):
     return hashlib.sha256(json.dumps(nodes).encode()).hexdigest()
 
 
-def scene_record(project, folder):
+def scene_record(project, folder, engine=None):
     """What the lists were drawn from: {'model', 'scene', 'moved'}. Read from the running walk scene, so a changed script counts only when it
     places, cuts, hides or moves a ship part differently."""
     project = Path(project)
     out = Path(folder).resolve() / 'scene.json'
     out.unlink(missing_ok=True)
-    process = godot(project.resolve(), 'scene', out, SCENE_PX, headless=True)
+    process = godot(project.resolve(), 'scene', out, SCENE_PX, headless=True, engine=engine)
     if process.wait() or not out.exists() or 'SCRIPT ERROR' in Path(f'{out}.log').read_text(errors='replace'):
         raise RuntimeError(f'scene: Godot failed, see {out}.log')
     found = json.loads(out.read_text())
@@ -119,19 +119,19 @@ def status(lists, now):
     return f'lists of {why}' if why else ''
 
 
-def install(project, lists, folder):
+def install(project, lists, folder, engine=None):
     """Copies fitting lists into the package, without the record of what they were drawn from; returns why they do not fit, and then
     leaves none, so the game draws everything."""
     target = Path(project) / LISTS
     target.unlink(missing_ok=True)
-    why = status(lists, scene_record(project, folder))
+    why = status(lists, scene_record(project, folder, engine))
     if not why:
         target.write_text(json.dumps({k: v for k, v in json.loads(Path(lists).read_text()).items() if k != 'drawn_from'}, separators=(',', ':')) + '\n')
     return why
 
 
-def godot(project, job, out, px, *extra, headless=False):
-    engine = os.environ.get('WAYFARER_GODOT', '/snap/bin/godot-4')
+def godot(project, job, out, px, *extra, headless=False, engine=None):
+    engine = str(engine or os.environ.get('WAYFARER_GODOT', '/snap/bin/godot-4'))
     screen = [engine, '--headless'] if headless else ['xvfb-run', '-a', '-s', f'-screen 0 {px}x24', engine]
     command = [*screen, '--path', str(project), '--fixed-fps', '60', '--resolution', px, '--script', str(BAKER),
                '--', '--graphics=high', f'--job={job}', f'--out={out}', *extra]
