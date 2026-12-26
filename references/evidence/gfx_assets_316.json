@@ -1,0 +1,119 @@
+{
+ "task": "#316 (WF100 56, program #260): the selected asset work of #348 to #352 on current main",
+ "pinned": {
+  "control": "main e3e8487, CI run 51924785803",
+  "change": "claude/project-thread-o5g3co 95923b4, CI run of the pull request",
+  "geometry_diff": "quick pipeline against baseline_open_corridors_2026_12_25: changed 0, added 0, removed 0",
+  "godot": "4.7.2 web_nothreads_release",
+  "blender": "5.2.2"
+ },
+ "evidence_classes": {
+  "bytes": "MEASURED: the build's own report, uncompressed unless named",
+  "checks": "MEASURED, cloud container without a graphics card",
+  "times": "EMU+SW, taken from the source reports on f751368 and not repeated here",
+  "hardware": "PENDING (HW): #144"
+ },
+ "size_mb": {
+  "game_with_engine": {
+   "main": 69.29,
+   "change": 69.09,
+   "limit": 90.0,
+   "start_of_program": 89.23,
+   "since_start_percent": -22.6
+  },
+  "game_without_engine_39.51": {
+   "main": 29.78,
+   "change": 29.58,
+   "start_of_program": 49.72,
+   "since_start_percent": -40.5
+  },
+  "ship3d_download": {
+   "main": 10.69,
+   "change": 10.22,
+   "limit": 12.0
+  },
+  "ship3d_model_file": {
+   "main": 8.97,
+   "change": 8.5,
+   "same_encoding_without_the_brow_surface": 8.19
+  },
+  "first_look_wire": {
+   "main": 3.91,
+   "change": 4.1,
+   "limit": 5.0
+  },
+  "explained": "Almost all of the 22.6 % is the packing of #357, already on main. This change takes 0.23 MB off the game through the suit and adds 0.03 MB of lists. Ship 3D loses 0.78 MB by the encoding and gets 0.31 MB back as Brow detail.",
+  "not_counted": "The compact ship data (4.38 MB of JSON as 1.11 MB) saves nothing in the browser until #317 lands its reader: the package still carries the JSON."
+ },
+ "brow": {
+  "node_ids": "6,089, unchanged",
+  "bolts": 4056,
+  "rimmed_panels": 756,
+  "letters": 204,
+  "ticks": 648,
+  "glb_sha256": "0f19440ac2858601032bbd484f56efd3bea659070e7c7566ab6e996855b568c5",
+  "deterministic": "the same bytes as the two builds of #349 on f751368, in another container",
+  "touching_points_kept": "13,468 of 13,468",
+  "position_error_mm": {
+   "p99": 2.188,
+   "worst": 4.413
+  },
+  "triangles_with_area_lost": 0,
+  "picture": "gfx_assets_316/brow_before_after.jpg (main left, change right; drawn by #349 from the same model file with the page code that #319 lands; today's page shows the same shapes with harder letter edges)"
+ },
+ "suit": {
+  "source": "#348, on f751368",
+  "worst_frame_first_step_outside_ms": {
+   "before": 1975,
+   "after": 1547
+  },
+  "texture_memory_mb": {
+   "before": 56.9,
+   "after": 32.4
+  },
+  "whole_wait": "not measurably shorter",
+  "picture_difference": "at most 0.095 % of the suit's pixels in 67 views"
+ },
+ "visible_parts": {
+  "file": "data/visibility/wf_seen_parts.json",
+  "lists": 122,
+  "places_without_a_list": 124,
+  "origin": "drawn by #351 on f751368",
+  "still_fits": "the walk scene with the scripts of f751368 and with today's gives the same record: ship meshes, place, cuts and visibility of every part, 88 moving nodes",
+  "fresh_test": {
+   "seed": 9700,
+   "walk_views": 8940,
+   "outside_views": 3000,
+   "parts_missing_in_the_walk": 7,
+   "parts_missing_outside": 16,
+   "largest_loss_px_of_1600x900": 1
+  },
+  "guard": "a changed model, a moved part or another door or ring movement stops the build (tests/test_visibility.py)",
+  "in_use": "not yet: #317 wires the reader"
+ },
+ "corridor_plates": {
+  "plates": 169,
+  "fittings_at_level_3": 1180,
+  "walking_width_m": 0.846,
+  "in_use": "not yet: the generator runs when #317 lands the drawing"
+ },
+ "checks": {
+  "unit_tests": "721, OK, 1 skipped",
+  "native_game_checks": "PASS",
+  "training_checks": {
+   "systems": "PASS",
+   "airflow": "PASS",
+   "deadship": "PASS",
+   "borrowed_air": "PASS",
+   "dark_bus": "PASS"
+  }
+ },
+ "kept_out": [
+  "filtered shield, quilting and brushed metal",
+  "removing hidden faces",
+  "simplified distant forms",
+  "joined parts across places",
+  "baked light for ring A"
+ ],
+ "known_model_fault": "The lining WF_cb525f69e5940571 and the ring structure WF_2bf0cbbc475bd0bc share one surface near X 60.8 m, so pictures there differ between any two encodings."
+}

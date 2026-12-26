@@ -433,7 +433,7 @@ exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device
   natural browser memory use (without a forced collection), peak memory, long-session behaviour and real-GPU performance. The
   retained-memory check (`web_check`: one forced garbage collection, then start + 200 MB) is the standard regression check, not a waiver.
 - [ ] **GFX-7 — Assets and loading. 7A READY after GFX-1A, the rest AFTER GFX-3.**
-  - 7A The viewer download is 11.13 MB of its 12 MB budget since #316 (one Draco grid per mesh, `docs/WEB_GRAPHICS.md` §6.4), with the aft
+  - 7A The viewer download is 10.22 MB of its 12 MB budget since #316 (one Draco grid per mesh, `docs/WEB_GRAPHICS.md` §6.4), with the aft
     Brow's surface in it. Left: selective loading of inspection detail, measured, before the next large geometry growth (never raise the
     budget silently).
   - 7B Texture budgets, mipmaps and formats (S3TC desktop today; ETC2/ASTC or KTX2 for phones) once textures exist.
