@@ -8,6 +8,7 @@ extends RefCounted
 const HAND_ON_TARGET_M := 0.06
 const ANKLE_ABOVE_DECK_MOST_M := 0.09
 const G_TOLERANCE := 0.01
+const AWAY_S := 5.0
 
 var h: WfExcursion
 var fails: Array = []
@@ -40,6 +41,7 @@ func run(host: WfExcursion) -> void:
 		if not "--only=weight" in OS.get_cmdline_user_args():
 			await _life()
 			await _wander()
+			await _walk_closed_and_opened_again()
 	if h.max_jump > WfExcursionCheck.MAX_JUMP_M:
 		_fail("the visitor's body jumped %.3f m (%s)" % [h.max_jump, h.max_jump_at])
 	fails.append_array(walker.fails)
@@ -216,6 +218,28 @@ func _wander() -> void:
 	_expect(m.topic == "life", "the lever alone does not start the lesson")
 	await _ticks(5)
 	await _shot("alone_at_the_lever")
+
+## The store of the page gives the training copy back to the last bit, and the engineer on the way is as far on as the time away took them.
+func _walk_closed_and_opened_again() -> void:
+	var m := h.mentor
+	var lesson: WfLifeLesson = m.lessons["life"]
+	await _press("exc.use")
+	await _ticks(200)
+	m.keep_in_session()
+	var stored: Dictionary = JSON.parse_string(JSON.stringify(m.kept, "", true, true))
+	var again := WfLifeLesson.new(h, m.engineer, m.places, stored["life"])
+	again.resume()
+	_expect(again.beat == lesson.beat and again.clock_s == lesson.clock_s and var_to_bytes(again.log.state()) == var_to_bytes(lesson.log.state()),
+		"the lesson taken up again is another one (%s %s, %s %s)" % [lesson.beat, lesson.clock_s, again.beat, again.clock_s])
+	m.topic = ""
+	m._go_to("life")
+	await _ticks(60)
+	m.keep_in_session()
+	m.kept["off_the_round"]["at_s"] -= AWAY_S
+	var from := m.engineer.here()
+	m.come_back()
+	notes["walked_unseen_m"] = snappedf(m.engineer.apart_m(from), 0.01)
+	_expect(absf(m.engineer.apart_m(from) - AWAY_S * WfDeckPerson.WALK_M_S) < 0.5 and m.heading_for == "life", "the engineer did not walk on while the walk was closed (%s)" % notes["walked_unseen_m"])
 
 # Moving -----------------------------------------------------------------------------------------------------------------------------------
 

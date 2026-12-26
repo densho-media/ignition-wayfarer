@@ -128,9 +128,11 @@ func _end_it() -> void:
 
 func _differences(was: Dictionary, now: Dictionary) -> Array:
 	var differing := OWN_PARTS.filter(func(part): return was[part] != now[part])
-	for person_or_tour in ["tour", "engineer"]:
-		if was["habitat"][person_or_tour] != now["habitat"][person_or_tour]:
-			differing.append(person_or_tour)
+	if was["habitat"]["tour"] != now["habitat"]["tour"]:
+		differing.append("tour")
+	for taught in ["done", "met", "life"]:
+		if was["habitat"]["engineer"].get(taught) != now["habitat"]["engineer"].get(taught):
+			differing.append("engineer: " + taught)
 	if absf(now["clock_s"] - was["clock_s"]) > 5.0:
 		differing.append("clock_s")
 	if absf(now["flight_days"] - was["flight_days"]) * 86400.0 > 5.0:

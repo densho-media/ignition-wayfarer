@@ -178,6 +178,50 @@ func walk_through(places: Array, facing: Vector3) -> void:
 		to.y = path[-1].y + round_the_ring(path[-1].y, to.y)
 		path.append(to)
 
+## Where they are and where they are going on foot, for the page's store.
+func on_foot() -> Dictionary:
+	return {"deck": _pair(deck), "heading": _triple(heading), "path": path.map(_pair), "leaves_by": leaves_by.map(_triple),
+		"arrives_facing": _triple(arrives_facing), "escorting": escorting}
+
+func take_up(on_foot_then: Dictionary) -> void:
+	deck = _from_pair(on_foot_then["deck"])
+	heading = _from_triple(on_foot_then["heading"])
+	path.assign(on_foot_then["path"].map(_from_pair))
+	leaves_by.assign(on_foot_then["leaves_by"].map(_from_triple))
+	arrives_facing = _from_triple(on_foot_then["arrives_facing"])
+	escorting = on_foot_then["escorting"]
+	_pose()
+
+## Goes on along the way for the time nobody was there to see it; returns what is left of that time after arriving.
+func walk_unseen(for_s: float) -> float:
+	var left_m := for_s * WALK_M_S
+	while not path.is_empty():
+		var way := path[0] - deck
+		if way.length() > left_m:
+			deck += way.normalized() * left_m
+			heading = Vector3.RIGHT * way.x + spinward_at(here()) * way.y
+			_pose()
+			return 0.0
+		left_m -= way.length()
+		deck = path.pop_front()
+	if arrives_facing != Vector3.ZERO:
+		heading = arrives_facing
+	_pose()
+	_stand()
+	return left_m / WALK_M_S
+
+static func _pair(v: Vector2) -> Array:
+	return [v.x, v.y]
+
+static func _from_pair(a: Array) -> Vector2:
+	return Vector2(a[0], a[1])
+
+static func _triple(v: Vector3) -> Array:
+	return [v.x, v.y, v.z]
+
+static func _from_triple(a: Array) -> Vector3:
+	return Vector3(a[0], a[1], a[2])
+
 func hands_at_work() -> bool:
 	return not hands_at["l"].is_empty() or not hands_at["r"].is_empty()
 

@@ -638,6 +638,9 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import ring_services
     ring_services.write(root, out / ring_services.FILE)
     packaged.append(ring_services.FILE)
+    import service_log
+    service_log.write(out / service_log.CASES_FILE)
+    packaged.append(service_log.CASES_FILE)
     import habitat_mentor
     habitat_mentor.write(root, out / habitat_mentor.FILE)
     packaged.append(habitat_mentor.FILE)

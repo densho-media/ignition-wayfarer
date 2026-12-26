@@ -45,6 +45,22 @@ func stand_at(id: String) -> void:
 	phase = "PORT"
 	_hold_bow(arrive_along)
 
+## WfVoyage._leg works the same place out with single numbers, for speed: the arrival point stands on the near side of the body, off the line of approach, on the side the Sun lights; the orbit carries the ship onward past the body.
+func _arrival_orbit(d: Dictionary, body: PackedFloat64Array, ahead: PackedFloat64Array) -> Dictionary:
+	if d["kind"] == "POINT":
+		return {"at": ahead, "along": ahead, "speed_m_s": 0.0}
+	var sunward := PackedFloat64Array([-body[0], -body[1], -body[2]])
+	var on := _dot(sunward, ahead)
+	var side := _unit3(PackedFloat64Array([sunward[0] - on * ahead[0], sunward[1] - on * ahead[1], sunward[2] - on * ahead[2]]))
+	var off := deg_to_rad(float(guidance["arrival_off_axis_deg"]))
+	var at := PackedFloat64Array([0.0, 0.0, 0.0])
+	var along := PackedFloat64Array([0.0, 0.0, 0.0])
+	for i in 3:
+		at[i] = sin(off) * side[i] - cos(off) * ahead[i]
+		along[i] = cos(off) * side[i] + sin(off) * ahead[i]
+	var gm := float(sc["gm_m3_s2"].get(d["body"], 0.0))
+	return {"at": at, "along": along, "speed_m_s": sqrt(gm / float(d["radius_m"])) if d["kind"] == "ORBIT" else 0.0}
+
 func _burn() -> void:
 	if t >= burn_ends_t:
 		mode = "HAND"

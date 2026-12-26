@@ -141,8 +141,8 @@ within 9 m, and the player may fly anywhere.
   shuttle astronaut. Worn, only its own gas flows, the suit reserve stays isolated and the drone waits at the station. No IGNITION owner
   row defines it.
 - **Ways.** `eva_tour.py` builds flight lanes round the ship that keep 2.5 m from every solid, 4 m from the radiators and 6 m from the
-  turning rings, and the package carries them as a graph. The runtime takes the shortest way through it and straightens it with sphere
-  casts.
+  turning rings, and the package carries them as a graph. The runtime takes the shortest way through it and straightens it with one
+  tube test per stretch (`eva_flight_tube.gd`, #354): the room a sphere needs along the way, against the same solids as the body's contacts.
 - **Travel assist** (`fly()`) turns the astronaut to the way, then flies it on the backpack's own thrusters at 0.3, 0.5 or 1.0 m/s, brakes
   into corners and stops at the hoop. It refuses a way the gas cannot cover. Any stick input hands the controls back. The way there says
   "Turning toward the next stop…" with a ring that fills. Time ×8 is on by itself on long stretches and speeds up a steady coast only; the flight is the same physics at 1/30 s steps and returns to ×1 before the stop.

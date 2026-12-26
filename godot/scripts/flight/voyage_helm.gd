@@ -458,9 +458,9 @@ func _clock_text(warp_note: String) -> String:
 	if voyage.paused:
 		return "Time stands still (paused)"
 	if voyage.waiting():
-		return "Waiting: %s until the way opens" % WfVoyage.days_text((voyage.wait_until_t - voyage.met) / WfVoyage.DAY_S)
+		return "Waiting: %s until the way opens%s" % [WfVoyage.days_text((voyage.wait_until_t - voyage.met) / WfVoyage.DAY_S), warp_note]
 	var line := "Time warp %s×" % WfFlightModel._num(WfVoyage.one_digit(voyage.warp()))
-	return line + (", slowed so you can watch" if voyage.shows_a_scene() else warp_note)
+	return line + (", slowed so you can watch" if voyage.shows_a_scene() else "") + warp_note
 
 static func _time_left(days: float) -> String:
 	return "%.1f hours" % (days * 24.0) if days < 2.0 else WfVoyage.days_text(days)

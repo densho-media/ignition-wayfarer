@@ -76,7 +76,9 @@ func piece(id: String, index: int) -> PackedFloat64Array:
 	if not held.has(index):
 		if held.size() >= PIECES_KEPT:
 			held.clear()
-		held[index] = _knot(id, index * piece_s(id)) + _knot(id, (index + 1) * piece_s(id))
+		var from: PackedFloat64Array = held[index - 1].slice(6) if held.has(index - 1) else _knot(id, index * piece_s(id))
+		var to: PackedFloat64Array = held[index + 1].slice(0, 6) if held.has(index + 1) else _knot(id, (index + 1) * piece_s(id))
+		held[index] = from + to
 	return held[index]
 
 func _knot(id: String, t_s: float) -> PackedFloat64Array:

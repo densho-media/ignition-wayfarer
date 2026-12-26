@@ -133,10 +133,12 @@ progressive_web_app/enabled=false
 DATA_FILES = 'generated/*.json, generated/characters/*.json, solar/*.json'
 COMPACT_DATA_FILES = f'generated/*{shared_json.SUFFIX}'
 COMPACT_READER = 'scripts/shared_json.gd'
+SERVICE_LOG_CASES = 'wf_service_log_cases.json'      # read by the native check only
 CORRIDOR_READER = 'scripts/excursion/corridor_fittings.gd'
 SHARED_SHIP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-shared-ship', '--tour']   # #352: six round trips on one ship
 KEPT_VIEWS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-kept-views', '--tour']   # #317: lists that do not fit, room for views
 SHARED_JSON_CHECK = ['--script', 'res://scripts/check_shared_json.gd']   # #352: the compact packages equal their JSON
+SERVICE_LOG_CHECK = ['--script', 'res://scripts/systems/verify_service_log.gd']   # #318: the training copy of the ring services
 LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
@@ -166,9 +168,10 @@ texture_format/etc2_astc=false
 
 
 def left_out_of_the_browser(project):
-    """The browser gets one form of each large data package (#352): the compact one when the staged game can read it, else the JSON."""
+    """The browser gets one form of each large data package (#352): the compact one when the staged game can read it, else the JSON; and
+    nothing that only a native check reads."""
     unread = shared_json.PACKAGES if (project / COMPACT_READER).exists() else [Path(name).stem + shared_json.SUFFIX for name in shared_json.PACKAGES]
-    return ', '.join(f'generated/{name}' for name in unread)
+    return ', '.join(f'generated/{name}' for name in [*unread, SERVICE_LOG_CASES])
 
 
 def export_presets(tools, shell, packs=None, left_out=''):
@@ -321,6 +324,10 @@ def kept_views_result(log):
 
 def shared_json_result(log):
     return marked_result(log, 'WF_GODOT_SHARED_JSON')
+
+
+def service_log_result(log):
+    return marked_result(log, 'WF_GODOT_SERVICE_LOG')
 
 
 def loco_result(log):
@@ -501,6 +508,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('kept_views_one_died', [], [*KEPT_VIEWS_CHECK, '--visits-died=1'], kept_views_result, False),
     NativeCheck('kept_views_two_died', [], [*KEPT_VIEWS_CHECK, '--visits-died=2'], kept_views_result, False),
     NativeCheck('shared_json', [], SHARED_JSON_CHECK, shared_json_result, False),
+    NativeCheck('service_log', [], SERVICE_LOG_CHECK, service_log_result, False),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('assignments', [], ASSIGNMENTS_CHECK, assignments_result, True),

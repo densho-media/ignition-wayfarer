@@ -129,12 +129,16 @@ worked alone with the engineer on the headset. Use and Ops do everything; the ca
 | Lesson | What the visitor does | What it runs on |
 | --- | --- | --- |
 | weight (`weight_lesson.gd`) | has a ball dropped from 1.45 m: it lands 31 cm beside the mark; walks with and against the spin; climbs past the yellow rings at 21, 14 and 7 m | `WfSpinFall`, exact free flight without air drag; the measured support load of the visitor's own body |
-| air and heat (`life_lesson.gd`) | stops and restarts the CO₂ unit and the cabin cooling, then follows the heat outside, where the surfaces that give it off are coloured by temperature (`heat_view.gd`: ring rims and bow faces, radiator sheets, long blades; no light an eye would see) | a training copy of `WfRingServices` for six people, time-lapsed; the ring's real services keep running |
+| air and heat (`life_lesson.gd`) | stops and restarts the CO₂ unit and the cabin cooling, then follows the heat outside, where the surfaces that give it off are coloured by temperature (`heat_view.gd`: ring rims and bow faces, radiator sheets, long blades; no light an eye would see) | a training copy of `WfRingServices` for six people, time-lapsed on `WfServiceLog`, whose clock stops at the limit itself; the ring's real services keep running |
 
 - **Places** come from `src/wayfarer/habitat_mentor.py` (`wf_habitat_mentor.json` in the package): the standing places and levers are placed
   against the fit-out's own records, PROTOTYPE.
 - **The figure** (`deck_person.gd`) hangs on ring A's pivot and walks the corridor lane, opens doors ahead, and waits when the visitor falls
   behind. The decks are flat, so their radius runs from 28.0 to 28.152 m; the feet follow the circuit's line, not one radius.
+- **Coming back.** What the engineer is in the middle of (place, way, lesson, whom they lead) stays in the session with the ship's time. When the
+  walk opens again or is reloaded, `come_back()` puts them where the time away took them before the first picture, and the round they left
+  stands still meanwhile. A page opened anew while the engineer is off the round starts with the `engineer` pack, so they are there from the
+  first picture. The training copy of the air and heat goes on where it stood.
 - **Seeing it.** The view turns to the engineer when they set off and the walk's marker stays on them; it turns to a lever the visitor
   steps up to, and shows the lever close by for 2.4 s while it moves. During a lesson Use belongs to the engineer: no learning point or
   ladder is offered beside it.

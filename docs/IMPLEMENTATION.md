@@ -509,7 +509,7 @@ hangs it otherwise. Godot's version comes from `WAYFARER_GODOT` (default `/snap/
 
 **Package.** `runtime-export` exports `wayfarer.glb` + `manifest.json` (COAST) and `wayfarer_docked.glb` + `manifest_docked.json`
 (DOCKED, with the characters asset appended in memory: the `Characters` group, records with `layer` and `scene`), the rig
-`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
+`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
 revision/dirty state, Blender version, node provenance, exclusions, triangle count, measured bounds, package checksums, `look` (changed
 materials, light count) and per emitter `light` (class, colour, energy, range, emitter centre). Geometry uses metres and Blender's glTF
 basis `(x,y,z) -> (x,z,-y)`: bow +X, dorsal +Y. The rig keeps its canonical Blender coordinates and declares them; unknown physics stays
@@ -571,6 +571,13 @@ reads that record and never writes progress into it: `web/play/trainee-route.js`
 button forward that goes on where they left, and shows the way back aboard on a simulation (the button `wos.place_link` in the ship line). Check:
 `scenes/excursion.tscn -- --check-journey --tour` (`check_journey.gd`), and `tests/verify_trainee_route_browser.cjs` for the pages.
 
+**Air and heat of the lesson (#355, #318).** `service_log.gd` (`WfServiceLog`, the copy of `src/wayfarer/service_log.py`) plays a log of switches, faults and
+moves on `WfRingServices`, each step ending exactly where something happens, so live play, any frame rate, a reload and a replay end in the same
+bits. An entry is ship time and order number; trips and limits are worked out again and never logged. Callers use `advance_to(t, max_steps)` and
+show `now_s`, the moment really reached; `next_event_s()` lets a clock stop at a limit. `WfLifeLesson` runs on it and keeps its log in
+`habitat.engineer.life`. The Deadship trainings stay on `WfRingServices.step`: their published reference cases are compared step by step with
+Python. Check `service_log` (`--script res://scripts/systems/verify_service_log.gd`) replays `wf_service_log_cases.json`, which the browser does not get.
+
 **Views that stay open (#317).** `WfKeptViews` (`scripts/kept_views.gd`) puts the view a visitor leaves aside instead of closing it, and all three
 views share one ship under `WfSession`. A view has `park()`, which gives the ship back as every view expects it (materials, visibility, render
 layers), and `resume()`; whatever `_ready` sets up for an arrival has to stand in `resume()` too. An assignment closes everything and opens a new
@@ -629,7 +636,12 @@ integration, `solar_view.gd` draws the voyage with `WfCelestialView`, `voyage_he
 yard, readings), `helm_camera.gd` the shot of each phase and the handover to the visitor, `voyage_desk.gd` the destinations, `voyage_preview.gd` the look ahead, `helm_yard.gd` the staged yard and tugs, `sky_names.gd` the names
 and `voyage_map.gd` the map. `warp()` is the chosen warp held down by `pace_limit()` while a scene is
 shown or a near body sweeps the sky; the pacing sets only the tick's mission time, so the flight stays bit for bit the same. The saved state holds no list of
-pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`). Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
+pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`).
+A step places every body once, keeps its numbers in packed arrays and leaves a far body alone until the ship could be near enough for it to
+matter (`_far_until`); the flight is bit for bit that of the plain step (#353, #318). A tick still stops after `TICK_BUDGET_US` (8 ms) and the
+clock falls behind rather than the physics changing: near a planet 1,000,000x stays out of reach of GDScript. `clock_reached.gd`
+(`WfClockReached`) measures the mission time gained against real time over 2 s and the helm says "this device reaches N×" when it falls short,
+also while the ship waits in port. Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
 parallel runs; the `matrix` part, five start dates by seven destinations, runs on demand) and `check_voyage_helm.gd` (`scenes/helm.tscn -- --check-voyage-helm`).
 
 **Departure from four places (#250).** `departure_watch.gd` (`WfDepartureWatch`) holds the place, its camera and its readings; it only reads

@@ -1096,6 +1096,8 @@ func resume() -> void:
 		WfInspection.on_interior()
 	_explore_once_the_shift_is_over()
 	WfWebPage.scene("interior", "shift" if WfSession.on_shift else "")
+	if mentor != null:
+		mentor.come_back()
 	WfSession.enter("interior", ship, _place_of_the_body)
 	say(WfInspection.back_inside_line() if inspecting else WfSession.arrival_line())
 	WfInput.begin("interior")
@@ -1115,6 +1117,8 @@ func _keep_in_session() -> void:
 	WfSession.walk = WfWalkPlace.of(self)
 	if tour != null:
 		WfSession.habitat["tour"] = tour.kept()
+	if mentor != null:
+		mentor.keep_in_session()
 
 ## WF-7 (#91): in the stationary trunk with Wayfarer in COAST, held on the rail: at the EVA airlock's node (back in from the inspection)
 ## or at the work station (the inspection check). The rings' phase follows the session clock, as on the ring start.

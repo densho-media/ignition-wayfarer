@@ -54,14 +54,17 @@ func _join() -> void:
 	if not body.embody(WfRingCrew.LOOKS["engineer"], records, FIGURES):
 		return
 	engineer = body
-	lessons = {"weight": WfWeightLesson.new(host, engineer, places), "life": WfLifeLesson.new(host, engineer, places)}
+	lessons = {"weight": WfWeightLesson.new(host, engineer, places), "life": WfLifeLesson.new(host, engineer, places, kept.get_or_add("life", {}))}
 	if WfAssignments.lesson() != "":
 		_teach_at_once(WfAssignments.lesson())
-	elif not kept["met"]:
+	elif kept.has("off_the_round"):
+		come_back()
+	elif not kept["met"] and not kept.has("came"):
 		_come_to_meet_the_visitor()
 	WfPacks.fetch_optional(CREW_PACK)
 
 func _come_to_meet_the_visitor() -> void:
+	kept["came"] = true
 	crew.call_away("engineer")
 	engineer.leaves_by.clear()
 	var stand := _stand_of("weight")
@@ -82,6 +85,51 @@ func _stand_of(which: String) -> Dictionary:
 func set_aside() -> void:
 	if topic == "life":
 		lesson().set_aside()
+	keep_in_session()
+
+## What the engineer is in the middle of, so that the walk opened anew or taken up again goes on from there.
+func keep_in_session() -> void:
+	if engineer == null or WfAssignments.lesson() != "":
+		return
+	lessons["life"].keep_in_session()
+	if crew.member("engineer").on_shift:
+		kept.erase("off_the_round")
+	else:
+		kept["off_the_round"] = {"at_s": WfSession.clock_s, "on_foot": engineer.on_foot(), "going_back": _going_back, "leads_to": heading_for, "topic": topic, "talk": talk}
+
+## The crew went on while the walk was closed: everybody is where that time took them before the first picture shows them again.
+func come_back() -> void:
+	if engineer == null:
+		return
+	if kept.has("off_the_round"):
+		_walk_on_since(kept["off_the_round"])
+	crew.show_at_once()
+
+func _walk_on_since(then: Dictionary) -> void:
+	var away_s: float = WfSession.clock_s - float(then["at_s"])
+	crew.call_away("engineer")
+	crew.let_the_round_stand("engineer", away_s)
+	engineer.take_up(then["on_foot"])
+	_going_back = then["going_back"]
+	heading_for = then["leads_to"]
+	_take_up_the_talk(then)
+	var left_s := engineer.walk_unseen(away_s)
+	if engineer.arrived() and not _going_back and heading_for == "" and topic == "" and talk == "":
+		left_s -= 0.0 if kept["met"] else WAITS_FOR_THE_VISITOR_S
+		if left_s > 0.0:
+			_going_back = true
+			crew.send_back("engineer")
+			left_s = engineer.walk_unseen(left_s)
+	if _going_back:
+		crew.on_the_way_back("engineer")
+	if crew.member("engineer").on_shift:
+		crew.let_the_round_stand("engineer", -left_s)
+
+func _take_up_the_talk(then: Dictionary) -> void:
+	if topic == "" and then["topic"] == "life":
+		_begin("life")
+	elif topic == "":
+		talk = "menu" if then["topic"] == "weight" else then["talk"]
 
 func lesson() -> RefCounted:
 	return lessons.get(topic)

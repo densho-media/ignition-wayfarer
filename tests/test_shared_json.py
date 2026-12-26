@@ -46,7 +46,7 @@ class SharedJsonTest(unittest.TestCase):
         self.assertIn('generated/wf_sim_rig.shared', web_play.left_out_of_the_browser(project))
         (project / web_play.COMPACT_READER).parent.mkdir()
         (project / web_play.COMPACT_READER).touch()
-        self.assertEqual(web_play.left_out_of_the_browser(project), 'generated/manifest_docked.json, generated/wf_sim_rig.json, generated/wf_eva_ops.json')
+        self.assertEqual(web_play.left_out_of_the_browser(project), 'generated/manifest_docked.json, generated/wf_sim_rig.json, generated/wf_eva_ops.json, generated/wf_service_log_cases.json')
 
     def test_stale_and_damaged_files_are_named(self):
         folder = Path(tempfile.mkdtemp())
