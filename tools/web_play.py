@@ -44,6 +44,7 @@ import pipeline
 import play_characters
 import shared_json
 import suit_surface
+import visibility
 
 GODOT = {'version': '4.7.2', 'tag': '4.7.2-stable', 'version_line': '4.7.2.stable.official.ed1daf0bf',
          'release': 'https://github.com/godotengine/godot/releases/download/4.7.2-stable/',
@@ -132,6 +133,7 @@ progressive_web_app/enabled=false
 DATA_FILES = 'generated/*.json, generated/characters/*.json, solar/*.json'
 COMPACT_DATA_FILES = f'generated/*{shared_json.SUFFIX}'
 COMPACT_READER = 'scripts/shared_json.gd'
+CORRIDOR_READER = 'scripts/excursion/corridor_fittings.gd'
 LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
@@ -448,7 +450,7 @@ def input_key(project, tools, shell):
                 record['identity'] = {k: v for k, v in record['identity'].items() if k not in ('git_revision', 'git_dirty')}
                 data = json.dumps(record, sort_keys=True).encode()
         h.update(f'{rel}\0{hashlib.sha256(data).hexdigest()}\n'.encode())
-    for extra in (Path(shell), Path(__file__), Path(shared_json.__file__)):
+    for extra in (Path(shell), Path(__file__), Path(shared_json.__file__), *(p for p in (visibility.KEPT,) if p.exists())):
         h.update(f'{extra.name}\0{sha(extra)}\n'.encode())
     h.update(json.dumps({'godot': tools['version'], 'templates': tools['templates']}, sort_keys=True).encode())
     return h.hexdigest()
@@ -591,6 +593,8 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
     shutil.copy2(root / 'data/simulations/wf_cooling_exercise_v1.json', generated / 'wf_cooling_exercise_v1.json')
     shutil.copy2(root / 'data/simulations/wf_flight_exercises_v1.json', generated / 'wf_flight_exercises_v1.json')
+    if (project / CORRIDOR_READER).exists():
+        step('corridor-fittings', ['python3', root / 'src/wayfarer/corridor_fittings.py', generated])
     reduced = list(REDUCED_FIDELITY)
     if characters:
         src = Path(characters)
@@ -613,6 +617,10 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     log = step('import', [godot, '--headless', '--path', str(project), '--editor', '--import'])
     if 'ERROR:' in log.read_text(errors='replace'):
         raise RuntimeError(f'play import reported errors: {pipeline.failure_tail(log)}')
+    if visibility.KEPT.exists():
+        why = visibility.install(project, visibility.KEPT, run_dir)
+        if why:
+            raise ValueError(f'{visibility.KEPT}: {why}. Draw them again (docs/WEB_GRAPHICS.md 6.5) or delete the file: the game then draws every part')
     split = pack_resources(project) if SPLIT_PACKS else None      # after the import, which extracts the characters' textures
     (project / 'export_presets.cfg').write_text(export_presets(tools, root / 'web/play/shell.html', split, left_out_of_the_browser(project)))
     native_ref = None

@@ -942,6 +942,7 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         page.send('Page.navigate', {'url': url + play_release['page'] + '?arg=--&arg=--touch-probe&arg=--excursion'})   # the boarding-line start
         s = until(lambda s: s['mode'] == 'welcome' and s['panel'] and scene(s).get('scene') == 'excursion', 300)
         need('touch walk: the walk starts on a phone with the touch welcome', s, seconds=round(time.monotonic() - t_start, 1))
+        until(lambda s: any(t_ == 'Start' and r[0] + r[1] > 0 for t_, r in s['panel']), 30)
         for _ in range(3):
             r = next((r for t_, r in state().get('panel', []) if t_ == 'Start'), None)
             if r:
