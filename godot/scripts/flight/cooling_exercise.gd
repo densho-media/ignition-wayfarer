@@ -1,9 +1,10 @@
 class_name WfCoolingExercise
-extends Node
+extends WfHelmExercise
 ## The practice flight at the helm in which a blade stops cooling (#249): the engineer on the headset, two buttons and a drone. The visitor
 ## eases the engine, looks for the cold blade while the ship coasts, starts its pumps again and sees what each decision costs in arrival time.
 ## Everything happens on a flight of its own (WfCoolingVoyage); the ship's real flight waits untouched. Leaving the helm keeps the exercise in
-## WfSession.practice, where it goes on from. The arrival times on the card are flown out by the same flight model. SIMULATION_ONLY.
+## WfSession.practice ({runs, beat, blade, failed, since, until, wrong, arrivals, to_fly, voyage}), where it goes on from. The arrival times
+## on the card are flown out by the same flight model. SIMULATION_ONLY.
 
 const DRONE_SHOWN_S := 6.0
 const PACE_CRUISE := 100.0
@@ -19,22 +20,14 @@ const GUIDANCE_TELLS_APART_S := 900.0  # the guidance decides every 10 minutes, 
 const CHART_HEAT_W := 12e9
 const CHART_FROM_K := 300.0
 const CHART_TO_K := 2100.0
-const CARD_EDGE_PX := 10.0
 const FARTHER_ON_AN_UPRIGHT_PHONE := 1.8
-const SPEAKER := "Engineer, on the headset"
 const DRONE_SPEAKER := "Drone, heat camera"
 const DRONE_BEATS := ["out", "look", "next", "found"]
 const COLOURED_BEATS := ["look", "next", "found", "back", "relight", "warm"]
 const DECIDING_BEATS := ["choice", "look", "found", "relight", "result"]
-const NOT_IN_THE_EXERCISE := ["helm.go", "helm.preview", "helm.guide", "helm.back", "helm.berth", "helm.throttle_up", "helm.throttle_down", "helm.yaw_left",
-	"helm.yaw_right", "helm.pitch_up", "helm.pitch_down", "helm.warp_up", "helm.warp_down", "helm.test", "helm.view", "helm.skip"]
 
 var voyage: WfCoolingVoyage
-var card := WfMentorCard.new()
-var beat := ""
 var blade := 0                           # the one before the drone
-var kept := {}                           # WfSession.practice: {runs, beat, blade, failed, since, until, wrong, arrivals, to_fly, voyage}
-var _helm: Node3D
 var _numbers := {}
 var _drone := {}
 var _heat: WfBladeHeat
@@ -47,19 +40,14 @@ static func available() -> bool:
 static func waits() -> bool:
 	return WfSession.practice.has("voyage")
 
-func setup(helm: Node3D) -> WfCoolingExercise:
-	_helm = helm
+func _begin() -> void:
 	_numbers = WfCoolingVoyage.load_exercise()
 	_drone = _numbers["drone"]
 	voyage = WfCoolingVoyage.new().prepare(_numbers, WfSession.flight as WfVoyage)
-	kept = WfSession.practice
-	helm.layer.add_child(card)
-	if helm.ship != null:
-		_heat = WfBladeHeat.new().setup(helm.ship, WfSession.manifest(), _numbers["blades"])
+	if _helm.ship != null:
+		_heat = WfBladeHeat.new().setup(_helm.ship, WfSession.manifest(), _numbers["blades"])
 	if not waits() or not _take_up():
 		start()
-	WfSession.keeping.connect(keep)
-	return self
 
 func start() -> void:
 	var runs := int(kept.get("runs", 0))
@@ -87,15 +75,19 @@ func keep() -> void:
 	kept.merge({"beat": beat, "blade": blade, "voyage": voyage.save()}, true)
 
 ## The exercise is over; only how often it was done stays.
-func close() -> void:
-	WfSession.keeping.disconnect(keep)
-	WfSession.practice = {"runs": int(kept["runs"]) + 1}
-	_clear_away()
+func _remembered() -> Dictionary:
+	return {"runs": int(kept["runs"]) + 1}
 
 func _clear_away() -> void:
 	if _heat != null:
 		_heat.hide()
-	card.queue_free()
+	super()
+
+func flown() -> WfVoyage:
+	return voyage
+
+func engine_share() -> float:
+	return voyage.engine_share()
 
 # ------------------------------------------------------------------------------------------------------------------------------ each step
 
@@ -178,14 +170,10 @@ func later_s(name: String) -> float:
 # ----------------------------------------------------------------------------------------------------------------- what the visitor decides
 
 func act(id: String) -> bool:
-	match id:
-		"helm.use": use()
-		"helm.ops": ops()
-		"helm.reset":
-			_begin_again()
-		"helm.camera": return has_the_camera()
-		_: return id in NOT_IN_THE_EXERCISE
-	return true
+	if id == "helm.reset":
+		_begin_again()
+		return true
+	return super(id)
 
 func _begin_again() -> void:
 	start()
@@ -253,17 +241,7 @@ func refresh() -> void:
 			_heat.show(range((_numbers["blades"] as Array).size()).map(blade_k))
 		else:
 			_heat.hide()
-	var now := card_now()
-	card.visible = not _helm.view_clear
-	if card.visible:
-		card.show_words(now["speaker"], now["words"], "" if WfInput.compact() else _keys(now), now["certainty"], now["bars"])
-		_place_card(_helm.get_viewport().get_visible_rect().size)
-
-## No walking stick stands at the helm, so on a phone held sideways the card may use the lower left corner.
-func _place_card(picture: Vector2) -> void:
-	card.place(picture)
-	if WfInput.compact() and not _upright():
-		card.position.y = picture.y - float(WfInput.touch.safe[3]) - CARD_EDGE_PX - card.size.y
+	super()
 
 func has_the_camera() -> bool:
 	return beat in DRONE_BEATS
@@ -287,10 +265,6 @@ func _azimuth_rad(which: int) -> float:
 	var blades: Array = _numbers["blades"]
 	return deg_to_rad(float(blades[posmod(which, blades.size())]["azimuth_deg"]))
 
-func _upright() -> bool:
-	var picture: Vector2 = _helm.get_viewport().get_visible_rect().size
-	return picture.y > picture.x
-
 # ------------------------------------------------------------------------------------------------------------------------------------ words
 
 static func later_text(seconds: float) -> String:
@@ -309,17 +283,6 @@ static func _kelvin(temperature_k: float) -> String:
 
 func _percent_allowed() -> int:
 	return roundi(voyage.engine_allowed() * 100.0)
-
-func _keys(now: Dictionary) -> String:
-	var parts := []
-	for act_id in ["use", "ops"]:
-		if now[act_id] != "":
-			parts.append("[%s] %s" % [WfInput.label("helm." + act_id), now[act_id]])
-	return "   ".join(parts)
-
-func card_now() -> Dictionary:
-	var now := {"speaker": SPEAKER, "words": "", "use": "", "ops": "", "certainty": "", "bars": []}
-	return now.merged(call("_card_" + beat), true)
 
 func _heat_bars() -> Array:
 	var limit := voyage.limit_w()
@@ -385,9 +348,6 @@ func _card_result() -> Dictionary:
 	return {"words": words, "use": "Fly on to Mars", "ops": _leaving() if repaired() else "Send the drone after all", "bars": _arrival_bars(),
 		"certainty": "Arrivals flown out by this model. The fault itself is made up for practice."}
 
-func _leaving() -> String:
-	return "Done" if WfAssignments.finished() else "Leave it" if WfAssignments.running("cooling") else "End practice"
-
 func _arrival_bars() -> Array:
 	var rows := [["As planned", 0.0, "on time", -1.0]]
 	var most := later_s("slowed")
@@ -417,16 +377,8 @@ func readings() -> String:
 		"Engine %s%s" % [engine, limit], way_left]
 	return "\n".join(lines)
 
-func touch_state() -> Dictionary:
-	var now := card_now()
-	var actions := []
-	if now["use"] != "":
-		actions.append(["helm.use", now["use"], "primary"])
-	if now["ops"] != "":
-		actions.append(["helm.ops", now["ops"], "nav"])
-	var camera_button := [] if has_the_camera() else [["helm.camera", "Cam"]]
-	return {"move": "", "look": not has_the_camera(), "actions": actions, "utility": camera_button + [["helm.clear", "Clear"], ["helm.inside", "Inside"]],
-		"menu": [["helm.reset", "Start again"], ["helm.practice", "End practice"], ["helm.pause", "Run" if voyage.paused else "Pause"]], "panels": [card, _helm.hud]}
+func _menu() -> Array:
+	return super() + [["helm.pause", "Run" if voyage.paused else "Pause"]]
 
 func record() -> Dictionary:
 	return {"beat": beat, "blade": blade, "failed": int(kept.get("failed", 0)), "engine": voyage.engine_share(), "loop_k": voyage.loop_k_now(),

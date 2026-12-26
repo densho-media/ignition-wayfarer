@@ -11,6 +11,8 @@ const LEADS_AWAY := ["exc.eva", "exc.helm", "evaops.exit", "evaops.helm", "evaop
 const STARTS_AGAIN := ["exc.reset", "evaops.reset", "helm.reset"]
 const RESULT_READ_FOR_S := 4.0
 
+const DISTANCE := "distance"
+
 const LIST := [
 	{"id": "ball", "perspective": "interior", "lesson": "weight", "title": "Drop a ball", "asks": "Where does it land when the floor turns?",
 		"why": "The ball keeps the speed the ring gave it and flies straight on. The floor is farther out and moves faster, so its mark runs ahead of the ball.",
@@ -28,6 +30,24 @@ const LIST := [
 		"why": "The drive's heat can only leave as light from the blades. With one blade less the engine has to run slower, or the lithium gets too hot.",
 		"certainty": "Simple model, made-up fault. Design target: how little of the drive's heat reaches the ship. Research has not shown this yet.",
 		"science": ["engineering/fusion/", "Energy budget"]},
+	{"id": "burn", "perspective": "helm", "group": DISTANCE, "title": "A first burn", "asks": "How much speed does an hour of the engine buy?",
+		"why": "The engine throws out little matter, very fast. The push is soft but lasts, so speed comes from time. In space nothing slows the ship: stopping costs a burn as well.",
+		"certainty": "Our flight model with this ship's masses and thrust. Design target: the exhaust speed, which no engine has shown. A training burn, not the ship's First Ignition.",
+		"science": ["engineering/burn/", "The Burn"]},
+	{"id": "delay", "perspective": "helm", "group": DISTANCE, "title": "Ask the Earth", "asks": "Does the answer come before it is too late?",
+		"why": "A radio call travels at the speed of light and not a bit faster. Beyond the Moon nobody can steer the ship from the Earth, so it needs a crew that may decide.",
+		"certainty": "Physics: the light time. The places are where this model has the planets on the day the ship leaves. The faults are made up; how long each may last comes from the ship's own models, in which the ring's air is one well mixed room."},
+	{"id": "sunlight", "perspective": "helm", "group": DISTANCE, "title": "Live on sunlight", "asks": "How large would the solar panels have to be out there?",
+		"why": "Sunlight spreads over a larger and larger sphere. Twice as far out, a quarter is left; at 3,000 times the Earth's distance, a nine millionth. So the ship carries its own fire.",
+		"certainty": "Measured: the sunlight near the Earth. Physics: how it thins. Estimates: solar cells that keep 30 %, though real ones do worse in faint light, and the power the coasting ship needs."},
+	{"id": "return", "perspective": "helm", "group": DISTANCE, "title": "Come home again", "asks": "How fast may we fly out and still come back?",
+		"why": "The first burn has to push the propellant of all the later ones. Fly out twice as fast, and the tanks are empty where the way home begins.",
+		"certainty": "Physics: the rocket equation, on a straight way at full thrust. Design targets: the exhaust speed and the tanks. Left out: any reserve, food, wear, repairs and dust. A trip that closes here is not yet a trip that can be flown.",
+		"science": ["engineering/mission/", "The 0.016 c leg"]},
+	{"id": "dust", "perspective": "helm", "group": DISTANCE, "title": "A grain of dust", "asks": "What does a grain do at the speed of our cruise?",
+		"why": "Energy grows with the square of the speed. Ten times faster means a hundred times the energy, so a grain nobody would feel becomes a blow.",
+		"certainty": "Physics: the energy. Walls of this kind have been tested to about 10 km/s, and the ship cruises 480 times faster. Beyond the tests every rule is a guess, in both directions. How much dust there is on the way is an estimate as well.",
+		"science": ["engineering/dust/", "Dust impacts"]},
 ]
 
 static func of(id: String) -> Dictionary:
@@ -36,13 +56,13 @@ static func of(id: String) -> Dictionary:
 			return job
 	return {}
 
-static func offered() -> Array:
-	return LIST.filter(func(job): return _can_be_done(job))
+static func offered(group := "") -> Array:
+	return LIST.filter(func(job): return job.get("group", "") == group and _can_be_done(job))
 
 static func _can_be_done(job: Dictionary) -> bool:
 	match job["perspective"]:
 		"interior": return WfHabitatMentor.available()
-		"helm": return WfSession.flight is WfVoyage and WfSession.flight.ok
+		"helm": return WfFlightExercise.available() if job.get("group", "") == DISTANCE else WfCoolingExercise.available()
 	return true
 
 static func under_way() -> String:
@@ -50,6 +70,12 @@ static func under_way() -> String:
 
 static func running(id: String) -> bool:
 	return under_way() == id
+
+static func at_the_helm() -> bool:
+	return of(under_way()).get("perspective", "") == "helm"
+
+static func group() -> String:
+	return of(under_way()).get("group", "")
 
 static func finished() -> bool:
 	return under_way() != "" and WfSession.assignments.has("seen")
@@ -172,9 +198,10 @@ static func goal_line() -> String:
 static func arrival_line() -> String:
 	return "%s. This is a practice ship; your own visit waits." % title() if under_way() != "" else "Your own visit goes on where you left it."
 
-static func list_words() -> String:
-	return "\n".join(["A few minutes each, in any order, on a practice ship. Your own visit waits as it is."]
-		+ offered().map(func(job): return "%s: %s" % [job["title"], job["asks"]]))
+static func list_words(of_group := "") -> String:
+	return "\n".join(["A few minutes each, in any order, on a practice ship. Your own visit waits as it is." if of_group == ""
+			else "Set one thing, see what follows, try again. On a practice ship at the helm; your own flight waits."]
+		+ offered(of_group).map(func(job): return "%s: %s" % [job["title"], job["asks"]]))
 
 static func words() -> String:
 	return WfSession.assignments["seen"] if finished() else of(under_way())["asks"]

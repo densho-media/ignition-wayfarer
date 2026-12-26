@@ -1,6 +1,6 @@
 // Engineering · Dust: what hits at speed (tools/story.py writes engineering/dust/ and its dust.json from the dust-impacts study).
 // Three views of one open problem. One grain: a grain strikes the Bow Shield stack (sacrificial disruptor layer, the 2.0 m stand-off, the
-// shield skin) twice with one camera, on the left at 7 km/s where shields are tested, on the right at the visitor's speed. The trip:
+// shield skin) twice with one camera, on the left at 7 km/s, a speed at which shields are tested, on the right at the visitor's speed. The trip:
 // a schematic Wayfarer flies the Vertex research mission through the T02 dust environment, bow first while accelerating and engine
 // first while braking. Your shield: the same trip with the visitor's stand-offs and attitude accuracy. The page computes no new
 // spacecraft facts: impact() mirrors lab/studies/dust-impacts/model.py impact() line by line (the site check compares the two at the

@@ -2372,6 +2372,17 @@ utility row.
   limit is MODEL; 565 t of lithium in the loops and the 100 K margin are ESTIMATE, the allowed heat storage stays OPEN (OD-010); the melting
   point is MEASURED; the fault and the readings that disagree are FICTION. Left out: temperature differences inside a blade, pump run-down,
   thermal stress, sunlight. Source `src/wayfarer/cooling_exercise.py`, file `data/simulations/wf_cooling_exercise_v1.json`, check `cooling-practice`.
+- **Distance and speed: five exercises (#253).** Each sets one condition at the helm, shows what follows, says how sure that is, keeps the tries
+  side by side and starts over as often as wanted. They run on the practice ship; the visitor's own flight waits unchanged. *A first burn*: 1, 6 or
+  24 hours of full thrust on the voyage's own flight model (a training burn, not the ship's First Ignition). *Ask the Earth*: light time from the
+  Moon, Mars, Jupiter, Pluto or the Oort point against three invented faults, each with the time the ship's models leave: lithium at its limit after
+  76 s, the ring's cooling 17 minutes, the air unit 9.6 hours. *Live on sunlight*: sunlight at the same places and the solar panels a coasting ship
+  would need (ESTIMATE: cells that keep 30 %, the 4.0 MW coast load). *Come home again*: the rocket equation with the ship's masses for the way out
+  at 0.8, 1.6, 2.4 or 3.2 % of light speed; home after 11.9 years with 38 % left, after 6.1 years on empty tanks, after 8.1 years at 0.8 % home, or
+  not at all. Reserve, food, wear and dust are left out, so none of it shows that the return is feasible; the exhaust speed is a TARGET. *A grain of
+  dust*: the energy of a 1 µg grain is physics; the shield rule is quoted only at 7 and 10 km/s, where walls were tested, and above that the answer is
+  OPEN (`lab/studies/dust-shield-validity`). Source `src/wayfarer/flight_exercises.py`, file `data/simulations/wf_flight_exercises_v1.json`, check
+  `flight-exercises`.
 - **The flight as the visitor sees it (review note 73).** One flight is offered, the voyage. At the Yard and in orbit one button,
   **Choose where to go**, comes first; the key line names only what works in the phase at hand. Each phase has its own camera
   (`helm_camera.gd`): the tugs from close by, the turns from beside among still stars, the engines from behind as they light, the arrival

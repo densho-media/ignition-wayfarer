@@ -934,6 +934,7 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
     The ship session lasts for one browser tab, so a new tab keeps the trainee's part of the route but not the place aboard (#203); real phones are #144.
     The first shift's length (about 25 minutes, #251) is an estimate from 6 to 7 minutes of lunar film and 10 minutes of action aboard; no visitor has been timed.
     The short assignments (#252) have been played by checks and in emulation only; no visitor has tried them and no phone (#144). The air unit's one links no Science page, because none covers a ring's air yet.
+    The five distance and speed exercises (#253) have likewise been played by checks and in emulation only. `references/p1_power_loads.json` still says 3.37 MW for the low-voltage coast; `power_loads.ledger` gives the 3.99 MW they use.
   - Visual identity (WEB-005, docs/WEB_IDENTITY.md): owner answer on a radiation-shielding function of its own (the site files WL-008 and P05 under
     SHIELD). Real-GPU check that the fixed scene layer costs nothing while scrolling.
 - [ ] **P03 — Optional compliant-tether stress study. PARKED, owner-led.** Do only when OD-038/required interaction needs it; do not

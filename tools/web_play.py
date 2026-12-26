@@ -9,6 +9,7 @@ package the walk reads, all from the saved assets and tracked inputs:
   wf_flight_v1.json                                            data/simulations/ (WF-9 #93: the #88 flight, imported for the helm)
   wf_voyage_v1.json                                            data/simulations/ (#202: src/wayfarer/voyage_scenario.py)
   wf_cooling_exercise_v1.json                                  data/simulations/ (#249: src/wayfarer/cooling_exercise.py)
+  wf_flight_exercises_v1.json                                  data/simulations/ (#253: src/wayfarer/flight_exercises.py)
   characters/                                                  `workflow.py play-characters` (LOCO-001/002): the player and the Y155
                                                                suit and drone, copied from the directory `--characters` names
 Without that directory the experiences show their CHARACTER MISSING labels and the browser check fails (no silent proxy). In the workspace copy
@@ -63,6 +64,7 @@ WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--ch
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-journey', '--tour']   # #203: one place, tour and flight through walk, helm and spacewalk
 ASSIGNMENTS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-assignments', '--tour']
+FLIGHT_EXERCISES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-flight-exercises', '--tour']
 FIRST_SHIFT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-first-shift', '--shift']
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
 SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
@@ -370,6 +372,10 @@ def assignments_result(log):
     return marked_result(log, 'WF_GODOT_ASSIGNMENTS')
 
 
+def flight_exercises_result(log):
+    return marked_result(log, 'WF_GODOT_FLIGHT_EXERCISES')
+
+
 def first_shift_result(log):
     return marked_result(log, 'WF_GODOT_FIRST_SHIFT')
 
@@ -466,6 +472,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('assignments', [], ASSIGNMENTS_CHECK, assignments_result, True),
+    NativeCheck('flight_exercises', [], FLIGHT_EXERCISES_CHECK, flight_exercises_result, False),
     NativeCheck('first_shift', [], [*FIRST_SHIFT_CHECK, '--yard-scan=25:repair'], first_shift_result, True),
     NativeCheck('first_shift_skipped', [], [*FIRST_SHIFT_CHECK, '--straight-through'], first_shift_result, False),
     NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),
@@ -573,6 +580,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
     shutil.copy2(root / 'data/simulations/wf_cooling_exercise_v1.json', generated / 'wf_cooling_exercise_v1.json')
+    shutil.copy2(root / 'data/simulations/wf_flight_exercises_v1.json', generated / 'wf_flight_exercises_v1.json')
     reduced = list(REDUCED_FIDELITY)
     if characters:
         src = Path(characters)

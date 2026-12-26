@@ -66,7 +66,7 @@ def build(e, d, out_dir, revision, built, page):
     ship_length_m = spec.load()[0]['ship']['length']['value']
     car = lambda k: scale[grains[k]['grain']]['1 t car at (km/h)']
     P = d.get('production')
-    ship, today, test = values.ship(), values.leg_grains(), values.shield_test()
+    ship, today = values.ship(), values.leg_grains()
     heavy_kg = grains[180.0]['mass_kg']
     momentum_ratio = float(f'{(CAR_KG / heavy_kg) ** 0.5:.1g}')
     earlier_t = values.record('lab/studies/mission-replay/results/dpa4.json')['drive']['departure_t']
@@ -186,8 +186,8 @@ def build(e, d, out_dir, revision, built, page):
 <li>{cl("ESTIMATE")} <b>Bow first, about {n(today["expected"])} grains get past the Bow Shield on one leg of today's ship</b> (from {g(today["low"])} in thin dust to
   {n(today["high"])} in the worst case). The earlier flight plan drawn above gives {n(gap)}: a heavier ship on a slightly different path, the same dust. To stop them with distance alone, the front layer would have to fly {bs["reference"]["NOMINAL"]["standoff_m"]:.0f} m ahead; it flies 2 m ahead. This is the largest open gap,
   and no layer on this page closes it.</li>
-<li>{cl("EXTRAPOLATION")} <b>The counts are probably too high.</b> At 7 km/s our shield rule stops {test["stricter"]:.0f} times less mass than a double wall NASA has tested. We keep
-  the strict rule because nothing tests either one at cruise speed.</li>
+<li>{cl("EXTRAPOLATION")} <b>The counts are not proven.</b> At test speeds our rule is usually too strict.
+  At cruise nobody knows: the same shield could let through from fewer than one to about 73,000 grains per leg in expected dust.</li>
 <li>{cl("ESTIMATE")} <b>The flip.</b> For 300 s the long side of the ship leads with no layer in front of it: {g(ex["reference"]["flip_side"])} grains per leg in that earlier plan, {g(ex["flip_per_hour"]["reference"])} per hour if the turn hangs.</li>
 <li>{cl("ESTIMATE")} <b>Where the ship brakes matters.</b> Braking inbound through the Kuiper belt multiplies every engine-first count; so the ship brakes beyond the thickest dust.</li>
 <li>{cl("OPEN")} <b>The rule.</b> The design aim is {d["rule"]:g} grains per mission for the whole ship. No layout of layers meets it yet: the bow in cruise and the four open

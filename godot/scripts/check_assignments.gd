@@ -71,6 +71,11 @@ func _begin(id: String) -> void:
 		await _ticks(3)
 	if touch.mode in ["assignment", "reason"]:
 		await _pick("Another one")
+	var group: String = WfAssignments.of(id).get("group", "")
+	if group != "" and touch.mode == "assignments":
+		await _pick("Distance and speed")
+	elif group == "" and touch.mode != "assignments":
+		await _pick("More assignments")
 	var before := scene
 	WfSession.keeping.emit()
 	var own_now := WfSession.visit()
