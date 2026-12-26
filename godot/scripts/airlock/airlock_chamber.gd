@@ -9,6 +9,7 @@ const REPLACED_OUTSIDE := ["Ext_EVA_Rail_Aft"]
 const OPENED_PARTS := ["Crew_Trunk", "Structural_Spine"]
 const OPENED_BETWEEN_M := [0.4, 1.3]
 const TRUNK_WALL_M := 0.72
+const OPENED := "airlock_opened"
 const SIDES := 40
 const RAIL_RADIUS_M := 0.02
 const POST_RADIUS_M := 0.014
@@ -32,6 +33,7 @@ var path: WfHandPath
 var out := Vector3.UP
 var foot := Vector3.ZERO
 var calm := false
+var _replaced: Array[MeshInstance3D] = []
 var _inner_leaf: Node3D
 var _outer_leaf: Node3D
 var _gauges: Array[Label3D] = []
@@ -66,11 +68,21 @@ func _ready() -> void:
 func _process(dt: float) -> void:
 	_show(dt)
 
+func _enter_tree() -> void:
+	for item in _replaced:
+		item.visible = false
+
+func _exit_tree() -> void:
+	for item in _replaced:
+		if is_instance_valid(item):
+			item.visible = true
+
 func at(radius_m: float, forward_m := 0.0, across_m := 0.0) -> Vector3:
 	return foot + out * radius_m + Vector3.RIGHT * forward_m + out.cross(Vector3.RIGHT) * across_m
 
 ## Hides the model's solid fitting and opens the trunk's wall behind it; `outside_too` also hides the rail that ran across the hatch.
 func take_the_place_of_the_fitting(ship: Node, manifest: Dictionary, outside_too: bool) -> void:
+	_replaced.clear()
 	var gone := REPLACED_PARTS + (REPLACED_OUTSIDE if outside_too else [])
 	for record in manifest.get("nodes", []):
 		var part := str(record.get("source_name", ""))
@@ -79,7 +91,9 @@ func take_the_place_of_the_fitting(ship: Node, manifest: Dictionary, outside_too
 		for item: MeshInstance3D in ship.find_children(str(record["node"]), "MeshInstance3D", true, false):
 			if part in gone:
 				item.visible = false
-			else:
+				_replaced.append(item)
+			elif not item.has_meta(OPENED):
+				item.set_meta(OPENED, true)
 				WfMeshOpening.cut(item, foot, out, _m("trunk_opening_radius_m"), OPENED_BETWEEN_M[0], OPENED_BETWEEN_M[1])
 
 ## The surfaces that a suited body can touch; the outer hatch's disc is returned, since it is solid only while shut.

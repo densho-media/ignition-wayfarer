@@ -228,15 +228,7 @@ func _tick_stops(p: Vector3) -> void:
 # ---- the way there ---------------------------------------------------------------------------------------------------------------------------
 
 func _clear(a: Vector3, b: Vector3, radius: float) -> bool:
-	var sphere := SphereShape3D.new()
-	sphere.radius = radius
-	var q := PhysicsShapeQueryParameters3D.new()
-	q.shape = sphere
-	q.transform = Transform3D(Basis.IDENTITY, a)
-	q.motion = b - a
-	q.collision_mask = WfEvaWorld.LAYER_WORLD
-	var space: PhysicsDirectSpaceState3D = host.get_world_3d().direct_space_state
-	if space.cast_motion(q)[0] < 1.0 or not space.intersect_shape(q, 1).is_empty():
+	if not WfFlightTube.is_free(host.get_world_3d().direct_space_state, a, b, radius, WfEvaWorld.LAYER_WORLD):
 		return false
 	var n := int(ceil(a.distance_to(b) / HAZARD_SAMPLE_M))
 	for i in range(1, n + 1):

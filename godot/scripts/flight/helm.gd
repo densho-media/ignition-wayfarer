@@ -19,11 +19,18 @@ var map: WfFlightMap = null
 var hud: Label = null
 var note: RichTextLabel = null
 var keys: RichTextLabel = null
+const CLOCK_WATCHED_US := 1000000
+const WORTH_A_NOTE := 0.9
+var _watched_from_us := 0
+var _watched_from_met := 0.0
+var _watched_warp := 0.0
+var _reached_warp := INF
 var arrived := false
 var layer: CanvasLayer = null
 var texts := Control.new()
 var marker: MeshInstance3D = null
 var engine_glow: WfEngineGlow = null
+var still_ship: WfStillShip = null
 var cam_i := 0
 var yaw := 2.4
 var pitch := -0.32
@@ -53,12 +60,10 @@ func _ready() -> void:
 		return
 	var ps := WfSession.ship_scene()
 	if ps != null:
-		ship = ps.instantiate()
-		add_child(ship)
+		ship = WfSession.views.ship_for(self, ps)
 		var man := WfSession.manifest()
 		if not man.is_empty():                  # the exterior look EVA Operations applies (production layer, fractal shield)
-			WfProductionLayer.apply(ship, man)
-			WfFractalShield.apply(ship, man.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
+			WfSession.views.dress(ship, man)
 		_hide_station(ship)
 	engine_glow = WfEngineGlow.new(WfEvaPkg.load_package().get("engines", {}))
 	add_child(engine_glow)
@@ -104,6 +109,7 @@ func _ready() -> void:
 	say(WfSession.arrival_line() if not WfSession.arrived_from.is_empty() else voyage_helm.welcome() if voyage_helm != null else
 		"The flight check's path from Earth orbit to Mars, flown by the flight study's earlier ship of %s t at departure." % WfFlightModel._num(roundf(float(model.sc["ship"]["m0_kg"]) / 1000.0)))
 	_process(0.0)
+	still_ship = WfStillShip.asked_for(self)
 	print("WF_HELM ready")
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
@@ -125,6 +131,34 @@ func _ready() -> void:
 		check.name = "WfFlightCheck"
 		get_tree().root.add_child.call_deferred(check)
 
+var _left_behind: Array[Node3D] = []
+
+func park() -> void:
+	if practice != null:
+		practice.wait()
+		practice.free()
+		practice = null
+		_show_flight(WfSession.flight)
+	if watch.watching():
+		watch.go_to(WfDepartureWatch.FOLLOW)
+	if still_ship != null:
+		still_ship.off()
+	for part in _left_behind:
+		part.visible = true
+
+func resume() -> void:
+	for part in _left_behind:
+		part.visible = false
+	cam.make_current()
+	WfInput.context = "helm"
+	WfInput.touch_provider = touch_state
+	WfWebPage.scene("helm")
+	WfSession.enter("helm", ship, func(): return null)
+	solar.refresh()
+	say(WfSession.arrival_line())
+	still_ship = WfStillShip.asked_for(self)
+	print("WF_HELM ready")
+
 func _environment() -> void:
 	var hero := WfHeroLook.record()
 	var we := WorldEnvironment.new()
@@ -137,7 +171,9 @@ func _hide_station(n: Node) -> void:
 	for c in n.get_children():
 		var nm := String(c.name).to_lower()
 		if nm.contains("station") or nm.contains("stn_") or nm.contains("boarding_boom"):
-			(c as Node3D).visible = false if c is Node3D else true
+			if c is Node3D and c.visible:
+				_left_behind.append(c)
+				c.visible = false
 			continue
 		_hide_station(c)
 
@@ -282,6 +318,7 @@ func _process(dt: float) -> void:
 		message_t -= dt
 	note.text = WfKeySymbols.rich(message, KEY_ICON_PX) if message_t > 0.0 else ""
 	engine_glow.power = _engine_power()
+	_watch_the_clock()
 	if practice != null:
 		practice.refresh()
 	hud.text = hud_text()
@@ -355,18 +392,17 @@ func hud_text() -> String:
 		return "DISTANCE TEST · %s\nSun %s · sector cell %s\nTest marker 400 m ahead: error %.3f mm, frame jump %.3f mm\nNaive float32 frame would be off by %s\nF6 / More > Distance test: next place" % [
 			test.label, WfSolarView.dist_text(r["sun_m"]), str(r["cell"]), float(r["max_err_m"]) * 1000.0, float(r["max_jump_m"]) * 1000.0,
 			("%.1f m" % float(r["naive_err_m"])) if float(r["naive_err_m"]) >= 0.1 else ("%.1f mm" % (float(r["naive_err_m"]) * 1000.0))]
-	var warp_note := " (this device reaches %s×)" % WfFlightModel._num(_eff_warp()) if model.lag_ticks > 0 and _eff_warp() < model.warp() * 0.9 else ""
 	if practice != null:
 		return practice.readings()
 	if voyage_helm != null:
-		return voyage_helm.readings(warp_note)
+		return voyage_helm.readings(warp_note())
 	var smp := model.sample()
 	var v: Array = smp["v"]
 	var sp := sqrt(float(v[0]) * float(v[0]) + float(v[1]) * float(v[1]) + float(v[2]) * float(v[2]))
 	var on := model.off_nominal()
 	var lines := [
 		"%s · T+%s" % [model.phase_name(), WfFlightModel.met_text(model.met)],
-		"Time warp %s×%s · %s" % [WfFlightModel._num(model.warp()), warp_note,
+		"Time warp %s×%s · %s" % [WfFlightModel._num(model.warp()), warp_note(),
 			"following the flight plan" if model.mode == "PLAN" else ("guidance steers to Mars" if model.mode == "GUIDE" else "engines off")],
 		"Throttle %d %% · course %+.0f° / %+.0f° · engine %s" % [roundi(model.throttle * 100.0), model.yaw_deg, model.pitch_deg,
 			"%d %%" % roundi(model.last_thrust * 100.0) if model.thrusting() else "off"],
@@ -378,17 +414,22 @@ func hud_text() -> String:
 		lines.append("Off the planned path by %s, %.1f m/s" % [WfSolarView.dist_text(on[0]) if on[0] >= 1e6 else "%.1f km" % (on[0] / 1000.0), on[1]])
 	return "\n".join(lines)
 
-var _eff := 0.0
-var _eff_met := -1.0
-func _eff_warp() -> float:
-	return _eff
-
-func _physics_process(dt: float) -> void:
-	if model == null:
+## The clock's own speed against the wall: the steps a slow picture drops never reach the flight, so it cannot count them itself.
+func _watch_the_clock() -> void:
+	var now_us := Time.get_ticks_usec()
+	var stands_still: bool = WfSession.flight_held or voyage_helm != null and voyage_helm.voyage.paused
+	if _watched_warp != model.warp() or stands_still:
+		_watched_warp = model.warp()
+		_reached_warp = INF
+	elif now_us - _watched_from_us < CLOCK_WATCHED_US:
 		return
-	if _eff_met >= 0.0:
-		_eff = lerpf(_eff, (model.met - _eff_met) / dt, 0.1)
-	_eff_met = model.met
+	else:
+		_reached_warp = (model.met - _watched_from_met) / ((now_us - _watched_from_us) / 1e6)
+	_watched_from_us = now_us
+	_watched_from_met = model.met
+
+func warp_note() -> String:
+	return " (this device reaches %s×)" % WfFlightModel._num(WfVoyage.one_digit(maxf(_reached_warp, 1.0))) if _reached_warp < model.warp() * WORTH_A_NOTE else ""
 
 func _unhandled_input(e: InputEvent) -> void:
 	if model == null or not model.ok:

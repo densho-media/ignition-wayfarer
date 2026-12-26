@@ -32,6 +32,8 @@ func _init(o) -> void:
 	alloc = WfAllocator.new("backpack", spec["allocation"], spec["nozzle_layout"])
 	com_shift = WfEvaPkg.v(spec["com_from_suit_com"])
 	model = _model()
+	for paint in WfSuitSurface.materials(model):
+		WfSuitSurface.share_kind(paint)
 	var box := BoxShape3D.new()
 	box.size = WfEvaPkg.v(spec["size_m"])
 	contact.shape = box

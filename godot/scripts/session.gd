@@ -46,9 +46,12 @@ var inspection := {}                    # WF-7 (#91): the inspection task's targ
 var flight: WfFlightModel = null
 var flight_held := false                # the helm looks ahead: the mission clock waits, the ship stays where it is
 
+var views: WfKeptViews = null           # #315: the walk, spacewalk and helm that stay loaded, and the one ship they share
+var seen: WfSeenLists = null
 var _ship: PackedScene
 var _manifest := {}
 var _labels := {}                       # export node (WF_...) -> [component ID, zone, assembly] from the manifest (places only)
+var _indexed: Node = null
 var _index: Array = []                  # [[Node3D, local centre]] the exported parts of the current perspective's ship instance
 var locate_ms := 0.0                    # the last place lookup's cost
 var _locator := Callable()              # the current perspective: returns the visitor's world position
@@ -60,8 +63,17 @@ var _since_publish := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	views = WfKeptViews.new(self)
+	seen = WfSeenLists.new()
+	add_child(seen)
+	if "--probe" in OS.get_cmdline_user_args():
+		add_child(WfTrialPage.new())
 	fly("training" if "--training" in OS.get_cmdline_user_args() else "voyage")
 	_restore()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and views != null:
+		views.let_all_go()
 
 func _physics_process(dt: float) -> void:
 	clock_s += dt
@@ -103,6 +115,7 @@ func flight_line() -> String:
 	return line + " · %s %s" % [flight.target_name(), WfFlightModel.dist_text(flight.target_distance_m())]
 
 func _process(dt: float) -> void:
+	_open_the_spacewalk_file_early(dt)
 	_since_publish += dt
 	if not _scan.is_empty():
 		_scan_on(dt)
@@ -112,6 +125,18 @@ func _process(dt: float) -> void:
 			_scan = _new_scan()
 		else:
 			publish()
+
+const LOOKED_FOR_EVERY_S := 0.25
+var _looked_s := 0.0
+
+## The page has the spacewalk's file in its cache while the visitor walks: the game takes it over before the hatch is pressed.
+func _open_the_spacewalk_file_early(dt: float) -> void:
+	_looked_s += dt
+	if _looked_s < LOOKED_FOR_EVERY_S:
+		return
+	_looked_s = 0.0
+	if perspective == "interior" and _leaving_for == "" and WfTrial.on("early-file") and WfPacks.kept_by_the_page("eva"):
+		WfPacks.fetch_optional("eva")
 
 func _scan_on(dt: float) -> void:
 	var p = _locator.call() if _locator.is_valid() else null
@@ -164,21 +189,25 @@ func enter(name: String, ship: Node, locator: Callable) -> void:
 	if perspective != "" and perspective != name and not place.is_empty():
 		arrived_from = place.duplicate()
 	perspective = name
+	WfInput.quality.view_changed()
 	_leaving_for = ""
 	if name != "helm":
 		_run_at_ship_time()
 	_locator = locator
-	_index.clear()
 	_scan = {}
-	if ship != null:
-		_collect(ship)
+	if ship == null or ship != _indexed:
+		_index.clear()
+		_indexed = ship
+		if ship != null:
+			_collect(ship)
 	if _switch_t0 >= 0:
 		switches.append({"from": _switch_from, "to": name, "clock_s": snappedf(clock_s, 0.01),
 			"ms": roundi((Time.get_ticks_usec() - _switch_t0) / 1000.0)})
 		switches = switches.slice(-20)
 		_switch_t0 = -1
 		WfInput.touch.arrive()
-	_locate()
+	if place.is_empty() or not WfTrial.on("kept-views"):
+		_locate()
 	if name == "helm":                      # WF-9: the helm is a station, not a part the visitor stands beside
 		place = {"node": "", "id": "the helm", "zone": "FLIGHT", "assembly": "helm", "distance_m": 0.0, "perspective": name,
 			"clock_s": snappedf(clock_s, 0.01)}
@@ -197,16 +226,22 @@ func switch(to: String) -> void:
 		_leaving_for = ""
 		_switch_t0 = -1
 		return
-	await WfWebPage.answer_painted(get_tree())
-	_locate()
+	if not views.parked.has(to):
+		await WfWebPage.answer_painted(get_tree())
+	if not WfTrial.on("kept-views"):
+		_locate()
 	keeping.emit()
 	_switch_from = perspective
 	_run_at_ship_time()
 	_locator = Callable()
-	_index.clear()
 	_scan = {}
 	WfWebPage.scene(to)
 	# deferred: a switch arrives inside the old scene's input handler, which still marks the event handled after this returns
+	if WfTrial.on("kept-views"):
+		views.change.call_deferred(_switch_from, to, SCENES[to])
+		return
+	_index.clear()
+	_indexed = null
 	get_tree().change_scene_to_file.call_deferred(SCENES[to])
 
 ## The page asked for the spacewalk while eva_hold() forbids it: the walk opens and says why.
@@ -331,7 +366,8 @@ func publish() -> void:
 	var rec := {"schema": SCHEMA, "clock_s": snappedf(clock_s, 0.01), "perspective": perspective, "place": place,
 		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1),
 		"worker_steps": (worker.get("done", {}) as Dictionary).keys(), "inspection": inspection, "flight": flight_record(),
-		"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "airlock": airlock, "on_shift": on_shift, "flight_waits": flight_waits}
+		"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "airlock": airlock, "on_shift": on_shift, "flight_waits": flight_waits,
+		"parts_on": WfTrial.chosen(), "kept_views": views.parked.keys(), "changes": views.log, "seen": seen.stats}
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
 		var keep := JSON.stringify({"schema": SCHEMA, "clock_s": rec["clock_s"], "place": place, "perspective": perspective, "switches": switches.size(), "worker": worker, "inspection": inspection,

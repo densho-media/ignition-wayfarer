@@ -10,6 +10,7 @@ extends RefCounted
 ## (45 O-07); the suit-up point and the task are PROTOTYPE, the finding is a visual check, never a load test.
 
 const STEPS := ["select", "suit", "exit", "handrail", "handoff", "observe", "return", "recover", "reenter"]
+const TAG := "InspectionTag"
 const LABELS := {"select": "select the inspection at the work station", "suit": "suit up at the EVA airlock", "exit": "go outside",
 	"handrail": "reach the handrail anchor", "handoff": "hand control to the drone", "observe": "observe the component with the drone", "return": "take control back",
 	"recover": "recover the drone onto the suit", "reenter": "re-enter at the airlock"}
@@ -205,9 +206,13 @@ static func on_exterior(ops) -> void:
 		return
 	ops.scenario.first_goal = ""
 	ops.tour.guide_on = true
-	if not ops.airlock.built():
+	if ops.start_kind != WfAirlockPassage.START:
 		_restore(ops)
+	var hung := ops.get_node_or_null(TAG) as Node
+	if hung != null:
+		hung.free()
 	var tag := Label3D.new()
+	tag.name = TAG
 	tag.text = "INSPECT\n" + str(t["label"])
 	tag.font_size = 40
 	tag.pixel_size = 0.004

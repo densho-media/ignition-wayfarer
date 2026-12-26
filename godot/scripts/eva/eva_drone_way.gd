@@ -128,19 +128,13 @@ func _free(a: Vector3, b: Vector3) -> bool:
 		return true
 	if not ops.ray(a, b).is_empty():
 		return false
+	if not BODY_SPHERES_M.any(func(radius): return _sweep_is_free(a, b, radius)):
+		return false
 	var samples := ceili(a.distance_to(b) / HAZARD_SAMPLE_M)
 	for i in range(1, samples + 1):
 		if ops.world.hazard_at(a.lerp(b, float(i) / samples), 0.0, false).get("inside", false):
 			return false
-	return BODY_SPHERES_M.any(func(radius): return _sweep_is_free(a, b, radius))
+	return true
 
 func _sweep_is_free(a: Vector3, b: Vector3, radius: float) -> bool:
-	var sphere := SphereShape3D.new()
-	sphere.radius = radius
-	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = sphere
-	query.transform = Transform3D(Basis.IDENTITY, a)
-	query.motion = b - a
-	query.collision_mask = WfEvaWorld.LAYER_WORLD
-	var space: PhysicsDirectSpaceState3D = ops.get_world_3d().direct_space_state
-	return space.cast_motion(query)[0] >= 1.0 and space.intersect_shape(query, 1).is_empty()
+	return WfFlightTube.is_free(ops.get_world_3d().direct_space_state, a, b, radius, WfEvaWorld.LAYER_WORLD)

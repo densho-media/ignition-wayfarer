@@ -117,8 +117,9 @@ func _watch_ignition(v: WfVoyage, id: String) -> void:
 		expect(off > float(scenario["guidance"]["plume_half_angle_deg"]) - 3.0, "%s: the exhaust stood %.0f deg from the Yard" % [id, off])
 
 func _watch_neighbours(v: WfVoyage, record: Dictionary) -> void:
-	for id in v._starts:
-		var from: PackedFloat64Array = v._starts[id]
+	var starts := v.bodies_at_step_start()
+	for id in starts:
+		var from: PackedFloat64Array = starts[id]
 		var to := v.tracks.state(id, v.t)
 		var a := PackedFloat64Array([v.prev_s[0] - from[0], v.prev_s[1] - from[1], v.prev_s[2] - from[2]])
 		var b := PackedFloat64Array([v.s[0] - to[0], v.s[1] - to[1], v.s[2] - to[2]])

@@ -1,0 +1,3 @@
+<!DOCTYPE html><html><head><title>Wayfarer phone test</title><meta name="viewport" content="width=device-width"></head><body style="margin:0"><iframe id="game" style="border:0;width:100vw;height:100vh" allow="fullscreen"></iframe>
+<script>const BUILDS = /*BUILDS*/null; document.getElementById('game').src = Object.values(BUILDS)[0] + '?arg=--&arg=--touch-probe#interior';
+setInterval(() => { try { const w = document.getElementById('game').contentWindow; console.error('STATE ' + JSON.stringify(w.wayfarerPlay) + ' ' + (w.wfProbe?.errors || []).slice(0,3) + ' search ' + w.location.search + ' ' + w.document.getElementById('detail')?.textContent); } catch (e) { console.error('STATE ' + e); } }, 4000);</script></body></html>

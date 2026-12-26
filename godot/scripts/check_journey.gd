@@ -85,6 +85,7 @@ func _by_way_of_the_helm(walk, place: Dictionary):
 	if helm == null:
 		return null
 	WfSession.walk = JSON.parse_string(JSON.stringify(place))
+	WfSession.views.let_go("interior")
 	WfSession.habitat = JSON.parse_string(JSON.stringify(WfSession.habitat))
 	WfInput.trigger("helm.inside")
 	walk = await _scene("excursion", helm)

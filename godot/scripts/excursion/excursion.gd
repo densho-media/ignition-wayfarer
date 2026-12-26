@@ -19,6 +19,7 @@ const LAYER := 1 << 9
 const OBSTACLE_LAYER := 1 << 10   # the ring decks' furniture and fittings: they stop the walking body and the camera, never the hands' lines
 const TIMELAPSE := 90.0          # PROTOTYPE display: simulated seconds of the ring ramp per real second (the 1800 s study ramp in 20 s)
 const SYNC_S := 4.0              # PROTOTYPE display: the drum's synchronization ramp (MEC-019 cycle OPEN)
+const FITTINGS_NEED := 2
 const CLOSURE_S := 1.5           # PROTOTYPE display: a hatch, gate or door from closed to open
 const USE_REACH_S := 2.6         # PROTOTYPE: a hatch on the line is worked from its panel at the nearest rail stop, this far along the line
 const BRANCH_REACH_S := 2.0       # the ring B branch is taken from this far along the trunk (the hands carry the body to it)
@@ -59,6 +60,7 @@ var stages: Dictionary
 var ship: Node3D
 var frames := {}                  # pivot id -> {node, rest, axis, angle, rate}
 var closures := {}                # manifest closure name -> {node, binding, axis, base, value, target}
+var corridor_fittings: WfCorridorFittings = null
 var ring_ids := ["", ""]          # rotor id of ring A, ring B
 var drum_ids := ["", ""]
 var check: WfExcursionCheck = null
@@ -106,6 +108,7 @@ var walk_zone := ""
 var yaw := 0.0
 var pitch := 0.0
 var view_out := false
+var arrival := WfViewCarry.new()
 var map_hidden_by_page := false   # a training page on a phone set the ring map aside (_page_hud)
 var prompt := ""
 var refusal := ""
@@ -294,10 +297,8 @@ func _ready() -> void:
 	if not stages.has("boarding") or not stages.has("circuit") or not stages.has("access_b"):
 		push_error("EXC-001: the rig carries no excursion stages (contract 43); run runtime-export")
 		return
-	ship = WfSession.ship_scene().instantiate()      # WF-5: the session's one ship scene (loaded once, reused by every perspective)
-	add_child(ship)
-	WfProductionLayer.apply(ship, manifest)
-	WfFractalShield.apply(ship, manifest.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
+	ship = WfSession.views.ship_for(self, WfSession.ship_scene())
+	WfSession.views.dress(ship, manifest)
 	var by_name := {}
 	_collect(ship, by_name)
 	WfInteriorLook.apply(by_name, manifest)
@@ -398,7 +399,7 @@ func _ready() -> void:
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
 	WfWebPage.scene("interior", "shift" if WfSession.on_shift else "")
 	WfSession.keeping.connect(_keep_in_session)
-	WfSession.enter("interior", ship, func(): return actor.global_position if is_instance_valid(actor) else null)
+	WfSession.enter("interior", ship, _place_of_the_body)
 	if start_mode == "EVA_AIRLOCK":
 		say(WfInspection.back_inside_line())
 	elif WfSession.held_inside != "":
@@ -490,10 +491,13 @@ func _mechanisms(by_name: Dictionary) -> void:
 	for group in ["rotors", "drums"]:
 		for id in mech[group]:
 			var b: Dictionary = mech[group][id]
-			var pivot := Node3D.new()
-			pivot.name = id
-			pivot.position = Vector3(b["pivot_runtime_m"][0], b["pivot_runtime_m"][1], b["pivot_runtime_m"][2])
-			ship.add_child(pivot)
+			var pivot := ship.get_node_or_null(NodePath(str(id).validate_node_name())) as Node3D
+			if pivot == null:
+				pivot = Node3D.new()
+				pivot.name = id
+				pivot.position = Vector3(b["pivot_runtime_m"][0], b["pivot_runtime_m"][1], b["pivot_runtime_m"][2])
+				ship.add_child(pivot)
+			pivot.basis = Basis.IDENTITY
 			var axis := Vector3(b["axis_runtime"][0], b["axis_runtime"][1], b["axis_runtime"][2]).normalized()
 			frames[id] = {"node": pivot, "rest": pivot.position, "axis": axis, "angle": 0.0, "rate": float(b.get("rad_per_s", 0.0))}
 	frames["STATIONARY"] = {"node": ship, "rest": Vector3.ZERO, "axis": Vector3.RIGHT, "angle": 0.0, "rate": 0.0}
@@ -511,6 +515,7 @@ func _mechanisms(by_name: Dictionary) -> void:
 			by_name[record["node"]].reparent(frames[record["frame"]]["node"], true)
 		if record.has("closure"):
 			members[record["closure"]] = members.get(record["closure"], []) + [record["node"]]
+	_corridor_fittings(frames[ring_ids[0]])
 	for name in mech["closures"]:
 		var b: Dictionary = mech["closures"][name]
 		var f: Dictionary = frames[b["frame"]]
@@ -703,6 +708,10 @@ func _apply_mechanisms() -> void:
 			d["node"].position = d["rest"] + Vector3(-d["travel"] * d["value"], 0, 0)
 
 # ---- colliders ------------------------------------------------------------------------------------------------------------------------------
+
+func _corridor_fittings(ring: Dictionary) -> void:
+	if WfTrial.on("dense-corridor"):
+		corridor_fittings = WfCorridorFittings.build(ring["node"], ring["rest"], FITTINGS_NEED)
 
 func _build_world() -> void:
 	var open := ["Crew_Connector_Dock_Primary"]
@@ -991,6 +1000,59 @@ func _start_where_left() -> void:
 	else:
 		_trunk_at("BOARD", float(place["s"]))
 
+func _place_of_the_body():
+	return actor.global_position if is_instance_valid(actor) and actor.is_inside_tree() else null
+
+var _resting := {}
+var _velocity_kept := Vector3.ZERO
+
+func park() -> void:
+	view_root.reparent(self, false)
+	for part in WfSession.views.hung_on_the_ship():
+		_resting[part] = [part.visible, part.process_mode]
+		part.visible = false
+		part.process_mode = Node.PROCESS_MODE_DISABLED
+	_velocity_kept = actor.ladder_v if move == "LINE" else actor.linear_velocity
+
+func resume() -> void:
+	for part in _resting:
+		if is_instance_valid(part):
+			part.visible = _resting[part][0]
+			part.process_mode = _resting[part][1]
+	_resting.clear()
+	if ctl.spin_frac > 0.0:
+		for k in 2:
+			frames[ring_ids[k]]["angle"] = fposmod(float(frames[ring_ids[k]]["rate"]) * WfSession.clock_s, TAU)
+	_apply_mechanisms()
+	PhysicsServer3D.body_set_state(actor.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, actor.global_transform)
+	actor.linear_velocity = _velocity_kept
+	_last_pos = Vector3.ZERO
+	camera.make_current()
+	WfInput.context = "excursion"
+	WfInput.touch_provider = touch_state
+	var through_the_airlock: bool = WfSession.walk.get("on", "") == WfAirlockVisit.LINE_ID and airlock_visit != null
+	if through_the_airlock:
+		airlock_visit.suiting = false
+		arrival.take_over()
+		if airlock_visit.on_the_way():
+			airlock_visit.arrive()
+		else:
+			_trunk_at(WfAirlockVisit.LINE_ID, lines[WfAirlockVisit.LINE_ID].length())
+	var inspecting := WfInspection.wants_airlock()
+	if inspecting:
+		start_mode = "EVA_AIRLOCK"
+		if not through_the_airlock:
+			_trunk_start("EVA_AIRLOCK")
+		WfInspection.on_interior()
+		if WfInspection.complete() and tour == null:
+			_start_exploring()
+			WfSession.on_shift = false
+	WfWebPage.scene("interior", "shift" if WfSession.on_shift else "")
+	WfSession.enter("interior", ship, _place_of_the_body)
+	say(WfInspection.back_inside_line() if inspecting else WfSession.arrival_line())
+	WfInput.begin("interior")
+	print("WF_EXCURSION ready")
+
 func _keep_in_session() -> void:
 	if actor == null or not actor.is_inside_tree() or _training():
 		return
@@ -1002,6 +1064,7 @@ func _keep_in_session() -> void:
 ## or at the work station (the inspection check). The rings' phase follows the session clock, as on the ring start.
 func _trunk_start(kind: String) -> void:
 	if kind == "EVA_AIRLOCK" and airlock_visit != null and WfSession.walk.get("on", "") == WfAirlockVisit.LINE_ID:
+		arrival.take_over()
 		_trunk_at(WfAirlockVisit.LINE_ID, lines[WfAirlockVisit.LINE_ID].length())
 		return
 	var x := airlock_x - WfInspection.AIRLOCK_REACH_X_M + 0.5
@@ -2286,6 +2349,7 @@ func _process(dt: float) -> void:
 		camera.fov = way_view["fov_deg"]
 	elif rc.has("fov_deg") and not _upright():
 		camera.fov = rc["fov_deg"]
+	arrival.ease(camera, dt)
 	_give_way_to_the_camera()
 	_show_gravity_dial()
 	refusal_t = maxf(refusal_t - dt, 0.0)

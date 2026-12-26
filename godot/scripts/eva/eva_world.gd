@@ -174,7 +174,7 @@ func build(p: Dictionary) -> void:
 	_legs(rb, rcs.transform, box.size, col["samples"])
 	add_child(rb)
 	holds.append({"id": "STATION_RACK", "p": rack + rail_up * 0.05, "kind": "station", "label": "EVA equipment station"})
-	hazards = pkg["hazards"]
+	hazards = _ready_hazards(pkg["hazards"])
 	if pkg.has("mag_boots"):
 		_walkway(pkg["mag_boots"])
 
@@ -347,28 +347,36 @@ func open_the_hatch_way(from_x: float) -> void:
 func _hz_dist(h: Dictionary, p: Vector3, operational: bool) -> float:
 	match h["kind"]:
 		"box":
-			var c := WfEvaPkg.v(h["centre"])
-			var q := p - c
-			var sz: Array = h["size"]
-			var ex := absf(q.dot(WfEvaPkg.v(h["axis"]))) - float(sz[0]) * 0.5
-			var ey := absf(q.dot(WfEvaPkg.v(h["side"]))) - float(sz[1]) * 0.5
-			var ez := absf(q.dot(WfEvaPkg.v(h["up"]))) - float(sz[2]) * 0.5
-			return maxf(ex, maxf(ey, ez))
+			var from_centre: Vector3 = p - h["centre"]
+			var in_box: Vector3 = (h["to_box"] * from_centre).abs()
+			var half: PackedFloat64Array = h["half"]
+			return maxf(in_box.x - half[0], maxf(in_box.y - half[1], in_box.z - half[2]))
 		"annulus":
 			var r := radius_of(p)
-			return maxf(maxf(float(h["x0"]) - p.x, p.x - float(h["x1"])), maxf(float(h["r_in"]) - r, r - float(h["r_out"])))
+			return maxf(maxf(h["x0"] - p.x, p.x - h["x1"]), maxf(h["r_in"] - r, r - h["r_out"]))
 		"sphere":
-			return p.distance_to(WfEvaPkg.v(h["centre"])) - float(h["r"])
+			return p.distance_to(h["centre"]) - h["r"]
 		"cylinder_x":
-			return maxf(maxf(float(h["x0"]) - p.x, p.x - float(h["x1"])), radius_of(p) - float(h["r"]))
+			return maxf(maxf(h["x0"] - p.x, p.x - h["x1"]), radius_of(p) - h["r"])
 		"ahead_of_face":
 			if not operational:
 				return INF            # training simulation: the ram face is open to practice
 			var r2 := radius_of(p)
 			return maxf(face_x(r2) - p.x, r2 - shield_r - 2.0)
 		"behind_x":
-			return p.x - float(h["x"])
+			return p.x - h["x"]
 	return INF
+
+## The package's hazards with their vectors ready, so a distance needs no parsing.
+static func _ready_hazards(listed: Array) -> Array:
+	return listed.map(func(h: Dictionary) -> Dictionary:
+		var ready := h.duplicate()
+		if h.has("centre"):
+			ready["centre"] = WfEvaPkg.v(h["centre"])
+		if h["kind"] == "box":
+			ready["to_box"] = Basis(WfEvaPkg.v(h["axis"]), WfEvaPkg.v(h["side"]), WfEvaPkg.v(h["up"])).transposed()
+			ready["half"] = PackedFloat64Array(h["size"].map(func(across): return float(across) * 0.5))
+		return ready)
 
 ## The nearest hold within `reach` of p, or {}.
 func hold_by_id(id: String) -> Dictionary:
