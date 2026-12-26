@@ -1268,6 +1268,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		_: return
 	get_viewport().set_input_as_handled()
 
+## The ring map steps aside for a page on a phone (_page_hud); the ship map opens over it.
+func _map_can_show() -> bool:
+	return ship_map != null or not (WfInput.compact() and _page() != null)
+
 func _toggle_ship_map() -> void:
 	_texts_read_again()
 	if ship_map.visible:
@@ -3025,7 +3029,14 @@ func _page_hud() -> void:
 		map_hidden_by_page = false
 
 func key(id: String) -> String:
-	return "[" + WfInput.label(id) + "]"
+	return "[" + (_jump_button_name() if id == "exc.jump" and WfInput.uses_touch_labels() else WfInput.label(id)) + "]"
+
+func _jump_button_name() -> String:
+	if can_skip_climb():
+		return "Tap"
+	if float_push_label() != "":
+		return float_push_label()
+	return "Jump" if move == "WALK" else "Push off"
 
 func where() -> String:
 	if move == "FLOAT":
@@ -3277,6 +3288,7 @@ func use_label() -> String:
 func touch_state() -> Dictionary:
 	var now := _touch_controls()
 	now["training"] = _training()
+	now["keep_clear"] = [set_view.open_button] if set_view != null else []
 	return now if actor != null else {}
 
 func _touch_controls() -> Dictionary:
@@ -3312,7 +3324,9 @@ func _touch_controls() -> Dictionary:
 		acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
 	if mentor == null or mentor.ops_label() == "":
 		acts.append(["exc.view", "View", "nav"])
-	var util := [["exc.map", "Map"], ["exc.eva", "Outside"], ["exc.helm", "Helm"]]
+	var util := [["exc.eva", "Outside"], ["exc.helm", "Helm"]]
+	if _map_can_show():
+		util.push_front(["exc.map", "Map"])
 	if tour != null and not (mentor != null and mentor.has_the_word()):
 		acts.append(["exc.next", "Next", "nav"])
 	return {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts, "utility": util,
@@ -3337,17 +3351,18 @@ func _prompt_text() -> String:
 func _action_lines() -> Array:
 	var out: Array = []
 	var use_now := use_label().trim_prefix("Use · ")
+	var the_button_says_it := WfInput.uses_touch_labels()
 	if move == "LINE":
 		var said_on_the_card := mentor != null and mentor.card.visible and use_now == mentor.use_label()
 		if use_now != "" and use_now != "cycle drum" and not said_on_the_card:          # the step names what the drum does next
 			out.append("%s %s" % [key("exc.use"), use_now])
-		if float_push_label() != "" and worker != null:
+		if float_push_label() != "" and worker != null and not the_button_says_it:
 			out.append("%s let go" % key("exc.jump"))
 		return out
 	if move == "FLOAT":
 		if use_now != "":
 			out.append("%s %s" % [key("exc.use"), use_now])
-		if float_push_label() != "":
+		if float_push_label() != "" and not the_button_says_it:
 			out.append("%s push off" % key("exc.jump"))
 		return out
 	var target := _walk_target()

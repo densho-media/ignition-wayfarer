@@ -580,7 +580,8 @@ ended, `side_line()` names the trunk's side line the shift leads into next (airl
 voyage reaches a phase of `WfVoyage.UNDER_WAY`. The page's own record (`trainee-state.js`: `SHIFT`, the asides, `yard` = fixture and scan) stays
 the page's to write; the game only reads `yard`. A new visit after an ended shift begins afresh. Checks: `-- --check-first-shift --shift`
 with `--yard-scan=25:repair` (guided, by the visitor's own inputs, with a reload) or `--straight-through` (every lesson skipped)
-(`check_first_shift.gd`, WF_GODOT_FIRST_SHIFT), `tests/trainee_state_check.mjs` and `tests/verify_trainee_route_browser.cjs` for the pages.
+(`check_first_shift.gd`, WF_GODOT_FIRST_SHIFT), `tests/trainee_state_check.mjs` and `tests/verify_trainee_route_browser.cjs` for the pages. The whole
+shift by touch in one visit, from the Moon to free flight: `lab/studies/first-shift-acceptance` (#254).
 
 **Short assignments (#252).** `WfAssignments` (`scripts/assignments.gd`) lists them and holds their state in the session's `assignments`: the one
 under way, what it brought about, how often each was done, and `free`, the visitor's own visit as `WfSession.visit()` returns it. Beginning,

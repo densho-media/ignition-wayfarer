@@ -217,9 +217,9 @@ function habitatWords(seen) {
   const start = 'Walk both rings and see where the crew lives and works.';
   return seen.length ? `You have seen ${seen.length} of ${HABITAT_STOPS.length} places in the rings. The tour goes on from there.` : `${start} The habitat tour below shows the way.`;
 }
-const flightWords = flown => (flown
-  ? 'First shift complete: the ship you inspected flies free. It is yours now, set any course. Two trips beside the shift are open too.'
-  : 'Take the ship you inspected out of Luna Yard. You choose where it goes; tugs pull it clear.');
+const flightWords = (flown, inspected, ship = inspected ? 'the ship you inspected' : 'the ship') => (flown
+  ? `First shift complete: ${ship} flies free. It is yours now, set any course. Two trips beside the shift are open too.`
+  : `Take ${ship} out of Luna Yard. You choose where it goes; tugs pull it clear.`);
 const experimentList = siteRoot => `<ul class="route-try">${SUGGESTED.map(slug =>
   `<li>${link(`${siteRoot}engineering/${slug}/`, EXPERIMENTS[slug][0], '')}<span>${EXPERIMENTS[slug][1]}.</span></li>`).join('')}</ul>`;
 const ASIDES = CHECKPOINTS.filter(c => c.aside).map(c => c.id);
@@ -248,7 +248,7 @@ export function showRouteOnStartPage({ root, engineerRoot, page, siteRoot = '../
     putForward(isHere ? there.start : '');
     engineerRoot.hidden = !isHere;
     const words = { inspection: inspectionWords(stepsDone, stops[at], trainee.state.yard), habitats: habitatWords(habitatPlacesSeen(session)),
-      experiments: 'Three to try. Each one leads back to your shift.', flight: flightWords(outcomes.flight === 'done') }[at] ?? '';
+      experiments: 'Three to try. Each one leads back to your shift.', flight: flightWords(outcomes.flight === 'done', outcomes[FIRST_ABOARD] === 'done') }[at] ?? '';
     const more = { inspection: inspectionList(stepsDone), experiments: experimentList(siteRoot), flight: outcomes.flight === 'done' ? actions(...ASIDES.map(id => button(id, NAMES[id]))) : '' }[at] ?? '';
     const beside = isAside(at) || outcomes.flight === 'done' ? '' : asides();
     return `${place(at)}<p>${words}</p>${more}${unsaved(trainee)}${actions(

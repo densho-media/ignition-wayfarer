@@ -228,7 +228,12 @@ static func on_exterior(ops) -> void:
 	tag.position = WfEvaPkg.v(t["p"]) + ops.world.rail_up * 0.45
 	tag.visibility_range_begin = WORDS_COVER_IT_WITHIN_M
 	ops.add_child(tag)
+	_count_control_back(ops)
 	ops.say("INSPECTION: %s. Next: %s." % [known_as(t), LABELS[next_step()]])
+
+static func _count_control_back(ops) -> void:
+	if next_step() == "return" and ops.active == "suit":
+		mark("return")
 
 ## Where suit and drone are and how much gas they have left, kept so that going inside or a reload does not dock the drone or refill it.
 static func _remember(ops) -> void:
@@ -264,8 +269,7 @@ static func step_exterior(ops) -> void:
 			if ops.active == "drone" and not ops.docked:
 				mark("handoff", {"drone_gas_kg_at_release": snappedf(ops.drone_gas.usable(), 0.0001)})
 		"return":
-			if ops.active == "suit":
-				mark("return")
+			_count_control_back(ops)
 		"recover":
 			if ops.docked and ops.docked_by_flight:
 				var g0 := float(state().get("drone_gas_kg_at_release", ops.drone_gas.usable()))

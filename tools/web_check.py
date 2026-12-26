@@ -425,6 +425,11 @@ class Traffic:
         return None
 
 
+def chrome_changed_its_verifier(requests):
+    """Chrome swaps its certificate verifier soon after it starts and then loads the page a second time, which counts every byte twice."""
+    return any(failure == 'net::ERR_CERT_VERIFIER_CHANGED' for *_, failure in requests)
+
+
 # The walk check in the Web build takes about 1,470 s in headless Chromium with drawing off (docs/MODEL.md EXC-001), so the
 # equivalence part waits longer than the other play sessions.
 EQUIVALENCE_SECONDS = 2700
@@ -703,11 +708,12 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
                          exit_messages=exit_errors[:5], seconds=round(time.monotonic() - t0, 1))
             if exit_errors and os.environ.get('GITHUB_ACTIONS'):
                 print(f'::warning title=web check::EVA Operations engine exit messages after PASS: {json.dumps(exit_errors[:5])}', flush=True)
-        for name, flag, prefix, record, limit_s in (leg for leg in NATIVE_PAIRED_LEGS if leg[0] in legs):
+        for name, flags, prefix, record, limit_s in (leg for leg in NATIVE_PAIRED_LEGS if leg[0] in legs):
             nat = native.get(record) or {}
+            forget_the_ship_session(page, url)
             mark = traffic.mark()
             t0 = time.monotonic()
-            query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', flag))
+            query = '&'.join(f'arg={a}' for a in ('--disable-render-loop', '--fixed-fps', '60', '--', *flags))
             page.send('Page.navigate', {'url': url + play_release['page'] + '?' + query})
             line = traffic.wait_console(prefix, mark, limit_s)
             time.sleep(TEARDOWN_SECONDS if line else 0)
@@ -732,10 +738,17 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
 
 
 # WF-6 and WF-7 (#90, #91; #94 F4): checks the native build runs on the same package, repeated in the browser with frames on demand.
-NATIVE_PAIRED_LEGS = (('worker route', '--check-worker', 'WF_GODOT_WORKER ', 'worker', 1200),
-                      ('suit and drone inspection', '--check-inspection', 'WF_GODOT_INSPECTION ', 'inspection', 1500))
+def forget_the_ship_session(page, url):
+    page.send('Page.navigate', {'url': url + 'release.json'})
+    page.wait("location.pathname.endsWith('/release.json') && document.readyState === 'complete'", 60)
+    page.js('sessionStorage.clear()')
+
+
+NATIVE_PAIRED_LEGS = (('worker route', ('--check-worker',), 'WF_GODOT_WORKER ', 'worker', 1200),
+                      ('suit and drone inspection', ('--check-inspection',), 'WF_GODOT_INSPECTION ', 'inspection', 1500),
+                      ('first shift', ('--check-first-shift', '--shift'), 'WF_GODOT_FIRST_SHIFT ', 'first_shift', 1500))
 EQUIVALENCE_LEGS = ('walk', 'eva', *(leg[0] for leg in NATIVE_PAIRED_LEGS))
-# CI runs the equivalence legs on two runners of about equal length: the walk with the worker route and the inspection, and EVA Operations.
+# CI runs the equivalence legs on two runners of about equal length: the walk with the worker route, the inspection and the first shift, and EVA Operations.
 EQUIVALENCE_SHARDS = {'equivalence-walk': ('walk', *(leg[0] for leg in NATIVE_PAIRED_LEGS)), 'equivalence-eva': ('eva',)}
 
 
@@ -1379,13 +1392,18 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     return now
 
         # A: the start page loads alone: no model, engine or library request, no canvas, within its byte budget.
-        mark = traffic.mark()
-        t0 = time.monotonic()
-        page.send('Page.navigate', {'url': url})
-        page.wait("document.readyState === 'complete' && (document.documentElement.dataset.release || '').startsWith('2')", 30)
-        start_s = round(time.monotonic() - t0, 2)
-        time.sleep(1)
-        reqs, lines = traffic.since(mark)
+        def load_start_page():
+            mark = traffic.mark()
+            t0 = time.monotonic()
+            page.send('Page.navigate', {'url': url})
+            page.wait("document.readyState === 'complete' && (document.documentElement.dataset.release || '').startsWith('2')", 30)
+            ready_s = round(time.monotonic() - t0, 2)
+            time.sleep(1)
+            return ready_s, traffic.since(mark)[0]
+
+        start_s, reqs = load_start_page()
+        if chrome_changed_its_verifier(reqs):
+            start_s, reqs = load_start_page()
         heavy = [u for u, *_ in reqs if any(h in u for h in HEAVY)]
         names = sorted({u[len(url):] or 'index.html' for u, *_ in reqs if not u.startswith(('data:', 'blob:'))})     # inline images are no request
         pictures = [n for n in names if re.fullmatch(r'thumbs/[a-z0-9-]+\.webp|ride/ride\.webp', n)]
