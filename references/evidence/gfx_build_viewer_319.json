@@ -1,0 +1,159 @@
+{
+ "issue": 319,
+ "program": 260,
+ "base": "bbc891b",
+ "evidence_class": "SW (cloud software rendering; no phone or graphics chip)",
+ "what": "Ship 3D: soft Brow letters whose gaps pick the plate behind. Build: the same letters, the fitted depth range of Ship 3D (#347) on whole-ship steps, a cut instead of a flight when leaving Luna Yard, no frame callbacks while a step rests.",
+ "build_step_frame_ms": {
+  "setup": "SwiftShader, 844x390 at pixel ratio 1, page framing, slow turn, ghosts on, 3 alternating rounds, median [lowest, highest], draw until the pixels are read",
+  "spine": {
+   "control": [
+    373.0,
+    367.3,
+    381.6
+   ],
+   "new": [
+    336.6,
+    334.0,
+    339.9
+   ],
+   "fitted_near_far_m": [
+    473,
+    787
+   ]
+  },
+  "nozzles": {
+   "control": [
+    448.7,
+    443.3,
+    452.4
+   ],
+   "new": [
+    360.2,
+    352.2,
+    361.2
+   ],
+   "fitted_near_far_m": [
+    263,
+    675
+   ]
+  },
+  "radiator_zones": {
+   "control": [
+    651.5,
+    628.8,
+    698.8
+   ],
+   "new": [
+    431.6,
+    423.5,
+    512.9
+   ],
+   "fitted_near_far_m": [
+    122,
+    420
+   ]
+  },
+  "ring_sectors": {
+   "control": [
+    634.0,
+    633.2,
+    650.3
+   ],
+   "new": [
+    407.4,
+    396.8,
+    429.5
+   ],
+   "fitted_near_far_m": [
+    127,
+    411
+   ]
+  },
+  "tank_farm": {
+   "control": [
+    421.5,
+    369.1,
+    438.2
+   ],
+   "new": [
+    305.6,
+    302.7,
+    341.5
+   ],
+   "fitted_near_far_m": [
+    487,
+    802
+   ]
+  },
+  "shield": {
+   "control": [
+    654.2,
+    614.4,
+    662.9
+   ],
+   "new": [
+    356.0,
+    351.2,
+    361.7
+   ],
+   "fitted_near_far_m": [
+    208,
+    601
+   ]
+  },
+  "commission": {
+   "control": [
+    362.7,
+    318.5,
+    372.1
+   ],
+   "new": [
+    260.4,
+    250.5,
+    267.7
+   ],
+   "fitted_near_far_m": [
+    564,
+    883
+   ]
+  }
+ },
+ "leave_luna_yard_ms": {
+  "setup": "SwiftShader, 844x390 at pixel ratio 2, 3 alternating rounds, press until the last frame of the ship is drawn, median [lowest, highest]",
+  "airlock": {
+   "control": [
+    4931,
+    4929,
+    5034
+   ],
+   "new": [
+    1132,
+    1047,
+    1200
+   ]
+  },
+  "installation": {
+   "control": [
+    3887,
+    3406,
+    4107
+   ],
+   "new": [
+    1173,
+    1162,
+    1347
+   ]
+  }
+ },
+ "idle_build_step": {
+  "animation_callbacks_per_s": {
+   "control": 60,
+   "new": 0
+  },
+  "frames_drawn_in_3_s": {
+   "control": 0,
+   "new": 0
+  }
+ }
+}

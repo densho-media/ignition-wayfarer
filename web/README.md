@@ -62,6 +62,8 @@ additive M5 look but a stencil count lets a pixel add at most two hologram layer
 of one only tints it by the ghost strength. The shaders carry the logarithmic depth chunks of the renderer, so they test depth
 against the solid meshes. Engine wire edges are made only for meshes drawn in the engine hologram, once per geometry; the
 selection is marked by its feature edges, not by replacing its material (except the plain WEB-001 highlight in Standard).
+The Brow's painted letters (`cards.js`, on the Build page too) keep a soft edge at every distance, and a click between two strokes
+picks the plate behind. A selected letter turns blue without an outline; ghosts and holograms leave the letters out.
 
 Cost, measured 2026-10-24 on SwiftShader software WebGL at 1280 × 800, three-quarter view, median of 30 frames (software timing
 only; real-GPU numbers are still to be taken): Standard 2,397 → 2,337 ms (WEB-003 → WEB-004), Subsystems 937 → 930 ms, Engine holo
