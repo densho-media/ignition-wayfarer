@@ -375,6 +375,7 @@ func _bodies() -> void:
 	suit_rig.name = "SuitRig"
 	suit_model_ok = suit_rig.setup("res://generated/characters/eva_%s.glb" % SUIT_VARIANT, meta.get("variants", {}).get(SUIT_VARIANT, {}))
 	if suit_model_ok:
+		WfSuitSurface.prepare(suit_rig)
 		sv.add_child(suit_rig)
 		suit_rig.play("eva_mag_stand" if suit_rig.has("eva_mag_stand") else "eva_float", 1.0, 0.0)
 	else:

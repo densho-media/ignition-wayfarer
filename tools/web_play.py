@@ -42,6 +42,7 @@ import zipfile
 import godot_pck
 import pipeline
 import play_characters
+import suit_surface
 
 GODOT = {'version': '4.7.2', 'tag': '4.7.2-stable', 'version_line': '4.7.2.stable.official.ed1daf0bf',
          'release': 'https://github.com/godotengine/godot/releases/download/4.7.2-stable/',
@@ -592,6 +593,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
         for p in sorted(src.iterdir()):
             if p.is_file() and p.suffix in ('.glb', '.json', '.png', '.jpg') and p.name not in play_characters.WEB_PAGE_FILES:
                 shutil.copy2(p, generated / 'characters' / p.name)
+        suit_surface.stage_import_settings(generated / 'characters')
     else:
         reduced.append('characters not packaged: the experiences show CHARACTER MISSING (python3 tools/workflow.py play-characters)')
     if f'run/main_scene="{SCENE}"' not in (project / 'project.godot').read_text():
