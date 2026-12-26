@@ -1,0 +1,186 @@
+class_name WfAssignments
+extends RefCounted
+## Short assignments aboard and outside (#252), taken in any order and as often as the visitor likes. Each runs on a practice ship of its own
+## that starts the same way every time: the visitor's own visit is set aside whole and given back whole. Nothing is locked and an assignment
+## counts for nothing but its own tick. SIMULATION_ONLY.
+
+const ARGUMENT := "--assignment="
+const IN_THE_ADDRESS := "-assignment-"
+const PANEL := "ui.assignments"
+const LEADS_AWAY := ["exc.eva", "exc.helm", "evaops.exit", "evaops.helm", "evaops.scenario", "evaops.backpack", "helm.outside", "helm.inside", "helm.practice"]
+const STARTS_AGAIN := ["exc.reset", "evaops.reset", "helm.reset"]
+const RESULT_READ_FOR_S := 4.0
+
+const LIST := [
+	{"id": "ball", "perspective": "interior", "lesson": "weight", "title": "Drop a ball", "asks": "Where does it land when the floor turns?",
+		"why": "The ball keeps the speed the ring gave it and flies straight on. The floor is farther out and moves faster, so its mark runs ahead of the ball.",
+		"certainty": "Physics. The ring's size and speed are this ship's design.", "science": ["engineering/human-g/", "Human limits"]},
+	{"id": "air", "perspective": "interior", "lesson": "life", "title": "Stop the air unit", "asks": "How long does the garden ring stay fit to live in?",
+		"why": "A ring full of air takes our breath for hours before it matters. Heat has no way out but the cooling, so it is felt within minutes.",
+		"certainty": "Model: the ring's air as one well mixed room, on a training copy with this ship's design values. Open: how large the surfaces that give the heat off must be."},
+	{"id": "fixture", "perspective": "exterior", "title": "Check a fixture", "asks": "Is a mount of the Bow Shield sound? The drone looks behind it.",
+		"why": "The Bow Shield meets the dust first, and its fixtures carry the panels. A drone gets behind them while you keep hold of the rail.",
+		"certainty": "A look, not a load test. The fixtures are this ship's design; the way the work is done is made up for practice.", "science": ["engineering/dust/", "Dust impacts"]},
+	{"id": "drone", "perspective": "exterior", "title": "Bring the drone back", "asks": "It drifts away. What does it cost to stop it and bring it home?",
+		"why": "Nothing slows the drone but its own gas. Every bit of speed is paid for twice, once to start and once to stop, so a slow way home is a cheap one.",
+		"certainty": "Physics: cold gas and momentum. The drone's tank and thrusters are this ship's design.", "science": ["engineering/mission/", "The 0.016 c leg"]},
+	{"id": "cooling", "perspective": "helm", "title": "Find the cold blade", "asks": "One of three blades stops cooling. Fly on slower, or go and look?",
+		"why": "The drive's heat can only leave as light from the blades. With one blade less the engine has to run slower, or the lithium gets too hot.",
+		"certainty": "Simple model, made-up fault. Design target: how little of the drive's heat reaches the ship. Research has not shown this yet.",
+		"science": ["engineering/fusion/", "Energy budget"]},
+]
+
+static func of(id: String) -> Dictionary:
+	for job in LIST:
+		if job["id"] == id:
+			return job
+	return {}
+
+static func offered() -> Array:
+	return LIST.filter(func(job): return _can_be_done(job))
+
+static func _can_be_done(job: Dictionary) -> bool:
+	match job["perspective"]:
+		"interior": return WfHabitatMentor.available()
+		"helm": return WfSession.flight is WfVoyage and WfSession.flight.ok
+	return true
+
+static func under_way() -> String:
+	return str(WfSession.assignments.get("under_way", ""))
+
+static func running(id: String) -> bool:
+	return under_way() == id
+
+static func finished() -> bool:
+	return under_way() != "" and WfSession.assignments.has("seen")
+
+static func lesson() -> String:
+	return of(under_way()).get("lesson", "")
+
+static func times_done(id: String) -> int:
+	return int((WfSession.assignments.get("done", {}) as Dictionary).get(id, 0))
+
+# Beginning, starting again, ending ----------------------------------------------------------------------------------------------------------
+
+static func begin(id: String) -> void:
+	WfSession.leave_for(of(id)["perspective"], _set_up.bind(id))
+
+static func begin_again() -> void:
+	begin(under_way())
+
+static func end() -> void:
+	WfSession.leave_for(WfSession.assignments["free"]["perspective"], _give_back)
+
+static func _set_up(id: String) -> void:
+	var all := WfSession.assignments
+	if not all.has("free"):
+		all["free"] = WfSession.visit()
+		if all["free"]["perspective"] == "":
+			all["free"]["perspective"] = of(id)["perspective"]
+	all["under_way"] = id
+	all.erase("seen")
+	WfSession.take_up_visit(_practice_visit(id))
+
+static func _give_back() -> void:
+	var all := WfSession.assignments
+	WfSession.take_up_visit(all["free"])
+	WfSession.assignments = {"done": all.get("done", {})}
+
+static func _practice_visit(id: String) -> Dictionary:
+	match id:
+		"air": return {"walk": _beside_the_levers()}
+		"fixture": return {"inspection": {"steps": {"select": 0.0, "suit": 0.0}, "egress": true}}
+		"cooling": return {"practice": {"runs": times_done(id)}}
+	return {}
+
+const BESIDE_THE_ENGINEER_M := 1.6
+
+static func _beside_the_levers() -> Dictionary:
+	var places: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(WfHabitatMentor.PLACES))
+	var engineer: Vector3 = WfDeckPerson.stand_in(places, "life")["at"]
+	var at := engineer.rotated(Vector3.RIGHT, BESIDE_THE_ENGINEER_M / Vector2(engineer.y, engineer.z).length())
+	var toward := engineer - at
+	return {"on": "RING_A", "at": [at.x, at.y, at.z], "heading": [toward.x, toward.y, toward.z]}
+
+## The page or the command line opened the ship: the assignment it names begins, or goes on after a reload; without one the visit goes on.
+static func opened_by_the_page(left_from: String) -> void:
+	var asked := _requested()
+	if asked == under_way() and (asked == "" or WfWebPage.reloaded() and not finished()):
+		return
+	if asked == "":
+		_give_back()
+		WfSession.airlock = {}
+		return
+	if left_from != "" and not WfSession.assignments.has("free"):
+		WfSession.assignments["free"] = WfSession.visit().merged({"perspective": left_from}, true)
+	_set_up(asked)
+
+static func _requested() -> String:
+	var asked := WfWebPage.assignment()
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with(ARGUMENT):
+			asked = argument.trim_prefix(ARGUMENT)
+	return asked if WfWebPage.requested() in ["", of(asked).get("perspective", "none")] else ""
+
+static func address(start_variant: String) -> String:
+	return IN_THE_ADDRESS.trim_prefix("-") + under_way() if under_way() != "" else start_variant
+
+# While one is under way ---------------------------------------------------------------------------------------------------------------------
+
+## What the visitor has just brought about, in words; the first time in a run it counts as done.
+static func finish(seen: String) -> void:
+	if not finished():
+		var done: Dictionary = WfSession.assignments.get_or_add("done", {})
+		done[under_way()] = times_done(under_way()) + 1
+	WfSession.assignments["seen"] = seen
+	WfSession.publish()
+
+## Outside there is no card to answer: the panel comes by itself once the result has been read on the display.
+static func finish_outside(seen: String) -> void:
+	finish(seen)
+	await WfSession.get_tree().create_timer(RESULT_READ_FOR_S, false).timeout
+	if finished():
+		WfInput.touch.open_assignments()
+
+## An act that would leave the assignment or its start asks first.
+static func takes(id: String) -> bool:
+	if under_way() == "":
+		return false
+	if id in STARTS_AGAIN:
+		begin_again()
+	elif id in LEADS_AWAY:
+		WfInput.touch.open_assignments()
+	return id in STARTS_AGAIN + LEADS_AWAY
+
+static func on_screen(state: Dictionary) -> Dictionary:
+	if under_way() == "" or state.is_empty():
+		return state
+	var stays := func(row): return not row[0] in LEADS_AWAY
+	state["utility"] = state.get("utility", []).filter(stays) + [[PANEL, "Task"]]
+	if state.has("menu"):
+		state["menu"] = state["menu"].filter(stays)
+	return state
+
+# Words --------------------------------------------------------------------------------------------------------------------------------------
+
+static func title() -> String:
+	return of(under_way()).get("title", "")
+
+static func goal_line() -> String:
+	return "%s · %s   %s" % [title(), "done" if finished() else of(under_way())["asks"], "[" + WfInput.label(PANEL) + "]"]
+
+static func arrival_line() -> String:
+	return "%s. This is a practice ship; your own visit waits." % title() if under_way() != "" else "Your own visit goes on where you left it."
+
+static func list_words() -> String:
+	return "\n".join(["A few minutes each, in any order, on a practice ship. Your own visit waits as it is."]
+		+ offered().map(func(job): return "%s: %s" % [job["title"], job["asks"]]))
+
+static func words() -> String:
+	return WfSession.assignments["seen"] if finished() else of(under_way())["asks"]
+
+static func science() -> Array:
+	return of(under_way()).get("science", [])
+
+static func explanation() -> String:
+	return "%s\n\n%s" % [of(under_way())["why"], of(under_way())["certainty"]]

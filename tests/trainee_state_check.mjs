@@ -241,6 +241,12 @@ test('an unreadable or missing ship session reads as an empty one', () => {
   }
 });
 
+test('while a short assignment runs, the pages read the visit set aside for it', () => {
+  const own = { flight_kind: 'voyage', flight: { texts: { phase: 'CLEAR' } } };
+  const stored = JSON.stringify({ ...sessionWith('select', 'suit'), assignments: { under_way: 'fixture', free: own } });
+  assert.deepEqual(shipSession(() => memoryStorageOf('wayfarerSession', stored)), own);
+});
+
 test('the habitat tour and the ship leaving the Yard move the route on; a moored ship and the training flight do not', () => {
   const t = trainee(), places = T.CHECKPOINTS.find(c => c.id === 'habitats').stops;
   const seen = stops => ({ habitat: { tour: { done: Object.fromEntries(stops.map(s => [s, 1])) } } });

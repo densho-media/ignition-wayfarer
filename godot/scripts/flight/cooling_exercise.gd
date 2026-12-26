@@ -140,6 +140,9 @@ func _near_freezing() -> bool:
 func _enter(next: String) -> void:
 	beat = next
 	voyage.paused = false
+	if next == "result" and WfAssignments.running("cooling"):
+		WfAssignments.finish("You found the cold blade and started its pumps. The engine may run at full power again." if repaired()
+			else "You fly on with two blades. The engine runs at %d %%, and the ship arrives later." % _percent_allowed())
 	kept["since"] = voyage.met
 	if next in ["out", "back", "next"]:
 		kept["until"] = voyage.met + float(_drone["next_blade_s" if next == "next" else "out_s"])
@@ -208,6 +211,7 @@ func use() -> void:
 			_fly_out("repaired")
 			_enter("warm")
 		"result": _enter("flight")
+		"arrived" when WfAssignments.running("cooling"): WfAssignments.begin_again()
 		"arrived":
 			kept["runs"] = int(kept["runs"]) + 1
 			_begin_again()
@@ -328,7 +332,7 @@ func _heat_bars() -> Array:
 
 func _card_cruise() -> Dictionary:
 	return {"words": "This is a practice flight to Mars. Your own flight waits. The drive heats liquid lithium, and three long blades radiate that heat away. They can take %s." % _gigawatts(voyage.limit_w()),
-		"use": "Begin", "ops": "End practice", "bars": _heat_bars(),
+		"use": "Begin", "ops": _leaving(), "bars": _heat_bars(),
 		"certainty": "Design target: only 4 parts in 100,000 of the drive's power heat the ship. Research has not shown this yet."}
 
 func _card_fault() -> Dictionary:
@@ -378,8 +382,11 @@ func _card_result() -> Dictionary:
 	var words := "The ship can live with two blades. Its lithium freezes on the way, and we arrive %s later than planned." % slowed
 	if repaired():
 		words = "Repaired. The look outside costs us %s. Flying on with two blades would have cost %s." % [later_text(later_s("repaired")), slowed]
-	return {"words": words, "use": "Fly on to Mars", "ops": "End practice" if repaired() else "Send the drone after all", "bars": _arrival_bars(),
+	return {"words": words, "use": "Fly on to Mars", "ops": _leaving() if repaired() else "Send the drone after all", "bars": _arrival_bars(),
 		"certainty": "Arrivals flown out by this model. The fault itself is made up for practice."}
+
+func _leaving() -> String:
+	return "Done" if WfAssignments.finished() else "Leave it" if WfAssignments.running("cooling") else "End practice"
 
 func _arrival_bars() -> Array:
 	var rows := [["As planned", 0.0, "on time", -1.0]]
@@ -390,11 +397,11 @@ func _arrival_bars() -> Array:
 	return rows
 
 func _card_flight() -> Dictionary:
-	return {"words": "On to Mars, with the engine at %d %%." % roundi(voyage.engine_limit * 100.0), "ops": "End practice"}
+	return {"words": "On to Mars, with the engine at %d %%." % roundi(voyage.engine_limit * 100.0), "ops": _leaving()}
 
 func _card_arrived() -> Dictionary:
 	return {"words": "Mars, %s after we left the Yard: %s later than planned." % [_days_and_hours(voyage.t), later_text(voyage.t - float(kept["arrivals"].get("planned", voyage.t)))],
-		"use": "Practise again", "ops": "End practice", "bars": _arrival_bars()}
+		"use": "Practise again", "ops": _leaving(), "bars": _arrival_bars()}
 
 static func _days_and_hours(seconds: float) -> String:
 	return "%d days and %d hours" % [int(seconds / WfVoyage.DAY_S), int(fmod(seconds, WfVoyage.DAY_S) / 3600.0)]

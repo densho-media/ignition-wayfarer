@@ -47,8 +47,12 @@ export function stageToResume(trainee) {
 
 const record = value => (value && typeof value === 'object' ? value : {});
 
+// A short assignment runs on a practice ship: the visitor's own visit is the one set aside meanwhile (godot/scripts/assignments.gd).
 export function shipSession(openStorage = () => globalThis.sessionStorage) {
-  try { return record(JSON.parse(openStorage().getItem(SHIP_SESSION_KEY))); } catch { return {}; }
+  try {
+    const session = record(JSON.parse(openStorage().getItem(SHIP_SESSION_KEY)));
+    return record(session.assignments).free ?? session;
+  } catch { return {}; }
 }
 
 export function inspectionStepsDone(session) {

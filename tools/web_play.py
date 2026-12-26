@@ -62,6 +62,7 @@ LOCO_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--chec
 WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-worker']   # WF-6 (#90): habitat to microgravity
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-journey', '--tour']   # #203: one place, tour and flight through walk, helm and spacewalk
+ASSIGNMENTS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-assignments', '--tour']
 FIRST_SHIFT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-first-shift', '--shift']
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
 SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
@@ -365,6 +366,10 @@ def journey_result(log):
     return marked_result(log, 'WF_GODOT_JOURNEY')
 
 
+def assignments_result(log):
+    return marked_result(log, 'WF_GODOT_ASSIGNMENTS')
+
+
 def first_shift_result(log):
     return marked_result(log, 'WF_GODOT_FIRST_SHIFT')
 
@@ -460,6 +465,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('crew_b', [], [*CREW_CHECK, '--ring=B'], crew_result, True),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
+    NativeCheck('assignments', [], ASSIGNMENTS_CHECK, assignments_result, True),
     NativeCheck('first_shift', [], [*FIRST_SHIFT_CHECK, '--yard-scan=25:repair'], first_shift_result, True),
     NativeCheck('first_shift_skipped', [], [*FIRST_SHIFT_CHECK, '--straight-through'], first_shift_result, False),
     NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),

@@ -272,7 +272,14 @@ func _opening_card() -> String:
 			"Let go of the keys and you stop. " if ops.easy.flies(ops.suit_ctl) else "", k.call("evaops.details")]
 	return ops.scenario.card()
 
+func _assignment_card() -> String:
+	if WfAssignments.finished():
+		return "%s · DONE\n%s\n%s goes on from here." % [WfAssignments.title().to_upper(), WfAssignments.words(), ops.key(WfAssignments.PANEL)]
+	return WfDroneRecovery.card(ops) if WfAssignments.running("drone") else WfInspection.card(ops)
+
 func _card() -> String:
+	if WfAssignments.under_way() != "":
+		return _assignment_card()
 	if _opens() and not WfInput.compact():
 		return _opening_card()
 	if ops.scenario.running:

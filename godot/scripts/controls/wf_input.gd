@@ -49,6 +49,8 @@ const BASE_ACTIONS := [
 	{"id": "ui.codex", "name": "Control Codex", "ctx": ["ui"], "kind": "press", "required": true, "layout": "logical",
 		"keys": [KEY_F10], "joy": [{"t": "joyb", "b": JOY_BUTTON_BACK}],
 		"what": "Open this list of your controls: rebind, restore defaults, replay lessons."},
+	{"id": "ui.assignments", "name": "Short assignments", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_HOME], "joy": [],
+		"what": "Open the short assignments; during one: go on, see why, start again or end it."},
 	{"id": "ui.guide", "name": "Hide / show guide", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_F1], "joy": [],
 		"what": "Hide or show the review guide's step card and key bar."},
 	{"id": "ui.details", "name": "Guide details", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_TAB], "joy": [],
@@ -885,7 +887,7 @@ const KEY_WORDS := {KEY_PERIOD: "Full stop", KEY_COMMA: "Comma", KEY_MINUS: "Min
 	KEY_QUOTELEFT: "Backtick", KEY_UP: "Up arrow", KEY_DOWN: "Down arrow", KEY_LEFT: "Left arrow", KEY_RIGHT: "Right arrow", KEY_ESCAPE: "Esc"}
 
 # MOB-001: what the on-screen control of an action is called, for prompts while the player uses touch (the keyboard label otherwise).
-const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "player.move_forward": "stick up", "player.move_back": "stick down",
+const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "ui.assignments": "Task", "player.move_forward": "stick up", "player.move_back": "stick down",
 	"player.move_left": "stick left", "player.move_right": "stick right", "player.grab": "Grab", "player.release": "Release",
 	"player.push": "Push off", "ship.map": "Map", "ship.card": "Systems", "demo.pause": "Pause", "demo.autoplay": "Auto",
 	"demo.occupants": "Occupant", "body.view": "View", "body.drop_tool": "Drop", "exc.use": "Use", "exc.ops": "Ops", "exc.view": "View",
@@ -1020,6 +1022,8 @@ func _input(e: InputEvent) -> void:
 				latched[id] = true
 	if e.is_action_pressed("ui.codex") and not e.is_echo():
 		overlay.open_codex()
+		get_viewport().set_input_as_handled()
+	elif e.is_action_pressed("ui.assignments") and not e.is_echo() and touch.open_assignments():
 		get_viewport().set_input_as_handled()
 
 func set_device(d: String) -> void:
