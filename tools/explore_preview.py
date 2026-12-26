@@ -21,7 +21,8 @@ import explore_parts
 import wos
 
 ENCODER_SOURCE = Path(__file__).resolve().parent / 'meshopt'
-ENCODER_FILES = ('package.json', 'package-lock.json', 'encode.mjs')
+ENCODER_FILES = ('package.json', 'package-lock.json')
+ENCODER_SCRIPTS = ('encode.mjs', 'ship3d.mjs')
 MESHOPT_DECODER = 'package/examples/jsm/libs/meshopt_decoder.module.js'
 WIRE_BUDGET_BYTES = 5_000_000
 VIEW_PAGE_FILES = ('explore/index.html', 'explore/explore.css', 'explore/explore.js', 'explore/batch.js', 'explore/vendor/meshopt_decoder.module.js',
@@ -46,10 +47,11 @@ def encoder(cache):
     if not (home / 'node_modules/.package-lock.json').exists():
         shutil.rmtree(home, ignore_errors=True)
         home.mkdir(parents=True)
-        for name in ENCODER_FILES[:2]:
+        for name in ENCODER_FILES:
             shutil.copy2(ENCODER_SOURCE / name, home / name)
         subprocess.run(['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund'], cwd=home, check=True, capture_output=True, text=True)
-    shutil.copy2(ENCODER_SOURCE / 'encode.mjs', home / 'encode.mjs')
+    for script in ENCODER_SCRIPTS:
+        shutil.copy2(ENCODER_SOURCE / script, home / script)
     return home
 
 

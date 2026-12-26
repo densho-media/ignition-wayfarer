@@ -156,6 +156,26 @@ def slim_glb(path):
     return n, len(text)
 
 
+def encode_ship3d(root, work, log, surface=True):
+    """work/wayfarer.glb, the plain export, as Ship 3D's Draco file with the Brow's inspection surface (surface=False: the same encoding of
+    the export alone). ship3d.mjs compares the result with the export; its report comes back, and the plain file stays if it finds a problem."""
+    drawn = []
+    if surface:
+        code = pipeline.subprocess_runner(pipeline.blender(root / 'src/wayfarer/export/ship3d_surface.py', root, work / 'ship3d_surface'),
+                                          log, root, pipeline.STEP_TIMEOUT)
+        if code:
+            return {'problems': [f'ship3d_surface.py: exit {code}', *pipeline.failure_tail(log)]}
+        drawn = [work / 'ship3d_surface']
+    encoded = work / 'ship3d.glb'
+    done = subprocess.run(['node', explore_preview.encoder(CACHE) / 'ship3d.mjs', work / 'wayfarer.glb', work / 'manifest.json', encoded, *drawn],
+                          capture_output=True, text=True)
+    lines = done.stdout.strip().splitlines()
+    report = json.loads(lines[-1]) if lines and lines[-1].startswith('{') else {'problems': [done.stderr[-2000:]]}
+    if not report['problems']:
+        encoded.replace(work / 'wayfarer.glb')
+    return report
+
+
 def check_glb(path, manifest):
     """Header, JSON chunk, extensions, node identities and assembly groups against the export manifest."""
     data = path.read_bytes()
@@ -259,12 +279,15 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     log = run_dir / 'export.log'
     t0 = time.monotonic()
     code = pipeline.subprocess_runner(pipeline.blender(root / 'src/wayfarer/export/godot.py', '--root', root, '--out', work,
-                                                       '--identity', work / 'build_identity.json', *(['--draco'] if draco else [])),
+                                                       '--identity', work / 'build_identity.json'),
                                       log, root, pipeline.STEP_TIMEOUT)
     export_s = round(time.monotonic() - t0, 1)
     if code:
         return {'result': 'FAIL', 'step': 'export', 'log': str(log), 'tail': pipeline.failure_tail(log)}
     manifest = json.loads((work / 'manifest.json').read_text())
+    ship3d = encode_ship3d(root, work, log) if draco else None
+    if ship3d and ship3d['problems']:
+        return {'result': 'FAIL', 'step': 'ship3d-model', 'problems': ship3d['problems'], 'log': str(log)}
     slim = slim_glb(work / 'wayfarer.glb')
     glb = check_glb(work / 'wayfarer.glb', manifest)
     if not glb['ok']:
@@ -385,7 +408,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     build = {'contract': 'WF_WEB_EXPLORER', 'version': 2, 'vessel': 'G.U. WAYFARER 001', 'project': 'IGNITION',
              'git_revision': revision, 'git_dirty': dirty, 'built_utc': pipeline.utc_now(),
              'representation': manifest['representation'], 'preset': manifest['preset'], 'blender': manifest['blender'],
-             'three': THREE['version'], 'draco': draco, 'spec_hash': manifest['spec_hash'], 'source_map_hash': manifest['source_map_hash'],
+             'three': THREE['version'], 'draco': draco, 'ship3d': ship3d, 'spec_hash': manifest['spec_hash'], 'source_map_hash': manifest['source_map_hash'],
              'coordinates': manifest['coordinates'], 'bounds_runtime_m': manifest['bounds_runtime_m'], 'triangles': manifest['triangles'],
              'glb': {**{k: glb[k] for k in ('bytes', 'nodes', 'mesh_nodes', 'meshes', 'materials', 'extensions_required')}, 'json_chunk_bytes': {'export': slim[0], 'browser': slim[1]}},
              'glb_sha256': glb_sha, 'glb_file': glb_file, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'hero': hero, 'drive_file': drive_file,
