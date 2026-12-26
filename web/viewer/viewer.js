@@ -2,7 +2,8 @@
 // and its build identity (build.json). Runtime axes: metres, bow +X, dorsal +Y (Blender (x,y,z) -> (x,z,-y)).
 // All paths are relative so the site works under any subpath. The viewer computes no spacecraft facts.
 // WEB-002: build.json is fetched past the browser cache and names the content-addressed GLB; #view=<preset> or #cam=<x,y,z,tx,ty,tz>
-// reopens a camera; ?diag shows frame time, draw calls and transfer sizes; leaving the page releases the WebGL context.
+// reopens a camera; ?diag shows frame time, draw calls and transfer sizes; ?depth=log draws every
+// distance with the logarithmic depth, to compare it with the fitted one (depth.js); leaving the page releases the WebGL context.
 // WEB-003: hologram styles over the same meshes, as presentation only: SUBSYSTEMS (the M5 subsystem hologram: unshaded, additive, rim
 // and scan bands in each functional subsystem's overlay colour) and ENGINE (the Blender engine exposition hologram: one colour, rim glow,
 // wire edges). Colours and classification come from build.json's holo_file (shots/m5_subsystems.toml, SH_ENGINE_HOLOGRAM).
@@ -204,6 +205,7 @@ function batchedHoloMaterial(engine) {
 }
 let together = new Set(), alone = [];    // the ship's meshes the batches draw, and those the renderer still visits one by one
 // The fitted depth is for the ship by itself: a tool that cuts it open, adds to it or runs its engines keeps the logarithmic one.
+const keepsLogarithmicDepth = new URLSearchParams(location.search).get('depth') === 'log';
 let depth = null;
 const stillParts = [];
 const IN_THE_SHIP = new Set(['parts_batch', 'holo_edges', HERO_SKY]);
@@ -215,8 +217,8 @@ function draw() {
   const drawnParts = shipAlone() ? stillParts : null;
   const outlines = outlineLines.filter(l => together.has(l.parent));       // an outline belongs to its mesh, which is not visited here
   scene.children = [...everything.filter(o => o !== model), ...alone, ...outlines];    // the thousands of batched parts are not walked in every frame
-  depth ??= createDepth({ renderer, scene, camera, sky: scene.getObjectByName(HERO_SKY) });
-  try { depth.render(drawnParts); } finally { scene.children = everything; }
+  if (!keepsLogarithmicDepth) depth ??= createDepth({ renderer, scene, camera, sky: scene.getObjectByName(HERO_SKY) });
+  try { depth ? depth.render(drawnParts) : renderer.render(scene, camera); } finally { scene.children = everything; }
 }
 function drawTogether() {
   if (!batches) return;
@@ -1529,7 +1531,7 @@ function measure(paused) {
     + (performance.getEntriesByType('navigation')[0]?.transferSize || 0);
   const heap = performance.memory ? `${(performance.memory.usedJSHeapSize / 1e6).toFixed(0)} MB JS heap\n` : '';
   diag.textContent = `${(1000 / mean).toFixed(0)} fps · ${mean.toFixed(1)} ms mean · ${f[Math.floor(f.length * 0.95)].toFixed(1)} ms p95\n`
-    + `${stats.calls} draw calls · ${(stats.triangles / 1e6).toFixed(2)} M tris\n`
+    + `${stats.calls} draw calls · ${(stats.triangles / 1e6).toFixed(2)} M tris · ${depth?.state().fitted ? 'fitted' : 'logarithmic'} depth\n`
     + `${renderer.info.memory.geometries} geometries · ${renderer.info.memory.textures} textures · ${renderer.info.programs.length} programs\n`
     + heap + `${(transfer / 1e6).toFixed(1)} MB transferred · ready ${stats.ready_ms ?? '–'} ms`;
 }
