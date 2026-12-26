@@ -291,8 +291,8 @@ static func drone_observe(ops, h: Dictionary) -> bool:
 		"clock_s": snappedf(WfSession.clock_s, 0.01), "ship_time": WfSession.clock_text(),
 		"finding": "fixture and the panel behind it in view, no visible damage (visual check; no load test)"}
 	mark("observe", {"result": res})
-	var said := "OBSERVED %s at %.2f m (%s): %s. %s Take control back (%s)." % [t["label"], res["range_m"], res["component_id"], res["finding"], yard_record(), ops.key("evaops.astronaut")]
-	ops.say(said.replace("  ", " "))
+	var seen: String = "no visible damage (visual check, no load test). " + yard_record() if yard_record() != "" else "%.2f m away (%s): %s." % [res["range_m"], res["component_id"], res["finding"]]
+	ops.say("OBSERVED %s: %s Take control back (%s)." % [t["label"], seen, ops.key("evaops.astronaut")])
 	return true
 
 ## Inside pressed outside: the re-entry counts when the drone is recovered and the astronaut holds the hatch.

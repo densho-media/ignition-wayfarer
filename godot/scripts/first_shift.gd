@@ -8,8 +8,8 @@ extends RefCounted
 const PAGE_RECORD := "wayfarer-trainee"          # localStorage, written by web/play/trainee-state.js alone
 const SCAN_ARGUMENT := "--yard-scan="            # native checks: --yard-scan=<fixture>:<pass|repair>
 const SEEN_AT_THE_YARD := {"pass": "the one you saw pass its scan at Luna Yard", "repair": "the one you saw cracked, repaired and scanned again at Luna Yard"}
-const YARD_RECORD := {"pass": "Its record from Luna Yard: sound at the first scan.",
-	"repair": "Its record from Luna Yard: cracked, repaired, sound at the second scan. The repair is in the record, this model does not draw it."}
+const YARD_RECORD := {"pass": "At Luna Yard: sound at the first scan.",
+	"repair": "At Luna Yard: cracked, repaired, sound at the second scan (in the record, not drawn here)."}
 
 static func requested() -> bool:
 	return "--shift" in OS.get_cmdline_user_args() or WfWebPage.start_variant() == "shift"
