@@ -1211,7 +1211,7 @@ def inspect(root=ROOT, output=None, scope=None):
             # FPS: the hydrogen branches and their sensors run out to the engines aft of the hull, inside the cluster (bounded with it).
             elif obj.name.startswith(('FPS_H2_Branch','FPS_Sensors_N','FPS_N')):propulsion_points.extend(transformed)  # FPS V1 engine-side candidates (target feeds, injection trains) belong to the propulsion envelope
             elif obj.get('kind')=='drone_proxy':(forward_points if obj.get('station') in ('DS-10','DS-15') else fitting_points).extend(transformed)
-            # EC-1 (#105): the reconciled protection (Stern Shield, Skirt, Engine Armour, Strike Net, stern Lance) stands outside the body
+            # EC-1 (#105): the reconciled protection (Stern Shield, Rim Back Cover, Engine Armour, Strike Net, stern Lance) stands outside the body
             # by design and is bounded below: inside the shield radius, the existing hardware length (cluster aft end to Lance tip) and clear of the rotor sweeps.
             elif library=='WF_SHIELDING.blend' and obj.get('configuration'):protection_points.extend(transformed)
             elif obj.name=='Engine_Frame':propulsion_points.extend(transformed)
@@ -1279,7 +1279,7 @@ def inspect(root=ROOT, output=None, scope=None):
     if vertex_active(s):
         # The body length is measured from the aft datum (the Fiji nozzle exit plane); without the nozzles the body ends at the thrust ring,
         # inside that datum, and the installed cluster is bounded above.
-        assert math.isclose(body_bounds['max_m'][0],s['ship']['length']['value']/2,abs_tol=.002) and body_bounds['min_m'][0]>=-s['ship']['length']['value']/2-.002,body_bounds
+        assert math.isclose(body_bounds['max_m'][0],s['ship']['length']['value']/2+forward_shield.nose_growth_m(s),abs_tol=.002) and body_bounds['min_m'][0]>=-s['ship']['length']['value']/2-.002,body_bounds
     else:
         assert math.isclose(body_bounds['size_m'][0],s['ship']['length']['value'],abs_tol=.002),body_bounds
     assert max(body_bounds['size_m'][1:]) <= s['ship']['body_diameter']['value']+.002,body_bounds
@@ -1477,7 +1477,7 @@ def inspect(root=ROOT, output=None, scope=None):
             assert not bad,f'{name}: hull intersects geometry ({len(bad)}): {bad[:60]}'
             hull_report={'frames_checked':frames,'bvh_contacts':len(contacts),'bvh_undeclared':0,'openings':len(hull_geometry.openings(s,derived(s))),**hull_geometry.summary(s)}
         stage(f'{name}:hull')
-        configurations[name]={'realizes':[name],'habitat':cfg['habitat'],'controls':dict(cfg['controls']),'hull':hull_report,'body_bounds':body_bounds,'deployed_bounds':full,'clear_eye_rays':clear,
+        configurations[name]={'realizes':[name],'habitat':cfg['habitat'],'controls':dict(cfg['controls']),'hull':hull_report,'body_bounds':body_bounds,'shield_nose_growth_m':forward_shield.nose_growth_m(s),'deployed_bounds':full,'clear_eye_rays':clear,
               'evaluated_geometry_counts':dict(counts),'sector_centers_frame_1':[list(v) for v in sector_centers],
               'rotor_sweep_samples':sample_count,'radiator_states':{name:{'max_cell_offset_m':worst}},'interiors':interior_state,
               'sim_proxies':{'names':[x['name'] for x in proxy_items],'radiator_proxy_max_offset_m':{name:offset}},'drive_states':drive_state,

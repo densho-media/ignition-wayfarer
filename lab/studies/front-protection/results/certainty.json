@@ -1,0 +1,469 @@
+{
+ "study": "lab/studies/front-protection",
+ "inputs_hash": "e1b3dc8c17373b8d",
+ "dust": "expected (NOMINAL)",
+ "fiction_counted": false,
+ "layer_standoff_m": 43.0,
+ "rows": {
+  "rule, HIGH damage": {
+   "stopped_at_cruise_kg": 2.1752e-07,
+   "grains_per_leg": 258.06
+  },
+  "rule, as published": {
+   "stopped_at_cruise_kg": 3.3662e-06,
+   "grains_per_leg": 0.10667
+  },
+  "rule, LOW damage": {
+   "stopped_at_cruise_kg": 3.0296e-05,
+   "grains_per_leg": 0.0052444
+  },
+  "rule at 7 km/s, then same momentum": {
+   "stopped_at_cruise_kg": 1.5282e-05,
+   "grains_per_leg": 0.043508
+  }
+ },
+ "dust_page": {
+  "stack": {
+   "bumper_m": 0.005,
+   "standoff_m": 43.0,
+   "wall_m": 0.005
+  },
+  "largest_stopped_kg": {
+   "7000": 0.010472,
+   "68400": 0.010472,
+   "4796679": 3.3662e-06
+  },
+  "largest_stopped_cruise_range_kg": [
+   2.1752e-07,
+   3.0296e-05
+  ],
+  "grains_per_trip": {
+   "LOW": 0.00063097,
+   "NOMINAL": 0.02872,
+   "JUSTIFIED": 165.92,
+   "HIGH": 6735.0
+  },
+  "checks": [
+   {
+    "m": 3e-16,
+    "v": 7000.0,
+    "r": {
+     "E_J": 7.35e-09,
+     "tnt_kg": 1.7567e-15,
+     "d_m": 6.1197e-07,
+     "keV_per_u": 0.00025392,
+     "regime": "melts",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 1.898e-12,
+     "allow_J_m2": 10000.0,
+     "crater_m": 4.7219e-07,
+     "wall_crater_m": null,
+     "bumper_hole_m": 1.2239e-06,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 3e-16,
+    "v": 68400.0,
+    "r": {
+     "E_J": 7.0178e-07,
+     "tnt_kg": 1.6773e-13,
+     "d_m": 6.1197e-07,
+     "keV_per_u": 0.024245,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 1.8122e-10,
+     "allow_J_m2": 10000.0,
+     "crater_m": 2.1582e-06,
+     "wall_crater_m": null,
+     "bumper_hole_m": 4.3164e-06,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 3e-16,
+    "v": 47967.0,
+    "r": {
+     "E_J": 3.4512e-07,
+     "tnt_kg": 8.2486e-14,
+     "d_m": 6.1197e-07,
+     "keV_per_u": 0.011923,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 8.912e-11,
+     "allow_J_m2": 10000.0,
+     "crater_m": 1.7035e-06,
+     "wall_crater_m": null,
+     "bumper_hole_m": 3.407e-06,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 3e-16,
+    "v": 4796700.0,
+    "r": {
+     "E_J": 0.0034512,
+     "tnt_kg": 8.2486e-10,
+     "d_m": 6.1197e-07,
+     "keV_per_u": 119.23,
+     "regime": "beyond any test",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 8.912e-07,
+     "allow_J_m2": 10000.0,
+     "crater_m": 3.6701e-05,
+     "wall_crater_m": null,
+     "bumper_hole_m": 7.3402e-05,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-12,
+    "v": 7000.0,
+    "r": {
+     "E_J": 2.45e-05,
+     "tnt_kg": 5.8556e-12,
+     "d_m": 9.1416e-06,
+     "keV_per_u": 0.00025392,
+     "regime": "melts",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 6.3266e-09,
+     "allow_J_m2": 10000.0,
+     "crater_m": 7.0536e-06,
+     "wall_crater_m": null,
+     "bumper_hole_m": 1.8283e-05,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-12,
+    "v": 68400.0,
+    "r": {
+     "E_J": 0.0023393,
+     "tnt_kg": 5.591e-10,
+     "d_m": 9.1416e-06,
+     "keV_per_u": 0.024245,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 6.0407e-07,
+     "allow_J_m2": 10000.0,
+     "crater_m": 3.2239e-05,
+     "wall_crater_m": null,
+     "bumper_hole_m": 6.4478e-05,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-12,
+    "v": 47967.0,
+    "r": {
+     "E_J": 0.0011504,
+     "tnt_kg": 2.7495e-10,
+     "d_m": 9.1416e-06,
+     "keV_per_u": 0.011923,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 2.9707e-07,
+     "allow_J_m2": 10000.0,
+     "crater_m": 2.5447e-05,
+     "wall_crater_m": null,
+     "bumper_hole_m": 5.0894e-05,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-12,
+    "v": 4796700.0,
+    "r": {
+     "E_J": 11.504,
+     "tnt_kg": 2.7495e-06,
+     "d_m": 9.1416e-06,
+     "keV_per_u": 119.23,
+     "regime": "beyond any test",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 0.0029707,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.00054824,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.0010965,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-09,
+    "v": 7000.0,
+    "r": {
+     "E_J": 0.0245,
+     "tnt_kg": 5.8556e-09,
+     "d_m": 9.1416e-05,
+     "keV_per_u": 0.00025392,
+     "regime": "melts",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 6.3266e-06,
+     "allow_J_m2": 10000.0,
+     "crater_m": 7.0536e-05,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.00018283,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-09,
+    "v": 68400.0,
+    "r": {
+     "E_J": 2.3393,
+     "tnt_kg": 5.591e-07,
+     "d_m": 9.1416e-05,
+     "keV_per_u": 0.024245,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 0.00060407,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.00032239,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.00064478,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-09,
+    "v": 47967.0,
+    "r": {
+     "E_J": 1.1504,
+     "tnt_kg": 2.7495e-07,
+     "d_m": 9.1416e-05,
+     "keV_per_u": 0.011923,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 0.00029707,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.00025447,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.00050894,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-09,
+    "v": 4796700.0,
+    "r": {
+     "E_J": 11504.0,
+     "tnt_kg": 0.0027495,
+     "d_m": 9.1416e-05,
+     "keV_per_u": 119.23,
+     "regime": "beyond any test",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 2.9707,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.0054824,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.010091,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 6e-08,
+    "v": 7000.0,
+    "r": {
+     "E_J": 1.47,
+     "tnt_kg": 3.5134e-07,
+     "d_m": 0.00035788,
+     "keV_per_u": 0.00025392,
+     "regime": "melts",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 0.0003796,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.00027614,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.00071576,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 6e-08,
+    "v": 68400.0,
+    "r": {
+     "E_J": 140.36,
+     "tnt_kg": 3.3546e-05,
+     "d_m": 0.00035788,
+     "keV_per_u": 0.024245,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 0.036244,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.0012621,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.0025242,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 6e-08,
+    "v": 47967.0,
+    "r": {
+     "E_J": 69.024,
+     "tnt_kg": 1.6497e-05,
+     "d_m": 0.00035788,
+     "keV_per_u": 0.011923,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 0.017824,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.00099622,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.0019924,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 6e-08,
+    "v": 4796700.0,
+    "r": {
+     "E_J": 690240.0,
+     "tnt_kg": 0.16497,
+     "d_m": 0.00035788,
+     "keV_per_u": 119.23,
+     "regime": "beyond any test",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 178.24,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.021463,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.010358,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-06,
+    "v": 7000.0,
+    "r": {
+     "E_J": 24.5,
+     "tnt_kg": 5.8556e-06,
+     "d_m": 0.00091416,
+     "keV_per_u": 0.00025392,
+     "regime": "melts",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 0.0063266,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.00070536,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.0018283,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-06,
+    "v": 68400.0,
+    "r": {
+     "E_J": 2339.3,
+     "tnt_kg": 0.0005591,
+     "d_m": 0.00091416,
+     "keV_per_u": 0.024245,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 0.60407,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.0032239,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.0064478,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-06,
+    "v": 47967.0,
+    "r": {
+     "E_J": 1150.4,
+     "tnt_kg": 0.00027495,
+     "d_m": 0.00091416,
+     "keV_per_u": 0.011923,
+     "regime": "vaporises",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 0.29707,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.0025447,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.0050894,
+     "outcome": "stopped",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   },
+   {
+    "m": 1e-06,
+    "v": 4796700.0,
+    "r": {
+     "E_J": 11504000.0,
+     "tnt_kg": 2.7495,
+     "d_m": 0.00091416,
+     "keV_per_u": 119.23,
+     "regime": "beyond any test",
+     "disrupted": true,
+     "cloud_r_m": 24.826,
+     "cloud_J_m2": 2970.7,
+     "allow_J_m2": 10000.0,
+     "crater_m": 0.054824,
+     "wall_crater_m": null,
+     "bumper_hole_m": 0.010914,
+     "outcome": "scorched",
+     "breach": false,
+     "defeat_E_J": 38725000.0
+    }
+   }
+  ]
+ }
+}

@@ -131,10 +131,16 @@ def pending(s):
 
 
 def study_deviations(s):
-    """Checks a declared STUDY switch deliberately moves off its owner target (never silently met): {id: reason}. Only the FWD-V2 Eye layout
-    (forward_defense.eye_layout) today: at r24 the wells leave the Q3 r ~4 m target, which stays the WORKING value (FD-B07)."""
-    lay = s['forward_defense'].get('eye_layout')
-    return {'eye_wells': f"STUDY layout {lay['selected']} selected in forward_defense.eye_layout; owner keeps r4 WORKING (FD-B07)"} if forward_shield.eye_layout_active(s) else {}
+    """Checks a declared STUDY switch deliberately moves off its owner target (never silently met): {id: reason}: the FWD-V2 Eye
+    layout (forward_defense.eye_layout, FD-B07) and the steep front protection of 2026-12-27."""
+    lay = s['forward_defense'].get('eye_layout'); out = {}
+    if forward_shield.eye_layout_active(s):
+        out['eye_wells'] = f"STUDY layout {lay['selected']} selected in forward_defense.eye_layout; owner keeps r4 WORKING (FD-B07)"
+    if forward_shield.steep_cone(s):
+        study = 'lab/studies/front-protection'
+        out['shield_crown_depth_m'] = f'forward_shield.steep_cone: a 30 degree cone 12 m deep so that the front layers lie parallel to it far ahead ({study})'
+        out['disruptor_ahead_of_crown'] = f'forward_shield.gun_doors: the guns stay behind the front layers and fire through doors opened for the shot ({study})'
+    return out
 
 
 def evaluate(s, only=None):

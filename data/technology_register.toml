@@ -10,7 +10,7 @@
 # status: CANON (owner workbooks), APPROVED (owner direction, working fictional assumption), CONDITIONAL (approved as a direction,
 # acceptance waits for a stated ledger), PROPOSED (Claude candidate awaiting the owner), CONTEMPORARY (no fictional advance needed).
 # level: the PMDS material levels (docs/MATERIALS.md) applied to technology: A existing, B plausible development, C speculative.
-# Nothing in src/, tests/, tools/, godot/ or CI reads this file; the ISSA study (work/ship-systems-architecture/phase6) labels its Track F
+# Nothing in src/, tests/, godot/ or CI reads this file. tools/story_front_watch.py publishes the `page` lines of FT-FP-*; the ISSA study (work/ship-systems-architecture/phase6) labels its Track F
 # values with these ids. Physical conservation holds in every entry.
 
 [register]
@@ -454,3 +454,80 @@ name = "Independent per-engine absolute trip reference"
 status = "PROPOSED (depends on the author's First Ignition decision, TODO X XA-1)"
 statement = "Each engine's local trip limits (power, lattice temperature, flow) are referenced to an absolute reference inside that engine. The hub may command a shutdown but never set the protection reference, so one drifting hub reference cannot silence all four engines' protection (the common mode of the First Ignition candidate, reviewed with the Fiji Drive study 2026-12-05)."
 source = "lab/studies/first-ignition-d/results/first_ignition_d.json common_mode"
+
+# --- Front protection (issues 90 to 92, 2026-12-27; numbers: lab/studies/front-protection results, sizes: data/wayfarer_3d.toml). All PROPOSED;
+# no entry changes a count of grains: protection numbers hold with every one of them switched off.
+[[technology]]
+id = "FT-FP-01"
+name = "Four telescopes that see as one"
+status = "PROPOSED"
+level = "C"
+principle = "Apertures combined in phase resolve like one mirror as wide as their distance; a grain returns light in proportion to its outline."
+precedent = "Optical interferometers on the ground (VLTI, CHARA); laser ranging to small debris from the ground."
+limitation = "Phased apertures on a flexing, thrusting ship are not demonstrated; finding a 1 mg grain 10,000 km ahead by its own light needs about 5e12 J per look."
+advance = "Phase held between four heads on a moving ship, and a way to find a grain of a milligram at thousands of kilometres."
+adopted = { warning_distance = "chosen by the visitor, an assumption" }
+dependents = ["FT-FP-04", "sidestep"]
+consequence = "No warning: the front layer and the Bow Shield meet everything, as they are counted today."
+source = "lab/studies/front-protection/response.py finding_check()"
+page = { today = "Telescopes far apart already work as one on the ground.", leap = "Four do it on a ship that flies and shakes, and find a grain of a millimetre from thousands of kilometres.", cost = "Arms, cooling and steady aiming. The lids must open to look.", failure = "Without them there is no warning. The front layer and the shield still stand." }
+
+[[technology]]
+id = "FT-FP-02"
+name = "Scouts that keep pace ahead of the ship"
+status = "PROPOSED"
+level = "C"
+principle = "A thin film records each hit by its charge and the hole it leaves; a laser sends the reading back at light speed."
+precedent = "Dust detectors on Ulysses, Cassini and New Horizons; laser links from deep space (DSOC)."
+limitation = "No probe matches a ship at 0.016 c; a scout meets the same dust without a shield of its own."
+advance = "Small probes that reach and hold cruise speed thousands of kilometres ahead and live long enough to be worth sending."
+adopted = { fleet = "reconciled.scouts" }
+dependents = ["dust map"]
+consequence = "Regions of more dust are only noticed when the front layer meets them."
+source = "data/wayfarer_3d.toml reconciled.scouts"
+page = { today = "Probes have counted dust between the planets.", leap = "Small ones keep pace with the ship, far ahead of it, and report by laser.", cost = "Each needs its own drive. Dust wears them out, so some are lost.", failure = "A lost scout leaves a gap in the map, never in the shield." }
+
+[[technology]]
+id = "FT-FP-03"
+name = "Sensor skin on the front layer"
+status = "PROPOSED"
+level = "B"
+principle = "A grain cuts fine conductors and sets off a charge pulse; the place and size of the hole follow from which lines are cut."
+precedent = "PVDF and impact-plasma dust counters; printed-grid sensors tested in orbit (DRAGONS on the Space Station)."
+limitation = "Square metres flown, not thousands; speeds of tens of km/s."
+advance = "The whole far layer senses, and survives the flash of a hit at cruise speed."
+adopted = { records_only = true }
+dependents = ["repair"]
+consequence = "Holes are found by inspection instead of at once."
+source = "data/wayfarer_3d.toml forward_shield"
+page = { today = "Thin films in orbit already feel small hits.", leap = "The whole front layer becomes one sensor that knows the place and size of each hole.", cost = "Little mass, many fine lines and a small power supply.", failure = "It only reports. A dead patch stops no grain and lets none through." }
+
+[[technology]]
+id = "FT-FP-04"
+name = "Dust guns: twelve light heads in step"
+status = "PROPOSED"
+level = "C"
+principle = "Enough light in one pulse turns a grain to vapour; the vapour spreads and most of it misses, the rest arrives thin."
+precedent = "Lasers vaporise material at short range; ground arrays combine a few beams in phase."
+limitation = "Beams from 85 m apart must stay in step to about 30 nm and point to about 1e-9 rad at 10,000 km; megajoule ultraviolet pulses from a 3 m head do not exist."
+advance = "Twelve 3 m ultraviolet heads that fire in phase on a target the size of a grain, thousands of kilometres ahead."
+adopted = { store_J = 2.0e7, light_share = 0.5, wavelength_m = 3.0e-7 }
+dependents = []
+consequence = "No grain is removed ahead of the ship. No protection number assumes otherwise."
+source = "lab/studies/front-protection/response.py gun_checks()"
+page = { today = "Lasers turn material to vapour at short range.", leap = "Twelve guns fire exactly in step on a grain thousands of kilometres away.", cost = "Half of the energy stays in the guns as heat. After a full shot they cool for about five minutes.", failure = "If they miss, the grain comes on and the front layer and the shield take it." }
+
+[[technology]]
+id = "FT-FP-05"
+name = "Lance field that guides the charged cloud"
+status = "PROPOSED"
+level = "C"
+principle = "A magnetic field turns charged gas; a whole grain carries almost no charge for its weight and is not diverted."
+precedent = "Magnetic deflection of plasma in the laboratory; the magnetospheres of planets."
+limitation = "The share of the cloud that is charged at 4,800 km/s and the time a field has to act (about ten microseconds) are unknown."
+advance = "Superconducting coils along seven lances that turn part of the charged cloud outward before it lands."
+adopted = { protection_counted = 0 }
+dependents = []
+consequence = "The whole cloud lands on the shield, which is what every count assumes."
+source = "data/wayfarer_3d.toml forward_defense"
+page = { today = "Magnets steer charged gas in the laboratory.", leap = "Coils in the lances turn part of the hot cloud aside in ten millionths of a second.", cost = "Cold coils and power along every lance.", failure = "Without the field the whole cloud lands on the shield. All our numbers assume that." }

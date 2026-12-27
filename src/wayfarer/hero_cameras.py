@@ -35,7 +35,7 @@ def anchors(s):
     ph = math.radians(s['prototype']['radiator_phase_deg']); R = s['radiators']['outer_radius']['value']
     blade = lambda x, r, k: (x, r*math.cos(ph+2*math.pi*k/3), r*math.sin(ph+2*math.pi*k/3))
     return {
-        'AFT': (dm['exit'], 0.0, 0.0), 'FWD': (fs['lance_tip'], 0.0, 0.0), 'MID': ((dm['exit']+fs['lance_tip'])/2, 0.0, 0.0),
+        'AFT': (dm['exit'], 0.0, 0.0), 'FWD': (fs['lance_tip_extended'], 0.0, 0.0), 'MID': ((dm['exit']+fs['lance_tip_extended'])/2, 0.0, 0.0),
         'NOZZLES': (dm['exit'], 0.0, 0.0), 'HOT_MID': ((xa+xf)/2, 0.0, 0.0), 'BULKHEAD': (xf+1.0, 0.0, 0.0),
         'WARM': ((secs['WARM']['x0']+secs['WARM']['x1'])/2, 0.0, 0.0), 'LOW': ((secs['LOW']['x0']+secs['LOW']['x1'])/2, 0.0, 0.0),
         'ZONE_FRONT': (xz, 0.0, 0.0), 'RING_A': (ra, 0.0, 0.0), 'RING_B': (rb, 0.0, 0.0),

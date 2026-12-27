@@ -1,0 +1,73 @@
+{
+ "band_m2": 1920.2670935802244,
+ "cover_x_m": 171.0938,
+ "gap_m": [
+  3.8000000000000114,
+  8.072391992003247
+ ],
+ "counts": {
+  "nothing": {
+   "thin": 0.0,
+   "expected": 24.920614919769847,
+   "worst": 1074.5033383610091,
+   "expected, out of the dust plane": 24.920614919769847
+  },
+  "cover_on_the_old_flat_shield": {
+   "thin": 0.0,
+   "expected": 0.12179147533779938,
+   "worst": 49.73321028997054,
+   "expected, out of the dust plane": 0.12179147533779938
+  },
+  "rim_back_cover": {
+   "thin": 0.0,
+   "expected": 0.061952748880457334,
+   "worst": 25.375578176070107,
+   "expected, out of the dust plane": 0.061952748880457334
+  },
+  "old_ring": {
+   "thin": 0.0,
+   "expected": 0.0025515472655905833,
+   "worst": 1.189956781228015,
+   "expected, out of the dust plane": 0.0025515472655905833
+  },
+  "stern_shield_to_45_m": {
+   "thin": 0.0,
+   "expected": 0.0,
+   "worst": 0.0,
+   "expected, out of the dust plane": 0.0
+  },
+  "beam_openings_left_bare": {
+   "thin": 0.0,
+   "expected": 1.1008059073911816,
+   "worst": 47.463500647449834,
+   "expected, out of the dust plane": 1.1008059073911816
+  },
+  "turret_sleeves": {
+   "thin": 0.0,
+   "expected": 0.00547215215822929,
+   "worst": 0.4116639105633946,
+   "expected, out of the dust plane": 0.00547215215822929
+  },
+  "turret_lids": {
+   "thin": 0.0,
+   "expected": 0.0,
+   "worst": 2.4647764078619748e-06,
+   "expected, out of the dust plane": 0.0
+  },
+  "turret_windows_open": {
+   "thin": 0.0,
+   "expected": 0.25481618226647756,
+   "worst": 10.98692144616895,
+   "expected, out of the dust plane": 0.25481618226647756
+  }
+ },
+ "cover_mass_t": 2.6215350658222807,
+ "turret_sleeve_mass_t": 1.2868324818128785,
+ "solid_armour": {
+  "thickness_m": 0.026936014691689873,
+  "mass_t": 93.10381676036197
+ },
+ "old_ring_mass_t": 3.3008718,
+ "whole_stern_expected": 0.16487335377309606,
+ "rule_per_region": 0.1
+}

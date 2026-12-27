@@ -221,7 +221,7 @@
   }
  },
  "parts": {
-  "S01": "Bow Shield and EYE",
+  "S01": "Bow Shield",
   "S02": "Spine and thrust structure",
   "S03": "Habitat rings",
   "S04": "Crew spaces and storm refuge",
@@ -233,7 +233,13 @@
   "S10": "Fusion drive",
   "S11": "Communications and attitude",
   "S12": "Corridors and service routes",
-  "S13": "Heat shield",
-  "S14": "Outer beams"
+  "S13": "Front layers",
+  "S14": "Dust Lances",
+  "S15": "Dustbreak guns",
+  "S16": "EYE telescopes",
+  "S17": "Braking shields",
+  "S18": "Scouts",
+  "S19": "Heat shield",
+  "S20": "Outer beams"
  }
 }

@@ -1,0 +1,58 @@
+/* Dust warning simulation (web/engineering/front-watch.js, tools/story_front_watch.py) on the simulation workspace of ignition.css. */
+.fw { gap: 10px; }
+.story section.ign.fw { grid-template-columns: minmax(0, 1fr); }
+.fw [hidden] { display: none !important; }
+.fw button, .fw select { font: 13px var(--mono); color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: 4px; padding: 5px 10px; min-height: 44px; }
+.fw button { cursor: pointer; }
+.fw button:hover { border-color: var(--accent); background: var(--surface-2); }
+.fw button:focus-visible, .fw select:focus-visible, .fw canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fw button:is([aria-pressed="true"], [aria-current="step"]) { border-color: var(--selected); color: var(--ink-strong); background: var(--surface-3); }
+.fw-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+.fw-pick { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.fw-pick select { width: 100%; font-size: 14px; }
+.fw-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.fw-steps button { width: 100%; text-align: left; }
+.fw-steps b { color: var(--accent); }
+.fw .fw-stage { position: relative; top: auto; height: min(68vh, 640px); min-height: 400px; background: #05070B; overflow: hidden; }
+.fw .fw-stage::after { display: none; }
+.fw .fw-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: visible; touch-action: pan-y; }
+.fw .fw-stage .gate { isolation: isolate; }
+.fw .fw-stage .gate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; z-index: -1; }
+.fw .fw-stage .gate .meta { margin: 0; padding: 2px 10px; color: var(--ink); background: rgba(10, 15, 21, 0.82); border-radius: 4px; }
+.fw .fw-stage.live > canvas { touch-action: none; }
+.fw #fw-start { color: var(--action-ink); background: var(--action); border-color: var(--action); font-weight: 600; font-size: 15px; padding: 10px 18px; }
+.fw-hud { position: absolute; top: 10px; right: 10px; width: min(270px, 46%); padding: 8px 12px; font: 13px var(--mono); color: var(--ink); background: rgba(10, 15, 21, 0.82); border: 1px solid var(--line); border-radius: 6px; pointer-events: none; }
+.fw-hud > div { display: flex; justify-content: space-between; gap: 10px; }
+.fw-hud span { color: var(--muted); }
+.fw-hud b { color: var(--ink-strong); text-align: right; }
+.fw-hud ul { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.fw-hud .ok { color: var(--good); } .fw-hud .no { color: var(--muted); }
+.fw-hud small { display: block; font-size: 12px; color: var(--muted); }
+.fw-cap { position: absolute; left: 10px; right: 10px; bottom: 10px; margin: 0; max-width: 62ch; padding: 10px 14px; font-size: 16px; line-height: 1.4; color: var(--ink-strong); background: rgba(10, 15, 21, 0.86); border-left: 3px solid var(--selected); border-radius: 4px; pointer-events: none; }
+.fw-aid { position: absolute; left: 10px; top: 10px; margin: 0; max-width: 46%; padding: 4px 8px; font: 12px var(--mono); color: #D9CCFF; background: rgba(10, 15, 21, 0.82); border: 1px dashed #A394FF; border-radius: 4px; pointer-events: none; }
+.fw-map { display: block; width: 100%; height: 110px; background: var(--surface-1); border: 1px solid var(--line); border-radius: 6px; }
+.fw:not(.ready) .fw-map { display: none; }
+.fw-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.fw #fw-play { color: var(--action-ink); background: var(--action); border-color: var(--action); font-weight: 600; }
+.fw-count { font-size: 14px; color: var(--muted); } .fw-count b { color: var(--ink-strong); }
+.fw-parts { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.fw-parts small { display: block; font-size: 12px; color: var(--muted); }
+.fw-part { padding: 12px 14px; background: var(--surface-1); border: 1px solid var(--line); border-radius: 6px; }
+.fw-part h3 { margin: 0 0 4px; font-size: 17px; } .fw-part h3 small { font: 12px var(--mono); color: var(--muted); }
+.fw-part p { margin: 0 0 8px; }
+.fw-states { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.fw-part dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
+.fw-part dt { color: var(--accent); } .fw-part dd { margin: 0; }
+@media (max-width: 760px) {
+  .fw-picks { grid-template-columns: minmax(0, 1fr); }
+  .fw-pick { grid-template-columns: 108px minmax(0, 1fr); align-items: center; }
+  .fw-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fw-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fw .fw-stage { height: auto; min-height: 0; overflow: visible; padding-top: max(300px, 48dvh); }
+  .fw .fw-stage > canvas { bottom: auto; height: max(300px, 48dvh); }
+  .fw .fw-stage .gate { inset: 0; }
+  .fw .fw-stage:not(.live) { min-height: 300px; }
+  .fw-hud, .fw-cap { position: static; width: auto; max-width: none; margin: 0; border-radius: 0; }
+  .fw-cap { min-height: 5.4em; }
+  .fw-part dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .fw-part dd { margin-bottom: 8px; }
+}

@@ -79,9 +79,9 @@ def damage(s):
 def microdust(s, sources=None):
     """AVA-005 unresolved microdust, one off-axis grain on a PROTOTYPE display path through the Eye 25!A4 ladder. Every step carries its owner
     status; the outcome is UNKNOWN (no flux, no layer performance, no survival evidence at 0.016 c)."""
-    st = fsh.stations(s); layer = fsh.disruptor_layers(s)[0]; r = GRAIN_PATH['radius_m']; a = math.radians(GRAIN_PATH['azimuth_deg'])
+    st = fsh.stations(s); layer = fsh.disruptor_layers(s)[-1]; r = GRAIN_PATH['radius_m']; a = math.radians(GRAIN_PATH['azimuth_deg'])
     face = fsh.face_x_at(s, r); y, z = r*math.cos(a), r*math.sin(a); v = speed_m_s(s)
-    x_layer = fsh.layer_x(s, layer, r)[1]; x0 = face+GRAIN_PATH['ahead_m']
+    x_layer = fsh.layer_x_extended(s, layer, r)[1]; x0 = face+GRAIN_PATH['ahead_m']
     steps = [
         dict(id='EYE_WARNING', x=x0, title='EYE / Seraph: statistical warning only',
              text='Unresolved grains are not tracked one by one; the EYE gives a statistical environment warning.', status='LOCKED',

@@ -318,11 +318,11 @@ def frame(name, s):
     R = fs['shield_r']
     if name == 'establishing':
         # Aft and below on the sun side: the thrust axis runs as a diagonal from the nozzles in front to the Brow, with space ahead of it.
-        return Vector(((dm['exit']+fs['lance_tip'])/2+12, 0, 0)), Vector((-.62, -1.0, -.30)), box(dm['exit'], fs['lance_tip'], R), 35.0
+        return Vector(((dm['exit']+fs['lance_tip_extended'])/2+12, 0, 0)), Vector((-.62, -1.0, -.30)), box(dm['exit'], fs['lance_tip_extended'], R), 35.0
     if name == 'brow':
         # Ahead and well to the sun side: the forward face lies in its own shadow (the burn points away from the sun), so the Brow reads as
         # a dark disc against the glowing blades and hull behind it, with the sunlit rim and Lance.
-        return Vector((fs['face']-25, 0, 0)), Vector((.62, -1.0, .20)), box(fs['face']-60, fs['lance_tip'], R), 50.0
+        return Vector((fs['face']-25, 0, 0)), Vector((.62, -1.0, .20)), box(fs['face']-60, fs['lance_tip_extended'], R), 50.0
     if name == 'drive':
         # Behind and below: the four nozzles and their exhaust run, the blade roots and the aft hull.
         return Vector((dm['exit']+8, 0, 0)), Vector((-1.0, -.42, -.30)), box(dm['exit']-6, dm['exit']+28, 14.0), 40.0
@@ -333,8 +333,8 @@ def frame(name, s):
         target = Vector((b['aft_x_m']+.42*b['blade_length_m'], 0, 0))+out*(b['root_radius_m']+.45*b['ribbon_width_m'])
         return target, eye, None, 24.0
     if name == 'silhouette_side':
-        return Vector(((dm['exit']+fs['lance_tip'])/2, 0, 0)), Vector((0, -1.0, 0)), box(dm['exit']-6, fs['lance_tip'], R), None
-    return Vector(((dm['exit']+fs['lance_tip'])/2, 0, 0)), Vector((1.0, -1.4, .9)), box(dm['exit']-6, fs['lance_tip'], R), 50.0
+        return Vector(((dm['exit']+fs['lance_tip_extended'])/2, 0, 0)), Vector((0, -1.0, 0)), box(dm['exit']-6, fs['lance_tip_extended'], R), None
+    return Vector(((dm['exit']+fs['lance_tip_extended'])/2, 0, 0)), Vector((1.0, -1.4, .9)), box(dm['exit']-6, fs['lance_tip_extended'], R), 50.0
 
 
 def place(camera, focus, direction, corners, lens, aspect):

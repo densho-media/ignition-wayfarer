@@ -75,8 +75,8 @@ def frames(s):
     box = lambda x0, x1, r: [Vector(p) for p in itertools.product((x0, x1), (-r, r), (-r, r))]
     dm = drive_manifold.stations(s); xa, xb = hr.centers(s)
     out = {}
-    out['ship_34'] = (Vector(((dm['exit']+st['lance_tip'])/2, 0, 0)), Vector((-.55, 0, 0))+u*.75-t*.55, box(dm['exit']-6, st['lance_tip'], R), 40.0)
-    out['ship_side'] = (Vector(((dm['exit']+st['lance_tip'])/2, 0, 0)), Vector((-.08, 0, 0))+u*1.0-t*.10, box(dm['exit']-6, st['lance_tip'], R), 50.0)
+    out['ship_34'] = (Vector(((dm['exit']+st['lance_tip_extended'])/2, 0, 0)), Vector((-.55, 0, 0))+u*.75-t*.55, box(dm['exit']-6, st['lance_tip_extended'], R), 40.0)
+    out['ship_side'] = (Vector(((dm['exit']+st['lance_tip_extended'])/2, 0, 0)), Vector((-.08, 0, 0))+u*1.0-t*.10, box(dm['exit']-6, st['lance_tip_extended'], R), 50.0)
     # Between two blades on the sun side (the bisector nearest the sun azimuth), from aft and outboard: both rings against the Brow.
     ph = s['prototype']['radiator_phase_deg']
     beta = min((math.radians(ph+60+120*k) for k in range(3)), key=lambda a_: abs(math.remainder(a_-math.radians(SUN[1]), math.tau)))

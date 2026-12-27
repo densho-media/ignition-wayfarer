@@ -963,6 +963,9 @@ def dust_page(e, d, out_dir, revision, built):
     the page from the study's result, so it reads without WebGL; the 3D view is procedural and loads no model file."""
     out_dir.mkdir(parents=True, exist_ok=True)
     d = shield_terms.apply(d)                      # lab sentences under the current shield names (#77)
+    front = science_values.front()
+    d = {**d, **{k: front[k] for k in ('stack', 'largest_stopped_kg', 'checks')},
+         'headline': {**d['headline'], 'brow_breaches': front['grains_per_trip']['NOMINAL'], 'brow_breaches_per_trip': front['grains_per_trip']}}
     keep = ('study', 'provenance', 'constants', 'stack', 'regimes', 'regime_sources', 'speeds', 'masses', 'largest_stopped_kg', 'trip',
             'trip_items', 'levers', 'headline', 'vertex_2_6', 'cases', 'case_labels', 'checks', 'proto', 'contract')
     (out_dir / 'dust.json').write_text(json.dumps({k: d[k] for k in keep if k in d}, separators=(',', ':')))
@@ -987,8 +990,7 @@ def dust_page(e, d, out_dir, revision, built):
         ladder += (f'<tr><td>{esc(l)}</td><td class="num">{sig(v / 1e3)} km/s</td><td class="num">{sig(e1)} J</td>'
                    f'<td class="num">{sig(0.5 * K["amu"] * v * v / K["ev"])} eV</td><td>{esc(n)}</td></tr>')
     lv = d['levers']['NOMINAL']
-    i2 = lv['S'].index(2.0)
-    cases = ''.join(f'<tr><td>{esc(d["case_labels"][c][0])}</td><td class="num">{cnt(d["levers"][c]["brow"][i2])}</td><td class="num">{cnt(d["levers"][c]["engines"][0])}</td>'
+    cases = ''.join(f'<tr><td>{esc(d["case_labels"][c][0])}</td><td class="num">{cnt(front["grains_per_trip"][c])}</td><td class="num">{cnt(d["levers"][c]["engines"][0])}</td>'
                     f'<td class="num">{cnt(d["levers"][c]["att_items"]["blades"][d["levers"][c]["att"].index(0.2)])}</td>'
                     f'<td class="num">{cnt(d["levers"][c]["att_items"]["rings"][d["levers"][c]["att"].index(0.2)])}</td></tr>'
                     for c in d['cases'])
@@ -1001,12 +1003,13 @@ def dust_page(e, d, out_dir, revision, built):
     leg = science_values.leg_grains()
     certainty = story_certainty.section(
         'Double the speed and a grain hits with four times the energy. That part is certain. What the hit does to a shield at this speed is worked out from tests at a few km/s, and nobody has tested faster.',
-        'Move Impact speed from 7 km/s to cruise and watch Energy: that number is exact. Then open The trip and switch the dust from Low to Stress test. The same ship meets a few grains or hundreds of thousands. '
+        'Move Impact speed from 7 km/s to cruise and watch Energy: that number is exact. Then open The trip and switch the dust from Low to Stress test. The same shield lets through almost nothing or thousands of grains. '
         'That spread is how little is known about large grains far from the Sun.',
-        story_certainty.dust_rows(d['largest_stopped_cruise_range_kg'], lsk(vc)))
+        story_certainty.dust_rows())
     body = f'''<header><p class="eyebrow">Simulation · open problem</p><h1>{SIM_NAME["dust"]}</h1>
 <p class="lead">At {sig(vc / 1e3, 4)} km/s a grain of fine sand carries the energy of {sig(0.5e-9 * vc * vc / K["tnt"] * 1e3, 3)} g of TNT. In our model the same
-shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shield tests, but only about {kg(float(f'{lsk(vc):.1g}'))} at cruise. {marks.mark("model")}</p></header>
+shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shield tests, but only about {kg(float(f'{lsk(vc):.1g}'))} at cruise. {marks.mark("model")}
+Today's front layer flies {front["standoff_m"]:.0f} m ahead of the shield on the <a href="../protection/">Dust Lances</a>, so a broken grain has room to spread.</p></header>
 <ul class="keynums" aria-label="Dust in three numbers">
   <li><b>{cnt(h["brow_breaches"])}</b>grains through the front layer in one trip of an earlier flight plan</li>
   <li><b>{cnt(h["engine_breaches"])}</b>breaches of the engine fronts while braking</li>
@@ -1026,8 +1029,8 @@ shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shie
   </div>
   <p class="assumes case-note" id="case-note"></p>
   <p class="assumes trip-note">This trip was calculated for an earlier flight plan with four burns of {nom["meta"]["burn_d"]:.0f} days. Today's ship burns for
-    {listed_burns}, so its own count differs: about {cnt(leg["expected"])} grains through the front layer on each one-way leg.</p>
-  <p class="assumes trip-note">At test speeds our rule is usually too strict. At cruise nobody knows: the same shield could let through from fewer than one to about 73,000 grains per leg in expected dust.</p>
+    {listed_burns}, so its own count differs: about {cnt(leg["expected"])} grains through the front layer on each one-way leg, or one grain in about {1 / leg["expected"]:.0f} legs.</p>
+  <p class="assumes trip-note">{science_values.shield_doubt()}</p>
   <div class="itools">
     <span class="nav" role="toolbar" aria-label="Playback"><button id="play" aria-label="Pause">❚❚</button><button id="restart" aria-label="Replay">↺</button></span>
     <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">
@@ -1055,7 +1058,7 @@ shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shie
       <div class="lever"><label for="lv-att">Attitude accuracy <output id="lo-att"></output></label>
         <input type="range" id="lv-att" min="0" max="1000" step="1"><span class="meta">How far the ship's axis may stray from the dust's direction. The
         radiator blades sit only 2° inside the Bow Shield's shadow.</span></div>
-      <p class="presets"><button data-preset="drawn">As drawn</button><button data-preset="wide">A 30 m layer</button>
+      <p class="presets"><button data-preset="drawn">As drawn</button><button data-preset="near">The earlier 2 m layer</button>
         <button data-preset="all">Everything at its limit</button><button id="share">Copy a link to this design</button></p></div>
     <div class="readouts" id="s-read" aria-live="polite"></div>
   </div>
@@ -1080,7 +1083,7 @@ shield stops grains of about {kg(float(f'{lsk(7e3):.1g}'))} at the speed of shie
 <div class="scroll" tabindex="0"><table><thead><tr><th>Dust case</th><th>What it assumes</th></tr></thead><tbody>{case_rows}</tbody></table></div>
 <p class="meta">Cases are envelopes of the published measurements, not probabilities. The justified envelope is the Engine thread's Vertex 2.7
   proposal (<code>{esc(pv["justified_commit"])}</code>); its owner decision is open. The stress test stays a conditional safety gate.</p>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Dust</th><th>Through the 2 m layer</th><th>Engine-front breaches</th><th>Blade punctures</th>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Dust</th><th>Through the front layer</th><th>Engine-front breaches</th><th>Blade punctures</th>
   <th>Ring breaches</th></tr></thead><tbody>{cases}</tbody></table></div>
 <p class="meta">Design rule: at most {K["target_events"]} expected critical events per trip. One correction to the Vertex 2.6 path: a braking
   burn covers more distance than the accelerating burn of the same length, and Vertex 2.6 started both braking burns too late, so its home braking

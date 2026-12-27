@@ -80,7 +80,7 @@ def _build_subsystem(kind, c, s, asset_dir):
         return revision.shielding(c,s)
     elif kind=='EYE':
         import protection
-        protection.eye_turrets(c,s)
+        protection.eye_turrets(c,s);protection.scout_probes(c,s)
         front=length/2-p['eye_front_inset_m']; depth=p['eye_module_depth_m']
         r=s['eye']['aperture']['value']/2
         # Ring with a bore: the spine-continuation column of the forward shield passes through it without touching (FGR-006 load path).

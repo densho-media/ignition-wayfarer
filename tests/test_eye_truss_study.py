@@ -26,7 +26,8 @@ class EyeTrussStudyTests(unittest.TestCase):
     def test_outer_port_radius(self):
         port=self.s['forward_defense']['eye_wells']['outer_port']                 # FD-A04, AG-A04
         self.assertEqual((port['radius_m'],port['diameter_m']),(2.25,4.5))
-        self.assertGreaterEqual(fsh.eye_port_radius(self.s,fsh.disruptor_layers(self.s)[0]),port['radius_m'])
+        shallow=ep.variant(self.s,30.0)
+        self.assertGreaterEqual(fsh.eye_port_radius(shallow,fsh.disruptor_layers(shallow)[0]),port['radius_m'])
 
     def test_alternate_truss_rules(self):
         for r in (16.0,24.0):                                                     # FD-A01, AG-A01

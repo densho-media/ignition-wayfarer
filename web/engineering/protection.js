@@ -18,13 +18,13 @@ const cnt = v => (v >= 10 ? fmt(v) : v > 0 ? String(+v.toPrecision(2)) : '0');
 const COL = { vel: '#E7D36A', thrust: '#86DA95', lead: '#FF7F73', dust: '#C5C5C8', passive: '#E7C876', sensing: '#59E7EF', charged: '#8C83C5',
   fiction: '#D99AC9', narrow: '#D8EAFF', wide: '#5FE1F0', hull: '#263445', hullEdge: '#55667B', blade: 'rgba(255,132,60,', ring: 'rgba(134,218,149,',
   engine: '#34445A', engineEdge: '#8C9DB2', ghost: 'rgba(154,169,186,0.45)', text: '#C9D4E0', muted: '#9AA9BA' };
-const COMP = { bow: 'Bow Shield', skirt: 'Shield Skirt', stern: 'Stern Shield', armour: 'Engine Armour', net: 'Strike Net', eye: 'EYE turrets', lance: 'Lances' };
-const COMP_COL = { bow: COL.passive, skirt: COL.passive, stern: COL.passive, armour: '#F0A860', net: COL.sensing, eye: COL.sensing, lance: '#C5C5C8' };
+const COMP = { front: 'Front layers', bow: 'Bow Shield', cover: 'Rim Back Cover', stern: 'Stern Shield', armour: 'Engine Armour', net: 'Strike Net', eye: 'EYE turrets', lance: 'Lances' };
+const COMP_COL = { front: COL.passive, bow: COL.passive, cover: COL.passive, stern: COL.passive, armour: '#F0A860', net: COL.sensing, eye: COL.sensing, lance: '#C5C5C8' };
 const TITLE = { STOWED: 'At rest', ACCELERATION: 'Acceleration', COAST: 'Coast', SURVEY: 'Survey', FLIP: 'Flip', BRAKING: 'Braking', ENGINE_OUT: 'Engine out',
   POWER_LOSS: 'Power loss' };
 const EYE_WORD = { STOWED: 'stowed', DEPLOYING: 'swinging', FORWARD: 'looking ahead', AFT: 'looking aft', OFF_AXIS: 'leaning out 35°', FAULT_HELD: 'held',
   POWER_LOSS: 'spring-stowing' };
-const FRAMES = { ship: { x: -5, z: 0, wx: 420, wz: 120 }, bow: { x: 158, z: 22, wx: 64, wz: 70 }, stern: { x: -190, z: 0, wx: 64, wz: 104 } };
+const FRAMES = { ship: { x: -5, z: 0, wx: 440, wz: 120 }, bow: { x: 196, z: 0, wx: 84, wz: 104 }, stern: { x: -190, z: 0, wx: 64, wz: 104 } };
 
 const stage = $('#stage'), side = $('#dp-side'), aft = $('#dp-aft'), sctx = side.getContext('2d'), actx = aft.getContext('2d');
 const hud = $('#hud'), cap = $('#cap'), banner = $('#banner'), note = $('#layer-note');
@@ -44,7 +44,7 @@ function paintText() {
   const s = S(), m = s.mechanisms, v = s.row.v_m_s;
   const lit = m.plumes.map((p, k) => `N${k + 1} ${p.toLowerCase()}`).join(' · ');
   const eyes = m.turrets.map((t, k) => `F${k + 1} ${EYE_WORD[t.state] || t.state.toLowerCase()}${t.lid === 'OPEN' ? ', lid open' : ''}`);
-  const unc = s.uncovered.map(u => hrow(esc(u.where.split(' (')[0]), cnt(u.events_leg), `grains per leg, earlier flight plan · ${esc(u.note)}`, u.events_leg > D.rule ? 'bad' : ''));
+  const unc = s.uncovered.map(u => hrow(esc(u.where.split(' (')[0]), cnt(u.events_leg), `grains per leg · ${esc(u.note)}`, u.events_leg > D.rule ? 'bad' : ''));
   hud.innerHTML = [
     hrow('State', esc(TITLE[s.id]), `flight phase: ${esc(s.dpa4_phase.toLowerCase())} · ${esc(s.scenario === 'ref' ? 'earlier flight plan' : s.scenario.replace('_', ' ') + ' scenario')}`),
     hrow('Attitude', s.id === 'FLIP' ? 'turning' : esc(s.attitude.replace('_', ' ').toLowerCase())),
@@ -54,7 +54,7 @@ function paintText() {
     hrow('Engines', m.plumes.every(p => p === 'OFF') ? 'off' : `${m.plumes.filter(p => p !== 'OFF').length} lit`, esc(lit) + ` · L4 ${esc(m.l4.replace('_', ' ').toLowerCase())}`),
     hrow('EYE turrets', `${m.turrets.filter(t => t.state !== 'STOWED').length} out`, esc(eyes.join(' · '))),
     hrow('Stern Lance', esc(m.lance.replace('_', ' ').toLowerCase()), fiction() ? `field ${esc(m.field.toLowerCase())}: fictional, zero credit` : 'its field is not counted'),
-    ...(unc.length ? ['<div class="hsub">Not covered</div>', ...unc] : [hrow('Not covered', 'none')]),
+    ...(unc.length ? ['<div class="hsub">Gets through</div>', ...unc] : [hrow('Gets through', 'none')]),
   ].join('');
   cap.innerHTML = `<b>${esc(TITLE[s.id])}</b><span>${esc(s.caption)}</span>`;
   banner.textContent = fiction()
@@ -71,11 +71,12 @@ function layerNote() {
   const x = D.exposure.reference, out = [];
   for (const k of off) {
     if ((k === 'stern' || k === 'armour') && ef) out.push(`Without the Stern Shield and Engine Armour one leg of the earlier flight plan puts about ${cnt(x.engine_fronts)} grains through the engine fronts and ${cnt(x.stern_disc)} through the rest of the stern, against a budget of ${D.rule} (DUST-4).`);
+    else if (k === 'front' && bf) out.push(`Without the front layers every grain hits the Bow Shield whole. With only the near layer left, ${cnt(D.front.near_layer_only)} grains per leg get through instead of ${cnt(D.front.counts.expected)}.`);
     else if (k === 'bow' && bf) out.push('Without the Bow Shield every grain meets the tanks, rings and radiators head on. The model has no bare-bow count: it was never a design.');
-    else if (k === 'skirt' && ef) out.push('Without the Shield Skirt the back of the Bow Shield and the stowed turrets, r 37 to 45 m, stand in the open engine first.');
+    else if (k === 'cover' && ef) out.push(`Without the Rim Back Cover about ${cnt(D.front.back.nothing.expected)} grains per leg get into the back of the Bow Shield rim, instead of ${cnt(D.front.back.rim_back_cover.expected)}.`);
     else if (k === 'net') out.push('Without the Strike Net no hit is recorded: repair and the emergency rules lose their trigger.');
     else if (k === 'eye') out.push('Without the EYE turrets there is no look ahead: course and attitude decisions lose their cue.');
-    else if (k === 'lance') out.push('The Lance masts are also a sacrificial first contact on the axis. Their fields count zero either way.');
+    else if (k === 'lance') out.push('The forward lances hold the front layers. Their field counts zero either way.');
     else out.push(`${COMP[k]} does not lead in this state: switching it off changes nothing here.`);
   }
   note.textContent = [...new Set(out)].join(' ');
@@ -140,7 +141,7 @@ function compStyle(key, s, leadKeys) {
 function leadKeys(s) {
   if (s.id === 'STOWED') return [];
   if (s.id === 'FLIP') return ['net'];
-  return s.attitude === 'BOW_FIRST' ? ['bow'] : ['stern', 'armour', 'skirt'];
+  return s.attitude === 'BOW_FIRST' ? ['front', 'bow'] : ['stern', 'armour', 'cover'];
 }
 
 function drawSide(dt) {
@@ -189,24 +190,16 @@ function drawSide(dt) {
 
   // ---- the protection layers ----
   const st = (key, fn) => { const y = compStyle(key, s, lk); ctx.globalAlpha = y.alpha || 1; fn(y); ctx.globalAlpha = 1; };
-  // Bow Shield: the Brow cone and the disruptor layer 2 m ahead
-  const br = g.brow;
-  st('bow', y => {
-    poly(ctx, T, [[br.rim_aft_x, br.radius], [br.face_x, 7.4], [br.face_x, -7.4], [br.rim_aft_x, -br.radius], [br.rim_aft_x - 3.5, -br.radius], [br.rim_aft_x - 3.5, br.radius]],
-      y.fill ? 'rgba(231,200,118,0.55)' : null, y.stroke, y.lw, y.dash);
-    ctx.globalAlpha *= 0.9;
-    const dl = [[br.rim_aft_x + 2.6, br.radius], [br.face_x + 2, 7.4], [br.face_x + 2, -7.4], [br.rim_aft_x + 2.6, -br.radius]];
-    ctx.beginPath(); dl.forEach(([x, z], i) => { const [a, b] = T.P(x, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); });
-    ctx.strokeStyle = y.fill ? COL.passive : COL.ghost; ctx.lineWidth = Math.max(1.2, 0.5 * k); ctx.setLineDash(y.dash || [Math.max(2, 1.2 * k), Math.max(2, 1.2 * k)]); ctx.stroke(); ctx.setLineDash([]);
-  });
-  // Shield Skirt: r 37-45 m ring hung from the Brow rim on struts
-  const sk = g.skirt;
-  st('skirt', y => {
-    for (const sg of [1, -1]) {
-      line(ctx, T, sk.strut_from_x, sg * 41, sk.x, sg * 41, y.fill ? 'rgba(231,200,118,0.6)' : COL.ghost, 1, y.dash);
-      poly(ctx, T, plate(T, sk.x, sg * sk.r[0], sg * sk.r[1], Math.max(3, 0.6 * k)), y.fill, y.stroke, y.lw, y.dash);
+  const br = g.brow, faceLine = (nose, rim) => [[rim, br.radius], [nose, br.cone_r], [nose, -br.cone_r], [rim, -br.radius]];
+  st('bow', y => poly(ctx, T, [...faceLine(br.face_x, br.rim_x), [br.rim_aft_x, -br.radius], [br.rim_aft_x, br.radius]], y.fill ? 'rgba(231,200,118,0.55)' : null, y.stroke, y.lw, y.dash));
+  st('front', y => {
+    for (const q of br.layers) {
+      ctx.beginPath(); faceLine(q.x_nose, q.x_rim).forEach(([x, z], i) => { const [a, b] = T.P(x, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); });
+      ctx.strokeStyle = y.fill ? COL.passive : COL.ghost; ctx.lineWidth = Math.max(1.5, 0.4 * k); ctx.setLineDash(y.dash || []); ctx.stroke(); ctx.setLineDash([]);
     }
   });
+  const cv = g.cover;
+  st('cover', y => { for (const sg of [1, -1]) poly(ctx, T, plate(T, cv.x, sg * cv.r[0], sg * cv.r[1], Math.max(3, 0.6 * k)), y.fill, y.stroke, y.lw, y.dash); });
   // Stern Shield: the segmented disc on eight posts from the Crown hub aft face
   const sn = g.stern;
   st('stern', y => {
@@ -224,7 +217,7 @@ function drawSide(dt) {
   // forward Lance and stern Lance masts
   const sl = g.stern_lance, len = m.lance === 'STOWED' ? g.stern_lance_m.stowed : g.stern_lance_m.deployed;
   st('lance', y => {
-    line(ctx, T, g.fwd_lance.root_x, 0, g.fwd_lance.tip_x, 0, y.fill ? '#D5DDE6' : COL.ghost, Math.max(1.5, 0.9 * k), y.dash);
+    for (const z of g.fwd_lance.z) line(ctx, T, g.fwd_lance.root_x, z, g.fwd_lance.tip_x, z, y.fill ? '#D5DDE6' : COL.ghost, Math.max(1, 0.5 * k), y.dash);
     line(ctx, T, sl.root_x, 0, sl.root_x - len, 0, y.fill ? '#D5DDE6' : COL.ghost, Math.max(1.5, 0.9 * k), y.dash);
   });
   // EYE turrets (F1/F2 above, F3/F4 below): arm from the hinge, head along its polar angle, line of sight when the lid is open
@@ -278,9 +271,9 @@ function drawSide(dt) {
       text(ctx, 'Veil, far ahead · zero credit', a, b - 56 * k * Math.abs(Math.cos(T.phi)) - 6, COL.fiction, 'center');
     }
     if (fx.has('L08')) for (const sg of [1, -1]) {
-      const [a, b] = T.P(br.face_x + 4, sg * 43); ctx.strokeStyle = COL.fiction; ctx.setLineDash([3, 3]);
+      const [a, b] = T.P(br.rim_x + 3, sg * 42.6); ctx.strokeStyle = COL.fiction; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(a - 6, b - 6); ctx.lineTo(a + 6, b); ctx.lineTo(a - 6, b + 6); ctx.stroke(); ctx.setLineDash([]);
-      if (sg > 0) text(ctx, 'Crown close-in role · zero credit', a, b - 12, COL.fiction, 'center');
+      if (sg > 0) text(ctx, 'dust guns · zero credit', a, b - 12, COL.fiction, 'center');
     }
   }
 
@@ -288,9 +281,7 @@ function drawSide(dt) {
   for (const u of s.uncovered) {
     ctx.strokeStyle = COL.lead; ctx.fillStyle = 'rgba(255,127,115,0.18)'; ctx.lineWidth = 2;
     if (u.zone === 'GAP-BOW') {
-      const pts = [[br.rim_aft_x + 5, br.radius + 2], [br.face_x + 5, 8], [br.face_x + 5, -8], [br.rim_aft_x + 5, -br.radius - 2]];
-      ctx.beginPath(); pts.forEach(([x, z], i) => { const [a, b] = T.P(x, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.stroke();
-      const [a, b] = T.P(br.face_x + 8, -8); text(ctx, `≈${cnt(u.events_leg)} grains/leg get past`, a, b, COL.lead, Math.cos(T.phi) >= 0 ? 'left' : 'right', true);
+      const [a, b] = T.P(br.layers.at(-1).x_nose, -60); text(ctx, `≈${cnt(u.events_leg)} grains/leg get past`, a, Math.min(b + 26, ui.h - (ui.w < 700 ? 40 : 120)), u.events_leg > D.rule ? COL.lead : COL.text, 'center', true);
     } else if (u.zone === 'ENGINE_BORES') {
       for (const zc of [17.74, -17.74]) { const [a, b] = T.P(am.x - 1, zc); ctx.beginPath(); ctx.arc(a, b, Math.max(4, am.r_in * k), 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); }
       const [a, b] = T.P(am.x + 4, -34); text(ctx, `bores: ≈${cnt(u.events_leg)}/leg`, a, b, COL.lead, Math.cos(T.phi) >= 0 ? 'left' : 'right', true);   // on the hull side, clear of the plume and the panels
@@ -306,7 +297,7 @@ function drawSide(dt) {
 
   // ---- labels on the protection parts (the highlighted one, and the leading ones) ----
   const lab = {      // anchor on the part, label outside the hull envelope
-    bow: [[br.face_x - 2, 38], [br.face_x - 4, 58]], skirt: [[sk.x, -42], [sk.x - 6, -58]], stern: [[sn.x, 33], [sn.x + 4, 58]],
+    front: [[br.layers.at(-1).x_nose, 10], [br.layers.at(-1).x_nose - 2, 58]], bow: [[br.rim_x, -44], [br.rim_x - 12, -58]], cover: [[cv.x, -42], [cv.x - 6, -58]], stern: [[sn.x, 33], [sn.x + 4, 58]],
     armour: [[am.x, -17.74 - am.lip_r], [am.x - 2, -58]], net: [[sn.x - 0.1, -4], [sn.x + 16, -66]],
     eye: [[g.turret.hinge_x, g.turret.hinge_r], [g.turret.hinge_x - 16, 66]], lance: [[sl.root_x - len, 0], [sl.root_x - len - 4, 66]],
   };
@@ -349,7 +340,7 @@ function drawAft() {
   const s = S(), m = s.mechanisms, ctx = actx, W = ui.aw, H = ui.ah, g = G, k = Math.min(W, H) / 2 / 48, cx = W / 2, cy = H / 2;
   const at = (y, z) => [cx - y * k, cy - z * k];
   ctx.setTransform(ui.dpr, 0, 0, ui.dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(231,200,118,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, g.brow.radius * k, 0, 2 * Math.PI); ctx.stroke();  // Bow Shield rim, 357 m ahead
+  ctx.strokeStyle = 'rgba(231,200,118,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, g.brow.radius * k, 0, 2 * Math.PI); ctx.stroke();  // Bow Shield rim, far ahead
   const ef = s.attitude === 'ENGINE_FIRST' && s.id !== 'STOWED' && s.id !== 'FLIP';
   const seg = (key, list) => {
     const on = ui.on.has(key), hot = ui.hot === key;
@@ -359,7 +350,7 @@ function drawAft() {
       ctx.strokeStyle = on ? (ef ? 'rgba(255,127,115,0.55)' : 'rgba(10,15,21,0.9)') : COL.ghost; ctx.lineWidth = 0.7; ctx.setLineDash(on ? [] : [3, 3]); ctx.stroke(); ctx.setLineDash([]);
     }
   };
-  seg('skirt', g.skirt.segments);
+  seg('cover', [[...g.cover.r, 0, 180], [...g.cover.r, 180, 360]]);
   seg('stern', g.stern.segments);
   // ports: the engines leave aft through them; the Lance runs out through the central one
   ctx.save(); ctx.globalCompositeOperation = 'destination-out';

@@ -1,5 +1,5 @@
 // Engineering · Dust: what hits at speed (tools/story.py writes engineering/dust/ and its dust.json from the dust-impacts study).
-// Three views of one open problem. One grain: a grain strikes the Bow Shield stack (sacrificial disruptor layer, the 2.0 m stand-off, the
+// Three views of one open problem. One grain: a grain strikes the Bow Shield stack (sacrificial front layer, its gap drawn shorter, the
 // shield skin) twice with one camera, on the left at 7 km/s, a speed at which shields are tested, on the right at the visitor's speed. The trip:
 // a schematic Wayfarer flies the Vertex research mission through the T02 dust environment, bow first while accelerating and engine
 // first while braking. Your shield: the same trip with the visitor's stand-offs and attitude accuracy. The page computes no new
@@ -21,6 +21,7 @@ const touch = matchMedia('(pointer: coarse)').matches;
 let D = null, K = null;
 let mode = 'grain', dcase = 'NOMINAL';
 let gv = 0, gm = 1e-9;                               // grain speed (m/s) and mass (kg)
+const DRAWN_GAP_M = 2;                                // the front layer's real gap is drawn shortened in One grain, clouds with it
 let lv = { brow: 2, eng: 0, att: 0.2 };              // the visitor's levers
 const REF_V = 7e3;                                   // the left side: where Whipple shields are tested
 
@@ -190,7 +191,7 @@ function buildGrain() {
   const s = new THREE.Scene(); s.background = new THREE.Color(0x05070b);
   lights(s, 10, 2.2);
   // a section cut through the stack: 2.6 m tall, cut 0.45 m beside the impact so that the gap between layer and skin can be seen
-  const P = 2.6, Z0 = -1.55, Z1 = 0.45, S = D.stack.standoff_m;
+  const P = 2.6, Z0 = -1.55, Z1 = 0.45, S = DRAWN_GAP_M;
   const plate = (t, c, r) => new THREE.Mesh(new THREE.BoxGeometry(t, P, Z1 - Z0).translate(0, 0, (Z0 + Z1) / 2), plateMaterial(c, r));
   G.wall = plate(0.06, 0x6b7480, 0.55); s.add(G.wall);
   G.bump = plate(0.035, 0xa08a55, 0.7); G.bump.position.x = S; s.add(G.bump);
@@ -218,7 +219,7 @@ function buildGrain() {
 }
 // What one side shows at visual time t for the grain result r.
 function grainSide(r, v, t) {
-  const S = D.stack.standoff_m, hit = G.hit, eL = Math.log10(Math.max(r.E_J, 1e-12));
+  const S = DRAWN_GAP_M, shrink = DRAWN_GAP_M / D.stack.standoff_m, hit = G.hit, eL = Math.log10(Math.max(r.E_J, 1e-12));
   const col = REG_COL[r.regime] || [1, 1, 1];
   const ti = GT.approach, ta = t - ti;
   // grain and streak: drawn 40 times its size (at least 4 mm) so it can be seen
@@ -239,7 +240,7 @@ function grainSide(r, v, t) {
   // the cloud reaching the skin
   const tw = ta - GT.cross, q = r.cloud_J_m2 != null ? r.cloud_J_m2 / r.allow_J_m2 : (r.wall_crater_m ? 1 : 0);
   const wa = tw < 0 ? 0 : Math.exp(-tw * 2.2) * Math.min(Math.max(Math.log10(q) + 2, 0), 3) / 2;
-  G.flash2.visible = wa > 0.003; G.flash2.position.set(0.05, hit.x, hit.y); G.flash2.scale.setScalar((r.cloud_r_m || 0.3) * 1.6);
+  G.flash2.visible = wa > 0.003; G.flash2.position.set(0.05, hit.x, hit.y); G.flash2.scale.setScalar((r.cloud_r_m * shrink || 0.3) * 1.6);
   G.flash2.material.color.setRGB(1 * wa, 0.5 * wa, 0.25 * wa);
   // shock shell for impacts beyond any test
   const sh = r.regime === 'beyond any test' || r.regime === 'turns to plasma';
@@ -247,7 +248,7 @@ function grainSide(r, v, t) {
   if (G.shell.visible) { G.shell.position.set(S, hit.x, hit.y); G.shell.scale.setScalar(0.05 + ta * (0.6 + 0.12 * Math.max(eL, 0))); G.shell.material.uniforms.uA.value = (1 - ta / 1.2) * Math.min(0.2 + 0.1 * Math.max(eL, 0), 1.2); }
   // particles
   const U = G.cloud.material.uniforms;
-  U.uT.value = ta; U.uA.value.set(S, hit.x, hit.y); U.uR.value = r.disrupted ? r.cloud_r_m : 0.08; U.uIntact.value = r.disrupted ? 0 : 1;
+  U.uT.value = ta; U.uA.value.set(S, hit.x, hit.y); U.uR.value = r.disrupted ? r.cloud_r_m * shrink : 0.08; U.uIntact.value = r.disrupted ? 0 : 1;
   U.uN.value = r.outcome === 'stopped' && !r.disrupted ? 0.08 : Math.min(Math.max((eL + 7) / 12, 0.12), 1);
   U.uSpeed.value = 1 / GT.cross; U.uBreach.value = r.breach ? 1 : 0;
   U.uC1.value.setRGB(...col); U.uC2.value.setRGB(...(r.regime === 'shatters' || r.regime === 'bounces and dents' ? [0.5, 0.48, 0.45] : [1, 0.35, 0.12]));
@@ -260,7 +261,7 @@ function grainSide(r, v, t) {
   const on = tw > 0;
   if (r.disrupted) {
     const sc = Math.min(Math.max(Math.log10(Math.max(q, 1e-9)) + 2.3, 0) / 2.3, 1.4);
-    W.uSpot.value = r.cloud_r_m * 0.7; W.uScorch.value = on ? Math.min(sc, 1) : 0;
+    W.uSpot.value = r.cloud_r_m * shrink * 0.7; W.uScorch.value = on ? Math.min(sc, 1) : 0;
     W.uHeat.value = on ? sc * sc * (r.breach ? 1.2 : 0.35) * (0.4 + 1.6 * Math.exp(-tw * 1.1)) : 0;
     W.uHole.value = on && r.breach ? Math.min(0.06 + 0.22 * Math.log10(q), 0.75) : 0; W.uCrack.value = on && r.breach ? 1 : 0;
   } else {
@@ -274,20 +275,23 @@ function grainSide(r, v, t) {
 
 // ---- the trip -------------------------------------------------------------------------------------------------------------------------
 const TR = {};
+const NOSE_R = 24.2, CONE = Math.tan(Math.PI / 6), LANCES = [[0, 0], ...[0, 1, 2, 3, 4, 5].map(k => [20 * Math.cos(k * Math.PI / 3), 20 * Math.sin(k * Math.PI / 3)])];
+const coneDrop = radius => Math.max(0, radius - NOSE_R) * CONE;
 const SHIP = { brow_x: 122.5, aft_x: -167, eng_r: 11.4358, eng_a: 24, eng_len: 32, eng_x: -164.5 };
 function buildTrip() {
   const s = new THREE.Scene(); s.background = new THREE.Color(0x05070b);
   lights(s, 400, 1.2);
   const ship = new THREE.Group(); s.add(ship); TR.ship = ship;
   const metal = (c, r = 0.5, m = 0.5) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
-  // the Bow Shield (Brow): flat hub to r 7.4 m at x 122.5, cone to r 45 m at x 119.5, a conical truss behind it (MODEL.md, Forward defense)
-  const lathe = new THREE.LatheGeometry([new THREE.Vector2(0.01, 122.5), new THREE.Vector2(7.4, 122.5), new THREE.Vector2(45, 119.5), new THREE.Vector2(45, 116.4),
-    new THREE.Vector2(7, 112), new THREE.Vector2(0.01, 112)].map(p => new THREE.Vector2(p.x, p.y)), 72);
-  lathe.rotateZ(-Math.PI / 2);
-  TR.brow = new THREE.Mesh(lathe, metal(0x8a7448, 0.75, 0.25)); ship.add(TR.brow);
-  TR.layer = new THREE.Mesh(new THREE.CircleGeometry(45, 72).rotateY(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xc8a861, roughness: 0.8,
+  const turned = points => new THREE.LatheGeometry(points.map(([radius, x]) => new THREE.Vector2(radius, x)), 72).rotateZ(-Math.PI / 2);
+  const nose = SHIP.brow_x, rim = nose - coneDrop(45);
+  TR.brow = new THREE.Mesh(turned([[0.01, nose], [NOSE_R, nose], [45, rim], [45, rim - 3.5], [7, rim - 3.5], [0.01, rim - 3.5]]), metal(0x8a7448, 0.75, 0.25)); ship.add(TR.brow);
+  TR.layer = new THREE.Mesh(turned([[0.01, 0], [NOSE_R, 0], [45, -coneDrop(45)]]), new THREE.MeshStandardMaterial({ color: 0xc8a861, roughness: 0.8,
     metalness: 0.1, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
   ship.add(TR.layer);
+  TR.lances = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.6, 0.9, 1, 16).rotateZ(-Math.PI / 2).translate(0.5, 0, 0), metal(0xb9c2cc, 0.45, 0.6), LANCES.length);
+  LANCES.forEach(([y, z], k) => TR.lances.setMatrixAt(k, new THREE.Matrix4().makeTranslation(0, y, z)));
+  TR.lances.position.x = nose; ship.add(TR.lances);
   const body = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 6.5, SHIP.brow_x - 3 - SHIP.aft_x, 32).rotateZ(Math.PI / 2), metal(0x7c8590, 0.55, 0.55));
   body.position.x = (SHIP.brow_x - 3 + SHIP.aft_x) / 2; ship.add(body);
   TR.rings = [];
@@ -353,7 +357,7 @@ function tripData() {
   for (let i = 1; i < rows.length; i++) vis.push(vis[i - 1] + (rows[i][ix.orient] === 'BROADSIDE' || rows[i - 1][ix.orient] === 'BROADSIDE' ? 1.6 : 0.16));
   // shield mode: scale each counter to the lever's end-of-trip total (the shape over time is the drawn trip's)
   const L = D.levers[dcase], end = rows[rows.length - 1];
-  const scale = { brow: 1, engines: 1, blades: 1, rings: 1, body: 1, optics: 1 };
+  const scale = { brow: end[ix.cum_brow] > 0 ? D.headline.brow_breaches_per_trip[dcase] / end[ix.cum_brow] : 0, engines: 1, blades: 1, rings: 1, body: 1, optics: 1 };
   if (mode === 'shield') {
     const o = shieldNumbers();
     for (const k of ['brow', 'engines', 'blades', 'rings', 'body']) scale[k] = end[ix[`cum_${k}`]] > 0 ? o[k] / end[ix[`cum_${k}`]] : 0;
@@ -377,7 +381,7 @@ function spark(pos, size, c, life, now) {
 const ITEM_COL = { brow: [1, 0.3, 0.2], engines: [1, 0.25, 0.15], blades: [1, 0.5, 0.15], rings: [1, 0.2, 0.3], body: [1, 0.2, 0.3] };
 function itemPoint(k, r) {
   const v = new THREE.Vector3();
-  if (k === 'brow' || k === 'layer') { const a = r() * 6.283, rr = 45 * Math.sqrt(r()); v.set(k === 'layer' ? TR.layer.position.x + 0.3 : SHIP.brow_x + 0.5, Math.cos(a) * rr, Math.sin(a) * rr); }
+  if (k === 'brow' || k === 'layer') { const a = r() * 6.283, rr = 45 * Math.sqrt(r()); v.set((k === 'layer' ? TR.layer.position.x + 0.3 : SHIP.brow_x + 0.5) - coneDrop(rr), Math.cos(a) * rr, Math.sin(a) * rr); }
   else if (k === 'engines') { const e = TR.engines[Math.floor(r() * 4)], a = r() * 6.283, rr = SHIP.eng_r * Math.sqrt(r()); v.set(SHIP.eng_x - SHIP.eng_len - 0.5, e.position.y + Math.cos(a) * rr, e.position.z + Math.sin(a) * rr); }
   else if (k === 'blades') { const b = TR.blades[Math.floor(r() * 4)]; const k2 = 1.2 + 0.5 * r(); v.set(b.position.x + (r() - 0.5) * 182, b.position.y * k2, b.position.z * k2); }
   else if (k === 'rings') { const t = TR.rings[Math.floor(r() * 2)], a = r() * 6.283; v.set(t.position.x, Math.cos(a) * 30, Math.sin(a) * 30); }
@@ -401,7 +405,8 @@ function tripUpdate() {
   const rate = lerp(a[ix.lead_1J_per_s], b[ix.lead_1J_per_s], f);
   U.uN.value = Math.min(Math.max(Math.log10(Math.max(lerp(a[ix.lead_per_s], b[ix.lead_per_s], f), 1e-6)) / 7, 0.05), 1);
   U.uA.value = 0.35 + 0.4 * Math.min(v / K.v_cruise, 1);
-  TR.layer.position.x = SHIP.brow_x + (mode === 'shield' ? lv.brow : D.stack.standoff_m);
+  const ahead_m = mode === 'shield' ? lv.brow : D.stack.standoff_m;
+  TR.layer.position.x = SHIP.brow_x + ahead_m; TR.lances.scale.x = ahead_m;
   TR.layer.visible = true;
   TR.engBumpers.visible = mode === 'shield' && lv.eng > 0;
   for (const d of TR.engBumpers.children) d.position.set(SHIP.eng_x - SHIP.eng_len - lv.eng, d.userData.y, d.userData.z);
@@ -499,7 +504,7 @@ function paintHud(info) {
     hud.innerHTML = row('Speed', KMS(gv), `${sig(100 * gv / K.c, 2)} % of light`) + row('Energy', J(r.E_J), TNTF(r.tnt_kg))
       + row('Per nucleon', EV(r.keV_per_u), 'a nucleon is one proton or neutron') + row('The grain', r.regime, `${M_(r.d_m)} across, ${KG(gm)}`)
       + row('Outcome', OUT[r.outcome], r.cloud_J_m2 != null ? `cloud ${N(r.cloud_J_m2)} J/m² on the skin, ${N(r.allow_J_m2)} allowed` : '', r.breach ? 'bad' : 'ok');
-    $('clock').textContent = u < GT.approach ? `${sig(D.stack.standoff_m / gv * 1e6, 2)} µs from layer to skin` : u < GT.approach + GT.cross ? 'impact: slowed about 10⁶×' : 'after the impact';
+    $('clock').textContent = u < GT.approach ? `${sig(D.stack.standoff_m, 2)} m from layer to skin, drawn shorter: ${sig(D.stack.standoff_m / gv * 1e6, 2)} µs` : u < GT.approach + GT.cross ? 'impact: slowed about 10⁶×' : 'after the impact';
     $('side-a').querySelector('small').textContent = `${OUT[gRef.outcome]}, ${J(gRef.E_J)}`;
     $('side-b').querySelector('small').textContent = `${OUT[gRes.outcome]}, ${J(gRes.E_J)}`;
     evcap.innerHTML = '';
@@ -509,7 +514,7 @@ function paintHud(info) {
     const lead = a[ix.orient] === 'BOW_FIRST' ? 'the Bow Shield' : a[ix.orient] === 'ENGINE_FIRST' ? 'engine fronts' : 'the side';
     hud.innerHTML = row('Mission day', `${Math.round(info.day).toLocaleString('en')}`, a[ix.phase]) + row('Speed', KMS(info.v), `${sig(100 * info.v / K.c, 2)} % of light, ${sig(info.r, 3)} AU from the Sun`)
       + row('Leading face', esc(lead), `${N(lerp(a[ix.lead_per_s], info.row === a ? a[ix.lead_per_s] : a[ix.lead_per_s], 0))} grains/s, ${N(info.rate)} above 1 J, ${N(info.W)} W`)
-      + row(mode === 'shield' ? `Grains through the ${sig(lv.brow, 2)} m layer` : 'Grains through the 2 m layer', CNT(cum('brow')), 'each one breaches the Bow Shield skin', cum('brow') > 0.1 ? 'bad' : '')
+      + row(mode === 'shield' ? `Grains through the ${sig(lv.brow, 2)} m layer` : 'Grains through the front layer', CNT(cum('brow')), 'each one breaches the Bow Shield skin', cum('brow') > 0.1 ? 'bad' : '')
       + row('Engine-front breaches', CNT(cum('engines')), mode === 'shield' && lv.eng > 0 ? `${sig(lv.eng, 2)} m bumper` : 'bare 5 mm face', cum('engines') > 0.1 ? 'bad' : '')
       + row('Radiator blade punctures', CNT(cum('blades')), `${mode === 'shield' ? lv.att : 0.2}° attitude error`, cum('blades') > 0.1 ? 'bad' : '');
     const ph = TRIP.t.phases.findIndex(p => info.row && TRIP.rows.indexOf(info.row) >= p.i0 && TRIP.rows.indexOf(info.row) <= p.i1);
@@ -619,11 +624,11 @@ async function load() {
 
 async function start() {
   D = INLINE ? INLINE.data : await fetch(DATA).then(r => r.json());
-  K = D.constants; gv = K.v_cruise;
+  K = D.constants; gv = K.v_cruise; lv.brow = D.stack.standoff_m;
   const h = location.hash, auto = /[#&]autostart/.test(h);
   const hm = /mode=(\w+)/.exec(h); if (hm && ['grain', 'trip', 'shield'].includes(hm[1])) mode = hm[1];
   const hc = /case=(\w+)/.exec(h); if (hc && D.levers[hc[1]]) dcase = hc[1];
-  const hl = /lv=([\d.]+),([\d.]+),([\d.]+)/.exec(h); if (hl) lv = { brow: +hl[1] || 2, eng: +hl[2], att: +hl[3] || 0.2 };
+  const hl = /lv=([\d.]+),([\d.]+),([\d.]+)/.exec(h); if (hl) lv = { brow: +hl[1] || D.stack.standoff_m, eng: +hl[2], att: +hl[3] || 0.2 };
   $('g-speed').addEventListener('input', ev => { gv = 1e3 * Math.pow(K.v_cruise / 1e3, +ev.target.value / 1000); paintGrainPanel(); replay(); });
   $('g-mass').addEventListener('input', ev => { gm = Math.pow(10, -18 + 15 * +ev.target.value / 1000); paintGrainPanel(); replay(); });
   for (const b of document.querySelectorAll('[data-speed]')) b.addEventListener('click', () => { gv = D.speeds[+b.dataset.speed][1]; paintGrainPanel(); if (mode !== 'grain') setMode('grain'); replay(); });
@@ -636,7 +641,7 @@ async function start() {
   $('lv-brow').addEventListener('input', ev => { lv.brow = fromS(+ev.target.value); onLever(); });
   $('lv-eng').addEventListener('input', ev => { lv.eng = +ev.target.value < 5 ? 0 : fromS(+ev.target.value); onLever(); });
   $('lv-att').addEventListener('input', ev => { lv.att = +(0.05 * Math.pow(60, +ev.target.value / 1000)).toPrecision(2); onLever(); });
-  const PRE = { drawn: { brow: 2, eng: 0, att: 0.2 }, wide: { brow: 30, eng: 0, att: 0.2 }, all: { brow: 300, eng: 300, att: 0.05 } };
+  const PRE = { drawn: { brow: D.stack.standoff_m, eng: 0, att: 0.2 }, near: { brow: 2, eng: 0, att: 0.2 }, all: { brow: 300, eng: 300, att: 0.05 } };
   for (const b of document.querySelectorAll('[data-preset]')) b.addEventListener('click', () => { lv = { ...PRE[b.dataset.preset] }; onLever(); });
   $('share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; } catch { $('share').textContent = 'Copy the address bar'; } });
   for (const b of document.querySelectorAll('.ign-modes [data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode));

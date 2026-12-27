@@ -43,20 +43,21 @@ def brow_frame(s):
     c = s['forward_shield']['rear_construction']; t = fsh.truss(s)
     keep = t['member_radius']+fsh.clearance(s)
     rings = sorted({r['radius'] for k, r in enumerate(t['rings']) if f"Truss_Ring_{k+1:02}" not in t['removed']})
-    return dict(skin=lambda r: fsh.skin_aft_at(s, r), truss=lambda r: fsh.truss_aft_at(s, r), slope=fsh.skin_aft_at(s, 10.0)-fsh.skin_aft_at(s, 11.0),
-                keep=keep, rings=rings, hoops=list(c['joint_hoop_r_m']), joint_w=c['joint_width_m'], joint_deg=list(c['joint_deg_offsets']),
+    return dict(skin=lambda r: fsh.skin_aft_at(s, r), truss=lambda r: fsh.truss_aft_at(s, r), slope=lambda r: (fsh.skin_aft_at(s, r)-fsh.skin_aft_at(s, r+1e-3))/1e-3,
+                keep=keep, rings=rings, knee=[fsh.cone_start_radius(s)] if fsh.steep_cone(s) else [], hoops=list(c['joint_hoop_r_m']), joint_w=c['joint_width_m'], joint_deg=list(c['joint_deg_offsets']),
                 spokes=[sp['azimuth'] for sp in t['spokes']], member=t['member_radius'], wells=well_keepouts(s))
 
 
 def well_keepouts(s):
-    """[(y, z, radius)] the aft-face panels stay clear of: none at r4 (the wells sit in the hub, inside the panel zone's inner edge); with an
+    """[(y, z, radius)] the aft-face panels stay clear of: the outer lance canisters; no wells at r4 (the wells sit in the hub, inside the panel zone's inner edge); with an
     outer Eye layout (forward_defense.eye_layout) each cone well with its alternate-truss collar, the collar's member radius and the clearance."""
     import forward_shield as fsh
+    lances = [(q['y'], q['z'], q['radius']+fsh.clearance(s)) for q in fsh.canister_keepouts(s)]
     if not fsh.eye_layout_active(s):
-        return []
+        return lances
     import eye_truss_study as ets
     R = ets.collar_radius(s)+fsh.prototype(s)['truss_member_radius_m']+fsh.clearance(s)
-    return [(w['y'], w['z'], R) for w in fsh.wells(s)]
+    return lances+[(w['y'], w['z'], R) for w in fsh.wells(s)]
 
 
 def clear_of_wells(f, q):
@@ -70,6 +71,7 @@ def brow_bands(s, f):
     q = pd.params(s, PACK)['brow']; seam = q['seam_m']; r0, r1 = q['r_m']
     cuts = [(h-f['joint_w']/2-seam/2, h+f['joint_w']/2+seam/2) for h in f['hoops']]+[(R-f['keep']-seam/2, R+f['keep']+seam/2) for R in f['rings']]
     cuts.append((q['protected_r_m']-f['joint_w']/2-seam/2, q['protected_r_m']+f['joint_w']/2+seam/2))
+    cuts += [(k-f['joint_w']-seam, k+f['joint_w']+seam) for k in f['knee']]          # no flat panel spans the bend of the steep cone
     out, at = [], r0
     for a, b in sorted(set(cuts)):
         if a > at:
@@ -97,7 +99,7 @@ def brow_point(f, r, off, phi):
 
 def brow_axes(f, r, phi):
     """(tangential, along-cone radial, aft normal) unit vectors on the aft face."""
-    k = f['slope']; n = math.sqrt(1+k*k)
+    k = f['slope'](r); n = math.sqrt(1+k*k)
     return ((0.0, -math.sin(phi), math.cos(phi)), (-k/n, math.cos(phi)/n, math.sin(phi)/n), (-1/n, -k*math.cos(phi)/n, -k*math.sin(phi)/n))
 
 

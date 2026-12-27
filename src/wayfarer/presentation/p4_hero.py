@@ -44,7 +44,7 @@ def cameras(s):
     rad = lambda x, r, deg: Vector((x, r*math.cos(math.radians(deg)), r*math.sin(math.radians(deg))))
     box = lambda x0, x1, r: [Vector(p) for p in itertools.product((x0, x1), (-r, r), (-r, r))]
     port = next(f for f in hg.service_fittings(s) if f['name'] == 'Dock_Primary'); pd_ = math.degrees(port['theta'])
-    whole = box(dm['exit']-6, st['lance_tip'], R); mid = Vector(((dm['exit']+st['lance_tip'])/2, 0, 0))
+    whole = box(dm['exit']-6, st['lance_tip_extended'], R); mid = Vector(((dm['exit']+st['lance_tip_extended'])/2, 0, 0))
     u = rad(0, 1, 330.0); t = rad(0, 1, 60.0)
     return {'induction': (rad(port['x'], port['r1'], pd_)+Vector((-2.0, 0, 0)), rad(port['x']-1.5, 36.0, pd_+12.0), None, 22.0),
             'departure': (mid, Vector((.62, 0, 0))+u*.75+t*.22, whole, 35.0),

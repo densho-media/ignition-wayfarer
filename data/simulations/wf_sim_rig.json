@@ -3,7 +3,7 @@
  "contract_version": 44,
  "asset_id": "WF.WAYFARER.001",
  "spec_schema": 5,
- "spec_hash": "2990fc189b37bd92e667b0bcde2f6a12429c704187f0d0bf39ff4d011866f050",
+ "spec_hash": "e7df3a97dc2230365275942ba3ce449b3f8c3e92e57de2fc501b5ba4b76c8b4b",
  "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
  "generated_by": "WF_PROXY_P1_001",
  "coordinates": {
@@ -1218,7 +1218,7 @@
    "role": "centre of the fixed forward shield face; the shield never moves",
    "known": true,
    "position_m": [
-    177.9938,
+    186.9938,
     0.0,
     0.0
    ],
@@ -1327,7 +1327,7 @@
    "role": "centre of the PROTOTYPE diversion-field display zone around and behind the Lance",
    "known": true,
    "position_m": [
-    183.9938,
+    214.2938,
     0.0,
     0.0
    ],
@@ -1375,8 +1375,8 @@
    "role": "Aegis Dustbreak Crown bay 01: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    42.75,
+    174.07568021535167,
+    42.7,
     0.0
    ],
    "axis": [
@@ -1425,9 +1425,9 @@
    "role": "Aegis Dustbreak Crown bay 02: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    37.02258601178475,
-    21.374999999999996
+    174.07568021535167,
+    36.979284741595535,
+    21.349999999999998
    ],
    "axis": [
     1.0,
@@ -1475,9 +1475,9 @@
    "role": "Aegis Dustbreak Crown bay 03: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    21.375000000000004,
-    37.02258601178475
+    174.07568021535167,
+    21.350000000000005,
+    36.97928474159553
    ],
    "axis": [
     1.0,
@@ -1525,9 +1525,9 @@
    "role": "Aegis Dustbreak Crown bay 04: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    2.6176825331774673e-15,
-    42.75
+    174.07568021535167,
+    2.6146209161795992e-15,
+    42.7
    ],
    "axis": [
     1.0,
@@ -1575,9 +1575,9 @@
    "role": "Aegis Dustbreak Crown bay 05: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    -21.37499999999999,
-    37.02258601178475
+    174.07568021535167,
+    -21.34999999999999,
+    36.979284741595535
    ],
    "axis": [
     1.0,
@@ -1625,9 +1625,9 @@
    "role": "Aegis Dustbreak Crown bay 06: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    -37.02258601178475,
-    21.374999999999996
+    174.07568021535167,
+    -36.979284741595535,
+    21.349999999999998
    ],
    "axis": [
     1.0,
@@ -1675,9 +1675,9 @@
    "role": "Aegis Dustbreak Crown bay 07: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    -42.75,
-    5.235365066354935e-15
+    174.07568021535167,
+    -42.7,
+    5.2292418323591984e-15
    ],
    "axis": [
     1.0,
@@ -1725,9 +1725,9 @@
    "role": "Aegis Dustbreak Crown bay 08: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    -37.02258601178476,
-    -21.37499999999999
+    174.07568021535167,
+    -36.97928474159554,
+    -21.34999999999999
    ],
    "axis": [
     1.0,
@@ -1775,9 +1775,9 @@
    "role": "Aegis Dustbreak Crown bay 09: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    -21.375000000000018,
-    -37.02258601178474
+    174.07568021535167,
+    -21.35000000000002,
+    -36.97928474159552
    ],
    "axis": [
     1.0,
@@ -1825,9 +1825,9 @@
    "role": "Aegis Dustbreak Crown bay 10: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    -7.853047599532402e-15,
-    -42.75
+    174.07568021535167,
+    -7.843862748538798e-15,
+    -42.7
    ],
    "axis": [
     1.0,
@@ -1875,9 +1875,9 @@
    "role": "Aegis Dustbreak Crown bay 11: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    21.375000000000004,
-    -37.02258601178475
+    174.07568021535167,
+    21.350000000000005,
+    -36.97928474159553
    ],
    "axis": [
     1.0,
@@ -1925,9 +1925,9 @@
    "role": "Aegis Dustbreak Crown bay 12: stowed carriage centre; axis +X (fire direction), up radially outward",
    "known": true,
    "position_m": [
-    173.08369361702128,
-    37.02258601178474,
-    -21.375000000000018
+    174.07568021535167,
+    36.97928474159552,
+    -21.35000000000002
    ],
    "axis": [
     1.0,
@@ -2607,10 +2607,10 @@
    "name": "WF_SIMPROXY_SHIELD",
    "anchor": "WF_SIM_FORWARD_SHIELD",
    "shape": "cylinder",
-   "x0_m": -6.599999999999994,
-   "x1_m": 2.0500000000000114,
+   "x0_m": -15.599999999999994,
+   "x1_m": 1.9000000000000057,
    "radius_m": 45.0,
-   "purpose": "occlusion and shadow envelope of the fixed forward shield: the conical skin, rim and truss behind the face and the disruptor layer ahead of it (a cylinder bounding the cone)",
+   "purpose": "occlusion and shadow envelope of the fixed forward shield: the conical skin, rim and truss behind the face and the stowed disruptor layers ahead of it (a cylinder bounding the cone)",
    "configurations": [
     "COAST",
     "LOW_THRUST",
@@ -2635,11 +2635,11 @@
    "name": "WF_SIMPROXY_DUST_LANCE",
    "anchor": "WF_SIM_DUST_LANCE_TIP",
    "shape": "frustum",
-   "x0_m": -12.0,
+   "x0_m": -3.0,
    "x1_m": 0.0,
    "radius0_m": 1.0,
    "radius1_m": 0.25,
-   "purpose": "contact envelope of the central Dust Lance from its root at the shield face to the tip, drawn in the tip frame",
+   "purpose": "contact envelope of the stowed central Dust Lance from where it leaves at the shield face to the tip, drawn in the tip frame",
    "configurations": [
     "COAST",
     "LOW_THRUST",
@@ -2658,7 +2658,7 @@
    },
    "geometry_status": "PROTOTYPE",
    "source_ref": "dust_lance",
-   "basis": "WORKING 12 m length and 1.0 to 0.25 m radii (Q2); the shape is a PROTOTYPE simplification (one cone over the full length, the 1.5 m tip cartridge not separated); material, detailed taper and tip life are OPEN."
+   "basis": "The four stages and the 0.25 m tip of forward_shield.lance_set, stowed; the six outer lances and the extended length are left out. PROTOTYPE simplification (one cone); material and tip life are OPEN."
   },
   {
    "name": "WF_SIMPROXY_PLUME_STUDY",
@@ -3669,6 +3669,7 @@
   "units": "normalized 0-1; no physical rating",
   "saved_state": "NEUTRAL (all controls 0)",
   "controls": {
+   "lance_extend": "Dust Lances and front layers: 0 stowed, 1 extended (PROTOTYPE rig; stowed above 0.56 g, for docking and for EVA)",
    "field_on": "Diversion field display switch (display only; field strength and topology are OPEN, OD-018)",
    "field_strength": "Diversion field display strength (normalized; no physical value)",
    "damage_state": "Shield damage display, fraction of the 96 cells shown as damaged, counted from the first cell (display only; repair rates are OPEN, OD-019)",
@@ -3685,6 +3686,7 @@
   },
   "presets": {
    "COAST": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3700,6 +3702,7 @@
     "eye_shutter_4": 0.0
    },
    "DOCKED": {
+    "lance_extend": 0.0,
     "field_on": 0.0,
     "field_strength": 0.0,
     "damage_state": 0.0,
@@ -3715,6 +3718,7 @@
     "eye_shutter_4": 0.0
    },
    "EVA": {
+    "lance_extend": 0.0,
     "field_on": 0.0,
     "field_strength": 0.0,
     "damage_state": 0.0,
@@ -3730,6 +3734,7 @@
     "eye_shutter_4": 0.0
    },
    "FIRST_IGNITION": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3745,6 +3750,7 @@
     "eye_shutter_4": 0.0
    },
    "HIGH_POWER": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3760,6 +3766,7 @@
     "eye_shutter_4": 0.0
    },
    "LOW_THRUST": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3777,6 +3784,7 @@
   },
   "display_poses": {
    "CROWN_DEGRADED": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3792,6 +3800,7 @@
     "eye_shutter_4": 0.0
    },
    "CROWN_ENGAGED": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3807,6 +3816,7 @@
     "eye_shutter_4": 0.0
    },
    "CROWN_PREPARED": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3822,6 +3832,7 @@
     "eye_shutter_4": 0.0
    },
    "CROWN_RECOVERING": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3837,6 +3848,7 @@
     "eye_shutter_4": 0.0
    },
    "DEFENSE_ENGAGED": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3852,6 +3864,7 @@
     "eye_shutter_4": 0.0
    },
    "EYE_F1_JAMMED": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3867,6 +3880,7 @@
     "eye_shutter_4": 0.0
    },
    "EYE_SHUTTERS_CLOSED": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
@@ -3882,6 +3896,7 @@
     "eye_shutter_4": 1.0
    },
    "SHIELD_DAMAGED": {
+    "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.6,
@@ -3903,12 +3918,12 @@
   },
   "structure": {
    "shield_radius_m": 45.0,
-   "face_x_m": 177.9938,
-   "skin_aft_x_m": 177.8938,
+   "face_x_m": 186.9938,
+   "skin_aft_x_m": 186.8938,
    "truss_aft_x_m": 171.3938,
-   "truss_aft_hub_x_m": 174.3938,
-   "crown_depth_m": 3.0,
-   "flat_hub_radius_m": 7.4,
+   "truss_aft_hub_x_m": 183.3938,
+   "crown_depth_m": 12.0,
+   "flat_hub_radius_m": 24.215390309173472,
    "lance_tip_x_m": 189.9938,
    "overall_length_m": 367.9876,
    "lance_length": {
@@ -3942,9 +3957,9 @@
      "aft": 61.03056247723134,
      "mid": 67.05556247723135,
      "fwd": 72.65556247723136,
-     "truss_aft": 171.99167234042554
+     "truss_aft": 176.96730269189626
     },
-    "members": 165,
+    "members": 171,
     "hoops": 3,
     "clearances_m": {
      "inner_chord_to_ring_sweep": 2.799999999999997,
@@ -3968,27 +3983,37 @@
    "disruptor_layers": [
     {
      "index": 1,
-     "standoff_m": 2.0,
+     "standoff_m": 1.2,
      "display_thickness_m": 0.05,
      "outer_radius_m": 45.0,
-     "aft_x_hub_m": 179.9938,
-     "front_x_hub_m": 180.0438,
+     "aft_x_hub_m": 188.19379999999998,
+     "front_x_hub_m": 188.2438,
+     "canon_status": "PROTOTYPE",
+     "count_status": "OPEN"
+    },
+    {
+     "index": 2,
+     "standoff_m": 1.85,
+     "display_thickness_m": 0.05,
+     "outer_radius_m": 45.0,
+     "aft_x_hub_m": 188.8438,
+     "front_x_hub_m": 188.8938,
      "canon_status": "PROTOTYPE",
      "count_status": "OPEN"
     }
    ],
    "disruptor_open_fraction": {
     "known": true,
-    "value": 0.004179154603157817,
+    "value": 0.028642670565641116,
     "canon_status": "DIAGNOSTIC",
     "basis": "EYE ports, Crown ports and the Lance hole over the projected shield disc; not a performance claim"
    },
-   "eye_port_radius_m": 2.25,
-   "crown_stroke_m": 2.949468085106389,
+   "eye_port_radius_m": 2.2125,
+   "crown_stroke_m": 3.412050807568903,
    "eye_outer_port": {
     "radius_m": 2.25,
     "diameter_m": 4.5,
-    "modelled_radius_m": 2.25,
+    "modelled_radius_m": 2.2125,
     "canon_status": "WORKING",
     "evidence_ref": "fwd_eye_optics",
     "basis": "RADIUS 2.25 m, diameter 4.50 m (FD-A04); ray/impact field OPEN"
@@ -4025,10 +4050,10 @@
     }
    },
    "field_zone": {
-    "length_m": 12.0,
-    "max_radius_m": 4.878953192403073,
-    "aspect": 1.2297719948087404,
-    "display_volume_m3": 469.01878980436,
+    "length_m": 30.5,
+    "max_radius_m": 5.3,
+    "aspect": 2.8773584905660377,
+    "display_volume_m3": 1400.4389815756394,
     "canon_status": "DIAGNOSTIC",
     "basis": "Display metric of the PROTOTYPE zone; the 10,000 m3 study volume is a different DIAGNOSTIC value"
    }
@@ -4243,7 +4268,7 @@
    }
   },
   "pose_metrics": {
-   "engaged_envelope_diameter_m": 86.70576682089838,
+   "engaged_envelope_diameter_m": 88.40751921633209,
    "basis": "PROTOTYPE pose metric over every Crown hardware part at the stowed radius (no radial travel; the carriage corner is the outermost, about r 43.35 m); not a fixed-envelope claim."
   }
  },
@@ -4654,69 +4679,69 @@
    "bay_count": 12,
    "bay_marks": [
     [
-     173.43369361702128,
-     42.75,
+     173.3824751345948,
+     42.7,
      0.0
     ],
     [
-     173.43369361702128,
-     37.02258601178475,
-     21.374999999999996
+     173.3824751345948,
+     36.979284741595535,
+     21.349999999999998
     ],
     [
-     173.43369361702128,
-     21.375000000000004,
-     37.02258601178475
+     173.3824751345948,
+     21.350000000000005,
+     36.97928474159553
     ],
     [
-     173.43369361702128,
-     2.6176825331774673e-15,
-     42.75
+     173.3824751345948,
+     2.6146209161795992e-15,
+     42.7
     ],
     [
-     173.43369361702128,
-     -21.37499999999999,
-     37.02258601178475
+     173.3824751345948,
+     -21.34999999999999,
+     36.979284741595535
     ],
     [
-     173.43369361702128,
-     -37.02258601178475,
-     21.374999999999996
+     173.3824751345948,
+     -36.979284741595535,
+     21.349999999999998
     ],
     [
-     173.43369361702128,
-     -42.75,
-     5.235365066354935e-15
+     173.3824751345948,
+     -42.7,
+     5.2292418323591984e-15
     ],
     [
-     173.43369361702128,
-     -37.02258601178476,
-     -21.37499999999999
+     173.3824751345948,
+     -36.97928474159554,
+     -21.34999999999999
     ],
     [
-     173.43369361702128,
-     -21.375000000000018,
-     -37.02258601178474
+     173.3824751345948,
+     -21.35000000000002,
+     -36.97928474159552
     ],
     [
-     173.43369361702128,
-     -7.853047599532402e-15,
-     -42.75
+     173.3824751345948,
+     -7.843862748538798e-15,
+     -42.7
     ],
     [
-     173.43369361702128,
-     21.375000000000004,
-     -37.02258601178475
+     173.3824751345948,
+     21.350000000000005,
+     -36.97928474159553
     ],
     [
-     173.43369361702128,
-     37.02258601178474,
-     -21.375000000000018
+     173.3824751345948,
+     36.97928474159552,
+     -21.35000000000002
     ]
    ],
    "azimuth_rule": "bay k at 30 k degrees from +Y toward +Z; poses face 45 degrees (bays 1-4)",
    "status": "PROTOTYPE display poses (AG-008); range, power, heat and effectiveness OPEN",
-   "head_max_deg": 10.0,
+   "head_max_deg": 0.4,
    "source": {
     "source_ref": "fwd5_crown",
     "range": "15_MODEL_INTERFACES!A49:I49",
@@ -4775,19 +4800,19 @@
     "status": "PROTOTYPE display"
    },
    "start": [
-    236.98848085106383,
+    246.9938,
     -18.79385241571817,
     -6.840402866513373
    ],
    "end": [
-    176.98848085106383,
+    186.9938,
     -18.79385241571817,
     -6.840402866513373
    ],
    "steps": [
     {
      "id": "EYE_WARNING",
-     "x": 236.98848085106383,
+     "x": 246.9938,
      "title": "EYE / Seraph: statistical warning only",
      "text": "Unresolved grains are not tracked one by one; the EYE gives a statistical environment warning.",
      "status": "LOCKED",
@@ -4798,7 +4823,7 @@
     },
     {
      "id": "CROWN_NOT_ENGAGED",
-     "x": 236.98848085106383,
+     "x": 246.9938,
      "title": "Crown: not engaged",
      "text": "Crown optics act on resolvable local targets only; an untracked grain cannot be shot individually.",
      "status": "LOCKED doctrine / WORKING mechanism",
@@ -4809,7 +4834,7 @@
     },
     {
      "id": "DUSTBREAK_VEIL",
-     "x": 236.98848085106383,
+     "x": 246.9938,
      "title": "Dustbreak Veil: hypothesis",
      "text": "A pre-positioned sacrificial cloud far ahead, where mission state permits; drawn here as a hypothesis, not to scale.",
      "status": "WORKING direction",
@@ -4820,7 +4845,7 @@
     },
     {
      "id": "DISRUPTOR_LAYER",
-     "x": 179.03848085106384,
+     "x": 230.0438,
      "title": "Disruptor layer: full-area sacrificial bumper",
      "text": "The grain meets the full-area layer ahead of the Brow; vaporizing it does not remove its momentum or energy.",
      "status": "WORKING existence",
@@ -4831,7 +4856,7 @@
     },
     {
      "id": "LANCE_IONIZATION",
-     "x": 179.03848085106384,
+     "x": 230.0438,
      "title": "Dust Lance: central axis only",
      "text": "The Lance and its ionization structures work on the central axis; this off-axis grain does not pass it.",
      "status": "WORKING / BASELINE direction",
@@ -4842,7 +4867,7 @@
     },
     {
      "id": "MAGNETIC_DIVERSION",
-     "x": 179.03848085106384,
+     "x": 230.0438,
      "title": "Field: charged ejecta only",
      "text": "A pre-energized field can divert charged ejecta; neutral dust is not diverted.",
      "status": "LOCKED boundary",
@@ -4853,7 +4878,7 @@
     },
     {
      "id": "BROW",
-     "x": 176.98848085106383,
+     "x": 186.9938,
      "title": "Brow: residual impacts",
      "text": "The Brow takes what the layers leave; microrepair after damage is maintenance, not extra impact absorption.",
      "status": "LOCKED role",
@@ -5147,7 +5172,7 @@
       "note": "DUSTBREAK_VEIL"
      },
      {
-      "t_s": 1.2081274572958067e-05,
+      "t_s": 3.5336946335054212e-06,
       "ship_frame": "WF_SHIP: metres, +X bow, +Z dorsal (Blender axes), origin at the model origin",
       "relative_velocity_m_s": {
        "known": true,
@@ -5186,8 +5211,8 @@
        "note": "track and environment uncertainty not established"
       },
       "detection_state": "STATISTICAL",
-      "range_m": 2.0500000000000114,
-      "time_to_impact_s": 4.273789969726347e-07,
+      "range_m": 43.05000000000001,
+      "time_to_impact_s": 8.97495893642528e-06,
       "energy_j": {
        "known": false,
        "status": "OPEN",
@@ -5216,7 +5241,7 @@
       "note": "DISRUPTOR_LAYER"
      },
      {
-      "t_s": 1.2081274572958067e-05,
+      "t_s": 3.5336946335054212e-06,
       "ship_frame": "WF_SHIP: metres, +X bow, +Z dorsal (Blender axes), origin at the model origin",
       "relative_velocity_m_s": {
        "known": true,
@@ -5255,8 +5280,8 @@
        "note": "track and environment uncertainty not established"
       },
       "detection_state": "STATISTICAL",
-      "range_m": 2.0500000000000114,
-      "time_to_impact_s": 4.273789969726347e-07,
+      "range_m": 43.05000000000001,
+      "time_to_impact_s": 8.97495893642528e-06,
       "energy_j": {
        "known": false,
        "status": "OPEN",
@@ -5285,7 +5310,7 @@
       "note": "LANCE_IONIZATION"
      },
      {
-      "t_s": 1.2081274572958067e-05,
+      "t_s": 3.5336946335054212e-06,
       "ship_frame": "WF_SHIP: metres, +X bow, +Z dorsal (Blender axes), origin at the model origin",
       "relative_velocity_m_s": {
        "known": true,
@@ -5324,8 +5349,8 @@
        "note": "track and environment uncertainty not established"
       },
       "detection_state": "STATISTICAL",
-      "range_m": 2.0500000000000114,
-      "time_to_impact_s": 4.273789969726347e-07,
+      "range_m": 43.05000000000001,
+      "time_to_impact_s": 8.97495893642528e-06,
       "energy_j": {
        "known": false,
        "status": "OPEN",
@@ -6630,7 +6655,7 @@
        "name": "Drone_Dock_DS-10_1",
        "shape": "box",
        "center_m": [
-        173.5422,
+        183.0688,
         13.523,
         3.6235
        ],
@@ -6661,7 +6686,7 @@
        "name": "Drone_Dock_DS-10_2",
        "shape": "box",
        "center_m": [
-        173.5422,
+        183.0688,
         -3.6235,
         13.523
        ],
@@ -6692,7 +6717,7 @@
        "name": "Drone_Dock_DS-10_3",
        "shape": "box",
        "center_m": [
-        173.5422,
+        183.0688,
         -13.523,
         -3.6235
        ],
@@ -6723,7 +6748,7 @@
        "name": "Drone_Dock_DS-10_4",
        "shape": "box",
        "center_m": [
-        173.5422,
+        183.0688,
         3.6235,
         -13.523
        ],
@@ -6757,7 +6782,7 @@
        "name": "Drone_Unit_DR-EVA-01-U01",
        "shape": "box",
        "center_m": [
-        173.1522,
+        182.6788,
         13.523,
         3.6235
        ],
@@ -6789,7 +6814,7 @@
        "name": "Drone_Unit_DR-EVA-01-U02",
        "shape": "box",
        "center_m": [
-        173.1522,
+        182.6788,
         -3.6235,
         13.523
        ],
@@ -6821,7 +6846,7 @@
        "name": "Drone_Unit_DR-EVA-01-U03",
        "shape": "box",
        "center_m": [
-        173.1522,
+        182.6788,
         -13.523,
         -3.6235
        ],
@@ -6853,7 +6878,7 @@
        "name": "Drone_Unit_DR-EVA-01-U04",
        "shape": "box",
        "center_m": [
-        173.1522,
+        182.6788,
         3.6235,
         -13.523
        ],
@@ -6888,42 +6913,42 @@
        "shape": "rod",
        "points_m": [
         [
-         174.246,
+         183.3338,
          8.2479,
          2.0547
         ],
         [
-         173.8205,
+         183.3338,
          13.4,
          3.4352
         ],
         [
-         173.395,
+         183.3338,
          18.5518,
          4.8157
         ],
         [
-         172.9694,
+         183.1695,
          23.7036,
          6.1961
         ],
         [
-         172.5439,
+         180.0903,
          28.8552,
          7.5764
         ],
         [
-         172.1184,
+         177.0111,
          34.0069,
          8.9568
         ],
         [
-         171.6928,
+         173.9319,
          39.1586,
          10.3372
         ],
         [
-         171.6928,
+         173.9319,
          39.1586,
          10.3372
         ]
@@ -6935,42 +6960,42 @@
        "shape": "rod",
        "points_m": [
         [
-         174.246,
+         183.3338,
          8.1703,
          2.3445
         ],
         [
-         173.8205,
+         183.3338,
          13.3224,
          3.725
         ],
         [
-         173.395,
+         183.3338,
          18.4742,
          5.1054
         ],
         [
-         172.9694,
+         183.1695,
          23.6259,
          6.4858
         ],
         [
-         172.5439,
+         180.0903,
          28.7776,
          7.8662
         ],
         [
-         172.1184,
+         177.0111,
          33.9293,
          9.2466
         ],
         [
-         171.6928,
+         173.9319,
          39.0809,
          10.627
         ],
         [
-         171.6928,
+         173.9319,
          39.0809,
          10.627
         ]
@@ -6982,42 +7007,42 @@
        "shape": "rod",
        "points_m": [
         [
-         174.246,
+         183.3338,
          -2.0547,
          8.2479
         ],
         [
-         173.8205,
+         183.3338,
          -3.4352,
          13.4
         ],
         [
-         173.395,
+         183.3338,
          -4.8157,
          18.5518
         ],
         [
-         172.9694,
+         183.1695,
          -6.1961,
          23.7036
         ],
         [
-         172.5439,
+         180.0903,
          -7.5764,
          28.8552
         ],
         [
-         172.1184,
+         177.0111,
          -8.9568,
          34.0069
         ],
         [
-         171.6928,
+         173.9319,
          -10.3372,
          39.1586
         ],
         [
-         171.6928,
+         173.9319,
          -10.3372,
          39.1586
         ]
@@ -7029,42 +7054,42 @@
        "shape": "rod",
        "points_m": [
         [
-         174.246,
+         183.3338,
          -2.3445,
          8.1703
         ],
         [
-         173.8205,
+         183.3338,
          -3.725,
          13.3224
         ],
         [
-         173.395,
+         183.3338,
          -5.1054,
          18.4742
         ],
         [
-         172.9694,
+         183.1695,
          -6.4858,
          23.6259
         ],
         [
-         172.5439,
+         180.0903,
          -7.8662,
          28.7776
         ],
         [
-         172.1184,
+         177.0111,
          -9.2466,
          33.9293
         ],
         [
-         171.6928,
+         173.9319,
          -10.627,
          39.0809
         ],
         [
-         171.6928,
+         173.9319,
          -10.627,
          39.0809
         ]
@@ -7076,42 +7101,42 @@
        "shape": "rod",
        "points_m": [
         [
-         174.246,
+         183.3338,
          -8.2479,
          -2.0547
         ],
         [
-         173.8205,
+         183.3338,
          -13.4,
          -3.4352
         ],
         [
-         173.395,
+         183.3338,
          -18.5518,
          -4.8157
         ],
         [
-         172.9694,
+         183.1695,
          -23.7036,
          -6.1961
         ],
         [
-         172.5439,
+         180.0903,
          -28.8552,
          -7.5764
         ],
         [
-         172.1184,
+         177.0111,
          -34.0069,
          -8.9568
         ],
         [
-         171.6928,
+         173.9319,
          -39.1586,
          -10.3372
         ],
         [
-         171.6928,
+         173.9319,
          -39.1586,
          -10.3372
         ]
@@ -7123,42 +7148,42 @@
        "shape": "rod",
        "points_m": [
         [
-         174.246,
+         183.3338,
          -8.1703,
          -2.3445
         ],
         [
-         173.8205,
+         183.3338,
          -13.3224,
          -3.725
         ],
         [
-         173.395,
+         183.3338,
          -18.4742,
          -5.1054
         ],
         [
-         172.9694,
+         183.1695,
          -23.6259,
          -6.4858
         ],
         [
-         172.5439,
+         180.0903,
          -28.7776,
          -7.8662
         ],
         [
-         172.1184,
+         177.0111,
          -33.9293,
          -9.2466
         ],
         [
-         171.6928,
+         173.9319,
          -39.0809,
          -10.627
         ],
         [
-         171.6928,
+         173.9319,
          -39.0809,
          -10.627
         ]
@@ -7170,42 +7195,42 @@
        "shape": "rod",
        "points_m": [
         [
-         174.246,
+         183.3338,
          2.0547,
          -8.2479
         ],
         [
-         173.8205,
+         183.3338,
          3.4352,
          -13.4
         ],
         [
-         173.395,
+         183.3338,
          4.8157,
          -18.5518
         ],
         [
-         172.9694,
+         183.1695,
          6.1961,
          -23.7036
         ],
         [
-         172.5439,
+         180.0903,
          7.5764,
          -28.8552
         ],
         [
-         172.1184,
+         177.0111,
          8.9568,
          -34.0069
         ],
         [
-         171.6928,
+         173.9319,
          10.3372,
          -39.1586
         ],
         [
-         171.6928,
+         173.9319,
          10.3372,
          -39.1586
         ]
@@ -7217,42 +7242,42 @@
        "shape": "rod",
        "points_m": [
         [
-         174.246,
+         183.3338,
          2.3445,
          -8.1703
         ],
         [
-         173.8205,
+         183.3338,
          3.725,
          -13.3224
         ],
         [
-         173.395,
+         183.3338,
          5.1054,
          -18.4742
         ],
         [
-         172.9694,
+         183.1695,
          6.4858,
          -23.6259
         ],
         [
-         172.5439,
+         180.0903,
          7.8662,
          -28.7776
         ],
         [
-         172.1184,
+         177.0111,
          9.2466,
          -33.9293
         ],
         [
-         171.6928,
+         173.9319,
          10.627,
          -39.0809
         ],
         [
-         171.6928,
+         173.9319,
          10.627,
          -39.0809
         ]
@@ -8116,12 +8141,12 @@
        "name": "Drone_ArmBase_DS-15",
        "shape": "cylinder",
        "a_m": [
-        174.1461,
+        183.2738,
         -2.3294,
         -8.6933
        ],
        "b_m": [
-        173.5461,
+        182.6738,
         -2.3294,
         -8.6933
        ],
@@ -8854,7 +8879,7 @@
       "means": "Brow rear rail (DR-EVA-01) + DR-FIX-01 arm first; circumferential rails only if a verified gap requires",
       "route_status": "ROUTED",
       "route_m": null,
-      "reach_needed_m": 5.48,
+      "reach_needed_m": 5.47,
       "deficit": "reach 5.5 m OPEN (a geometry demand, not a verified robot capacity)",
       "gate": "HOLD"
      },
@@ -8887,8 +8912,8 @@
       "means": "Brow rear rail (DR-EVA-01) + DR-FIX-01 arm first; circumferential rails only if a verified gap requires",
       "route_status": "ROUTED",
       "route_m": null,
-      "reach_needed_m": 29.56,
-      "deficit": "reach 29.6 m OPEN (a geometry demand, not a verified robot capacity)",
+      "reach_needed_m": 29.35,
+      "deficit": "reach 29.4 m OPEN (a geometry demand, not a verified robot capacity)",
       "gate": "HOLD"
      },
      {
@@ -8920,8 +8945,8 @@
       "means": "Brow rear rail (DR-EVA-01) + DR-FIX-01 arm first; circumferential rails only if a verified gap requires",
       "route_status": "HOLD",
       "route_m": null,
-      "reach_needed_m": 50.82,
-      "deficit": "reach 50.8 m OPEN (a geometry demand, not a verified robot capacity)",
+      "reach_needed_m": 50.52,
+      "deficit": "reach 50.5 m OPEN (a geometry demand, not a verified robot capacity)",
       "gate": "HOLD"
      }
     ],
@@ -9308,7 +9333,7 @@
        "b": "Brow rail 15 deg",
        "status": "ROUTED",
        "why": "radial rail r 8.5-40.5 m on the spoke aft side; nearest -",
-       "length_m": 32.1,
+       "length_m": 34.49,
        "modes": [
         "COAST",
         "DOCKED"
@@ -9316,127 +9341,127 @@
        "swept_clearance_m": null,
        "points_m": [
         [
-         174.246,
+         183.334,
          8.248,
          2.055
         ],
         [
-         174.14,
+         183.334,
          9.536,
          2.4
         ],
         [
-         174.033,
+         183.334,
          10.824,
          2.745
         ],
         [
-         173.927,
+         183.334,
          12.112,
          3.09
         ],
         [
-         173.821,
+         183.334,
          13.4,
          3.435
         ],
         [
-         173.714,
+         183.334,
          14.688,
          3.78
         ],
         [
-         173.608,
+         183.334,
          15.976,
          4.125
         ],
         [
-         173.501,
+         183.334,
          17.264,
          4.471
         ],
         [
-         173.395,
+         183.334,
          18.552,
          4.816
         ],
         [
-         173.289,
+         183.334,
          19.84,
          5.161
         ],
         [
-         173.182,
+         183.334,
          21.128,
          5.506
         ],
         [
-         173.076,
+         183.334,
          22.416,
          5.851
         ],
         [
-         172.969,
+         183.169,
          23.704,
          6.196
         ],
         [
-         172.863,
+         182.4,
          24.991,
          6.541
         ],
         [
-         172.757,
+         181.63,
          26.279,
          6.886
         ],
         [
-         172.65,
+         180.86,
          27.567,
          7.231
         ],
         [
-         172.544,
+         180.09,
          28.855,
          7.576
         ],
         [
-         172.438,
+         179.32,
          30.143,
          7.922
         ],
         [
-         172.331,
+         178.551,
          31.431,
          8.267
         ],
         [
-         172.225,
+         177.781,
          32.719,
          8.612
         ],
         [
-         172.118,
+         177.011,
          34.007,
          8.957
         ],
         [
-         172.012,
+         176.241,
          35.295,
          9.302
         ],
         [
-         171.906,
+         175.471,
          36.583,
          9.647
         ],
         [
-         171.799,
+         174.702,
          37.871,
          9.992
         ],
         [
-         171.693,
+         173.932,
          39.159,
          10.337
         ]
@@ -9447,7 +9472,7 @@
        "b": "Brow rail 105 deg",
        "status": "ROUTED",
        "why": "radial rail r 8.5-40.5 m on the spoke aft side; nearest -",
-       "length_m": 32.1,
+       "length_m": 34.49,
        "modes": [
         "COAST",
         "DOCKED"
@@ -9455,127 +9480,127 @@
        "swept_clearance_m": null,
        "points_m": [
         [
-         174.246,
+         183.334,
          -2.055,
          8.248
         ],
         [
-         174.14,
+         183.334,
          -2.4,
          9.536
         ],
         [
-         174.033,
+         183.334,
          -2.745,
          10.824
         ],
         [
-         173.927,
+         183.334,
          -3.09,
          12.112
         ],
         [
-         173.821,
+         183.334,
          -3.435,
          13.4
         ],
         [
-         173.714,
+         183.334,
          -3.78,
          14.688
         ],
         [
-         173.608,
+         183.334,
          -4.125,
          15.976
         ],
         [
-         173.501,
+         183.334,
          -4.471,
          17.264
         ],
         [
-         173.395,
+         183.334,
          -4.816,
          18.552
         ],
         [
-         173.289,
+         183.334,
          -5.161,
          19.84
         ],
         [
-         173.182,
+         183.334,
          -5.506,
          21.128
         ],
         [
-         173.076,
+         183.334,
          -5.851,
          22.416
         ],
         [
-         172.969,
+         183.169,
          -6.196,
          23.704
         ],
         [
-         172.863,
+         182.4,
          -6.541,
          24.991
         ],
         [
-         172.757,
+         181.63,
          -6.886,
          26.279
         ],
         [
-         172.65,
+         180.86,
          -7.231,
          27.567
         ],
         [
-         172.544,
+         180.09,
          -7.576,
          28.855
         ],
         [
-         172.438,
+         179.32,
          -7.922,
          30.143
         ],
         [
-         172.331,
+         178.551,
          -8.267,
          31.431
         ],
         [
-         172.225,
+         177.781,
          -8.612,
          32.719
         ],
         [
-         172.118,
+         177.011,
          -8.957,
          34.007
         ],
         [
-         172.012,
+         176.241,
          -9.302,
          35.295
         ],
         [
-         171.906,
+         175.471,
          -9.647,
          36.583
         ],
         [
-         171.799,
+         174.702,
          -9.992,
          37.871
         ],
         [
-         171.693,
+         173.932,
          -10.337,
          39.159
         ]
@@ -9586,7 +9611,7 @@
        "b": "Brow rail 195 deg",
        "status": "ROUTED",
        "why": "radial rail r 8.5-40.5 m on the spoke aft side; nearest -",
-       "length_m": 32.1,
+       "length_m": 34.49,
        "modes": [
         "COAST",
         "DOCKED"
@@ -9594,127 +9619,127 @@
        "swept_clearance_m": null,
        "points_m": [
         [
-         174.246,
+         183.334,
          -8.248,
          -2.055
         ],
         [
-         174.14,
+         183.334,
          -9.536,
          -2.4
         ],
         [
-         174.033,
+         183.334,
          -10.824,
          -2.745
         ],
         [
-         173.927,
+         183.334,
          -12.112,
          -3.09
         ],
         [
-         173.821,
+         183.334,
          -13.4,
          -3.435
         ],
         [
-         173.714,
+         183.334,
          -14.688,
          -3.78
         ],
         [
-         173.608,
+         183.334,
          -15.976,
          -4.125
         ],
         [
-         173.501,
+         183.334,
          -17.264,
          -4.471
         ],
         [
-         173.395,
+         183.334,
          -18.552,
          -4.816
         ],
         [
-         173.289,
+         183.334,
          -19.84,
          -5.161
         ],
         [
-         173.182,
+         183.334,
          -21.128,
          -5.506
         ],
         [
-         173.076,
+         183.334,
          -22.416,
          -5.851
         ],
         [
-         172.969,
+         183.169,
          -23.704,
          -6.196
         ],
         [
-         172.863,
+         182.4,
          -24.991,
          -6.541
         ],
         [
-         172.757,
+         181.63,
          -26.279,
          -6.886
         ],
         [
-         172.65,
+         180.86,
          -27.567,
          -7.231
         ],
         [
-         172.544,
+         180.09,
          -28.855,
          -7.576
         ],
         [
-         172.438,
+         179.32,
          -30.143,
          -7.922
         ],
         [
-         172.331,
+         178.551,
          -31.431,
          -8.267
         ],
         [
-         172.225,
+         177.781,
          -32.719,
          -8.612
         ],
         [
-         172.118,
+         177.011,
          -34.007,
          -8.957
         ],
         [
-         172.012,
+         176.241,
          -35.295,
          -9.302
         ],
         [
-         171.906,
+         175.471,
          -36.583,
          -9.647
         ],
         [
-         171.799,
+         174.702,
          -37.871,
          -9.992
         ],
         [
-         171.693,
+         173.932,
          -39.159,
          -10.337
         ]
@@ -9725,7 +9750,7 @@
        "b": "Brow rail 285 deg",
        "status": "ROUTED",
        "why": "radial rail r 8.5-40.5 m on the spoke aft side; nearest -",
-       "length_m": 32.1,
+       "length_m": 34.49,
        "modes": [
         "COAST",
         "DOCKED"
@@ -9733,127 +9758,127 @@
        "swept_clearance_m": null,
        "points_m": [
         [
-         174.246,
+         183.334,
          2.055,
          -8.248
         ],
         [
-         174.14,
+         183.334,
          2.4,
          -9.536
         ],
         [
-         174.033,
+         183.334,
          2.745,
          -10.824
         ],
         [
-         173.927,
+         183.334,
          3.09,
          -12.112
         ],
         [
-         173.821,
+         183.334,
          3.435,
          -13.4
         ],
         [
-         173.714,
+         183.334,
          3.78,
          -14.688
         ],
         [
-         173.608,
+         183.334,
          4.125,
          -15.976
         ],
         [
-         173.501,
+         183.334,
          4.471,
          -17.264
         ],
         [
-         173.395,
+         183.334,
          4.816,
          -18.552
         ],
         [
-         173.289,
+         183.334,
          5.161,
          -19.84
         ],
         [
-         173.182,
+         183.334,
          5.506,
          -21.128
         ],
         [
-         173.076,
+         183.334,
          5.851,
          -22.416
         ],
         [
-         172.969,
+         183.169,
          6.196,
          -23.704
         ],
         [
-         172.863,
+         182.4,
          6.541,
          -24.991
         ],
         [
-         172.757,
+         181.63,
          6.886,
          -26.279
         ],
         [
-         172.65,
+         180.86,
          7.231,
          -27.567
         ],
         [
-         172.544,
+         180.09,
          7.576,
          -28.855
         ],
         [
-         172.438,
+         179.32,
          7.922,
          -30.143
         ],
         [
-         172.331,
+         178.551,
          8.267,
          -31.431
         ],
         [
-         172.225,
+         177.781,
          8.612,
          -32.719
         ],
         [
-         172.118,
+         177.011,
          8.957,
          -34.007
         ],
         [
-         172.012,
+         176.241,
          9.302,
          -35.295
         ],
         [
-         171.906,
+         175.471,
          9.647,
          -36.583
         ],
         [
-         171.799,
+         174.702,
          9.992,
          -37.871
         ],
         [
-         171.693,
+         173.932,
          10.337,
          -39.159
         ]
@@ -9881,11 +9906,11 @@
      "jobs": {
       "Brow rear-side panel service, damage survey": [
        {
-        "target": "rear backplane r 8.5-43.5 m",
+        "target": "rear backplane r 8.5-44.5485 m",
         "status": "ROUTED",
         "route_m": null,
         "reach_needed_m": null,
-        "note": "share of the backplane within reach of a rail: {'1': 0.047, '2': 0.094, '5': 0.247, '10': 0.494} (reach m: share)"
+        "note": "share of the backplane within reach of a rail: {'1': 0.044, '2': 0.089, '5': 0.239, '10': 0.484} (reach m: share)"
        }
       ],
       "EYE / Crown inspection": [
@@ -9893,17 +9918,17 @@
         "target": "EYE wells r4 (built)",
         "status": "ROUTED",
         "route_m": null,
-        "reach_needed_m": 5.48,
+        "reach_needed_m": 5.47,
         "note": "reach to the farthest of 4 wells",
         "point_m": [
-         174.334,
+         183.334,
          2.828,
-         2.828
+         -2.828
         ],
         "from_m": [
-         174.246,
-         8.248,
-         2.055
+         183.334,
+         2.055,
+         -8.248
         ]
        },
        {
@@ -9913,14 +9938,14 @@
         "reach_needed_m": 8.15,
         "note": "reach to the farthest of 4 wells",
         "point_m": [
-         173.648,
+         183.334,
          11.314,
          -11.314
         ],
         "from_m": [
-         173.818,
-         3.445,
-         -13.436
+         183.334,
+         3.441,
+         -13.423
         ]
        },
        {
@@ -9930,40 +9955,40 @@
         "reach_needed_m": 12.15,
         "note": "reach to the farthest of 4 wells",
         "point_m": [
-         173.009,
+         183.334,
          16.971,
          -16.971
         ],
         "from_m": [
-         173.264,
-         5.24,
-         -20.135
+         183.334,
+         5.235,
+         -20.115
         ]
        },
        {
         "target": "Crown bays (12)",
         "status": "ROUTED",
         "route_m": null,
-        "reach_needed_m": 29.56,
-        "note": "nearest 10.72 m, farthest 29.56 m",
+        "reach_needed_m": 29.35,
+        "note": "nearest 10.45 m, farthest 29.35 m",
         "point_m": [
-         171.573,
-         36.373,
-         -21.0
+         173.729,
+         35.378,
+         -20.426
         ],
         "from_m": [
-         172.548,
-         28.801,
-         7.562
+         178.91,
+         30.83,
+         8.106
         ]
        }
       ]
      },
      "backplane_cover": {
-      "1": 0.047,
-      "2": 0.094,
-      "5": 0.247,
-      "10": 0.494
+      "1": 0.044,
+      "2": 0.089,
+      "5": 0.239,
+      "10": 0.484
      }
     },
     {
@@ -11256,12 +11281,12 @@
         "reach_needed_m": 12.62,
         "note": "",
         "point_m": [
-         174.274,
+         183.274,
          2.828,
          2.828
         ],
         "from_m": [
-         174.146,
+         183.274,
          -2.329,
          -8.693
         ]
@@ -11273,12 +11298,12 @@
         "reach_needed_m": 16.94,
         "note": "",
         "point_m": [
-         174.246,
+         183.334,
          -2.055,
          8.248
         ],
         "from_m": [
-         174.146,
+         183.274,
          -2.329,
          -8.693
         ]
@@ -11287,15 +11312,15 @@
         "target": "Crown bays",
         "status": "HOLD",
         "route_m": null,
-        "reach_needed_m": 50.82,
+        "reach_needed_m": 50.52,
         "note": "cannot reach all of the 90 m shield (51 M10)",
         "point_m": [
-         171.513,
-         21.0,
-         36.373
+         173.669,
+         20.426,
+         35.378
         ],
         "from_m": [
-         174.146,
+         183.274,
          -2.329,
          -8.693
         ]
@@ -19583,7 +19608,7 @@
   "file": "data/simulations/wf_first_ignition_timeline.json",
   "schema": "WF_FLIGHT_TIMELINE",
   "timeline_version": 2,
-  "sha256": "2e23deb1f81ef6c395245d982f248defac91750cb5fda98852aed0824ee7e743",
+  "sha256": "16753028359ea5ca276a57ab3d84d63f87824aa1e4551bf9eea1d49199b259d5",
   "status": "PROTOTYPE",
   "fps": 24,
   "frame_range": [
@@ -19950,6 +19975,12 @@
      "DRIVE_MANIFOLD_CTRL"
     ],
     "property": "thrust_level"
+   },
+   "forward_defense.lance_extend": {
+    "controls": [
+     "FORWARD_DEFENSE_CTRL"
+    ],
+    "property": "lance_extend"
    },
    "forward_defense.field_on": {
     "controls": [

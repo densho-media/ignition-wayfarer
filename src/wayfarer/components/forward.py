@@ -13,6 +13,7 @@ from mathutils import Matrix, Vector, geometry
 import bmesh
 from common import empty, material, mesh, loft, line, ring, cut, cylinder
 import forward_shield as fsh
+import front_drawing
 
 TAU = 2*math.pi
 SKIN_SEGMENTS = 96
@@ -175,13 +176,18 @@ def forward_bumper(c, s, plate_mat, structure, housing):
     obj = mesh(c, 'Bumper_Sockets', *hw['sockets'], material('BrowPanelFixture', (.78, .60, .24)), kind='bumper_socket')
     mark(obj, 'OPEN', 'regenerative_shield', 'bumper_socket', '[ENGINEERING_FLEXIBLE] Grapple socket at each plate centre for the Brow crawler or an EVA crew '
          '(panel replacement, forward_defense.regenerative escalation); grip interface and loads OPEN.')
+    if fsh.steep_cone(s):
+        import front_facing
+        obj = mesh(c, 'Sensor_Skin', *fsh.merged([front_facing.sensor_skin_mesh(s, p) for p in plates_all]), material('SensorSkin', (.16, .42, .46)), kind='sensor_skin')
+        mark(obj, 'OPEN', 'eye_disruptor_layer', 'sensor_skin', '[ENGINEERING_FLEXIBLE] Sensor film on the far front layer: a grain cuts its fine conductors, which tells the place and size of '
+             'the hit. Records only; no protection credit.')
     rim_mat = material('BumperRimGuard', (.34, .33, .30))
     for g in fsh.rim_guard(s):
         obj = mesh(c, g['name'], g['vertices'], g['faces'], rim_mat, kind='rim_guard')
         mark(obj, 'OPEN', 'eye_disruptor_layer', 'rim_guard', '[ENGINEERING_FLEXIBLE] Segmented rim edge guard wrapping the layer edge, where grazing grains '
              'arrive; ends inside r 45. Material, thickness and fixing OPEN.')
         obj['component_id'] = f"WF.FORWARD.RIM_GUARD.{g['index']:02}"
-    for q in fsh.crown_port_frames(s):
+    for q in [] if fsh.steep_cone(s) else fsh.crown_port_frames(s):
         obj = mesh(c, q['name'], q['vertices'], q['faces'], housing, kind='crown_port_frame')
         mark(obj, 'OPEN', 'eye_crown', 'crown_port_frame', '[ENGINEERING_FLEXIBLE] Raised frame round the Q44 Crown layer port, outside the carriage footprint '
              'and clearance; sizing OPEN.')
@@ -257,7 +263,7 @@ def eye_hardware(c, s, well_mat):
 
 
 def forward_shield(c, s):
-    st = fsh.stations(s); p = fsh.prototype(s); fd = s['forward_defense']; disp = s['forward_shield']['display']
+    st = fsh.stations(s); p = fsh.prototype(s); fd = s['forward_defense']; steep = fsh.steep_cone(s) is not None; disp = s['forward_shield']['display']
     CLASSES.clear(); CLASSES.update(fsh.design_classes(s))
     skin = material('Shield', (.48, .43, .28)); structure = material('Structure', (.30, .40, .48)); well = material('EyeWell', (.13, .20, .24))
     lance_mat = material('DustLance', (.70, .66, .58)); field_mat = material('DiversionField', (.12, .62, .83), 1.2, alpha=disp['field_zone_alpha'])
@@ -268,8 +274,11 @@ def forward_shield(c, s):
     # --- skin: the conical annulus outside the body radius (12 Crown windows), and the flat hub plate with the well and Lance holes ---
     vs, fs_, omitted = fsh.shield_skin_mesh(s)
     obj = mesh(c, 'Shield_Skin', vs, fs_, skin, kind='shield_skin')
-    mark(obj, 'WORKING', 'shield_profile', 'shield_skin', f"[PHYSICS_LOCKED] Radius 45 m = WORKING 90 m diameter / 2; the face is flat to r {st['cone_r']:g} m then a cone sweeping aft by the WORKING ~3 m crown depth; 0.10 m skin is a display thickness (stack OPEN).")
+    mark(obj, 'WORKING', 'shield_profile', 'shield_skin', f"[PHYSICS_LOCKED] Radius 45 m = WORKING 90 m diameter / 2; the face is flat to r {st['cone_r']:g} m then a cone sweeping aft by {p['crown_depth_m']:g} m; 0.10 m skin is a display thickness (stack OPEN).")
     obj['windows'] = len(fsh.crown_skin_windows(s)); obj['omitted_quads'] = omitted
+    if steep:
+        front_drawing.neck(c, s, mark, skin, structure)
+        front_drawing.open_lance_holes(s, obj)
     outer = [w for w in fsh.wells(s) if not fsh.in_hub(s, w)]
     if outer:          # outer Eye layout: the wells open the cone (study layout, forward_defense.eye_layout)
         cut(obj, [((st['truss_aft_hub']-4.0, w['y'], w['z']), (st['face']+1.0, w['y'], w['z']), w['radius']) for w in outer]); obj['cone_wells'] = len(outer)
@@ -385,10 +394,13 @@ def forward_shield(c, s):
     for m in fsh.mount_struts(s):
         mark(line(c, m['name'], [m['a'], m['b']], m['radius'], structure, kind='shield_mount'), 'BASELINE', 'dust_lance', 'shield_mount',
              'PROTOTYPE radial strut (hub path) from the spine-continuation column to the truss hub ring, through a derived hull opening; sizing OPEN.')
-    obj = mark(loft(c, 'Dust_Lance', [(L['x0'], L['base_r']), (L['cone_end'], L['tip_r'])], lance_mat, kind='dust_lance'), 'BASELINE', 'dust_lance', 'dust_lance', 'Length, taper and material OPEN (OD-017); 12 m is a WORKING value.')
-    obj['engineering_status'] = 'OPEN: Dust Lance length, taper, material and tip life (OD-017)'
-    mark(loft(c, 'Dust_Lance_Tip_Cartridge', [(L['cone_end'], L['tip_r']), (L['x1'], L['tip_r'])], lance_mat, kind='dust_lance_tip'), 'WORKING', 'mec_lance_tip', 'dust_lance_tip',
-         'Replaceable instrumented sacrificial tip (MEC-016); lifetime OPEN.')
+    if steep:
+        carriers = front_drawing.lances(c, s, mark, lance_mat, housing, structure); front_drawing.layer_frames(c, s, mark, carriers, structure)
+    else:
+        obj = mark(loft(c, 'Dust_Lance', [(L['x0'], L['base_r']), (L['cone_end'], L['tip_r'])], lance_mat, kind='dust_lance'), 'BASELINE', 'dust_lance', 'dust_lance', 'Length, taper and material OPEN (OD-017); 12 m is a WORKING value.')
+        obj['engineering_status'] = 'OPEN: Dust Lance length, taper, material and tip life (OD-017)'
+        mark(loft(c, 'Dust_Lance_Tip_Cartridge', [(L['cone_end'], L['tip_r']), (L['x1'], L['tip_r'])], lance_mat, kind='dust_lance_tip'), 'WORKING', 'mec_lance_tip', 'dust_lance_tip',
+             'Replaceable instrumented sacrificial tip (MEC-016); lifetime OPEN.')
     # --- full-area sacrificial disruptor: conical layer(s) with EYE, Lance and Crown ports, carried on posts at truss nodes ---
     bumper_on = fsh.bumper(s) is not None
     backing_mat = material('DisruptorBacking', (.52, .49, .38), 0.15, alpha=disp['disruptor_alpha']) if bumper_on else layer_mat
@@ -400,9 +412,14 @@ def forward_shield(c, s):
                       else ((st['rim_face'], q['y'], q['z']), (st['lance_tip'], q['y'], q['z']), q['radius']) for q in outer_ports])
         mark(obj, 'WORKING', 'eye_disruptor_layer', 'disruptor_layer',
              f"[PHYSICS_LOCKED existence, full diameter and ahead of the Brow; standoff {layer['standoff']:g} m, display thickness and ports ENGINEERING_FLEXIBLE for owner review] FWD1 sacrificial layer: material, thickness, count and spacing OPEN (Eye 40!E33). Rendered translucent; checks treat it as opaque.")
+        if steep:
+            obj.parent = carriers[front_drawing.front_lances.layer_stage(s, layer)['index']]
         obj['standoff_m'] = layer['standoff']; obj['open_fraction_diagnostic'] = fsh.disruptor_open_fraction(s, layer)
     if bumper_on:
-        forward_bumper(c, s, layer_mat, structure, housing)
+        before = set(c.objects); forward_bumper(c, s, layer_mat, structure, housing)
+        if steep:
+            for obj in set(c.objects)-before:
+                obj.parent = carriers[front_drawing.front_lances.layer_stage(s, fsh.disruptor_layers(s)[-1])['index']]
     for post in fsh.disruptor_posts(s):
         mark(line(c, post['name'], [post['a'], post['b']], post['radius'], structure, kind='disruptor_post'), 'OPEN', 'eye_disruptor_layer', 'disruptor_post',
              '[ENGINEERING_FLEXIBLE] Post carrying the layer on a truss node (load path layer - post - truss node - truss); sizing OPEN.')
@@ -413,8 +430,8 @@ def forward_shield(c, s):
     for cell in fsh.damage_cells(s):
         mark(damage_cell(c, cell, damage_mat), 'WORKING', 'regenerative_shield', 'damage_cell', '[ARTISTIC] Display state only; repair rates and feedstock OPEN (OD-019).')
     # --- Aegis Dustbreak Crown ---
-    cr = fsh.crown(s); n = len(cr['bays']); sh = cr['shutter']; car = cr['carriage']
-    mark(loft(c, 'Crown_Housing_Inner_Wall', [(cr['x0'], cr['inner_r']), (cr['x1'], cr['inner_r'])], housing, caps=False, segments=SKIN_SEGMENTS, kind='crown_housing'), 'OPEN', 'crown_architecture', 'crown_housing',
+    cr = fsh.crown(s); n = len(cr['bays']); sh = cr['shutter']; car = cr['carriage']; inner_x1 = fsh.skin_aft_at(s, cr['inner_r']) if steep else cr['x1']
+    mark(loft(c, 'Crown_Housing_Inner_Wall', [(cr['x0'], cr['inner_r']), (inner_x1, cr['inner_r'])], housing, caps=False, segments=SKIN_SEGMENTS, kind='crown_housing'), 'OPEN', 'crown_architecture', 'crown_housing',
          '[PHYSICS_LOCKED housing band r 41.0-44.5] Housing inner wall.')
     mark(flat_ring(c, 'Crown_Housing_Aft_Plate', cr['x0'], cr['inner_r'], cr['outer_r'], housing, 'crown_housing'), 'OPEN', 'crown_architecture', 'crown_housing', '[PHYSICS_LOCKED housing band] Housing aft plate; the rim girder is the outer wall.')
     half = math.pi/n; pt = s['forward_shield']['prototype']['crown_partition_thickness_m']
@@ -423,6 +440,8 @@ def forward_shield(c, s):
         # Partition between bays k and k+1, in a frame rotated to phi; it sits on a truss-spoke azimuth and carries the spoke on to the rim girder.
         vertices, faces = box_vertices((cr['xc'], (cr['inner_r']+cr['outer_r'])/2, 0.0), (cr['x1']-cr['x0'], cr['outer_r']-cr['inner_r'], pt))
         cs, sn = math.cos(phi), math.sin(phi)
+        if steep:
+            vertices = [(inner_x1 if x > cr['xc'] and y < (cr['inner_r']+cr['outer_r'])/2 else x, y, z) for x, y, z in vertices]
         vertices = [(x, y*cs-z*sn, y*sn+z*cs) for x, y, z in vertices]
         mark(mesh(c, f'Crown_Partition_{k+1:02}', vertices, faces, housing, kind='crown_housing'), 'OPEN', 'crown_architecture', 'crown_housing')
     # M4 slice 3 (forward_shield.rear_construction, PROTOTYPE): gussets at every truss node, a dark rib on each bay partition and an ochre
@@ -436,12 +455,16 @@ def forward_shield(c, s):
                   'brow_panel_fixture': '[ENGINEERING_FLEXIBLE] Handling fixtures, two per replaceable Brow panel, for the Brow crawler or the crew to lift a panel out and set a new one in; interface and loads OPEN.'}
     for q in fsh.rear_construction(s):
         mark(mesh(c, q['name'], q['vertices'], q['faces'], rear_mats[q['kind']], kind=q['kind']), 'OPEN', 'bow_form' if q['kind'] in ('truss_node', 'brow_panel_joint', 'brow_panel_fixture') else 'crown_architecture', q['kind'], rear_notes[q['kind']])
+    gun_parts = front_drawing.gun_meshes(s, skin, backing_mat, housing, carriage_mat, emitter_mat, structure) if steep else None
     for b in cr['bays']:
         j = b['index']
         bay = empty(c, f'Crown_Bay_{j:02}', ident=f'WF.FORWARD.CROWN.BAY.{j:02}', kind='crown_bay')
         bay.rotation_euler.x = b['azimuth']; bay.empty_display_type = 'PLAIN_AXES'; bay.empty_display_size = 1.0
         bay['azimuth_turns'] = b['turn']; bay['frame'] = 'local +X axial, +Y radial, +Z tangential'
         mark(bay, 'WORKING', 'crown_architecture', 'crown_bay', '[PHYSICS_LOCKED] One of 12 bays at 30 degrees (Q6).')
+        if steep:
+            front_drawing.gun(c, s, mark, bay, j, gun_parts, carriers)
+            continue
         shutter = local_box(c, f'Crown_Shutter_{j:02}', (0.0, 0.0, 0.0), (sh['thickness'], sh['radial'], sh['tangential']), shutter_mat, 'crown_shutter', bay)
         shutter.location = (sh['x'], sh['r_centre'], 0.0)
         mark(shutter, 'WORKING', 'crown_architecture', 'crown_shutter', '[ENGINEERING_FLEXIBLE] Armoured shutter under the conical skin window; it slides tangentially. Geometry, opening time and erosion life OPEN (14!G20).')

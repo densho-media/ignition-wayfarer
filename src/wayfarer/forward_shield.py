@@ -19,7 +19,8 @@ import reconciled
 
 SUBSYSTEM = 'WF_FORWARD_SHIELD'
 CONTROL = 'FORWARD_DEFENSE_CTRL'
-PROPS = {'field_on': 'Diversion field display switch (display only; field strength and topology are OPEN, OD-018)',
+PROPS = {'lance_extend': 'Dust Lances and front layers: 0 stowed, 1 extended (PROTOTYPE rig; stowed above 0.56 g, for docking and for EVA)',
+         'field_on': 'Diversion field display switch (display only; field strength and topology are OPEN, OD-018)',
          'field_strength': 'Diversion field display strength (normalized; no physical value)',
          'damage_state': 'Shield damage display, fraction of the 96 cells shown as damaged, counted from the first cell (display only; repair rates are OPEN, OD-019)',
          'repair_state': 'Shield repair display, fraction of the 96 cells restored, counted from the first cell (display only)',
@@ -32,9 +33,9 @@ PROPS = {'field_on': 'Diversion field display switch (display only; field streng
 # EYE eyelid closures: never in a preset row (every preset observes, all 0); closed or jammed only in display poses (FD-E03, AG-007).
 EYE_SHUTTER_KEYS = tuple(f'eye_shutter_{j}' for j in range(1, 5))
 # Preset rows carry only these controls; field_on and field_strength follow forward_defense.field_states (Q4).
-PRESET_KEYS = ('damage_state', 'repair_state', 'crown_engage', 'crown_azimuth')
+PRESET_KEYS = ('lance_extend', 'damage_state', 'repair_state', 'crown_engage', 'crown_azimuth')
 # Driver variables (short names the simple expressions use) and the control property each one reads.
-VARIABLES = {'fo': 'field_on', 'fs': 'field_strength', 'dmg': 'damage_state', 'rep': 'repair_state', 'eng': 'crown_engage', 'az': 'crown_azimuth',
+VARIABLES = {'ext': 'lance_extend', 'fo': 'field_on', 'fs': 'field_strength', 'dmg': 'damage_state', 'rep': 'repair_state', 'eng': 'crown_engage', 'az': 'crown_azimuth',
              'prep': 'crown_prepare', 'pt': 'crown_point', 'flt': 'crown_fault', **{f'e{j}': f'eye_shutter_{j}' for j in range(1, 5)}}
 MU0 = 1.25663706212e-6        # vacuum permeability, N/A2 (real constant; 01_CONSTANTS lists none)
 SPEED_OF_LIGHT = 299792458.0  # 01_CONSTANTS c (Locked)
@@ -49,9 +50,19 @@ def prototype(s):
     taper and tip cartridge (forward_defense.dust_lance), the EYE well diameter (forward_defense.eye_wells) and the ~3 m crown depth
     (forward_defense.shield_profile). One place per value."""
     d = s['forward_defense']; g = d['dust_lance']['geometry']
-    return {**s['forward_shield']['prototype'], 'lance_length_m': d['dust_lance']['length']['value'], 'lance_base_radius_m': g['base_radius_m'],
+    return {**s['forward_shield']['prototype'], **(steep_cone(s) or {}).get('prototype', {}), 'lance_length_m': d['dust_lance']['length']['value'], 'lance_base_radius_m': g['base_radius_m'],
             'lance_tip_radius_m': g['tip_radius_m'], 'lance_tip_cartridge_m': g['tip_cartridge_m'], 'well_diameter_m': d['eye_wells']['diameter_m'],
-            'crown_depth_m': d['shield_profile']['crown_depth_m']}
+            'crown_depth_m': (steep_cone(s) or d['shield_profile'])['crown_depth_m']}
+
+
+def steep_cone(s):
+    """The steep cone with a flat nose (forward_shield.steep_cone), or None on the shallow source shield."""
+    return s['forward_shield'].get('steep_cone')
+
+
+def nose_growth_m(s):
+    """How far the nose stands ahead of the FWD datum: the rim keeps the source position and a deeper cone grows forward."""
+    return prototype(s)['crown_depth_m']-s['forward_defense']['shield_profile']['crown_depth_m']
 
 
 def shield_radius(s):
@@ -68,15 +79,22 @@ def clearance(s):
 
 # ---------- conical face -----------------------------------------------------------------------------------------------
 
-def cone_start_radius(s):
-    """Radius where the flat hub (Lance root, wells, hub ring) ends and the conical Brow begins: the outer edge of the truss hub ring."""
+def hub_ring_outer_radius(s):
     p = prototype(s)
     return p['truss_hub_opening_radius_m']+p['truss_hub_ring_width_m']
 
 
+def cone_start_radius(s):
+    """Radius where the flat nose ends and the conical Brow begins: set by slope and depth on the steep cone, else the truss hub ring's outer edge."""
+    q = steep_cone(s)
+    if q:
+        return shield_radius(s)-q['crown_depth_m']/math.tan(math.radians(q['slope_deg']))
+    return hub_ring_outer_radius(s)
+
+
 def face_x_at(s, r):
-    """X of the shield face at radius r: flat at the FWD datum for r <= the cone start, then a linear cone sweeping aft by the crown depth at the shield radius."""
-    face = layout.origin(s, 'FWD'); rc = cone_start_radius(s); depth = prototype(s)['crown_depth_m']
+    """X of the shield face at radius r: flat at the nose for r <= the cone start, then a linear cone sweeping aft by the crown depth at the shield radius."""
+    face = layout.origin(s, 'FWD')+nose_growth_m(s); rc = cone_start_radius(s); depth = prototype(s)['crown_depth_m']
     if r <= rc:
         return face
     return face-depth*(r-rc)/(shield_radius(s)-rc)
@@ -101,18 +119,24 @@ def truss_aft_at(s, r):
 def stations(s):
     """X stations and radii of the forward structure, all from the FWD datum and the PROTOTYPE table. `skin_aft` and `truss_aft_hub` are the flat hub
     values; `truss_aft` is the aft-most truss face (at the rim) so every consumer that needs the shield's aft limit keeps working."""
-    p = prototype(s); face = layout.origin(s, 'FWD'); clr = clearance(s); R = shield_radius(s)
+    p = prototype(s); datum = layout.origin(s, 'FWD'); face = datum+nose_growth_m(s); clr = clearance(s); R = shield_radius(s)
     skin_aft = face-p['skin_thickness_m']; truss_aft_hub = skin_aft-p['truss_depth_m']
-    front = face-s['prototype']['eye_front_inset_m']               # EYE facet face; the wells are open from here to the shield face
+    front = datum-s['prototype']['eye_front_inset_m']
     mount_face = front-s['prototype']['eye_module_depth_m']        # shared-mount front face (the column passes through its bore)
     hx1 = skin_aft_at(s, p['rim_inner_radius_m'])                   # Crown housing front: the skin aft face at the rim girder's inner radius
     spine_end = layout.origin(s, 'FWD')-s['prototype']['spine_forward_inset_m']      # forward end of the Momentum Spine (revision.structure)
-    tip = face+p['lance_length_m']
+    tip = datum+p['lance_length_m']; field = (face, tip)
+    if steep_cone(s):
+        import front_lances
+        q = s['forward_shield']['front_layers']; near, far = q['extended_standoff_m']
+        field = (face+near+p['disruptor_display_thickness_m'], face+far-q['frame_depth_m']); extended_tip = tip+front_lances.layer_travels_m(s)[-1]
+    else:
+        extended_tip = tip
     return dict(spine_end=spine_end, face=face, skin_aft=skin_aft, skin_aft_rim=skin_aft_at(s, R), truss_aft=truss_aft_at(s, R), truss_aft_hub=truss_aft_hub,
-                front=front, mount_face=mount_face, well_depth=face-front, cone_r=cone_start_radius(s), rim_face=face_x_at(s, R),
+                front=front, mount_face=mount_face, well_depth=datum-front, datum=datum, keel_plane=datum-p['skin_thickness_m']-p['truss_depth_m'], hub_ring_r=hub_ring_outer_radius(s), cone_r=cone_start_radius(s), rim_face=face_x_at(s, R),
                 shield_r=R, hub_r=body_radius(s), hub_opening_r=p['truss_hub_opening_radius_m'], rim_inner_r=p['rim_inner_radius_m'],
-                housing=(hx1-p['crown_axial_m'], hx1), rim=(truss_aft_at(s, R), skin_aft_at(s, R)), lance_cone_end=tip-p['lance_tip_cartridge_m'], lance_tip=tip,
-                field=(face, tip), collar_end=skin_aft-clr)
+                housing=(hx1-p['crown_axial_m'], hx1), rim=(truss_aft_at(s, R), skin_aft_at(s, R)), lance_cone_end=tip-p['lance_tip_cartridge_m'], lance_tip=tip, lance_tip_extended=extended_tip,
+                field=field, collar_end=datum-p['skin_thickness_m']-clr)
 
 
 def overall_length(s):
@@ -197,6 +221,9 @@ def lance_radius_at(s, x):
     st = stations(s); p = prototype(s)
     if x < st['face'] or x > st['lance_tip']:
         return 0.0
+    if steep_cone(s):
+        import front_lances
+        return front_lances.lance_radius_ahead_of_nose(s, x-st['face'])
     if x >= st['lance_cone_end']:
         return p['lance_tip_radius_m']
     u = (x-st['face'])/(st['lance_cone_end']-st['face'])
@@ -206,7 +233,24 @@ def lance_radius_at(s, x):
 def lance(s):
     st = stations(s); p = prototype(s)
     return dict(x0=st['face'], cone_end=st['lance_cone_end'], x1=st['lance_tip'], base_r=p['lance_base_radius_m'], tip_r=p['lance_tip_radius_m'],
-                column=(st['spine_end'], st['face']), length=p['lance_length_m'])
+                column=(st['spine_end'], lance_root_x(s)), length=p['lance_length_m'])
+
+
+def lance_root_x(s):
+    """Where the spine-continuation column hands over to the central lance: its canister on the steep cone, else the shield face."""
+    if steep_cone(s):
+        import front_lances
+        return front_lances.canister(s)['x0']
+    return stations(s)['face']
+
+
+NECK_JOINT_M = 0.02
+
+
+def shield_neck(s):
+    """The tube that closes the space between the hull's forward end and the nose of the steep cone, or None."""
+    st = stations(s)
+    return dict(x0=st['collar_end']+NECK_JOINT_M, x1=st['skin_aft']-clearance(s), radius=st['hub_r']) if steep_cone(s) else None
 
 
 def eye_mount_bore(s):
@@ -267,11 +311,12 @@ def truss(s, base=False):
     xf = lambda r: skin_aft_at(s, r)-m
     r_in = st['hub_opening_r']+p['truss_hub_ring_width_m']; r_out = p['crown_housing_inner_radius_m']
     spokes = []
+    knee = [cone_start_radius(s)] if steep_cone(s) else []; chord_r = [r_in, *knee, r_out]
     for k in range(n):
         a = 2*math.pi*(k+.5)/n; c, sn = math.cos(a), math.sin(a)
         pt = lambda x, r: (x, r*c, r*sn)
-        spokes.append(dict(index=k+1, azimuth=a, members=[('aft', [pt(xa(r_in), r_in), pt(xa(r_out), r_out)]), ('fwd', [pt(xf(r_in), r_in), pt(xf(r_out), r_out)]),
-                                                         ('diagonal', [pt(xa(r_in), r_in), pt(xf(r_out), r_out)])]))
+        diagonal = [pt(xa(r_in), r_in), *(pt(xf(r), r) for r in knee), pt((xa if knee else xf)(r_out), r_out)]
+        spokes.append(dict(index=k+1, azimuth=a, members=[('aft', [pt(xa(r), r) for r in chord_r]), ('fwd', [pt(xf(r), r) for r in chord_r]), ('diagonal', diagonal)]))
     out = dict(hub_ring=(st['truss_aft_hub'], st['skin_aft'], st['hub_opening_r']+p['truss_hub_ring_width_m'], st['hub_opening_r']), spokes=spokes,
                rings=[dict(radius=r, x=x) for r in p['truss_ring_radii_m'] for x in (xa(r), xf(r))], member_radius=m, removed=set(), alternate=[])
     alt = None if base else alternate(s)
@@ -371,6 +416,15 @@ def _seg_dist(p, a, b):
     return math.dist(p, [a[k]+ab[k]*f for k in range(3)])
 
 
+def canister_keepouts(s):
+    """Where the outer lance canisters pass the shield: (y, z, radius) circles."""
+    if not steep_cone(s):
+        return []
+    import front_lances
+    r = front_lances.canister(s)['radius']
+    return [dict(y=a['y'], z=a['z'], radius=r) for a in front_lances.axes(s)[1:]]
+
+
 def brow_panel_fixtures(s):
     """S04 (2026-10-31): a handling fixture on the aft face of every replaceable Brow panel, two per panel on its centre line, so the Brow
     crawler (drone_fleet DR-EVA-01) or the crew can grip a panel to lift it out and set a new one in (14 regenerative_brow 'replaceable
@@ -393,7 +447,8 @@ def brow_panel_fixtures(s):
             for r0, r1 in bands:
                 for r in (r0+(r1-r0)*.25, r0+(r1-r0)*.75):
                     x0 = skin_aft_at(s, r); u = (math.cos(a), math.sin(a)); p = (x0-hp/2, r*u[0], r*u[1])
-                    near = min([_seg_dist(p, A, B)-m for A, B in segs]+[math.hypot(x0-hp/2-rx, r-rr)-m for rr, rx in rings])
+                    near = min([_seg_dist(p, A, B)-m for A, B in segs]+[math.hypot(x0-hp/2-rx, r-rr)-m for rr, rx in rings]
+                               +[math.hypot(p[1]-q['y'], p[2]-q['z'])-q['radius'] for q in canister_keepouts(s)])
                     if near < clear:
                         continue
                     for (xa, xb, rad) in ((x0-.01, x0-hp, rp), (x0-hp, x0-hp-tf, rf)):     # the post starts 0.01 m aft of the cone face
@@ -402,7 +457,8 @@ def brow_panel_fixtures(s):
                             for k in range(n):
                                 q = 2*math.pi*k/n; dy, dz = -math.sin(a), math.cos(a)
                                 rr = rad*math.cos(q); tt = rad*math.sin(q)
-                                vs.append((xx, (r+rr)*u[0]+tt*dy, (r+rr)*u[1]+tt*dz))
+                                y, z = (r+rr)*u[0]+tt*dy, (r+rr)*u[1]+tt*dz
+                                vs.append((min(xx, skin_aft_at(s, math.hypot(y, z))-.01), y, z))
                         fs += [(base+k, base+(k+1) % n, base+n+(k+1) % n, base+n+k) for k in range(n)]
                         fs += [tuple(base+k for k in reversed(range(n))), tuple(base+n+k for k in range(n))]
         if vs:
@@ -423,7 +479,8 @@ def rear_construction_screen(s):
     for q in rear_construction(s):
         for x, y, z in q['vertices']:
             r = math.hypot(y, z)
-            if x < truss_aft_at(s, min(r, shield_radius(s)))-1e-6 or x > skin_aft_at(s, min(r, shield_radius(s)))+1e-6:
+            aft_limit = stations(s)['truss_aft'] if q['kind'].startswith('crown_') else truss_aft_at(s, min(r, shield_radius(s)))
+            if x < aft_limit-1e-6 or x > skin_aft_at(s, min(r, shield_radius(s)))+1e-6:
                 fails.append(f"{q['name']} outside the truss envelope at r {r:.2f}, x {x:.3f}"); break
     return fails or 'PASS'
 
@@ -438,7 +495,7 @@ def sector_keels(s):
     """Forward continuation of the three primary sectors from ahead of ring B to the keel head behind the hub truss (PROTOTYPE, FWD-001): at the sourced
     sector radius and azimuths, rail radius = structural_rail_radius_m. The aft end follows ring B's swept front plus two shared clearances plus the rail."""
     st = stations(s); p = prototype(s); P = s['prototype']; R = s['structure']['sector_radius_m']; rail = P['structural_rail_radius_m']; clr = clearance(s)
-    x0 = max(habitat_ring.centers(s))+habitat_ring.sweep_half(s)+2*clr+rail; x1 = st['truss_aft_hub']-p['sector_tie_head_inset_m']
+    x0 = max(habitat_ring.centers(s))+habitat_ring.sweep_half(s)+2*clr+rail; x1 = st['keel_plane']-p['sector_tie_head_inset_m']
     out = []
     for j, a in enumerate(sector_azimuths(s), 1):
         u = (math.cos(a), math.sin(a))
@@ -513,6 +570,24 @@ def bypass_clearances(s):
     return out
 
 
+def neck_ring_radius_m(s):
+    p = prototype(s)
+    return p['truss_hub_opening_radius_m']+p['truss_hub_ring_width_m']/2
+
+
+def neck_cage(s):
+    """The frame round the shield neck of the steep cone: a ring where the sector ties land and struts from it to the truss hub ring and to the first
+    truss ring, so the keels reach the raised truss. None on the shallow shield."""
+    if not steep_cone(s):
+        return None
+    st = stations(s); p = prototype(s); m = p['truss_member_radius_m']; r = neck_ring_radius_m(s); r1 = p['truss_ring_radii_m'][0]; x = st['keel_plane']+m; struts = []
+    for sp in truss(s)['spokes']:
+        c, sn = math.cos(sp['azimuth']), math.sin(sp['azimuth']); foot = (x, r*c, r*sn)
+        for label, tx, tr in (('hub', st['truss_aft_hub'], r), ('ring', truss_aft_at(s, r1)+m, r1)):
+            struts.append(dict(name=f"Neck_Strut_{sp['index']:02}_{label}", a=foot, b=(tx, tr*c, tr*sn), radius=m))
+    return dict(ring=dict(name='Neck_Ring', x=x, r=r, radius=m), struts=struts)
+
+
 def sector_ties(s, base=False):
     """Nine ties from the three keel heads into the Brow truss: one to the aft inner corner of the hub ring and two to the aft-chord nodes of the two
     truss spokes adjacent to the sector at the first truss ring. Count and azimuths derive from the sourced sector nodes, never from a typed number."""
@@ -521,9 +596,10 @@ def sector_ties(s, base=False):
     for k in sector_keels(s):
         head = k['b']; a = k['theta']
         lo = math.floor(a/step-.5+1e-9); spokes = [(lo+.5)*step, (lo+1.5)*step]      # the two spoke azimuths (k + .5) step on either side
-        targets = [('hub', (st['truss_aft_hub']+m, (st['hub_opening_r']+m)*math.cos(a), (st['hub_opening_r']+m)*math.sin(a)))]
+        neck = steep_cone(s) is not None; x_hub = (st['keel_plane'] if neck else st['truss_aft_hub'])+m; r_node = neck_ring_radius_m(s) if neck else r1
+        targets = [('hub', (x_hub, (st['hub_opening_r']+m)*math.cos(a), (st['hub_opening_r']+m)*math.sin(a)))]
         for label, sa in zip('ab', spokes):
-            targets.append((label, (truss_aft_at(s, r1)+m, r1*math.cos(sa), r1*math.sin(sa))))
+            targets.append((label, (x_hub if neck else truss_aft_at(s, r1)+m, r_node*math.cos(sa), r_node*math.sin(sa))))
         for label, b in targets:
             out.append(dict(name=f"Shield_Sector_Tie_{k['index']}_{label}", sector=k['index'], theta=a, radius=m, a=head, b=b, target=label))
     alt = None if base else alternate(s)
@@ -556,7 +632,7 @@ def keel_points(s, spacing=0.25):
 def damage_cells(s):
     """4 x 24 display cells on the conical face between the cone start and the Crown housing; ring-major index. Cells never deform the shield."""
     st = stations(s); p = prototype(s); rings, sectors = p['damage_ring_count'], p['damage_sector_count']
-    r0, r1 = st['cone_r'], p['crown_housing_inner_radius_m']; inset = p['damage_cell_inset_fraction']; lift = p['damage_cell_lift_m']; out = []
+    r0, r1 = st['hub_ring_r'], p['crown_housing_inner_radius_m']; inset = p['damage_cell_inset_fraction']; lift = p['damage_cell_lift_m']; out = []
     for i in range(rings):
         for j in range(sectors):
             ra, rb = r0+(r1-r0)*i/rings, r0+(r1-r0)*(i+1)/rings; da = 2*math.pi/sectors
@@ -572,7 +648,8 @@ def disruptor_layers(s):
     """Full-diameter sacrificial layers ahead of the Brow (PROTOTYPE, count = len(disruptor_standoffs_m)): each parallel to the conical face at its
     standoff, out to the shield radius. aft/front X follow face_x_at, so the layer is conical with the same flat hub."""
     p = prototype(s); out = []; R = shield_radius(s)
-    for j, off in enumerate(p['disruptor_standoffs_m'], 1):
+    standoffs = s['forward_shield']['front_layers']['stowed_standoff_m'] if steep_cone(s) else p['disruptor_standoffs_m']
+    for j, off in enumerate(standoffs, 1):
         t = p['disruptor_display_thickness_m']
         out.append(dict(index=j, name=f'Disruptor_Layer_{j:02}', standoff=off, thickness=t, outer_r=R, aft_hub=face_x_at(s, 0.0)+off,
                         front_hub=face_x_at(s, 0.0)+off+t, aft_rim=face_x_at(s, R)+off, front_rim=face_x_at(s, R)+off+t))
@@ -583,6 +660,13 @@ def layer_x(s, layer, r):
     """(aft face, front face) of a layer at radius r."""
     a = face_x_at(s, r)+layer['standoff']
     return a, a+layer['thickness']
+
+
+def layer_x_extended(s, layer, r):
+    """(aft face, front face) of a layer at radius r with the lances extended."""
+    import front_lances
+    travel = front_lances.layer_travel_m(s, layer)
+    return tuple(x+travel for x in layer_x(s, layer, r))
 
 
 def disruptor_layer_count(s):
@@ -661,7 +745,15 @@ def eye_port_outer_radius(s, layer):
 
 def lance_hole_radius(s, layer):
     """Lance hole in a layer: the Lance radius at the layer's aft face plus the shared clearance."""
-    return lance_radius_at(s, layer_x(s, layer, 0.0)[0])+clearance(s)
+    return lance_holes(s, layer)[0]['radius']
+
+
+def lance_holes(s, layer):
+    """Every lance hole in a layer as (y, z, radius); the first is on the ship axis."""
+    if steep_cone(s):
+        import front_lances
+        return front_lances.layer_holes(s, layer)
+    return [dict(y=0.0, z=0.0, radius=lance_radius_at(s, layer_x(s, layer, 0.0)[0])+clearance(s))]
 
 
 def crown_skin_windows(s):
@@ -673,7 +765,12 @@ def crown_skin_windows(s):
 def crown_ports(s):
     """Disruptor ports (Q44, Eye 40!A36): the smallest localized opening the engaged carriage passes, its own footprint plus the shared clearance,
     not the wider skin-window footprint. The carriages only translate forward in fixed bays (no azimuth traverse), so a fixed port stays aligned."""
-    c = crown(s); car = c['carriage']; clr = clearance(s); w = car['tangential']+2*clr
+    c = crown(s)
+    if steep_cone(s):
+        import dust_guns
+        half = dust_guns.port_half_m(s)
+        return [dict(index=b['index'], azimuth=b['azimuth'], r0=c['stowed_r']-half, r1=c['stowed_r']+half, width=2*half, half_angle=half/c['stowed_r']) for b in c['bays']]
+    car = c['carriage']; clr = clearance(s); w = car['tangential']+2*clr
     r0, r1 = c['stowed_r']-car['radial']/2-clr, c['stowed_r']+car['radial']/2+clr
     return [dict(index=b['index'], azimuth=b['azimuth'], r0=r0, r1=r1, width=w, half_angle=(w/2)/c['stowed_r']) for b in c['bays']]
 
@@ -713,13 +810,15 @@ def eye_ports(s, layer):
 def disruptor_open_fraction(s, layer=None):
     """DIAGNOSTIC: share of the projected shield disc left open by the EYE ports, the Crown ports and the Lance hole."""
     layer = layer or disruptor_layers(s)[0]
-    area = sum((2*math.sqrt(3) if q['shape'] == 'hex' else math.pi)*q['radius']**2 for q in eye_ports(s, layer))+sum(q['width']*(q['r1']-q['r0']) for q in crown_ports(s))+math.pi*lance_hole_radius(s, layer)**2
+    area = sum((2*math.sqrt(3) if q['shape'] == 'hex' else math.pi)*q['radius']**2 for q in eye_ports(s, layer))+sum(q['width']*(q['r1']-q['r0']) for q in crown_ports(s))+sum(math.pi*q['radius']**2 for q in lance_holes(s, layer))
     return area/(math.pi*shield_radius(s)**2)
 
 
 def disruptor_posts(s, base=False):
-    """Posts carrying each layer on truss nodes: 12 azimuths (the truss-spoke azimuths) x the hub-ring mid, truss-ring and rim-girder mid radii.
+    """Posts carrying each fixed layer on truss nodes, none when the lances carry the layers: 12 azimuths (the truss-spoke azimuths) x the hub-ring mid, truss-ring and rim-girder mid radii.
     Each post runs along +X from the skin face (or the layer below) to the layer's aft face."""
+    if steep_cone(s):
+        return []
     st = stations(s); p = prototype(s); n = p['truss_spoke_count']
     radii = [st['hub_opening_r']+p['truss_hub_ring_width_m']/2]+list(p['truss_ring_radii_m'])+[(p['rim_inner_radius_m']+shield_radius(s))/2]
     out = []
@@ -744,13 +843,13 @@ def sheet_radii(s):
     """Ring radii of the conical sheets (skin and layers): every radius where something changes, so port and window quads align with rings."""
     p = prototype(s); c = crown(s)
     return sorted({body_radius(s), cone_start_radius(s), *p['truss_ring_radii_m'], p['crown_housing_inner_radius_m'], c['window']['r0'], c['window']['r1'],
-                   p['rim_inner_radius_m'], shield_radius(s)})
+                   p['rim_inner_radius_m'], shield_radius(s), *((crown_ports(s)[0]['r0'], crown_ports(s)[0]['r1']) if steep_cone(s) else ())})
 
 
 def sheet_angles(s, segments=96):
     """Ring angles of the conical sheets: a uniform grid plus both edges of every Crown window, sorted, in [0, 2 pi)."""
-    hw = crown(s)['window']['half_angle']; tau = 2*math.pi
-    return sorted({round(tau*i/segments, 12) for i in range(segments)} | {round((b['azimuth']+d) % tau, 12) for b in crown(s)['bays'] for d in (-hw, hw)})
+    edges = [crown(s)['window']['half_angle']]+([crown_ports(s)[0]['half_angle']] if steep_cone(s) else []); tau = 2*math.pi
+    return sorted({round(tau*i/segments, 12) for i in range(segments)} | {round((b['azimuth']+d) % tau, 12) for b in crown(s)['bays'] for hw in edges for d in (-hw, hw)})
 
 
 def revolved_sheet(radii, thetas, x_of_r, windows=(), flip=False):
@@ -769,6 +868,11 @@ def revolved_sheet(radii, thetas, x_of_r, windows=(), flip=False):
     return vs, faces, omitted
 
 
+def without_loose_vertices(vertices, faces):
+    used = sorted({i for f in faces for i in f}); place = {i: k for k, i in enumerate(used)}
+    return [vertices[i] for i in used], [tuple(place[i] for i in f) for f in faces]
+
+
 def conical_plate(s, offset_aft, thickness, windows, start_r=None):
     """A conical plate (aft and front sheet plus the outer edge wall) parallel to the face: X = face_x_at(r) + offset_aft (aft) and + thickness more (front),
     from start_r to the shield radius, with the given windows cut through both sheets. Returns (vertices, faces, omitted_quads_per_sheet)."""
@@ -777,7 +881,7 @@ def conical_plate(s, offset_aft, thickness, windows, start_r=None):
     aft, fa, _ = revolved_sheet(radii, thetas, lambda r: face_x_at(s, r)+offset_aft, windows, flip=True)
     m = len(top); last = (len(radii)-1)*n
     wall = [(last+j, last+(j+1) % n, m+last+(j+1) % n, m+last+j) for j in range(n)]
-    return top+aft, ft+[tuple(m+i for i in f) for f in fa]+wall, om
+    return (*without_loose_vertices(top+aft, ft+[tuple(m+i for i in f) for f in fa]+wall), om)
 
 
 def shield_skin_mesh(s):
@@ -799,7 +903,7 @@ def disruptor_flat(s, layer):
     loops = [[(rc*math.cos(t), rc*math.sin(t)) for t in thetas]]
     loops += [(hexagon(q['side'], q['y'], q['z'], 8) if q['shape'] == 'hex' else circle(q['radius'], q['y'], q['z']))
               for q in eye_ports(s, layer) if math.hypot(q['y'], q['z'])+q['outer_radius'] < rc]
-    loops.append(circle(lance_hole_radius(s, layer)))
+    loops += [circle(q['radius'], q['y'], q['z']) for q in lance_holes(s, layer)]
     return dict(loops=loops, x_aft=layer['aft_hub'], x_front=layer['front_hub'])
 
 
@@ -916,8 +1020,8 @@ def bumper_keepouts(s):
             out.append(('eye', q['index'], hexagon(q['side'], q['y'], q['z'])))
         else:
             out.append(('eye', q['index'], _circle_poly(q['radius']+h['coaming_width_m'], q['y'], q['z'])))
-    out.append(('lance', 0, _circle_poly(lance_hole_radius(s, layer))))
-    fw = b['crown_frame_width_m']
+    out += [('lance', k, _circle_poly(q['radius'], q['y'], q['z'])) for k, q in enumerate(lance_holes(s, layer))]
+    fw = 0.0 if steep_cone(s) else b['crown_frame_width_m']
     for q in crown_ports(s):
         out.append(('crown', q['index'], _sector_box(q['r0']-fw, q['r1']+fw, q['azimuth'], q['width']/2+fw)))
     return out
@@ -944,6 +1048,9 @@ def bumper_plates(s):
     b = bumper(s)
     if not b:
         return []
+    if steep_cone(s):
+        import front_facing
+        return front_facing.plates(s)
     a = b['plate_side_m']; g = b['plate_gap_m']; side = a-g/SQRT3; rmax = b['rim_guard_inner_radius_m']-g
     keep = bumper_keepouts(s); n = prototype(s)['crown_bay_count']; bays = crown(s)['bays']; phase = bays[0]['azimuth']
     qmax = int(shield_radius(s)/(1.5*a))+2; out = []; eyes = eye_cells(s)
@@ -970,10 +1077,18 @@ def bumper_clamps(s, plates=None):
     b = bumper(s)
     if not b:
         return []
-    a = b['plate_side_m']; seen = {}
+    a = b['plate_side_m']; seen = {}; reach = shield_radius(s)
+    if steep_cone(s):
+        import front_facing
+        reach = front_facing.field_radius_m(s)
     for p in (plates if plates is not None else bumper_plates(s)):
+        if p.get('band'):
+            continue
         for k in (0, 2, 4):
-            y, z = p['y']+a*math.cos(math.radians(60*k)), p['z']+a*math.sin(math.radians(60*k))
+            y, z = p['cell_y'] if 'cell_y' in p else p['y'], p['cell_z'] if 'cell_z' in p else p['z']
+            y, z = y+a*math.cos(math.radians(60*k)), z+a*math.sin(math.radians(60*k))
+            if math.hypot(y, z)+b['clamp_radius_m'] > reach or any(math.hypot(y-q['y'], z-q['z']) < q['radius']+b['clamp_radius_m'] for q in lance_holes(s, disruptor_layers(s)[-1])):
+                continue
             seen.setdefault((round(y, 6), round(z, 6)), (y, z))
     return [dict(y=y, z=z, radius=math.hypot(y, z)) for y, z in seen.values()]
 
@@ -981,6 +1096,9 @@ def bumper_clamps(s, plates=None):
 def bumper_plate_mesh(s, plate):
     """One plate as (vertices, faces): bottom outline on the layer front, a short vertical edge, a bevel up to the inset top face; every vertex
     follows the local layer front (flat hub or cone)."""
+    if steep_cone(s):
+        import front_facing
+        return front_facing.plate_mesh(s, plate)
     b = bumper(s); t = b['plate_thickness_m']; e = b['plate_edge_m']; side = plate['side']; top = side-2*b['plate_bevel_m']/SQRT3
     rings = [(side, 0.0), (side, e), (top, t)]; vs = []
     for sd, dx in rings:
@@ -1255,7 +1373,8 @@ def eye_hardware_screen(s):
     if b:
         plates = bumper_plates(s); keep = bumper_keepouts(s)
         snapped = bool(eye_cells(s))
-        need_gap = lambda k: eye_gap(s) if k[0] == 'eye' and snapped else b['closeout_m']
+        flush_ports = steep_cone(s) is not None
+        need_gap = lambda k: eye_gap(s) if k[0] == 'eye' and snapped else s['forward_shield']['gun_doors']['plate_gap_to_port_m'] if k[0] == 'crown' and flush_ports else b['closeout_m']
         worst = min((polygon_gap(p['outline'], k[2])-need_gap(k) for p in plates for k in keep), default=float('inf'))
         out.append(('plates keep their closeout off every opening (an Eye: its own cell)', worst >= -1e-9, f'{len(plates)} plates, worst margin {worst:.3f} m'))
         if snapped:
@@ -1268,7 +1387,7 @@ def eye_hardware_screen(s):
         rg = max(math.hypot(v[1], v[2]) for g in rim_guard(s) for v in g['vertices'])
         out.append(('rim guard inside the shield radius', rg <= shield_radius(s)+1e-9, f'{rg:.3f} m'))
         rg_in = min(math.hypot(v[1], v[2]) for g in rim_guard(s) for v in g['vertices'])
-        crown_out = max(q['r1'] for q in crown_ports(s))+b['crown_frame_width_m']
+        crown_out = max(q['r1'] for q in crown_ports(s))+(0.0 if steep_cone(s) else b['crown_frame_width_m'])
         out.append(('rim guard clear of the Crown port frames', rg_in-crown_out >= clr-1e-9, f'{rg_in-crown_out:.3f} m'))
         sc = seam_screen(s)
         out.append(('seams: the arrival cone is far inside the gap incidence', sc['arrival_cone_deg'] < sc['gap_incidence_deg'], f"{sc['arrival_cone_deg']} < {sc['gap_incidence_deg']:.1f} deg"))
@@ -1385,7 +1504,7 @@ def field_zone(s):
     The 10,000 m3 study volume stays DIAGNOSTIC; the displayed volume is reported as a display metric only (ARTISTIC)."""
     st = stations(s); p = prototype(s); d = s['forward_shield']['display']; n = d['field_zone_axial_samples']; x0, x1 = st['field']
     xs = [x0+(x1-x0)*i/(n-1) for i in range(n)]
-    inner = [lance_radius_at(s, x)+p['field_zone_lance_clearance_m'] for x in xs]
+    inner = [(p['lance_base_radius_m'] if steep_cone(s) else lance_radius_at(s, x))+p['field_zone_lance_clearance_m'] for x in xs]
     outer = [r+p['field_zone_max_radius_m']*math.sin(math.pi*i/(n-1)) for i, r in enumerate(inner)]
     volume = sum(math.pi*((outer[i]**2-inner[i]**2)+(outer[i+1]**2-inner[i+1]**2))/2*(xs[i+1]-xs[i]) for i in range(n-1))
     return dict(x=xs, r_in=inner, r_out=outer, length=x1-x0, max_r=max(outer), aspect=(x1-x0)/(2*max(outer)), display_volume_m3=volume)
@@ -1398,7 +1517,8 @@ def crown(s):
     translates axially (+X) in the bay frame (local +X axial, +Y radial, +Z tangential). The skin window is the stowed carriage footprint plus the
     shared clearance; the shutter lies under the conical skin and slides tangentially."""
     st = stations(s); p = prototype(s); clr = clearance(s); n = p['crown_bay_count']
-    x0, x1 = st['housing']; xc = (x0+x1)/2; car_axial = p['crown_carriage_axial_m']; half_r = p['crown_carriage_radial_m']/2
+    x0, x1 = st['housing']; xc = (x0+x1)/2; car_axial = p['crown_carriage_axial_m']
+    half_r = max(p['crown_carriage_radial_m'], p['crown_emitter_diameter_m'])/2; steep = steep_cone(s) is not None
     w0 = p['crown_stowed_radius_m']-half_r-clr; w1 = p['crown_stowed_radius_m']+half_r+clr
     sov = p['crown_shutter_overlap_m']; sth = p['crown_shutter_thickness_m']
     return dict(x0=x0, x1=x1, xc=xc, inner_r=p['crown_housing_inner_radius_m'], outer_r=p['rim_inner_radius_m'], wall_r=p['rim_inner_radius_m'],
@@ -1406,10 +1526,15 @@ def crown(s):
                 shutter=dict(radial=(w1-w0)+2*sov, tangential=p['crown_window_width_m']+2*sov, thickness=sth, r_centre=(w0+w1)/2,
                              x=skin_aft_at(s, w1+sov)-clr-sth/2),
                 carriage=dict(axial=car_axial, radial=p['crown_carriage_radial_m'], tangential=p['crown_carriage_tangential_m']),
-                carriage_x=x0+clr+car_axial/2, stowed_r=p['crown_stowed_radius_m'],
-                emitter=dict(radius=p['crown_emitter_diameter_m']/2, length=p['crown_emitter_length_m'], t=-.2),
-                launcher=dict(radius=p['crown_launcher_diameter_m']/2, length=p['crown_launcher_length_m'], t=.3),
+                carriage_x=dust_guns_carriage_x(s) if steep else x0+clr+car_axial/2, stowed_r=p['crown_stowed_radius_m'],
+                emitter=dict(radius=p['crown_emitter_diameter_m']/2, length=p['crown_emitter_length_m'], t=0.0 if steep else -.2),
+                launcher=dict(radius=p['crown_launcher_diameter_m']/2, length=p['crown_launcher_length_m'], t=0.0 if steep else .3),
                 bays=[dict(index=k+1, azimuth=2*math.pi*k/n, turn=k/n) for k in range(n)])
+
+
+def dust_guns_carriage_x(s):
+    import dust_guns
+    return dust_guns.carriage_x_stowed(s)
 
 
 def crown_muzzle_x(s):
@@ -1420,13 +1545,16 @@ def crown_muzzle_x(s):
 
 def layer_front_at_port(s):
     """The most forward layer front at the inner edge of the Crown port, where the conical layer is highest."""
-    c = crown(s)
-    return max(layer_x(s, layer, c['window']['r0'])[1] for layer in disruptor_layers(s))
+    c = crown(s); layer_at = layer_x_extended if steep_cone(s) else layer_x
+    return max(layer_at(s, layer, c['window']['r0'])[1] for layer in disruptor_layers(s))
 
 
 def crown_stroke_m(s):
     """Axial carriage travel that puts the muzzles one shared clearance ahead of the most forward layer front at the inner edge of the port. Derived;
-    radial travel is zero (Q6: mainly forward)."""
+    radial travel is zero (Q6: mainly forward). On the steep cone the head only leaves the skin and its beam passes the layers' open ports."""
+    if steep_cone(s):
+        import dust_guns
+        return dust_guns.stroke_m(s)
     return layer_front_at_port(s)+clearance(s)-crown_muzzle_x(s)
 
 
@@ -1437,6 +1565,9 @@ def z_max_r_guard(s):
 
 def crown_slide(s):
     """Shutter travel along the bay tangent that fully uncovers its window."""
+    if steep_cone(s):
+        import dust_guns
+        return dust_guns.doors(s)[0]['slide']
     return crown(s)['shutter']['tangential']
 
 
@@ -1455,7 +1586,8 @@ def crown_faulted(s, values):
 
 def crown_open_weights(s, values):
     """Per bay carriage weight in [0, 1]: crown_engage on the facing bays, 0 on a faulted bay (it stays stowed)."""
-    return [values['crown_engage']*w*(1-f) for w, f in zip(crown_facing(s, values), crown_faulted(s, values))]
+    out = values['crown_engage']*(values['lance_extend'] if steep_cone(s) else 1.0)
+    return [out*w*(1-f) for w, f in zip(crown_facing(s, values), crown_faulted(s, values))]
 
 
 def crown_shutter_weights(s, values):
@@ -1497,7 +1629,7 @@ def drivers(s):
     """(object, data path, index, expression). Blender builds exactly these; display() evaluates them."""
     p = prototype(s); out = []
     for path in ('hide_viewport', 'hide_render'):
-        out.append(('Field_Zone', path, -1, '(fo<=0) or (fs<=0)'))
+        out.append(('Field_Zone', path, -1, '(fo<=0) or (fs<=0) or (ext<1)' if steep_cone(s) else '(fo<=0) or (fs<=0)'))
     for axis in (1, 2):
         out.append(('Field_Zone', 'scale', axis, 'min(1,max(0,fs))'))
     n = p['damage_ring_count']*p['damage_sector_count']
@@ -1506,17 +1638,30 @@ def drivers(s):
         # A cell shows while it is inside the damaged fraction and outside the repaired fraction (repair heals from the first cell).
         for path in ('hide_viewport', 'hide_render'):
             out.append((f"Shield_Damage_Cell_{cell['ring']:02}_{cell['sector']:02}", path, -1, f'(dmg*{n}<={k}) or (rep*{n}>{k})'))
-    stroke = crown_stroke_m(s); slide = crown_slide(s); c = crown(s); count = len(c['bays'])
+    steep = steep_cone(s) is not None; doors, arms = [], []
+    if steep:
+        import dust_guns
+        import front_lances
+        out += [(front_lances.carrier_name(q['index']), 'location', 0, f"{q['travel_m']!r}*ext") for q in front_lances.stages(s)]
+        doors, arms = dust_guns.doors(s), dust_guns.arm_stages(s)
+    stroke = crown_stroke_m(s); slide = crown_slide(s); c = crown(s); count = len(c['bays']); covers = [] if steep else crown_port_covers(s)
     tie = p['crown_tiebreak_turns']; tmax = math.radians(p['crown_head_max_deg'])
     for b in c['bays']:
         k = b['index']-1
         # Constants folded and rounded so the longest (head) expression stays inside Blender's 256-character driver limit.
         sel = f'(cos(6.283185307*az-{2*math.pi*(k/count+tie):.10g})>0.5)'; flt = f'(abs(flt*{count}-{k+1})<0.5)'
-        w = f'eng*{sel}*(1-{flt})'; o = f'max(prep,eng)*{sel}*(1-0.5*{flt})'
+        w = f'eng*{"ext*" if steep else ""}{sel}*(1-{flt})'; o = f'max(prep,eng)*{sel}*(1-0.5*{flt})'
         th = f'{tmax:.10g}*pt*{w}'; dl = f'(6.283185307*az-{2*math.pi*k/count:.10g})'
         out.append((f"Crown_Carriage_{b['index']:02}", 'location', 0, f"{c['carriage_x']!r}+{stroke!r}*{w}"))
-        out.append((f"Crown_Shutter_{b['index']:02}", 'location', 2, f'{slide!r}*{o}'))
-        out.append((f"Crown_Port_Cover_{b['index']:02}", 'location', 2, f"{crown_port_covers(s)[k]['slide']!r}*{o}"))
+        for d in doors:
+            for side in (-1, 1):
+                name = dust_guns.leaf_name(b['index'], d, side)
+                out.append((name, 'location', 0, f"{dust_guns.leaf_datum_x(s, d)!r}-{d['drop']!r}*min(1,4*{o})"))
+                out.append((name, 'location', 2, f"{side*d['slide']!r}*max(0,(4*{o}-1)/3)"))
+        out += [(f"Crown_Arm_{b['index']:02}_{q['index']}", 'location', 0, f"{q['x0']!r}+{stroke*q['travel_share']!r}*{w}") for q in arms if q['travel_share'] > 0]
+        if not steep:
+            out.append((f"Crown_Shutter_{b['index']:02}", 'location', 2, f'{slide!r}*{o}'))
+            out.append((f"Crown_Port_Cover_{b['index']:02}", 'location', 2, f"{covers[k]['slide']!r}*{o}"))
         out.append((f"Crown_Head_{b['index']:02}", 'rotation_euler', 2, f'atan2(sin({th})*cos({dl}),cos({th}))'))
         out.append((f"Crown_Head_{b['index']:02}", 'rotation_euler', 1, f'-asin(sin({th})*sin({dl}))'))
     for e in eye_shutters(s):
@@ -1560,10 +1705,16 @@ def damage_visible(s, values):
     return [c['index'] for c in damage_cells(s) if values['damage_state']*n > c['index'] and not values['repair_state']*n > c['index']]
 
 
+def crown_door_slide_m(s, layer):
+    """Tangential travel of a gun door leaf: 0 the skin's, 1 and up a front layer's."""
+    import dust_guns
+    return dust_guns.doors(s)[layer]['slide']
+
+
 def crown_pose(s, values):
     """Per-bay carriage position (X and radius of the carriage and emitter), shutter travel and open flag for a control state."""
     c = crown(s); weights = crown_open_weights(s, values); stroke = crown_stroke_m(s); sw = crown_shutter_weights(s, values)
-    covers = crown_port_covers(s); heads = crown_head_angles(s, values); faults = crown_faulted(s, values); facing = crown_facing(s, values)
+    covers = [dict(slide=crown_door_slide_m(s, layer=1))]*len(c['bays']) if steep_cone(s) else crown_port_covers(s); heads = crown_head_angles(s, values); faults = crown_faulted(s, values); facing = crown_facing(s, values)
     return [dict(index=b['index'], weight=w, carriage_r=c['stowed_r'], carriage_x=c['carriage_x']+stroke*w, shutter_travel=crown_slide(s)*o,
                  cover_travel=cv['slide']*o, open=w > 0, shutter_open=o > 0, head=h, faulted=bool(f and fc), state=sector_state(values, w, o, f*fc))
             for b, w, o, cv, h, f, fc in zip(c['bays'], weights, sw, covers, heads, faults, facing)]
@@ -1659,6 +1810,9 @@ def corridor_clearance_rows(s):
         gaps['keels'] = min(segment_distance(a, b, k['a'], k['b'])-q['radius']-k['radius'] for k in keels)
         gaps['keel_hoops'] = min(segment_distance(a, b, (h[0], h[1], h[2]), (h[0], h[1], h[2]))-q['radius']-h[3] for h in hoops)
         gaps['ties'] = min(segment_distance(a, b, t['a'], t['b'])-q['radius']-t['radius'] for t in ties)
+        cage = neck_cage(s)
+        if cage:
+            gaps['neck_cage'] = min([segment_distance(a, b, w['a'], w['b'])-q['radius']-w['radius'] for w in cage['struts']]+[cage['ring']['x']-cage['ring']['radius']-x1])
         out[q['name']] = dict(gaps_m=gaps, min_gap_m=min(gaps.values()), passes=min(gaps.values()) >= clr-1e-9)
     return out
 
@@ -1744,6 +1898,39 @@ def validate_budgets(s):
 
 # ---------- validation ------------------------------------------------------------------------------------------------
 
+def _validate_shallow_crown(s, need):
+    """Housing, carriage, shutter and port rules of the shallow shield, whose carriages pass through the single fixed layer."""
+    p = prototype(s); st = stations(s); clr = clearance(s); c = crown(s); layers = disruptor_layers(s)
+    need(c['x0'] >= truss_aft_at(s, c['inner_r'])-1e-9 and c['x1'] <= skin_aft_at(s, c['outer_r'])+1e-9, 'Crown housing sits axially inside the conical truss depth')
+    need(c['outer_r'] <= st['shield_r'] and c['inner_r'] < c['outer_r'], 'Crown housing radii inside the shield')
+    car = c['carriage']; half_r = car['radial']/2; win = c['window']
+    need(c['inner_r'] <= win['r0']-1e-9 and win['r1'] <= c['outer_r'] and car['axial'] > 0, 'Stowed carriage and its skin window clear of the housing walls')
+    need(car['tangential']+2*clr <= c['window_w'], 'Carriage passes its window tangentially')
+    need(c['stowed_r']+half_r <= c['outer_r'] and c['stowed_r']+half_r+clr <= st['shield_r'], 'Stowed Crown inside the rim radius')
+    e = c['emitter']; l = c['launcher']
+    need(abs(e['t'])+e['radius'] <= car['tangential']/2 and l['t']+l['radius'] <= car['tangential']/2 and (l['t']-l['radius'])-(e['t']+e['radius']) > 0,
+         'Emitter and launcher fit the carriage without overlapping')
+    need(l['length'] > 0 and e['length'] > 0, 'Emitter / launcher lengths')
+    sh = c['shutter']
+    need(crown_muzzle_x(s)+clr <= sh['x']-sh['thickness']/2, 'Stowed muzzles stay behind the shutter')
+    need(sh['x']+sh['thickness']/2 <= skin_aft_at(s, c['window']['r1'])-clr+1e-9, 'Shutters lie under the skin')
+    need(crown_slide(s)-sh['tangential']/2 >= c['window_w']/2, 'A slid shutter fully uncovers its window')
+    need(crown_stroke_m(s) > 0 and engaged_muzzle_margin_m(s) >= clr-1e-9, 'Engaged muzzles fire ahead of the disruptor layer')
+    need(all(sh['x']+sh['thickness']/2 < layer_x(s, layer, c['window']['r0'])[0] for layer in layers), 'Shutters lie behind the layer')
+    # Q44: small layer ports, each behind a normally closed cover; audit against the carriage path, the shutters, the posts and the field zone.
+    for q, cv in zip(crown_ports(s), crown_port_covers(s)):
+        need(car['tangential']+2*clr <= q['width']+1e-9 and q['r0'] <= c['stowed_r']-half_r-clr+1e-9 and q['r1'] >= c['stowed_r']+half_r+clr-1e-9, f"Crown port {q['index']}: the engaged carriage passes it")
+        need(q['width'] < c['window_w'], f"Crown port {q['index']}: smaller than the skin window (Q44)")
+        need(cv['slide']-cv['tangential']/2 >= q['width']/2, f"Crown port cover {q['index']}: slid, it fully uncovers its port")
+        need(cv['x']+cv['thickness']/2 <= min(layer_x(s, layer, q['r1']+prototype(s)['crown_shutter_overlap_m'])[0] for layer in layers)-clr+1e-9, f"Crown port cover {q['index']}: behind the layer")
+        need(cv['x']-cv['thickness']/2 >= sh['x']+sh['thickness']/2+clr and crown_muzzle_x(s)+clr <= cv['x']-cv['thickness']/2, f"Crown port cover {q['index']}: ahead of the stowed muzzles and the skin shutter")
+        need(cv['r_centre']-cv['radial']/2 > z_max_r_guard(s), f"Crown port cover {q['index']}: clear of the field zone")
+        for post in disruptor_posts(s):
+            ang = abs(((post['azimuth']-q['azimuth']+math.pi) % (2*math.pi))-math.pi)
+            need(not (cv['r_centre']-cv['radial']/2-post['radius'] <= post['r'] <= cv['r_centre']+cv['radial']/2+post['radius'] and ang*post['r'] < cv['tangential']/2+cv['slide']+post['radius']+clr),
+                 f"Crown port cover {q['index']}: its travel clears {post['name']}")
+
+
 def validate(s):
     """Spec-level rules of the forward structure. Raises ValueError on the first failure."""
     def need(ok, message):
@@ -1770,11 +1957,11 @@ def validate(s):
     need(p['rim_inner_radius_m'] < st['shield_r'], 'Rim member must have a radial depth inside the shield radius')
     need(p['skin_thickness_m'] < p['truss_depth_m'], 'Skin thinner than the truss')
     need(st['hub_opening_r'] > R+clr, 'The truss hub opening must pass the body collar with the shared clearance')
-    need(R < st['hub_opening_r'] < st['cone_r'] < p['truss_ring_radii_m'][0] < p['truss_ring_radii_m'][-1] < p['crown_housing_inner_radius_m'] < p['rim_inner_radius_m'] < st['shield_r'], 'Truss radii order')
+    need(R < st['hub_opening_r'] < st['hub_ring_r'] < p['truss_ring_radii_m'][0] < p['truss_ring_radii_m'][-1] < p['crown_housing_inner_radius_m'] < p['rim_inner_radius_m'] < st['shield_r'], 'Truss radii order')
     need(tuple(sorted(p['truss_ring_radii_m'])) == tuple(p['truss_ring_radii_m']), 'Truss rings sorted')
-    need(math.isclose(crown_depth_m(s), d['shield_profile']['crown_depth_m'], abs_tol=1e-9) and d['shield_profile']['form'] == 'SHALLOW_FORWARD_CONVEX_CONICAL', 'The face is the sourced conical profile (Q3)')
+    need(math.isclose(crown_depth_m(s), p['crown_depth_m'], abs_tol=1e-9) and st['hub_ring_r'] <= st['cone_r'] and d['shield_profile']['form'] == 'SHALLOW_FORWARD_CONVEX_CONICAL', 'The face is the sourced conical profile (Q3)')
     need(face_x_at(s, 0.0) == st['face'] and face_x_at(s, st['cone_r']) == st['face'] and face_x_at(s, st['shield_r']) < st['face'], 'Flat hub, cone sweeping aft')
-    need(st['truss_aft'] < st['truss_aft_hub'] < st['mount_face']+p['truss_depth_m'], 'Truss aft face sweeps aft toward the rim')
+    need(st['truss_aft'] < st['truss_aft_hub'] < st['mount_face']+p['truss_depth_m']+nose_growth_m(s), 'Truss aft face sweeps aft toward the rim')
     # EYE wells.
     q = s['eye']['array_baseline']['value']/(2*math.sqrt(2)); aperture = s['eye']['aperture']['value']; wr = p['well_diameter_m']/2
     need(p['well_diameter_m'] > aperture, 'Well diameter must exceed the facet aperture')
@@ -1851,40 +2038,19 @@ def validate(s):
     need(0 < fs['display']['field_zone_alpha'] <= 1 and 0 < fs['display']['disruptor_alpha'] <= 1 and fs['display']['kind'] == 'IMPLEMENTATION', 'forward_shield.display is an IMPLEMENTATION table with alphas in (0, 1]')
     need(type(fs['display']['field_zone_axial_samples']) is int and fs['display']['field_zone_axial_samples'] >= 9 and fs['display']['field_zone_around'] >= 12, 'Field zone sampling')
     z = field_zone(s)
-    need(z['aspect'] > 1.0 and z['x'][0] >= st['face']-1e-9 and z['x'][-1] <= st['lance_tip']+1e-9, 'The field zone is elongated, between the Brow face and the Lance tip (never a bubble)')
+    need(z['aspect'] > 1.0 and z['x'][0] >= st['face']-1e-9 and z['x'][-1] <= st['lance_tip_extended']+1e-9, 'The field zone is elongated, between the Brow face and the Lance tip (never a bubble)')
     need(all(zi >= lance_radius_at(s, xi)+p['field_zone_lance_clearance_m']-1e-9 for xi, zi in zip(z['x'], z['r_in'])) and z['max_r'] < st['cone_r'], 'The field zone clears the Lance and stays inside the flat hub radius')
     # Crown.
     c = crown(s); n = len(c['bays']); crown_inputs = d['crown_inputs']
     need(n >= crown_inputs['active_sectors'], 'The Crown needs at least N_crown bays')
     need(n % 2 == 0 and n >= 4, 'Crown bay count must allow four open bays symmetrically')
-    need(c['x0'] >= truss_aft_at(s, c['inner_r'])-1e-9 and c['x1'] <= skin_aft_at(s, c['outer_r'])+1e-9, 'Crown housing sits axially inside the conical truss depth')
-    need(c['outer_r'] <= st['shield_r'] and c['inner_r'] < c['outer_r'], 'Crown housing radii inside the shield')
-    car = c['carriage']; half_r = car['radial']/2; win = c['window']
-    need(c['inner_r'] <= win['r0']-1e-9 and win['r1'] <= c['outer_r'] and car['axial'] > 0, 'Stowed carriage and its skin window clear of the housing walls')
-    need(car['tangential']+2*clr <= c['window_w'], 'Carriage passes its window tangentially')
-    need(c['stowed_r']+half_r <= c['outer_r'] and c['stowed_r']+half_r+clr <= st['shield_r'], 'Stowed Crown inside the rim radius')
-    e = c['emitter']; l = c['launcher']
-    need(abs(e['t'])+e['radius'] <= car['tangential']/2 and l['t']+l['radius'] <= car['tangential']/2 and (l['t']-l['radius'])-(e['t']+e['radius']) > 0,
-         'Emitter and launcher fit the carriage without overlapping')
-    need(l['length'] > 0 and e['length'] > 0, 'Emitter / launcher lengths')
-    sh = c['shutter']
-    need(crown_muzzle_x(s)+clr <= sh['x']-sh['thickness']/2, 'Stowed muzzles stay behind the shutter')
-    need(sh['x']+sh['thickness']/2 <= skin_aft_at(s, c['window']['r1'])-clr+1e-9, 'Shutters lie under the skin')
-    need(crown_slide(s)-sh['tangential']/2 >= c['window_w']/2, 'A slid shutter fully uncovers its window')
-    need(crown_stroke_m(s) > 0 and engaged_muzzle_margin_m(s) >= clr-1e-9, 'Engaged muzzles fire ahead of the disruptor layer')
-    need(all(sh['x']+sh['thickness']/2 < layer_x(s, layer, c['window']['r0'])[0] for layer in layers), 'Shutters lie behind the layer')
-    # Q44: small layer ports, each behind a normally closed cover; audit against the carriage path, the shutters, the posts and the field zone.
-    for q, cv in zip(crown_ports(s), crown_port_covers(s)):
-        need(car['tangential']+2*clr <= q['width']+1e-9 and q['r0'] <= c['stowed_r']-half_r-clr+1e-9 and q['r1'] >= c['stowed_r']+half_r+clr-1e-9, f"Crown port {q['index']}: the engaged carriage passes it")
-        need(q['width'] < c['window_w'], f"Crown port {q['index']}: smaller than the skin window (Q44)")
-        need(cv['slide']-cv['tangential']/2 >= q['width']/2, f"Crown port cover {q['index']}: slid, it fully uncovers its port")
-        need(cv['x']+cv['thickness']/2 <= min(layer_x(s, layer, q['r1']+prototype(s)['crown_shutter_overlap_m'])[0] for layer in layers)-clr+1e-9, f"Crown port cover {q['index']}: behind the layer")
-        need(cv['x']-cv['thickness']/2 >= sh['x']+sh['thickness']/2+clr and crown_muzzle_x(s)+clr <= cv['x']-cv['thickness']/2, f"Crown port cover {q['index']}: ahead of the stowed muzzles and the skin shutter")
-        need(cv['r_centre']-cv['radial']/2 > z_max_r_guard(s), f"Crown port cover {q['index']}: clear of the field zone")
-        for post in disruptor_posts(s):
-            ang = abs(((post['azimuth']-q['azimuth']+math.pi) % (2*math.pi))-math.pi)
-            need(not (cv['r_centre']-cv['radial']/2-post['radius'] <= post['r'] <= cv['r_centre']+cv['radial']/2+post['radius'] and ang*post['r'] < cv['tangential']/2+cv['slide']+post['radius']+clr),
-                 f"Crown port cover {q['index']}: its travel clears {post['name']}")
+    if steep_cone(s):
+        import dust_guns
+        import front_lances
+        for name, ok, detail in front_lances.screen(s)+dust_guns.screen(s):
+            need(ok, f'Front protection: {name} ({detail})')
+    else:
+        _validate_shallow_crown(s, need)
     # Presets and poses.
     presets = {k: v for k, v in d['presets'].items() if isinstance(v, dict)}
     import spec
@@ -1921,7 +2087,7 @@ def validate(s):
          math.isclose(s['eye']['array_baseline']['value']/2, d['eye_wells'].get('source_centre_radius_m', d['eye_wells']['centre_radius_m'])),
          'EYE wells keep the WORKING depth and the r4 source radius (Q3) behind any study layout; B_array = 2 r4 stays the r4 calibration (FD-B07)')
     port = d['eye_wells']['outer_port']
-    need(math.isclose(port['diameter_m'], 2*port['radius_m']) and all(eye_port_radius(s, q) >= port['radius_m']-1e-9 for q in disruptor_layers(s)),
+    need(math.isclose(port['diameter_m'], 2*port['radius_m']) and (not wells(s) or all(eye_port_radius(s, q) >= port['radius_m']-1e-9 for q in disruptor_layers(s))),
          'EYE outer ports: radius 2.25 m / diameter 4.50 m (FD-A04); the modelled port never shrinks below it')
     states = d['field_states']
     names = set(spec.buildable_configurations(s))
