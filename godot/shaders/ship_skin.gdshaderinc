@@ -31,6 +31,19 @@ vec3 sk_heat_tint(float heat) {
 	return mix(tint, grey, smoothstep(0.80, 1.0, heat));
 }
 
+// Scratches left by contact: in each square of the side sk_scrape up to one straight line, at its own angle.
+float sk_scratch(float u, float v, float footprint) {
+	float column = floor(u / sk_scrape);
+	float row = floor(v / sk_scrape);
+	float angle = 3.1415927 * sk_hash(column + 3.0, row + 5.0);
+	float off = 0.5 * sk_scrape * (sk_hash(row + 11.0, column) - 0.5);
+	float a = u - (column + 0.5) * sk_scrape;
+	float b = v - (row + 0.5) * sk_scrape;
+	float beside = abs(a * sin(angle) - b * cos(angle) - off);
+	float end = 1.0 - smoothstep(0.30 * sk_scrape, 0.45 * sk_scrape, length(vec3(a, b, 0.0)));
+	return end * sk_line(beside, 0.03 * sk_scrape * sk_hash(column, row + 23.0), footprint);
+}
+
 // p, n: place and outward normal in the ship's frame (runtime axes: +X bow, +Y dorsal), m; footprint: metres per pixel there.
 // tint multiplies the colour, rougher adds to the roughness, lean is what the relief adds to the normal.
 void sk_skin(vec3 p, vec3 n, float footprint, out vec3 tint, out float rougher, out vec3 lean) {
@@ -106,6 +119,9 @@ void sk_skin(vec3 p, vec3 n, float footprint, out vec3 tint, out float rougher, 
 	float flat_part = 1.0 - max(seam, strap);
 	lean = (along * slope_u + across * slope_v) * flat_part;
 	float value = 1.0 + sk_tone * (2.0 * lot - 1.0) + sk_streak * (fine.z + 0.6 * broad.z) + 0.10 * thread;
+	if (sk_scrape > 0.0) {
+		value += 0.45 * max(sk_scratch(u, v, footprint), sk_scratch(0.8 * u + 0.6 * v + 7.0, 0.8 * v - 0.6 * u, footprint));
+	}
 	value = mix(mix(value, sk_strap_value, strap), sk_seam_value, seam);
 	tint = vec3(value, value, value);
 	float heat = 0.0;

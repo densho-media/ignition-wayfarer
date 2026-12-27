@@ -281,11 +281,24 @@ decide it, all PROTOTYPE depiction without a claim on thickness, mass or tempera
 | `xf_foil_mo`, `xf_foil_ti`, `xf_foil_au` | polished Mo, Ti and gold foil, creased | heat shield |
 | `xf_film` | silver metal film | hot side of the outer beams, heat-shield ribs |
 | `xf_alloy`, `xf_structure`, `xf_frame` | bare aluminium-lithium, titanium, light alloy, tone differing by segment | main beam casing, trusses and fittings, blade frames |
-| `xf_carbon`, `xf_cc`, `xf_sic` | carbon fibre, carbon-carbon, carbon and silicon-carbide ceramic | longerons and skirts, heat-shield trusses, stern shield |
+| `xf_carbon`, `xf_cc`, `xf_sic` | carbon fibre, carbon-carbon, carbon and silicon-carbide ceramic | longerons and skirts, outer beams, engine frame, lance canisters, dust-gun housings; heat-shield trusses; stern shield, Rim Back Cover, rim guards |
 | `xf_mli`, `xf_mli_gold` | quilted aluminized blankets, metal side out or polyimide (gold) side out | hydrogen and deuterium tanks; helium-3 tanks |
+| `xf_bumper` | thin bare aluminium | plates of the two front layers, the first thing a grain hits |
+| `xf_carbon_cloth` | matt woven carbon | the unbroken sheets behind those plates |
+| `xf_shield` | pale oxide ceramic | Bow Shield, covers of telescopes and dust guns |
+| `xf_optic` | gold-coated mirror | telescopes and laser arms |
+| `xf_contact` | bare hard steel | docking ports |
 | `xf_fabric` | woven glass cloth, sewn fields | habitat rings |
 
-Heat colours follow the place: they begin where `heat_from` says, grow to `heat_to` and stay within `heat_reach` of an engine's axis.
+Wear appears only where something causes it:
+
+- **Heat** colours the engines: the tint begins where `heat_from` says, grows to `heat_to` and stays within `heat_reach` of an engine's axis.
+- **Dust** pits the faces that look forward, on the Bow Shield and the front layers (`pit_*` in `[production.exterior.ram_face]`, drawn by the
+  hexagon pattern `fractal_shield`): many small pits, few large ones, spread by chance. They are not a count of impacts.
+- **Contact** scratches docking ports and service covers (`scrape`).
+
+The front layers are drawn solid (`forward_shield.display.disruptor_alpha = 1`). Their material and thickness stay OPEN
+(`forward_shield.stack`); the aluminium and carbon are the look chosen for a thin breaking layer.
 
 ## Dependencies and staleness
 

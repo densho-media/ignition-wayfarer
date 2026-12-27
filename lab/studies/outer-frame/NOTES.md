@@ -45,7 +45,7 @@ the smart system off.
 | Preload of 4 or 5 MN instead of 3 MN | moves 2 to 5 % more of the push into the beams, but the ship then exceeds the reserved mass |
 | Struts across the blades in mid-span | not needed for buckling; they would cover glowing area |
 
-So the beams are nanotube fibre in a carbon matrix, a fictional advance recorded as FT-17.
+So the beams are nanotube fibre in a carbon matrix, a fictional advance recorded in the technology register.
 
 ## Heat
 

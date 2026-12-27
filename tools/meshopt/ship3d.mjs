@@ -1,5 +1,5 @@
-// Ship 3D's model file: the plain Blender export with the Brow's inspection surface put into its own nodes, Draco 16-bit positions and
-// 9-bit normals on one grid per mesh. The result is read back and compared with the export before it is written.
+// Ship 3D's model file: the plain Blender export with the Brow's inspection surface put into its own nodes, Draco 16-bit positions
+// (17-bit on meshes longer than 160 m) and 9-bit normals on one grid per mesh. The result is read back and compared with the export before it is written.
 // node ship3d.mjs <plain.glb> <manifest.json> <out.glb> [surface folder]
 import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
@@ -9,7 +9,8 @@ import { draco, prune } from '@gltf-transform/functions';
 import draco3d from 'draco3dgltf';
 
 const POSITION_BITS = 16, NORMAL_BITS = 9, UV_BITS = 12, FLOATS_PER_VERTEX = 8;
-const ERROR_P99_LIMIT_M = 0.0025;
+const ERROR_P99_LIMIT_M = 0.0025, LONG_MESH_M = 160;
+const positionBits = range => (range > LONG_MESH_M ? POSITION_BITS + 1 : POSITION_BITS);
 const [plainFile, manifestFile, outFile, surfaceFolder] = process.argv.slice(2);
 
 const gridOfPositions = new WeakMap();
@@ -29,7 +30,7 @@ function quantizeOnMeshGrid({ MeshBuilder, ExpertEncoder }) {
   };
   ExpertEncoder.prototype.SetAttributeQuantization = function (id, bits) {
     if (id !== positionGrid?.id) return SetAttributeQuantization.call(this, id, bits);
-    this.SetAttributeExplicitQuantization(id, bits, 3, positionGrid.min, positionGrid.range);
+    this.SetAttributeExplicitQuantization(id, positionBits(positionGrid.range), 3, positionGrid.min, positionGrid.range);
     positionGrid = null;
   };
 }

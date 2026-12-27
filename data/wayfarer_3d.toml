@@ -1015,7 +1015,7 @@ kind = "IMPLEMENTATION"
 field_zone_axial_samples = 33
 field_zone_around = 48
 field_zone_alpha = 0.25
-disruptor_alpha = 0.6
+disruptor_alpha = 1.0
 
 # HSFP design classes (S&E 98_DECISION_LOG!A58, LOCKED 2026-10-04; owner: Art Style Bible, bounded extrapolation: Technology T16). Every object kind the
 # forward recipe builds belongs to exactly one class. PHYSICS_LOCKED = a sourced volume, interface or topology; ENGINEERING_FLEXIBLE = a PROTOTYPE
@@ -4733,6 +4733,11 @@ xf_foil_ti_b = [0.59, 0.55, 0.51, 0.26, 1.0]
 xf_foil_au = [1.0, 0.73, 0.34, 0.20, 1.0]         # bulkhead layer 3, gold film
 xf_foil_au_b = [0.96, 0.69, 0.31, 0.24, 1.0]
 xf_film = [0.82, 0.82, 0.82, 0.24, 1.0]           # silver film on structure that faces a hot surface: outer beams' hot side, heat-shield ribs
+xf_bumper = [0.68, 0.69, 0.70, 0.46, 1.0]         # thin bare aluminium sheet: plates of the front layers, the first thing a dust grain hits
+xf_carbon_cloth = [0.010, 0.010, 0.011, 0.95, 0.0]   # matt woven carbon: the unbroken sheets behind the plates of the front layers
+xf_shield = [0.74, 0.69, 0.60, 0.80, 0.0]         # pale oxide ceramic plates: the Bow Shield and the covers of its telescopes and dust guns
+xf_contact = [0.56, 0.55, 0.53, 0.40, 1.0]        # bare hard steel where other craft touch the ship: docking ports, scratched by use
+xf_optic = [1.0, 0.77, 0.38, 0.07, 1.0]           # gold-coated mirrors of telescopes and laser arms
 xf_cc = [0.040, 0.040, 0.044, 0.62, 0.0]          # carbon-carbon trusses, battens' clip tracks
 xf_mli = [0.84, 0.84, 0.83, 0.32, 1.0]            # aluminized MLI, metal side out (quilted, creased): hydrogen and deuterium vessels
 xf_mli_gold = [1.0, 0.71, 0.30, 0.32, 1.0]        # aluminized MLI, polyimide side out, which looks gold: the helium-3 vessels, so a crew tells them apart
@@ -4757,6 +4762,48 @@ ceramic = { families = ["xf_ceramic", "xf_ceramic_b"], scale_m = 6.0, value_jitt
 # materials keep the hero proxy grey: interiors, hatches and closures (physics-locked). S9 coverage (probe of every exterior-visible material): the warm panels are radiators (dark thermal depiction, no
 # capacity claim), coolant trunks, bellows and the hub's rotor-interface parts graphite, crew tubes, transfer drums and the port neck light
 # shell. Readback of the saved vehicle: <review run>/materials.json.
+[[production.exterior.ship_families]]
+prefixes = ["DisruptorLayer"]
+family = "xf_bumper"
+[[production.exterior.ship_families]]
+prefixes = ["DisruptorBacking"]
+family = "xf_carbon_cloth"
+[[production.exterior.ship_families]]
+prefixes = ["CrownHousing"]
+family = "xf_carbon"
+[[production.exterior.ship_families]]
+prefixes = ["Shield", "EyeLid", "EyeShutter"]
+family = "xf_shield"
+[[production.exterior.ship_families]]
+prefixes = ["BumperRimGuard"]
+family = "xf_sic"
+[[production.exterior.ship_families]]
+prefixes = ["EyeMirror", "CrownMirror"]
+family = "xf_optic"
+[[production.exterior.ship_families]]
+prefixes = ["EyeHousing"]
+family = "xf_film"
+[[production.exterior.ship_families]]
+prefixes = ["EyeInner"]
+family = "xf_cc"
+[[production.exterior.ship_families]]
+prefixes = ["EyeCooling", "CrownCoolingLine", "CrownEmitter", "SensorSkin"]
+family = "xf_copper"
+[[production.exterior.ship_families]]
+prefixes = ["ScoutFilm"]
+family = "xf_foil_au"
+[[production.exterior.ship_families]]
+prefixes = ["ScoutBody"]
+family = "xf_frame"
+[[production.exterior.ship_families]]
+prefixes = ["CrownCarriage"]
+family = "xf_structure"
+[[production.exterior.ship_families]]
+prefixes = ["BrowPanelFixture"]
+family = "xf_refractory"
+[[production.exterior.ship_families]]
+prefixes = ["Dock", "Ext_Dock", "Drone_Dock", "Collar", "EntryShell"]
+family = "xf_contact"
 [[production.exterior.ship_families]]
 prefixes = ["Outer_Beam_Joint"]
 family = "xf_refractory"
@@ -4796,9 +4843,6 @@ family = "xf_service"
 [[production.exterior.ship_families]]
 prefixes = ["BulkheadYokeCC"]
 family = "xf_cc"
-[[production.exterior.ship_families]]
-prefixes = ["EyeLid"]
-family = "xf_shell"
 [[production.exterior.ship_families]]
 prefixes = ["Fuel_He3"]
 family = "xf_mli_gold"
@@ -4909,13 +4953,12 @@ prefixes = ["RootSteel", "Structure", "SectorKeel", "MountSlide", "MountDatum", 
 family = "xf_structure"
 [[production.exterior.ship_families]]
 prefixes = ["Crown", "Carriage", "Shutter", "Emitter", "Launcher", "Drive", "Nozzle", "Thrust", "Coil", "Manifold", "Rotor", "Hub", "Bearing",
-            "Ext_RCS", "Ext_Antenna", "Ext_Sensor", "Antenna", "Mast", "Drone", "EyeHousing", "EyeInner", "EyeMirror", "EyeLid", "EyeCooling", "ScoutBody", "ScoutFilm", "SensorSkin", "EyeShutter", "OpticsHardware", "ServiceFitting",
+            "Ext_RCS", "Ext_Antenna", "Ext_Sensor", "Antenna", "Mast", "Drone", "OpticsHardware", "ServiceFitting",
             "Coolant", "Locks", "EyeWell", "MagneticBearing", "Survival_SP51", "Survival_SP53", "Survival_A29", "TrunkBellows",
             "TouchdownBearing", "Contactless", "EmergencyPower", "FluidCoupling", "SealGuard"]
 family = "xf_machinery"
 [[production.exterior.ship_families]]
-prefixes = ["Shield", "Brow", "Forward", "Lance", "Casing", "Body", "Collar", "Dock", "Ext_Dock", "DisruptorLayer", "DisruptorBacking",
-            "BumperRimGuard", "CrewPassage", "CrewVestibule", "EntryShell"]
+prefixes = ["Brow", "Forward", "Lance", "Casing", "Body", "CrewPassage", "CrewVestibule"]
 family = "xf_shell"
 
 # S9: the regenerative ram face (OWN-P4-LOCKED (b), S&E 15 row 228): a subtle tile-and-repair look on the Brow's forward face by shading
@@ -4937,6 +4980,10 @@ seam_value = 0.55
 jitter = 0.045
 repair_share = 0.03
 repair_value = 1.10
+pit_cell_m = 0.55       # dust pits, the wear of this face: one place for a pit per square of this side
+pit_share = 0.40        # of the places that hold one
+pit_radius_m = 0.05     # the largest; most are far smaller
+pit_value = 0.30        # value inside a pit
 
 # Fractal shielding (user brief 2026-10-27): the selected ram-face pattern is a hexagonal facing-plate tiling with Sierpinski-subdivided
 # triangles inside each plate, on the same ram faces as above (the Brow skin and the disruptor layer ahead of it); pattern =

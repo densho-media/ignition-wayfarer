@@ -34,7 +34,8 @@ def params(s):
     """The pattern parameters with the ram face's per-plate value jitter and repairs."""
     X = s['production']['exterior']
     return dict(X['fractal_shield'], jitter=X['ram_face']['jitter'], repair_share=X['ram_face']['repair_share'],
-                repair_value=X['ram_face']['repair_value'], ram_materials=list(X['ram_face']['ram_materials']),
+                repair_value=X['ram_face']['repair_value'], **{k: X['ram_face'][k] for k in ('pit_cell_m', 'pit_share', 'pit_radius_m', 'pit_value')},
+                ram_materials=list(X['ram_face']['ram_materials']),
                 x_min_m=X['ram_face']['x_min_m'], normal_x_min=X['ram_face']['normal_x_min'])
 
 
@@ -71,7 +72,8 @@ def uniforms(s):
     out = dict(fs_side=p['plate_side_m'], fs_gap=p['plate_gap_m'], fs_depth=int(p['fractal_depth']), fs_density=p['density'],
                fs_groove=p['groove_m'], fs_ratio=p['groove_ratio'], fs_relief=p['relief_m'], fs_inset=p['inset_m'],
                fs_fastener=p['fastener_radius_m'], fs_lod_px=p['lod_px'], fs_gap_value=p['gap_value'], fs_groove_value=p['groove_value'],
-               fs_inset_value=p['inset_value'], fs_jitter=p['jitter'], fs_repair_share=p['repair_share'], fs_repair_value=p['repair_value'])
+               fs_inset_value=p['inset_value'], fs_jitter=p['jitter'], fs_repair_share=p['repair_share'], fs_repair_value=p['repair_value'],
+               fs_pit_cell=p['pit_cell_m'], fs_pit_share=p['pit_share'], fs_pit_r=p['pit_radius_m'], fs_pit_value=p['pit_value'])
     out.update({'fs_'+k: v for k, v in interfaces(s).items()})
     return out
 
@@ -143,7 +145,23 @@ def closeout_distance(u, y, z):
     return min(dw, dl, dc, u['fs_rim_r']-r)
 
 
+def pit_share_at(u, y, z, fw):
+    """Share of a pixel of fw metres at (y, z) that lies in a dust pit; many small pits, few large ones."""
+    cell = u['fs_pit_cell']; cy, cz = math.floor(y/cell), math.floor(z/cell)
+    if _hash3(cy, cz, 21.0) >= u['fs_pit_share']:
+        return 0.0
+    r = u['fs_pit_r']*(.2+.8*_hash3(cy, cz, 22.0)**2); drawn = max(r, fw/2)
+    d = math.hypot(y-(cy+.2+.6*_hash3(cy, cz, 23.0))*cell, z-(cz+.2+.6*_hash3(cy, cz, 24.0))*cell)
+    return min(max(.5+(drawn-d)/fw, 0.0), 1.0)*(r/drawn)**2
+
+
 def sample(u, y, z, fw=0.002):
+    """The plates of `plate_sample` with the dust pits in them."""
+    at = plate_sample(u, y, z, fw); pit = pit_share_at(u, y, z, fw)
+    return dict(at, value=at['value']*(1.0+pit*(u['fs_pit_value']-1.0)), height=min(at['height'], -u['fs_relief']*pit))
+
+
+def plate_sample(u, y, z, fw):
     """Value multiplier, height (m, 0 the plate face, negative into it) and region at (y, z) for a footprint of fw metres per pixel.
     Regions: closeout, collar_seam, gap, fastener, groove, inset, face."""
     e = closeout_distance(u, y, z)

@@ -23,6 +23,7 @@ uniform float sk_crease;
 uniform float sk_grain_m;
 uniform float sk_streak;
 uniform float sk_weave;
+uniform float sk_scrape;
 uniform float sk_heat_from;
 uniform float sk_heat_to;
 uniform float sk_heat_reach;

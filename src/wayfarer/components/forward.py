@@ -267,7 +267,7 @@ def forward_shield(c, s):
     CLASSES.clear(); CLASSES.update(fsh.design_classes(s))
     skin = material('Shield', (.48, .43, .28)); structure = material('Structure', (.30, .40, .48)); well = material('EyeWell', (.13, .20, .24))
     lance_mat = material('DustLance', (.70, .66, .58)); field_mat = material('DiversionField', (.12, .62, .83), 1.2, alpha=disp['field_zone_alpha'])
-    layer_mat = material('DisruptorLayer', (.78, .72, .46), 0.15, alpha=disp['disruptor_alpha']); keel_mat = material('SectorKeel', (.36, .52, .60))
+    layer_mat = material('DisruptorLayer', (.78, .72, .46), alpha=disp['disruptor_alpha']); keel_mat = material('SectorKeel', (.36, .52, .60))
     damage_mat = material('ShieldDamage', (1.0, .28, .10), 1.5)
     housing = material('CrownHousing', (.26, .29, .33)); carriage_mat = material('CrownCarriage', (.58, .38, .22))
     emitter_mat = material('CrownEmitter', (.95, .32, .30), .6); shutter_mat = material('CrownShutter', (.40, .42, .47))
@@ -403,7 +403,7 @@ def forward_shield(c, s):
              'Replaceable instrumented sacrificial tip (MEC-016); lifetime OPEN.')
     # --- full-area sacrificial disruptor: conical layer(s) with EYE, Lance and Crown ports, carried on posts at truss nodes ---
     bumper_on = fsh.bumper(s) is not None
-    backing_mat = material('DisruptorBacking', (.52, .49, .38), 0.15, alpha=disp['disruptor_alpha']) if bumper_on else layer_mat
+    backing_mat = material('DisruptorBacking', (.52, .49, .38), alpha=disp['disruptor_alpha']) if bumper_on else layer_mat
     for layer in fsh.disruptor_layers(s):
         obj = disruptor_layer_mesh(c, s, layer, backing_mat)
         outer_ports = [q for q in fsh.eye_ports(s, layer) if math.hypot(q['y'], q['z'])-q['radius'] > st['cone_r']]

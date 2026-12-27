@@ -9,6 +9,7 @@
 #   tone       difference in brightness from field to field, +- share; warp the same for the angle a field lies at (slope)
 #   pillow     slope of a quilted field at its edge; crease the slope of foil creases; grain_m the size of the repeating tile, m
 #   streak     strength of the brushed streaks, share; weave the thread distance of cloth or fibre, m
+#   scrape     side of the squares that hold a scratch each, on parts that others touch: docking ports, service covers, m
 #   heat_from, heat_to   place along the ship (x, m) where heat colours begin and are strongest; heat_reach how far from the engine's axis, m
 schema_version = 1
 
@@ -29,6 +30,7 @@ crease = 0.0
 grain_m = 1.0
 streak = 0.0
 weave = 0.0
+scrape = 0.0
 heat_from = 0.0
 heat_to = 0.0
 heat_reach = 0.0
@@ -47,6 +49,11 @@ xf_refractory = { cell_u = 2.4, cell_v = 2.4, seam = 0.025, seam_value = 0.5, to
 xf_copper = { cell_u = 1.5, cell_v = 1.5, tone = 0.10, streak = 0.14, grain_m = 0.8 }
 xf_carbon = { cell_u = 6.0, cell_v = 6.0, tone = 0.10, weave = 0.02, streak = 0.10, grain_m = 1.0 }
 xf_sic = { map = "AXIS", radius = 30.0, cell_u = 2.6, cell_v = 2.6, seam = 0.05, seam_value = 0.35, tone = 0.22, warp = 0.03, streak = 0.10, grain_m = 2.0 }
+xf_service = { cell_u = 2.0, cell_v = 2.0, tone = 0.05, scrape = 0.35 }
+xf_contact = { cell_u = 1.5, cell_v = 1.5, tone = 0.06, streak = 0.10, grain_m = 0.8, scrape = 0.28 }
+xf_bumper = { map = "AXIS", radius = 30.0, cell_u = 5.0, cell_v = 5.0, tone = 0.06, streak = 0.06, grain_m = 2.0 }
+xf_carbon_cloth = { map = "AXIS", radius = 30.0, cell_u = 5.0, cell_v = 5.0, seam = 0.04, seam_value = 0.5, tone = 0.16, weave = 0.02 }
+xf_shield = { map = "AXIS", radius = 30.0, cell_u = 3.0, cell_v = 3.0, seam = 0.035, seam_value = 0.6, tone = 0.07 }
 xf_machinery = { cell_u = 2.0, cell_v = 2.0, tone = 0.12, streak = 0.10, grain_m = 1.0 }
 xf_thermal = { cell_u = 2.0, cell_v = 2.0, tone = 0.12, weave = 0.015 }
 xf_ceramic = { cell_u = 2.2, cell_v = 2.2, seam = 0.02, seam_value = 0.72, tone = 0.03 }
