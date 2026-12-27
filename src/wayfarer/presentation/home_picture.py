@@ -16,7 +16,7 @@ VIEWS = {
     'home': dict(size=(1920, 1080), direction=(.62, -1.0, .30), lens=50.0, roll_deg=-9.0, distance_factor=1.06, ship_shift=(0.0, -.05)),
     'home-tall': dict(size=(1080, 1920), direction=(.62, -.80, .34), lens=50.0, roll_deg=-52.0, distance_factor=1.05, ship_shift=(0.0, -.16)),
 }
-SUN_FROM_AFT_DEG, SUN_AZIMUTH_DEG, EXPOSURE_EV = 96.0, 222.0, 2.6
+SUN_FROM_AFT_DEG, SUN_AZIMUTH_DEG, EXPOSURE_EV = 118.0, 224.0, 3.2
 STAR_COUNT, STAR_SEED, STAR_DISTANCE_M = 900, 7, 2500.0
 
 
@@ -25,7 +25,7 @@ def corners_of_the_ship(s):
     import drive_manifold
     import forward_shield
     import thermal_geometry
-    aft = drive_manifold.stations(s)['exit']-6; bow = forward_shield.stations(s)['lance_tip']; blade = thermal_geometry.blade_of(s)
+    aft = drive_manifold.stations(s)['exit']-6; bow = forward_shield.stations(s)['lance_tip_extended']; blade = thermal_geometry.blade_of(s)
     around = [(blade['aft_x_m'], blade['outer_radius_m']), (blade['aft_x_m']+blade['blade_length_m'], blade['outer_radius_m']),
               (aft, 14.0), (bow, forward_shield.stations(s)['shield_r'])]
     phases = [math.radians(s['prototype']['radiator_phase_deg']+360.0*k/s['radiators']['count']) for k in range(s['radiators']['count'])]
