@@ -335,7 +335,9 @@ func _found_turning(rotors: Dictionary) -> bool:
 
 func _turn_rings() -> void:
 	for id in rings:
-		rings[id]["node"].basis = Basis(rings[id]["axis"], fposmod(rings[id]["rad_per_s"] * WfSession.clock_s, TAU))
+		var angle := fposmod(rings[id]["rad_per_s"] * WfSession.clock_s, TAU)
+		rings[id]["node"].basis = Basis(rings[id]["axis"], angle)
+		WfShipSkin.turn(id, angle * rings[id]["axis"].x)
 
 func _guidance() -> void:
 	tour = WfExteriorTour.new(self)

@@ -25,9 +25,9 @@ vec3 hero_stars(vec3 direction, float cells, float radius_rad, float energy) {
 
 vec3 hero_surround(vec3 direction, vec3 sun, vec3 fill, vec3 fill_color, float energy) {
 	float above = 0.5 + 0.5 * direction.y;
-	float toward_sun = pow(max(dot(direction, sun), 0.0), 6.0);
+	float toward_sun = pow(max(dot(direction, sun), 0.0), 10.0);
 	float toward_fill = pow(max(dot(direction, fill), 0.0), 3.0);
-	vec3 dome = mix(vec3(0.20, 0.21, 0.23), vec3(0.34, 0.37, 0.42), smoothstep(0.1, 0.9, above));
+	vec3 dome = mix(vec3(0.05, 0.055, 0.065), vec3(0.13, 0.14, 0.165), smoothstep(0.1, 0.9, above));
 	float toward_bow = pow(max(direction.x, 0.0), 2.0);
-	return energy * (dome + vec3(0.9) * toward_bow + vec3(1.9, 1.8, 1.65) * toward_sun + 0.7 * fill_color * toward_fill);
+	return energy * (dome + vec3(0.4) * toward_bow + vec3(4.2, 3.9, 3.5) * toward_sun + 0.6 * fill_color * toward_fill);
 }

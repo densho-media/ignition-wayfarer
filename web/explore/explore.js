@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { applyHeroLook, HERO_SKY } from '../viewer/hero-look.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
 import { patchShield } from '../viewer/shield.js';
+import { loadSkin, patchSkins } from '../viewer/skin.js';
 import { createViewControls, showHelp } from '../viewer/view-controls.js';
 import { batchStaticMeshes } from './batch.js';
 
@@ -610,6 +611,7 @@ if (renderer) {
     describeCosts(build);
     const partsData = fetch(build.parts_file).then((response) => (response.ok ? response.json() : null)).catch(() => null);
     const shieldGlsl = build.shield_file && fetch(build.shield_file).then((response) => (response.ok ? response.text() : null)).catch(() => null);
+    const skin = loadSkin(THREE, build.skin, '../viewer/');
     const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(build.glb_file, (progress) => {
       status.textContent = `Loading the ship… ${Math.min(99, Math.round(100 * progress.loaded / build.glb_bytes))} %`;
     });
@@ -619,6 +621,7 @@ if (renderer) {
       if (object.isMesh) for (const material of [].concat(object.material)) material.side = THREE.DoubleSide;
     });
     explore.shieldMaterials = patchShield(gltf.scene, build.shield, shieldGlsl ? await shieldGlsl : null);
+    explore.skinMaterials = patchSkins(gltf.scene, await skin);
     parts = await partsData;
     if (parts) {
       partById = new Map(parts.parts.map((part) => [part.id, part]));

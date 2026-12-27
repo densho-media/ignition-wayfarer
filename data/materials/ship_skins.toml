@@ -1,0 +1,60 @@
+# The surface of the ship's exterior materials (docs/MATERIALS.md, issue 87): how each exterior family of data/wayfarer_3d.toml
+# [production.exterior.families] is divided, creased, brushed or tinted. One pattern (godot/shaders/ship_skin.gdshaderinc) with the values
+# below draws it in Blender, on the website and in the games. PROTOTYPE depiction: no thickness, mass, temperature or coating claim.
+#   map        BOX lays the pattern flat on each side, AXIS winds it round the ship's axis, TUBE round the part's own axis (parallel to the ship's)
+#   radius     of a TUBE, and the typical one of an AXIS part's faces across the axis, m
+#   cell_u     length of a panel or quilt field along the axis, cell_v round it, m (AXIS and TUBE take the nearest even count)
+#   seam       width of the joint or stitched line, m; seam_value its brightness against the field
+#   strap      distance between straps along the axis, strap_width their width, m; strap_value their brightness
+#   tone       difference in brightness from field to field, +- share; warp the same for the angle a field lies at (slope)
+#   pillow     slope of a quilted field at its edge; crease the slope of foil creases; grain_m the size of the repeating tile, m
+#   streak     strength of the brushed streaks, share; weave the thread distance of cloth or fibre, m
+#   heat_from, heat_to   place along the ship (x, m) where heat colours begin and are strongest; heat_reach how far from the engine's axis, m
+schema_version = 1
+
+[defaults]
+map = "BOX"
+radius = 6.0
+cell_u = 4.0
+cell_v = 4.0
+seam = 0.0
+seam_value = 0.55
+strap = 1.0
+strap_width = 0.0
+strap_value = 1.0
+tone = 0.0
+warp = 0.0
+pillow = 0.0
+crease = 0.0
+grain_m = 1.0
+streak = 0.0
+weave = 0.0
+heat_from = 0.0
+heat_to = 0.0
+heat_reach = 0.0
+
+[skins]
+xf_mli = { map = "TUBE", radius = 5.75, cell_u = 1.9, cell_v = 1.8, seam = 0.05, seam_value = 0.45, strap = 9.5, strap_width = 0.22, strap_value = 0.62, tone = 0.05, warp = 0.05, pillow = 0.16, crease = 0.10, grain_m = 1.6 }
+xf_mli_gold = { map = "TUBE", radius = 5.75, cell_u = 1.9, cell_v = 1.8, seam = 0.05, seam_value = 0.45, strap = 9.5, strap_width = 0.22, strap_value = 0.62, tone = 0.05, warp = 0.05, pillow = 0.16, crease = 0.10, grain_m = 1.6 }
+xf_insul_line = { map = "TUBE", radius = 0.25, cell_u = 0.8, cell_v = 0.8, seam = 0.03, seam_value = 0.6, tone = 0.04, crease = 0.06, grain_m = 0.5 }
+xf_fabric = { map = "AXIS", radius = 27.0, cell_u = 2.0, cell_v = 2.36, seam = 0.05, seam_value = 0.62, tone = 0.05, pillow = 0.07, crease = 0.03, grain_m = 2.0, weave = 0.012 }
+xf_shell = { map = "AXIS", radius = 30.0, cell_u = 3.0, cell_v = 3.0, seam = 0.035, seam_value = 0.6, tone = 0.05, streak = 0.02, grain_m = 2.0 }
+xf_root = { cell_u = 0.6, cell_v = 0.6, crease = 0.08, grain_m = 0.8, weave = 0.010 }
+xf_structure = { cell_u = 8.0, cell_v = 8.0, tone = 0.12, streak = 0.10, grain_m = 1.5 }
+xf_alloy = { map = "AXIS", radius = 6.0, cell_u = 6.0, cell_v = 3.1, seam = 0.035, seam_value = 0.5, tone = 0.13, warp = 0.02, streak = 0.10, grain_m = 1.8 }
+xf_frame = { cell_u = 6.0, cell_v = 6.0, tone = 0.08, streak = 0.08, grain_m = 1.5 }
+xf_refractory = { cell_u = 2.4, cell_v = 2.4, seam = 0.025, seam_value = 0.5, tone = 0.08, streak = 0.10, grain_m = 1.2, heat_from = -180.0, heat_to = -201.0, heat_reach = 13.0 }
+xf_copper = { cell_u = 1.5, cell_v = 1.5, tone = 0.10, streak = 0.14, grain_m = 0.8 }
+xf_carbon = { cell_u = 6.0, cell_v = 6.0, tone = 0.10, weave = 0.02, streak = 0.10, grain_m = 1.0 }
+xf_sic = { map = "AXIS", radius = 30.0, cell_u = 2.6, cell_v = 2.6, seam = 0.05, seam_value = 0.35, tone = 0.22, warp = 0.03, streak = 0.10, grain_m = 2.0 }
+xf_machinery = { cell_u = 2.0, cell_v = 2.0, tone = 0.12, streak = 0.10, grain_m = 1.0 }
+xf_thermal = { cell_u = 2.0, cell_v = 2.0, tone = 0.12, weave = 0.015 }
+xf_ceramic = { cell_u = 2.2, cell_v = 2.2, seam = 0.02, seam_value = 0.72, tone = 0.03 }
+xf_ceramic_b = { cell_u = 2.2, cell_v = 2.2, seam = 0.02, seam_value = 0.72, tone = 0.03 }
+xf_film = { cell_u = 6.0, cell_v = 6.0, seam = 0.03, seam_value = 0.6, tone = 0.05, warp = 0.03, crease = 0.06, grain_m = 1.2 }
+xf_foil_mo = { map = "AXIS", radius = 25.0, cell_u = 100.0, cell_v = 4.36, seam = 0.10, seam_value = 0.55, tone = 0.06, warp = 0.16, crease = 0.05, grain_m = 2.2 }
+xf_foil_mo_b = { map = "AXIS", radius = 25.0, cell_u = 100.0, cell_v = 4.36, seam = 0.10, seam_value = 0.55, tone = 0.06, warp = 0.16, crease = 0.05, grain_m = 2.2 }
+xf_foil_ti = { map = "AXIS", radius = 25.0, cell_u = 100.0, cell_v = 4.36, seam = 0.10, seam_value = 0.55, tone = 0.06, warp = 0.16, crease = 0.05, grain_m = 2.2 }
+xf_foil_ti_b = { map = "AXIS", radius = 25.0, cell_u = 100.0, cell_v = 4.36, seam = 0.10, seam_value = 0.55, tone = 0.06, warp = 0.16, crease = 0.05, grain_m = 2.2 }
+xf_foil_au = { map = "AXIS", radius = 25.0, cell_u = 100.0, cell_v = 4.36, seam = 0.10, seam_value = 0.55, tone = 0.06, warp = 0.16, crease = 0.05, grain_m = 2.2 }
+xf_foil_au_b = { map = "AXIS", radius = 25.0, cell_u = 100.0, cell_v = 4.36, seam = 0.10, seam_value = 0.55, tone = 0.06, warp = 0.16, crease = 0.05, grain_m = 2.2 }

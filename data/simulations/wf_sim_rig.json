@@ -3,7 +3,7 @@
  "contract_version": 44,
  "asset_id": "WF.WAYFARER.001",
  "spec_schema": 5,
- "spec_hash": "469bcfe5bfbeb1edef3e5f39daf4e6cc577e7e31e593c196aebdbd17508e969b",
+ "spec_hash": "27ae8f4dbcced520646d889ef9f23ceccd71b2984d7be47cb8d70861b95a364b",
  "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
  "generated_by": "WF_PROXY_P1_001",
  "coordinates": {
@@ -19583,7 +19583,7 @@
   "file": "data/simulations/wf_first_ignition_timeline.json",
   "schema": "WF_FLIGHT_TIMELINE",
   "timeline_version": 2,
-  "sha256": "19087b1f4c8d7ff6dd3bdaf8c1d6810bcec611fd177af8eb97acb8dba507a623",
+  "sha256": "022c4fe418f629f6064e56c3ae357e90d8fcd6ced6ad075a580b7b347db79cbf",
   "status": "PROTOTYPE",
   "fps": 24,
   "frame_range": [

@@ -4633,33 +4633,41 @@ wayfinding_uses = ["service-lane boundary", "pressure-segment identifier", "navi
 # matched COAST and IGNITION light, no blown-out whites at human scale; not a reflectance specification and no coating claim.
 [production.exterior.families]
 xf_shell = [0.73, 0.72, 0.68, 0.58, 0.0]          # light, calm institutional shells and cladding on protected/pressure volumes
-xf_structure = [0.25, 0.26, 0.27, 0.52, 0.12]     # middle-value load-bearing members at their real interfaces
+xf_structure = [0.50, 0.46, 0.41, 0.42, 1.0]      # bare machined titanium (Ti-6Al-4V): fittings, frames, trusses at their real interfaces
 xf_machinery = [0.050, 0.053, 0.058, 0.48, 0.35]  # graphite machinery and articulated interfaces, readable assembly logic
-xf_thermal = [0.028, 0.029, 0.033, 0.43, 0.0]     # dark high-emissivity-looking COAST blade depiction (OWN-P4-LOCKED (a))
+xf_thermal = [0.006, 0.006, 0.007, 0.95, 0.0]     # HOT radiators: black, high-emissivity COAST blade depiction (OWN-P4-LOCKED (a))
 xf_root = [0.68, 0.67, 0.63, 0.62, 0.0]           # radiator root boots and thermal-break cloth: off-white (M4 grammar)
 xf_service = [0.80, 0.59, 0.21, 0.56, 0.0]        # restrained ochre: maintenance access and service covers
 xf_amber = [0.83, 0.40, 0.065, 0.58, 0.0]         # muted amber: occupied pressure sectors only
 xf_wayfinding = [0.025, 0.085, 0.33, 0.56, 0.0]   # GU deep blue: functional wayfinding only
 xf_joint = [0.030, 0.030, 0.035, 0.85, 0.0]       # dark seams, joint gaps, closeouts
-xf_mark = [0.030, 0.032, 0.035, 0.70, 0.0]        # charcoal stencils on light shells
+xf_mark = [0.020, 0.021, 0.023, 0.90, 0.0]        # charcoal stencils on light shells
 xf_mark_light = [0.84, 0.84, 0.81, 0.62, 0.0]     # off-white stencils on dark machinery and structure
 xf_fastener = [0.30, 0.31, 0.33, 0.45, 0.60]      # micro tier only
-xf_frame = [0.58, 0.58, 0.55, 0.55, 0.10]         # radiator blade frames, edge chords and joint beads (S5); the raised casing straps (S6): light-mid frames, calm fields
+xf_frame = [0.66, 0.65, 0.63, 0.44, 1.0]          # bare light alloy: radiator blade frames, edge chords, joint beads (S5), raised casing straps (S6)
 # Exterior production refinement (2026-11-01, PROTOTYPE depiction; the physical coatings and their optical data stay in [radiators.zones],
 # a render finish qualifies nothing). Each thermal surface reads by its own finish: the HOT blades stay the dark COAST depiction above;
 # the WARM/LOW sheets are matte white ceramic (AZ-93 family); the bulkhead layers are bright polished foils, refractory grey Mo (about
 # 1200 K), warmer Ti (about 800 K) and gold (about 500 K); the C/C trusses near-black; the cryogenic tanks wear quilted aluminized MLI.
 # The B variants are the panel-to-panel manufacturing differences (a slightly different value and roughness per panel lot).
+xf_alloy = [0.72, 0.73, 0.74, 0.40, 1.0]          # bare aluminium-lithium: the main beam's casing, its tone a little different from segment to segment
+xf_fabric = [0.76, 0.72, 0.64, 0.86, 0.0]         # woven glass cloth (beta cloth) over the habitat rings, in sewn fields
+xf_carbon = [0.030, 0.031, 0.034, 0.42, 0.0]      # carbon-fibre composite: longerons, tank skirts, light frames
+xf_sic = [0.050, 0.047, 0.046, 0.62, 0.0]         # carbon and silicon-carbide ceramic plates: stern shield, shadow shields
+xf_refractory = [0.52, 0.48, 0.44, 0.36, 1.0]     # bare nickel alloy and refractory metal of the engines, with heat colours near the hottest places
+xf_copper = [0.78, 0.44, 0.29, 0.36, 1.0]         # copper and bronze: coils, power lines
 xf_ceramic = [0.74, 0.75, 0.74, 0.82, 0.0]        # WARM/LOW white ceramic radiator sheets (matte, panel lots A)
 xf_ceramic_b = [0.71, 0.72, 0.71, 0.86, 0.0]
 xf_foil_mo = [0.72, 0.72, 0.73, 0.20, 1.0]        # bulkhead layer 1, polished Mo/TZM foil
 xf_foil_mo_b = [0.69, 0.69, 0.70, 0.24, 1.0]
 xf_foil_ti = [0.62, 0.58, 0.54, 0.22, 1.0]        # bulkhead layer 2, polished Ti foil (warmer grey)
 xf_foil_ti_b = [0.59, 0.55, 0.51, 0.26, 1.0]
-xf_foil_au = [0.92, 0.66, 0.32, 0.20, 1.0]        # bulkhead layer 3, gold film
-xf_foil_au_b = [0.89, 0.63, 0.30, 0.24, 1.0]
+xf_foil_au = [1.0, 0.73, 0.34, 0.20, 1.0]         # bulkhead layer 3, gold film
+xf_foil_au_b = [0.96, 0.69, 0.31, 0.24, 1.0]
+xf_film = [0.82, 0.82, 0.82, 0.24, 1.0]           # silver film on structure that faces a hot surface: outer beams' hot side, heat-shield ribs
 xf_cc = [0.040, 0.040, 0.044, 0.62, 0.0]          # carbon-carbon trusses, battens' clip tracks
-xf_mli = [0.64, 0.64, 0.63, 0.48, 0.70]           # aluminized MLI outer layer of the cryogenic vessels (quilted, crinkled)
+xf_mli = [0.84, 0.84, 0.83, 0.32, 1.0]            # aluminized MLI, metal side out (quilted, creased): hydrogen and deuterium vessels
+xf_mli_gold = [1.0, 0.71, 0.30, 0.32, 1.0]        # aluminized MLI, polyimide side out, which looks gold: the helium-3 vessels, so a crew tells them apart
 xf_insul_line = [0.70, 0.69, 0.66, 0.78, 0.0]     # insulated (beta-cloth wrapped) cryogenic transfer lines
 # Habitat ring refinement (2026-11-02, PROTOTYPE depiction): a crew viewport pane lit from the cabin. A sixth value is an emission strength
 # (the cabin's warm light seen through the pane, about 3000 K; a display of occupancy, not a lighting or glazing specification).
@@ -4669,16 +4677,90 @@ xf_viewport = [1.0, 0.70, 0.40, 0.08, 0.0, 6.0]
 # draws soft highlights instead of a mirror of black space); MLI is quilted (stitched seams on a grid) and finely crinkled.
 [production.exterior.surface]
 foil = { families = ["xf_foil_mo", "xf_foil_mo_b", "xf_foil_ti", "xf_foil_ti_b", "xf_foil_au", "xf_foil_au_b"], scale_m = 1.6, bump = 0.025, detail = 1.0 }
-mli = { families = ["xf_mli"], quilt_m = 0.9, seam_m = 0.025, seam_value = 0.55, crinkle_m = 0.06, bump = 0.03 }
+mli = { families = ["xf_mli", "xf_mli_gold"], quilt_m = 0.9, seam_m = 0.025, seam_value = 0.55, crinkle_m = 0.06, bump = 0.03 }
 ceramic = { families = ["xf_ceramic", "xf_ceramic_b"], scale_m = 6.0, value_jitter = 0.03 }
 
+# Issue 87 (2026-12-27): the first rules below name what each part is made of (docs/MATERIALS.md, the PMDS applications where one is bound):
+# copper coils and leads, nickel alloy and refractory metal at the engines, carbon and silicon-carbide shields, carbon-fibre members, gold-side
+# blankets on helium-3. Their surface (quilt, creases, joints, heat colours) is data/materials/ship_skins.toml.
 # Generated engineering materials (WF_MAT_<name>) to family for the grammar look (hero_preview.dress(grammar=True), the review set and,
 # from S9, the runtime exterior): the first rule whose prefixes match wins; "none" keeps the material's own display colour (the exterior
 # lights' lenses; display layers keep their own handling). Production materials (WF_MAT_Prod_*) keep their pack finishes. Unmatched
-# materials keep the hero proxy grey: interiors, hatches and closures (physics-locked), and the SIMPLIFIED/HOLD drive core, tanks and EYE
-# optics (P4-SCOPE). S9 coverage (probe of every exterior-visible material): the warm panels are radiators (dark thermal depiction, no
+# materials keep the hero proxy grey: interiors, hatches and closures (physics-locked). S9 coverage (probe of every exterior-visible material): the warm panels are radiators (dark thermal depiction, no
 # capacity claim), coolant trunks, bellows and the hub's rotor-interface parts graphite, crew tubes, transfer drums and the port neck light
 # shell. Readback of the saved vehicle: <review run>/materials.json.
+[[production.exterior.ship_families]]
+prefixes = ["Outer_Beam_Joint"]
+family = "xf_refractory"
+[[production.exterior.ship_families]]
+prefixes = ["Outer_Beam_Film", "Heat_Shield_Rib"]
+family = "xf_film"
+[[production.exterior.ship_families]]
+prefixes = ["Outer_Beam", "Engine_Frame"]
+family = "xf_carbon"
+[[production.exterior.ship_families]]
+prefixes = ["NozzleCasingJoint"]
+family = "xf_joint"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_COIL", "VTX_POWER", "NozzleServiceLeads", "Arch_electrical", "H6a_Trunk"]
+family = "xf_copper"
+[[production.exterior.ship_families]]
+prefixes = ["EngineArmour", "VTX_ARMOUR", "VTX_STRUCTURE", "VTX_HOT", "VTX_CRYOSTAT", "VTX_RIM", "VTX_PICKUP", "StrikeNet", "NozzleYoke", "NozzleCasing", "NozzlePickupLug", "BulkheadGateCable", "BulkheadGateGuide"]
+family = "xf_refractory"
+[[production.exterior.ship_families]]
+prefixes = ["ProtectionPanel", "VTX_SHIELD"]
+family = "xf_sic"
+[[production.exterior.ship_families]]
+prefixes = ["ProtectionFrame", "Fuel_Skirt_CFRP", "Structure_Longeron_CFRP", "VTX_DECK"]
+family = "xf_carbon"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_CRYO"]
+family = "xf_insul_line"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_RAIL"]
+family = "xf_structure"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_SERVICE", "EyeService"]
+family = "xf_machinery"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_ROBOT"]
+family = "xf_service"
+[[production.exterior.ship_families]]
+prefixes = ["BulkheadYokeCC"]
+family = "xf_cc"
+[[production.exterior.ship_families]]
+prefixes = ["EyeLid"]
+family = "xf_shell"
+[[production.exterior.ship_families]]
+prefixes = ["Fuel_He3"]
+family = "xf_mli_gold"
+[[production.exterior.ship_families]]
+prefixes = ["RingPressureBand"]
+family = "xf_amber"
+[[production.exterior.ship_families]]
+prefixes = ["RingSpinIndex"]
+family = "xf_mark"
+[[production.exterior.ship_families]]
+prefixes = ["RingServiceCover"]
+family = "xf_service"
+[[production.exterior.ship_families]]
+prefixes = ["RingJoint"]
+family = "xf_joint"
+[[production.exterior.ship_families]]
+prefixes = ["Habitat", "Ring"]
+family = "xf_fabric"
+[[production.exterior.ship_families]]
+prefixes = ["Casing_Sleeve_Ti"]
+family = "xf_structure"
+[[production.exterior.ship_families]]
+prefixes = ["Casing_Strap"]
+family = "xf_frame"
+[[production.exterior.ship_families]]
+prefixes = ["Casing_Access_Panel"]
+family = "xf_service"
+[[production.exterior.ship_families]]
+prefixes = ["Hull", "Casing_Skin", "Spine"]
+family = "xf_alloy"
 [[production.exterior.ship_families]]
 prefixes = ["RadiatorZoneLowA", "RadiatorZoneWarmA", "RadiatorZoneL2A", "RadiatorZoneLOW_Tab"]
 family = "xf_ceramic"
@@ -4686,7 +4768,7 @@ family = "xf_ceramic"
 prefixes = ["RadiatorZoneLowB", "RadiatorZoneWarmB", "RadiatorZoneL2B"]
 family = "xf_ceramic_b"
 [[production.exterior.ship_families]]
-prefixes = ["RadiatorZoneRootStrip", "BulkheadRim", "BulkheadPanelClip", "Arch_h6a_hardware", "Protection", "EngineArmour", "StrikeNet", "FPS_Support", "BumperClamp", "VTX_RIM", "VTX_PICKUP"]
+prefixes = ["RadiatorZoneRootStrip", "BulkheadRim", "BulkheadPanelClip", "Arch_h6a_hardware", "Protection", "FPS_Support", "BumperClamp"]
 family = "xf_structure"
 [[production.exterior.ship_families]]
 prefixes = ["BulkheadFoilMoA"]
@@ -4713,7 +4795,7 @@ family = "xf_cc"
 prefixes = ["BulkheadGateFrame"]
 family = "xf_service"
 [[production.exterior.ship_families]]
-prefixes = ["Fuel_He3", "Fuel_H2", "Fuel_D2", "Tank"]
+prefixes = ["Fuel_H2", "Fuel_D2", "Tank"]
 family = "xf_mli"
 [[production.exterior.ship_families]]
 prefixes = ["Fuel_Line", "FPS_Target_Feed", "CryoFeed", "VTX_FUEL"]
@@ -4722,10 +4804,9 @@ family = "xf_insul_line"
 prefixes = ["Fuel_Skirt", "Fuel_Deck", "Fuel_Guide"]
 family = "xf_structure"
 [[production.exterior.ship_families]]
-prefixes = ["Fuel_Valve", "Fuel_Cryocooler", "Hot_Fin_Manifold", "Arch_l2_internals", "Arch_nak_loops", "Arch_cryo_gnc", "Arch_electrical",
-            "Arch_power_unit", "Arch_avionics", "Arch_mru", "Arch_logistics", "Arch_ext_ta", "PulseBank", "MainBattery", "SurvivalReserve",
-            "VTX_LATTICE", "VTX_HOOP", "VTX_SENSOR", "NaK_Loop", "H6a_", "BulkheadGateDrive", "BulkheadGateLatch", "Engineering", "Envelope",
-            "SternLance"]
+prefixes = ["Fuel_Valve", "Fuel_Cryocooler", "Hot_Fin_Manifold", "Arch_l2_internals", "Arch_nak_loops", "Arch_cryo_gnc", "Arch_power_unit",
+            "Arch_avionics", "Arch_mru", "Arch_logistics", "Arch_ext_ta", "PulseBank", "MainBattery", "SurvivalReserve", "VTX_LATTICE",
+            "VTX_HOOP", "VTX_SENSOR", "NaK_Loop", "H6a_", "BulkheadGateDrive", "BulkheadGateLatch", "Engineering", "Envelope", "SternLance"]
 family = "xf_machinery"
 [[production.exterior.ship_families]]
 prefixes = ["RadiatorA", "RadiatorB", "WarmPanel"]
@@ -4734,38 +4815,23 @@ family = "xf_thermal"
 prefixes = ["RadiatorRoot", "RootBoot", "CasingBoot"]
 family = "xf_root"
 [[production.exterior.ship_families]]
-prefixes = ["BladeFrame", "ExpansionJoint", "Casing_Strap", "Dry_Store", "FPS_Equipment"]
+prefixes = ["BladeFrame", "ExpansionJoint", "Dry_Store", "FPS_Equipment"]
 family = "xf_frame"
 [[production.exterior.ship_families]]
-prefixes = ["RingPressureBand"]
-family = "xf_amber"
-[[production.exterior.ship_families]]
-prefixes = ["RingSpinIndex"]
-family = "xf_mark"
-[[production.exterior.ship_families]]
-prefixes = ["RingServiceCover", "CrownServiceHatch", "Casing_Access_Panel"]
+prefixes = ["CrownServiceHatch"]
 family = "xf_service"
 [[production.exterior.ship_families]]
-prefixes = ["RingJoint", "BrowPanelJoint", "CrownRib"]
+prefixes = ["BrowPanelJoint", "CrownRib"]
 family = "xf_joint"
 # Propulsion engineering detail (2026-11-02): the warm coil casings and yokes read as light machined casings against the graphite field
 # envelope, their split flanges as dark joints, handling posts and inspection covers ochre (maintenance access), the cryogen line
 # insulated like the fuel lines, the pickup lugs mid-value structure. Depiction only.
-[[production.exterior.ship_families]]
-prefixes = ["NozzleCasingJoint"]
-family = "xf_joint"
-[[production.exterior.ship_families]]
-prefixes = ["NozzleYoke", "NozzleCasing"]
-family = "xf_frame"
 [[production.exterior.ship_families]]
 prefixes = ["NozzleHandling", "NozzleInspectionCover"]
 family = "xf_service"
 [[production.exterior.ship_families]]
 prefixes = ["NozzleServiceCryogen"]
 family = "xf_insul_line"
-[[production.exterior.ship_families]]
-prefixes = ["NozzlePickupLug"]
-family = "xf_structure"
 [[production.exterior.ship_families]]
 prefixes = ["Drive_Plasma", "Plasma", "Debug", "Radiator", "Prod_", "Ext_Light"]
 family = "none"
@@ -4780,8 +4846,8 @@ prefixes = ["Crown", "Carriage", "Shutter", "Emitter", "Launcher", "Drive", "Noz
             "TouchdownBearing", "Contactless", "EmergencyPower", "FluidCoupling", "SealGuard"]
 family = "xf_machinery"
 [[production.exterior.ship_families]]
-prefixes = ["Shield", "Brow", "Forward", "Lance", "Habitat", "Ring", "Hull", "Casing", "Spine", "Body", "Collar", "Dock", "Ext_Dock",
-            "DisruptorLayer", "DisruptorBacking", "BumperRimGuard", "CrewPassage", "CrewVestibule", "EntryShell"]
+prefixes = ["Shield", "Brow", "Forward", "Lance", "Casing", "Body", "Collar", "Dock", "Ext_Dock", "DisruptorLayer", "DisruptorBacking",
+            "BumperRimGuard", "CrewPassage", "CrewVestibule", "EntryShell"]
 family = "xf_shell"
 
 # S9: the regenerative ram face (OWN-P4-LOCKED (b), S&E 15 row 228): a subtle tile-and-repair look on the Brow's forward face by shading
@@ -5083,11 +5149,11 @@ hidden_kinds = ["scale_reference", "hull_envelope", "field_display", "magnetic_f
 [look.hero]
 sun_direction = [0.60, -0.50, 0.80]
 sun_kelvin = 5772.0
-sun_energy = 2.6
+sun_energy = 3.3
 fill_direction = [-0.70, 0.60, -0.30]
 fill_color = [0.62, 0.76, 1.0]
-fill_energy = 0.26
-exposure = 1.0
+fill_energy = 0.16
+exposure = 0.80
 sky_energy = 0.55                    # the soft surround that lights shaded sides and shows in metal, never drawn as background
 background = [0.0012, 0.0017, 0.0030]
 star_cells = 90.0

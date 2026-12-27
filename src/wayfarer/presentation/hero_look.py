@@ -20,6 +20,7 @@ sys.path[:0] = [str(ROOT/'src/wayfarer'), str(ROOT/'src/wayfarer/build'), str(RO
 import look
 from common import apply_hero_finish, apply_look, pose_configuration
 from hero_preview import hide_display_layers
+import skin_cycles
 from spec import load
 
 STAR_MAP_WIDTH_PX = 8192
@@ -66,9 +67,9 @@ def surround_rows(d, hero):
     """hero_surround of godot/shaders/hero_sky.gdshaderinc for directions d (runtime axes)."""
     toward = lambda v, power: np.clip(d@np.array(v), 0, None)[..., None]**power
     lift = smoothstep(.1, .9, .5+.5*d[..., 1])[..., None]
-    dome = np.array([.20, .21, .23])*(1-lift)+np.array([.34, .37, .42])*lift
-    return hero['sky_energy']*(dome+.9*toward([1, 0, 0], 2)+np.array([1.9, 1.8, 1.65])*toward(hero['sun_runtime'], 6)
-                               + .7*np.array(hero['fill_color'])*toward(hero['fill_runtime'], 3))
+    dome = np.array([.05, .055, .065])*(1-lift)+np.array([.13, .14, .165])*lift
+    return hero['sky_energy']*(dome+.4*toward([1, 0, 0], 2)+np.array([4.2, 3.9, 3.5])*toward(hero['sun_runtime'], 10)
+                               + .6*np.array(hero['fill_color'])*toward(hero['fill_runtime'], 3))
 
 
 def sky_image(name, width, rows, hero):
@@ -116,7 +117,7 @@ def render(views, fov_deg, out_dir, size, samples):
     s, *_ = load(ROOT)
     bpy.ops.wm.open_mainfile(filepath=str(ROOT/'assets/wayfarer'/(s['vehicle']['asset']+'.blend')))
     scene = bpy.context.scene
-    pose_configuration(s, 'COAST'); dress(s); light_scene(s, scene)
+    pose_configuration(s, 'COAST'); dress(s); skin_cycles.apply(s, scene, ROOT); light_scene(s, scene)
     r = scene.render
     r.engine = 'CYCLES'; scene.cycles.device = 'CPU'; scene.cycles.samples = samples; scene.cycles.use_denoising = True; scene.cycles.seed = 0
     r.resolution_x, r.resolution_y, r.resolution_percentage = size, round(size*9/16), 100

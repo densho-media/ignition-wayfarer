@@ -18,6 +18,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { applyHeroLook, HERO_SKY } from './hero-look.js';
 import * as A from './appearance.js';
 import { patchShield } from './shield.js';
+import { loadSkin, patchSkins } from './skin.js';
 import { createBatches, createEdges } from './batch.js';
 import { CARD_ORDER, dressCards, isCard, tintedCard } from './cards.js';
 import { createDepth } from './depth.js';
@@ -1488,6 +1489,7 @@ async function load() {
   // The fractal shielding on the Brow's ram faces (shield.js); a missing pattern file leaves the exported finishes.
   const glsl = build?.shield_file ? await fetch(build.shield_file).then(r => r.ok ? r.text() : null).catch(() => null) : null;
   stats.shield_materials = patchShield(model, build?.shield, glsl);
+  stats.skin_materials = patchSkins(model, await loadSkin(THREE, build?.skin));
   dressCards(model, THREE);
   scene.add(model);
   box = new THREE.Box3().setFromObject(model);

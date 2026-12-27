@@ -40,6 +40,7 @@ func dress(it: Node3D, manifest: Dictionary) -> void:
 	_dressed = WfTrial.on(WfTrial.KEPT_VIEWS)
 	WfProductionLayer.apply(it, manifest)
 	WfFractalShield.apply(it, manifest.get("look", {}).get("exterior", {}).get("grammar", {}).get("fractal_shield", {}))
+	WfShipSkin.apply(it, manifest)
 
 ## Puts `to` on the screen in place of the current scene, which is kept under the name `from`, or closed with its ship for `another_visit`.
 func change(from: String, to: String, path: String, another_visit := false) -> void:
