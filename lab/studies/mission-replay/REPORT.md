@@ -240,7 +240,10 @@ section 12, on the production ship instead of the lab candidates. Both section 1
   `data/wayfarer_3d.toml`) and writes `results/leg_today.json`, which the website reads. `replay.py` and `results/dpa4.json` are unchanged.
 - Reference leg: 16,356 t at departure, 150.4 days (36.9 d speeding up, 83.2 d coasting, 30.3 d braking), 6,588 t of propellant, at most
   0.21 g and 21.77 MN. The interlock checks are clean in all seven scenarios.
-- The dust counts leave out the Stern Shield, and the films still show the earlier flight.
+- The films still show the earlier flight.
+- Since the review of 2026-12-27 the bow counts use today's front, two layers on lances and the steep shield
+  (`lab/studies/front-protection`), and the stern counts use the Rim Back Cover: 0.107 harmful grains in expected dust, 0.0026 in thin and
+  about 12,800 in the worst dust. The earlier front let 7,203 through on this leg.
 
 ## Sources
 

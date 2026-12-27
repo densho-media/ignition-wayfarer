@@ -67,9 +67,9 @@ def frame(s, view):
         target = Vector((cr['x0']-.3, 0, 0))+u*43.6
         return target, target+Vector((-13.0, 0, 0))+u*9.0-t*7.0, None, 30.0
     if view in ('forward_oblique', 'cutaway'):
-        return Vector((st['face']-4, 0, 0)), Vector((-.75, 0, 0))+u*.55-t*.45, box(st['truss_aft']-1, st['lance_tip'], R), 45.0
+        return Vector((st['face']-4, 0, 0)), Vector((-.75, 0, 0))+u*.55-t*.45, box(st['truss_aft']-1, st['lance_tip_extended'], R), 45.0
     dm = drive_manifold.stations(s)
-    return Vector(((dm['exit']+st['lance_tip'])/2, 0, 0)), Vector((-.55, 0, 0))+u*.75-t*.55, box(dm['exit']-6, st['lance_tip'], R), 40.0
+    return Vector(((dm['exit']+st['lance_tip_extended'])/2, 0, 0)), Vector((-.55, 0, 0))+u*.75-t*.55, box(dm['exit']-6, st['lance_tip_extended'], R), 40.0
 
 
 def sun_vector(from_aft_deg, azimuth_deg):

@@ -941,13 +941,81 @@ eye_seam_overlap_m = 0.05
 eye_window_inset_m = 0.40
 eye_window_thickness_m = 0.05
 
+# Front protection of 2026-12-27 (issues 91 and 90; study lab/studies/front-protection): a 30 degree cone with a flat nose, seven telescoping
+# Dust Lances and two sacrificial layers parallel to the cone. The rim stays where it was and the nose grows forward, so the source crown depth
+# (forward_defense.shield_profile, ~3 m WORKING) is a declared study deviation until the owner rows are updated. Fields, guns and the veil
+# count zero in every protection number. The outer-Eye well studies (eye_placement.variant) drop these tables and keep the shallow shield.
+[forward_shield.steep_cone]
+status = "PROTOTYPE"
+slope_deg = 30.0
+crown_depth_m = 12.0
+
+# Values of forward_shield.prototype that the steep shield replaces: 3 m light heads on short telescoping arms instead of the small carriages.
+# 0.4 degrees of pointing covers every arrival direction at 0.016 c and keeps the beam inside the layer ports (PROTOTYPE; accuracy OPEN, OD-021).
+[forward_shield.steep_cone.prototype]
+crown_axial_m = 3.6
+crown_window_width_m = 3.3
+crown_carriage_axial_m = 0.3
+crown_carriage_radial_m = 1.0
+crown_carriage_tangential_m = 1.0
+crown_stowed_radius_m = 42.7
+crown_emitter_diameter_m = 3.0
+crown_emitter_length_m = 0.8
+crown_launcher_diameter_m = 0.25
+crown_launcher_length_m = 0.7
+crown_head_max_deg = 0.4
+
+[forward_shield.lance_set]
+status = "PROTOTYPE"
+canon_status = "PROTOTYPE"
+unit = "m"
+outer_count = 6
+outer_radius_m = 20.0
+canister_radius_m = 1.0
+canister_aft_of_nose_m = 11.7
+canister_proud_m = 0.60
+base_collar_radius_m = 1.60
+base_fin_count = 6
+stage_radii_m = [0.88, 0.76, 0.64, 0.52]
+stage_aft_of_nose_m = [11.5, 11.4, 11.3, 11.2]
+stage_head_ahead_of_nose_m = [1.26, 1.31, 1.36, 1.50]
+brace_radius_m = 0.15
+minimum_overlap_m = 1.2
+flight_rule = "Extended up to 0.56 g along the ship with 0.05 g sideways; stowed above that, for docking and for spacewalks."
+
+[forward_shield.front_layers]
+status = "PROTOTYPE"
+canon_status = "PROTOTYPE"
+unit = "m"
+stowed_standoff_m = [1.20, 1.85]
+extended_standoff_m = [12.0, 43.0]
+carried_by_stage = [1, 4]
+frame_depth_m = 0.45
+frame_chord_radius_m = 0.04
+frame_lace_radius_m = 0.025
+frame_ring_offset_m = 1.25
+frame_bay_m = 1.8
+
+# Dustbreak gun doors (issue 90): plug doors that close flush with the skin and with each front layer. An opening door first drops aft, then
+# parts sideways. A gun fires only with the lances extended, along the flight axis: at 0.016 c even dust at 30 km/s arrives within 0.36 degrees of it.
+[forward_shield.gun_doors]
+status = "PROTOTYPE"
+unit = "m"
+joint_m = 0.025
+plate_gap_to_port_m = 0.10
+drop_m = 0.28
+beam_clearance_m = 0.05
+head_forward_clearance_m = 0.15
+arm_stage_radii_m = [0.46, 0.39, 0.32, 0.25]
+arm_wall_clearance_m = 0.05
+
 # FWD-001 renderer settings of the forward displays, not physical values: translucency never changes a physical claim; checks treat the layer as opaque.
 [forward_shield.display]
 kind = "IMPLEMENTATION"
 field_zone_axial_samples = 33
 field_zone_around = 48
 field_zone_alpha = 0.25
-disruptor_alpha = 0.35
+disruptor_alpha = 0.6
 
 # HSFP design classes (S&E 98_DECISION_LOG!A58, LOCKED 2026-10-04; owner: Art Style Bible, bounded extrapolation: Technology T16). Every object kind the
 # forward recipe builds belongs to exactly one class. PHYSICS_LOCKED = a sourced volume, interface or topology; ENGINEERING_FLEXIBLE = a PROTOTYPE
@@ -958,7 +1026,7 @@ status = "PROTOTYPE"
 doctrine_ref = "hsfp_design_doctrine"
 rationale = "Skin = the sourced 90 m diameter and ~3 m crown depth; wells, Lance, spine column, disruptor layer (existence, full diameter, ahead of the Brow), Crown housing band and bays are physics-locked. Hub, rim, truss, struts, the three sector keels (the sector radius and azimuths, 07!A10/A13, are sourced; the keels' existence ahead of ring B and their length are F2 selections), the Q45 bypass collar, the Crown port covers, ties, posts, Crown carriages, shutters, emitters and the control rig are engineering-flexible PROTOTYPE selections. The diversion-field zone and the damage cells are artistic displays over OPEN or DIAGNOSTIC values. M8.1: the production layer on the shield (production_detail: Brow aft-face panels, Crown rim module) is an artistic presentation layer over the unchanged engineering geometry (L4_VISUAL_CANDIDATE); each object also carries its element surface classes."
 PHYSICS_LOCKED = ["shield_skin", "eye_well", "dust_lance", "dust_lance_tip", "shield_spine_column", "disruptor_layer", "crown_housing", "crown_bay"]
-ENGINEERING_FLEXIBLE = ["shield_hub", "shield_rim", "shield_truss", "shield_mount", "sector_keel", "sector_tie", "sector_frame", "bypass_collar", "disruptor_post", "crown_shutter", "crown_port_cover", "eye_shutter_frame", "eye_shutter", "eye_window", "eye_facet_frame", "eye_raceway", "eye_service", "truss_node", "crown_housing_rib", "crown_service_hatch", "crown_carriage_frame", "crown_head_frame", "crown_carriage", "crown_emitter", "crown_launcher", "state_control", "nav_light", "rcs_thruster", "brow_panel_joint", "brow_panel_fixture", "bumper_plate", "bumper_clamp", "bumper_socket", "rim_guard", "crown_port_frame", "eye_port_coaming", "eye_shutter_rail", "eye_shutter_drive", "eye_baffle", "eye_cartridge_ring", "eye_lid_frame", "eye_lid", "eye_lance_panel", "eye_lance_housing", "eye_lance_frame", "eye_lance", "eye_lance_tip"]
+ENGINEERING_FLEXIBLE = ["shield_hub", "shield_rim", "shield_truss", "shield_mount", "sector_keel", "sector_tie", "sector_frame", "bypass_collar", "disruptor_post", "crown_shutter", "crown_port_cover", "eye_shutter_frame", "eye_shutter", "eye_window", "eye_facet_frame", "eye_raceway", "eye_service", "truss_node", "crown_housing_rib", "crown_service_hatch", "crown_carriage_frame", "crown_head_frame", "crown_carriage", "crown_emitter", "crown_launcher", "state_control", "nav_light", "rcs_thruster", "brow_panel_joint", "brow_panel_fixture", "bumper_plate", "bumper_clamp", "bumper_socket", "rim_guard", "shield_neck", "lance_canister", "lance_brace", "front_carrier", "front_layer_frame", "sensor_skin", "crown_arm", "crown_port_frame", "eye_port_coaming", "eye_shutter_rail", "eye_shutter_drive", "eye_baffle", "eye_cartridge_ring", "eye_lid_frame", "eye_lid", "eye_lance_panel", "eye_lance_housing", "eye_lance_frame", "eye_lance", "eye_lance_tip"]
 ARTISTIC = ["field_display", "damage_cell", "production_detail", "eye_shell"]
 
 # Forward defence (front systems). Sourced rules and values; every geometry choice is in forward_shield.prototype above.
@@ -1319,10 +1387,10 @@ note = "Captured study values as printed: 17!D30 10 MJ kinetic, 40!F48 14.286 MJ
 # IMPLEMENTATION settings of the rig: normalized controls 0-1, saved neutral at 0 (FWD2/FWD3 allow field_on, field_strength, damage_state and
 # repair_state; the two Crown controls are PROTOTYPE because 15_MODEL_INTERFACES has no Crown row, OQ-F4).
 [forward_defense.controls]
-names = ["field_on", "field_strength", "damage_state", "repair_state", "crown_engage", "crown_azimuth", "crown_prepare", "crown_point", "crown_fault", "eye_shutter_1", "eye_shutter_2", "eye_shutter_3", "eye_shutter_4"]
+names = ["lance_extend", "field_on", "field_strength", "damage_state", "repair_state", "crown_engage", "crown_azimuth", "crown_prepare", "crown_point", "crown_fault", "eye_shutter_1", "eye_shutter_2", "eye_shutter_3", "eye_shutter_4"]
 unit = "normalized 0-1"
 status = "IMPLEMENTATION"
-note = "crown_azimuth is a turn fraction measured from +Y toward +Z. crown_engage translates the carriages of the four bays around that azimuth forward through their skin windows and disruptor ports. crown_prepare opens the facing bays' shutters and covers with the carriages stowed; crown_point turns the engaged heads toward crown_azimuth (up to crown_head_max_deg); crown_fault x 12 selects a DEGRADED bay (shutter jammed half-open, carriage stowed). eye_shutter_j closes the eyelid of facet Fj (0 open/observe, 1 closed); every preset observes (all 0, PROTOTYPE), closures are display poses (FD-E03)."
+note = "lance_extend moves the seven Dust Lances and both front layers from stowed (0) to extended (1); the Crown guns move only with the lances extended. crown_azimuth is a turn fraction measured from +Y toward +Z. crown_engage translates the carriages of the four bays around that azimuth forward through their skin windows and disruptor ports. crown_prepare opens the facing bays' shutters and covers with the carriages stowed; crown_point turns the engaged heads toward crown_azimuth (up to crown_head_max_deg); crown_fault x 12 selects a DEGRADED bay (shutter jammed half-open, carriage stowed). eye_shutter_j closes the eyelid of facet Fj (0 open/observe, 1 closed); every preset observes (all 0, PROTOTYPE), closures are display poses (FD-E03)."
 
 # PROTOTYPE per-configuration selection, kept apart from [configuration.*] (preset keys must equal the buildable configurations).
 # Rationale: 14!C20 keeps the Crown concealed in normal flight. A preset row carries only the damage and Crown controls; the diversion field display follows
@@ -1330,12 +1398,12 @@ note = "crown_azimuth is a turn fraction measured from +Y toward +Z. crown_engag
 [forward_defense.presets]
 status = "PROTOTYPE"
 rationale = "The Crown stays concealed with closed shutters in every preset (14!C20). Damage and repair are display states, never part of a configuration. The diversion field follows forward_defense.field_states (Q4: on in COAST, LOW_THRUST, HIGH_POWER and FIRST_IGNITION, off in DOCKED and EVA); OQ-F3 is closed."
-COAST = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-LOW_THRUST = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-HIGH_POWER = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-FIRST_IGNITION = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-EVA = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-DOCKED = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+COAST = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+LOW_THRUST = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+HIGH_POWER = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+FIRST_IGNITION = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+EVA = { lance_extend = 0.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+DOCKED = { lance_extend = 0.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
 
 # Display poses for previews only: never saved, never a configuration.
 [forward_defense.display_poses]
@@ -3750,7 +3818,7 @@ hatch_depth_m = 0.04
 # bay into thirds, and hoop joints midway between the truss rings, broken round each spoke's forward chord. Panel size, edge seal and
 # attachment are OPEN; the grooves stand joint_height_m proud of the aft face, inside the truss envelope.
 joint_deg_offsets = [-10.0, 10.0]
-joint_hoop_r_m = [11.2, 20.0, 30.0, 38.0]
+joint_hoop_r_m = [11.2, 17.5, 30.0, 38.0]
 joint_r_m = [7.8, 40.6]
 joint_width_m = 0.12
 joint_height_m = 0.012
@@ -3784,7 +3852,7 @@ clamp_height_m = 0.035
 socket_half_m = 0.14
 socket_height_m = 0.03
 closeout_m = 0.35
-rim_guard_inner_radius_m = 44.0
+rim_guard_inner_radius_m = 44.7
 rim_guard_segments = 36
 rim_guard_joint_m = 0.06
 rim_guard_thickness_m = 0.12
@@ -4773,7 +4841,7 @@ prefixes = ["RootSteel", "Structure", "SectorKeel", "MountSlide", "MountDatum", 
 family = "xf_structure"
 [[production.exterior.ship_families]]
 prefixes = ["Crown", "Carriage", "Shutter", "Emitter", "Launcher", "Drive", "Nozzle", "Thrust", "Coil", "Manifold", "Rotor", "Hub", "Bearing",
-            "Ext_RCS", "Ext_Antenna", "Ext_Sensor", "Antenna", "Mast", "Drone", "EyeHousing", "EyeShutter", "OpticsHardware", "ServiceFitting",
+            "Ext_RCS", "Ext_Antenna", "Ext_Sensor", "Antenna", "Mast", "Drone", "EyeHousing", "EyeInner", "EyeMirror", "EyeLid", "EyeCooling", "ScoutBody", "ScoutFilm", "SensorSkin", "EyeShutter", "OpticsHardware", "ServiceFitting",
             "Coolant", "Locks", "EyeWell", "MagneticBearing", "Survival_SP51", "Survival_SP53", "Survival_A29", "TrunkBellows",
             "TouchdownBearing", "Contactless", "EmergencyPower", "FluidCoupling", "SealGuard"]
 family = "xf_machinery"
@@ -6627,7 +6695,7 @@ source = "lab/variants/reconciled-wayfarer (#79, 43a2523): #51 Bow Shield closur
 eye_mount = "TURRET"           # released "WELL": the four EYE telescopes in Bow Shield wells. TURRET: closed Bow Shield, telescopes on deployable turrets (#51 B1/B4; U1, B2)
 crown_frame = "GIRDER"         # released "STRUTS": thrust struts and flank ties. GIRDER: A-frames and flank struts to a two-ring thrust girder (#57 H1/H3, #74 C; U1)
 collar_legs = "REROUTED"       # released "RELEASED": collar:14 ring-side legs land at x 59.51/60.36. REROUTED: on the x 55.51 nodes with collar:15-21 stiffened (#57 H2, #74; U4)
-dust_protection = true         # released false. true: Stern Shield, Shield Skirt, Engine Armour (inner edge r 5.0 m), Strike Net, stern Lance (#66 W1-W3, W5; #78 A6-A8; U2)
+dust_protection = true         # released false. true: Stern Shield, Rim Back Cover, Turret Guards, Engine Armour (inner edge r 5.0 m), Strike Net, stern Lance (#66 W1-W3, W5; #78 A6-A8; U2)
 low_tabs = "CANOPY"            # released "RELEASED": the six LOW forward tabs over the ring bay. CANOPY: the same six panels and face area over the farm, facing outward (#111 EC-H, H-TAB)
 
 [reconciled.turrets]
@@ -6644,6 +6712,48 @@ head_len_m = 4.0
 aperture_m = 2.5
 lid_thickness_m = 0.25
 rest_pose = "STOWED"           # hinge 0 deg, head axis aft (polar 180 deg), lid closed; the B3 turret table (A9) is a state rule, not geometry
+
+# EYE telescope detail (issue 92; eye_telescope.py): display construction inside the head envelope of reconciled.turrets, all PROTOTYPE.
+[reconciled.telescope]
+status = "PROTOTYPE"
+band_x_m = [-1.55, -0.55, 0.55, 1.45]
+band_width_m = 0.12
+band_height_m = 0.08
+mirror_vertex_x_m = -1.35
+mirror_focal_length_m = 1.6    # a deep f/0.64 dish: 0.24 m deep over the 2.5 m opening
+mirror_joint_m = 0.012
+secondary_x_m = 0.05
+secondary_radius_m = 0.26
+cone_radius_m = 0.20
+stray_light_ring_count = 7
+laser_window_radius_m = 0.12
+laser_window_deg = 180.0
+cooling_line_radius_m = 0.03
+cooling_line_deg = 100.0
+fin_count = 15
+fin_step_deg = 5.0
+bearing_bolt_count = 24
+lid_leaf_count = 8
+lid_joint_m = 0.03
+lid_skin_m = 0.05
+lid_boss_radius_m = 0.05
+lid_lap_m = 0.12
+lid_open_deg = 105.0
+hinge_half_width_m = 0.75
+hinge_radius_m = 0.62
+
+# Scouts (issue 92; scouts.py): probes that fly thousands of kilometres ahead and report dust by laser. Parked in the rim of the Bow Shield behind
+# hinged segments of the Rim Back Cover. Fiction beyond today, no protection counted.
+[reconciled.scouts]
+status = "PROTOTYPE"
+azimuths_deg = [7.5, 67.5, 112.5, 187.5, 247.5, 292.5]
+r_m = 39.2
+body_radius_m = 0.55
+body_length_m = 1.7
+film_radius_m = 1.35
+petal_half_width_m = 0.17
+parked_radius_m = 0.62
+gap_to_cover_m = 0.45
 
 [reconciled.stern_lance]
 status = "CANDIDATE"
@@ -6671,15 +6781,23 @@ spokes = { n = 4, tube_r_m = 0.4 }
 posts = { n = 8, tube_r_m = 0.08, foot_r_m = 4.5 }
 frame_material = "C/SiC"       # #78 A7: CFRP is not tenable at about 1,590 K
 
-[reconciled.shield_skirt]
+[reconciled.rim_cover]
 status = "CANDIDATE"
-source = "lab/variants/whole-ship-dust-protection variant.py PARAMS (#66 C37K skirt)"
-aft_of_rim_m = 16.394          # x 155.0: 16.4 m aft of the Bow Shield rim aft face, 6.9 m aft of the turret swing
-bands_m = [37.0, 41.0, 45.0]
-panel_thickness_m = 0.06
-hoops = [{ r_m = 37.0, tube_r_m = 0.08 }, { r_m = 41.0, tube_r_m = 0.08 }, { r_m = 45.0, tube_r_m = 0.08 }]
-struts = { n = 24, tube_r_m = 0.12, r_m = 44.0, phase_deg = 7.5 }
+source = "lab/studies/front-protection braking.py (issue 86): replaces the free-standing ring of 84 panels at x 155"
+aft_of_rim_m = 0.30            # closes the back of the Bow Shield's rim; 3.8 m ahead of it the skin at r 45, 7.9 m at r 37.4 because the cone is steep
+bands_m = [37.4, 41.0, 44.6]
+panel_thickness_m = 0.06       # drawn C/C bumper panel with its edge frame, the Stern Shield's sheet
+hoops = [{ r_m = 37.4, tube_r_m = 0.08 }, { r_m = 41.0, tube_r_m = 0.08 }, { r_m = 44.6, tube_r_m = 0.08 }]
+frame_offset_m = 0.14
 rib_tube_r_m = 0.08
+post_tube_r_m = 0.10           # from the two inner hoops to the aft chord of each truss spoke
+beam_openings = { azimuths_deg = [30.0, 150.0, 270.0], r_m = 38.85, radius_m = 3.0 }   # the outer beams (corner tubes at r 37.6 and 40.2, 2 m either side) pass here; closed by their end frame
+
+[reconciled.turret_guard]
+status = "CANDIDATE"
+source = "lab/studies/front-protection braking.py (issue 86)"
+plate_thickness_m = 0.015      # C/C sleeve on the parked arm, hinge and pylon; the closed lid shadows the head
+sleeve_gap_m = 0.05
 
 [reconciled.engine_armour]
 status = "CANDIDATE"

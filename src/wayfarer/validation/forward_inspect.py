@@ -120,6 +120,14 @@ def check_saved(s, ctx):
     expected = {'shield_skin': 1, 'shield_hub': 1, 'shield_rim': 1, 'eye_well': len(fsh.wells(s)), 'dust_lance': 1, 'dust_lance_tip': 1, 'shield_spine_column': 1, 'shield_mount': 2*len(fsh.mount_struts(s)),     # bevelled curves evaluate as two instances each
                 'sector_keel': 2*len(keels), 'sector_tie': 2*len(ties), 'sector_frame': 4, 'disruptor_layer': len(layers), 'disruptor_post': 2*len(posts),
                 'crown_shutter': n_bays, 'crown_carriage': n_bays, 'crown_emitter': n_bays, 'crown_launcher': n_bays}
+    steep = fsh.steep_cone(s) is not None
+    if steep:
+        import dust_guns
+        import front_lances
+        n_lances = len(front_lances.axes(s)); n_stages = len(front_lances.stages(s))
+        expected.update({'dust_lance': n_lances*n_stages, 'dust_lance_tip': n_lances, 'lance_canister': n_lances, 'lance_brace': 2*len(front_lances.braces(s)), 'shield_neck': 1,
+                         'front_layer_frame': len(layers)*(2+len(fsh.truss(s)['spokes'])), 'crown_shutter': 2*n_bays, 'crown_port_cover': 2*n_bays*len(layers),
+                         'crown_emitter': 2*n_bays, 'crown_arm': n_bays*(1+len(dust_guns.arm_stages(s)))})
     for q in fsh.rear_construction(s):          # M4 slice 3: gussets, ribs and hatches as forward_shield.rear_construction defines them
         expected[q['kind']] = expected.get(q['kind'], 0)+1
         o = ob[q['name']]; assert all(max(abs(a-b) for a, b in zip(v.co, w)) <= 1e-5 for v, w in zip(o.data.vertices, q['vertices'])), q['name']
@@ -141,9 +149,10 @@ def check_saved(s, ctx):
     skin_pts = pts('shield_skin')
     # Outer Eye layout: the well cuts leave vertices on the faceted sheets between profile rings (chord sag), held to a sag band instead.
     outer = [w for w in fsh.wells(s) if not fsh.in_hub(s, w)]
+    at_canister = lambda v: any(math.hypot(v.y-q['y'], v.z-q['z']) <= q['radius']+1e-3 for q in fsh.canister_keepouts(s))
     at_well = lambda v, extra=0.0: any(math.hypot(v.y-w['y'], v.z-w['z']) <= w['radius']+extra+1e-3 for w in outer)
     sag = st['shield_r']*(1-math.cos(math.pi/96))*abs(fsh.face_x_at(s, st['shield_r'])-fsh.face_x_at(s, st['cone_r']))/max(st['shield_r']-st['cone_r'], 1e-9)+1e-4
-    worst = max((min(abs(v.x-fsh.face_x_at(s, radius(v))), abs(v.x-fsh.skin_aft_at(s, radius(v)))) for v in skin_pts if not at_well(v)), default=0.0)
+    worst = max((min(abs(v.x-fsh.face_x_at(s, radius(v))), abs(v.x-fsh.skin_aft_at(s, radius(v)))) for v in skin_pts if not at_well(v) and not at_canister(v)), default=0.0)
     assert worst <= 1e-4, ('Skin vertex off the conical profile', worst)       # float32 vertices at X ~ 112 m resolve ~8e-6 m
     cut_pts = [v for v in skin_pts if at_well(v)]
     assert all(fsh.skin_aft_at(s, radius(v))-sag <= v.x <= fsh.face_x_at(s, radius(v))+sag for v in cut_pts), 'A cone well cut leaves the skin band'
@@ -151,7 +160,7 @@ def check_saved(s, ctx):
         assert not [v for v in skin_pts if math.hypot(v.y-w['y'], v.z-w['z']) < w['radius']*CUT_FLAT-1e-3], f"Cone well {w['index']} is not open in the skin"
     rim_face_x = max(v.x for v in skin_pts if radius(v) >= st['shield_r']-1e-4)
     measured_depth = face_x-rim_face_x
-    assert abs(rim_face_x-st['rim_face']) <= 1e-3 and abs(measured_depth-s['forward_defense']['shield_profile']['crown_depth_m']) <= 1e-3, ('Measured crown depth', measured_depth)
+    assert abs(rim_face_x-st['rim_face']) <= 1e-3 and abs(measured_depth-p['crown_depth_m']) <= 1e-3, ('Measured crown depth', measured_depth)
     assert len([v for v in skin_pts if radius(v) < st['cone_r']-1e-4 and abs(v.x-st['face']) > 1e-4 and abs(v.x-st['skin_aft']) > 1e-4]) == 0, 'The hub stays flat'
     overall = tip_x-ctx['body_min_x']
     import architecture                  # WSI-1.1: over the envelope only as the declared DEV-12
@@ -174,7 +183,7 @@ def check_saved(s, ctx):
         assert facet_x <= rim_x and max(radius(v) for v in turret_pts) <= st['shield_r'], 'EYE turrets stowed behind the rim girder, inside r 45'
         chain = [c for c in chain if c[0] != 'EYE facet faces']
     assert all(a[1] > b[1] for a, b in zip(chain, chain[1:])), f'+X order: {chain}'
-    assert tip_x >= st['field'][1]-1e-3 and st['field'][0] >= face_x-1e-3 and st['field'][1] > layer_front, 'Field zone spans the Brow face to the Lance tip'
+    assert st['lance_tip_extended'] >= st['field'][1]-1e-3 and st['field'][0] >= face_x-1e-3 and (steep or st['field'][1] > layer_front), 'Field zone spans the Brow face to the Lance tip'
     if fsh.wells(s):
         local_face = max(w['x1'] for w in fsh.wells(s))          # the flat hub face, or the local cone face of an outer Eye layout
         assert abs((local_face-facet_x)-st['well_depth']) <= 1e-3, ('Well depth', local_face-facet_x)
@@ -192,7 +201,7 @@ def check_saved(s, ctx):
     spine = named_points('Structural_Spine'); column = pts('shield_spine_column')
     mount = named_points('EYE_Shared_Mount') if fsh.wells(s) and not outer else None
     assert abs(max(v.x for v in spine)-min(v.x for v in column)) <= 1e-3 and abs(min(v.x for v in column)-st['spine_end']) <= 1e-3, 'The column must start on the spine end'
-    assert abs(max(v.x for v in column)-st['face']) <= 1e-3 and max(radius(v) for v in column) <= p['lance_base_radius_m']+1e-3, 'The column bears on the hub and carries the Lance'
+    assert abs(max(v.x for v in column)-fsh.lance_root_x(s)) <= 1e-3 and max(radius(v) for v in column) <= p['lance_base_radius_m']+1e-3, 'The column bears on the hub and carries the Lance'
     assert (ctx['interfaces'][LIBRARY]['IF_SHIELD_SPINE_JOINT']-Vector((st['spine_end'], 0, 0))).length < 1e-5, 'Spine joint interface'
     for name in ('IF_SHIELD_FACE', 'IF_SHIELD_SPINE_JOINT', 'IF_DISRUPTOR_LAYER', *[f"IF_SHIELD_SECTOR_{k['index']}" for k in keels], *[f"IF_SHIELD_SECTOR_AFT_{k['index']}" for k in keels]):
         obj = next(o for o in bpy.data.objects if o.name == name and o.library is not None and Path(bpy.path.abspath(o.library.filepath)).name == LIBRARY)
@@ -242,14 +251,14 @@ def check_saved(s, ctx):
             inside = [v for v in lv if w['r0']+1e-3 < radius(v) < w['r1']-1e-3 and abs(((math.atan2(v.z, v.y)-w['azimuth']+math.pi) % (2*math.pi))-math.pi) < w['half_angle']-1e-5]
             assert not inside, f"Crown port {w['index']} is not open in {layer['name']}"
     pv = pts('disruptor_post')
-    assert max(v.x for v in pv) <= max(fsh.layer_x(s, layer, 0.0)[0] for layer in layers)+1e-3 and min(v.x for v in pv) >= st['rim_face']-1e-3, 'Posts stand between the face and the layer'
+    assert not pv or max(v.x for v in pv) <= max(fsh.layer_x(s, layer, 0.0)[0] for layer in layers)+1e-3 and min(v.x for v in pv) >= st['rim_face']-1e-3, 'Posts stand between the face and the layer'
     # Docking corridors and ring sweeps stay clear of the shield, the layer, the keels and the ties.
     shield_sector = shield_all+sector_pts
     assert not corridor_violations(s, shield_sector), f'Shield, layer, keel, tie or Crown inside a docking corridor: {corridor_violations(s, shield_sector)}'
     assert ring_b+clr <= min(v.x for v in shield_all), 'Shield geometry reaches the ring sweep'
     # Crown: stowed inside the housing depth; every Crown vertex inside r 45 here and in every state.
     crown_pts = pts(*CROWN_KINDS); cr = fsh.crown(s)
-    assert all(cr['x0']-1e-3 <= v.x <= cr['x1']+1e-3 for v in crown_pts), 'Crown leaves the housing depth in the saved state'
+    assert all(cr['x0']-1e-3 <= v.x <= (fsh.face_x_at(s, radius(v)) if steep else cr['x1'])+1e-3 for v in crown_pts), 'Crown leaves the housing depth in the saved state'
     assert max(radius(v) for v in crown_pts) <= st['shield_r']+1e-3, 'Crown vertex beyond r 45'
     # Control: saved neutral, no action, drivers exactly as forward_shield.drivers() defines them.
     ctrl = ob[fsh.CONTROL]
@@ -269,13 +278,21 @@ def check_saved(s, ctx):
     for b in cr['bays']:
         j = b['index']
         t = mats[f'Crown_Carriage_{j:02}'].translation
-        assert abs(radius(t)-cr['stowed_r']) < 1e-5 and abs(t.x-cr['carriage_x']) < 1e-5 and abs(ob[f'Crown_Shutter_{j:02}'].location.z) < 1e-9 and abs(ob[f'Crown_Port_Cover_{j:02}'].location.z) < 1e-9, f'Crown bay {j} is not stowed and closed'
+        assert abs(radius(t)-cr['stowed_r']) < 1e-5 and abs(t.x-cr['carriage_x']) < 1e-5 and all(abs(ob[n_].location.z) < 1e-9 for n_ in door_names(s, j)), f'Crown bay {j} is not stowed and closed'
     for o in ob:
         if o.library is not None and str(o.get('kind', '')) in ('field_display', 'damage_cell'):
             assert o['canon_status'] in ('OPEN', 'WORKING') and o.get('geometry_status') == 'PROTOTYPE', o.name
     return {'measured_shield_radius_m': round(measured_r, 4), 'shield_face_x_m': round(face_x, 4), 'measured_crown_depth_m': round(measured_depth, 4), 'lance_tip_x_m': round(tip_x, 4),
             'overall_length_m': round(overall, 4), 'layer_front_x_m': round(layer_front, 4), 'x_order': {k: round(v, 3) for k, v in chain}, 'wells': len(fsh.wells(s)), 'crown_bays': n_bays,
             'sector_keels': len(keels), 'sector_ties': len(ties), 'disruptor_layers': len(layers), 'disruptor_posts': len(posts), 'drivers': count, 'control_saved': 'NEUTRAL (all controls 0)'}
+
+
+def door_names(s, bay_index):
+    """Every door object of one gun bay: skin first, then the front layers."""
+    if not fsh.steep_cone(s):
+        return [f'Crown_Shutter_{bay_index:02}', f'Crown_Port_Cover_{bay_index:02}']
+    import dust_guns
+    return [dust_guns.leaf_name(bay_index, d, side) for d in dust_guns.doors(s) for side in (-1, 1)]
 
 
 def layer_x_ok(s, layer, v):
@@ -296,11 +313,11 @@ def check_state(s, name, values, ray_vector=Vector((1, 0, 0))):
     assert shown == want, f'{name}: damage cells shown {len(shown)}, expected {len(want)}'
     # Field zone: shown exactly when the state's field is on (the presets follow forward_defense.field_states), between the Brow face and the Lance tip.
     zone = [v for r in rec if r['kind'] == 'field_display' for v in r['vs']]
-    on = values['field_on'] > 0 and values['field_strength'] > 0
+    on = values['field_on'] > 0 and values['field_strength'] > 0 and (fsh.steep_cone(s) is None or values['lance_extend'] >= 1)
     assert bool(zone) == on, f'{name}: field zone shown = {bool(zone)}, field_on = {values["field_on"]}'
     if zone:
         z = fsh.field_zone(s); scale = min(1.0, max(0.0, values['field_strength']))
-        assert min(v.x for v in zone) >= st['face']-1e-3 and max(v.x for v in zone) <= st['lance_tip']+1e-3, f'{name}: field zone leaves [face, Lance tip]'
+        assert min(v.x for v in zone) >= st['face']-1e-3 and max(v.x for v in zone) <= st['lance_tip_extended']+1e-3, f'{name}: field zone leaves [face, Lance tip]'
         assert abs(max(radius(v) for v in zone)-z['max_r']*scale) <= 1e-3*max(scale, 1e-3)+1e-6 and z['aspect'] > 1.0, f'{name}: field zone radius'
     crown_pts = [v for r in rec if r['kind'] in CROWN_KINDS for v in r['vs']]
     mats = world_matrices(); deps = bpy.context.evaluated_depsgraph_get()
@@ -308,8 +325,9 @@ def check_state(s, name, values, ray_vector=Vector((1, 0, 0))):
         t = mats[f"Crown_Carriage_{r['index']:02}"].translation
         assert abs(radius(t)-r['carriage_r']) < 1e-5, f"{name}: bay {r['index']} carriage radius (no radial travel)"
         assert abs(t.x-r['carriage_x']) < 1e-5, f"{name}: bay {r['index']} carriage X"
-        assert abs(ob[f"Crown_Shutter_{r['index']:02}"].evaluated_get(deps).location.z-r['shutter_travel']) < 1e-5, f"{name}: bay {r['index']} shutter"
-        assert abs(ob[f"Crown_Port_Cover_{r['index']:02}"].evaluated_get(deps).location.z-r['cover_travel']) < 1e-5, f"{name}: bay {r['index']} port cover"
+        if not fsh.steep_cone(s):
+            assert abs(ob[f"Crown_Shutter_{r['index']:02}"].evaluated_get(deps).location.z-r['shutter_travel']) < 1e-5, f"{name}: bay {r['index']} shutter"
+            assert abs(ob[f"Crown_Port_Cover_{r['index']:02}"].evaluated_get(deps).location.z-r['cover_travel']) < 1e-5, f"{name}: bay {r['index']} port cover"
         hr = ob[f"Crown_Head_{r['index']:02}"].evaluated_get(deps).rotation_euler
         assert abs(hr.z-r['head'][0]) < 1e-5 and abs(hr.y-r['head'][1]) < 1e-5 and abs(hr.x) < 1e-9, f"{name}: bay {r['index']} head gimbal"
     assert max(radius(v) for v in crown_pts) <= st['shield_r']+1e-3, f'{name}: a Crown vertex leaves r 45'
@@ -322,14 +340,15 @@ def check_state(s, name, values, ray_vector=Vector((1, 0, 0))):
         if k >= 1.0:
             hit, *_ = bpy.context.scene.ray_cast(deps, Vector((e['window']['x']+.1, e['y'], e['z'])), Vector((1, 0, 0)), distance=10)
             assert hit, f"{name}: closed eyelid {e['index']} leaves the boresight open"
+    steep = fsh.steep_cone(s) is not None
     if not engaged:
-        assert all(cr['x0']-1e-3 <= v.x <= cr['x1']+1e-3 for v in crown_pts), f'{name}: concealed Crown leaves the housing'
+        assert all(cr['x0']-1e-3 <= v.x <= (fsh.face_x_at(s, radius(v)) if steep else cr['x1'])+1e-3 for v in crown_pts), f'{name}: concealed Crown leaves the housing'
     metric = None
     if engaged:
         assert len([r for r in rows if r['open']])+sum(r['faulted'] for r in rows) == s['forward_defense']['crown_inputs']['active_sectors'], f'{name}: open bays'
         hardware = [v for r in rec if r['kind'] in HARDWARE_KINDS for v in r['vs']]
         metric = 2*max(radius(v) for v in hardware)      # carriage bodies, emitters and launchers: the owner's engaged hardware radius (<= 45 m)
-        assert abs(metric-fsh.envelope_diameter(s, values)) < 1e-3 and metric/2 <= s['forward_defense']['crown']['geometry']['engaged_radius_max_m']+1e-9, (name, metric)
+        assert (metric <= fsh.envelope_diameter(s, values)+1e-3 if steep else abs(metric-fsh.envelope_diameter(s, values)) < 1e-3) and metric/2 <= s['forward_defense']['crown']['geometry']['engaged_radius_max_m']+1e-9, (name, metric)
         assert max(radius(v) for v in crown_pts) <= s['forward_defense']['crown']['geometry']['engaged_radius_max_m']+1e-3, f'{name}: Crown beyond r 45 m'
         # The engaged muzzles fire past the layer; each emitter's forward ray is clear (the layer has a port for it).
         layer_front = fsh.layer_front_at_port(s)
@@ -337,10 +356,10 @@ def check_state(s, name, values, ray_vector=Vector((1, 0, 0))):
             if r['weight'] >= 1.0:        # fully engaged (a RECOVERING carriage is part way back behind the layer)
                 mine = [v for q in rec if q['name'] == f"Crown_Emitter_{r['index']:02}" for v in q['vs']]
                 centre = sum(mine, Vector())/len(mine)
-                assert max(v.x for v in mine) >= layer_front+clr-1e-3, f"{name}: bay {r['index']} muzzle is not ahead of the layer"
+                assert max(v.x for v in mine) >= (fsh.face_x_at(s, cr['window']['r0']) if steep else layer_front)+clr-1e-3, f"{name}: bay {r['index']} muzzle is not ahead of the layer"
                 bore = (mats[f"Crown_Head_{r['index']:02}"].to_3x3() @ ray_vector).normalized()      # along the gimballed head boresight
                 tip = centre+bore*(max((v-centre).dot(bore) for v in mine)+.01)
-                hit, *_ = bpy.context.scene.ray_cast(deps, tip, bore, distance=40)
+                hit, *_ = bpy.context.scene.ray_cast(deps, tip, bore, distance=60)
                 assert not hit, f"{name}: bay {r['index']} emitter ray is blocked"
         assert not corridor_violations(s, crown_pts), f'{name}: Crown inside a docking corridor'
     return {'drivers_worst_error': worst, 'sector_states': {r['index']: r['state'] for r in rows if r['state'] != 'STOWED'}, 'eyelids_closed': [e['index'] for e in fsh.eye_shutters(s) if values[f"eye_shutter_{e['index']}"] >= 1.0], 'open_bays': [r['index'] for r in rows if r['open']], 'field_zone': on, 'engaged_envelope_diameter_m': None if metric is None else round(metric, 3)}

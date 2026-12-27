@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "3864c67",
+ "git_revision": "5786e6d",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -660,15 +660,15 @@
   },
   "sim-protection": {
    "class": "SIM",
-   "alt": "The Dust Protection System: the stern of Wayfarer braking engine first, the Stern Shield and Engine Armour leading into the dust past the wide plumes",
-   "method": "Chrome: engineering/protection/, Braking engine first, Stern close, the stage without the panels",
+   "alt": "The dust protection simulation: a grain bursts on the front layer of Wayfarer and spreads out before it reaches the Bow Shield",
+   "method": "Chrome: engineering/protection/, a grain of 1 mg bursting on the front layer, the 3D view without the words",
    "source_size": [
     1543,
-    596
+    532
    ],
    "files": {
     "sim-protection-480.webp": {
-     "bytes": 5116,
+     "bytes": 9586,
      "quality": 78,
      "size": [
       480,
@@ -676,7 +676,7 @@
      ]
     },
     "sim-protection-960.webp": {
-     "bytes": 11568,
+     "bytes": 29036,
      "quality": 78,
      "size": [
       960,
@@ -684,7 +684,7 @@
      ]
     }
    },
-   "revision": "f8e0f71"
+   "revision": "5786e6d"
   },
   "aboard-inside": {
    "class": "MODEL",

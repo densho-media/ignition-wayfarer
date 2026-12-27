@@ -52,7 +52,7 @@ SIMS = [
     {'group': 'dust', 'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust impacts', 'icon': 'shield',
      'line': 'One grain of dust at 0.016 c, and the shield that has to stop it.', 'meta': 'Drawn live · no model download'},
     {'group': 'dust', 'href': 'engineering/protection/', 'thumb': 'sim-protection', 'title': 'Dust protection', 'icon': 'shield',
-     'line': 'Step through a leg and see which face meets the dust, what protects it and what still gets through.', 'meta': 'Drawn live · candidate · about 0.1 MB of data'},
+     'line': 'Send dust at the ship and watch it see, act, break, guide and stop.', 'meta': '3D · about 1.5 MB when started'},
     {'group': 'dust', 'href': 'engineering/mission/', 'thumb': 'sim-mission', 'title': 'The 0.016 c leg', 'icon': 'mission',
      'line': 'Speed up bow first, flip, brake engine first, and see what leads into the dust.', 'meta': 'Drawn live · candidate · about 0.3 MB of data'},
     {'group': 'design', 'href': 'engineering/build/', 'thumb': 'luna-yard', 'title': 'Visit Luna Yard', 'icon': 'build',
@@ -253,7 +253,7 @@ def status(spec=None, register=None):
     items = {
         'configuration': _item('Reference configuration', ref, None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
         'model': _item('Model geometry', f'{s["reconciled"]["id"]} reconciled ship', None, s['reconciled']['status'], None, 'NOM', None,
-                       'closed Bow Shield with EYE turrets, Crown girder, Stern Shield, Shield Skirt, Engine Armour, Strike Net and stern Lance '
+                       'steep Bow Shield with front layers on seven lances, EYE turrets, Crown girder, Stern Shield, Rim Back Cover, Engine Armour, Strike Net and stern Lance '
                        '(data/wayfarer_3d.toml [reconciled]); not canon, no mass booked'),
         'drive': _item('Drive', cfg['drive'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
         'habitat': _item('Habitat rings', cfg['habitat'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
@@ -380,7 +380,7 @@ THUMBS = {
     'sim-fiji': ('SCHEMATIC', 'The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle'),
     'sim-ignition': ('SIM', 'The Ignition simulation: the engine cluster at the moment of overload'),
     'sim-mission': ('SIM', 'The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed'),
-    'sim-protection': ('SIM', 'The Dust Protection System: the stern of Wayfarer braking engine first, the Stern Shield and Engine Armour leading into the dust past the wide plumes'),
+    'sim-protection': ('SIM', 'The dust protection simulation: a grain bursts on the front layer of Wayfarer and spreads out before it reaches the Bow Shield'),
     'sim-dust': ('SIM', 'The Dust simulation: one grain hitting the shield layer at test speed and at cruise speed'),
     'sim-burn': ('ILLUSTRATIVE', 'The Burn: a chest lying on a burn couch at 6 g in 3D, ribs, lungs with air and blood, heart and vessels'),
     'sim-fortress': ('SIM', 'Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 g'),

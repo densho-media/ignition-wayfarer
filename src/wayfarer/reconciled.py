@@ -110,9 +110,9 @@ def nearest_engine_distance(engines, y, z, x):
 
 # ---------- segmented shields -----------------------------------------------------------------------------------------------------------
 
-def segments(s, bands, x, family, ports):
+def segments(s, bands, x, family, ports, openings=()):
     """Annular segments of a shield plane: rings from `bands`, each cut into arcs no longer than the segment arc; a segment is the set of
-    0.25 m polar cells of its arc outside the engine ports and the Lance port (when `ports`). Cells are (r0, r1, a0, a1 in degrees)."""
+    0.25 m polar cells of its arc outside the engine ports and the Lance port (when `ports`) and outside round `openings` (y, z, radius). Cells are (r0, r1, a0, a1 in degrees)."""
     sh = config(s)['stern_shield']; engines = engine_axes(s)
     port_r = sh['engine_envelope_r_m']+sh['port_margin_m']; out = []
     for i in range(len(bands)-1):
@@ -128,9 +128,11 @@ def segments(s, bands, x, family, ports):
                     rc, ac = 0.5*(ra+rb), math.radians(0.5*(aa+ab))
                     if ports and (rc < sh['lance_port_r_m'] or nearest_engine_distance(engines, rc*math.cos(ac), rc*math.sin(ac), x) < port_r):
                         continue
+                    if any(math.hypot(rc*math.cos(ac)-y, rc*math.sin(ac)-z) < radius for y, z, radius in openings):
+                        continue
                     cells.append((ra, rb, aa, ab)); area += 0.5*(rb*rb-ra*ra)*math.radians(ab-aa)
             if area >= 1.0:
-                prefix = 'SK' if family == 'SKIRT' else 'SB'
+                prefix = 'RC' if family == 'RIM' else 'SB'
                 fam = family or ('HUB' if r1 <= 12.6+1e-6 else 'WEB')
                 out.append(dict(id=f'{prefix}_{fam}_{i}_{k:02d}', family=fam, x=x, r=(r0, r1), az=(a0, a1), cells=cells, area_m2=area))
     return out
@@ -141,13 +143,25 @@ def stern_shield_segments(s):
     return segments(s, sh['bands_m'], sh['x_m'], None, ports=True)
 
 
-def skirt_x(s):
+def rim_cover_x(s):
     import forward_shield as fsh
-    return fsh.stations(s)['truss_aft']-config(s)['shield_skirt']['aft_of_rim_m']
+    return fsh.stations(s)['truss_aft']-config(s)['rim_cover']['aft_of_rim_m']
 
 
-def shield_skirt_segments(s):
-    return segments(s, config(s)['shield_skirt']['bands_m'], skirt_x(s), 'SKIRT', ports=False)
+def beam_openings(s):
+    q = config(s)['rim_cover']['beam_openings']
+    return [(*_at(0.0, _radial(az), q['r_m'])[1:], q['radius_m']) for az in q['azimuths_deg']]
+
+
+def rim_cover_segments(s):
+    return segments(s, config(s)['rim_cover']['bands_m'], rim_cover_x(s), 'RIM', ports=False, openings=beam_openings(s))
+
+
+def scout_door(s, segment):
+    """The scout that leaves through this Rim Back Cover segment, or None: the segment behind its parking place is its hinged door."""
+    import scouts
+    hits = [p['index'] for p in scouts.parked(s) if any(ra <= math.hypot(*p['p'][1:]) <= rb and (math.degrees(p['azimuth'])-aa) % 360.0 <= ab-aa for ra, rb, aa, ab in segment['cells'])]
+    return hits[0] if hits else None
 
 
 def _hoop_runs(s, r, tube_r, x, ports):
@@ -189,16 +203,37 @@ def stern_frame(s):
     return out
 
 
-def skirt_frame(s):
-    """Shield Skirt support: hoops, radial ribs and struts from the Bow Shield rim girder's aft face, between the turret pylons."""
+def _hoop_outside_openings(s, x, hoop):
+    """Arcs of a hoop (degrees) that stay a tube radius clear of the beam openings."""
+    r, tube = hoop['r_m'], hoop['tube_r_m']; free = [all(math.hypot(r*math.cos(a)-y, r*math.sin(a)-z) > radius+tube for y, z, radius in beam_openings(s))
+                                                     for a in (math.radians(k) for k in range(360))]
+    if all(free):
+        return [(0.0, 360.0)]
+    starts = [k for k in range(360) if free[k] and not free[k-1]]
+    return [(float(k), float(next(m for m in range(k, k+361) if not free[m % 360])-1)) for k in starts]
+
+
+def rim_cover_frame(s):
+    """Rim Back Cover support: hoops on the band edges, one rib per Bow Shield truss spoke and posts from the two inner hoops to the spoke's aft chord."""
     import forward_shield as fsh
-    k_ = config(s)['shield_skirt']; xs = skirt_x(s); xf = xs+config(s)['stern_shield']['frame_offset_m']; rim_aft = fsh.stations(s)['truss_aft']
-    out = [dict(name=f"SK_Hoop_r{h['r_m']:g}", points=arc_points(xf, h['r_m'], 0.0, 360.0), r=h['tube_r_m']) for h in k_['hoops']]
-    st = k_['struts']
-    for k in range(st['n']):
-        u = _radial(st['phase_deg']+360.0*k/st['n'])
-        out.append(dict(name=f'SK_Strut_{k:02d}', points=[_at(rim_aft-0.05, u, st['r_m']), _at(xf, u, st['r_m'])], r=st['tube_r_m']))
-        out.append(dict(name=f'SK_Rib_{k:02d}', points=[_at(xf, u, k_['bands_m'][0]), _at(xf, u, k_['bands_m'][-1])], r=k_['rib_tube_r_m']))
+    k_ = config(s)['rim_cover']; xf = rim_cover_x(s)+k_['frame_offset_m']; r_in, r_mid, r_out = k_['bands_m']
+    out = [dict(name=f"RC_Hoop_r{h['r_m']:g}_{i}", points=arc_points(xf, h['r_m'], a0, a1), r=h['tube_r_m'])
+           for h in k_['hoops'] for i, (a0, a1) in enumerate(_hoop_outside_openings(s, xf, h))]
+    for spoke in fsh.truss(s)['spokes']:
+        u = _radial(math.degrees(spoke['azimuth'])); k = spoke['index']
+        out.append(dict(name=f'RC_Rib_{k:02d}', points=[_at(xf, u, r_in), _at(xf, u, r_out)], r=k_['rib_tube_r_m']))
+        out += [dict(name=f'RC_Post_{k:02d}_{i}', points=[_at(xf, u, r), _at(fsh.truss_aft_at(s, r), u, r)], r=k_['post_tube_r_m']) for i, r in enumerate((r_in, r_mid))]
+    return out
+
+
+def turret_guards(s):
+    """Sleeves (name, p0, p1, radius) round each parked turret's arm, hinge and pylon; the head's own closed lid faces the dust."""
+    g = config(s)['turret_guard']; t = config(s)['turrets']; out = []
+    for q in turrets(s):
+        (hinge, centre, r_arm), (foot, top, r_pylon) = q['arm'], q['pylon']; u = _radial(q['azimuth_deg'])
+        inner = t['hinge_r_m']-t['arm_len_m']+t['head_radius_m']+g['sleeve_gap_m']; r = max(r_arm, r_pylon)+g['sleeve_gap_m']
+        out.append(dict(name=f"RC_Turret_Guard_{q['index']:02d}_Arm", p0=_at(hinge[0], u, inner), p1=_at(hinge[0], u, t['hinge_r_m']+r), r=r))
+        out.append(dict(name=f"RC_Turret_Guard_{q['index']:02d}_Pylon", p0=(foot[0]-r, *foot[1:]), p1=(rim_cover_x(s)-config(s)['rim_cover']['panel_thickness_m'], *top[1:]), r=r))
     return out
 
 
@@ -220,21 +255,20 @@ def engine_armour(s):
 
 
 def strike_net(s):
-    """Strike Net tile placements (centre, outward normal, face): the Bow Shield front (on the bumper facing) and rim, one tile per Stern Shield and Shield Skirt
-    segment, four per engine cowl."""
+    """Strike Net tile placements (centre, outward normal, face): the Bow Shield skin front (behind the moving front layers) and rim, one tile per Stern Shield and Rim Back
+    Cover segment, four per engine cowl."""
     import forward_shield as fsh
     N = config(s)['strike_net']; st = fsh.stations(s); A = config(s)['engine_armour']; out = []
-    layer = fsh.disruptor_layers(s)[0]; plate_m = s['forward_shield']['bumper_facing']['plate_thickness_m']
     for k in range(N['bow_face_tiles_per_ring']):
         for r in N['bow_face_rings_m']:
             u = _radial(15.0+360.0*k/N['bow_face_tiles_per_ring'])
-            out.append(dict(id=f'SN_BOW_F_{len(out):03d}', face='Bow Shield front', p=_at(fsh.layer_x(s, layer, r)[1]+plate_m, u, r), n=(1.0, 0.0, 0.0)))
+            out.append(dict(id=f'SN_BOW_F_{len(out):03d}', face='Bow Shield front', p=_at(fsh.face_x_at(s, r), u, r), n=(1.0, 0.0, 0.0)))
     for k in range(N['bow_rim_tiles']):
         u = _radial(360.0*k/N['bow_rim_tiles'])
         out.append(dict(id=f'SN_BOW_RIM_{k:02d}', face='Bow Shield rim', p=_at(0.5*(st['face']+st['truss_aft']), u, st['shield_r']-tile_thickness_m(s)), n=u))
-    for seg in stern_shield_segments(s)+shield_skirt_segments(s):
+    for seg in stern_shield_segments(s)+rim_cover_segments(s):
         c = seg['cells'][len(seg['cells'])//2]; rc, ac = 0.5*(c[0]+c[1]), 0.5*(c[2]+c[3])
-        face = 'Shield Skirt' if seg['family'] == 'SKIRT' else f"Stern Shield {seg['family']}"
+        face = 'Rim Back Cover' if seg['family'] == 'RIM' else f"Stern Shield {seg['family']}"
         out.append(dict(id=f"SN_{seg['id']}", face=face, p=_at(seg['x']-0.08, _radial(ac), rc), n=(-1.0, 0.0, 0.0)))
     for e in engine_axes(s):
         cy, cz = engine_axis_at(e, A['cowl_x_m']); r = 0.5*(A['r_out_m']+6.0)
@@ -250,7 +284,7 @@ def tile_thickness_m(s):
 
 def frame_tube_max_m(s):
     c = config(s)
-    return max(h['tube_r_m'] for h in c['stern_shield']['hoops']+c['shield_skirt']['hoops'])
+    return max(h['tube_r_m'] for h in c['stern_shield']['hoops']+c['rim_cover']['hoops'])
 
 
 def refractory_tile(face):

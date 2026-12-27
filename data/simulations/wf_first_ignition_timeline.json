@@ -1,7 +1,7 @@
 {
  "schema": "WF_FLIGHT_TIMELINE",
  "timeline_version": 2,
- "spec_hash": "469bcfe5bfbeb1edef3e5f39daf4e6cc577e7e31e593c196aebdbd17508e969b",
+ "spec_hash": "d193cececc51607f461d08782bbe302c15987b7982faf2388061451e141e0fec",
  "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
  "reference_frame": "Departure rest frame; Newtonian linear V1 as 20_FIRST_IGNITION (gamma is not applied to the kinematics)",
  "status": "PROTOTYPE",
@@ -2302,6 +2302,30 @@
    },
    "status": "UNKNOWN",
    "contract": "FRM-002-2026-10-10"
+  },
+  "forward_defense.lance_extend": {
+   "class": "PRESENTATION",
+   "unit": "normalized",
+   "binding": {
+    "controls": [
+     "FORWARD_DEFENSE_CTRL"
+    ],
+    "property": "lance_extend"
+   },
+   "basis": "forward_shield.configuration_state of the configuration a phase shows (field_states, Q4); the switching instant is a display choice.",
+   "keys": [
+    [
+     1,
+     0.0,
+     "CONSTANT"
+    ],
+    [
+     73,
+     1.0,
+     "CONSTANT"
+    ]
+   ],
+   "authority": "presentation"
   },
   "forward_defense.field_on": {
    "class": "PRESENTATION",
@@ -21080,6 +21104,7 @@
     "drive.manifold_balance": 1.0,
     "drive.plasma_visibility": 1.0,
     "drive.thrust_level": 1.0,
+    "forward_defense.lance_extend": 1.0,
     "forward_defense.field_on": 1.0,
     "forward_defense.field_strength": 1.0,
     "forward_defense.damage_state": 0.0,
@@ -21159,6 +21184,7 @@
     "drive.manifold_balance": 1.0,
     "drive.plasma_visibility": 1.0,
     "drive.thrust_level": 1.0,
+    "forward_defense.lance_extend": 1.0,
     "forward_defense.field_on": 1.0,
     "forward_defense.field_strength": 1.0,
     "forward_defense.damage_state": 0.0,
@@ -21238,6 +21264,7 @@
     "drive.manifold_balance": 1.0,
     "drive.plasma_visibility": 1.0,
     "drive.thrust_level": 1.0,
+    "forward_defense.lance_extend": 1.0,
     "forward_defense.field_on": 1.0,
     "forward_defense.field_strength": 1.0,
     "forward_defense.damage_state": 0.0,
@@ -21317,6 +21344,7 @@
     "drive.manifold_balance": 1.0,
     "drive.plasma_visibility": 1.0,
     "drive.thrust_level": 0.4994438264738598,
+    "forward_defense.lance_extend": 1.0,
     "forward_defense.field_on": 1.0,
     "forward_defense.field_strength": 1.0,
     "forward_defense.damage_state": 0.0,
@@ -21396,6 +21424,7 @@
     "drive.manifold_balance": 1.0,
     "drive.plasma_visibility": 1.0,
     "drive.thrust_level": 1.0,
+    "forward_defense.lance_extend": 1.0,
     "forward_defense.field_on": 1.0,
     "forward_defense.field_strength": 1.0,
     "forward_defense.damage_state": 0.0,
@@ -21475,6 +21504,7 @@
     "drive.manifold_balance": 1.0,
     "drive.plasma_visibility": 1.0,
     "drive.thrust_level": 1.0,
+    "forward_defense.lance_extend": 1.0,
     "forward_defense.field_on": 1.0,
     "forward_defense.field_strength": 1.0,
     "forward_defense.damage_state": 0.0,
@@ -21554,6 +21584,7 @@
     "drive.manifold_balance": 1.0,
     "drive.plasma_visibility": 1.0,
     "drive.thrust_level": 1.0,
+    "forward_defense.lance_extend": 1.0,
     "forward_defense.field_on": 1.0,
     "forward_defense.field_strength": 1.0,
     "forward_defense.damage_state": 0.0,

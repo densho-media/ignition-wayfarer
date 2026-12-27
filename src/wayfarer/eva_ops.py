@@ -27,6 +27,7 @@ import eva_ship
 import eva_system as ev
 import eva_tour
 import forward_shield
+import front_lances
 import spec
 import vertex_cluster
 
@@ -225,8 +226,8 @@ def ship(s):
     route['holds'] = {k: dict(p=h['p'], status=h['status'], flight=h['flight']) for k, h in rt['holds'].items()}
     return dict(axes='Godot (x, z, -y) of the vehicle frame; radii about the ship axis +X',
                 shield=dict(radius_m=R, face_profile_r_xface_xskinaft=face, truss_aft_rim_x=st['truss_aft'], truss_aft_hub_x=st['truss_aft_hub'],
-                            spine_end_x=st['spine_end'], hub_r=st['hub_r'], lance=dict(x0=st['face'], x1=st['lance_tip'], r0=p['lance_base_radius_m'],
-                                                                                     r1=p['lance_tip_radius_m']),
+                            spine_end_x=st['spine_end'], hub_r=st['hub_r'], lance=dict(x0=st['face'], x1=st['lance_tip'], r0=forward_shield.lance_radius_at(s, st['face']),
+                                                                                     r1=p['lance_tip_radius_m'], axes_yz=[[round(q['y'], 4), round(q['z'], 4)] for q in front_lances.axes(s)]),
                             truss_member_radius_m=member_r, truss_segments=segs, fixtures=fixtures,
                             fixture_status='S04 Bow Shield panel handling fixtures on the skin aft face (forward_shield.brow_panel_fixtures, PROTOTYPE)',
                             service_rule='Bow Shield service only from the protected aft side (14 regenerative_brow, 50!AG-A02); the ram face is never a work site'),

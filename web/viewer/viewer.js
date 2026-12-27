@@ -403,7 +403,7 @@ const pretty = name => name.replace(/^Assembly_/, '').replace(/[._]?\d{3}$/, '')
   .map((w, i) => i ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase()).join(' ');
 
 // Stable identifiers keep their short prefixes; the pick box names the part by its current name too (issues #77, #106).
-const PART_NAMES = [[/^brow_/, 'Bow Shield'], [/^SB_/, 'Stern Shield'], [/^SK_/, 'Shield Skirt'], [/^EA_/, 'Engine Armour'], [/^SN_/, 'Strike Net'],
+const PART_NAMES = [[/^brow_/, 'Bow Shield'], [/^SB_/, 'Stern Shield'], [/^RC_Turret_/, 'Turret Guard'], [/^RC_/, 'Rim Back Cover'], [/^EA_/, 'Engine Armour'], [/^SN_/, 'Strike Net'],
                     [/^Stern_Lance/, 'stern Lance'], [/^EYE_(Facet|Aperture|Pylon|Arm|Lid)_/, 'EYE telescope turret']];
 const shieldName = id => { const hit = PART_NAMES.find(([re]) => re.test(id || '')); return hit ? `${id} (${hit[1]})` : id; };
 

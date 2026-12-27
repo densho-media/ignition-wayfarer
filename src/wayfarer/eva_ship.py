@@ -8,6 +8,7 @@ import math
 
 import architecture
 import forward_shield
+import front_lances
 import fuel_storage
 import habitat_ring
 import hull_geometry
@@ -69,12 +70,12 @@ def _polyline(member, part):
     return [capsule(f"{member['name']}_{i:02d}", part, a, b, member['r']) for i, (a, b) in enumerate(zip(member['points'], member['points'][1:]))]
 
 
-def shield_skirt(s):
+def rim_cover(s):
     if not reconciled.dust_protection(s):
         return []
-    sk = reconciled.config(s)['shield_skirt']; x = reconciled.skirt_x(s); out = [disc('Shield_Skirt', SHIELD, x, x+sk['panel_thickness_m'], sk['bands_m'][0], sk['bands_m'][-1])]
-    for member in reconciled.skirt_frame(s):
-        if member['name'].startswith('SK_Strut'):
+    cover = reconciled.config(s)['rim_cover']; x = reconciled.rim_cover_x(s); out = [disc('Rim_Back_Cover', SHIELD, x, x+cover['panel_thickness_m'], cover['bands_m'][0], cover['bands_m'][-1])]
+    for member in reconciled.rim_cover_frame(s):
+        if member['name'].startswith('RC_Post'):
             out += _polyline(member, SHIELD)
     return out
 
@@ -142,7 +143,7 @@ def low_tabs(s):
 
 
 def solids(s):
-    return tanks(s)+thrust_deck(s)+blades(s)+bulkhead(s)+rings(s)+shield_skirt(s)+eye_turrets(s)+engines(s)+engine_frame(s)+structure(s)+low_tabs(s)
+    return tanks(s)+thrust_deck(s)+blades(s)+bulkhead(s)+rings(s)+rim_cover(s)+eye_turrets(s)+engines(s)+engine_frame(s)+structure(s)+low_tabs(s)
 
 
 def distance_m(solid, p):
@@ -159,10 +160,10 @@ def distance_m(solid, p):
 
 
 def bow_shield(s):
-    """The Bow Shield and Dust Lance as plain envelopes, for flight paths only: the runtime already builds their real faces."""
-    st = forward_shield.stations(s); p = forward_shield.prototype(s)
+    """The Bow Shield and the stowed Dust Lances as plain envelopes, for flight paths only: the runtime already builds their real faces."""
+    st = forward_shield.stations(s)
     return [disc(BOW_SHIELD, SHIELD, st['truss_aft'], st['face']+2.0, 0.0, st['shield_r']),
-            cylinder('Dust_Lance', SHIELD, (st['face'], 0.0, 0.0), (st['lance_tip'], 0.0, 0.0), p['lance_base_radius_m'])]
+            *(cylinder(f"Dust_Lance_{q['index']:02}", SHIELD, (st['face'], q['y'], q['z']), (st['lance_tip'], q['y'], q['z']), forward_shield.lance_radius_at(s, st['face'])) for q in front_lances.axes(s))]
 
 
 RING_FACETS = 48

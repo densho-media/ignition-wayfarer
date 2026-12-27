@@ -26,7 +26,7 @@ PALETTE = {
 }
 
 ASSET_DEFAULT = {
-    'STRUCTURE': 'STRUCTURE', 'HULL': 'STRUCTURE', 'PROPULSION': 'MAIN_PROPULSION', 'NOZZLE': 'MAIN_PROPULSION', 'SHIELDING': 'MAIN_PROPULSION',
+    'STRUCTURE': 'STRUCTURE', 'HULL': 'STRUCTURE', 'PROPULSION': 'MAIN_PROPULSION', 'NOZZLE': 'MAIN_PROPULSION', 'SHIELDING': 'SHIELD',
     'DEBUG_MAGNETICS': 'MAIN_PROPULSION', 'DEBUG_SEPARATRICES': 'MAIN_PROPULSION', 'DEBUG_OPTICS': 'MAIN_PROPULSION',
     'VERTEX_ENGINE': 'MAIN_PROPULSION', 'VERTEX_RESEARCH': 'MAIN_PROPULSION', 'PROPULSION_CLUSTER': 'MAIN_PROPULSION',
     'POWER_STORAGE': 'POWER', 'STORAGE': 'STRUCTURE', 'THERMAL': 'HOT_RADIATOR', 'RADIATOR': 'HOT_RADIATOR',
@@ -95,7 +95,7 @@ def classify(asset, name, kind='', species='', section='', bank=''):
     if n.startswith('Ext_RCS') or k == 'rcs_thruster' or n.startswith('Body_CMG'):
         return 'RCS'
     # sensors and communications
-    if n.startswith(('Ext_HGA', 'Ext_Optical', 'Ext_Nav', 'EYE_', 'Alt_Eye', 'Eye_Service', 'Survival_RF', 'Survival_Lasercom', 'Survival_Star')) or k in ('eye_facet', 'comms_antenna'):
+    if n.startswith(('Ext_HGA', 'Ext_Optical', 'Ext_Nav', 'EYE_', 'Scout_', 'Alt_Eye', 'Eye_Service', 'Survival_RF', 'Survival_Lasercom', 'Survival_Star')) or k in ('eye_facet', 'comms_antenna'):
         if not (n.startswith('Alt_Eye') and k in ('shield_truss', 'disruptor_post')):
             return 'SENSORS_COMMS'
     # docking, EVA and service equipment

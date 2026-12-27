@@ -40,6 +40,7 @@ FASTEST = {  # km/s: what has been reached, with what; sources in REPORT.md
     'micron grains on single surfaces, dust accelerator': 115.0,
 }
 VALIDATION_ENDS_KM_S = 10.0
+PUBLISHED_GRAINS_BEHIND_THE_2_M_LAYER = 7203.4
 
 
 # ---------- the tests ---------------------------------------------------------------------------------------------------------------------
@@ -248,10 +249,9 @@ def time_to_speed_h(speed_m_s):
 
 
 def leg():
-    published = json.loads(today.RESULT.read_text())['scenarios'][0]['summary']['exposure']['brow']
     end = VALIDATION_ENDS_KM_S * 1e3
     counted = grains_past_shield(LIMITS['rule, as published'], 'NOMINAL')
-    return {'published_count': published, 'recomputed_count': counted, 'hours_to_validation_end': time_to_speed_h(end),
+    return {'published_count': PUBLISHED_GRAINS_BEHIND_THE_2_M_LAYER, 'recomputed_count': counted, 'hours_to_validation_end': time_to_speed_h(end),
             'count_below_validation_end': grains_past_shield(LIMITS['rule, as published'], 'NOMINAL', end),
             'dust_own_speed_km_s': {p: v / 1e3 for p, v in exposure.VG.items()}}
 

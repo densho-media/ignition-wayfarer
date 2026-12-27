@@ -142,8 +142,10 @@ function draw(s) {
   rect(g.hub_aft_x, g.hull.fwd_x, -6.5, 6.5, COL.hull, COL.hullEdge);                     // body
   rect(g.hub_aft_x, -150, -9, 9, COL.hull, COL.hullEdge);                                  // engine hub
   for (const x of g.rings.x) rect(x - 2, x + 2, -30, 30, 'rgba(134,218,149,0.35)', 'rgba(134,218,149,0.7)');
-  rect(g.brow.rim_aft_x, g.brow.face_x, -45, 45, 'rgba(231,200,118,0.55)', COL.brow);    // the Bow Shield
-  ctx.strokeStyle = '#C5C5C8'; ctx.lineWidth = 0.8 / k * 1.6; ctx.beginPath(); ctx.moveTo(g.fwd_lance.root_x, 0); ctx.lineTo(g.fwd_lance.tip_x, 0); ctx.stroke();
+  const faceLine = (nose, rim) => { ctx.moveTo(rim, 45); ctx.lineTo(nose, g.brow.cone_r); ctx.lineTo(nose, -g.brow.cone_r); ctx.lineTo(rim, -45); };
+  ctx.fillStyle = 'rgba(231,200,118,0.55)'; ctx.strokeStyle = COL.brow; ctx.lineWidth = 1.4 / k; ctx.beginPath(); faceLine(g.brow.face_x, g.brow.rim_x); ctx.lineTo(g.brow.rim_aft_x, -45); ctx.lineTo(g.brow.rim_aft_x, 45); ctx.closePath(); ctx.fill(); ctx.stroke();
+  for (const q of g.brow.layers) { ctx.beginPath(); faceLine(q.x_nose, q.x_rim); ctx.stroke(); }
+  ctx.strokeStyle = '#C5C5C8'; ctx.lineWidth = 0.8 / k * 1.6; ctx.beginPath(); for (const z of g.fwd_lance.z) { ctx.moveTo(g.fwd_lance.root_x, z); ctx.lineTo(g.fwd_lance.tip_x, z); } ctx.stroke();
   for (const zc of [17.74, -17.74]) {                                                       // engine pairs (N1/N2 above, N3/N4 below)
     ctx.fillStyle = '#3B4B60'; ctx.strokeStyle = '#8C9DB2'; ctx.lineWidth = 1 / k;
     ctx.beginPath(); ctx.moveTo(-152, zc + 6); ctx.lineTo(-160, zc + g.engine_r); ctx.lineTo(-197, zc + g.engine_r * 0.95); ctx.lineTo(-197, zc - g.engine_r * 0.95);

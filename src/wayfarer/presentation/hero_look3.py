@@ -78,7 +78,7 @@ def eye_frame(s):
     """Ahead of the Brow, a little off axis toward the sun side: the EYE facets and wells, the Lance, the dark forward face."""
     fs = forward_shield.stations(s); x = s['look']['exterior']; z = math.radians(x['sun_azimuth_deg'])
     focus = Vector((fs['face'], 0, 0)); d = Vector((1.0, .32*math.cos(z), .32*math.sin(z)))
-    R = 6.0; corners = [focus+Vector((dx, dy, dz)) for dx in (-4, fs['lance_tip']-fs['face']) for dy in (-R, R) for dz in (-R, R)]
+    R = 6.0; corners = [focus+Vector((dx, dy, dz)) for dx in (-4, fs['lance_tip_extended']-fs['face']) for dy in (-R, R) for dz in (-R, R)]
     return focus, d, corners, 50.0
 
 
@@ -175,8 +175,8 @@ def render(views=VIEWS, size=1280, out_dir=None, samples=64):
         cam = bpy.data.objects.new('Hero_Camera', bpy.data.cameras.new('Hero_Camera')); scene.collection.objects.link(cam); scene.camera = cam
         if name.startswith(('tq', 'alt')):
             fs = forward_shield.stations(s); dm = drive_manifold.stations(s)
-            focus = Vector(((dm['exit']+fs['lance_tip'])/2+12, 0, 0)); R = fs['shield_r']
-            corners = [Vector((xx, yy, zz)) for xx in (dm['exit'], fs['lance_tip']) for yy in (-R, R) for zz in (-R, R)]
+            focus = Vector(((dm['exit']+fs['lance_tip_extended'])/2+12, 0, 0)); R = fs['shield_r']
+            corners = [Vector((xx, yy, zz)) for xx in (dm['exit'], fs['lance_tip_extended']) for yy in (-R, R) for zz in (-R, R)]
             quat, dist = hp.place(cam, focus, best[2] if name.startswith('tq') else Vector(ESTABLISHING).normalized(), corners, 35.0, aspect)
         elif name.startswith('asm'):
             focus, d, corners, lens, foot, up = asm_frame(s, name); quat, dist = hp.place(cam, focus, d, corners, lens, aspect); figure(scene, foot, up)

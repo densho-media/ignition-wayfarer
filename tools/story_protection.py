@@ -1,26 +1,43 @@
 """engineering/protection/: the Dust Protection System experience (DUST-6, issue #67, program #61). From a grain of sand to the 0.016 c hazard,
-then the layered response on the actual ship: Bow Shield, Shield Skirt, Stern Shield, Engine Armour and Strike Net, the EYE telescope turrets
-and the Lances, through acceleration, coast, survey, flip, braking, engine out and power loss, and what still gets through.
+then the layered response on the actual ship: front layers, Bow Shield, Rim Back Cover, Stern Shield, Engine Armour and Strike Net, the EYE
+telescope turrets and the Lances, through acceleration, coast, survey, flip, braking, engine out and power loss, and what still gets through.
+The page opens with the dust warning simulation (tools/story_front_watch.py).
 
 Reads the DUST-5 variant's `site.py --json` (lab/variants/whole-ship-dust-protection: results/dws.json and states.json with the DUST-1,
 DUST-4, DPA-3 and DPA-4 evidence they rest on; never runs a model), writes the page and one data file (protection.json).
-web/engineering/protection.js draws the candidate to scale on a 2-D canvas from that file and adds no number. The model renders are the
+`todays_front` lays the ship's own front over that record (forward_shield, front_lances, lab/studies/front-protection), because the record was
+made with an earlier front. web/engineering/protection.js draws the result to scale on a 2-D canvas from that file and adds no number. The model renders are the
 DUST-5 figures the lab entry page already publishes (engineering/variants/whole-ship-dust-protection/fig/), shown here cropped, not copied:
 no new render, no model download, no 3D runtime. Nothing here is a production, canon or register change: the page states each standing.
 """
 import json
+import math
+import sys
 from html import escape as esc
+from pathlib import Path
 
+import front_model
 import science_values as values
 import shield_terms
 import spec
 import story_certainty
 import story_fold
+import story_front_watch
 from wos import SIM_NAME
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src' / 'wayfarer'))
+import forward_shield as fsh  # noqa: E402
+import front_lances  # noqa: E402
+import reconciled  # noqa: E402
 
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
 <link rel="stylesheet" href="../protection.css">
+<link rel="stylesheet" href="../front-watch.css">
+<script type="importmap">
+{ "imports": { "three": "../../viewer/vendor/three/three.module.min.js", "three/addons/": "../../viewer/vendor/three/addons/" } }
+</script>
+<script type="module" src="../front-watch.js"></script>
 <script type="module" src="../protection.js"></script>'''
 
 REPO = 'https://github.com/densho-media/ignition-wayfarer/blob/main/'
@@ -37,6 +54,9 @@ STATE_TITLE = {'STOWED': 'At rest', 'ACCELERATION': 'Acceleration', 'COAST': 'Co
 CAR_KG = 1000.0
 
 
+WHAT_IT_IS = {180.0: 'about 7.6 µg: bursts on the front layer, and the shield takes the spread-out gas (extrapolated model, not demonstrated)'}
+
+
 def cl(key, text=None):
     return f'<span class="cl cl-{key}">{esc(text or LABEL[key])}</span>'
 
@@ -50,20 +70,66 @@ def g(v, p=2):
     return f'{v:,.0f}' if v >= 10 else (f'{v:.{p}g}' if v > 0 else '0')
 
 
+def front_study():
+    study = values.record('lab/studies/front-protection/results/front_protection.json')
+    chosen = next(v for v in study['variants'] if v['id'] == study['recommended'])
+    return dict(chosen, braking=values.record('lab/studies/front-protection/results/braking.json'))
+
+
+def todays_front(d, s):
+    """The record with the front the ship has today: shape, layers, lances, back cover, counts and sentences."""
+    study, ship, (brow, lances) = front_study(), dict(d['ship']), front_model.side_outline(s)
+    cover = reconciled.config(s)['rim_cover']
+    ship.pop('skirt')
+    ship.update(brow=dict(ship['brow'], **brow), fwd_lance=lances)
+    ship['cover'] = dict(x=reconciled.rim_cover_x(s), r=[cover['bands_m'][0], cover['bands_m'][-1]])
+    faces, far = ship['net']['faces'], fsh.disruptor_layers(s)[-1]
+    front, rim, ring = (next(i for i, name in enumerate(faces) if name.startswith(start)) for start in ('Bow Shield front', 'Bow Shield rim', 'Shield Skirt'))
+    travel = front_lances.layer_travel_m(s, far)
+    tiles = [[fsh.layer_x(s, far, math.hypot(y, z))[1] + travel if face == front else x, y, z, face] for x, y, z, face in ship['net']['tiles'] if face != ring]
+    ship['net'] = dict(ship['net'], faces=[name if i != front else 'Front layer, sensor skin' for i, name in enumerate(faces)], tiles=tiles)
+
+    counts, back = study['grains_per_leg'], study['braking']['counts']
+    bow = dict(zone='GAP-BOW', where='Past the front layers and the Bow Shield', events_leg=counts['expected'], cls='ESTIMATE',
+               note=f"{values.count(counts['thin'])} in thin dust, {values.count(counts['worst'])} in the worst case")
+    rim_back = dict(zone='RIM_COVER', where='Rim Back Cover, behind the Bow Shield rim', events_leg=back['rim_back_cover']['expected'], cls='ESTIMATE',
+                    note=f"{values.count(back['nothing']['expected'])} without the cover")
+    states = []
+    for state in d['states']:
+        uncovered = [bow if u['zone'] == 'GAP-BOW' else u for u in state['uncovered']]
+        if state['attitude'] == 'ENGINE_FIRST' and state['id'] != 'STOWED':
+            uncovered.append(rim_back)
+        states.append(dict(state, uncovered=uncovered, caption=CAPTION.get(state['id'], state['caption'])))
+    names = {'L01': 'Front layers and Bow Shield', 'L02': 'Stern Shield and Rim Back Cover', 'L08': 'Dust guns', 'L10': 'Lance field'}
+    return dict(d, ship=ship, states=states, layers=[dict(q, name=names.get(q['id'], q['name'])) for q in d['layers']],
+                owner_questions=[q for q in d['owner_questions'] if 'Shield Skirt' not in q], front=dict(counts=counts, panel_lost=study['panel_lost'], back=back,
+                                                                                                        near_layer_only=values.record(story_front_watch.RESPONSE)['counts']['without_far_layer']))
+
+
+CAPTION = {
+    'ACCELERATION': 'Bow first under thrust: the dust meets the front layers, then the Bow Shield. The Stern Shield trails in the dark.',
+    'COAST': 'Coast at 0.016 c: engines off, the front layers and the Bow Shield lead. One telescope is latched forward, the others are stowed behind the rim.',
+    'SURVEY': 'Coast survey: the forward telescope opens its lid and looks ahead.',
+    'BRAKING': 'Braking, engine first: the Stern Shield, the Engine Armour and the Crown face lead. The Rim Back Cover guards the back of the Bow Shield.',
+}
+
+
 def build(e, d, out_dir, revision, built, page):
     out_dir.mkdir(parents=True, exist_ok=True)
+    model = spec.load()[0]
+    d = todays_front(d, model)
     keep = ('contract', 'status', 'inputs_hash', 'model_base', 'cells', 'matrix', 'matrix_order', 'layers', 'states', 'ship', 'exposure',
-            'residual', 'rule', 'brow_standoff', 'chosen', 'options', 'fiction_deltas')
+            'residual', 'rule', 'front', 'fiction_deltas')
     (out_dir / 'protection.json').write_text(json.dumps({k: d[k] for k in keep}, separators=(',', ':')))
     H, sp = d['hazard'], d['hazard']['speed']
     lab = f'../{e["kind_dir"]}/{e["folder"].name}/'
     fig = lab + 'fig/figures__'          # entry_page() publishes figures/<name> as fig/figures__<name>
     C = d['options'][d['chosen']]
-    ex, res, bs = d['exposure'], d['residual'], d['brow_standoff']
+    ex, res = d['exposure'], d['residual']
     grains = {r['diameter_um']: r for r in H['grains']['rows']}
     scale = {r['grain']: r for r in H['scale']['rows']}
     tg, mo = H['test_gap'], H['momentum']
-    ship_length_m = spec.load()[0]['ship']['length']['value']
+    ship_length_m = model['ship']['length']['value']
     car = lambda k: scale[grains[k]['grain']]['1 t car at (km/h)']
     P = d.get('production')
     ship, today = values.ship(), values.leg_grains()
@@ -74,7 +140,7 @@ def build(e, d, out_dir, revision, built, page):
     # ---- 1. the hazard, in four steps (DUST-3 frames 1-5) ----
     ladder = ''.join(
         f'<tr><th scope="row">{esc(r["grain"])}</th><td class="num">{r["mass_kg"]:.2g} kg</td><td class="num">{g(r["energy_J"])} J</td>'
-        f'<td class="num">{g(scale[r["grain"]]["1 t car at (km/h)"])} km/h</td><td>{esc(shield_terms.viewer(r["what"]))}</td></tr>'
+        f'<td class="num">{g(scale[r["grain"]]["1 t car at (km/h)"])} km/h</td><td>{esc(WHAT_IT_IS.get(r["diameter_um"]) or shield_terms.viewer(r["what"]))}</td></tr>'
         for r in H['grains']['rows'] if r['grain'] in scale)
     steps = f'''<ol class="dp-steps" aria-label="Why dust is the hazard">
 <li><b>A grain of dust.</b> The average grain from between the stars caught inside the Solar System is about {H["grains"]["rows"][0]["diameter_um"]:.1f} µm across, too small to see. {cl("MEASURED")} The ones that
@@ -94,7 +160,7 @@ def build(e, d, out_dir, revision, built, page):
                    f'aria-controls="stage"{" tabindex=-1" if i != 1 else ""}>{esc(STATE_TITLE[s["id"]])}'
                    f'<small>{esc(s["attitude"].replace("_", " ").lower() if s["id"] != "STOWED" else "docked")}</small></button></li>'
                    for i, s in enumerate(d['states']))
-    comps = [('bow', 'Bow Shield'), ('skirt', 'Shield Skirt'), ('stern', 'Stern Shield'), ('armour', 'Engine Armour'), ('net', 'Strike Net'),
+    comps = [('front', 'Front layers'), ('bow', 'Bow Shield'), ('cover', 'Rim Back Cover'), ('stern', 'Stern Shield'), ('armour', 'Engine Armour'), ('net', 'Strike Net'),
              ('eye', 'EYE turrets'), ('lance', 'Lances')]
     toggles = ''.join(f'<label data-comp="{k}"><input type="checkbox" data-layer="{k}" checked> <i class="sw sw-{k}"></i>{esc(t)}</label>' for k, t in comps)
     stage = f'''<section class="ign dp" id="dp" aria-label="Dust Protection System, state by state">
@@ -115,7 +181,7 @@ def build(e, d, out_dir, revision, built, page):
       <li><i class="k-lead"></i>leading face</li><li class="fo"><i class="k-fd"></i>fiction, zero credit</li></ul>
     <p class="dp-banner" id="banner"></p>
     <div class="dp-side"><div class="hud" id="hud" role="region" tabindex="0" aria-label="State"></div>
-      <div class="dp-aft"><canvas id="dp-aft" role="img" aria-label="View from behind the ship: the Stern Shield, the Shield Skirt, the four engines with their Engine Armour and plume state"></canvas>
+      <div class="dp-aft"><canvas id="dp-aft" role="img" aria-label="View from behind the ship: the Stern Shield, the Rim Back Cover, the four engines with their Engine Armour and plume state"></canvas>
       <span>From behind, looking forward</span></div></div>
     <div class="evcap dp-cap" id="cap" aria-live="polite"></div>
     <p class="dp-tag">Drawn to scale · grains illustrative · <span id="motion"></span></p>
@@ -125,32 +191,36 @@ def build(e, d, out_dir, revision, built, page):
 </section>'''
 
     # ---- 3. the layers ----
-    L = {l['id']: l for l in d['layers']}
+    study, (near, far) = front_study(), d['ship']['brow']['layers']
+    back = d['front']['back']
+    stopped_kg = values.front()["largest_stopped_kg"][max(values.front()["largest_stopped_kg"], key=float)]
     tiles = len(d['ship']['net']['tiles'])
     cards = [
-        ('bow', 'Bow Shield', 'CANDIDATE', f'The 90 m shield at the bow (the Brow) and its stand-off stack lead whenever the ship flies bow first. A disruptor layer 2 m ahead breaks a grain into a '
-         f'spreading cloud that the shield face then absorbs. It stops grains to about 7 µg at cruise; larger ones get through (below).',
-         'Stack and mass OPEN (OD-014). Credited by the extrapolated rules only.', 'dws_brow.webp', 'Bow Shield from behind, with the Shield Skirt ring'),
-        ('skirt', 'Shield Skirt', 'CANDIDATE', f'A ring of {len(d["ship"]["skirt"]["segments"])} segments (r {d["ship"]["skirt"]["r"][0]:g}-{d["ship"]["skirt"]["r"][1]:g} m) hung '
-         f'{d["ship"]["skirt"]["strut_from_x"] - d["ship"]["skirt"]["x"]:.1f} m behind the Bow Shield rim. Engine first it shadows the back of the shield and the stowed turrets, '
-         'so the Stern Shield can stop at the radiator radius.', 'Fixed, not deployable (W1).', None, None),
+        ('front', 'Front layers', 'CANDIDATE', f'Two thin sheets on seven lances, {near["standoff_m"]:.0f} m and {far["standoff_m"]:.0f} m ahead of the shield. A grain bursts on the first one it meets, and the '
+         f'burst spreads out on the way to the shield. The far sheet carries the plates and the sensor skin. The near sheet is the spare.',
+         f'{study["mass_t"]["layers"] + study["mass_t"]["frames"]:.0f} t with frames, and {study["mass_t"]["lances"]:.0f} t for the lances. Stowed whenever the drive pushes harder than today\'s engines do.', None, None),
+        ('bow', 'Bow Shield', 'CANDIDATE', f'A steep cone, {2 * d["ship"]["brow"]["radius"]:.0f} m across, leads whenever the ship flies bow first. It takes the burst that the front layers have spread out. Together they '
+         f'stop grains up to about {stopped_kg * 1e6:.1g} mg at cruise.', 'Credited by the extrapolated rules only.', None, None),
+        ('cover', 'Rim Back Cover', 'CANDIDATE', f'Plates close the back of the Bow Shield rim. When the ship brakes engine first, dust that flies past the Stern Shield meets them. '
+         f'They let {values.count(back["rim_back_cover"]["expected"])} grains through per leg; an open back would let through {values.count(back["nothing"]["expected"])}. '
+         f'Turret Guards do the same for the arms and hinges of the telescopes.', f'{study["braking"]["cover_mass_t"]:.1f} t. It replaces the separate ring that hung behind the shield.', None, None),
         ('stern', 'Stern Shield', 'CANDIDATE', f'{len(d["ship"]["stern"]["segments"])} bumper segments on a disc {abs(d["ship"]["stern"]["x"] - d["ship"]["hull"]["aft_x"]):.2f} m behind the '
          f'Crown, with a port for each engine and one for the Lance. It leads whenever the ship brakes. Every part behind it is its own rear wall, so it adds no back plate.',
-         f'{C["panels_t"]:.1f} t of panels on {C["supports_t"]:.1f} t of supports; joints, heating and plume loads OPEN.', 'dws_stern.webp', 'Stern Shield and Engine Armour'),
+         'Joints, heating and plume loads OPEN.', 'dws_stern.webp', 'Stern Shield and Engine Armour'),
         ('armour', 'Engine Armour', 'CANDIDATE', f'The engine fronts cannot have a stand-off: the space ahead of them is the exhaust. So they carry '
          f'{d["ship"]["armour"]["thickness_m"] * 1000:.1f} mm of replaceable plate on a ring that leaves with each engine, with a lip that closes the gap to the port.'
          + (f' The plate starts at r {P["armour_r_in_m"]:g} m, where its hottest band runs at {P["armour_hottest_K"]:,} K, under the 2,400 K ceiling.' if P else ''),
-         f'{C["armour_t"]:.0f} t, the heaviest layer. The four exhaust bores stay bare.', 'dws_3q_aft.webp', 'The stern from three-quarter aft'),
+         f'{C["armour_t"]:.0f} t, the heaviest layer. The four exhaust bores stay bare.', None, None),
         ('net', 'Strike Net', 'CANDIDATE', f'{tiles} impact tiles on every leading face: they count hits and their size and place, on their own power, with a battery logger. '
          'The principle of the New Horizons dust counter.' + (' On the hot Stern Shield and Engine Armour the tiles are a refractory class (acoustic sensors on the '
          'shaded edge frames, impact-plasma grids), because plastic film melts there.' if P else ''), f'Measures; protects nothing. About {d["budgets"]["power"]["strike_net_W"]:.0f} W. Not an emergency view (W5).', None, None),
-        ('eye', 'EYE telescope turrets', 'CANDIDATE', ('Four telescopes in armoured turrets at the Bow Shield rim, where the old wells were. F1 swings out and latches '
+        ('eye', 'EYE telescope turrets', 'CANDIDATE', ('Four telescopes in armoured turrets at the Bow Shield rim. F1 swings out and latches '
          'forward before every burn and stays there through the coast; F1 and F2 lean out 35° to look past the plumes while braking. Arms move only with the engines off.')
          if P else ('Four telescopes in armoured turrets at the Bow Shield rim. Stowed and shuttered by default; one swings out past the rim '
          'for a budgeted look ahead, and two lean out 35° to look past the plumes while braking. Arms move only with the engines off.'),
          'Fail-safe: spring-stowed, lid closed on power loss.' + (' The turret table is a candidate until the owner confirms it (U3).' if P else ''), None, None),
-        ('fiction', 'Fields, plume, Veil and Crown', 'FICTIONAL', 'The Lance fields can only turn charged or ionised matter; the wide braking plume and the Crown '
-         'close-in role are proposed Fiction Deltas; the Veil is a far stand-off cloud. They appear only in the Fiction view, dashed.',
+        ('fiction', 'Lance field, dust guns, plume and Veil', 'FICTIONAL', 'The lance field can only turn charged gas. The dust guns can vaporise a small piece that was seen early. The wide braking plume and '
+         'the Veil, a cloud far ahead, are proposals. They appear only in the Fiction view, dashed.',
          'Zero protection credit in every count on this page.', None, None),
     ]
     lc = ''
@@ -161,8 +231,8 @@ def build(e, d, out_dir, revision, built, page):
                f'</figure>') if img else ''
         lc += (f'<article class="card dp-card" data-comp="{key}"><h3><i class="sw sw-{key}"></i>{esc(title)} {cl(std)}</h3>{pic}<p>{esc(what)}</p>'
                f'<p class="meta">{esc(limit)}</p></article>')
-    mass = (f'{P["dps_t"]:.2f} t for the whole system with the C/SiC stern frame; ' if P else '') + (f'{C["installed_t"]:.1f} t installed for the engine-first layers (DUST-4 band {d["budgets"]["dust4_band_t"]["LOW"]:.0f}-{d["budgets"]["dust4_band_t"]["HIGH"]:.0f} t), '
-            f'{100 * d["radiator"]["hot_view_blocked"][d["chosen"]]:.2f} % of the hot radiators\' view, {d["budgets"]["power"]["passive_W"]:.0f} W for the passive layers.')
+    mass = (f'Today\'s front is {study["added_dry_t"]:.0f} t heavier than the earlier one and needs {study["added_propellant_t"]:.0f} t more propellant. The engine-first layers were worked out at '
+            f'{C["installed_t"]:.0f} t together with a ring that is gone now. They block {100 * d["radiator"]["hot_view_blocked"][d["chosen"]]:.2f} % of the hot radiators\' view and need no power.')
 
     # ---- 4. what still gets through ----
     extra = ''
@@ -178,46 +248,45 @@ def build(e, d, out_dir, revision, built, page):
     rn, rl, rh = res['ref_NOMINAL'], res['ref_LOW'], res['ref_HIGH']
     rrow = lambda k, t: (f'<tr><th scope="row">{t}</th><td class="num">{g(rl[k])}</td><td class="num"><b>{g(rn[k])}</b></td><td class="num">{g(rh[k])}</td>'
                          f'<td class="num">{g(res["inbound_NOMINAL"][k])}</td></tr>')
-    gap = ex['reference']['brow']
     left = f'''<div class="scroll" tabindex="0"><table><caption>Expected grains that get through on one leg of an earlier flight plan, with a {earlier_t:,.0f} t ship {cl("ESTIMATE")}</caption>
 <thead><tr><th scope="col">Engine first</th><th scope="col">Thin dust</th><th scope="col">Expected dust</th><th scope="col">Worst case</th><th scope="col">Braking inbound</th></tr></thead>
 <tbody>{rrow("disc", "Behind the Stern Shield")}{rrow("armoured", "Engine Armour")}{rrow("bores", "The four exhaust bores (cannot be covered)")}</tbody></table></div>
 <ul class="dp-gaps">
-<li>{cl("ESTIMATE")} <b>Bow first, about {n(today["expected"])} grains get past the Bow Shield on one leg of today's ship</b> (from {g(today["low"])} in thin dust to
-  {n(today["high"])} in the worst case). The earlier flight plan drawn above gives {n(gap)}: a heavier ship on a slightly different path, the same dust. To stop them with distance alone, the front layer would have to fly {bs["reference"]["NOMINAL"]["standoff_m"]:.0f} m ahead; it flies 2 m ahead. This is the largest open gap,
-  and no layer on this page closes it.</li>
-<li>{cl("EXTRAPOLATION")} <b>The counts are not proven.</b> At test speeds our rule is usually too strict.
-  At cruise nobody knows: the same shield could let through from fewer than one to about 73,000 grains per leg in expected dust.</li>
+<li>{cl("ESTIMATE")} <b>Bow first, about {values.count(today["expected"])} grains get past the Bow Shield on one leg of today's ship</b> (from {values.count(today["low"])} in thin dust to
+  {values.count(today["high"])} in the worst case). The front layer flies {far["standoff_m"]:.0f} m ahead, so a burst has room to spread. If one of its panels is lost, the count rises to
+  {values.count(d["front"]["panel_lost"])} until drones replace it. In the worst dust the front is not enough.</li>
+<li>{cl("ESTIMATE")} <b>Engine first, the back of the Bow Shield</b> lets {values.count(back["rim_back_cover"]["expected"])} grains through on one leg, and the open telescope windows {values.count(back["turret_windows_open"]["expected"])} if they watch all the way.</li>
+<li>{cl("EXTRAPOLATION")} <b>The counts are not proven.</b> {values.shield_doubt()}</li>
 <li>{cl("ESTIMATE")} <b>The flip.</b> For 300 s the long side of the ship leads with no layer in front of it: {g(ex["reference"]["flip_side"])} grains per leg in that earlier plan, {g(ex["flip_per_hour"]["reference"])} per hour if the turn hangs.</li>
 <li>{cl("ESTIMATE")} <b>Where the ship brakes matters.</b> Braking inbound through the Kuiper belt multiplies every engine-first count; so the ship brakes beyond the thickest dust.</li>
-<li>{cl("OPEN")} <b>The rule.</b> The design aim is {d["rule"]:g} grains per mission for the whole ship. No layout of layers meets it yet: the bow in cruise and the four open
-  exhaust bores each exceed it alone.</li>
+<li>{cl("OPEN")} <b>The rule.</b> The design aim is {d["rule"]:g} grains per mission for the whole ship. The front is close to it on one leg, but several legs add up, and the four open
+  exhaust bores exceed it alone.</li>
 <li>{cl("THEORY")} <b>Fields and the plume count zero.</b> A grain carries so little charge for its weight that no field on the ship can turn it. Every number above holds with all fiction switched off.</li></ul>
 {extra}
 <p class="meta">Every count is an estimate on the dust-impacts rules, extrapolated 40 to 480 times above any test speed: a ranking, not a capability. No count here shows
 that the ship survives a mission.</p>'''
 
-    standing = (f'The production model now builds this system as a candidate: the closed Bow Shield with the EYE turrets, the Crown girder, the Stern Shield, '
-                f'Shield Skirt, Engine Armour, Strike Net and stern Lance, as in Explore Ship. The counts on this page are the DUST-5 counts on the same layout. '
-                f'Nothing is canon, no layer earns protection credit, and the {P["applied_t"][0]:.0f} to {P["applied_t"][1]:.0f} t the whole change adds is not in the ship\'s '
-                f'mass budget yet.' if P else 'The geometry is the DUST-5 variant, laid on the released ship with the accepted Bow Shield closure (#51), the EYE turrets '
-                f'and the #57 Crown girder. The production model has none of it yet.')
+    standing = ('The model builds this system: the front layers on their lances, the steep Bow Shield with the Rim Back Cover, the telescope turrets, the Stern Shield, '
+                'the Engine Armour, the Strike Net and the stern Lance, as in Explore Ship. The front is counted anew for today\'s shape; the stern keeps the counts of an earlier '
+                'study of the same layout. No part of this has been tested at this speed.')
     oq = ''.join(f'<li>{esc(q)}</li>' for q in d['owner_questions'])
     op = ''.join(f'<li>{esc(o)}</li>' for o in d['open'])
     fd = ''.join(f'<li><code>{esc(f["id"])}</code> {esc(f["title"])}</li>' for f in d['fiction_deltas'])
-    names = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in d['legacy_names'])
+    names = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in [('Rim Back Cover', 'takes the place of the Shield Skirt or Brow skirt (DUST-5), a separate ring that the ship no longer has'),
+                                                                                                              *((a, b) for a, b in d['legacy_names'] if a != 'Shield Skirt')])
     mb = d['model_base']
-    stopped = values.record('lab/studies/dust-impacts/results/dust.json')
     certainty = story_certainty.section(
         'The energy of a grain is simple and certain. What it does to a shield at this speed is worked out from much slower tests, so the counts could be wrong by hundreds of times.',
-        'Step from Coast to Braking in the picture above and read "Not covered". Which face leads is geometry and will not change. The number beside it is the part that could move. '
+        'Step from Coast to Braking in the picture above and read "Gets through". Which face leads is geometry and will not change. The number beside it is the part that could move. '
         'Then <a href="../dust/">hit one grain yourself</a> and compare the test speed with cruise.',
-        story_certainty.dust_rows(stopped['largest_stopped_cruise_range_kg'], min(stopped['largest_stopped_kg'].values())))
+        story_certainty.dust_rows())
     pins = ', '.join(f'{k} <code>{esc(str(v))}</code>' for k, v in mb.items())
     body = f'''<header><p class="eyebrow">Simulation · dust protection</p><h1>{SIM_NAME["protection"]}</h1>
-<p class="lead">At 0.016 c, the speed Wayfarer is designed for, a grain a fifth of a millimetre across carries the energy of a car at {g(car(180.0))} km/h. Wayfarer answers with passive walls, a net that feels every hit and strict rules
-for when anything may move. Step through a leg and see which face leads, what protects it, and what still gets through.</p>
+<p class="lead">At 0.016 c, the speed Wayfarer is designed for, a grain a fifth of a millimetre across carries the energy of a car at {g(car(180.0))} km/h. Wayfarer sees, acts early, breaks, guides and stops: telescopes, dust guns, front layers, lances and shield. Send something at the ship and watch what it does.</p>
 </header>
+{story_front_watch.section(out_dir)}
+<p>This happens inside <a href="../mission/">the whole 0.016 c leg</a>. Hit <a href="../dust/">one grain against the shield</a> yourself.</p>
+<h2 id="leg">Which side leads during a leg</h2>
 {stage}
 <section id="hazard"><h2>Why dust is the hazard</h2>{steps}
 <details><summary>Grain by grain at cruise</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Grain</th><th scope="col">Mass</th>
@@ -232,7 +301,7 @@ for when anything may move. Step through a leg and see which face leads, what pr
 <ul><li><b>A candidate on the real ship.</b> {standing}</li>
 <li><b>States, not a simulation.</b> Each state is a row of the DPA-4 mission replay with the DUST-4 state matrix; nothing here is simulated again. The flip is drawn
   mid-turn; time is not to scale.</li>
-<li><b>Environmental protection only.</b> Nothing on this page aims, fires or destroys. The Crown role appears only as a named, uncredited proposal.</li>
+<li><b>Environmental protection only.</b> The dust guns only fire forward at dust. They are fiction and count zero.</li>
 <li><b>Decisions still open.</b><ul>{oq}</ul></li>
 <li><b>Engineering still open.</b><ul>{op}</ul></li></ul>
 <details><summary>Proposed Fiction Deltas behind the dashed layers</summary><ul>{fd}</ul></details>
@@ -244,6 +313,6 @@ DUST-1 and the architecture of DUST-4 (<a href="{REPO}lab/studies/dust-protectio
     (out_dir / 'index.html').write_text(page(SIM_NAME['protection'], 'How Wayfarer protects itself from dust at 0.016 c: the hazard, the layered '
                                              'passive protection on the ship through every flight state, and what still gets through.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('protection', 'Which face of the ship meets the dust in each flight state, what protects it, and what gets through.',
-                                                    'Press Play, then switch a layer off during Braking.', ('What still gets through', '#left'))))
+                                             guide=('protection', 'What Wayfarer does when dust comes, from the first warning to the repaired panel.',
+                                                    'Start the warning, then choose a heavier piece and watch the decision change.', ('What still gets through', '#left'))))
     return True

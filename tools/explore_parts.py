@@ -1,6 +1,6 @@
 """Explore · First look parts (#161): what a visitor can tap on the ship, and what the sheet then says.
 
-A part is one of the twelve M5 functional subsystems (shots/m5_subsystems.toml), so the nodes it covers are exactly the ones the full
+A part is one of the M5 functional subsystems (shots/m5_subsystems.toml), so the nodes it covers are exactly the ones the full
 viewer's Subsystems style colours. `catalogue()` gives each part a plain name, one sentence, at most two values read from
 data/wayfarer_3d.toml with their canon status and source reference, an evidence mark derived from that status, and the ways on into
 Explore and Science. `node_runs()` maps the first-look GLB's node indices to parts. Values are never typed here: a value comes
@@ -18,9 +18,9 @@ EVIDENCE = {key: word for key, (_, word, *_) in marks.MARKS.items()}
 STATUS_EVIDENCE = {'DERIVED': 'model', 'CALCULATED': 'model', 'OPEN': 'open', 'HOLD': 'open'}
 
 PARTS = [
-    {'id': 'S01', 'eyebrow': 'Shielding', 'name': 'Bow Shield and EYE',
-     'line': 'The plate that meets dust and gas first, with the EYE telescopes in its rim and the Dust Lance ahead of it.',
-     'facts': [('Shield diameter', 'forward_shield.diameter', '{:.0f}'), ('Dust Lance length', 'forward_defense.dust_lance.length', '{:.0f}')],
+    {'id': 'S01', 'eyebrow': 'Shielding', 'name': 'Bow Shield',
+     'line': 'The last wall at the front. Its steep cone stops what the layers ahead of it leave of a dust grain.',
+     'facts': [('Shield diameter', 'forward_shield.diameter', '{:.0f}'), ('Slope of the cone', 'forward_shield.steep_cone.slope_deg', '{:.0f}', '°')],
      'actions': [('Run the dust test', 'engineering/dust/')]},
     {'id': 'S02', 'eyebrow': 'Structure', 'name': 'Spine and thrust structure',
      'line': 'The central spine carries the drive’s push from the thrust ring to every other part of the ship.',
@@ -60,12 +60,38 @@ PARTS = [
      'actions': [('Open the Fiji Drive', 'engineering/fiji-drive/')]},
     {'id': 'S11', 'eyebrow': 'Navigation', 'name': 'Communications and attitude',
      'line': 'Antennas, thrusters and momentum wheels that keep the ship pointed and in touch with home.',
-     'facts': [('EYE telescope aperture', 'eye.aperture', '{:.1f}')],
+     'facts': [],
      'actions': [('Go outside', 'exterior/')]},
     {'id': 'S12', 'eyebrow': 'Access', 'name': 'Corridors and service routes',
      'line': 'The routes people and drones use to reach every system for inspection and repair.',
      'facts': [],
      'actions': [('Go outside', 'exterior/')]},
+    {'id': 'S13', 'eyebrow': 'Shielding', 'name': 'Front layers',
+     'line': 'Two thin sheets far ahead of the shield. A dust grain bursts on them and spreads out before it lands. Fine sensor lines show where it hit.',
+     'facts': [('Far layer ahead of the shield', 'forward_shield.front_layers.extended_standoff_m.1', '{:.0f}'),
+               ('Near layer ahead of the shield', 'forward_shield.front_layers.extended_standoff_m.0', '{:.0f}')],
+     'actions': [('See a grain arrive', 'engineering/protection/')]},
+    {'id': 'S14', 'eyebrow': 'Shielding', 'name': 'Dust Lances',
+     'line': 'Seven telescoping poles that hold the front layers. Their magnetic field guides charged fragments aside; whole grains it cannot move.',
+     'facts': [('Outer lances round the centre one', 'forward_shield.lance_set.outer_count', '{:d}', 'lances')],
+     'actions': [('Look at it closely', 'engineering/protection/#part-lance'), ('How sure is this?', 'engineering/protection/#sure')]},
+    {'id': 'S15', 'eyebrow': 'Shielding', 'name': 'Dustbreak guns',
+     'line': 'Light guns behind flush doors in the shield. They come out only to turn a grain seen in time to vapour.',
+     'facts': [('Guns round the rim', 'forward_shield.prototype.crown_bay_count', '{:d}', 'guns'),
+               ('Light head', 'forward_shield.steep_cone.prototype.crown_emitter_diameter_m', '{:.0f}', 'm wide')],
+     'actions': [('Look at it closely', 'engineering/protection/#part-gun'), ('How sure is this?', 'engineering/protection/#sure')]},
+    {'id': 'S16', 'eyebrow': 'Sensing', 'name': 'EYE telescopes',
+     'line': 'Four telescopes on arms behind the rim that look far ahead for dust, rocks and ice.',
+     'facts': [('Mirror width', 'eye.aperture', '{:.1f}')],
+     'actions': [('Look at it closely', 'engineering/protection/#part-eye'), ('How sure is this?', 'engineering/protection/#sure')]},
+    {'id': 'S17', 'eyebrow': 'Shielding', 'name': 'Braking shields',
+     'line': 'To brake, the ship flies tail first. The Stern Shield, the engine armour and the cover on the back of the bow rim then meet the dust.',
+     'facts': [('Stern Shield radius', 'reconciled.stern_shield.bands_m.6', '{:.1f}', 'm')],
+     'actions': [('See a grain arrive', 'engineering/protection/')]},
+    {'id': 'S18', 'eyebrow': 'Sensing', 'name': 'Scouts',
+     'line': 'Six small probes parked in the rim. They fly far ahead of the ship, measure the dust there and report by laser.',
+     'facts': [],
+     'actions': [('Look at it closely', 'engineering/protection/#part-scout'), ('How sure is this?', 'engineering/protection/#sure')]},
 ]
 UNIT_TEXT = {'m2': 'm²', 'persons': 'people'}
 
@@ -73,7 +99,7 @@ UNIT_TEXT = {'m2': 'm²', 'persons': 'people'}
 def _node(spec, path):
     node = spec
     for key in path.split('.'):
-        node = node[key]
+        node = node[int(key)] if isinstance(node, list) else node[key]
     return node
 
 
@@ -82,7 +108,7 @@ def _owner(spec, path):
     keys = path.split('.')
     for n in range(len(keys), 0, -1):
         node = _node(spec, '.'.join(keys[:n]))
-        if isinstance(node, dict) and ('canon_status' in node or 'source_ref' in node):
+        if isinstance(node, dict) and ('canon_status' in node or 'source_ref' in node or 'status' in node):
             return node
     return {}
 
@@ -113,7 +139,7 @@ def fact(spec, label, path, fmt, unit_text=None, wos_items=()):
             value, unit = node.get('value') if known else None, node.get('unit')
         else:
             known, value, unit = True, node, owner.get('unit')
-        status = owner.get('canon_status', 'OPEN')
+        status = owner.get('canon_status', owner.get('status', 'OPEN'))
         source = owner.get('source_ref') or owner.get('evidence_ref')
         track = owner.get('track')
     if unit is None and path.endswith('_Wh'):

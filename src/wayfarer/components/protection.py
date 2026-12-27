@@ -1,8 +1,12 @@
-"""EC-1 reconciled protection (#79): Stern Shield, Shield Skirt, Engine Armour, Strike Net and the stern Lance, all CANDIDATE."""
+"""EC-1 reconciled protection (#79): Stern Shield, Rim Back Cover, Turret Guards, Engine Armour, Strike Net and the stern Lance, all CANDIDATE."""
 import math
 from mathutils import Matrix, Vector
 from common import cylinder_mesh, empty, line, material, mesh
+import eye_telescope
+from front_drawing import place, shared_mesh
+import front_lances
 import reconciled
+import scouts
 
 MASS_NOTE = 'CANDIDATE mass, not booked in the mission ledger (lab/variants/reconciled-wayfarer REPORT §11)'
 
@@ -136,9 +140,18 @@ def stern_protection(c, s):
     _bands(c, reconciled.stern_shield_segments(s), panel, cfg['stern_shield']['panel_thickness_m'], 'Stern Shield segments',
            'Fixed stern dust bumper on the hub, engine ports cut around each Vertex envelope; one object per ring band')
     _frame(c, reconciled.stern_frame(s), frame, 'Stern Shield frame')
-    _bands(c, reconciled.shield_skirt_segments(s), panel, cfg['shield_skirt']['panel_thickness_m'], 'Shield Skirt segments',
-           'Skirt aft of the Bow Shield rim, shadowing the rim aft face and the stowed EYE turrets engine first; one object per ring band')
-    _frame(c, reconciled.skirt_frame(s), frame, 'Shield Skirt frame')
+    cover = reconciled.rim_cover_segments(s); doors = {q['id']: reconciled.scout_door(s, q) for q in cover} if reconciled.eye_on_turrets(s) else {}
+    for q in cover:
+        if doors.get(q['id']):
+            _candidate(_band(c, f"RC_Scout_Door_{doors[q['id']]:02}", [q], panel, cfg['rim_cover']['panel_thickness_m']), 'Rim Back Cover segment', 'Hinged segment behind a parked scout')
+    _bands(c, [q for q in cover if not doors.get(q['id'])], panel, cfg['rim_cover']['panel_thickness_m'], 'Rim Back Cover segments',
+           'Closes the back of the Bow Shield rim against dust while braking tail first; one object per ring band')
+    _frame(c, reconciled.rim_cover_frame(s), frame, 'Rim Back Cover frame')
+    if reconciled.eye_on_turrets(s):
+        for guard in reconciled.turret_guards(s):
+            obj = _candidate(tube(c, guard['name'], guard['p0'], guard['p1'], guard['r'], armour, kind='protection_segment'), 'Turret Guard',
+                             'C/C sleeve round the parked turret arm, hinge and pylon; the closed lid shadows the head')
+            obj['plate_thickness_m'] = cfg['turret_guard']['plate_thickness_m']
     for item in reconciled.engine_armour(s):
         vs, fs = _merged(_annular_plates(item))
         obj = _candidate(mesh(c, f"EA_{item['engine']}_{item['kind']}", vs, fs, armour, kind='engine_armour'), f"Engine Armour {item['kind'].lower()}",
@@ -161,22 +174,62 @@ def stern_protection(c, s):
     _candidate(tube(c, 'Stern_Lance_Tip', tip['p0'], tip['p1'], tip['r'], lance_mat, kind='stern_lance'), 'stern Lance tip', 'Lance tip, stowed')
 
 
+def _head_matrix(t):
+    """Head frame of a parked telescope: local X along its line of sight, local Y outward to the hinge."""
+    a, b, _ = t['head']; sight = (Vector(b)-Vector(a)).normalized(); outward = Vector((0.0, *t['hinge'][1:])).normalized()
+    frame = Matrix((sight, outward, sight.cross(outward))).transposed().to_4x4()
+    return Matrix.Translation((Vector(a)+Vector(b))/2) @ frame
+
+
 def eye_turrets(c, s):
     if not reconciled.eye_on_turrets(s):
         return
-    housing = material('EyeHousing', (.20, .30, .34))
-    optical = material('Optical', (.10, .58, .64), .4)
-    structure = material('Structure', (.30, .40, .48))
-    lid = material('EyeLid', (.30, .32, .33))
-    labels = s['eye']['facet_map']['labels']
+    housing = material('EyeHousing', (.20, .30, .34)); optical = material('Optical', (.10, .58, .64), .4)
+    structure = material('Structure', (.30, .40, .48)); lid = material('EyeLid', (.30, .32, .33))
+    dark = material('EyeInner', (.02, .02, .025)); mirror = material('EyeMirror', (.80, .74, .56)); lines = material('EyeCooling', (.72, .45, .20))
+    labels = s['eye']['facet_map']['labels']; q = reconciled.config(s)['telescope']; z = eye_telescope.sizes(s)
+    barrel = shared_mesh('Eye_Barrel_Mesh', *eye_telescope.barrel_mesh(s), housing)
+    ring = shared_mesh('Eye_Aperture_Mesh', *front_lances.turned_profile([(z['half']-0.02, z['aperture']), (z['half']+0.006, z['aperture']), (z['half']+0.006, z['aperture']-0.04), (z['half']-0.02, z['aperture'])], 40), optical)
+    frame_mesh, glass_mesh = eye_telescope.laser_window_mesh(s); leaf = shared_mesh('Eye_Lid_Leaf_Mesh', *eye_telescope.leaf_mesh(s), lid, 25.0)
+    details = [(name, shared_mesh(f'Eye_{name}_Mesh', *geometry, mat, smooth), role) for name, geometry, mat, smooth, role in (
+        ('Tube', eye_telescope.inner_tube_mesh(s), dark, 20.0, 'Dark inner tube with rings that swallow stray light'),
+        ('Mirror', eye_telescope.mirror_mesh(s), mirror, 1.0, 'Deep main mirror of 60 hexagonal cells'),
+        ('Second_Mirror', eye_telescope.secondary_mesh(s), housing, 35.0, 'Second mirror on thin legs and the baffle cone'),
+        ('Cooling', eye_telescope.cooling_mesh(s), lines, 35.0, 'Cooling lines and heat fins of detector and laser'),
+        ('Bearing', eye_telescope.bearing_mesh(s), structure, 35.0, 'Pointing bearing between arm and barrel'),
+        ('Laser_Frame', frame_mesh, housing, 35.0, 'Hood of the laser window'), ('Laser_Window', glass_mesh, optical, 35.0, 'Laser window: ranging and heating'))]
+    hinge_x, hinge_r = eye_telescope.leaf_hinge(s); shares = eye_telescope.lid_leaf_count(s)
     for t in reconciled.turrets(s):
-        j = t['index']
+        j = t['index']; at = _head_matrix(t)
+        def put(name, data, role, kind='geometry', local=Matrix.Identity(4)):
+            obj = place(c, name, data, kind); obj.matrix_world = at @ local
+            return _candidate(obj, 'EYE telescope', role)
         _candidate(tube(c, f'EYE_Pylon_{j:02}', *t['pylon'], structure), 'EYE turret pylon', 'Pylon from the Bow Shield aft truss to the turret hinge')
-        _candidate(tube(c, f'EYE_Arm_{j:02}', *t['arm'], structure), 'EYE turret arm', 'Deploy arm; the head swings past the rim to look forward')
-        head = tube(c, f'EYE_Facet_{j:02}', *t['head'], housing, 32, kind='eye_facet')
+        hinge, centre, arm_r = t['arm']; end = tuple(Vector(centre)+Vector((0.0, *hinge[1:])).normalized()*z['radius'])
+        _candidate(tube(c, f'EYE_Arm_{j:02}', hinge, end, arm_r, structure), 'EYE turret arm', 'Deploy arm; the head swings past the rim to look forward')
+        u = Vector((0.0, *t['hinge'][1:])).normalized(); across = Vector((1.0, 0.0, 0.0)).cross(u); joint = Vector(t['hinge'])
+        _candidate(tube(c, f'EYE_Hinge_{j:02}', tuple(joint-across*q['hinge_half_width_m']), tuple(joint+across*q['hinge_half_width_m']), q['hinge_radius_m'], structure, 28), 'EYE turret hinge', 'Hinge drum with its two motors')
+        head = put(f'EYE_Facet_{j:02}', barrel, 'Telescope barrel', 'eye_facet')
         head['canon_status'] = 'LOCKED'; head['source_ref'] = 'eye_architecture'; head['component_id'] = f'WF.EYE.FACET.{j:02}'
         head['owner_facet'] = labels[j-1]; head['facet_map_source'] = 'eye_facet_map'; head['mount'] = 'TURRET (stowed behind the closed Bow Shield)'
-        head['geometry_status'] = 'PROTOTYPE'; head['configuration'] = reconciled.CANDIDATE
-        tube(c, f'EYE_Aperture_{j:02}', *t['window'], optical, 32)
-        _candidate(tube(c, f'EYE_Lid_{j:02}', *t['lid'], lid, 32), 'EYE turret lid', 'Lid closed over the window while stowed')
+        put(f'EYE_Aperture_{j:02}', ring, 'Rim of the 2.5 m opening')
+        for name, data, role in details:
+            put(f'EYE_{name}_{j:02}', data, role)
+        for k in range(shares):
+            local = Matrix.Rotation(2*math.pi*k/shares, 4, 'X') @ Matrix.Translation((hinge_x, hinge_r, 0.0))
+            put(f'EYE_Lid_{j:02}_{k+1}', leaf, 'Lid leaf, closed while the telescope is parked', local=local)
         empty(c, f'IF_EYE_FACET_{j:02}', t['window'][0])['owner_facet'] = labels[j-1]
+
+
+def scout_probes(c, s):
+    if not reconciled.eye_on_turrets(s):
+        return
+    body = material('ScoutBody', (.62, .60, .55)); film = material('ScoutFilm', (.70, .52, .20)); mirror = material('EyeMirror', (.80, .74, .56)); role = 'Scout probe: measures dust thousands of kilometres ahead; gives a warning, no protection credit'
+    (film_mesh, frame_mesh) = scouts.film_petal_mesh(s); bus = shared_mesh('Scout_Body_Mesh', *scouts.bus_mesh(s), body, 25.0); dish = shared_mesh('Scout_Dish_Mesh', *scouts.dish_mesh(s), mirror)
+    petal = shared_mesh('Scout_Film_Mesh', *scouts.whole_petal(film_mesh, frame_mesh), film, 25.0); hinge_x, hinge_r = scouts.petal_hinge(s)
+    for p in scouts.parked(s):
+        at = Matrix.Translation(p['p']) @ Matrix.Rotation(p['azimuth'], 4, 'X'); name = f"Scout_{p['index']:02}"
+        for part, data in (('Body', bus), ('Dish', dish)):
+            obj = place(c, f'{name}_{part}', data, 'scout_probe'); obj.matrix_world = at; _candidate(obj, 'Scout probe', role)
+        for k in range(scouts.FILM_PETALS):
+            obj = place(c, f'{name}_Petal_{k+1}', petal, 'scout_probe'); obj.matrix_world = at @ Matrix.Rotation(2*math.pi*k/scouts.FILM_PETALS, 4, 'X') @ Matrix.Translation((hinge_x, hinge_r, 0.0)); _candidate(obj, 'Scout probe', role)

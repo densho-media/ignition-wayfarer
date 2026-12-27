@@ -344,7 +344,7 @@ production check reports it. None is silently accepted, and none changes canon o
       collar fittings). CL-09 closed by the SH-09 and SH-10 K-braces (az 66 and 4, r 5.30, first-order; PSA re-verifies).
 
 - [ ] **EC-1 reconciled candidate in production (#105).** `[reconciled]` builds the #79 candidate (closed Bow Shield and turrets,
-      Crown girder, rerouted collar legs, Stern Shield, Shield Skirt, Engine Armour, Strike Net, stern Lance) as CANDIDATE with zero
+      Crown girder, rerouted collar legs, Stern Shield, Rim Back Cover, Engine Armour, Strike Net, stern Lance) as CANDIDATE with zero
       protection credit and no booked mass. **Open (owner):** U1-U9, T4, T6, K9, E1-E7; EC-H (#111) moved the LOW tabs over the farm
       as an outward canopy (no ledger change; the LOW capacity gain, the tab feed lines and the clevis joints are not booked or drawn); PMDS bindings for the new display materials; the Vertex evidence stays on the released strut frame
       until re-run; EC-2 (#106) synced the public pages and pictures; EC-3 (#107) filmed the production ship on the pinned DPA-4

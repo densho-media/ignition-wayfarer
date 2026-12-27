@@ -66,7 +66,7 @@ PACK = {
     'sim-fortress': ('capture/sim-fortress.png', None, CARD, 'Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view'),
     'sim-fusion': ('capture/sim-fusion.png', (170, 40, 1000, 507), CARD, 'Chrome: engineering/fusion/#engine, stage'),
     'sim-fiji': ('capture/sim-fiji.png', None, CARD, 'Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage'),
-    'sim-protection': ('capture/sim-protection.png', None, CARD, 'Chrome: engineering/protection/, Braking engine first, Stern close, the stage without the panels'),
+    'sim-protection': ('capture/sim-protection.png', None, CARD, 'Chrome: engineering/protection/, a grain of 1 mg bursting on the front layer, the 3D view without the words'),
     'sim-mission': ('capture/sim-mission.png', None, CARD, 'Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
     'sim-build': ('capture/sim-build.png', (0, 40, 443, 290), CARD, 'Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half'),
@@ -117,6 +117,7 @@ def record_identity(sources):
 
 
 def capture(site, chrome_bin, only=()):
+    import set_cards
     import web_check as wc
     site = Path(site).resolve()
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(wc.Site, directory=str(site)))
@@ -188,16 +189,19 @@ def capture(site, chrome_bin, only=()):
         shot('sim-mission', 'engineering/mission/', 1600, 900, '!!(window.__mission && window.__mission.ready)',
              "const M = window.__mission; M.seekSpan(M.data.scenarios[0].spans.findIndex(s => s.phase === 'BRAKING')); M.seek(M.state().disp + 6); "
              "document.querySelectorAll('.mr .hud, .mr-tag, .mr-key, .mr-cap').forEach(e => e.style.display = 'none')", '#stage', 2)
-        shot('sim-protection', 'engineering/protection/', 1600, 900, '!!(window.__protection && window.__protection.ready)',
-             "window.__protection.select('BRAKING'); window.__protection.frame('stern'); window.__protection.settle(); "
-             "document.querySelectorAll('.dp-side, .dp-key, .dp-cap, .dp-tag, .dp-banner').forEach(e => e.style.display = 'none'); dispatchEvent(new Event('resize'))", '#stage', 3)
+        shot('sim-protection', 'engineering/protection/', 1600, 900, '!!window.__watch', 'window.__watch.begin()', '#fw-stage', 4,
+             then='window.__watch.ready', finish="const w = window.__watch; w.choose('size', 'milligram'); w.choose('warning', '1000'); w.goTo(4, 0.5); w.settle();" + hide('.fw-hud, .fw-cap, .fw-aid'))
         shot('sim-build', 'engineering/build/#radiator_blades', 1600, 900, '!!window.buildSeq', 'window.buildSeq.start()', '#build-view', 8,
              then='!!window.buildSeq.ready', finish="window.buildSeq.select('radiator_blades')")
         shot('luna-yard', 'engineering/build/#visit-ship', 1600, 900, '!!window.buildSeq', hide('.step-label') + "document.getElementById('vload').click()", '#build-view', 8,
              then='!!(window.buildSeq.visit() && window.buildSeq.visit().live)', finish=hide('.step-label'))
         shot('sim-compare', 'engineering/compare/#P08', 1600, 900, '!!window.compare', 'window.compare.start()', '#stage', 8,
              then='!!window.compare.ready', finish="window.compare.select('P08')")
+        for part, state, _ in set_cards.device_states():
+            shot(f'device-{part}-{state}', f'engineering/protection/?{part}-{state}#part-{part}-{state}', 1600, 900, '!!(window.__watch && window.__watch.ready)',
+                 hide('.fw-aid') + "document.getElementById('fw-stage').style.cssText = 'width:1280px;height:720px;max-height:none'; window.__watch.settle();", '#fw-stage', 4)
         chrome.close()
+    set_cards.pack_devices(out)
     record_identity(captured)
     server.shutdown()
 

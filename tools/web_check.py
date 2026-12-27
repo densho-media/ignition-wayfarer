@@ -1987,7 +1987,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 else:
                     record_check('ignition: the 3D view starts', False)
             # Engineering · Dust: what hits at speed, on the phone: the page's impact rule reproduces the study's check points
-            # (lab/studies/dust-impacts, written into dust.json), a cruise-speed 1 mg grain breaches the skin, nothing overflows
+            # (lab/studies/dust-impacts, written into dust.json), a cruise-speed 1 mg grain scorches the skin behind today's front, nothing overflows
             if 'engineering/dust/index.html' in release.get('files', {}):
                 page.send('Page.navigate', {'url': url + 'engineering/dust/#autostart'})
                 if page.wait('!!(window.__dust && window.__dust.ready)', 120):
@@ -1999,8 +1999,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     page.frames(4)
                     st = page.js('({stats: window.__dust.stats, outcome: window.__dust.grain && window.__dust.grain.r.outcome, '
                                  'overflow: document.documentElement.scrollWidth > innerWidth})')
-                    record_check('dust: draws the split view with few calls, 1 mg at cruise breaches, no horizontal overflow',
-                                 bool(st['stats']) and 0 < st['stats']['calls'] <= 16 and st['outcome'] == 'breach' and not st['overflow'], **st)
+                    record_check('dust: draws the split view with few calls, 1 mg at cruise stops at the front with a scorched skin, no horizontal overflow',
+                                 bool(st['stats']) and 0 < st['stats']['calls'] <= 16 and st['outcome'] == 'scorched' and not st['overflow'], **st)
                     page.screenshot(out / 'phone_dust.png')
                 else:
                     record_check('dust: the 3D view starts', False)
@@ -2110,6 +2110,18 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                     record_check('dust protection: eight states, braking leads with the Stern Shield, zero fiction credit, bores match DUST-5, no overflow', ok, **(dp or {}))
                 else:
                     record_check('dust protection: the page starts', False)
+                front_watch = ("(async () => { const W = window.__watch; if (!W.ready) await W.begin(); const count = () => document.querySelector('#fw-count b').textContent; "
+                         "const flip = k => document.querySelector(`[data-switch=${k}]`).click(), answer = (size, warning) => { W.choose('size', size); W.choose('warning', warning); return W.state().answer; }; "
+                         "const answers = [answer('gram', 'none'), answer('gram', '30000'), answer('kilogram', '300000')], whole = count(); "
+                         "flip('guns'); flip('field'); const same = count() === whole; flip('guns'); flip('field'); flip('layers'); const bare = count() !== whole; flip('layers'); "
+                         "const parts = [...document.querySelectorAll('button[data-part]')].map(b => { W.part(b.dataset.part); return W.state().part === b.dataset.part && !document.getElementById('fw-part').hidden; }); W.part(null); "
+                         "const stages = [0, 1, 2, 3, 4, 5].every(k => { W.goTo(k, 0.5); return W.state().stage === k && W.words(k).length > 20; }); "
+                         "return {answers_differ: new Set(answers).size === 3, fiction_counts_zero: same, layers_count: bare, parts: parts.length >= 6 && parts.every(Boolean), stages, "
+                         "overflow: document.documentElement.scrollWidth > innerWidth}; })()")
+                watch = page.js(front_watch, 180) if page.wait('!!window.__watch', 30) else None
+                page.screenshot(out / 'phone_front_watch.png')
+                record_check('dust warning: the answer follows size and warning, fiction leaves the count alone, every part and stage shows, no overflow',
+                             bool(watch) and all(v for k, v in watch.items() if k != 'overflow') and not watch['overflow'], **(watch or {}))
             # First Ignition (candidate): the page's plant reproduces lab/studies/first-ignition-d/ship.py (the runaway to 0.016 c, the pair cut on day 4) at the ship's own thrust, the failed
             # shutdown fails, and a crew that diagnoses and pulls both trip lines stops the drive; no overflow on the phone
             if 'engineering/first-ignition/index.html' in release.get('files', {}):
