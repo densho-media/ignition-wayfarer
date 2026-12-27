@@ -318,3 +318,14 @@ title = "Each engine's trip limits use an absolute reference inside the engine; 
 evidence = "ESTIMATE"
 where = "data/technology_register.toml:FX-RQ-02"
 status = "PROPOSED (depends on the author's First Ignition decision)"
+
+[[row]]
+id = "FD-OF1"
+kind = "DELTA"
+title = "Outer frame: three beams of nanotube fibre in carbon share the push of the engines with the main beam, so the ship holds 46.1 MN continuously; self-adjusting sections raise the beams' share but are not needed for strength"
+evidence = "SPECULATIVE"
+maturity = "M4"
+source = "Owner note 88 (2026-12-27)"
+where = "data/technology_register.toml:FT-17, FT-18; data/architecture/outer_frame.json"
+check = "lab/studies/outer-frame/outer_frame.py (finite elements on the frozen production structure); src/wayfarer/outer_frame.py:check"
+status = "PROPOSED"

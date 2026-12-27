@@ -2316,10 +2316,12 @@ clearance_m = 0.4                   # last layer to the WARM sheet, along X
 casing_gap_m = 0.10                 # crawler and EVA gate through every layer at the casing, open only in the coast (blades dark)
 # WSI-1.0: flat stack (no V-groove lean). With L2 at 896 K forward of it the cold face runs near L2's temperature, so it needs no venting
 # lean, and a lean would overhang the 9.38 m L2 sheet (architecture radiators.bulkhead_note). Layer temperatures bounded, not solved (WSI-P13).
+# The rims step inward toward the bow (rim_inset_m), so the silver, grey and gold layers show as separate rings from afar; only the first
+# layer has to shade everything ahead of it (lab/studies/heat-shield-position).
 layers = [
   { offset_m = 0.5, slope_deg = 0.0, emissivity = 0.12, areal_kg_m2 = 0.60, material = "polished Mo / Nb-alloy foil gores on a rib grid (about 1200 K)" },
-  { offset_m = 0.8, slope_deg = 0.0, emissivity = 0.08, areal_kg_m2 = 0.35, material = "polished Ti or superalloy foil gores (about 800 K)" },
-  { offset_m = 1.1, slope_deg = 0.0, emissivity = 0.05, areal_kg_m2 = 0.35, material = "gold or silver film on Ti foil gores (about 500 K)" },
+  { offset_m = 0.8, rim_inset_m = 0.6, slope_deg = 0.0, emissivity = 0.08, areal_kg_m2 = 0.35, material = "polished Ti or superalloy foil gores (about 800 K)" },
+  { offset_m = 1.1, rim_inset_m = 1.2, slope_deg = 0.0, emissivity = 0.05, areal_kg_m2 = 0.35, material = "gold or silver film on Ti foil gores (about 500 K)" },
 ]
 # Construction (exterior production refinement 2026-11-01, PROTOTYPE, Claude under the owner's delegation; radiator_zones.construction):
 # a tension-membrane wheel, not a plate. Each layer: gores of polished foil (each split into replaceable panels at the anti-flutter
@@ -2336,7 +2338,7 @@ shingle_step_m = 0.03               # axial step between overlapping foils (the 
 gore_phase = [0.0, 0.5, 0.0]        # seam phase per layer in gores, from the blade plane (layer 2 staggered half a gore)
 tendon = { radius_m = 0.012, kg_m = 0.15, note = "seam batten: braided C/C or Mo cable with clip track, carries the gore edges" }
 hoop = { radius_m = 0.010, kg_m = 0.10, note = "anti-flutter catenary hoop, panel break" }
-rim = { radius_m = 0.06, kg_m = 2.5, segments = 36, joint_travel_m = 0.06, note = "segmented compression rim, sliding sleeve joint per segment" }
+rim = { radius_m = 0.11, kg_m = 2.5, segments = 36, joint_travel_m = 0.06, note = "segmented compression rim, sliding sleeve joint per segment" }
 hub = { radius_m = 0.05, kg_m = 3.0, brackets = 12, slide_m = 0.25, note = "hub ring on radial-slot sliding brackets to the casing" }
 truss = { count = 3, chord_kg_m = 2.0, web_kg_m = 1.2, bay_m = 2.5, clearance_m = 0.05, note = "C/C tapered truss in the layer 1-2 gap, one per blade plane" }
 hanger = { pitch_m = 4.0, kg = 1.5, note = "layer 3 hanger from the WARM aft root boom, sliding clevis" }
@@ -6625,7 +6627,7 @@ status = "CANDIDATE"
 track = "F"
 source = "lab/variants/reconciled-wayfarer (#79, 43a2523): #51 Bow Shield closure, #57 Crown and collar legs, #66 Dust Protection System, #74 collar stiffening, #78 forced items"
 eye_mount = "TURRET"           # released "WELL": the four EYE telescopes in Bow Shield wells. TURRET: closed Bow Shield, telescopes on deployable turrets (#51 B1/B4; U1, B2)
-crown_frame = "GIRDER"         # released "STRUTS": thrust struts and flank ties. GIRDER: A-frames and flank struts to a two-ring thrust girder (#57 H1/H3, #74 C; U1)
+crown_frame = "ENGINE_FRAME"   # ENGINE_FRAME: the outer frame's collars replace the girder's struts (reconciled.outer_frame). Released "STRUTS": thrust struts and flank ties. GIRDER: A-frames and flank struts to a two-ring thrust girder (#57 H1/H3, #74 C; U1)
 collar_legs = "REROUTED"       # released "RELEASED": collar:14 ring-side legs land at x 59.51/60.36. REROUTED: on the x 55.51 nodes with collar:15-21 stiffened (#57 H2, #74; U4)
 dust_protection = true         # released false. true: Stern Shield, Shield Skirt, Engine Armour (inner edge r 5.0 m), Strike Net, stern Lance (#66 W1-W3, W5; #78 A6-A8; U2)
 low_tabs = "CANOPY"            # released "RELEASED": the six LOW forward tabs over the ring bay. CANOPY: the same six panels and face area over the farm, facing outward (#111 EC-H, H-TAB)
@@ -6710,6 +6712,23 @@ ring_tube_r_m = 0.36
 post_tube_r_m = 0.30
 aframe_tube_r_m = 0.80
 flank_tube_r_m = 0.60
+
+[reconciled.outer_frame]
+enabled = true
+track = "F"
+status = "PROTOTYPE (Track F, screened by finite elements at 46.1 MN with the smart sections passive; joints, fatigue and dynamics OPEN)"
+source = "lab/studies/outer-frame"
+data = "data/architecture/outer_frame.json"   # sized members, exported by lab/studies/outer-frame/export.py
+technology = ["FT-17", "FT-18"]
+mass_owner = "architecture ledger, FORTRESS row (1,061.5 t reserved for the full-thrust structure)"
+shadow_margin_m = 4.0          # outermost tube inside the Bow Shield rim (r 45 m)
+bow_end_x_m = 171.4            # the beams end on the Bow Shield base
+ring_sweep_r_m = 31.5          # keep-out of the turning rings, hub to rim
+engine_front_r_m = 4.6         # largest part of an engine cartridge forward of its cradle
+inner_side_r_m = 38.0         # beam tubes nearer to the axis than this face the blade and carry the silver film
+sections_every_bays = 4        # one smart section is four bays, about 29 m
+shoes_x_m = [-138.0, 2.0]
+shoes_per_blade = 21
 
 [reconciled.collar]
 status = "CANDIDATE"

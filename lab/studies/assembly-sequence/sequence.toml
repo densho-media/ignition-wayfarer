@@ -247,7 +247,7 @@ view = "top"
 id = "radiator_zones"
 phase = "P4"
 title = "WARM and LOW sections and the thermal bulkhead"
-select = ["id:Arch_LOW_Tab_*", "kind:radiator_zone_*", "kind:radiator_bulkhead*"]
+select = ["id:Arch_LOW_Tab_*", "kind:radiator_zone_*", "kind:radiator_bulkhead*", "kind:heat_shield_rib"]
 fallback = ["sub:S09"]
 after = ["radiator_blades"]
 rests_on = "the blade roots and the bulkhead truss"
@@ -387,6 +387,19 @@ wsi_mass = ["cryocooler stations*"]
 open = ["DEV-06/07 interface requirements: lateral CG within 0.072 m and differential thrust within 5 % during propellant draw (worst 0.050 m, 1.9 %)"]
 view = "threequarter"
 
+[[step]]
+id = "outer_frame"
+phase = "P7"
+title = "Outer beams and engine frame"
+select = ["kind:outer_frame"]
+after = ["nozzles", "radiator_zones", "cryo"]
+rests_on = "the engine cradles at the stern and the deck, collar and shield base of the main beam"
+why = """Three long beams take most of the push of the engines past the radiators, the crew rings and the tanks. They close the working
+space along the ship, so they come after the blades, the rings and the tanks, and before the shield that covers their forward ends."""
+detail = ["Collars round the four engines and the ring between them", "Beam sections, joined end to end from the stern", "Webs to the tank deck", "Adjusters set, loaded and locked"]
+open = ["Joints, fatigue and creep of the beams are not designed (lab/studies/outer-frame)", "FT-17 and FT-18: the beam material and the adjusting sections are fictional advances"]
+view = "threequarter"
+
 # ---------------------------------------------------------------------------------------------------------------- P8 Protection systems
 [[step]]
 id = "shield"
@@ -394,7 +407,7 @@ phase = "P8"
 title = "Forward shield"
 select = ["kind:shield_*", "kind:truss_node", "kind:sector_frame", "kind:sector_keel", "kind:sector_tie", "kind:brow_panel_*", "kind:disruptor_*", "kind:bumper_*",
           "kind:rim_guard", "id:M8.BROW.*", "kind:damage_cell"]
-after = ["forward_structure", "tank_farm"]
+after = ["forward_structure", "tank_farm", "outer_frame"]
 rests_on = "the shield mount struts on the forward collar"
 why = """The 90 m conical shield closes the bow. It comes after the tank farm because it covers the vessels from forward, and it is
 built from the hub outward: spine column and hub plate, conical truss, then the replaceable Brow panels and the disruptor layer 2 m
@@ -571,6 +584,7 @@ ring_sectors = ["local", "pressure shells from yard stock; printed pressure stru
 crew_route = ["local", "trunk and refuge structure from yard stock"]
 tank_farm = ["local", "ISM-33 names tank shells as candidate yard parts, after machining and qualification"]
 cryo = ["import", "cryocoolers and cryogenic valves are precision modules"]
+outer_frame = ["import", "nanotube fibre in carbon is no lunar material; tubes and lacing are delivered, joined at the yard"]
 shield = ["local", "truss, keels, Brow panels and their fixtures are yard structure (ISM-33)"]
 eyes_crown = ["import", "sensors and optics are delivered finished (ISM-36)"]
 dust_protection = ["mixed", "yard-made frames and struts (ISM-33); C/C and C/SiC panels, armour and refractory tiles delivered; materials OPEN"]

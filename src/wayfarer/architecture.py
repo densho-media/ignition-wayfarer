@@ -271,6 +271,9 @@ def hardened_members(s):
     import reconciled
     if reconciled.collar_legs_rerouted(s):
         M, rep['EC-1'] = reconciled.reroute_collar(s, M)
+    import outer_frame
+    if outer_frame.enabled(s):
+        M, rep['OF-1'] = outer_frame.strengthen_ship(s, M)
     return M, rep
 
 

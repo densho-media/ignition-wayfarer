@@ -1113,6 +1113,35 @@ radiation_response = "Interface and fibre behaviour under neutrons OPEN."
 chemical_compatibility = "As W."
 magnetic = "As W."
 
+[material.MAT-CNT-C]
+name = "Carbon-nanotube fibre in a carbon matrix (outer beams)"
+level = "C"
+parent = "MAT-CC"
+family = "carbon-matrix composite"
+composition = "Aligned long carbon-nanotube fibre, densified pyrolytic carbon matrix"
+form = "Filament-wound tubes and lacing, silver film on the side facing the radiators"
+anisotropic = true
+inherits = []
+open = ["density", "specific_heat", "thermal_conductivity", "thermal_expansion", "yield_strength", "elastic_modulus", "fracture_toughness", "electrical_resistivity", "melting_point", "max_service_temperature", "emissivity"]
+improvement = "Stiffness and compressive strength of a carbon tube well above today's carbon-carbon, at the temperature beside the radiators."
+speculative_claims = ["long aligned nanotube fibre in tubes up to 0.9 m across (values in FT-17)"]
+conservation_check = "A stiffer and stronger solid only; it carries the same loads, stores no energy and changes no heat balance."
+mechanism = "Load is carried by covalent carbon bonds along aligned nanotubes; the carbon matrix keeps the fibres straight and stays solid in vacuum far above the beam's temperature."
+modified_properties = "The adopted design values live in data/technology_register.toml FT-17, not here."
+required_improvement = "350 GPa along the tube and 500 MPa allowed in compression at about 800 K, in tubes up to 0.9 m across and 170 m long."
+validation_required = ["long-length nanotube fibre", "compression and creep at 800 to 1,200 K", "tube and joint tests", "ageing of the silver film"]
+manufacturing = "Does not exist at this size."
+tradeoffs = ["joint efficiency", "directional strength", "repair"]
+applicability = "APP-STR-OUTER-FRAME; today's carbon-carbon does not carry full thrust at an acceptable mass (lab/studies/outer-frame)."
+evidence_refs = ["caib2003"]
+
+[material.MAT-CNT-C.behaviour]
+creep = "OPEN."
+fatigue = "OPEN; damage-tolerant like carbon-carbon if the matrix cracks finely."
+radiation_response = "As carbon-carbon."
+chemical_compatibility = "As carbon-carbon."
+magnetic = "As carbon-carbon."
+
 [material.MAT-REBCO-APC01]
 name = "REBCO with artificial pinning centres (nanoengineered flux pinning)"
 level = "B"

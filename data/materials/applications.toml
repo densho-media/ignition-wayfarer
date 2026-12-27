@@ -655,6 +655,55 @@ asset = "THERMAL"
 material = "BulkheadBatten"
 layer = "truss"
 
+# --- 5b. Outer frame (Track F, lab/studies/outer-frame) ---------------------------------------------------------------------------------
+[application.APP-STR-OUTER-FRAME]
+title = "Outer frame: three beams, engine frame and heat shield ribs"
+component_ids = ["Outer_Beam_*", "Engine_Frame", "Heat_Shield_Ribs"]
+chain = "structure: thrust path"
+purposes = ["P14"]
+open_refs = []
+engineering_status = "PROTOTYPE"
+note = "Track F material FT-17; silver film on the side facing the 1,800 K blades, dark carbon toward space."
+requirements = { beam_temperature = "CALCULATED lab/studies/outer-frame/results/heat.json" }
+
+[[application.APP-STR-OUTER-FRAME.layers]]
+role = "tube"
+purposes = ["P14"]
+material = "MAT-CNT-C"
+alternatives = ["MAT-CC", "MAT-SICSIC"]
+appearance = "APP-CC"
+selection = "CANDIDATE"
+geometry = "DRAWN"
+
+[[application.APP-STR-OUTER-FRAME.layers]]
+role = "hot_side_film"
+purposes = ["P14"]
+material = "MAT-CNT-C"
+alternatives = ["MAT-CC", "MAT-SICSIC"]
+appearance = "APP-CC"
+selection = "CANDIDATE"
+geometry = "DRAWN"
+
+[[application.APP-STR-OUTER-FRAME.bindings]]
+asset = "STRUCTURE"
+material = "Outer_Beam"
+layer = "tube"
+
+[[application.APP-STR-OUTER-FRAME.bindings]]
+asset = "STRUCTURE"
+material = "Engine_Frame"
+layer = "tube"
+
+[[application.APP-STR-OUTER-FRAME.bindings]]
+asset = "STRUCTURE"
+material = "Heat_Shield_Rib"
+layer = "hot_side_film"
+
+[[application.APP-STR-OUTER-FRAME.bindings]]
+asset = "STRUCTURE"
+material = "Outer_Beam_Film"
+layer = "hot_side_film"
+
 # --- 6. Recorded but not yet bound: requirements unknown, no display material is assigned ------------------------------------------------
 [application.APP-THM-HOT-LOOP]
 title = "Hot loop coolant trunks (waste-heat transport to the 1800 K blades)"

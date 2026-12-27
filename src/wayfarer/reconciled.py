@@ -20,6 +20,10 @@ def crown_girder(s):
     return config(s).get('crown_frame') == 'GIRDER'
 
 
+def engine_collars(s):
+    return config(s).get('crown_frame') == 'ENGINE_FRAME'
+
+
 def collar_legs_rerouted(s):
     return config(s).get('collar_legs') == 'REROUTED'
 
@@ -323,10 +327,12 @@ def crown_frame(s):
     import vertex_cluster as vc
     import vertex_engine as ve
     released = vc.frame(s)
-    if not crown_girder(s):
+    if not (crown_girder(s) or engine_collars(s)):
         return released
     replaced = re.compile(r'^CL_N\d+_(Thrust_Strut_\d+|Flank_Tie_[AB])$')
     kept = [p for p in released if not replaced.match(p['name'])]
+    if engine_collars(s):
+        return kept
     girder = [ve.part(m['name'], 'STRUCTURE', 'tube', 'structure', note=f"Crown thrust girder ({m['role']}): {CANDIDATE}",
                       points=[m['p0'], m['p1']], radius=m['r']) for m in crown_girder_members(s)]
     return kept+girder

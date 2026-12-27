@@ -1,6 +1,6 @@
 """Explore · First look parts (#161): what a visitor can tap on the ship, and what the sheet then says.
 
-A part is one of the twelve M5 functional subsystems (shots/m5_subsystems.toml), so the nodes it covers are exactly the ones the full
+A part is one of the fourteen M5 functional subsystems (shots/m5_subsystems.toml), so the nodes it covers are exactly the ones the full
 viewer's Subsystems style colours. `catalogue()` gives each part a plain name, one sentence, at most two values read from
 data/wayfarer_3d.toml with their canon status and source reference, an evidence mark derived from that status, and the ways on into
 Explore and Science. `node_runs()` maps the first-look GLB's node indices to parts. Values are never typed here: a value comes
@@ -66,6 +66,14 @@ PARTS = [
      'line': 'The routes people and drones use to reach every system for inspection and repair.',
      'facts': [],
      'actions': [('Go outside', 'exterior/')]},
+    {'id': 'S13', 'eyebrow': 'Heat', 'name': 'Heat shield',
+     'line': 'Three thin foils of silver and gold keep the glow of the radiators away from the crew, the tanks and the cooler radiators.',
+     'facts': [('Radius of the first foil', 'radiators.outer_radius', '{:.0f}')],
+     'actions': [('Why it stands here', 'engineering/#studies')]},
+    {'id': 'S14', 'eyebrow': 'Structure', 'name': 'Outer beams',
+     'line': 'Three beams carry the push of the engines along the outer edge of the radiators, past the crew rings and the tanks, to the Bow Shield.',
+     'facts': [],
+     'actions': [('How they are sized', 'engineering/#studies')]},
 ]
 UNIT_TEXT = {'m2': 'm²', 'persons': 'people'}
 

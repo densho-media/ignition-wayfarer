@@ -1,4 +1,4 @@
-# M5 functional cutaway: the ship's twelve functional subsystems, as presentation data over the saved assets.
+# M5 functional cutaway: the ship's fourteen functional subsystems, as presentation data over the saved assets.
 # An explanatory overlay colour per subsystem (never a ship material; since WEB-005 the sRGB encoding of the matching
 # src/wayfarer/functional_colors.py function, so the holograms, the Blender review colours and the website agree), the selectors that assign each shot item to it, its
 # source references and its maturity. Classification: the first subsystem (file order) whose `select` matches wins; an item no `select`
@@ -129,3 +129,23 @@ fallback = ["group:Assembly_CREW_TRANSFER*", "group:Assembly_SERVICE*", "group:A
 sources = "HUM-001 route, SERV-002, DRONE-001 L2, BODY-001 spine tunnel; EVA exterior rails NOT released (44 RUN-011)"
 maturity = "PROTOTYPE route (built, inspected); service tunnel and lanes STUDY; aft service ROBOTIC ONLY, WORKING (15!A213, 98!A117); FLIGHT_EVA HOLD"
 label = { text = "S12 CREW TRUNK / DOCKS / SERVICE TUNNEL", select = ["kind:crew_trunk"], offset = [-40.0, 0.0, 14.0], size = 2.4 }
+
+[[subsystem]]
+id = "S13"
+name = "Heat shield between the radiators and the crew"
+color = [0.902, 0.749, 0.420]
+select = ["kind:radiator_bulkhead*", "kind:heat_shield_rib"]
+fallback = []
+sources = "radiator_zones.py bulkhead layers, lab/studies/heat-shield-position"
+maturity = "PROTOTYPE; layer temperatures from the graded thermal blade study"
+label = { text = "S13 HEAT SHIELD", select = ["kind:heat_shield_rib"], offset = [0.0, 0.0, 44.0], size = 2.4 }
+
+[[subsystem]]
+id = "S14"
+name = "Outer beams and engine frame"
+color = [0.612, 0.671, 0.745]
+select = ["kind:outer_frame"]
+fallback = []
+sources = "outer_frame.py, data/architecture/outer_frame.json, lab/studies/outer-frame"
+maturity = "PROTOTYPE, Track F; screened by finite elements at 46.1 MN, joints and fatigue OPEN"
+label = { text = "S14 OUTER BEAMS", select = ["kind:outer_frame"], offset = [-60.0, 0.0, 46.0], size = 2.4 }

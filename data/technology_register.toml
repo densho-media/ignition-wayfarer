@@ -14,7 +14,7 @@
 # values with these ids. Physical conservation holds in every entry.
 
 [register]
-version = "1.7"
+version = "1.8"
 created = "2026-11-28"
 basis = "FDA release closeout (Goal Driver issue #21, 2026-12-07: Phase VI revisions of FT-P3-02, FT-P3-03 and FT-15 and new FT-P6-D, all PROPOSED; values data/architecture/fiji_crown.json); Project FORTRESS closeout 2026-12-05 17:12Z (Concept D integration, Goal Driver issue #5: FDA Phase V reconciliation FT-P3-02..06 and FORTRESS interface requirements FX-RQ-01/02, all PROPOSED); owner FDA Phase II brief 2026-12-05 08:21Z (D3: FT-12..15 approved as working Track F assumptions); owner ISSA Phase VI brief 2026-11-28 (DR5-01..08); ISSA closeout 2026-11-28 10:51Z (DR-C-01..05); PMDS levels; existing canon fictional technologies (Fiji/Lattice drive)"
 civilization = """IGNITION's spacefaring civilization is a mature high-temperature and plasma civilization: it builds hermetic ceramic-matrix and \
@@ -407,6 +407,36 @@ adopted = { stored_TJ_per_engine = 0.67, charge_h = 2.0, drawn_ring_rise_K = [30
 dependents = ["FT-P3-04 (0.67 TJ stored per engine)", "FX-RQ-01", "FX-RQ-02", "hub charging banks", "First Ignition operations specification"]
 consequence = "Without recovery, a full dump of one engine's field cannot be absorbed locally; segment-level quench protection and the hub bank become single points the operation depends on."
 source = "data/architecture/fiji_crown.json configurations.*.operations dump, technology_requirements TR-9 (phase6/fda6.py)"
+
+[[technology]]
+id = "FT-17"
+name = "Carbon-nanotube fibre in a carbon matrix for hot primary structure"
+status = "PROPOSED"
+level = "C"
+decision = "Outer frame OF-1 (2026-12-27): the owner asked for three outer beams that carry most of the push at full engine power and left the material to the project; the note names CNT fibre as the fictional option"
+principle = "A laced compression beam needs stiffness per mass (E / rho) against buckling and compressive strength against crushing; covalent carbon keeps both in vacuum far above 1,000 K."
+precedent = "Carbon-carbon structure at 1,900 K in vacuum (Shuttle RCC, aircraft brakes, C/C radiator studies); laboratory CNT fibre at 100 to 350 GPa and 1 to 10 GPa short-gauge tension; M55J-class pitch fibres at 540 GPa."
+limitation = "Today's carbon-carbon (about 200 GPa and 200 MPa used here) fails the full-thrust case above 3,000 t; silicon carbide composite passes only with about 1,000 t of outer frame. Long CNT fibre, its compressive strength in a carbon matrix, large tubes and their joints do not exist."
+advance = "Filament-wound tubes with 350 GPa along the tube, 500 MPa allowed in compression and 1,000 MPa in tension at up to 1,600 K, 1,650 kg/m3, joints at the tube's strength."
+adopted = { E_GPa = 350.0, G_GPa = 20.0, Fc_MPa = 500.0, Ft_MPa = 1000.0, rho_kg_m3 = 1650.0, T_max_K = 1600.0 }
+dependents = ["outer beams, engine frame and heat shield ribs (reconciled.outer_frame)", "full thrust 46.1 MN on the reserved structure mass"]
+consequence = "With today's materials the ship keeps the released thrust limit of 24.1 MN, or carries about 600 t more structure in silicon carbide composite."
+source = "lab/studies/outer-frame"
+
+[[technology]]
+id = "FT-18"
+name = "Self-adjusting beam sections"
+status = "PROPOSED"
+level = "B"
+decision = "Outer frame OF-1 (2026-12-27): owner note 88, smart sections with adjuster, lock and sensor"
+principle = "In a structure with parallel load paths the share of each path follows from stiffness and from its unloaded length; lengthening one path by a locked amount moves force onto it, with no power needed afterwards."
+precedent = "Preloaded struts, shimmed joints, active telescope struts with micrometre strokes; load cells and fibre strain sensors in primary structure."
+limitation = "Locked adjusters for meganewton loads at about 800 K, and their sensors, are undeveloped."
+advance = "Leg adjusters of a few centimetres stroke that carry their full load on a mechanical lock, and sections that report load, temperature and damage."
+adopted = { passive_when_off = true, sized_without_power = true }
+dependents = ["share of the push in the outer beams", "damage detection in the outer beams"]
+consequence = "None for strength: the frame is sized with the adjusters neutral as well as locked. Without them the beams carry a smaller share of the push."
+source = "lab/studies/outer-frame"
 
 # --- Project FORTRESS interface requirements on Concept D (closeout 2026-12-05). Contemporary engineering, no fictional advance: they
 # are requirements the Track F drive must meet, recorded here because the Concept D entries depend on them.
