@@ -52,6 +52,15 @@ const cutToggle = document.getElementById('cut-toggle');
 const runningChip = document.getElementById('running');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const backToShip = document.getElementById('back-to-ship');
+const toolsToggle = document.getElementById('tools-toggle');
+function showTools(open) {
+  document.getElementById('tools-look').classList.toggle('closed', !open);
+  document.getElementById('tools-views').hidden = !open;
+  toolsToggle.setAttribute('aria-expanded', String(open));
+}
+toolsToggle.addEventListener('click', () => showTools(toolsToggle.getAttribute('aria-expanded') !== 'true'));
+const asksForTools = location.hash.slice(1).split('&').some(part => part && !/^(view|cam)=/.test(part));
+if (asksForTools) showTools(true);
 const captionHolder = document.getElementById('captions');
 const phoneLayout = matchMedia('(max-width: 640px)');
 

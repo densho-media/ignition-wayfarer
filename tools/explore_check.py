@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explore · First look (#133), checked on its own in headless Chrome against a built site, served as GitHub Pages serves it: under
+"""Ship, the light 3D page (#133), checked on its own in headless Chrome against a built site, served as GitHub Pages serves it: under
 /ignition-wayfarer/, gzip -6 and `Cache-Control: max-age=600`. On demand, not part of CI's browser check.
 
     python3 tools/explore_check.py <site dir> --out <dir> [--chrome <binary>] [--profiles phone landscape desktop]
@@ -9,9 +9,10 @@ its own triangle range), within the 5 MB wire budget,
 without any Godot, EVA or Draco file; one finger (or the mouse) turns, two fingers (or the wheel) zoom, the keys turn, zoom and reset;
 a still view draws nothing; the ship keeps at least 85 % of the workspace clear at rest (#161); a tap on a part highlights and frames it and
 opens its sheet with sourced values, Back closes the sheet and returns the focus, Home resets the view, and the Parts list reaches every
-part by keyboard with Escape returning the focus. Then the three ways on (Walk inside, Go outside, Full 3D viewer with the pose carried), the Explore tab from
-another page, and the fallback without WebGL. Last the Overview's entry (#149): Explore the ship opens First look by tap and by Enter,
-nothing loads before the choice, Back and Forward work, and Ship 3D and the direct viewer/ link still open the full viewer. Writes check.json and a screenshot per profile.
+part by keyboard with Escape returning the focus. Then the ways on (Experience, and Tools to the full
+viewer with the pose carried), the Ship destination from another page, and the fallback without WebGL. Last the home page's entry (#149):
+Ship opens it by tap and by Enter, nothing loads before the choice, Back and Forward work, and the direct viewer/ link still opens the
+full viewer. Writes check.json and a screenshot per profile.
 """
 import argparse
 import functools
@@ -41,8 +42,7 @@ READY_SECONDS = 240
 REPEAT_WIRE_LIMIT_BYTES = 50_000
 STILL_SECONDS = 4
 CLEAR_AT_REST_MIN = 0.85
-OVERLAYS = "['model', 'parts-open', 'reset-view', 'go-full', 'hint', 'status'].map(id => document.getElementById(id)).concat([document.querySelector('.explore-go')])"
-SECTION_TAB = ".wos-sub a[href*='{}']"
+OVERLAYS = "['model', 'parts-open', 'tools-open', 'tools', 'hint', 'status'].map(id => document.getElementById(id))"
 CAMERA = 'window.wayfarerExplore.camera()'
 NO_WEBGL = ("const getContext = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = "
             "function (kind, ...options) { return /webgl/.test(kind) ? null : getContext.call(this, kind, ...options); };")
@@ -213,9 +213,8 @@ def run_profile(name, profile, url, site, chrome, traffic, out, record):
     draws = page.js('window.wayfarerExplore.draws')
     page.js(f'new Promise(r => setTimeout(r, {STILL_SECONDS * 1000}))', timeout=120)
     record(f'{name}: a still view draws nothing', page.js('window.wayfarerExplore.draws') == draws, draws=[draws, page.js('window.wayfarerExplore.draws')])
-    record(f'{name}: the ways on are in view', page.js("['interior/', 'exterior/', 'viewer/'].every(way => [...document.querySelectorAll("
-                                                       "`.explore-go a[href*='${way}'], .wos-sub a[href*='${way}']`)].filter(a => { const r = a.getBoundingClientRect(); "
-                                                       "return r.width > 0 && r.bottom <= innerHeight && r.right <= innerWidth; }).length === 1)"))
+    record(f'{name}: the menu and the two buttons are in view', page.js("[...document.querySelectorAll('.wos-nav a, #parts-open, #tools-open')].filter(e => { "
+           "const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom <= innerHeight && r.right <= innerWidth; }).length === 5"))
     record(f'{name}: no horizontal overflow', not page.js('document.documentElement.scrollWidth > innerWidth'))
     page.screenshot(out / f'{name}.png')
     check_parts(page, name, profile, before, record, out)
@@ -236,7 +235,7 @@ def press_enter(page):
 
 
 def clear_share(page):
-    """The share of the workspace (the stage) that no overlay covers: the view tools, the ways on, the model chip, the hint and status."""
+    """The share of the workspace (the stage) that no overlay covers: the view buttons, the model chip, the hint and status."""
     return page.js(f"(() => {{ const s = document.getElementById('stage').getBoundingClientRect(); const covered = {OVERLAYS}"
                    ".filter(e => e && !e.hidden && e.offsetParent).map(e => e.getBoundingClientRect()).reduce((a, r) => a + r.width * r.height, 0); "
                    "return 1 - covered / (s.width * s.height); })()")
@@ -301,28 +300,27 @@ def check_parts(page, name, profile, start, record, out):
 
 def check_ways_on(page, traffic, url, record):
     camera = page.js(CAMERA)
-    for path, ready in (('interior/', "!!document.getElementById('start')"), ('exterior/', "!!document.getElementById('start')")):
-        page.send('Page.navigate', {'url': url + 'explore/'})
-        page.wait('!!(window.wayfarerExplore && window.wayfarerExplore.ready)', READY_SECONDS)
-        mark = traffic.mark()
-        page.click(*page.centre_of(SECTION_TAB.format(path)))
-        arrived = page.wait(f"location.pathname === '{BASE}{path}' && document.readyState === 'complete' && {ready}", 60)
-        heavy = [u for u, _, _, _ in traffic.since(mark)[0] if any(h in u for h in ('.pck', '.wasm', 'engine-', 'walk-'))]
-        record(f'ways on: the {path} tab opens under the project subpath with no engine or pack before Start', arrived and not heavy, heavy=heavy[:3])
+    mark = traffic.mark()
+    page.click(*page.centre_of(".wos-nav a[href*='experience/']"))
+    arrived = page.wait(f"location.pathname === '{BASE}experience/' && document.readyState === 'complete' && !!document.getElementById('go-interior')", 60)
+    heavy = [u for u, _, _, _ in traffic.since(mark)[0] if any(h in u for h in ('.pck', '.wasm', 'engine-', 'walk-'))]
+    record('ways on: Experience opens under the project subpath with no engine or pack before Start', arrived and not heavy, heavy=heavy[:3])
     page.send('Page.navigate', {'url': url + 'explore/'})
     page.wait('!!(window.wayfarerExplore && window.wayfarerExplore.ready)', READY_SECONDS)
     page.drag(canvas_centre(page), (canvas_centre(page)[0] + 120, canvas_centre(page)[1]))
     carried = settle(page)
-    page.click(*page.centre_of(SECTION_TAB.format('viewer/')))
+    page.click(*page.centre_of('#tools-open'))
+    page.click(*page.centre_of('#go-full'))
     opened = page.wait(f"location.pathname === '{BASE}viewer/' && !!(window.wayfarer && window.wayfarer.model)", READY_SECONDS)
     hash_pose = page.js("(/cam=([-\\d.,e]+)/.exec(location.hash) || [])[1] || ''")
     pose = [float(v) for v in hash_pose.split(',')] if hash_pose else []
-    record('ways on: the Ship 3D tab opens Explore Ship at the same pose', opened and len(pose) == 6 and math.dist(pose[:3], carried[:3]) < 0.5,
+    tools_open = page.js("document.getElementById('tools-toggle').getAttribute('aria-expanded') === 'true'")
+    record('ways on: Tools leads to Ship 3D at the same pose, its tools open', opened and tools_open and len(pose) == 6 and math.dist(pose[:3], carried[:3]) < 0.5,
            pose=pose, first_look=[round(v, 2) for v in carried], camera_before_turn=camera)
     page.send('Page.navigate', {'url': url + 'explore/#part=S01'})
     page.wait("!!(window.wayfarerExplore && window.wayfarerExplore.ready && window.wayfarerExplore.selected === 'S01')", READY_SECONDS)
     framed = settle(page)
-    page.js("[...document.querySelectorAll('#part-actions a')].find(a => a.textContent === 'Show in Ship 3D').dispatchEvent(new PointerEvent('pointerdown'))")
+    page.js("[...document.querySelectorAll('#part-actions a')].find(a => a.textContent === 'Show with the tools').dispatchEvent(new PointerEvent('pointerdown'))")
     page.click(*page.centre_of('#part-actions a:last-child'))
     focused = page.wait(f"location.pathname === '{BASE}viewer/' && !!(window.wayfarer && window.wayfarer.model) && /focus=s:S01/.test(location.hash)", READY_SECONDS)
     hash_pose = page.js("(/cam=([-\\d.,e]+)/.exec(location.hash) || [])[1] || ''")
@@ -331,8 +329,8 @@ def check_ways_on(page, traffic, url, record):
            and math.dist(pose[:3], framed[:3]) < 0.5, hash=page.js('location.hash'))
     page.send('Page.navigate', {'url': url + 'status/'})
     page.wait("document.readyState === 'complete'", 30)
-    explore_tab = page.js("[...document.querySelectorAll('.wos-bar a')].filter(a => a.textContent.trim() === 'Explore').map(a => a.href)")
-    record('shell: the Explore module opens the first look', bool(explore_tab) and all(h.endswith(f'{BASE}explore/') for h in explore_tab),
+    explore_tab = page.js("[...document.querySelectorAll('.wos-bar a')].filter(a => a.textContent.trim() === 'Ship').map(a => a.href)")
+    record('shell: Ship opens the light 3D page', bool(explore_tab) and all(h.endswith(f'{BASE}explore/') for h in explore_tab),
            hrefs=explore_tab)
 
 
@@ -343,10 +341,10 @@ def check_without_webgl(chrome, traffic, url, record, out):
     page.send('Page.navigate', {'url': url + 'explore/'})
     page.wait('!!(window.wayfarerExplore && window.wayfarerExplore.error)', 60)
     state = page.js("({ status: document.getElementById('status').textContent, still: getComputedStyle(document.querySelector('.explore-still')).visibility, "
-                    "img: document.querySelector('.explore-still img').complete, links: ['go-walk', 'go-outside', 'go-full']"
+                    "img: document.querySelector('.explore-still img').complete, links: ['go-full']"
                     ".map(id => document.getElementById(id).getAttribute('href')) })")
     record('fallback: without WebGL the picture, a plain message and every link stay', state['still'] == 'visible'
-           and 'cannot show 3D' in state['status'] and state['links'] == ['../interior/', '../exterior/', '../viewer/'], **state)
+           and 'cannot show 3D' in state['status'] and state['links'] == ['../viewer/'], **state)
     page.screenshot(out / 'phone_no_webgl.png')
 
 
@@ -357,7 +355,7 @@ def check_overview_entry(chrome, traffic, url, record, out):
     page.send('Page.navigate', {'url': url})
     page.wait("document.readyState === 'complete' && !!document.getElementById('go-explore')", 60)
     early = [u for u, _, _, _ in traffic.since(mark)[0] if '/explore/' in u or any(h in u for h in GODOT_OR_EVA)]
-    record('overview: nothing of First look or an engine loads before the choice', not early, early=early[:3])
+    record('home: nothing of the 3D ship or an engine loads before the choice', not early, early=early[:3])
     page.screenshot(out / 'phone_overview.png')
     x, y = page.centre_of('#go-explore')
     mark = traffic.mark()
@@ -366,15 +364,13 @@ def check_overview_entry(chrome, traffic, url, record, out):
     first_look = f"location.href.startsWith('{url}explore/') && !!(window.wayfarerExplore && window.wayfarerExplore.ready)"
     tapped = page.wait(first_look, READY_SECONDS)
     heavy = [u for u, _, _, _ in traffic.since(mark)[0] if any(h in u for h in GODOT_OR_EVA)]
-    record('overview: a tap on Explore the ship opens First look, with no engine or Explore Ship file', tapped and not heavy,
+    record('home: a tap on Ship opens it in 3D, with no engine or Explore Ship file', tapped and not heavy,
            path=page.js('location.pathname'), heavy=heavy[:3])
     page.js('history.back()')
     back = page.wait(f"location.href === '{url}' && !!document.getElementById('go-explore')", 60)
     page.js('history.forward()')
     forward = page.wait(first_look, READY_SECONDS)
-    record('overview: Back returns to the Overview and Forward to First look', back and forward, path=page.js('location.pathname'))
-    ship_3d = page.js("[...document.querySelectorAll('.wos-sub a')].filter(a => a.textContent.trim() === 'Ship 3D').map(a => a.getAttribute('href'))")
-    record('overview: the Ship 3D tab still opens the full viewer', bool(ship_3d) and all(h.endswith('viewer/') for h in ship_3d), hrefs=ship_3d)
+    record('home: Back returns home and Forward to the ship', back and forward, path=page.js('location.pathname'))
 
     emulate(page, PROFILES['desktop'])
     page.send('Page.navigate', {'url': url})
@@ -384,10 +380,10 @@ def check_overview_entry(chrome, traffic, url, record, out):
     for kind in ('keyDown', 'keyUp'):
         page.send('Input.dispatchKeyEvent', {'type': kind, 'key': 'Enter', 'code': 'Enter', 'windowsVirtualKeyCode': 13, 'text': '\r'})
     entered = page.wait(first_look, READY_SECONDS)
-    record('overview: Enter on the focused Explore the ship opens First look', focused == 'go-explore' and entered, focused=focused)
+    record('home: Enter on the focused Ship button opens it', focused == 'go-explore' and entered, focused=focused)
     page.send('Page.navigate', {'url': url + 'viewer/'})
     direct = page.wait("!!(window.wayfarer && window.wayfarer.model)", READY_SECONDS)
-    record('overview: the direct viewer/ link still opens Explore Ship', direct)
+    record('home: the direct viewer/ link still opens Explore Ship', direct)
 
 
 def main():

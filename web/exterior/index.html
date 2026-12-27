@@ -4,41 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Go outside · G.U. Wayfarer 001</title>
-<meta name="description" content="Step outside the G.U. Wayfarer 001 as a suited astronaut with a companion drone: cold-gas flight in microgravity along the hull, in the interactive Godot experience.">
+<meta name="description" content="Step outside the G.U. Wayfarer 001 as a suited astronaut with a companion drone: cold-gas flight in microgravity along the hull, in the interactive experience.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0A0F15">
 <link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="ways.css">
 </head>
-<body class="wos" data-kind="launch">
+<body class="wos" data-kind="scenes">
 <!--wos:bar-->
-<main class="wrap" id="wos-work">
-  <div class="wos-launch ways">
-    <h1>Go outside</h1>
-    <p class="lead">Fly round the whole ship with a backpack of thrusters, or take the helm and fly the ship itself.</p>
-    <div id="route" hidden></div>
-    <section class="way" aria-labelledby="way-suit">
-      <!--wos:thumb exterior launch-->
-      <h2 id="way-suit">Spacewalk</h2>
-      <p>A marker leads you past ten stops, and you can fly anywhere.</p>
+<main class="scenes" id="wos-work">
+  <div class="wos-launch">
+  <section class="scene" aria-labelledby="way-suit">
+    <!--wos:scene exterior eager-->
+    <div class="scene-t">
+      <h1 id="way-suit">Go outside</h1>
+      <p>Fly round the whole ship with a backpack of small thrusters.</p>
+      <div class="scene-act wos-starts"><button id="start" type="button" disabled>Start</button></div>
+      <p id="size" class="note">The engine and the ship package download when you press Start.</p>
+      <p id="cap" class="note"></p>
+    </div>
+  </section>
+  <section class="scene" id="helm" aria-labelledby="way-helm">
+    <!--wos:scene fly-ship-->
+    <div class="scene-t">
+      <h2 id="way-helm">Fly the ship</h2>
+      <p>Choose a planet, let the tugs pull you out of Luna Yard and watch the engines light.</p>
+      <div class="scene-act wos-starts"><button class="helm-start" type="button" data-start-hash="#helm" disabled>Take the helm</button></div>
+      <p><button id="new-flight" class="secondary" type="button" hidden>Bring the ship back to the Yard</button></p>
+    </div>
+  </section>
+  <div class="mores">
+    <div class="more-route" id="route" hidden></div>
+    <details class="more"><summary>Other ways to start</summary>
       <div class="wos-starts">
-        <button id="start" type="button" disabled>Fly round the ship</button>
         <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>Guided first flight</button>
         <button class="secondary" type="button" data-start-hash="#exterior-walkway" disabled>Magnetic boots on the hull</button>
         <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the airlock hatch</button>
       </div>
-    </section>
-    <section class="way" id="helm" aria-labelledby="way-helm">
-      <!--wos:thumb fly-ship launch-->
-      <h2 id="way-helm">Fly the ship</h2>
-      <p>Choose a planet, let the tugs pull you out of Luna Yard and watch the engines light.</p>
-      <div class="wos-starts">
-        <button class="secondary helm-start" type="button" data-start-hash="#helm" disabled>Fly the ship</button>
-      </div>
-      <p><button id="new-flight" class="secondary" type="button" hidden>Bring the ship back to the Yard</button></p>
-    </section>
-    <section class="way way-wide" id="short" aria-labelledby="short-title">
-      <h2 id="short-title">Short assignments</h2>
+      <p class="wos-alt"><a href="../interior/">Walk inside instead</a> · <a href="../engineering/build/#visit-surface">Visit Luna Yard</a></p></details>
+    <details class="more" id="short"><summary id="short-title">Short assignments</summary>
       <p>A few minutes each, in any order. They run on a practice ship, so your own visit waits as you left it.</p>
       <div class="wos-starts">
         <button class="secondary" type="button" data-start-hash="#exterior-assignment-fixture" disabled>Check a fixture</button>
@@ -46,10 +49,8 @@
         <button class="secondary" type="button" data-start-hash="#helm-assignment-cooling" disabled>Find the cold blade</button>
       </div>
       <p class="wos-alt">Behind them: <a href="../engineering/dust/">Dust impacts</a> · <a href="../engineering/mission/">The 0.016 c leg</a> ·
-        <a href="../engineering/fusion/">Energy budget</a> · <a href="../interior/#short-title">Two more inside</a></p>
-    </section>
-    <section class="way way-wide" id="distance" aria-labelledby="distance-title">
-      <h2 id="distance-title">Distance and speed</h2>
+        <a href="../engineering/fusion/">Energy budget</a> · <a href="../interior/#short-title">Two more inside</a></p></details>
+    <details class="more" id="distance"><summary id="distance-title">Distance and speed</summary>
       <p>Set one thing at the helm, see what follows and try again. Five exercises of a minute or two.</p>
       <div class="wos-starts">
         <button class="secondary" type="button" data-start-hash="#helm-assignment-burn" disabled>A first burn</button>
@@ -59,20 +60,10 @@
         <button class="secondary" type="button" data-start-hash="#helm-assignment-dust" disabled>A grain of dust</button>
       </div>
       <p class="wos-alt">Behind them: <a href="../engineering/burn/">The Burn</a> · <a href="../engineering/mission/">The 0.016 c leg</a> ·
-        <a href="../engineering/dust/">Dust impacts</a></p>
-    </section>
-    <div class="way-notes">
-      <p id="size">The engine and the ship package download when you press Start.</p>
-      <p id="cap" class="note"></p>
-      <p class="wos-alt">Prefer something else? <a href="../interior/">Walk inside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../engineering/build/#visit-surface">Visit Luna Yard</a> · <a href="../sets/">Film sets</a></p>
-    </div>
-    <div id="engineer" hidden></div>
-  </div>
-  <section aria-labelledby="stops-title"><h2 id="stops-title">Ten stops round the ship</h2>
-  <!--wos:stops--></section>
-  <section class="grid2">
-    <details class="panel">
-      <summary>Controls</summary>
+        <a href="../engineering/dust/">Dust impacts</a></p></details>
+    <details class="more"><summary id="stops-title">Ten stops round the ship</summary>
+  <!--wos:stops--></details>
+    <details class="more"><summary>Controls</summary>
       <ul class="plain">
         <li><b>Your keys:</b> the moves you chose for the walk inside work here too (forward, back, left, right; flying, they thrust).
           J and L turn and V switches the magnetic boots; <b>Controls</b> (F10) changes any key. Your choices stay in this browser.</li>
@@ -90,7 +81,7 @@
         <li><b>Controls</b> (bottom left, or F10) shows every action with your key and changes any of them at once.</li>
         <li><b>Inside and out, one session:</b> <b>Inside</b> (touch, top row) or your back-to-the-walk key opens the walk in ring A;
           its <b>Outside</b> brings you back here. The ship clock keeps running and each side names the part you left by its ship ID.</li>
-        <li><b>Fly the ship:</b> the helm (<b>Fly the ship</b> above, or <b>Helm</b> on the top row inside and outside) starts at the Luna Yard. <b>Choose where to go</b>
+        <li><b>Fly the ship:</b> the helm (<b>Take the helm</b> above, or <b>Helm</b> on the top row inside and outside) starts at the Luna Yard. <b>Choose where to go</b>
           lists the planets, the Kuiper Belt and the way home with the days and propellant each takes. Tugs pull the ship out; the main engine
           lights only far from the Yard. <b>Warp +</b> runs the same flight up to a million times faster and slows by itself when there is something to see, <b>Pause</b> stops it,
           <b>Thr</b> and the arrows give you the controls and <b>Guide</b> gives them back. <b>Look ahead</b> moves only the camera to the destination.
@@ -101,10 +92,8 @@
           brings you back to your visit.</li>
         <li><b>Back and exit:</b> fly back to the hatch and grip its hold to end where you began. <b>← Exit</b> (bottom left) leaves
           and unloads the engine; your browser's Back button does the same. The “Back to the walk” key goes inside to the walk, in the same session.</li>
-      </ul>
-    </details>
-    <details class="panel">
-      <summary>About this experience</summary>
+      </ul></details>
+    <details class="more"><summary>About this experience</summary>
       <ul class="plain">
         <li>The suited astronaut and the companion drone, both live in one fixed-step simulation. Cold-gas
           thrusters with their real nozzle layout and allocation, finite nitrogen in four inventories, momentum that only gas can
@@ -121,23 +110,22 @@
         <li>Keyboard and mouse or touch; key labels show US key positions. Tested in Chromium-based browsers.</li>
         <li>Built with the Godot Engine, MIT licence: <a href="../play/GODOT_LICENSE.txt">licence</a>,
           <a href="../play/GODOT_COPYRIGHT.txt">third-party notices</a>.</li>
-      </ul>
-    </details>
-    <details class="panel" id="map-credits">
-      <summary>Credits for the planet maps</summary>
+      </ul></details>
+    <details class="more" id="map-credits"><summary>Credits for the planet maps</summary>
       <p>The helm and the spacewalk draw the worlds with maps from the free planetarium Stellarium 23.4, made smaller. Mercury, Venus, Io, Europa,
         Ganymede, Saturn, Tethys and Neptune: Oleg Pluton. Umbriel, Titania, Pluto and Charon: Kexitt; Miranda, Ariel and Oberon: Snowfall;
         Rhea: FarGetaNik; Ceres and Vesta: USGS and RVS, all processed by Oleg Pluton
         (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Jupiter: James Hastings-Trew, from Cassini data. The Moon: USGS.
-        Enceladus and Dione: NASA, CICLOPS and RVS. Triton: David Seal, NASA/JPL-Caltech.</p>
-    </details>
-  </section>
+        Enceladus and Dione: NASA, CICLOPS and RVS. Triton: David Seal, NASA/JPL-Caltech.</p></details>
+    <div class="more-route" id="engineer" hidden></div>
+  </div>
+  </div>
 </main>
 <script>
 // Without the play package (a build made without Godot) the page says so plainly instead of offering a Start that cannot work.
 function wosNoPlay(why) {
   const w = document.querySelector('.wos-launch'); w.dataset.av = 'none';
-  document.getElementById('size').textContent = `Not available in this release: ${why}. The description and controls below still apply; the ship in 3D and the simulations work here.`;
+  document.getElementById('size').textContent = `Not available in this release: ${why}. The ship in 3D and the experiments work here.`;
   for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('.wos-starts').hidden = true; }
 }
 </script>

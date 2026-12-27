@@ -83,22 +83,8 @@
     prefs.guides = {}; save();
     for (const g of document.querySelectorAll('[data-guide]')) g.hidden = false;
   });
-  // The current section tab stays in view on a narrow screen; a link to a section inside a closed disclosure opens it.
-  const sub = document.querySelector('.wos-sub');
-  if (sub) {
-    const cur = sub.querySelector('[aria-current]');
-    if (cur) sub.scrollLeft = cur.offsetLeft - (sub.clientWidth - cur.offsetWidth) / 2;
-    // More sections off to a side: an edge fade and an arrow say so; the arrow scrolls the row (mouse users have no sideways wheel).
-    const btn = side => sub.parentNode.querySelector(`.wos-sub-more[data-side="${side}"]`);
-    const edge = () => {
-      const l = sub.scrollLeft > 4, r = sub.scrollLeft + sub.clientWidth < sub.scrollWidth - 4;
-      sub.dataset.more = [l && 'l', r && 'r'].filter(Boolean).join(' ');
-      btn('l').hidden = !l; btn('r').hidden = !r;
-    };
-    for (const side of ['l', 'r']) btn(side)?.addEventListener('click', () => sub.scrollBy({ left: (side === 'r' ? 1 : -1) * sub.clientWidth * 0.7, behavior: 'smooth' }));
-    sub.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge();
-  }
-  const reveal = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); const d = t?.closest?.('details'); if (d) d.open = true; };
+  // A link to a section inside a closed disclosure opens it.
+  const reveal = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); for (let d = t?.closest?.('details') ?? t?.querySelector?.(':scope > details'); d; d = d.parentElement.closest('details')) d.open = true; };
   addEventListener('hashchange', reveal); reveal();
 
   // Shortcuts: g then a destination or Science area letter (earlier module letters too); \ full screen; Esc closes a sheet or leaves it.
@@ -119,13 +105,31 @@
     lead = 0;
   }, true);
 
+  // Over a 3D view the controls step back while the pointer rests; any movement, touch or key brings them back. They stay while the
+  // keyboard or the pointer is on one, while a panel is open and until the view has been used once.
+  const FADE_AFTER_MS = 3500;
+  const fading = [...document.querySelectorAll('[data-wos-fade]')];
+  if (fading.length) {
+    let rest = 0, used = false;
+    const inUse = () => fading.some(e => e.matches(':hover, :has(:focus-visible), :focus-visible') || e.querySelector('[aria-expanded="true"]'))
+      || sheets.some(d => d.open);
+    const fade = () => { if (inUse()) wakeControls(); else root.classList.add('wos-idle'); };
+    const wakeControls = e => {
+      used ||= e?.type === 'pointerdown' || e?.type === 'wheel';
+      root.classList.remove('wos-idle');
+      clearTimeout(rest);
+      if (used) rest = setTimeout(fade, FADE_AFTER_MS);
+    };
+    for (const type of ['pointermove', 'pointerdown', 'wheel', 'touchmove', 'keydown', 'focusin']) addEventListener(type, wakeControls, { capture: true, passive: true });
+  }
+
   // A module announces a running simulation or scenario; it is a property of this page only (never stored, never shared).
   const chip = bar?.querySelector('.wos-scn');
   const narrow = matchMedia('(max-width: 699px), (max-height: 499px)');
   const placeChip = () => {              // a short ship line has no room for the page name and the chip: the chip goes below it
     if (!chip) return;
     chip.classList.toggle('below', narrow.matches);
-    if (narrow.matches) bar.after(chip); else bar.querySelector('.wos-nav').after(chip);
+    if (narrow.matches) bar.after(chip); else bar.querySelector('.wos-nav')?.after(chip);
   };
   narrow.addEventListener('change', placeChip); placeChip();
 

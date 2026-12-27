@@ -38,25 +38,30 @@ BLENDER = os.environ.get('BLENDER', '/snap/bin/blender')
 # Blender stills: (output, script, arguments); captions are drawn into the frame and cropped away in pack.
 RENDERS = [
     ('discover', 'src/wayfarer/presentation/discover_preview.py', ['--size', '720', '--samples', '64']),
+    ('home', 'src/wayfarer/presentation/home_picture.py', []),
 ]
 # Crops in source pixels (left, top, right, bottom) and the sizes written; ratio 16:9 for cards, 3:1 for the Overview band, 8:9 for a
-# picture pair that fills one 16:9 frame.
+# picture pair that fills one 16:9 frame. The captures behind a scene have SCENE_PIXEL_RATIO source pixels to a page pixel.
 CARD, BAND, PAIR = ((480, 270), (960, 540)), ((960, 320), (1920, 640)), ((360, 405), (600, 675))
+SCENE, UPRIGHT = CARD + ((1920, 1080),), ((480, 853), (960, 1707))          # a picture that fills a screen, and one for an upright phone
+SCENE_PIXEL_RATIO = 1.5
 PACK = {
+    'home': ('home/home.png', None, SCENE[1:], 'Blender: home_picture.py home (the whole ship, COAST, exterior grammar look, one sun)'),
+    'home-tall': ('home/home-tall.png', None, UPRIGHT, 'Blender: home_picture.py home-tall (the same ship for an upright screen)'),
     'ship-side': ('capture/ship-side.png', (250, 49, 1892, 596), BAND, 'Chrome: viewer/, side view, Standard style, interface hidden'),
     'ship-3d': ('capture/ship-3d.png', (380, 205, 1480, 824), CARD, 'Chrome: viewer/, three-quarter view, Standard style, interface hidden'),
-    'first-look': ('capture/first-look.png', (100, 56, 1600, 900), CARD, 'Chrome: viewer/, from low beside the bow, Standard style, interface hidden'),
-    'interior': ('sets/wayfarer-garden-wide-day.png', None, CARD, 'Godot: the walk\'s Set view, Garden and mess, whole room, daylight'),
+    'first-look': ('capture/first-look.png', (150, 84, 2400, 1350), SCENE, 'Chrome: viewer/, from low beside the bow, Standard style, interface hidden'),
+    'interior': ('sets/wayfarer-garden-wide-day.png', None, SCENE, 'Godot: the walk\'s Set view, Garden and mess, whole room, daylight'),
     'aboard-inside': ('discover/crew_inside.png', None, PAIR, 'Blender: discover_preview.py crew_inside (ring A habitation aisle, the MPFB '
                       'newcomer and instructor in their outfits, S004 look)'),
     'aboard-outside': ('discover/eva_outside.png', None, PAIR, 'Blender: discover_preview.py eva_outside (the Y155 EVA suit on the tank-farm '
                        'hull with the companion drone, hero look)'),
-    'engines': ('capture/engines.png', (0, 56, 1500, 900), CARD, 'Chrome: viewer/, the four engines from behind and beside, Standard style, interface hidden'),
-    'radiators': ('capture/radiators.png', (0, 56, 1500, 900), CARD, 'Chrome: viewer/, the radiators along the spine, Standard style, interface hidden'),
-    'fly-ship': ('../../web/sets/helm-seat.webp', None, CARD, 'Godot: the walk\'s Set view, helm room, from the seat, daylight (web/sets/)'),
-    'film-sets': ('../../web/sets/workshop-wide.webp', None, CARD, 'Godot: the walk\'s Set view, workshop and care bay, whole room, daylight (web/sets/)'),
-    'luna-yard': ('capture/luna-yard.png', None, CARD, 'Chrome: engineering/build/, Visit Luna Yard, the first stop on the Moon, the stage'),
-    'exterior': ('capture/exterior.png', (0, 56, 1500, 900), CARD, 'Chrome: viewer/, the habitat rings from outside, Standard style, interface hidden'),
+    'engines': ('capture/engines.png', (0, 84, 2250, 1350), SCENE, 'Chrome: viewer/, the four engines from behind and beside, Standard style, interface hidden'),
+    'radiators': ('capture/radiators.png', (0, 84, 2250, 1350), SCENE, 'Chrome: viewer/, the radiators along the spine, Standard style, interface hidden'),
+    'fly-ship': ('sets/wayfarer-helm-seat-day.png', None, SCENE, 'Godot: the walk\'s Set view, helm room, from the seat, daylight'),
+    'film-sets': ('sets/wayfarer-workshop-wide-day.png', None, SCENE, 'Godot: the walk\'s Set view, workshop and care bay, whole room, daylight'),
+    'luna-yard': ('capture/luna-yard.png', None, SCENE, 'Chrome: engineering/build/, Visit Luna Yard, the first stop on the Moon, the stage'),
+    'exterior': ('capture/exterior.png', (0, 84, 2250, 1350), SCENE, 'Chrome: viewer/, the habitat rings from outside, Standard style, interface hidden'),
     'sim-fusion-ignition': ('capture/sim-fusion-ignition.png', None, CARD, 'Chrome: engineering/fusion-ignition/?autostart, Thrust stage, stage'),
     'sim-dust': ('capture/sim-dust.png', None, CARD, 'Chrome: engineering/dust/#autostart, stage'),
     'sim-human-g': ('capture/sim-human-g.png', None, CARD, 'Chrome: engineering/human-g/#stack, the envelope chart'),
@@ -72,20 +77,20 @@ PACK = {
     'sim-build': ('capture/sim-build.png', (0, 40, 443, 290), CARD, 'Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half'),
     'sim-compare': ('capture/sim-compare.png', None, CARD, 'Chrome: engineering/compare/#P08, the stage'),
     'sim-lab': ('capture/sim-lab.png', (0, 56, 1500, 900), CARD, 'Chrome: viewer/, the four engines from astern, Standard style, interface hidden'),
-    'engineering': ('capture/eng-subsystems.png', (380, 205, 1480, 824), CARD, 'Chrome: viewer/, three-quarter view, Subsystems style (each '
+    'engineering': ('capture/eng-subsystems.png', (570, 308, 2220, 1236), SCENE, 'Chrome: viewer/, three-quarter view, Subsystems style (each '
                     'functional subsystem in its overlay colour), interface hidden'),
 }
-SET_STILL = (1280, 720)
+SET_STILL = (1920, 1080)
 FIGURE_PNG_LIMIT = 150_000
 # The engineering pages' own stills, written from the same captures as their cards: picture -> (file, crop of the capture, width).
 PAGE_STILLS = {'sim-build': (ROOT / 'web/engineering/build_preview.jpg', (8, 88, 1004, 522), 886),
                'sim-compare': (ROOT / 'web/engineering/compare_preview.jpg', None, 672)}
 # The preview picture of a shared link (wos.SHARE_PICTURE): the whole ship from the side with its name, from the capture of that card.
 SHARE = {'ship-side': (ROOT / 'web/share.jpg', (270, 95, 1872, 545), (1200, 630))}
-LIMIT = {360: 16_000, 480: 24_000, 600: 10_000, 960: 60_000, 1920: 120_000}       # bytes per width (band 960 shares the 960 limit)
-START_PAGE_LIMIT = {'ship-side-1920': 62_000, 'ship-side-960': 26_000, 'ship-3d-960': 29_000, 'luna-yard-480': 10_000, 'fly-ship-480': 10_000, 'film-sets-480': 10_000}      # the star field costs bytes; web_export.START_IMAGE_BUDGET holds them all
+LIMIT = {360: 16_000, 480: 32_000, 600: 10_000, 960: 70_000, 1920: 120_000}       # bytes per width (band 960 shares the 960 limit)
+START_PAGE_LIMIT = {'home-1920': 90_000, 'home-960': 40_000, 'home-tall-960': 70_000}      # web_export.START_IMAGE_BUDGET holds the start page
 
-HIDE_INTERFACE = ("const s = document.createElement('style'); s.textContent = '.wos-bar, .wos-sub, .wos-skip, .wos-guide, "
+HIDE_INTERFACE = ("const s = document.createElement('style'); s.textContent = '.wos-bar, .wos-subw, .wos-skip, .wos-guide, "
                   ".viewer-work > :not(canvas) { display: none !important }'; document.head.append(s);")
 
 
@@ -131,10 +136,10 @@ def capture(site, chrome_bin, only=()):
                     if (site / 'viewer/build.json').exists() else None)
         captured = {}
 
-        def shot(name, path, w, h, ready, setup='', clip=None, settle=4, top=None, then=None, finish=''):
+        def shot(name, path, w, h, ready, setup='', clip=None, settle=4, top=None, then=None, finish='', pixel_ratio=1):
             if only and name not in only:
                 return
-            page.send('Emulation.setDeviceMetricsOverride', {'width': w, 'height': h, 'deviceScaleFactor': 1, 'mobile': False})
+            page.send('Emulation.setDeviceMetricsOverride', {'width': w, 'height': h, 'deviceScaleFactor': pixel_ratio, 'mobile': False})
             page.send('Page.navigate', {'url': url + path})
             if not page.wait(ready, 240):
                 raise SystemExit(f'{name}: {path} did not become ready')
@@ -163,9 +168,10 @@ def capture(site, chrome_bin, only=()):
         for name, position, target in (('first-look', (330, 62, 172), (18, 0, 0)), ('exterior', (84, 40, 128), (52, 0, 0)),
                                        ('engines', (-262, 34, 78), (-172, 0, 0)), ('radiators', (-30, 58, 104), (-66, 0, 0)), ('sim-lab', (-290, 14, -34), (-150, 0, 0))):
             shot(name, 'viewer/', 1600, 900, viewer, f"dispatchEvent(new Event('resize')); (() => {{ const w = window.wayfarer; "
-                 f"w.camera.position.set(...{list(position)}); w.controls.target.set(...{list(target)}); w.controls.update(); w.wake(); }})()")
+                 f"w.camera.position.set(...{list(position)}); w.controls.target.set(...{list(target)}); w.controls.update(); w.wake(); }})()",
+                 pixel_ratio=1 if name == 'sim-lab' else SCENE_PIXEL_RATIO)
         shot('eng-subsystems', 'viewer/', 1600, 900, viewer, "dispatchEvent(new Event('resize')); window.wayfarer.setStyle('subsystem'); "
-             "window.wayfarer.frame('threequarter');", settle=12)
+             "window.wayfarer.frame('threequarter');", settle=12, pixel_ratio=SCENE_PIXEL_RATIO)
         shot('sim-fusion-ignition', 'engineering/fusion-ignition/?autostart', 1600, 900, '!!(window.__fi && window.__fi.ready)',
              "document.getElementById('t-nozzle').click(); document.querySelectorAll('.fi-scale, .fi .hud').forEach(e => e.style.display = 'none')", '#fi .stage', 12)
         shot('sim-dust', 'engineering/dust/#autostart', 1600, 900, '!!(window.__dust && window.__dust.ready)', hide('#stage .side, #stage .cstatus'), '#stage', 8)
@@ -194,7 +200,7 @@ def capture(site, chrome_bin, only=()):
         shot('sim-build', 'engineering/build/#radiator_blades', 1600, 900, '!!window.buildSeq', 'window.buildSeq.start()', '#build-view', 8,
              then='!!window.buildSeq.ready', finish="window.buildSeq.select('radiator_blades')")
         shot('luna-yard', 'engineering/build/#visit-ship', 1600, 900, '!!window.buildSeq', hide('.step-label') + "document.getElementById('vload').click()", '#build-view', 8,
-             then='!!(window.buildSeq.visit() && window.buildSeq.visit().live)', finish=hide('.step-label'))
+             then='!!(window.buildSeq.visit() && window.buildSeq.visit().live)', finish=hide('.step-label'), pixel_ratio=SCENE_PIXEL_RATIO)
         shot('sim-compare', 'engineering/compare/#P08', 1600, 900, '!!window.compare', 'window.compare.start()', '#stage', 8,
              then='!!window.compare.ready', finish="window.compare.select('P08')")
         chrome.close()

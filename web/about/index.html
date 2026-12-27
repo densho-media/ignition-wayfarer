@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · G.U. Wayfarer 001</title>
+<meta name="description" content="The fictional world G.U. Wayfarer 001 belongs to, where it is going, its main numbers, and how the project works.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#05070B">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="wos" data-kind="record">
+<!--wos:bar-->
+<main class="wrap wos-page about" id="wos-work">
+  <header class="wos-head">
+    <h1>About Wayfarer</h1>
+    <p class="lead">A fictional spaceship, worked out with real physics.</p>
+  </header>
+  <section id="about">
+    <p>Wayfarer is an evolving design, not a real or operating ship. Some of its problems are solved and others are still open, and this
+      site shows both.</p>
+    <p>It is made for a crew of <!--wos:value crew_rated-->. Two rings turn at <!--wos:value ring_rpm-->, so the floor
+      <!--wos:value floor_radius--> from the axis pulls at <!--wos:value spin_gravity-->, about half of Earth's gravity.</p>
+    <div class="same-look pair">
+      <figure><img src="../thumbs/aboard-inside-600.webp" width="600" height="675" loading="lazy" decoding="async" alt="Inside ring A: the newcomer in the light grey crew suit and the instructor with a blue upper body, standing in the habitation aisle"><figcaption>Inside, in crew suits</figcaption></figure>
+      <figure><img src="../thumbs/aboard-outside-600.webp" width="600" height="675" loading="lazy" decoding="async" alt="Outside on the hull: the instructor in the white spacesuit standing on a fuel tank in magnetic boots, the small drone beside the shoulder"><figcaption>Outside, with the drone</figcaption></figure>
+    </div>
+    <p><a href="../news/">News</a> · <a href="../labels/">How sure is this?</a> · <a href="../simulations/#glossary">Glossary</a> ·
+      <a href="https://github.com/densho-media/ignition-wayfarer" rel="noopener">Source</a></p>
+  </section>
+  <section id="ignition">
+    <h2>The world it belongs to</h2>
+    <p>IGNITION is a hard-science-fiction universe by <a href="https://densho.media" rel="noopener">Densho</a>. G.U. stands for the Great
+      Union, the society that built the ship.</p>
+    <p>In that world Wayfarer flies on the Fiji Drive: four fusion engines that start from today's research and add a fictional
+      lattice technology. Fiction may extend what engineering can do there. It never removes a physical limit.</p>
+  </section>
+  <section id="ambition">
+    <h2>Where it is going</h2>
+    <p>Out at <!--wos:value cruise_speed_km_s--> and home again within <!--wos:value mission_duration-->. No drive design reaches that
+      speed with today's physics yet, and <a href="../engineering/fusion-ignition/">the drive pages</a> show where it falls short.</p>
+    <details class="more"><summary>The route</summary>
+      <ol class="dv-route">
+        <li><b>Kuiper belt</b>, 30 to 50 AU out: a flat ring of icy worlds beyond Neptune, where Pluto orbits. One AU is the distance from
+          the Earth to the Sun. At cruise speed Wayfarer crosses one every <!--wos:value cruise_hours_per_au-->, so the far edge of the
+          belt is <!--wos:value kuiper_belt_days--> away. Voyager 1, the fastest probe leaving the Sun, is
+          <!--wos:value voyager_factor--> slower and took about 14 years.</li>
+        <li><b>Oort cloud</b>, from about 2,000 AU out: a vast, thin shell of comets around the whole solar system, so far that sunlight
+          takes almost twelve days to reach it. At cruise speed its inner edge is <!--wos:value oort_cloud_years--> away, and the mission
+          time allows at most <!--wos:value max_reach_au-->.</li>
+      </ol>
+      <p class="note">Times are at cruise speed; speeding up and slowing down add to them. The cruise speed,
+        <!--wos:value target_speed-->, is a target (c is the speed of light).</p></details>
+    <details class="more" id="numbers"><summary>The ship in numbers</summary><!--wos:facts--></details>
+  </section>
+</main>
+<script src="../wos.js" defer></script>
+</body>
+</html>

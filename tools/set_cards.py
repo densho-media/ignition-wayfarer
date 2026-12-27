@@ -1,5 +1,5 @@
-"""The Sets page's cards (web/sets/, issue 60): every film set of [look.film_sets] with its picture, size, state and cameras, and the
-spaces that are not built. Pictures are the walk's own Set view stills:
+"""The Sets page's cards (web/sets/, issue 60): every film set of [look.film_sets] with its picture; its size, state, cameras and
+3D file open below it. The first set is the page's opening scene. Pictures are the walk's own Set view stills:
 
   python3 tools/set_cards.py <stills dir>      # wayfarer-<set>-<camera>-day.png of set_view.gd --set-stills -> web/sets/<set>-<camera>.webp
 """
@@ -30,14 +30,16 @@ def _picture(q, camera):
     return f'<img src="{name}" width="{WIDTH_PX}" height="{WIDTH_PX * 9 // 16}" alt="{alt}" loading="lazy" decoding="async">'
 
 
+def _about(q):
+    views = ''.join(f'<figure>{p}<figcaption>{html.escape(c["name"])}</figcaption></figure>' for c in q['cameras'][1:] if (p := _picture(q, c)))
+    return (f'<p>{html.escape(q["state"])}.</p><p class="set-size">{_size(q)}</p>{_room_file(q)}'
+            f'<p class="set-size">{len(q["cameras"])} cameras</p><div class="set-views">{views}</div>')
+
+
 def _card(q):
-    first, *others = q['cameras']
-    more = ''.join(f'<figure>{p}<figcaption>{html.escape(c["name"])}</figcaption></figure>' for c in others if (p := _picture(q, c)))
-    views = f'<details><summary>{len(q["cameras"])} cameras</summary><div class="set-views">{more}</div></details>' if more else \
-        f'<p class="meta">{len(q["cameras"])} cameras</p>'
-    return (f'<li class="panel set" id="{q["id"]}">{_picture(q, first)}<h2>{html.escape(q["name"])}</h2>'
-            f'<p class="set-size">{_size(q)}</p><p>{html.escape(q["state"])}.</p>'
-            f'<p><button type="button" class="secondary" data-start-hash="#interior-sets-{q["id"]}" disabled>Open this set</button></p>{_room_file(q)}{views}</li>')
+    return (f'<li class="set" id="{q["id"]}">{_picture(q, q["cameras"][0])}<h2>{html.escape(q["name"])}</h2>'
+            f'<p><button type="button" class="secondary" data-start-hash="#interior-sets-{q["id"]}" disabled>Open</button></p>'
+            f'<details><summary>About this room</summary>{_about(q)}</details></li>')
 
 
 def _room_file(q):
@@ -51,10 +53,11 @@ def cards():
     import film_sets
     import spec
     s = spec.load(ROOT)[0]
-    built = ''.join(_card(q) for q in film_sets.resolved(s))
-    missing = ''.join(f'<li class="panel set set-missing"><h2>{html.escape(q["name"])}</h2><p class="set-size">Not built</p>'
-                      f'<p>{html.escape(q["state"])}.</p></li>' for q in film_sets.cfg(s)['missing'])
-    return f'<ul class="sets">{built}{missing}</ul>'
+    opening, *others = film_sets.resolved(s)
+    missing = ''.join(f'<li><b>{html.escape(q["name"])}</b>: {html.escape(q["state"])}.</li>' for q in film_sets.cfg(s)['missing'])
+    not_built = f'<details class="more"><summary>Rooms that are not built yet</summary><ul class="plain">{missing}</ul></details>' if missing else ''
+    return (f'<details class="more"><summary>About this room</summary>{_about(opening)}</details>'
+            f'<ul class="sets">{"".join(map(_card, others))}</ul>{not_built}')
 
 
 def pack(stills):
