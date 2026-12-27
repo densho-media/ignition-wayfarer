@@ -9,45 +9,36 @@
 <meta name="theme-color" content="#0A0F15">
 <link rel="stylesheet" href="../site.css">
 </head>
-<body class="wos" data-kind="launch">
+<body class="wos" data-kind="scenes">
 <!--wos:bar-->
-<main class="wrap" id="wos-work">
+<main class="scenes" id="wos-work">
   <div class="wos-launch">
-  <!--wos:thumb interior launch-->
-  <div class="wos-launch-t">
-    <h1>Walk inside</h1>
-    <p class="lead">Walk the deck of habitat ring A, where the ring's rotation gives about half Earth gravity.</p>
-    <aside class="wos-guide" data-guide="interior" aria-label="Try this">
-      <svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>
-      <p><b>Try this:</b> Press Start, click the view to look around, and walk with your chosen keys or the left thumb.</p>
-      <button type="button" class="secondary" data-wos-dismiss>Hide</button>
-    </aside>
-  <div id="route" hidden></div>
-  <section class="panel">
-    <p id="size">The engine and the ship package download when you press Start.</p>
-    <div class="wos-starts">
-      <button id="start" type="button" disabled>Start the habitat tour</button>
-      <button class="secondary" type="button" data-start-hash="#interior-shift" disabled>First shift: the ring, a spacewalk, the helm</button>
-      <button class="secondary" type="button" data-start-hash="#interior-excursion" disabled>Full excursion from the station</button>
+  <section class="scene" aria-labelledby="inside-title">
+    <!--wos:scene interior eager-->
+    <div class="scene-t">
+      <h1 id="inside-title">Walk inside</h1>
+      <p>Walk the deck of a turning ring. The spin gives you about half your weight.</p>
+      <div class="scene-act wos-starts"><button id="start" type="button" disabled>Start</button></div>
+      <p id="size" class="note">The engine and the ship package download when you press Start.</p>
+      <p id="cap" class="note"></p>
     </div>
-    <p id="cap" class="note"></p>
-    <p class="wos-alt">Prefer something else? <a href="../exterior/">Go outside instead</a> · <a href="../viewer/">The ship in 3D</a> · <a href="../simulations/">Simulations</a></p>
   </section>
-  <section class="panel" aria-labelledby="short-title">
-    <h2 id="short-title">Short assignments</h2>
-    <p>A few minutes each, in any order. They run on a practice ship, so your own visit waits as you left it.</p>
-    <div class="wos-starts">
-      <button class="secondary" type="button" data-start-hash="#interior-assignment-ball" disabled>Drop a ball in spin gravity</button>
-      <button class="secondary" type="button" data-start-hash="#interior-assignment-air" disabled>Stop the garden ring's air unit</button>
-    </div>
-    <p class="wos-alt">Behind the ball: <a href="../engineering/human-g/">Human limits</a> · <a href="../exterior/#short">Three more outside and at the helm</a></p>
-  </section>
-  <div id="engineer" hidden></div>
-  </div>
-  </div>
-  <section class="grid2">
-    <details class="panel">
-      <summary>Controls</summary>
+  <div class="mores">
+    <div class="more-route" id="route" hidden></div>
+    <details class="more"><summary>Other ways to start</summary>
+      <div class="wos-starts">
+        <button class="secondary" type="button" data-start-hash="#interior-shift" disabled>First shift: the ring, a spacewalk, the helm</button>
+        <button class="secondary" type="button" data-start-hash="#interior-excursion" disabled>Full excursion from the station</button>
+      </div>
+      <p class="wos-alt"><a href="../exterior/">Go outside instead</a> · <a href="../sets/">The rooms as film sets</a></p></details>
+    <details class="more"><summary id="short-title">Short assignments</summary>
+      <p>A few minutes each, in any order. They run on a practice ship, so your own visit waits as you left it.</p>
+      <div class="wos-starts">
+        <button class="secondary" type="button" data-start-hash="#interior-assignment-ball" disabled>Drop a ball in spin gravity</button>
+        <button class="secondary" type="button" data-start-hash="#interior-assignment-air" disabled>Stop the garden ring's air unit</button>
+      </div>
+      <p class="wos-alt">Behind the ball: <a href="../engineering/human-g/">Human limits</a> · <a href="../exterior/#short">Three more outside and at the helm</a></p></details>
+    <details class="more"><summary>Controls</summary>
       <ul class="plain">
         <li><b>Your keys:</b> W A S D walk, Space jumps and Shift runs from the start. <b>Controls</b> (bottom left, or F10) changes
           any key; your choices stay in this browser and work outside too.</li>
@@ -63,10 +54,8 @@
         <li><b>Short assignments:</b> the Home key, or <b>?</b> on a phone, opens them all. During one, <b>Task</b> tells you why, starts it again or
           brings you back to your visit.</li>
         <li><b>Back and exit:</b> <b>← Exit</b> (bottom left) leaves and unloads the engine; your browser's Back button does the same.</li>
-      </ul>
-    </details>
-    <details class="panel">
-      <summary>About this experience</summary>
+      </ul></details>
+    <details class="more"><summary>About this experience</summary>
       <ul class="plain">
         <li>The ship's physics, ring rotation, gravity transitions, hatches and operating
           modes are the project's own simulation, running in the browser build of the native Godot project.</li>
@@ -81,15 +70,16 @@
         <li>Built with the Godot Engine, MIT licence: <a href="../play/GODOT_LICENSE.txt">licence</a>,
           <a href="../play/GODOT_COPYRIGHT.txt">third-party notices</a>.</li>
         <li>The planets seen from the helm use <a href="../exterior/#map-credits">maps made by others</a>.</li>
-      </ul>
-    </details>
-  </section>
+      </ul></details>
+    <div class="more-route" id="engineer" hidden></div>
+  </div>
+  </div>
 </main>
 <script>
 // Without the play package (a build made without Godot) the page says so plainly instead of offering a Start that cannot work.
 function wosNoPlay(why) {
   const w = document.querySelector('.wos-launch'); w.dataset.av = 'none';
-  document.getElementById('size').textContent = `Not available in this release: ${why}. The description and controls below still apply; the ship in 3D and the simulations work here.`;
+  document.getElementById('size').textContent = `Not available in this release: ${why}. The ship in 3D and the experiments work here.`;
   for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('.wos-starts').hidden = true; }
 }
 </script>

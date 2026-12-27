@@ -67,10 +67,11 @@ def mark(key, text=None):
 
 
 def key_line(prefix):
-    """The one-line key a page with claim labels carries under its title; every mark opens its entry on the legend page."""
-    links = ' '.join(f'<a class="ev ev-{k}" href="{prefix}labels/#{k}" data-mark="{k}" title="{escape(m[2], quote=True)}">{m[0]} {m[1]}</a>'
-                     for k, m in MARKS.items())
-    return f'<p class="ev-line"><span class="muted">Labels:</span> {links} <a href="{prefix}labels/">What the labels mean</a></p>'
+    """The one small link of a detail page that says how far to trust it: it opens the five marks in place, each with its entry on the
+    legend page."""
+    rows = ''.join(f'<li><a class="ev ev-{k}" href="{prefix}labels/#{k}" data-mark="{k}">{m[0]} {m[1]}</a> {escape(m[2])}</li>' for k, m in MARKS.items())
+    return (f'<details class="how-sure"><summary>How sure is this?</summary><p>Five marks say how far to trust a statement.</p><ul>{rows}</ul>'
+            f'<p><a href="{prefix}labels/">What the labels mean</a></p></details>')
 
 
 def _selectors(words):

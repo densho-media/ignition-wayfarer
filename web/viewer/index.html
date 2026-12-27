@@ -15,12 +15,12 @@
 </head>
 <body class="wos" data-kind="app">
 <!--wos:bar-->
-<main class="wos-work viewer-work" id="wos-work" aria-label="Ship 3D · Engineering Workstation">
+<main class="wos-work viewer-work" id="wos-work" aria-label="Ship 3D with the engineering tools">
 <canvas id="view" tabindex="0" role="img" aria-label="The ship in 3D. Drag or use the arrow keys to turn it, Shift with an arrow key to move it, plus and minus to zoom; Escape lets go of a part and Home shows the whole ship." aria-describedby="hint"></canvas>
 <h1 class="sr-only">Ship 3D: G.U. WAYFARER 001, rendered from the design model</h1>
 <div class="viewer-still" id="still"><!--wos:thumb ship-3d small--></div>
-<div class="tools styles" role="toolbar" aria-labelledby="look-inside">
-  <span class="tools-name" id="look-inside">Look inside</span>
+<div class="tools styles closed" id="tools-look" data-wos-fade role="toolbar" aria-label="Tools">
+  <button id="tools-toggle" aria-expanded="false" aria-controls="tools-look tools-views">Tools</button>
   <div class="tools-row" role="group" aria-label="Show the ship as">
   <button data-style="standard" aria-pressed="true" title="Exported materials (S)">Standard</button>
   <button data-style="subsystem" aria-pressed="false" title="Subsystem hologram: overlay colour per functional subsystem (H)">Subsystems</button>
@@ -35,7 +35,7 @@
   <button id="panel-toggle" aria-expanded="false" aria-controls="panel" title="Show, fade or hide each assembly">Assemblies</button>
   <button id="appearance-toggle" aria-expanded="false" aria-controls="appearance" title="How strongly the rest of the ship fades, and a reset">Fading</button></div>
 </div>
-<div class="tools views" role="toolbar" aria-labelledby="views-name">
+<div class="tools views" id="tools-views" hidden data-wos-fade role="toolbar" aria-labelledby="views-name">
   <span class="tools-name" id="views-name">Views</span>
   <button data-view="threequarter" title="Three-quarter view (3)">3/4</button>
   <button data-view="side" title="Side view (1)">Side</button>

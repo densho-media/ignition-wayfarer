@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "5786e6d",
+ "git_revision": "e7ddbb4",
  "thumbs": {
   "ship-side": {
    "class": "MODEL",
@@ -95,12 +95,12 @@
    "alt": "The garden on ring A: four shelves of tomatoes, lettuce and herbs under grow lights, beside the doorway to the berths",
    "method": "Godot: the walk's Set view, Garden and mess, whole room, daylight",
    "source_size": [
-    1280,
-    720
+    1920,
+    1080
    ],
    "files": {
     "interior-480.webp": {
-     "bytes": 12772,
+     "bytes": 12850,
      "quality": 78,
      "size": [
       480,
@@ -108,15 +108,23 @@
      ]
     },
     "interior-960.webp": {
-     "bytes": 33444,
+     "bytes": 33570,
      "quality": 78,
      "size": [
       960,
       540
      ]
+    },
+    "interior-1920.webp": {
+     "bytes": 93678,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
     }
    },
-   "revision": "3864c67",
+   "revision": "e7ddbb4",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -139,12 +147,12 @@
    "alt": "The two habitat rings from outside, with the tank farm in front of them and the bulkhead and radiators behind",
    "method": "Chrome: viewer/, the habitat rings from outside, Standard style, interface hidden",
    "source_size": [
-    1600,
-    900
+    2400,
+    1350
    ],
    "files": {
     "exterior-480.webp": {
-     "bytes": 12766,
+     "bytes": 12834,
      "quality": 78,
      "size": [
       480,
@@ -152,15 +160,23 @@
      ]
     },
     "exterior-960.webp": {
-     "bytes": 37094,
+     "bytes": 34858,
      "quality": 78,
      "size": [
       960,
       540
      ]
+    },
+    "exterior-1920.webp": {
+     "bytes": 94990,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
     }
    },
-   "revision": "3864c67",
+   "revision": "5786e6d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -371,12 +387,12 @@
    "alt": "The whole ship with each subsystem in its own colour: structure, drive, thermal, habitat, forward and service",
    "method": "Chrome: viewer/, three-quarter view, Subsystems style (each functional subsystem in its overlay colour), interface hidden",
    "source_size": [
-    1600,
-    900
+    2400,
+    1350
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 6888,
+     "bytes": 6820,
      "quality": 78,
      "size": [
       480,
@@ -384,15 +400,23 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 22648,
+     "bytes": 21080,
      "quality": 78,
      "size": [
       960,
       540
      ]
+    },
+    "engineering-1920.webp": {
+     "bytes": 70456,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
     }
    },
-   "revision": "3864c67",
+   "revision": "5786e6d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -781,12 +805,12 @@
    "alt": "Wayfarer from low beside the bow: the Bow Shield close in front, the tank farm, rings and radiators running back to the engines",
    "method": "Chrome: viewer/, from low beside the bow, Standard style, interface hidden",
    "source_size": [
-    1600,
-    900
+    2400,
+    1350
    ],
    "files": {
     "first-look-480.webp": {
-     "bytes": 9918,
+     "bytes": 9760,
      "quality": 78,
      "size": [
       480,
@@ -794,15 +818,23 @@
      ]
     },
     "first-look-960.webp": {
-     "bytes": 30244,
+     "bytes": 29944,
      "quality": 78,
      "size": [
       960,
       540
      ]
+    },
+    "first-look-1920.webp": {
+     "bytes": 73788,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
     }
    },
-   "revision": "3864c67",
+   "revision": "5786e6d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -825,12 +857,12 @@
    "alt": "The four fusion engines from behind, set round the Stern Shield, with the radiators running forward along the spine",
    "method": "Chrome: viewer/, the four engines from behind and beside, Standard style, interface hidden",
    "source_size": [
-    1600,
-    900
+    2400,
+    1350
    ],
    "files": {
     "engines-480.webp": {
-     "bytes": 19632,
+     "bytes": 19566,
      "quality": 78,
      "size": [
       480,
@@ -838,15 +870,23 @@
      ]
     },
     "engines-960.webp": {
-     "bytes": 54156,
-     "quality": 72,
+     "bytes": 61288,
+     "quality": 78,
      "size": [
       960,
       540
      ]
+    },
+    "engines-1920.webp": {
+     "bytes": 115014,
+     "quality": 48,
+     "size": [
+      1920,
+      1080
+     ]
     }
    },
-   "revision": "3864c67",
+   "revision": "5786e6d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -869,12 +909,12 @@
    "alt": "The radiators along the spine: rows of dark panels on both sides of the white walkway with the name G.U. WAYFARER 001",
    "method": "Chrome: viewer/, the radiators along the spine, Standard style, interface hidden",
    "source_size": [
-    1600,
-    900
+    2400,
+    1350
    ],
    "files": {
     "radiators-480.webp": {
-     "bytes": 23482,
+     "bytes": 23164,
      "quality": 78,
      "size": [
       480,
@@ -882,15 +922,23 @@
      ]
     },
     "radiators-960.webp": {
-     "bytes": 56274,
-     "quality": 60,
+     "bytes": 62972,
+     "quality": 72,
      "size": [
       960,
       540
      ]
+    },
+    "radiators-1920.webp": {
+     "bytes": 115770,
+     "quality": 36,
+     "size": [
+      1920,
+      1080
+     ]
     }
    },
-   "revision": "3864c67",
+   "revision": "5786e6d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -913,28 +961,36 @@
    "alt": "Luna Yard on the Moon: a cargo pod at the foot of the lift, inside a ring of lattice towers under a black sky",
    "method": "Chrome: engineering/build/, Visit Luna Yard, the first stop on the Moon, the stage",
    "source_size": [
-    1076,
-    574
+    1617,
+    861
    ],
    "files": {
     "luna-yard-480.webp": {
-     "bytes": 9568,
-     "quality": 42,
+     "bytes": 14606,
+     "quality": 78,
      "size": [
       480,
       270
      ]
     },
     "luna-yard-960.webp": {
-     "bytes": 41862,
+     "bytes": 38088,
      "quality": 78,
      "size": [
       960,
       540
      ]
+    },
+    "luna-yard-1920.webp": {
+     "bytes": 80976,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
     }
    },
-   "revision": "3864c67",
+   "revision": "e7ddbb4",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -955,30 +1011,38 @@
   "fly-ship": {
    "class": "MODEL",
    "alt": "The pilot's place in the helm room: the console, the wide window with the stars, the ship and the Moon at the sides",
-   "method": "Godot: the walk's Set view, helm room, from the seat, daylight (web/sets/)",
+   "method": "Godot: the walk's Set view, helm room, from the seat, daylight",
    "source_size": [
-    720,
-    405
+    1920,
+    1080
    ],
    "files": {
     "fly-ship-480.webp": {
-     "bytes": 8932,
-     "quality": 72,
+     "bytes": 10286,
+     "quality": 78,
      "size": [
       480,
       270
      ]
     },
     "fly-ship-960.webp": {
-     "bytes": 21304,
+     "bytes": 25588,
      "quality": 78,
      "size": [
       960,
       540
      ]
+    },
+    "fly-ship-1920.webp": {
+     "bytes": 65508,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
     }
    },
-   "revision": "3864c67",
+   "revision": "e7ddbb4",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -999,30 +1063,126 @@
   "film-sets": {
    "class": "MODEL",
    "alt": "The workshop and care bay as a film set: the treatment table with its patient lights, tool wall and instruments",
-   "method": "Godot: the walk's Set view, workshop and care bay, whole room, daylight (web/sets/)",
+   "method": "Godot: the walk's Set view, workshop and care bay, whole room, daylight",
    "source_size": [
-    720,
-    405
+    1920,
+    1080
    ],
    "files": {
     "film-sets-480.webp": {
-     "bytes": 9890,
-     "quality": 66,
+     "bytes": 12472,
+     "quality": 78,
      "size": [
       480,
       270
      ]
     },
     "film-sets-960.webp": {
-     "bytes": 26636,
+     "bytes": 31706,
      "quality": 78,
      "size": [
       960,
       540
      ]
+    },
+    "film-sets-1920.webp": {
+     "bytes": 84654,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
     }
    },
-   "revision": "3864c67",
+   "revision": "e7ddbb4",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
+    }
+   }
+  },
+  "home": {
+   "class": "MODEL",
+   "alt": "Wayfarer whole against the stars, lit from one side: the Bow Shield on one end, the engines on the other",
+   "method": "Blender: home_picture.py home (the whole ship, COAST, exterior grammar look, one sun)",
+   "source_size": [
+    1920,
+    1080
+   ],
+   "files": {
+    "home-960.webp": {
+     "bytes": 19306,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    },
+    "home-1920.webp": {
+     "bytes": 49286,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
+    }
+   },
+   "revision": "5786e6d",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "GIRDER",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_open_corridors_2026_12_25",
+     "digest": "4e0d2f106ca6"
+    }
+   }
+  },
+  "home-tall": {
+   "class": "MODEL",
+   "alt": "Wayfarer whole against the stars, for an upright screen",
+   "method": "Blender: home_picture.py home-tall (the same ship for an upright screen)",
+   "source_size": [
+    1080,
+    1920
+   ],
+   "files": {
+    "home-tall-480.webp": {
+     "bytes": 9122,
+     "quality": 78,
+     "size": [
+      480,
+      853
+     ]
+    },
+    "home-tall-960.webp": {
+     "bytes": 25582,
+     "quality": 78,
+     "size": [
+      960,
+      1707
+     ]
+    }
+   },
+   "revision": "5786e6d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",

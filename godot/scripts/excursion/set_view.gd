@@ -396,6 +396,7 @@ func _process(dt: float) -> void:
 	open_button.visible = not active and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and host.actor != null and host.layer.visible \
 		and not (host.ship_map != null and host.ship_map.visible) and not WfInput.modal()
 	var view := get_viewport().get_visible_rect().size
+	open_button.modulate.a = WfRestingControls.opacity
 	open_button.text = "Set view" if WfInput.uses_touch_labels() else "Set view  F8"
 	open_button.position = Vector2(view.x - open_button.size.x - 12.0, (host.ring_map.position.y + host.ring_map.size.y + 10.0) if host.ring_map != null else 74.0)
 	if open_button.visible and _under_a_card(open_button.get_global_rect()):

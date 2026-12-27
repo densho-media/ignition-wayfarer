@@ -2693,7 +2693,7 @@ geometry, Track F; the LOCKED one-core canon chain (`[propulsion]`) stays until 
 - **Accelerations.** Kept apart by standing: 0.25 g is the modelled sizing of the 1,100 t district, 0.5 g sustained the provisional
   target, and 1.5 g performance, 3 g surge (~1 h) and 10 g emergency (~60 s plus ramps) are intended only. 1.5 g is the locked ship
   envelope; 3 g and 10 g stay conditional on Fortress-F and the Burn Stack crew requirement REQ-S1. None is qualified.
-- **Route (owner 2026-12-23).** Out to the Kuiper belt (30–50 AU), then on to the inner Oort cloud (about 2,000 AU), and home; Discover shows the cruise-speed travel times (`tools/wos.py`).
+- **Route (owner 2026-12-23).** Out to the Kuiper belt (30–50 AU), then on to the inner Oort cloud (about 2,000 AU), and home; About shows the cruise-speed travel times (`tools/wos.py`).
 - **Mission.** 0.016 c stays the intended maximum. The release compromise is the four-burn full return at 0.0157 c with no emergency
   reserve left; holding the 252 t emergency reserve gives 0.0151 c per burn. One-way 0.016 c with full reserves closes.
 - **Gaps kept.** Four-burn 0.016 c full return does not close at fixed tanks (needs FORTRESS at most ~734 t or ve 24.07 Mm/s); the

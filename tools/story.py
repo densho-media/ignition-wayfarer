@@ -410,8 +410,8 @@ def page(title, description, body, depth, revision, built, head='', kind='record
 <footer>
   <span>Generated from <a href="{REPO}/tree/{revision}" rel="noopener"><code>{revision[:7]}</code></a> · {built}</span>
   <a href="{up}viewer/">Ship 3D</a>
-  <a href="{up}simulations/">Science &amp; engineering</a>
-  <a href="{up}status/">Status</a>
+  <a href="{up}simulations/">Questions and experiments</a>
+  <a href="{up}status/">Ship state</a>
   <a href="{REPO}" rel="noopener">Source</a>
 </footer>
 </main>
@@ -2782,7 +2782,7 @@ def targets_section(spec, revision):
         {'clears' if nat["clears"] else 'misses'} the hazard and the modified pilot {'clears' if stack["clears"] else 'misses'} it. A proposal, not part of the
         official design. <a href="burn/">The Burn</a>.</dd></dl>'''
     return f'''<section id="targets" class="targets" aria-labelledby="targets-h">
-  <h2 id="targets-h">Two design targets</h2>
+  <h3 id="targets-h">Two design targets</h3>
   <div class="targets-grid">
   <article class="target" id="target-speed">
     <p class="kicker">Speed</p>
@@ -2866,55 +2866,50 @@ def main_page(site, spec, engine, entries, dropped, problem, revision, built, pl
     dropped_rows = ''.join(f'<tr><td>{Markdown(revision, ROOT / "lab").inline(a)}</td><td><code>{esc(b_)}</code></td><td>{esc(c)}</td></tr>'
                            for a, b_, c in dropped)
     prob = problem['data']
-    play_card = ('<a class="choice" href="../interior/"><span class="kicker">Experience · inside</span><strong>Walk inside</strong>'
-                 '<span>Walk from the station into a habitat ring, at human scale.</span></a>'
-                 '<a class="choice" href="../exterior/"><span class="kicker">Experience · outside</span><strong>Go outside</strong>'
-                 '<span>Fly the suited astronaut and the companion drone along the hull, on finite gas.</span></a>') if play else ''
+    play_links = ' · <a href="../interior/">Walk inside</a> · <a href="../exterior/">Go outside</a>' if play else ''
     crew = spec["crew"]["rated_occupancy"]["value"]
     cruise = spec["mission"]["target_speed"]["value"]
     unknowns = sum(len(v) for v in open_items.values())
     e2 = story_lab.areas_cards() if lab2 else ''
     ring = {'rpm': spec['habitat']['rpm'], 'floor_m': n['floor_r'], 'outer_m': spec['habitat']['outer_radius']['value'], 'g': n['spin_g'],
             'ship_m': sh['length']['value'], 'reach_m': engine['reach_m']}
-    body = f'''<header>
-  <p class="eyebrow">Wayfarer · Engineering</p>
-  <h1>{cruise} c and back</h1>
-  <p class="lead">G.U. Wayfarer 001 is a fictional fusion ship that we design as if it had to fly. Here is what it must do, what we have
-    drawn so far, and where the design still fails.</p>
+    mission = {'mass': t(m['departure_mass_kg']), 'thrust': f'{b["peak_thrust_N"] / 1e6:.1f} MN',
+               'push': f'{b["accel_g"][0]:.2f}–{b["peak_thrust_N"] * m["mass_ratio_per_burn"] ** m["burns"] / m["departure_mass_kg"] / G0:.2f} g'}
+    walk = ('../interior/', 'Walk inside a ring') if play else ('../viewer/#view=threequarter&cut=1', 'The rings in 3D')
+    body = f'''<header class="how-head">
+  <h1>How the ship works</h1>
+  <p class="lead">Choose a part of the ship.</p>
 </header>
-{story_how.strip(engine, ring, '../interior/' if play else 'human-g/')}
-<ul class="keynums" aria-label="The ship in three numbers">
-  <li><b>{t(m['departure_mass_kg'])}</b>at departure, most of it propellant for the way out and back</li>
-  <li><b>{b["peak_thrust_N"] / 1e6:.1f} MN</b>of thrust from four engines</li>
-  <li><b>{b["accel_g"][0]:.2f}–{b["peak_thrust_N"] * m["mass_ratio_per_burn"] ** m["burns"] / m["departure_mass_kg"] / G0:.2f} g</b>of push, rising as the tanks empty</li>
-</ul>
-<section id="ship"><h2>The ship today</h2>
-  <p>A {sh["length"]["value"]:.0f} m ship built for a crew of {crew}: a cone-shaped shield in front, two turning habitat rings, a tank farm, three
-    radiator blades and four engines.</p>
-  <div class="choices">
-    <a class="choice" href="../viewer/#view=threequarter"><span class="kicker">Look at it</span><strong>Ship 3D</strong>
-      <span>The whole ship. Pick any part to see what it is.</span></a>
-    {play_card}
-  </div>
-</section>
+{story_how.parts(engine, ring, mission, walk)}
+<p class="scene-act how-go"><a class="button" href="../simulations/">Five questions to try</a></p>
 
-<section id="problems"><h2>Open problems</h2>
+<div class="deeper">
+{story_fold.fold("The ship today", f"""
+  <p>G.U. Wayfarer 001 is a fictional fusion ship that we design as if it had to fly: {sh["length"]["value"]:.0f} m long, as long as five airliners, and built
+    for a crew of {crew}. It has a cone-shaped shield in front, two turning habitat rings, a tank farm, three radiator blades and four engines.</p>
+  <ul class="keynums" aria-label="The ship in three numbers">
+    <li><b>{mission["mass"]}</b>at departure, most of it propellant for the way out and back</li>
+    <li><b>{mission["thrust"]}</b>of thrust from four engines</li>
+    <li><b>{mission["push"]}</b>of push, rising as the tanks empty</li>
+  </ul>
+  <p class="wos-alt"><a href="../viewer/#view=threequarter">Ship 3D</a>{play_links}</p>""", "ship", heading="h2")}
+{story_fold.fold("Ship state", """  <p>The state the ship's model is built in. Design values, not live telemetry.</p>
+  <!--wos:state-->
+  <p class="wos-alt"><a href="../status/#advisories">Advisories</a> · <a href="../status/#look">One ship in every program</a> · <a href="../status/#system">This release</a></p>""", "state", heading="h2")}
+{story_fold.fold(f'{len(prob["register"])} open problems', f"""
   <p>{len(prob["register"])} problems stand between this design and a drive that would work. They are the honest part of the project.</p>
-  <p><a class="go" href="problems/" data-anchors="problems">See the {len(prob["register"])} open problems</a></p>
-</section>
-
-{targets_section(spec, revision)}
-
-<section id="simulations"><h2>Go deeper</h2>
-<div class="cards">
+  <p><a class="go" href="problems/" data-anchors="problems">See the {len(prob["register"])} open problems</a></p>""", heading="h2")}
+{story_fold.fold("Two design targets: speed and push", targets_section(spec, revision), heading="h2")}
+{story_fold.fold("How it is built, and what is still missing", f"""<div class="cards">
   {'<a class="card" href="build/" data-anchors="build"><strong>How it is built</strong><span>The ship put together step by step, from the spine to the first burn.</span></a>' if seq else ''}
   {'<a class="card" href="compare/" data-anchors="compare"><strong>What it has, what it needs</strong><span>Today next to what each open problem asks for, in 3D at one scale.</span></a>' if prob.get("compare") else ''}
   {'<a class="card" href="vertex/" data-anchors="vertex"><strong>Vertex engine history</strong><span>Ten questions put to one engine, and why the drive changed.</span></a>' if vertex else ''}
   {e2}
-  <a class="card" href="../simulations/" data-anchors="dust ignition e2"><strong>All simulations</strong><span>Everything you can switch on, fly or break, with pictures.</span></a>
-</div></section>
+  <a class="card" href="../simulations/#all" data-anchors="dust ignition e2"><strong>All experiments</strong><span>Everything you can switch on, fly or break, with pictures.</span></a>
+</div>""", "simulations", heading="h2")}
+</div>
 
-<section id="records"><h2>Records</h2>
+<section id="records" class="deeper"><h2>Records</h2>
 {story_fold.fold("How the mission works", f"""
   <p>The mission is four burns: accelerate out, brake at the destination, accelerate home, and brake home. That adds up to {total_dv / C:.3f} c
     of speed change, almost exactly the drive's exhaust velocity of {ve_c:.4f} c. The rocket equation then says the departing ship must be
@@ -2954,8 +2949,7 @@ def main_page(site, spec, engine, entries, dropped, problem, revision, built, pl
 </section>'''
     (site / 'engineering/index.html').write_text(page('Engineering', 'What the fusion ship G.U. Wayfarer 001 must do, what is drawn '
                                                       'so far and where the design still fails.', body, 1, revision, built,
-                                                      '\n<link rel="stylesheet" href="engine.css">' + ('\n<link rel="stylesheet" href="lab.css">' if lab2 else ''),
-                                                      guide=('engineering', 'What the ship must do, what exists and where the design still fails.', 'Look at the five pictures, then at what still fails.', ('Open problems', 'problems/'))))
+                                                      '\n<link rel="stylesheet" href="engine.css">' + ('\n<link rel="stylesheet" href="lab.css">' if lab2 else ''),))
 
 
 BLADE_VIEWS = {'P06': ('blade=3.alone.heat', 'See the heat path in a radiator blade'), 'P07': ('blade=3.S3.heat.shut3', 'Shut off a radiator section and see')}

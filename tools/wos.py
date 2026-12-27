@@ -25,9 +25,10 @@ import stop_cards  # noqa: E402
 import visitor_words  # noqa: E402
 
 # The destination registry: the one list of what the ship's interface offers, by visitor intention (docs/WOS.md section 2). Three
-# destinations (Discover, Explore, Science) carry the primary navigation; Science groups its pages in areas. `paths` claims site paths
-# (longest prefix wins); `sub` are the sections of a destination or area; `key` and `alias` are the `g` shortcut letters (the earlier
-# module letters stay); `station` is the fictional station label (PROTOTYPE, published in wos.json only).
+# destinations (Ship, Experience, Engineering) carry the primary navigation; Engineering groups its pages in areas. The home page, About,
+# News and the error page stand in front of them and belong to none. `paths` claims site paths (longest prefix wins); `sub` are the
+# sections of a destination or area; `key` and `alias` are the `g` shortcut letters (the earlier module letters stay); `station` is the
+# fictional station label (PROTOTYPE, published in wos.json only).
 # The simulations in the order every list shows them. `title` is the one name of a simulation: cards, sections, the guided tour, page
 # titles and headlines all read it from here (thumbnail names in web/thumbs/, tools/thumbs.py).
 SIMS = [
@@ -66,42 +67,37 @@ SIM_GROUPS = [{'id': 'drive', 'label': 'The drive'}, {'id': 'crew', 'label': 'Cr
               {'id': 'dust', 'label': 'Dust and shields'}, {'id': 'design', 'label': 'Building the ship'}]
 SIM_BY_TITLE = {sim['title']: sim for sim in SIMS}
 SIM_NAME = {sim['href'].split('/')[1]: sim['title'] for sim in SIMS}
-SCIENCE_AREAS = [
-    {'id': 'sims', 'label': 'Simulations', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
-     'paths': ['simulations/'] + [sim['href'] for sim in SIMS] + ['labels/'],
-     'groups': SIM_GROUPS,
-     'sub': [{'label': 'All simulations', 'href': 'simulations/', 'paths': ['simulations/']}]
-            + [{'label': sim['title'], 'href': sim['href'], 'paths': [sim['href']], 'group': sim['group']} for sim in SIMS]},
-    {'id': 'engineering', 'label': 'Engineering', 'icon': 'records', 'key': 'n', 'alias': 'r', 'href': 'engineering/',
+ENGINEERING_AREAS = [
+    {'id': 'engineering', 'label': 'Engineering', 'icon': 'engineering', 'key': 'n', 'alias': 'r', 'href': 'engineering/',
      'station': 'Engineering Workstation', 'paths': ['engineering/'],
-     'sub': [{'label': 'Summary', 'href': 'engineering/', 'paths': ['engineering/index.html']},
-             {'label': 'Baseline', 'href': 'engineering/baseline/', 'paths': ['engineering/baseline/']},
+     'sub': [{'label': 'Open problems', 'icon': 'alert', 'href': 'engineering/problems/', 'paths': ['engineering/problems/']},
              {'label': 'Weakest links', 'href': 'engineering/weakest-links/', 'paths': ['engineering/weakest-links/']},
+             {'label': 'Baseline', 'href': 'engineering/baseline/', 'paths': ['engineering/baseline/']},
              {'label': 'Ship evolution', 'href': 'engineering/evolution/', 'paths': ['engineering/evolution/']},
              {'label': 'Engine history', 'icon': 'propulsion', 'href': 'engineering/vertex/', 'paths': ['engineering/vertex/']},
-             {'label': 'Open problems', 'icon': 'alert', 'href': 'engineering/problems/', 'paths': ['engineering/problems/']},
-             {'label': 'Lab records', 'href': 'engineering/#tried',
+             {'label': 'Lab records', 'icon': 'records', 'href': 'engineering/#tried',
               'paths': ['engineering/studies/', 'engineering/variants/']}]},
     {'id': 'status', 'label': 'Ship state', 'icon': 'status', 'key': 't', 'alias': 'y', 'href': 'status/', 'station': 'OPS Console',
      'paths': ['status/'],
-     'sub': [{'label': 'Ship state', 'href': 'status/#ship-state', 'paths': ['status/']},
-             {'label': 'Advisories', 'icon': 'alert', 'href': 'status/#advisories', 'paths': []},
-             {'label': 'System', 'icon': 'help', 'href': 'status/#system', 'paths': []},
-             {'label': 'Benchmark', 'href': 'status/benchmark/', 'paths': ['status/benchmark/']}]},
+     'sub': [{'label': 'Benchmark', 'href': 'status/benchmark/', 'paths': ['status/benchmark/']}]},
+    {'id': 'sims', 'label': 'Questions and experiments', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
+     'paths': ['simulations/'] + [sim['href'] for sim in SIMS] + ['labels/'],
+     'groups': SIM_GROUPS,
+     'sub': [{'label': sim['title'], 'href': sim['href'], 'paths': [sim['href']], 'group': sim['group']} for sim in SIMS]},
 ]
 MODULES = [
-    {'id': 'discover', 'label': 'Discover', 'icon': 'overview', 'key': 'o', 'href': '', 'station': 'OPS Console', 'paths': ['index.html', 'news/', '404.html'],
-     'sub': []},
-    {'id': 'explore', 'label': 'Explore', 'icon': 'explore', 'key': 'e', 'alias': 'sa', 'href': 'explore/', 'station': 'Engineering Workstation',
-     'paths': ['explore/', 'viewer/', 'interior/', 'exterior/', 'sets/', 'play/'],
-     'sub': [{'label': 'First look', 'icon': 'look', 'href': 'explore/', 'paths': ['explore/']},
-             {'label': 'Ship 3D', 'icon': 'model3d', 'href': 'viewer/', 'paths': ['viewer/']},
-             {'label': 'Inside', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
+    {'id': 'ship', 'label': 'Ship', 'icon': 'ship', 'key': 'e', 'alias': 'sa', 'href': 'explore/', 'station': 'Engineering Workstation',
+     'paths': ['explore/', 'viewer/'], 'sub': []},
+    {'id': 'experience', 'label': 'Experience', 'icon': 'interior', 'key': 'x', 'href': 'experience/', 'station': 'Simulation Workstation',
+     'paths': ['experience/', 'interior/', 'exterior/', 'sets/', 'play/'],
+     'sub': [{'label': 'Inside', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
              {'label': 'Outside', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']},
-             {'label': 'Sets', 'icon': 'film', 'href': 'sets/', 'paths': ['sets/']}]},
-    {'id': 'science', 'label': 'Science & engineering', 'icon': 'engineering', 'href': 'simulations/', 'station': 'Simulation Workstation',
-     'paths': [p for area in SCIENCE_AREAS for p in area['paths']], 'areas': SCIENCE_AREAS, 'sub': []},
+             {'label': 'Fly the ship', 'icon': 'flight', 'href': 'exterior/#helm', 'paths': []},
+             {'label': 'Film sets', 'icon': 'film', 'href': 'sets/', 'paths': ['sets/']}]},
+    {'id': 'engineering', 'label': 'Engineering', 'icon': 'engineering', 'href': 'engineering/', 'station': 'Engineering Workstation',
+     'paths': [p for area in ENGINEERING_AREAS for p in area['paths']], 'areas': ENGINEERING_AREAS, 'sub': []},
 ]
+HOME = {'id': 'home', 'label': 'Home', 'key': 'o', 'href': ''}
 # One icon family: 24 px grid, stroke 1.75, round caps, currentColor; one meaning per icon (docs/WOS.md section 7).
 ICONS = {
     'overview': '<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>',
@@ -144,7 +140,7 @@ ICONS = {
     'sections': '<path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/>',
     'expand': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 }
-MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key|sets|stops|journey)(?: ([a-z0-9_ -]+))?-->')
+MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key|sets|stops|journey|scene)(?: ([a-z0-9_ -]+))?-->')
 CLASS_NAMES = {'SPEC': 'Specification', 'NOM': 'Nominal operating condition', 'SIM': 'Simulation state', 'SCENARIO': 'Scenario state',
                'EXAMPLE': 'Illustrative value'}
 CLASS_WORDS = {'SPEC': 'specification', 'NOM': 'operating value', 'SIM': 'simulation', 'SCENARIO': 'scenario', 'EXAMPLE': 'example'}
@@ -170,7 +166,7 @@ def module_for(rel):
 
 
 def areas(module):
-    """The areas of a destination: Science's groups, or the destination itself as its one area."""
+    """The areas of a destination: the groups of Engineering, or the destination itself as its one area."""
     return (module or {}).get('areas') or ([module] if module else [])
 
 
@@ -207,10 +203,11 @@ def place(rel, page_title=''):
     module = module_for(rel)
     area = area_for(module, rel)
     sub = sub_for(area, rel)
-    if module is None or module['id'] == 'discover':
-        return {'module': module, 'area': area, 'sub': sub, 'title': '', 'parent': None}
+    if module is None:
+        front = _is_page(HOME['href'], rel)
+        return {'module': None, 'area': None, 'sub': None, 'title': '' if front else page_title.split(' · ')[0], 'parent': None if front else HOME}
     if _is_page(module['href'], rel):
-        title, parent = (module if module.get('areas') else sub or module)['label'], None
+        title, parent = module['label'], None
     elif area is not module and _is_page(area['href'], rel):
         title, parent = area['label'], module
     else:
@@ -361,6 +358,8 @@ def advisories_list(st, prefix):
 
 # Thumbnails (web/thumbs/, written by tools/thumbs.py): what each picture is, so an illustration is never read as the model.
 THUMBS = {
+    'home': ('MODEL', 'Wayfarer whole against the stars, lit from one side: the Bow Shield on one end, the engines on the other'),
+    'home-tall': ('MODEL', 'Wayfarer whole against the stars, for an upright screen'),
     'ship-side': ('MODEL', 'Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right'),
     'ship-3d': ('MODEL', 'Wayfarer in the 3D viewer from three-quarter view: the closed Bow Shield in front, the tank farm, the rings and radiators, the Stern Shield behind'),
     'first-look': ('MODEL', 'Wayfarer from low beside the bow: the Bow Shield close in front, the tank farm, rings and radiators running back to the engines'),
@@ -425,6 +424,16 @@ def thumb(prefix, name, sizes='(min-width: 1100px) 25vw, (min-width: 700px) 50vw
             f'height="{h}" alt="{esc(alt)}" {load} decoding="async"><span class="wos-tc tc-{cls}">{chip_label(name, cls)}</span></span>')
 
 
+def scene_picture(prefix, name, when='lazy'):
+    """The picture that fills one screen of a main page (site.css, .scene). It carries no label: the visitor has not chosen anything yet."""
+    name = shown_as(name)
+    widths = sorted(int(f.stem.rsplit('-', 1)[1]) for f in THUMBS_DIR.glob(f'{name}-*.webp') if f.stem.rsplit('-', 1)[0] == name)
+    sources = ', '.join(f'{prefix}thumbs/{name}-{w}.webp {w}w' for w in widths)
+    load = 'fetchpriority="high"' if when == 'eager' else 'loading="lazy"'
+    return (f'<img class="scene-pic" style="background-image:url({stand_ins()[name]})" src="{prefix}thumbs/{name}-{widths[-1]}.webp" srcset="{sources}" '
+            f'sizes="max(100vw, 178vh)" width="1600" height="900" alt="{esc(THUMBS[name][1])}" {load} decoding="async">')
+
+
 @functools.cache
 def stand_ins():
     """Every thumbnail as a few pixels in a data URI, written with the thumbnails by tools/thumbs.py."""
@@ -448,8 +457,6 @@ def _thumb_mark(prefix, args):
         return thumb(prefix, name, sizes='(min-width: 1100px) 58vw, 100vw', band=True, eager=True)
     if 'small' in flags:
         return thumb(prefix, name, sizes='160px', eager=True)
-    if 'launch' in flags:
-        return thumb(prefix, name, sizes='(min-width: 900px) 55vw, (max-height: 499px) 45vw, 100vw', eager=True)
     return thumb(prefix, name, eager='eager' in flags)
 
 
@@ -560,36 +567,8 @@ def _tab(prefix, t, current, cls=''):
     return f'<a href="{prefix}{t["href"]}"{cls}{cur}>{ic}<span>{esc(t["label"])}</span></a>'
 
 
-def sections_beside(area, current):
-    """The sections a wide row lists: an area sorted in groups lists the groups on its own page, and one group beside a page of that group."""
-    area = area or {}
-    if not area.get('groups'):
-        return area.get('sub', [])
-    group = (current or {}).get('group')
-    return ([t for t in area['sub'] if t.get('group') == group] if group
-            else [{'label': g['label'], 'href': f'{area["href"]}#{g["id"]}-simulations'} for g in area['groups']])
-
-
-def section_row(prefix, where, rel):
-    """The secondary row of a wide screen: Science's areas, then the sections of the current area (one row, never two)."""
-    module, area = where['module'], where['area']
-    if not module or not (module.get('sub') or module.get('areas')):
-        return ''
-    tabs = []
-    if module.get('areas'):
-        tabs += [_tab(prefix, a, _is_page(a['href'], rel), ' class="area" data-on' if a is area else ' class="area"') for a in module['areas']]
-        tabs.append('<span class="wos-sep" aria-hidden="true"></span>')
-    for t in sections_beside(area, where['sub']):
-        if not (module.get('areas') and _root(t['href']) == area['href'] and '#' not in t['href']):
-            tabs.append(_tab(prefix, t, t is where['sub'] and not (module.get('areas') and _is_page(area['href'], rel))))
-    more = lambda side: (f'<button type="button" class="wos-sub-more" data-side="{side}" hidden tabindex="-1" '
-                            f'aria-label="More {esc(module["label"])} sections">{icon("arrow")}</button>')
-    label = f'{esc(module["label"])} sections'
-    return f'<div class="wos-subw">{more("l")}<nav class="wos-sub" aria-label="{label}">{"".join(tabs)}</nav>{more("r")}</div>'
-
-
 def sections_sheet(prefix, where, rel):
-    """The same sections behind one button on a compact screen: every area and section, the current one marked."""
+    """The pages of the current destination behind one button, on every screen: each area and section, the current one marked."""
     module = where['module']
     if not module or not (module.get('sub') or module.get('areas')):
         return ''
@@ -602,8 +581,8 @@ def sections_sheet(prefix, where, rel):
         head = (f'<p class="wos-sheet-h"><a href="{prefix}{a["href"]}"{" aria-current=page" if _is_page(a["href"], rel) else ""}>{esc(a["label"])}</a></p>'
                 if module.get('areas') else '')
         groups.append(f'{head}<ul class="wos-secl">{links}</ul>')
-    label = f'{esc(module["label"])} sections'
-    return (f'<details class="wos-secs"><summary aria-label="{label}" title="{label}">{icon("sections")}</summary>'
+    label = f'More in {esc(module["label"])}'
+    return (f'<details class="wos-secs"><summary aria-label="{label}" title="{label}">{icon("sections")}<span>{label}</span></summary>'
             f'<div class="wos-sheet" role="group" aria-label="{label}">{"".join(groups)}</div></details>')
 
 
@@ -612,21 +591,26 @@ def _shortcut(prefix, target, label):
     return f'<a href="{prefix}{target["href"]}" data-wos-key="{target["key"]}"{alias}><kbd>g</kbd> <kbd>{target["key"]}</kbd> {esc(label)}</a>'
 
 
+def destinations(prefix, where, rel):
+    """The three destinations. The home page has none: its three buttons are the same choice."""
+    if _is_page(HOME['href'], rel):
+        return ''
+    current = (where['module'] or {}).get('id')
+    links = ''.join(_tab(prefix, m, m['id'] == current) for m in MODULES)
+    return f'<nav class="wos-nav" aria-label="Destinations">{links}</nav>'
+
+
 def bar(prefix, rel, page_title='', app=False):
-    """The ship line: the vessel mark (a back link and the page title on a compact screen), the three destinations, the scenario chip,
-    the sections and help sheets, then the section row of a wide screen. The ship state lives in Science; nothing here counts alerts."""
+    """The ship line, the one row of navigation on every screen: the back link and the vessel mark, the three destinations, the scenario
+    chip, the sheet with the pages of this destination, and the help sheet."""
     where = place(rel, page_title)
-    module = where['module']
-    nav = []
-    for m in MODULES:
-        cur = ' aria-current="page"' if module and m['id'] == module['id'] else ''
-        nav.append(f'<a href="{prefix}{m["href"]}"{cur}>{icon(m["icon"])}<span>{esc(m["label"])}</span></a>')
-    shortcuts = [(m, m['label']) for m in MODULES if m.get('key')] + [(a, 'Science & engineering' if a['href'] == MODULES[-1]['href'] else a['label']) for a in SCIENCE_AREAS]
+    shortcuts = [(HOME, HOME['label'])] + [(m, m['label']) for m in MODULES if m.get('key')] + [(a, a['label']) for a in ENGINEERING_AREAS]
     keys = ' · '.join(_shortcut(prefix, m, label) for m, label in shortcuts)
     help_sheet = (f'<div class="wos-sheet wos-help" role="group" aria-label="Help">'
-                  f'<p><b>G.U. WAYFARER 001</b> is a fictional spacecraft of the IGNITION universe, designed with real physics. Everything here is '
-                  f'a model of an evolving design, not a real or operating ship. <a href="{prefix}#about">About this project</a></p>'
-                  f'<p><a href="{prefix}status/">Ship state and advisories</a> · <a href="{prefix}status/#system">About this site</a></p>'
+                  f'<p><b>G.U. WAYFARER 001</b> is a fictional spacecraft of the IGNITION universe, designed with real physics. It is a '
+                  f'model of an evolving design, not a real or operating ship.</p>'
+                  f'<p><a href="{prefix}about/">About the ship and the project</a> · <a href="{prefix}news/">News</a></p>'
+                  f'<p><a href="{prefix}labels/">How sure is this?</a> · <a href="{prefix}status/#system">About this site</a></p>'
                   f'<p><button type="button" class="secondary" data-wos-reset-guides>Show the guidance again</button></p>'
                   f'<details class="wos-more"><summary>Keys</summary><p class="wos-keys">{keys} · <kbd>\\</kbd> full screen · <kbd>Esc</kbd> close</p></details>'
                   f'<p><a href="https://github.com/densho-media/ignition-wayfarer" rel="noopener">Source</a> · '
@@ -640,13 +624,13 @@ def bar(prefix, rel, page_title='', app=False):
                    if immersive else '')
     return (f'<a class="wos-skip" href="#wos-work">Skip to the workspace</a>'
             f'<header class="wos-bar" id="wos-bar"{" data-back" if parent else ""}>{back}'
-            f'<a class="mark" href="{prefix}" title="G.U. WAYFARER 001 · Discover"><span class="wos-logo" aria-hidden="true"></span>'
+            f'<a class="mark" href="{prefix}" title="G.U. WAYFARER 001 · Home"><span class="wos-logo" aria-hidden="true"></span>'
             f'<span class="wos-vessel">G.U. WAYFARER 001</span></a>{title}'
-            f'<nav class="wos-nav" aria-label="Destinations">{"".join(nav)}</nav>'
+            f'{destinations(prefix, where, rel)}'
             f'<span class="wos-scn" role="status" hidden></span>{place_link(prefix, rel)}{sections_sheet(prefix, where, rel)}{immersive}'
             f'<details class="wos-util"><summary aria-label="Help" title="Help">{icon("help")}</summary>{help_sheet}</details>'
             f'</header>{exit_button}'
-            f'{section_row(prefix, where, rel)}{trainee_strip(prefix, rel)}')
+            f'{trainee_strip(prefix, rel)}')
 
 
 def bake(site, st, skip=('play/',)):
@@ -672,12 +656,12 @@ def bake(site, st, skip=('play/',)):
                                   'sims': lambda: sims_cards(prefix), 'journey': lambda: journey(prefix, rel), 'sims-count': lambda: str(len(SIMS)), 'thumb': lambda: _thumb_mark(prefix, m.group(2)),
                                   'value': lambda: value(st, m.group(2).strip()), 'sim': lambda: SIM_NAME[m.group(2).strip()],
                                   'labels': site_frame.labels, 'news': lambda: site_frame.news_list(prefix), 'key': lambda: marks.key_line(prefix),
-                                  'sets': set_cards.cards, 'stops': stop_cards.cards}[m.group(1)](), text)
+                                  'scene': lambda: scene_picture(prefix, *m.group(2).split()), 'sets': set_cards.cards, 'stops': stop_cards.cards}[m.group(1)](), text)
         if out.count('class="wos-bar"') != 1:
             problems.append(f'{rel}: {out.count(chr(60) + "header class=" + chr(34) + "wos-bar")} ship lines (one expected)')
-        destinations = re.search(r'<nav class="wos-nav" aria-label="Destinations">(.*?)</nav>', out, re.S)
-        if destinations and (destinations.group(1).count('<a ') != len(MODULES) or destinations.group(1).count('aria-current') != 1):
-            problems.append(f'{rel}: the destinations bar needs {len(MODULES)} destinations with exactly one current')
+        nav = re.search(r'<nav class="wos-nav" aria-label="Destinations">(.*?)</nav>', out, re.S)
+        if nav and (nav.group(1).count('<a ') != len(MODULES) or nav.group(1).count('aria-current') != (module_for(rel) is not None)):
+            problems.append(f'{rel}: the destinations bar needs {len(MODULES)} destinations, the one of this page marked')
         page.write_text(site_frame.preview_tags(out, rel))
         baked.append(rel)
     return baked, problems

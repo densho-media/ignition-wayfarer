@@ -15,16 +15,15 @@
 <main class="wrap wos-page" id="wos-work">
   <header class="wos-head">
     <h1>Ship state</h1>
-    <p class="lead">The state the ship's model is built in, and what still holds the design back. Design values, not live telemetry.</p>
-    <!--wos:key-->
+    <p class="lead">What is decided about the ship, what is still open, and which release you are looking at.</p>
   </header>
-  <div class="wos-cols">
-    <section id="ship-state" class="panel"><h2>Design values</h2><!--wos:state--></section>
-    <section id="advisories" class="panel"><h2>Advisories</h2>
-      <p class="note">What is still open in the design. Each line opens its record.</p>
-      <!--wos:advisories--></section>
-  </div>
-  <section id="look"><h2>One ship in every program</h2>
+  <div class="mores">
+  <details class="more" id="ship-state"><summary>Design values</summary>
+    <p class="note">Design values, not live telemetry.</p><!--wos:key--><!--wos:state--></details>
+  <details class="more" id="advisories"><summary>Still open</summary>
+    <p class="note">What is still open in the design. Each line opens its record.</p>
+    <!--wos:advisories--></details>
+  <details class="more" id="look"><summary>One ship in every program</summary>
     <p class="note">The same two views, drawn by each program this site uses. Colours, light and stars come from one record.</p>
     <div class="same-look">
       <figure><img src="look/web-bow.webp" width="640" height="360" alt="The ship from the bow, as Ship 3D draws it" loading="lazy" decoding="async"><figcaption>Ship 3D</figcaption></figure>
@@ -34,25 +33,26 @@
       <figure><img src="look/godot-stern.webp" width="640" height="360" alt="The ship from the stern, as the spacewalk draws it" loading="lazy" decoding="async"><figcaption>Spacewalk and helm</figcaption></figure>
       <figure><img src="look/blender-stern.webp" width="640" height="360" alt="The ship from the stern, as a rendered picture" loading="lazy" decoding="async"><figcaption>Rendered pictures</figcaption></figure>
     </div>
-  </section>
-  <section id="system"><h2>About this site</h2>
-    <p class="note">About this website: the release, its checks and limits, and how the layout follows your screen.</p>
-    <details class="panel" id="profiles"><summary>Layouts and devices</summary>
+  </details>
+  <details class="more" id="system"><summary>This release</summary>
+    <p class="note">The release, its checks and limits, and how the layout follows your screen.</p>
+    <details id="profiles"><summary>Layouts and devices</summary>
     <p class="note">One ship, one operating system, many screens. The space on your screen picks the layout; every function is on every
       layout. Station names are fictional ship devices and stay <span class="st st-PROTOTYPE">PROTOTYPE</span> until canon names them.</p>
     <div class="scroll" tabindex="0"><table>
       <thead><tr><th scope="col">Layout</th><th scope="col">When</th><th scope="col">Station shown</th><th scope="col">Arrangement</th></tr></thead>
       <tbody>
-        <tr><td>Workstation</td><td>1100 px wide or more</td><td>OPS Console, Engineering or Simulation Workstation (by module)</td><td>modules and sections on top, panels beside the workspace</td></tr>
+        <tr><td>Workstation</td><td>1100 px wide or more</td><td>OPS Console, Engineering or Simulation Workstation (by page)</td><td>menu on top, panels beside the workspace</td></tr>
         <tr><td>Compact</td><td>700 to 1099 px wide</td><td>as Workstation</td><td>shorter ship line, one panel at a time</td></tr>
-        <tr><td>Personal Terminal</td><td>under 700 px wide or under 500 px high</td><td>Personal Terminal</td><td>modules at the bottom (a side rail in landscape), panels as sheets</td></tr>
+        <tr><td>Personal Terminal</td><td>under 700 px wide or under 500 px high</td><td>Personal Terminal</td><td>menu at the bottom (a side rail in landscape), panels as sheets</td></tr>
       </tbody></table></div>
     <p class="note" id="profile-now"></p>
     </details>
     <div id="release-review"><h3>Release review</h3>
     <div id="out"><p class="note">Loading release.json…</p></div>
     </div>
-  </section>
+  </details>
+  </div>
 </main>
 <script src="status.js"></script>
 <script src="../wos.js" defer></script>

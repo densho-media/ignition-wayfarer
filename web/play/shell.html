@@ -40,6 +40,9 @@ body { color: #d9e0e6; background: #07090c; overflow: hidden; touch-action: none
 .touch-first #exit { display: inline-flex; left: calc(env(safe-area-inset-left) + 8px); }
 .touch-first #full { left: calc(env(safe-area-inset-left) + 100px); }
 #full { position: fixed; z-index: 2; color: #d9e0e6; background: rgba(12, 16, 21, 0.86); border: 1px solid #26303a; border-radius: 4px; font: inherit; }
+#exit, #full { transition: opacity 0.6s; }
+.resting #exit, .resting #full { opacity: 0; }
+.touch-first.resting #exit, .touch-first.resting #full { opacity: 0.25; }
 #going[hidden], #stay[hidden] { display: none; }
 #going { position: fixed; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(320px, calc(100% - 32px)); padding: 14px 16px;
   text-align: center; background: rgba(12, 16, 21, 0.92); border: 1px solid #26303a; border-radius: 6px; pointer-events: none; }
@@ -220,6 +223,19 @@ const WAYFARER_SOUND = "sound.js";
       canvas.blur();
     } else canvas.focus();
   });
+  const REST_AFTER_MS = 4000;
+  let restTimer = 0;
+  function restControls() {
+    if (status.hidden && !document.querySelector('#exit:hover, #exit:focus-visible, #full:hover, #full:focus-visible')) document.documentElement.classList.add('resting');
+    else wakeControls();
+  }
+  function wakeControls() {
+    document.documentElement.classList.remove('resting');
+    clearTimeout(restTimer);
+    restTimer = setTimeout(restControls, REST_AFTER_MS);
+  }
+  for (const type of ['pointermove', 'pointerdown', 'wheel', 'touchmove', 'keydown', 'focusin']) addEventListener(type, wakeControls, { capture: true, passive: true });
+  wakeControls();
   const engine = new Engine(GODOT_CONFIG);
   // #122 split package: the start experience's resource packs download with the engine; a later experience's packs download when
   // the engine asks (WfPacks, godot/scripts/packs.gd) and are copied into its file system outside its frame loop. A failed download

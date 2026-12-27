@@ -273,6 +273,14 @@ class Page:
                        f"e.scrollIntoView({{block: 'center', behavior: 'instant'}}); const r = e.getBoundingClientRect(); "
                        f'return [r.x + r.width / 2, r.y + r.height / 2]; }})()')
 
+    def open_fold_around(self, selector):
+        summary = self.js(f'(() => {{ const fold = document.querySelector({json.dumps(selector)}).closest("details:not([open])"); if (!fold) return null; '
+                          "const summary = fold.querySelector('summary'); summary.scrollIntoView({block: 'center', behavior: 'instant'}); "
+                          'const r = summary.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()')
+        if summary:
+            self.click(*summary)
+            self.wait(f'document.querySelector({json.dumps(selector)}).checkVisibility()', 10)
+
 
 # Cost-Efficient Design: a still viewer draws on demand (viewer.js RENDER_BUDGET). After the active time runs out, a page nobody
 # touches draws at most one frame per idle_ms (plus one at the window's edge) and skips the animation frames between; the continuous
@@ -1425,10 +1433,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
         settled = heaps[0][1] + 200          # back on the start page, the renderers return to within 200 MB of the first visit
 
         def open_viewer():
-            page.send('Page.navigate', {'url': url + 'viewer/'})
+            page.send('Page.navigate', {'url': url + 'viewer/#view=threequarter&tools=1'})
             return page.wait('!!(window.wayfarer && window.wayfarer.model)', 240)
 
-        # B: the Overview's "Explore the ship" opens First look (#149) and Back returns; then Explore Ship opens from its direct link and
+        # B: the start page's "Ship" opens the light 3D page (#149) and Back returns; then Explore Ship opens from its direct link and
         # loads the viewer only (section 'viewer'). The experiences section alone (CI shard main-play) opens it too, without its interaction
         # checks, so the switching chain viewer -> interior -> exterior -> viewer stays whole.
         if 'viewer' in sections:
@@ -1438,11 +1446,11 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                    "(window.wayfarerExplore.ready || window.wayfarerExplore.error))", 240) and page.js('!!window.wayfarerExplore.ready')
             first_reqs, _ = traffic.since(mark)
             engine = [u for u, *_ in first_reqs if any(h in u for h in ('.wasm', '.pck', 'engine-', 'walk-', 'viewer.js', 'draco'))]
-            record_check('start: Explore the ship opens First look, with no engine or Explore Ship file', first_look and not engine,
+            record_check('start: Ship opens the light 3D page, with no engine or Explore Ship file', first_look and not engine,
                          path=page.js('location.pathname'), engine=engine[:3], error=page.js('window.wayfarerExplore?.error ?? null'))
             page.js('history.back()')
             back = page.wait("document.readyState === 'complete' && !!document.getElementById('go-explore')", 30)
-            record_check('start: Back from First look returns to the start page', back, path=page.js('location.pathname'))
+            record_check('start: Back from the ship returns to the start page', back, path=page.js('location.pathname'))
 
             page.send('Page.navigate', {'url': 'about:blank'})
             page.wait("location.href === 'about:blank'", 30)
@@ -1632,7 +1640,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
 
         # Back to the start page: the viewer's context is released (pagehide) and nothing of it stays loaded.
         page.click(*page.centre_of('.wos-bar .mark'))
-        page.wait("document.readyState === 'complete' && !!document.getElementById('go-interior')", 30)
+        page.wait("document.readyState === 'complete' && !!document.getElementById('go-explore')", 30)
         heaps.append(('start after viewer', heap(settled)))
 
         # C: the two experiences, each from its start-page choice: the launcher loads no engine; Start loads the engine and the pack
@@ -1677,7 +1685,10 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 return bool(opened)
 
             def launcher(name):
+                page.send('Page.navigate', {'url': url + 'experience/'})
+                page.wait(f"document.readyState === 'complete' && !!document.getElementById('go-{name}')", 30)
                 mark = traffic.mark()
+                page.js(f"document.getElementById('go-{name}').scrollIntoView({{block: 'center'}})")
                 page.click(*page.centre_of(f'#go-{name}'))
                 page.wait("document.readyState === 'complete' && !document.getElementById('start').disabled && "
                           "document.getElementById('size').textContent.includes('MB')", 30)
@@ -1691,6 +1702,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 mark = traffic.mark()
                 t0 = time.monotonic()
                 page.wait(f'!document.querySelector({json.dumps(button)}).disabled', 30)
+                page.open_fold_around(button)
                 page.click(*page.centre_of(button))
                 running = page.wait("window.wayfarerPlay && ['running', 'failed'].includes(window.wayfarerPlay.state)", 300) and \
                     page.js("window.wayfarerPlay.state") == 'running'
@@ -1939,6 +1951,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 record_check('phone: no horizontal overflow', not page.js('document.documentElement.scrollWidth > window.innerWidth'))
                 page.screenshot(out / 'phone_zoomed.png')
                 if build.get('engine_file'):
+                    page.click(*page.centre_of('#tools-toggle'))
                     page.click(*page.centre_of('#engine-toggle'))
                     page.wait("!!(window.wayfarer.inspect().data())", 120)
                     page.js(f"window.wayfarer.inspect().selectPart('N1', '{ENGINE_COIL}', {{frame: true}})")
@@ -1955,8 +1968,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 record_check('phone: model loaded', False)
         if 'pages' in sections:
             page.send('Page.navigate', {'url': url + 'status/'})
-            rendered = page.wait("document.querySelectorAll('section.panel').length >= 6", 30)
-            record_check('status page renders release.json', rendered and release['release'] in page.js('document.body.innerText'))
+            rendered = page.wait("document.querySelectorAll('#out section.panel').length >= 4", 30)
+            record_check('status page renders release.json', rendered and release['release'] in page.js('document.body.textContent'))
             page.screenshot(out / 'status.png')
             # Status · Benchmark (#145) on the phone: one Run button, nothing loaded or run before it is pressed, no horizontal overflow
             if 'status/benchmark/index.html' in release.get('files', {}):

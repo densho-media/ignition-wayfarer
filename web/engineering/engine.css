@@ -1,4 +1,4 @@
-/* The engine picture that explains itself (tools/story_engine.py) and the picture strip of the Engineering page (tools/story_how.py) */
+/* The engine picture that explains itself (tools/story_engine.py) and the ship with its five parts on the Engineering page (tools/story_how.py) */
 .eng { margin: 0 0 14px; padding: 0; background: #090c11; border: 1px solid var(--line-strong); border-radius: var(--r-2); overflow: hidden; }
 .eng-view { position: relative; }
 .eng-view img { display: block; width: 100%; height: auto; }
@@ -41,38 +41,44 @@
 .eng-group h3 i { flex: none; width: 14px; height: 14px; border-radius: 3px; }
 .eng-group p { margin: 0 0 8px; }
 
-.how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 34px; padding: 0; list-style: none; }
-.how > li:first-child { grid-column: 1 / -1; }
-.how a.how-card { display: flex; flex-direction: column; height: 100%; color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-strong);
-  border-radius: var(--r-2); overflow: hidden; }
-.how a.how-card, .how a.how-card:hover { text-decoration: none; }
-.how a.how-card:hover { border-color: var(--accent); }
+.how { scroll-margin-top: calc(var(--bar-h) + 96px); }
+.how-head { text-align: center; }
+.story .how-head .lead { margin-left: auto; margin-right: auto; }
+.how-parts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: #08090d; }
+.how-parts a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 4px; text-align: center; font-size: 17px; line-height: 1.2;
+  font-weight: 600; color: var(--ink-strong); text-decoration: underline; text-decoration-color: var(--control-edge); text-underline-offset: 5px; }
+.how-parts a:hover { text-decoration-color: currentColor; }
+.how:has(+ .parts > #part-engines:target) [href="#part-engines"], .how:has(+ .parts > #part-radiators:target) [href="#part-radiators"],
+.how:has(+ .parts > #part-rings:target) [href="#part-rings"], .how:has(+ .parts > #part-tanks:target) [href="#part-tanks"],
+.how:has(+ .parts > #part-shield:target) [href="#part-shield"] { color: var(--action); text-decoration-color: currentColor; }
+.story .parts:not(:has(.part:target)), .story .part { display: none; }
+.story .part:target { display: grid; gap: 14px; scroll-margin-top: calc(var(--bar-h) + 52px); }
+.story .part h2 { margin: 0; }
+.story .part > p { margin: 0; font-size: 18px; max-width: 60ch; }
+.story:has(.part:target) .how-go { display: none; }
+.how-go { justify-content: center; }
 .how-view { position: relative; display: block; background: #08090d; overflow: hidden; }
 .how-view > :is(img, svg:not(.eng-over, .eng-lines)) { display: block; width: 100%; height: auto; }
 .how-view.crop { aspect-ratio: 16 / 7; }
 .how-view .eng-n { width: 20px; height: 20px; font-size: 12px; }
-.how-text { padding: 12px 16px 14px; }
-.how-text strong { display: block; font-size: 17px; color: var(--ink-strong); }
-.how-text span { color: var(--ink); }
-.how .wos-tc { position: static; align-self: flex-start; margin: 0 16px 14px; }
 .how-labels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: #08090d; }
 .how-labels b { padding: 8px 2px; text-align: center; font-size: 13px; line-height: 1.25; color: #f4f8fc; }
 .how-labels small { display: block; font-size: 12px; font-weight: 400; color: #b9c3cf; }
 .blade { fill: #ff7a3c; mix-blend-mode: screen; animation: how-blade 4s ease-in-out infinite; }
 .glow-out { stroke: #ffb27a; stroke-width: 3; stroke-dasharray: 6 12; fill: none; animation: eng-rays 0.9s linear infinite; }
-.how .ring { transform-origin: center; transform-box: fill-box; animation: how-ring 15s linear infinite; }
-.how .turn { transform-origin: center; transform-box: fill-box; animation: how-turn 6s ease-in-out infinite; }
+.part .ring { transform-origin: center; transform-box: fill-box; animation: how-ring 15s linear infinite; }
+.part .turn { transform-origin: center; transform-box: fill-box; animation: how-turn 6s ease-in-out infinite; }
 @keyframes how-blade { 0%, 100% { opacity: 0.12; } 55% { opacity: 0.55; } }
 @keyframes how-ring { to { transform: rotate(360deg); } }
 @keyframes how-turn { 0%, 15% { transform: rotate(0); } 85%, 100% { transform: rotate(-180deg); } }
 @media (max-width: 700px) {
-  .how { grid-template-columns: minmax(0, 1fr); }
+  .how-parts a { font-size: 13px; padding: 0 2px; }
   .eng-labels :is(a, span) { font-size: 12px; padding: 0 2px; }
   .eng-turn { width: calc(100% - 24px); margin-right: 12px; }
   .eng-n { width: 20px; height: 20px; font-size: 12px; }
   .how-labels b { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flow, .glow, .blade, .glow-out, .how .ring, .how .turn { animation: none; }
+  .flow, .glow, .blade, .glow-out, .part .ring, .part .turn { animation: none; }
   .blade { opacity: 0.4; }
 }
