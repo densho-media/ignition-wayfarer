@@ -115,7 +115,8 @@ def build(hum, out_dir, revision, built, page):
 <p><b>Turning is not changing course.</b> The ship first rotates a quarter turn: its nose points across the corridor, but it still moves the way it did. Only thrust along the new
 direction changes the velocity, and only velocity held over time moves the path. A 356 m ship turns slowly, because its ends may feel at most {A["lateral_end_g"]:g} g sideways
 (radiator blades and rings): a quarter turn takes about half a minute {cls("THEORY")}.</p>
-<p><b>The structure decides what thrust is allowed.</b> Today's ship carries its own drive, 0.14 to 0.37 g, and no more. Only a research version with a
+<p><b>The structure decides what thrust is allowed.</b> Today's ship flies at 0.14 to 0.37 g; its outer beams would also carry the engines' full
+46 MN, about 0.3 g with full tanks. Only a research version with a
 braced core and a surge reserve flies 3 g for an hour or 10 g for a minute {cls("FICTION")}; the emergency costs {nat["propellant_t"]:.0f} to {stk["propellant_t"]:.0f} t of
 reaction mass and loads the core to about {100 * nat["peak_structure_use"]:.0f} % of its limit, the ramp's dynamic load included.</p>
 <p><b>The body decides who flies.</b> At 10 g a natural pilot on the couch keeps a capability of about {nat["lowest_capability"]:.2f}: conscious, but below the {d["operate_cap"]:g} the model

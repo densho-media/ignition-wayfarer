@@ -2771,7 +2771,8 @@ def targets_section(spec, revision):
       <dd>Lying on a couch, an unmodified person stays conscious through {EMERGENCY_G} g for a minute but can work only up to
         {hg["couch:natural"]["op_60s"]:.1f} g. Standing up, {EMERGENCY_G} g is out of the question. <a href="human-g/">Human limits</a>.</dd>
       <dt>What our models reach</dt>
-      <dd>The structure of the ship shown today holds at most {wsi["peak_g"]:.2f} g.</dd>
+      <dd>The ship shown today flies at up to {wsi["peak_g"]:.2f} g. Its structure is calculated for the engines' <a href="studies/outer-frame/">full push</a>,
+        about 0.3 g with full tanks, also with one engine off or one outer beam cut.</dd>
       <dd>A what-if ship with a <a href="variants/fortress/">braced core</a> is sized to carry {EMERGENCY_G} g for a minute.
         <a href="fortress/">Three ships compared</a>.</dd>
       <dd>In the <a href="flight/">High-g flight</a> simulation an emergency burn at {EMERGENCY_G} g ({sc["committed_s"]["emergency"]:.0f} s, up to
