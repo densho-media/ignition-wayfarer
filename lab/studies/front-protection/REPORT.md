@@ -36,7 +36,7 @@ The full table is in `TABLE.md`. Every variant uses the same dust, flight and sh
 
 The lances are sized for 0.56 g along the ship and 0.05 g sideways, times 1.12 for the thrust ramp and 1.4 as reserve. The stress and
 buckling reserves are about 40, because stiffness sets the size. The extended lance bends at 0.51 Hz, clear of the ship's own first
-frequencies of 0.14 to 0.16 Hz, and its tip moves 5 cm. The lances would also hold a 1.5 g surge extended, but the flight rule stays
+frequency of 0.114 Hz at full thrust, and its tip moves 5 cm. The lances would also hold a 1.5 g surge extended, but the flight rule stays
 simple: **above 0.56 g, for docking and for spacewalks they are pulled in.** Joint play and wear are not calculated.
 
 ## Damage and repair
