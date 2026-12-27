@@ -135,7 +135,7 @@ class PartsBatch extends THREE.BatchedMesh {
 // Materials that differ in name only share one submission.
 const LOOK = ['roughness', 'metalness', 'emissiveIntensity', 'envMapIntensity', 'opacity', 'alphaTest', 'side', 'flatShading', 'wireframe',
               'depthTest', 'depthWrite', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits', 'toneMapped'];
-const lookKey = m => [m.color.toArray(), m.emissive.toArray(), ...LOOK.map(k => m[k]), m.customProgramCacheKey(),
+const lookKey = m => [m.color.toArray(), m.emissive.toArray(), ...LOOK.map(k => m[k]), m.customProgramCacheKey(), m.userData.skin,
                       ...(m.clippingPlanes || []).map(p => [...p.normal.toArray(), p.constant])].join('|');
 
 // assign(lookOf) follows every change of a part's material or visibility; lookOf(mesh) names what the part is drawn with:

@@ -45,6 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src/wayfarer'))
 import blade_inspection
 import representation
 import fuel_system
+import ship_skin
 import vertex_cluster
 import vertex_inspect
 import vertex_magnet
@@ -336,6 +337,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     shield = manifest['look']['exterior']['grammar'].get('fractal_shield')
     hero = dict(manifest['look']['hero'], sky_glsl=(root / 'godot/shaders/hero_sky.gdshaderinc').read_text())
     hero.pop('finishes')
+    skin = publish_skin(root, viewer, manifest['look']['skin'])
     # Vertex drive states (owner brief 2026-11-14): the one shared effect definition's opacities per named state and engine, keyed by
     # the GLB nodes that carry each effect object (vertex_cluster.effect_states); none when the Fiji representation is active.
     drive_file = engine_file = geometry_file = None
@@ -413,7 +415,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
              'glb': {**{k: glb[k] for k in ('bytes', 'nodes', 'mesh_nodes', 'meshes', 'materials', 'extensions_required')}, 'json_chunk_bytes': {'export': slim[0], 'browser': slim[1]}},
              'glb_sha256': glb_sha, 'glb_file': glb_file, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'hero': hero, 'drive_file': drive_file,
              'engine_file': engine_file, 'engine_parts_file': geometry_file, 'fuel_file': fuel_file, 'blade_file': blade_file,
-             'shield': shield, 'pipeline': built, 'model_identity': site_identity(root, built, release_build)}
+             'shield': shield, 'skin': skin, 'pipeline': built, 'model_identity': site_identity(root, built, release_build)}
     (viewer / 'build.json').write_text(json.dumps(build, indent=2) + '\n')
     play = None
     if with_play:
@@ -469,13 +471,23 @@ def tool_versions():
     return out
 
 
+def publish_skin(root, viewer, skin):
+    """The ship skin's record with its pattern text and its one tile, both copied into the viewer (web/viewer/skin.js reads them)."""
+    files = {}
+    for key, source, suffix in (('glsl_file', ship_skin.PATTERN, 'glsl'), ('grain_file', ship_skin.GRAIN, 'png')):
+        data = (root / source).read_bytes()
+        files[key] = f'model/{Path(source).stem.replace("_", "-")}-{hashlib.sha256(data).hexdigest()[:12]}.{suffix}'
+        (viewer / files[key]).write_bytes(data)
+    return {**skin, **files}
+
+
 def release_record(root, site, build, play, revision, dirty, built, engineering=None, shell=None, first_look=None):
     """release.json: what this site is, what it was built from and what each experience downloads (the checks add `tests`)."""
     files = {p.relative_to(site).as_posix(): {'bytes': p.stat().st_size, 'sha256': pipeline.sha256(p)}
              for p in sorted(site.rglob('*')) if p.is_file()}
     size = lambda names: sum(files[n]['bytes'] for n in names)
-    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/view-controls.js', 'viewer/engine-words.js', 'viewer/part-names.js', 'viewer/rooms.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/build.json',
-                    f"viewer/{build['nodes_file']}", f"viewer/{build['shield_file']}",
+    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/view-controls.js', 'viewer/engine-words.js', 'viewer/part-names.js', 'viewer/rooms.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/skin.js', 'viewer/build.json',
+                    f"viewer/{build['nodes_file']}", f"viewer/{build['shield_file']}", *(f'viewer/{f}' for f in (build['skin']['glsl_file'], build['skin']['grain_file'])),
                     f"viewer/{build['glb_file']}", *[n for n in files if n.startswith('viewer/vendor/') and n.endswith(('.js', '.wasm'))]]
     inspect_files = [f"viewer/{build['engine_file']}", f"viewer/{build['engine_parts_file']}", 'viewer/inspect.js'] if build.get('engine_file') else []
     release = {

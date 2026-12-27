@@ -728,6 +728,7 @@ func _apply_mechanisms() -> void:
 	for id in frames:
 		if id != "STATIONARY":
 			frames[id]["node"].basis = Basis(frames[id]["axis"], frames[id]["angle"])
+			WfShipSkin.turn(id, frames[id]["angle"] * frames[id]["axis"].x)
 	for name in closures:
 		var c: Dictionary = closures[name]
 		if c.get("shown_value") == c["value"]:

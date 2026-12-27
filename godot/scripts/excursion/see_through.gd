@@ -68,7 +68,7 @@ func _wear_fading_materials(mesh: MeshInstance3D) -> void:
 	var solid := []
 	for i in mesh.mesh.get_surface_count():
 		solid.append(mesh.get_surface_override_material(i))
-		var material := mesh.get_active_material(i) as BaseMaterial3D
+		var material := WfShipSkin.plain(mesh.get_active_material(i)) as BaseMaterial3D
 		if material != null:
 			var fading := material.duplicate() as BaseMaterial3D
 			fading.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS

@@ -2009,8 +2009,8 @@ from `look.runtime_grammar`) apply the same `[production.exterior]` data. Depict
 - **Library coverage:** every exterior-visible generated material has a family or keeps its own look (probe of the saved vehicle):
   the 450 K warm panels take the dark thermal depiction (no capacity credit), the coolant trunks, bellows and the hub's rotor-interface
   parts graphite, the crew tubes, transfer drums and the port neck light shell; `none` now keeps the material's own colour (the
-  exterior lights' lenses). Hatches and closures stay proxy grey (physics-locked), as do the SIMPLIFIED/HOLD drive core, tanks and EYE
-  optics.
+  exterior lights' lenses). Hatches and closures stay proxy grey (physics-locked); the engines, tanks, shields and beams take the
+  material they are made of (docs/MATERIALS.md "The ship's outside").
 - **Ram face** (`[production.exterior.ram_face]`, ILLUSTRATIVE, OWN-P4-LOCKED (b)): on the forward-facing faces of the disruptor layer and
   the Bow Shield skin ahead of X 110 m, a running-bond tile pattern (1.6 × 0.8 m, dark 30 mm seams), each tile's value varied by ±4.5 % and 3 %
   of the tiles a fresh repair; no tile size, layer or repair-rate claim. `fractal_shield.pattern = "running_bond"` selects it; the
@@ -2032,10 +2032,12 @@ from `look.runtime_grammar`) apply the same `[production.exterior]` data. Depict
   look builds the same formulas as nodes (`hero_preview.fractal_nodes`, Blender white noise for the hash, fixed footprint, Bump node).
   `python3 src/wayfarer/fractal_shield.py [--png out.png --centre y z --half m]` prints the fit screen and draws a preview raster.
 - **Exterior production families** (2026-11-01, depiction only): every thermal surface reads by its own finish: the HOT blades keep the
-  dark COAST depiction, WARM/LOW are matte white ceramic (`xf_ceramic`, two panel lots), the bulkhead layers polished Mo, Ti and gold
-  foil (`xf_foil_mo/ti/au`, two lots each), its trusses near-black C/C; the cryogenic vessels wear quilted aluminized MLI (`xf_mli`) and
-  the transfer lines insulation wrap (`xf_insul_line`); deck, skirts and guides structure grey, valves and cryocoolers graphite.
-  `[production.exterior.surface]` adds foil pillowing, MLI quilting and crinkle and ceramic lot jitter (`hero_preview.finish`). The
+  black COAST depiction, WARM/LOW are matte white ceramic (`xf_ceramic`, two panel lots), the bulkhead layers polished Mo, Ti and gold
+  foil (`xf_foil_mo/ti/au`, two lots each), its trusses near-black C/C; the cryogenic vessels wear quilted aluminized MLI, metal side out
+  on hydrogen and deuterium (`xf_mli`), gold polyimide side out on helium-3 (`xf_mli_gold`), and the transfer lines insulation wrap
+  (`xf_insul_line`); deck and guides bare titanium, skirts carbon fibre, valves and cryocoolers graphite.
+  `[production.exterior.surface]` adds foil pillowing, MLI quilting and crinkle and ceramic lot jitter to the review stills
+  (`hero_preview.finish`); the hero look, the website and the games draw the ship skin instead (docs/MATERIALS.md "The ship's outside"). The
   coatings' optical data stay in `[radiators.zones]`; a shader qualifies nothing.
 - **Wear layer** (`[production.exterior.wear]`, off for the Y155 launch baseline): handling grime on service covers, heat staining on the
   root boots and blade frames, load marks on structure and machinery, faint weathering on shells; on the ram face denser repairs, more
@@ -2151,7 +2153,7 @@ interior standard).
   (blue ≤ 3 %, amber ≤ 10 %, ochre ≤ 8 %).
 - **Blender/Godot mapping:** `[[production.exterior.ship_families]]` maps generated engineering materials by name prefix to a family
   (`production_detail.ship_family`; `none` keeps the material's own display look); production materials keep their pack finishes;
-  unmatched materials (interiors, display layers, the SIMPLIFIED/HOLD drive core, tanks and EYE optics) keep the hero proxy grey. The
+  unmatched materials (interiors, display layers, EYE optics) keep the hero proxy grey. The
   grammar look `hero_preview.dress(grammar=True)` applies it in memory for stills, including the dark COAST blade depiction; the 1800 K
   IGNITION emission is unchanged. The runtime exterior applies the same mapping (S9).
 - **Review set:** `presentation/p4_review.py` renders the matched cameras from the saved assets in the grammar look (or the pre-Phase-4

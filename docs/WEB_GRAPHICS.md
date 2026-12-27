@@ -191,6 +191,12 @@ Rules for every review:
   carries the sun, fill, sky and exposure as `look.hero` in the manifest and `hero` in `build.json`. `godot/scripts/hero_look.gd` (spacewalk,
   helm), `web/viewer/hero-look.js` (Ship 3D, Explore) and `presentation/hero_look.py` (Blender stills) read it; the sky is one shader text,
   `godot/shaders/hero_sky.gdshaderinc`. False colours belong only to the viewer's Subsystems, Engine and Hybrid styles.
+  The surface over those finishes (quilts, creases, joints, brushing, heat colours) is the ship skin, manifest `look.skin` and `skin` in
+  `build.json`: one shader text, `godot/shaders/ship_skin.gdshaderinc`, one shader program for every family and one 256 px tile
+  (`godot/textures/ship_grain.png`, 113 kB), drawn by `web/viewer/skin.js`, `godot/scripts/ship_skin.gd` and `presentation/skin_cycles.py`
+  (docs/MATERIALS.md "The ship's outside"). Lines fade by their share of a pixel and the tile by its smaller copies, so nothing flickers far away.
+  Cost in Ship 3D (SW, llvmpipe or SwiftShader, relative only, 960 x 540, median of 9 frames against main): whole ship +20 %, close views +10 to +40 %,
+  most of it the two tile samples per pixel; +9 shader programs, one texture. HW PENDING.
   `python3 tools/hero_sheet.py <site> --generated <package>` photographs the same views in all three programs side by side.
 - **Colour management.** Blender works in linear with AgX/Filmic view transforms; three.js outputs sRGB with AgX; Godot uses AgX on an
   LDR RGBA8 buffer. Exposure and tonemap choices are reviewed per experience against the Blender review stills, not matched number by

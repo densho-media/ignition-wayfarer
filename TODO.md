@@ -451,6 +451,10 @@ exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device
   reference phone, Android tab memory, a real 4G cold load, the walk handoff) and whether #146's batching (578 draw calls, +31 MB GPU
   buffers, about 0.4 s SW of merging at load) pays on a phone (#145). The wire headroom is 0.45 % of 5 MB: win margin before any growth,
   never raise the budget silently. Evidence: `references/evidence/gfx_explore_first_look.json`, `gfx_explore_draw_calls_146.json`.
+- [ ] **GFX-11 — The ship's real materials (issue 87, 2026-12-27).** Families, light and the shared surface pattern are built for the parts that
+  keep their shape (docs/MATERIALS.md "The ship's outside"). Left: the final pass over the changed middle, stern and front (their new parts
+  into `ship_families`, the Bow Shield's plates, wear with a cause at the bow, hatches and docking ports), new model pictures with the new
+  baseline, and a check on a real phone and a Mac with weak graphics (HW PENDING).
 - [ ] **Fusion Ignition page (P08) follow-ups.** Render on demand while paused (it draws every frame today) and the Dust page's
   pixel-ratio policy; SW numbers in `references/evidence/gfx_fusion_ignition.json`, HW PENDING.
 

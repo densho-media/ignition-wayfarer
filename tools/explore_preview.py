@@ -26,7 +26,7 @@ ENCODER_SCRIPTS = ('encode.mjs', 'ship3d.mjs')
 MESHOPT_DECODER = 'package/examples/jsm/libs/meshopt_decoder.module.js'
 WIRE_BUDGET_BYTES = 5_000_000
 VIEW_PAGE_FILES = ('explore/index.html', 'explore/explore.css', 'explore/explore.js', 'explore/batch.js', 'explore/vendor/meshopt_decoder.module.js',
-                   'explore/build.json', 'site.css', 'wos.js', 'viewer/shield.js', 'viewer/hero-look.js')
+                   'explore/build.json', 'site.css', 'wos.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/skin.js')
 THREE_MODULES = ('three.module.min.js', 'addons/loaders/GLTFLoader.js', 'addons/controls/OrbitControls.js',
                  'addons/environments/RoomEnvironment.js', 'addons/utils/BufferGeometryUtils.js')
 FIRST_LOOK_THUMB = f'thumbs/{wos.shown_as("first-look")}-480.webp'
@@ -99,9 +99,9 @@ def walk_files(site):
     return sorted([play, *(site / 'play' / f for f in json.loads(play.read_text())['loads']['interior'])])
 
 
-def view_files(site, glb_file, shield_file, parts_file):
+def view_files(site, glb_file, viewer_build, parts_file):
     three = [site / 'viewer/vendor/three' / m for m in THREE_MODULES]
-    return [site / f for f in VIEW_PAGE_FILES] + three + [site / FIRST_LOOK_THUMB, site / 'viewer' / shield_file, site / 'explore' / glb_file,
+    return [site / f for f in VIEW_PAGE_FILES] + three + [site / FIRST_LOOK_THUMB, *(site / 'viewer' / f for f in (viewer_build['shield_file'], viewer_build['skin']['glsl_file'], viewer_build['skin']['grain_file'])), site / 'explore' / glb_file,
                                                           site / 'explore' / parts_file]
 
 
@@ -142,9 +142,9 @@ def build(site, cache, three_tarball):
     record = {'contract': 'WF_EXPLORE_FIRST_LOOK', 'version': 1, 'glb_file': glb_file, 'glb_bytes': (explore / glb_file).stat().st_size,
               'glb_sha256': glb_sha, 'source_glb': viewer_build['glb_file'], 'git_revision': viewer_build['git_revision'], 'model_identity': viewer_build['model_identity'],
               'hidden_nodes': sorted({*drive_effect_nodes(site, viewer_build), *display_only_nodes(site, viewer_build)}), 'parity': parity,
-              'shield': viewer_build['shield'], 'hero': viewer_build['hero'], 'shield_file': f"../viewer/{viewer_build['shield_file']}", 'parts_file': parts_file,
+              'shield': viewer_build['shield'], 'hero': viewer_build['hero'], 'skin': viewer_build['skin'], 'shield_file': f"../viewer/{viewer_build['shield_file']}", 'parts_file': parts_file,
               'wire': {'view_gzip_bytes': None, 'walk_gzip_bytes': sum(gzip_bytes(p) for p in walk) or None}}
-    loads = view_files(site, glb_file, viewer_build['shield_file'], parts_file)
+    loads = view_files(site, glb_file, viewer_build, parts_file)
     record['wire']['view_gzip_bytes'] = sum(gzip_bytes(p) for p in loads if p.name != 'build.json')
     (explore / 'build.json').write_text(json.dumps(record, separators=(',', ':')))
     wire_bytes = sum(gzip_bytes(p) for p in loads)
