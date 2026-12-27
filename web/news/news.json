@@ -1,4 +1,5 @@
 [
+ {"date": "2026-12-27", "title": "A quieter site", "text": "The ship comes first on every page. Numbers, sources and tools open when you ask for them.", "href": "./", "link": "See the start page"},
  {"date": "2026-12-25", "title": "Simulations you see at once", "text": "Every simulation now starts on the first screen, and High-g flight shows the ship from outside as the debris cloud passes.", "href": "simulations/", "link": "Open the simulations"},
  {"date": "2026-12-25", "title": "Visit Luna Yard", "text": "Ride the lift up from the Moon, cross the harbour and see the ship at its berth in 3D.", "href": "engineering/build/#visit-surface", "link": "Visit Luna Yard"},
  {"date": "2026-12-24", "title": "A helm room and a window", "text": "You can walk into the control room, sit at the pilot's console and look out at the rings from the lookout.", "href": "interior/", "link": "Walk inside"},
@@ -6,7 +7,7 @@
  {"date": "2026-12-23", "title": "Clearer from the first minute", "text": "Larger text and simpler controls inside, outside and at the helm, shorter pages, and one set of labels that says how far to trust each claim.", "href": "labels/", "link": "What the labels mean"},
  {"date": "2026-12-23", "title": "Fly round the whole ship", "text": "The spacewalk now starts with a flight round Wayfarer in the EVA suit, with a 3D map that shows where you are.", "href": "exterior/", "link": "Go outside"},
  {"date": "2026-12-23", "title": "A tour of both habitat rings", "text": "Walking inside now starts with a guided tour of the two rings, stop by stop.", "href": "interior/", "link": "Walk inside"},
- {"date": "2026-12-21", "title": "Crew and drone on the front page", "text": "Two new pictures show life aboard and outside. Each one opens the place it shows.", "href": "#aboard", "link": "See the pictures"},
+ {"date": "2026-12-21", "title": "Crew and drone on the front page", "text": "Two new pictures show life aboard and outside. Each one opens the place it shows.", "href": "experience/", "link": "See the pictures"},
  {"date": "2026-12-20", "title": "The site works on a phone", "text": "Three places to go, the ship first, and the science told as five questions you can try out.", "href": "simulations/", "link": "Open the questions"},
  {"date": "2026-12-17", "title": "First look: the ship in seconds", "text": "A light version of the 3D ship opens at once. Tap a part and it tells you what it does.", "href": "explore/", "link": "Explore the ship"},
  {"date": "2026-12-14", "title": "The current ship", "text": "Wayfarer got its closed bow shield, the armoured engine crown and the shield at the stern.", "href": "viewer/", "link": "Open the ship in 3D"}

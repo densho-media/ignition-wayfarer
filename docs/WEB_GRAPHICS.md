@@ -35,7 +35,7 @@ These restate AGENTS.md "Web Graphics Engineering" with their technical conseque
 Drive workbooks → data/wayfarer_3d.toml → shared formulas (src/wayfarer/*.py) → Blender generators → saved assets (assets/*.blend)
    → export/godot.py (one exporter, RT-005 mesh sharing, manifests with IDs, zones, layers, look, lights)
         ├─ COAST GLB + Draco  → web/viewer (three.js 0.170.0)                     Explore Ship, Engineering compare/ and build/ pages
-        │    └─ re-encoded with meshopt (tools/explore_preview.py) → web/explore    Explore · First look
+        │    └─ re-encoded with meshopt (tools/explore_preview.py) → web/explore    Ship, the light 3D page
         └─ DOCKED GLB + rig   → Godot 4.7.2 import → web export (single-threaded)   Explore Interior (walk), Explore Exterior (EVA Ops)
 ```
 
@@ -52,7 +52,7 @@ headers. Budgets in `tools/web_export.py` (raw bytes): start page 76 kB (`index.
 (`web-explorer.yml`) builds every branch, checks it in headless Chrome under SwiftShader (begin-frame control for the equivalence run)
 and deploys only `main`.
 
-Explore · First look (`web/explore/explore.js`, #133 from the #128 study): the viewer's own COAST GLB re-encoded at build time by the
+Ship, the light 3D page (`web/explore/explore.js`, #133 from the #128 study): the viewer's own COAST GLB re-encoded at build time by the
 pinned gltf-transform 4.2.1 `meshopt` (reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
 lockfile) into a file with the same nodes, meshes, materials and triangles (the build compares them), decoded by three.js's 6 kB meshopt
 module (no wasm fetch). Same lights, tone mapping, field of view, framing and `#cam=` bookmarks as the viewer; drive effect nodes hidden as

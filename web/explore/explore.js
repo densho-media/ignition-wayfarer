@@ -30,7 +30,9 @@ const stage = document.getElementById('stage');
 const canvas = document.getElementById('view');
 const status = document.getElementById('status');
 const hint = document.getElementById('hint');
-const fullViewerLinks = [document.getElementById('go-full'), document.getElementById('list-full'), ...document.querySelectorAll('.wos-subw a[href$="viewer/"]')];
+const fullViewerLinks = [document.getElementById('go-full'), document.getElementById('list-full')];
+const toolsButton = document.getElementById('tools-open');
+const tools = document.getElementById('tools');
 const sheet = document.getElementById('sheet');
 const partsButton = document.getElementById('parts-open');
 const explore = window.wayfarerExplore = { ready: false, error: null, model: null, draws: 0, startedMs: performance.now(), readyMs: null };
@@ -65,7 +67,7 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true });
 } catch (error) {
-  fail('This browser cannot show 3D here. The picture shows the ship, and every link below still works.', error);
+  fail('This browser cannot show 3D here. The picture shows the ship, and the menu still works.', error);
 }
 
 if (renderer) {
@@ -190,7 +192,7 @@ if (renderer) {
   }
 
   function carryPoseToFullViewer() {
-    for (const link of fullViewerLinks) link.href = `../viewer/#${viewerPose()}`;
+    for (const link of fullViewerLinks) link.href = `../viewer/#${viewerPose()}&tools=1`;
   }
 
   function letGo() {
@@ -207,7 +209,11 @@ if (renderer) {
   const view = createViewControls({
     THREE, camera, controls, canvas, bounds: () => shipBox, whole: () => { frameShip(); wake(); }, letGo, goTo: goToSpot, changed: wake,
   });
-  document.querySelector('.explore-tools').append(view.modeButtons());
+  tools.prepend(view.modeButtons());
+  toolsButton.addEventListener('click', () => {
+    tools.hidden = !tools.hidden;
+    toolsButton.setAttribute('aria-expanded', String(!tools.hidden));
+  });
   showHelp(hint, { pick: true });
 
   function hideHint() {
@@ -451,9 +457,9 @@ if (renderer) {
     const actions = part.actions.map((action, i) => Object.assign(document.createElement('a'), {
       className: i ? 'button secondary' : 'button', href: `../${action.href}`, textContent: action.label,
     }));
-    const inViewer = Object.assign(document.createElement('a'), { className: 'button secondary', textContent: 'Show in Ship 3D', href: '../viewer/' });
-    inViewer.addEventListener('pointerdown', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}`; });
-    inViewer.addEventListener('focus', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}`; });
+    const inViewer = Object.assign(document.createElement('a'), { className: 'button secondary', textContent: 'Show with the tools', href: '../viewer/' });
+    inViewer.addEventListener('pointerdown', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}&tools=1`; });
+    inViewer.addEventListener('focus', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}&tools=1`; });
     el('part-actions').replaceChildren(...actions, inViewer);
     el('part-subsystem').textContent = `Subsystem ${part.id}: ${part.subsystem}.`;
     el('part-maturity').textContent = `Maturity: ${part.maturity}`;
@@ -592,13 +598,6 @@ if (renderer) {
     else if (!event.shiftKey && document.activeElement === last) { first.focus(); event.preventDefault(); }
   });
   el('reset-view').addEventListener('click', () => { if (shipBox) { frameShip(); wake(); } });
-  el('go-ship').addEventListener('click', (event) => {
-    event.preventDefault();
-    if (!shipBox) return;
-    if (!sheet.hidden) closeSheet();
-    frameShip();
-    wake();
-  });
   dockedSheet.addEventListener('change', () => { applySheetOffset(); wake(); });
 
 
@@ -654,5 +653,5 @@ if (renderer) {
     wake();
   }
 
-  load().catch((error) => fail('The ship could not be loaded here. The picture shows it, and every link below still works.', error));
+  load().catch((error) => fail('The ship could not be loaded here. The picture shows it, and the menu still works.', error));
 }

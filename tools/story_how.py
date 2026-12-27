@@ -1,5 +1,6 @@
-"""How the ship works in five pictures, at the top of the Engineering page. Ship and engine are pictures of the model; the trip and the ring are drawings
-whose numbers come from the parameters and the mission replay."""
+"""The top of the Engineering page: the ship in one picture with five named parts, and each part opens its own picture, a few words and one
+experiment. Ship and engine are pictures of the model; the trip and the ring are drawings whose numbers come from the parameters and the
+mission replay."""
 import json
 import math
 from html import escape as esc
@@ -14,7 +15,8 @@ SIDE_SMALL = '../thumbs/ship-side-960.webp'
 SIDE_WIDTH, SIDE_HEIGHT = 1920, 640
 SIDE_SHIP_PIXELS = 1720        # from the engine exits to the bow of the shield in the ship-side picture
 AIRLINER_LENGTH_M = 71
-SIDE_LABELS = (('Engines', 235, 245), ('Radiators', 700, 260), ('Turning rings', 1245, 225), ('Tanks', 1480, 235), ('Shield', 1740, 190))
+SIDE_LABELS = (('engines', 'Engines', 235, 245), ('radiators', 'Radiators', 700, 260), ('rings', 'Turning rings', 1245, 225), ('tanks', 'Tanks', 1480, 235),
+               ('shield', 'Shield', 1740, 190))
 
 
 def _airliner(x, y, length):
@@ -27,9 +29,9 @@ def _airliner(x, y, length):
 def ship_view(engine_reach_m):
     airliner = AIRLINER_LENGTH_M * SIDE_SHIP_PIXELS / engine_reach_m
     lines = ''.join(f'<line x1="{(i + 0.5) * SIDE_WIDTH / len(SIDE_LABELS):.0f}" y1="0" x2="{x}" y2="{y}"/><circle cx="{x}" cy="{y}" r="7"/>'
-                    for i, (_, x, y) in enumerate(SIDE_LABELS))
-    names = ''.join(f'<b>{esc(name)}</b>' for name, *_ in SIDE_LABELS)
-    return (f'<span class="how-labels">{names}</span><span class="how-view"><img src="{SIDE_SMALL}" srcset="{SIDE_SMALL} 960w, {SIDE} 1920w" sizes="(min-width: 1100px) 1060px, 100vw" '
+                    for i, (_, _, x, y) in enumerate(SIDE_LABELS))
+    names = ''.join(f'<a href="#part-{part}">{esc(name)}</a>' for part, name, *_ in SIDE_LABELS)
+    return (f'<nav class="how-parts" aria-label="Parts of the ship">{names}</nav><span class="how-view"><img src="{SIDE_SMALL}" srcset="{SIDE_SMALL} 960w, {SIDE} 1920w" sizes="(min-width: 1100px) 1060px, 100vw" '
             f'width="{SIDE_WIDTH}" height="{SIDE_HEIGHT}" alt="The whole ship from the side: four engines, long radiators, two rings, tanks and the shield in front" decoding="async">'
             f'<svg class="eng-lines" viewBox="0 0 {SIDE_WIDTH} {SIDE_HEIGHT}" aria-hidden="true">{lines}{_airliner(800, 575, airliner)}</svg></span>')
 
@@ -79,23 +81,36 @@ def ring_view(ring):
             f'{wheel}{turning}{standing}</svg></span>')
 
 
-def strip(engine, ring, walk):
+def shield_view():
+    return ('<span class="how-view"><img src="../thumbs/first-look-960.webp" width="960" height="540" loading="lazy" decoding="async" '
+            'alt="The round shield at the bow, close in front, with the tanks and rings behind it"></span>')
+
+
+def parts(engine, ring, mission, walk):
+    """The picture with its five names, and the panel each name opens. `mission` holds the ship's departure mass, thrust and push as text."""
     leg = json.loads((ROOT / 'lab/studies/mission-replay/results/leg_today.json').read_text())['headline']
     captions = lambda pairs: '<span class="how-labels">' + ''.join(f'<b>{esc(a)}<small>{esc(b)}</small></b>' for a, b in pairs) + '</span>'
     accelerate, brake = leg['accelerate_days'], leg['brake_days']
     days = lambda count: f'{count:.0f} days'
-    cards = (
-        ('../viewer/#view=threequarter', 'The ship in one view', f'A shield in front, then tanks, two turning rings, radiators and four engines: {ring["ship_m"]:.0f} m, as long as five airliners like the one below it.',
-         'MODEL', ship_view(ring['reach_m'])),
-        ('vertex/anatomy/#push', 'How the push is made', 'Fuel flows in, fuses, and magnets throw the hot gas out backwards as a jet.', 'MODEL',
-         push_view(engine) + captions((('1 Fuel', 'flows in'), ('2 Fusion', 'burns'), ('3 Nozzle', 'aims it'), ('4 Jet', 'pushes')))),
-        ('vertex/anatomy/#heat', 'Where the heat goes', 'Liquid metal carries the engine heat into the big blades, and they glow it away.', 'MODEL',
-         heat_view() + captions((('1 Engine', 'gets hot'), ('2 Hot loop', 'carries heat'), ('3 Radiators', 'glow'), ('4 Space', 'takes it')))),
-        ('mission/', 'The trip', 'Speed up, coast, turn round and brake engines first. Then the same way home.', 'SCHEMATIC',
-         captions((('Speed up', days(accelerate)), ('Coast', days(leg['trip_days'] - accelerate - brake)), ('Turn round', 'engines first'), ('Brake', days(brake)))) + trip_view()),
-        (walk, 'Living aboard', 'The rings turn, so the floor pushes you up with about half of Earth\'s gravity.', 'SCHEMATIC',
-         ring_view(ring) + captions(((f'{ring["rpm"]:.0f} turns', 'a minute'), (f'{ring["floor_m"]:.0f} m', 'from the axis to the floor'), (f'{ring["g"]:.1f} g', 'under your feet')))),
-    )
-    return ('<ol class="how" id="how" aria-label="How the ship works, in five pictures">' + ''.join(
-        f'<li><a class="how-card" href="{href}">{view}<span class="how-text"><strong>{esc(title)}</strong><span>{esc(line)}</span></span>'
-        f'<span class="wos-tc tc-{chip}">{"Model" if chip == "MODEL" else "Schematic"}</span></a></li>' for href, title, line, chip, view in cards) + '</ol>')
+    details = {
+        'engines': (f'Fuel flows in, fuses, and magnets throw the hot gas out backwards as a jet. Four engines make {mission["thrust"]} of thrust.',
+                    push_view(engine) + captions((('1 Fuel', 'flows in'), ('2 Fusion', 'burns'), ('3 Nozzle', 'aims it'), ('4 Jet', 'pushes'))),
+                    ('fusion-ignition/', 'Start a fusion burn'), ('vertex/anatomy/#push', 'The engine, part by part')),
+        'radiators': ('Liquid metal carries the engine heat into the big blades, and they glow it away. In space there is no other way to lose heat.',
+                      heat_view() + captions((('1 Engine', 'gets hot'), ('2 Hot loop', 'carries heat'), ('3 Radiators', 'glow'), ('4 Space', 'takes it'))),
+                      ('fusion/', 'Follow the energy'), ('../viewer/#blade=3.alone.heat', 'One radiator blade in 3D')),
+        'rings': ('The crew live in two rings that turn, so the floor pushes them up with about half of Earth\'s gravity.',
+                  ring_view(ring) + captions(((f'{ring["rpm"]:.0f} turns', 'a minute'), (f'{ring["floor_m"]:.0f} m', 'from the axis to the floor'), (f'{ring["g"]:.1f} g', 'under your feet'))),
+                  ('human-g/', 'Test what a body can take'), walk),
+        'tanks': (f'At departure the ship weighs {mission["mass"]}, most of it propellant. It has to speed up, brake and come home on what it carries.',
+                  captions((('Speed up', days(accelerate)), ('Coast', days(leg['trip_days'] - accelerate - brake)), ('Turn round', 'engines first'), ('Brake', days(brake)))) + trip_view(),
+                  ('mission/', 'Fly the whole trip'), ('../viewer/#view=side', 'The tanks in 3D')),
+        'shield': ('At cruise speed a grain of sand hits like grams of explosive. The shield goes first, and the ship hides behind it.', shield_view(),
+                   ('dust/', 'Hit the shield with dust'), ('protection/', 'Protecting the whole ship')),
+    }
+    link = lambda way, look: f'<a class="{look}" href="{way[0]}">{esc(way[1])}</a>'
+    panels = ''.join(
+        f'<section class="part" id="part-{part}" aria-labelledby="part-{part}-h"><h2 id="part-{part}-h">{esc(name)}</h2><p>{esc(details[part][0])}</p>'
+        f'{details[part][1]}<p class="scene-act">{link(details[part][2], "button")}{link(details[part][3], "quiet")}<a class="quiet" href="#how">Close</a></p></section>'
+        for part, name, *_ in SIDE_LABELS)
+    return f'<div class="how" id="how">{ship_view(ring["reach_m"])}</div><div class="parts">{panels}</div>'

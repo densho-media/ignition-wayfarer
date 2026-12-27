@@ -446,6 +446,7 @@ func _ready() -> void:
 	add_child(quality)
 	touch = load("res://scripts/controls/wf_touch.gd").new()
 	add_child(touch)
+	add_child(load("res://scripts/controls/resting_controls.gd").new())
 	if "--benchmark" in OS.get_cmdline_user_args():
 		add_child(load("res://scripts/controls/wf_benchmark.gd").new())
 	quality.restart()

@@ -352,18 +352,16 @@ production check reports it. None is silently accepted, and none changes canon o
 
 The website as the ship's interface: one ship, one operating system, multiple devices. Rules: AGENTS.md "Wayfarer Operating
 System"; standard: [docs/WOS.md](docs/WOS.md). The shell and the first-visit Overview are on `main` and owner-approved (2026-11-21);
-program #155 (owner direction 2026-12-20) regroups them into three destinations, Discover, Explore and Science. Phases start on the
-owner's go.
+issue 84 (owner review 2026-12-27) made the pages calmer and regrouped them into Ship, Experience and Engineering.
 
-- [ ] **#155 mobile gateway.** The shared shell is in (#159: three destinations, phone back arrow and title, sections and help sheets,
-  full screen on `app` pages, near-black/amber/cyan tokens, ship state out of the ship line). Discover is in (#162: scroll story, values through `<!--wos:value-->`). Science's question entry, readable Ship state and record titles are in (#160).
-  Explore is in (#161: ship-first First look, tap a part for one sheet, Parts list).
+- [ ] **Home picture of the finished ship (issue 84).** `home_picture.py` and `thumbs.py pack --only home home-tall` again once issues 85 to 89 are built.
+- [ ] **#155 mobile gateway.** The shared shell and its phone layout are in.
   Integrated and verified (#163, `work/wayfarer-mobile-integration/`). Left: physical-phone checks (thumb reach, safe areas, gestures,
   screen reader) and hardware numbers (Status › Benchmark, #145); the Fusion Engineering chapter and stage rows still scroll sideways
-  inside their strip on a phone. AGENTS.md still names the five earlier modules (`web/` row and "Wayfarer Operating System"); it is a protected
+  inside their strip on a phone. AGENTS.md still names Discover, Explore and Science (`web/` row and "Wayfarer Operating System"); it is a protected
   file, so its update waits for the owner's authorization.
 
-- [ ] **Story link (parked, owner 2026-12-23).** Discover links the story once it is published; lore stays off the site until then.
+- [ ] **Story link (parked, owner 2026-12-23).** About links the story once it is published; lore stays off the site until then.
 - [ ] **Mission clock.** A canonical mission epoch before any clock is shown (none until then).
 - [ ] **WOS-UX follow-ups.** Simulation pages: a short "what this shows" intro and labelled presets on Ignition and Dust beyond the
   current guide strip; result-to-record links where a result names an open problem; Explore Ship part panel linking the part's
