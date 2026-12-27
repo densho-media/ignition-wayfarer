@@ -33,7 +33,7 @@ def strip(name, family, material, cls, function, x0, x1, r0, r1, t0, t1):
 def tracks(s):
     """Per blade j: the SP-51 track centre angle on the casing (rad), its X range and its stops (X)."""
     q = s['survival']; d = tg.blade_of(s); st = tg.stations(s, d)
-    x0, x1 = d['aft_x_m']+q['crawler_rail_end_gap_m'], d['front_x_m']-q['crawler_rail_end_gap_m']
+    x0, x1 = d['aft_x_m']+q['crawler_rail_aft_gap_m'], d['front_x_m']-q['crawler_rail_end_gap_m']
     rr = hg.radius_at(s, 0.0)+q['crawler_rail_standoff_m']
     stops = sorted(st['roots']+st['stays'])+[x1]
     return [dict(j=j, a=math.radians(s['prototype']['radiator_phase_deg']+j*120)+q['crawler_rail_offset_m']/rr, x0=x0, x1=x1, stops=stops)

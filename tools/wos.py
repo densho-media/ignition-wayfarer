@@ -250,7 +250,7 @@ def status(spec=None, register=None):
     items = {
         'configuration': _item('Reference configuration', ref, None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
         'model': _item('Model geometry', f'{s["reconciled"]["id"]} reconciled ship', None, s['reconciled']['status'], None, 'NOM', None,
-                       'closed Bow Shield with EYE turrets, Crown girder, Stern Shield, Shield Skirt, Engine Armour, Strike Net and stern Lance '
+                       'closed Bow Shield with EYE turrets, engine frame with three outer beams, Stern Shield, Shield Skirt, Engine Armour, Strike Net and stern Lance '
                        '(data/wayfarer_3d.toml [reconciled]); not canon, no mass booked'),
         'drive': _item('Drive', cfg['drive'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
         'habitat': _item('Habitat rings', cfg['habitat'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),

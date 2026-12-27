@@ -37,14 +37,30 @@ def part_of(family, zone):
     return next(part for part, keys in PARTS.items() if (family if part == 'beam' else zone) in keys)
 
 
-def members(s):
-    """Every tube of the frame in the ship's axes: part, group, material, end points, outer radius and wall."""
+def sized_members(s):
+    """Every tube of the sizing record in the ship's axes: part, group, material, end points, outer radius and wall."""
     q = record(s); shift = architecture.dx(s); nodes = [(n[0]+shift, n[1], n[2]) for n in q['nodes']]
     prefix = {drawn: family for family, drawn in q['family_names'].items()}; out = []
     for family, zone, a, b in q['members']:
         group = f'{prefix[family]}:{zone}'; section = q['sections'][group]
         out.append(dict(part=part_of(family, zone), family=family, group=group, mat=section['mat'], p0=nodes[a], p1=nodes[b], r=section['r'], t=section['t']))
-    return out+cradle_links(s, out)
+    return out
+
+
+def members(s):
+    """The sized tubes and the cradle links that seat the engines on them."""
+    drawn = sized_members(s)
+    return drawn+cradle_links(s, drawn)
+
+
+def outer_face_r(s, az_deg, x):
+    """Radius of the outward face of the beam at this azimuth, at station x: where outside hardware stands."""
+    az = math.radians(az_deg); reach = []
+    for m in sized_members(s):
+        a, b = sorted((m['p0'], m['p1']))
+        if m['family'] == 'chord' and abs(plane_of(m)-az_deg) < 1e-6 and a[0] <= x <= b[0]:
+            share = (x-a[0])/(b[0]-a[0]); reach.append(sum((p+share*(q-p))*u for p, q, u in zip(a[1:], b[1:], (math.cos(az), math.sin(az))))+m['r'])
+    return max(reach)
 
 
 def cradle_links(s, drawn):
@@ -91,6 +107,16 @@ def blade_shoes(s):
     c = config(s); x0, x1 = c['shoes_x_m']; n = c['shoes_per_blade']; tip = s['radiators']['outer_radius']['value']
     inner = min(math.hypot(m['p0'][1], m['p0'][2])-m['r'] for m in members(s) if m['family'] == 'lace' and x0 < m['p0'][0] < x1)
     return [dict(x=x0+(x1-x0)*k/(n-1), az_deg=az, r0=tip, r1=max(tip+0.1, inner)) for az in (30.0, 150.0, 270.0) for k in range(n)]
+
+
+def end_covers(s):
+    """The sheet on the front end of each beam that closes its opening in the rim back cover."""
+    c = config(s); chords = [m for m in members(s) if m['family'] == 'chord']; bow_x = max(max(m['p0'][0], m['p1'][0]) for m in chords); out = []
+    for az in sorted({plane_of(m) for m in chords}):
+        a = math.radians(az); corners = sorted({p for m in chords if plane_of(m) == az for p in (m['p0'], m['p1']) if abs(p[0]-bow_x) < 1e-3})
+        out.append(dict(az_deg=az, x=c['end_cover_x_m'], r=c['end_cover_r_m'], corners=corners,
+                        centre=(c['end_cover_centre_r_m']*math.cos(a), c['end_cover_centre_r_m']*math.sin(a))))
+    return out
 
 
 def strengthen_ship(s, ship_members):

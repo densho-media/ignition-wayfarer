@@ -151,19 +151,18 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
   boresight and a coarse sun sensor on its pedestal's forward face. The boresights are 120° apart, so with a 40° sun exclusion the
   sun can blind at most one head and two always see stars (`nav_screen`: the whole sky checked); each head's 30° stray-light cone meets
   no blade, ring, shield, hull or plume. FOV, exclusion and size are typical flight values, not requirements.
-  Aft of the skin (which ends at X −111.75 m) the only structure is the thrust ring (X −113 m), so every
-  aft part stands on its nodes. Each node carries a 0.06 m diaphragm plate filling the ring section
+  Each thrust-ring node carries a 0.06 m diaphragm plate filling the ring section
   (S04 slice 4, `Thrust_Node_Plate_*`, PROTOTYPE judgment); the ring is built from twelve bay segments joined by a
-  0.40 m bolted splice sleeve on each chord at mid-bay (S04 slice 6, `Thrust_Ring_Splice_*`). Primary comms sit on booms slanted aft from the ring to gimbals at
-  X −115 m, aft of the blades, where the aft hemisphere (Earth during outbound coast) is free of blades,
-  rings and shield: two gimballed 4 m Ka-band dishes at 90° and 210° and a 0.5 m optical terminal at 330°,
-  beside the independent survival terminals. In COAST they point aft; their sweeps clear the blades, hull,
-  beacons and RCS pods, and the inspection bounds them inside the shield shadow. During a burn the main
-  plume (15°/20° study cones) blocks the aft axis. RCS: three aft pods on the ring nodes at the keel
-  azimuths (their jets canted 20° aft, which also settles ullage) and four pods on the shield rim's aft face
-  between Crown bays, docking corridors and rim beacons. Every nozzle fires outward or tangentially, canted
+  0.40 m bolted splice sleeve on each chord at mid-bay (S04 slice 6, `Thrust_Ring_Splice_*`). The engine frame fills the space round
+  that ring, so the aft outside parts stand on the outward faces of the outer beams (`outer_frame.outer_face_r`). Primary comms sit on
+  short booms at X −158 m: two gimballed 4 m Ka-band dishes at 30° and 150° and a 0.5 m optical terminal at 270°, beside the
+  independent survival terminals. There they look aft past the Stern Shield and the engines, outside the blade tips and inside the Bow
+  Shield's shadow. In COAST they point aft; 98 % of the 60° pointing cone is free, and the two dishes together see the whole aft
+  hemisphere. During a burn the main plume (15°/20° study cones) blocks the aft axis. RCS: three aft pods on the beam legs at
+  X −168 m (their jets canted 20° aft, which also settles ullage; the roll lever is about 35 m instead of 6 m) and four pods on the
+  shield rim's aft face between Crown bays, docking corridors and rim beacons. Every nozzle fires outward or tangentially, canted
   so that its 15° jet cone meets no hull, blade, ring, tank farm, shield or antenna sweep (screened). Owner brief 2026-11-01
-  (OWN-RCS-PODS): each aft pod also has an axial jet (+X, 20° cant) and each rim pod a forward-outboard jet (-X, 50° cant), so the
+  (OWN-RCS-PODS): each aft pod also has an axial jet (+X, 25° cant) and each rim pod a forward-outboard jet (-X, 50° cant), so the
   ship has ±X translation for station-keeping (visiting craft close the last metres). The sizing behind these is a stated bounding case in `exterior_hardware.sizing()`:
   a free-space link budget, a mass-budget inertia bound, flip time at 100 N per nozzle and momentum storage
   at twice the ring residual. Momentum storage is internal and not built. The M5 readback (`studies/m5_attitude.py`) spreads the
@@ -325,7 +324,7 @@ added part carries `configuration` (CANDIDATE), `protection_credit = none` and a
   joint, sensor and lock; leg adjusters preload the beams by 3 MN and stay locked without power. Tubes and walls come from
   `data/architecture/outer_frame.json` (`lab/studies/outer-frame`), sized at the full 46.1 MN, with one engine off or one beam cut
   through, and with the adjusters neutral. The main beam keeps its outer sizes; its walls grow where the study asks
-  (`hardened_members`, 'OF-1'). The added 1,052 t stay below the 1,061.5 t reserved for the structure in the mass ledger, so ship mass and flights
+  (`hardened_members`, 'OF-1'). The added 1,060 t (1,052 t of tubes and joints, 7.4 t of casing sleeves) stay below the 1,061.5 t reserved for the structure in the mass ledger, so ship mass and flights
   are unchanged. The side of the beams that faces the 1,800 K blades carries silver film. OPEN: joints, fatigue, creep.
 - **Collar** (`collar_legs = "REROUTED"`): the twelve ring-side collar:14 legs land on the x 55.51 m nodes (ring A side 0.94 to 1.60 m),
   collar:15-21 take x1.10 outer radius (+4.38 t drawn, architecture hardening report `EC-1`).
@@ -1752,7 +1751,7 @@ geometry and carries no load. It changes no pressure boundary, interface, volume
 - **Hologram styles (WEB-003):** the web viewer redraws the same meshes as the M5 subsystem hologram (overlay
   colour per subsystem, additive rim and scan) or the engine exposition hologram (one colour, rim glow), from `wf_holo.json`
   (`representation.py holo-style`: `shots/m5_subsystems.toml` and the SH_ENGINE_HOLOGRAM colour). Instance overrides only.
-  The twelve subsystem overlay colours are the sRGB encoding of the matching `functional_colors.py` function (WEB-005, owner
+  The subsystem overlay colours are the sRGB encoding of the matching `functional_colors.py` function (WEB-005, owner
   2026-11-10), so holograms, Blender review colours and the website agree (docs/WEB_IDENTITY.md).
 - **Value hierarchy (M7.1, owner 2026-10-20):** `[production.materials]` steps from inhabited panels (warm off-white, ~0.69 linear)
   through service panels (~0.45), machinery (~0.26) and structure and housings (~0.15) to trays and seams (0.05). Fasteners are dulled.

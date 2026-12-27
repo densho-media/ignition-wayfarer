@@ -1164,7 +1164,7 @@ def inspect(root=ROOT, output=None, scope=None):
             data=obj.to_mesh();vs=[instance.matrix_world@v.co for v in data.vertices];faces=len(data.polygons);obj.to_mesh_clear()
             if faces:out.extend(vs)
         return out
-    points=[];body=[];protection_points=[];arch_outboard=[];forward_points=[];fitting_points=[];appendage_points=[];thermal_points=[];propulsion_points=[];engine_points=[];blade_cells=[];stay_names=set();counts=collections.Counter();sector_centers=[];sector_volume=0.0;spinning=[];refuge_mesh=[];capture_centres={}
+    points=[];body=[];protection_points=[];arch_outboard=[];forward_points=[];fitting_points=[];appendage_points=[];thermal_points=[];propulsion_points=[];outer_frame_points=[];beam_mounted_points=[];engine_points=[];blade_cells=[];stay_names=set();counts=collections.Counter();sector_centers=[];sector_volume=0.0;spinning=[];refuge_mesh=[];capture_centres={}
     for instance in bpy.context.evaluated_depsgraph_get().object_instances:
         obj=instance.object
         if obj.type not in {'MESH','CURVE'} or obj.get('kind')=='scale_reference':continue
@@ -1189,6 +1189,7 @@ def inspect(root=ROOT, output=None, scope=None):
             # SP-51/SP-53 and the A29 trackers stand on the casing like the fittings (survival_envelope; inside it they are fit-out).
             # M8.1: the exterior production layer on the shield (Brow aft face, Crown rim) is forward structure like its host.
             if obj.get('kind')=='production_detail' and library==forward_shield.SUBSYSTEM+'.blend':forward_points.extend(transformed)
+            elif obj.get('kind')=='comms_antenna' or obj.name.startswith(('Ext_RCS_Aft_','Ext_Beacon_Aft_')):beam_mounted_points.extend(transformed)
             elif obj.get('kind') in ('service_fitting','dock_capture_ring','survival_envelope','exterior_hardware','casing_detail','production_detail'):fitting_points.extend(transformed)      # HAB-001: the capture rings are fittings on the same collar tips
             # WSI-P23: the casing penetration sleeves are Ti collars on the casing skin (out to r ~7 m), fittings like the service fittings.
             elif obj.get('family')=='casing_sleeve':fitting_points.extend(transformed)
@@ -1200,7 +1201,6 @@ def inspect(root=ROOT, output=None, scope=None):
             # DRONE-001: the Brow docks, rails and arm base hang on the shield truss (forward structure); every other drone proxy stands on
             # or inside the body like the survival envelopes (bounded by the 14 m maximum).
             # S02 slice 2: the comms booms and dishes are deployed appendages like the blades, bounded by the shield shadow, not the body.
-            elif obj.get('kind')=='comms_antenna':appendage_points.extend(transformed)
             # WSI-1.0 (owner brief 2026-12-02): the PSA primary structure outside the spine (TD-F bypass collar outside the ring sweep, T-A farm
             # thrust deck and guide frames, their node fittings) and ISSA equipment beyond the body radius are bounded like the blades: inside
             # the shield shadow and clear of the rotor swept envelopes (checked below), never counted as body.
@@ -1214,6 +1214,8 @@ def inspect(root=ROOT, output=None, scope=None):
             # EC-1 (#105): the reconciled protection (Stern Shield, Skirt, Engine Armour, Strike Net, stern Lance) stands outside the body
             # by design and is bounded below: inside the shield radius, the existing hardware length (cluster aft end to Lance tip) and clear of the rotor sweeps.
             elif library=='WF_SHIELDING.blend' and obj.get('configuration'):protection_points.extend(transformed)
+            elif obj.name=='Engine_Frame':propulsion_points.extend(transformed)
+            elif obj.get('kind') in ('outer_frame','heat_shield_rib'):outer_frame_points.extend(transformed)
             else:body.extend(transformed)
         elif library not in {'WF_RADIATOR.blend','WF_THERMAL.blend'}:spinning.extend(transformed)
         if library in {'WF_RADIATOR.blend','WF_THERMAL.blend'}:thermal_points.extend(transformed)
@@ -1267,7 +1269,11 @@ def inspect(root=ROOT, output=None, scope=None):
             if any(abs(v.x-x)<habitat_ring.sweep_half(s) for x in habitat_ring.centers(s)):
                 assert math.hypot(v.y,v.z)>habitat_ring.outer(s)+s['prototype']['radiator_member_clearance_m'],'EC-1 protection intersects a rotor swept envelope'
         vertex_report['ec1_protection']={'outer_radius_m':round(r_max,3),'aft_x_m':round(aft_x,3),'fore_x_m':round(max(v.x for v in protection_points),3)}
-    for v in arch_outboard:
+    if outer_frame_points:
+        limit=s['forward_shield']['diameter']['value']/2-s['reconciled']['outer_frame']['shadow_margin_m'];covers_x=s['reconciled']['outer_frame']['end_cover_x_m']-.1;r_max=max(math.hypot(v.y,v.z) for v in outer_frame_points if v.x<covers_x)
+        assert r_max<=limit,f'Outer frame leaves the Bow Shield shadow margin: r {r_max:.2f} m > {limit:.2f} m'
+        vertex_report['outer_frame']={'outer_radius_m':round(r_max,3),'aft_x_m':round(min(v.x for v in outer_frame_points),3),'fore_x_m':round(max(v.x for v in outer_frame_points),3)}
+    for v in arch_outboard+outer_frame_points:
         if any(abs(v.x-x)<habitat_ring.sweep_half(s) for x in habitat_ring.centers(s)):
             assert math.hypot(v.y,v.z)>habitat_ring.outer(s)+s['prototype']['radiator_member_clearance_m'],f'WSI structure intersects rotor swept envelope at {tuple(round(q,2) for q in v)}'
     if vertex_active(s):
@@ -1278,6 +1284,7 @@ def inspect(root=ROOT, output=None, scope=None):
         assert math.isclose(body_bounds['size_m'][0],s['ship']['length']['value'],abs_tol=.002),body_bounds
     assert max(body_bounds['size_m'][1:]) <= s['ship']['body_diameter']['value']+.002,body_bounds
     assert fitting_points and max(math.hypot(v.y,v.z) for v in fitting_points)<=s['ship']['body_diameter']['max']/2+1e-6,'Service fittings exceed the 14 m BASELINE maximum body diameter'
+    assert beam_mounted_points and all(math.hypot(v.y,v.z)<=s['forward_shield']['diameter']['value']/2-s['exterior_hardware']['beam_parts_shadow_margin_m'] for v in beam_mounted_points),'Antennas or aft thrusters on the outer beams leave the Bow Shield shadow margin'
     assert all(math.hypot(v.y,v.z)<=s['forward_shield']['diameter']['value']/2-s['forward_shield']['radiator_shadow_margin']['value']+1e-6 for v in appendage_points),'Comms appendages leave the shield shadow (radius less the radiator shadow margin)'
     # FGR-005 radiators: measured blade length, radial width, outer radius, member outer radius and total planform against the derived values.
     rd=derived(s);shield_r=rd['forward_shield_radius_m'];blade_angles=[math.radians(s['prototype']['radiator_phase_deg']+j*120) for j in range(s['radiators']['count'])]
@@ -1385,7 +1392,7 @@ def inspect(root=ROOT, output=None, scope=None):
     if s['hull']['enabled'] and in_scope('drive'):
         _,contacts=hull_contacts(1);wsi_seen.update(contacts)
         _,bad,_=wsi_clashes(s,contacts)
-        assert not bad,f'Hull intersects the active drive: {bad[:8]}'
+        assert not bad,f'Hull intersects the active drive: {bad}'
     pose_drive_state({**drive_manifold.SAVED_SETTINGS,**drive_manifold.neutral(s)})
     assert all(v==0 for (n,p,i),v in drive_display(s,drive_manifold.neutral(s)).items() if not p.startswith('hide') and p!=drive_manifold.EXHAUST_END and (p!='color' or n.startswith(('PLASMA','N1_','N2_','N3_','N4_')))),'Neutral drive must collapse'
     stage('drive_actions')

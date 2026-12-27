@@ -125,7 +125,7 @@ def exterior(s):
     # SP-51: per blade a two-rail track on the casing, offset from the blade plane, aft end to forward end less the end gap; a stop at each stay
     # and root station and at the forward end, of which only the first root's is the powered HOME dock (DS-11, 15!A182); the others are
     # unpowered track / tool stops; the crawler's swept box along the track.
-    st = thermal_geometry.stations(s, d); g = q['crawler_rail_gauge_m']; x0, x1 = d['aft_x_m']+q['crawler_rail_end_gap_m'], d['front_x_m']-q['crawler_rail_end_gap_m']
+    st = thermal_geometry.stations(s, d); g = q['crawler_rail_gauge_m']; x0, x1 = d['aft_x_m']+q['crawler_rail_aft_gap_m'], d['front_x_m']-q['crawler_rail_end_gap_m']
     xs = [x0+(x1-x0)*k/40 for k in range(41)]
     for j in range(s['radiators']['count']):
         ab = math.radians(s['prototype']['radiator_phase_deg']+j*120)

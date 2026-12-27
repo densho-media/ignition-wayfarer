@@ -1,6 +1,7 @@
 """Draws the outer frame (src/wayfarer/outer_frame.py): one mesh per beam and part, plus section joints, leg adjusters and blade shoes."""
 import math
 
+import architecture_parts
 import outer_frame
 from common import cylinder_mesh, material, mesh
 
@@ -45,6 +46,11 @@ def _shoe(q, half_x=0.6, cheek=0.18, thick=0.10):
     return _merged(parts)
 
 
+def _end_cover(q, thick=0.06):
+    base = (q['x']-thick/2, *q['centre']); face = (q['x']+thick/2, *q['centre'])
+    return _merged([cylinder_mesh(base, face, q['r'], 48)]+[cylinder_mesh(corner, (q['x'], *corner[1:]), 0.06, 8) for corner in q['corners']])
+
+
 def draw(c, s):
     if not outer_frame.enabled(s):
         return
@@ -65,3 +71,8 @@ def draw(c, s):
         _stamp(obj, s, role, {'CNTC'})
     shoes = mesh(c, 'Outer_Beam_Blade_Shoes', *_merged([_shoe(q) for q in outer_frame.blade_shoes(s)]), material('Outer_Beam_Joint', (.70, .62, .42)), kind='outer_frame')
     _stamp(shoes, s, 'sliding holders at the outer edge of each blade: the blade grows along the beam and takes none of its force', {'CNTC'})
+    for q in outer_frame.end_covers(s):
+        cover = mesh(c, f"Outer_Beam_End_Cover_{q['az_deg']:03.0f}", *_end_cover(q), material('Outer_Beam', (.10, .10, .11)), kind='outer_frame')
+        _stamp(cover, s, 'thin carbon sheet on the front end of an outer beam: closes the opening in the rim back cover and breaks a dust grain like the sheet round it', {'CC'})
+    architecture_parts.sleeves(c, s, [(m['p0'], m['p1'], m['r']) for m in outer_frame.members(s) if m['part'] in ('knee', 'shield')],
+                               'Outer_Beam_Casing_Sleeves', 'outer beam struts and heat shield ribs through the casing (CL-13)')

@@ -22,14 +22,6 @@ detail = "Thermal lines through the casing. The NaK L2 branches leave the casing
 problem = "WSI-P23"
 
 [[clash]]
-id = "CL-03"
-kind = "MOUNT"
-a = ["Ext_HGA_*_Boom", "Ext_Optical_Boom"]
-b = ["Arch_trans_00"]
-detail = "The comms booms start on the thrust ring (production exterior hardware); in WSI the thrust ring is PSA's transverse frame 00, so each boom root lands on that frame. Root fitting not modelled."
-problem = "WSI-P23"
-
-[[clash]]
 id = "CL-10"
 kind = "MOUNT"
 a = ["Airlock_EVA"]
@@ -51,3 +43,11 @@ a = ["Crew_Vestibule_*"]
 b = ["Arch_HubSvc_Tray_*"]
 detail = "WSI-P25 hub service trays (data/architecture/hub_services.toml) pass the despun vestibule drums' end walls in pressure-wall sleeves and run on the vestibule floor (the spine side) between them. The vestibule end walls turn with the drum when it synchronizes, so the sleeves cannot sit in them: they belong in a stationary end-wall collar on the spine (r 0.975-1.07, rotary seals at r >= 1.07, WSI-P28), which is a requirement and not drawn; its accommodation is checked dimensionally (wsi/p28.py: trays inside, crew port inside the seal planes, suited passage clear) and the marker shows where the collar and its sleeves go. Floor fixings are not modelled."
 problem = "WSI-P25 / WSI-P28"
+
+[[clash]]
+id = "CL-13"
+kind = "PENETRATION"
+a = ["Hull_Aft_Body", "Hull_Forward_Collar", "Casing_*"]
+b = ["Outer_Beam_Knee_*", "Heat_Shield_Ribs", "Outer_Beam_Deck_Web_*", "Outer_Beam_Casing_Sleeves", "Engine_Frame"]
+detail = "Outer frame through the casing (OF-1): the knee struts and the heat shield ribs land on the PSA ring frames inside the non-pressure casing. Each crossing has the same Ti sleeve as the PSA members (30 mm sliding and thermal-isolation gap, flexible boot), so no load or heat passes into the casing."
+problem = "WSI-P23"

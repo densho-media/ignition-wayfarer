@@ -5273,6 +5273,7 @@ crawler_rail_gauge_m = 0.30
 crawler_rail_standoff_m = 0.15
 crawler_rail_radius_m = 0.03
 crawler_rail_end_gap_m = 2.0
+crawler_rail_aft_gap_m = 6.5
 crawler_m = [0.60, 0.60, 0.40]
 crawler_dock_m = [0.80, 0.70, 0.45]
 
@@ -5403,18 +5404,20 @@ rim_beacon_deg = [45.0, 135.0, 225.0, 315.0]
 # 38 S20 "external safe arcs + internal bottles/wheels", THRUSTERS/PROPELLANT UNSIZED; 06 / 15 S3 "roll needs tangential vectoring and/or RCS /
 # Momentum Spine"); data rate, band, aperture, thrust, slew and flip times are NOT FOUND (reader 2026-10-18), so every value below is a
 # PROTOTYPE bounding case, labelled as such in exterior_hardware.sizing(). Comms: two gimballed Ka-band high-gain dishes and one primary
-# optical terminal on short booms aft of the blades (X < RADIATOR_AFT), where the aft hemisphere (Earth during outbound coast) is free of
+# optical terminal on short booms on the outer beams, outside the blade tips, where the aft hemisphere (Earth during outbound coast) is free of
 # blades, rings and shield; the main plume (15 R2 study cone 15 deg, stress 20 deg, OPEN) blocks the aft axis during burns. RCS: three aft
-# pods on the bisectors and four pods on the shield rim's aft face between Crown bays, docking corridors and rim beacons; radial-outward
+# pods on the outer beams and four pods on the shield rim's aft face between Crown bays, docking corridors and rim beacons; radial-outward
 # and tangential nozzles only, so no jet fires along the hull, onto a blade, a ring or the shield.
-hga_deg = [90.0, 210.0]
-optical_deg = 330.0
-comms_x_m = -137.25
-hga_boom_top_r_m = 8.6
+hga_deg = [30.0, 150.0]
+optical_deg = 270.0
+beam_parts_shadow_margin_m = 3.0
+beam_comms_x_m = -158.0          # behind the beams' knee, outside the blade tips and the Stern Shield, so the dishes look aft past the engines
+beam_hga_boom_m = 2.3
+beam_rcs_x_m = -168.0            # on the beams' legs, aft of the blades: six times the roll lever of the old seat on the hull
 hga_gimbal_m = 0.5
 hga_dish_diameter_m = 4.0
 hga_focal_ratio = 0.4
-optical_boom_top_r_m = 7.6
+beam_optical_boom_m = 1.6
 optical_aperture_m = 0.5
 optical_tube_m = [0.62, 1.0]
 boom_radius_m = 0.12
@@ -5426,9 +5429,8 @@ link_required_Eb_N0_dB = 5.5
 link_range_cases_AU = [6.970320784, 30.0, 100.0]
 plume_half_angle_deg = [15.0, 20.0]
 pointing_cone_deg = 60.0
-# Aft mounts: the skin ends at X -101.75 and the cage starts at the thrust ring (prototype.thrust_ring_x, nodes at structure.ring_node_radius_m),
-# so every aft part stands on the ring: the RCS pods on its nodes at the keel azimuths (load into the keel rails) carrying the aft position
-# strobes on their tops, the comms booms on the hoop at the bisectors, slanted aft to their gimbals.
+# Aft mounts: the engine frame fills the space round the thrust ring, so the RCS pods (with the aft position strobes on top) and the comms
+# booms stand on the outward faces of the three outer beams, whose legs lead their loads into the engine frame.
 rcs_aft_deg = [30.0, 150.0, 270.0]
 mount_gap_m = 0.02
 rcs_aft_jet_aft_cant_deg = 20.0
@@ -5439,7 +5441,7 @@ rcs_nozzle_length_m = 0.18
 rcs_thrust_N = 100.0
 rcs_rim_cant_deg = 20.0
 rcs_aft_cant_deg = 25.0
-rcs_axial_cant_deg = 20.0          # aft axial jet canted outward from -X (its cone clears the nozzle cluster and the hull line); +X thrust 0.94 F
+rcs_axial_cant_deg = 25.0          # aft axial jet canted outward from -X (its cone clears the Stern Shield's edge); +X thrust 0.91 F
 rcs_rim_forward_cant_deg = 50.0    # rim forward jet from the pod top at its aft end, 50 deg outboard of +X: its 15 deg cone clears the rim girder; -X thrust 0.64 F
 rcs_isp_s = [300.0, 800.0]
 flip_case_s = [1800.0, 3600.0]
@@ -6792,6 +6794,9 @@ bow_end_x_m = 171.4            # the beams end on the Bow Shield base
 ring_sweep_r_m = 31.5          # keep-out of the turning rings, hub to rim
 engine_front_r_m = 4.6         # largest part of an engine cartridge forward of its cradle
 inner_side_r_m = 38.0         # beam tubes nearer to the axis than this face the blade and carry the silver film
+end_cover_x_m = 171.094       # plane of the Rim Back Cover, whose three openings these sheets close
+end_cover_centre_r_m = 38.85
+end_cover_r_m = 3.0
 sections_every_bays = 4        # one smart section is four bays, about 29 m
 shoes_x_m = [-138.0, 2.0]
 shoes_per_blade = 21

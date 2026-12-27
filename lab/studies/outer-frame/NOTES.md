@@ -24,6 +24,7 @@ ultimate factor 1.4. The "46.1 MN, 1.5 g" in earlier notes mixed two ratings: 1.
 | Check | Value |
 | --- | --- |
 | Structure | 2,683 t, 1,052 t more than today; 1,061.5 t were already reserved for it in the mass ledger |
+| Sleeves where the tubes pass the hull skin | 7.4 t, so 1,060 t in all; they carry no load |
 | Buckling factor at full thrust | 3.64 (needed: 2.2) |
 | First natural frequency | 0.114 Hz (needed: 0.105) |
 | Highest use of a tube's strength | 100 % |
