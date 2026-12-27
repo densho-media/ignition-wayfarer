@@ -51,7 +51,7 @@
   --fn-SERVICE: #FAF5E2;  /* Docking, EVA and service equipment */
   --fn-SHIP: var(--wf-ignition);  /* Whole ship: identity mark, no subsystem */
   /* M5 subsystem overlay colours of the viewer holograms (shots/m5_subsystems.toml, sRGB) */
-  --sub-S01: #E7C876;  /* Forward protection, EYE and Dust Lance */
+  --sub-S01: #E7C876;  /* Bow Shield */
   --sub-S02: #C5C5C8;  /* Central spine and primary load paths */
   --sub-S03: #619D6B;  /* Counter-rotating habitat rings and transfer mechanisms */
   --sub-S04: #86DA95;  /* Pressurized crew and survival spaces */
@@ -63,6 +63,12 @@
   --sub-S10: #EF6FE2;  /* Reactor, magnetic manifold and four-nozzle propulsion */
   --sub-S11: #59E7EF;  /* Communications, navigation and attitude */
   --sub-S12: #FAF5E2;  /* Access corridors, service interfaces and maintenance */
+  --sub-S13: #F1D78F;  /* Front layers */
+  --sub-S14: #DDB254;  /* Dust Lances */
+  --sub-S15: #C9A36B;  /* Dustbreak guns */
+  --sub-S16: #59E7EF;  /* EYE telescopes */
+  --sub-S17: #E7C876;  /* Braking shields */
+  --sub-S18: #85C7B0;  /* Scouts */
 }
 .fn-STRUCTURE { --fn: var(--fn-STRUCTURE); } .fn-SHIELD { --fn: var(--fn-SHIELD); } .fn-SENSORS_COMMS { --fn: var(--fn-SENSORS_COMMS); } .fn-HABITAT { --fn: var(--fn-HABITAT); } .fn-HYDROGEN { --fn: var(--fn-HYDROGEN); } .fn-DEUTERIUM { --fn: var(--fn-DEUTERIUM); } .fn-HELIUM3 { --fn: var(--fn-HELIUM3); } .fn-HOT_RADIATOR { --fn: var(--fn-HOT_RADIATOR); } .fn-WARM_RADIATOR { --fn: var(--fn-WARM_RADIATOR); } .fn-LOW_RADIATOR { --fn: var(--fn-LOW_RADIATOR); } .fn-MAIN_PROPULSION { --fn: var(--fn-MAIN_PROPULSION); } .fn-RCS { --fn: var(--fn-RCS); } .fn-POWER { --fn: var(--fn-POWER); } .fn-SERVICE { --fn: var(--fn-SERVICE); } .fn-SHIP { --fn: var(--fn-SHIP); }
 /* public evidence marks (tools/marks.py): the mark first, the finer word after it */
