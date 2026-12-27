@@ -12,14 +12,14 @@ Drive row. `docs/MODEL.md` describes the model in detail; TODO.md holds the open
 | Geometry baseline | `references/baseline_hardening_reconcile_22` (accepted with #22); a fresh build of `1b79fbf` diffs 0 changed, 0 added, 0 removed against it | `references/baselines.json`; run `runs/b34-quick` (local) |
 | Architecture | WSI-1.1, released d4fbf6e (2026-12-04), Track F / PROTOTYPE fiction development reference | `lab/studies/wsi-architecture/REPORT.md` |
 | Propulsion | Distributed Fiji Crown, configuration FICTIONAL_PRODUCTION (`WF-DFC 1.0.0`), released by #21 (d5869fd): four Fiji engines, hub district 1,100 t, 0.25 g sizing | `data/architecture/fiji_crown.json`; `lab/studies/fiji-drive-architecture` |
-| Primary structure | the PSA hardened record `P4_WSI11i2h_byp` as drawn (SH-03 collar fix), verified at 21.77 MN: lambda 2.97, f1 0.106 Hz, bypass >= 1.50; released by #22 (72f6af6) | `lab/studies/hardening-reconcile`, `references/evidence/hardening_reconcile_22.json` |
+| Primary structure | the PSA hardened record `P4_WSI11i2h_byp` as drawn (SH-03 collar fix), verified at 21.77 MN: lambda 2.97, f1 0.106 Hz, bypass >= 1.50; released by #22 (72f6af6); outer beams, engine frame and heavier walls for 46.1 MN added by OF-1 (`data/architecture/outer_frame.json`) | `lab/studies/hardening-reconcile`, `references/evidence/hardening_reconcile_22.json` |
 | Crew systems | production acceleration couch (#6, b0e426c) on the burn stations (#24, 1b79fbf); burn care and habitability (#18, 23a3805); Burn Stack canon (#17, c25ba40) | docs/MODEL.md |
 | Ship figures | body 355.988 m drawn (render label), 13 m body diameter, three HOT blades 172.3 x 30.5 m, 4,978 m2 net hot area each; departure 18,811 t, dry 8,269 t (FICTIONAL_PRODUCTION ledger); design crew 12 | preview labels; `fiji_crown.json` ship |
 | Mission | 0.016 c intended maximum; release compromise four-burn full return at 0.0157 c with no emergency reserve left | `fiji_crown.json` missions; docs/MODEL.md "Distributed Fiji Crown" |
 
 Accepted assumptions that the production rests on (owner decisions, each recorded in its source): WSI-1.1 as the common baseline
 (2026-12-04); Concept D, treatment D2 and root R3 for the drive (2026-12-05); the 0.25 g sizing of the 1,100 t district (FT-P3-02,
-PROPOSED in the register); the verified 21.77 MN structural rating with Fortress-F required above about 22 MN (#22); the 341.93 m /
+PROPOSED in the register); the structure calculated for the full 46.1 MN with three outer beams (OF-1, `lab/studies/outer-frame`; the burns of the mission replay stay at 21.77 MN); the 341.93 m /
 ~374 m length envelope as a working prototype (2026-12-03, DEV-10); crew 12 by design, 6 for the story only (2026-11-08); ship first,
 story adjusts later (2026-11-09). The four-engine canon amendment, the register revisions and the 0.0157 c compromise are not adopted.
 
@@ -38,7 +38,7 @@ story adjusts later (2026-11-09). The four-engine canon amendment, the register 
 | Item | Owner |
 | --- | --- |
 | MAT2-F adoption: option A keep / B adopt at 21.8 MN as its own protected goal (recommended) / C defer | #23 (decision packet; owner decision open) |
-| SR-22-1 structural rating above ~22.5 MN, SR-22-2 f1 with the Fiji district, SR-22-3 pickups, R3 flange ends and the explicit-fittings shortfall | successor goals of #22 (TODO A) |
+| SR-22-1 joints, fatigue and creep of the outer frame at 46.1 MN, SR-22-2 f1 with the Fiji district, SR-22-3 pickups, R3 flange ends and the explicit-fittings shortfall | successor goals of #22 (TODO A) |
 | First Ignition canon (A1-A5) and the 6.0 vs 6.35 y conflict | #25 (author decision pending; not a dependency of #34) |
 | Canon amendment (four engines), register revisions FT-P3-02/03, FT-15, FT-P6-D, the 0.0157 c compromise, FT-15 ceiling, radiation gap 1,843x, field dump | owner; TODO A "Distributed Fiji Crown: open items after the release" (each needs its own authorized goal) |
 | Directional protection integration: Bow Shield closure B1-B5, options I1-I5 (EYE canon move, L4 mechanism, stern Lance, Fiction Delta rows), passive stern protection | #51 decision packet (lab/studies/dpa-integration); TODO H05, XR-2 |

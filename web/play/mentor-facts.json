@@ -232,6 +232,8 @@
   "S09": "Radiators",
   "S10": "Fusion drive",
   "S11": "Communications and attitude",
-  "S12": "Corridors and service routes"
+  "S12": "Corridors and service routes",
+  "S13": "Heat shield",
+  "S14": "Outer beams"
  }
 }

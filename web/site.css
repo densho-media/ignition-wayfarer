@@ -63,6 +63,8 @@
   --sub-S10: #EF6FE2;  /* Reactor, magnetic manifold and four-nozzle propulsion */
   --sub-S11: #59E7EF;  /* Communications, navigation and attitude */
   --sub-S12: #FAF5E2;  /* Access corridors, service interfaces and maintenance */
+  --sub-S13: #E6BF6B;  /* Heat shield between the radiators and the crew */
+  --sub-S14: #9CABBE;  /* Outer beams and engine frame */
 }
 .fn-STRUCTURE { --fn: var(--fn-STRUCTURE); } .fn-SHIELD { --fn: var(--fn-SHIELD); } .fn-SENSORS_COMMS { --fn: var(--fn-SENSORS_COMMS); } .fn-HABITAT { --fn: var(--fn-HABITAT); } .fn-HYDROGEN { --fn: var(--fn-HYDROGEN); } .fn-DEUTERIUM { --fn: var(--fn-DEUTERIUM); } .fn-HELIUM3 { --fn: var(--fn-HELIUM3); } .fn-HOT_RADIATOR { --fn: var(--fn-HOT_RADIATOR); } .fn-WARM_RADIATOR { --fn: var(--fn-WARM_RADIATOR); } .fn-LOW_RADIATOR { --fn: var(--fn-LOW_RADIATOR); } .fn-MAIN_PROPULSION { --fn: var(--fn-MAIN_PROPULSION); } .fn-RCS { --fn: var(--fn-RCS); } .fn-POWER { --fn: var(--fn-POWER); } .fn-SERVICE { --fn: var(--fn-SERVICE); } .fn-SHIP { --fn: var(--fn-SHIP); }
 /* public evidence marks (tools/marks.py): the mark first, the finer word after it */

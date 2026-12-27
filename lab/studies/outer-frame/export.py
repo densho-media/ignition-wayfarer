@@ -2,6 +2,7 @@
 import copy, hashlib, json, sys
 import outer_frame as O
 
+FULL_THRUST_MN = json.loads((O.HERE.parents[2]/'data'/'architecture'/'fiji_crown.json').read_text())['configurations']['FICTIONAL_PRODUCTION']['ship']['thrust_MN']
 DRAWN = {'ochord': 'chord', 'olace': 'lace', 'oframe': 'frame', 'oseam': 'strut'}
 
 
@@ -19,11 +20,11 @@ def export(case):
         if md['fam'] in DRAWN:
             members.append([DRAWN[md['fam']], md['group'].split(':')[1], node(e['a']), node(e['b'])])
     groups = {g: dict(r=round(s['r'], 4), t=round(s['t'], 5), mat=s['mat']) for g, s in sections.items() if s['fam'] in DRAWN}
-    heavier = {g: dict(area=round(s['r']*s['t']/(before[g]['r']*before[g]['t']), 4), sized_r_m=round(s['r'], 4), r=round(s['r']/before[g]['r'], 4)) for g, s in farm.items()
+    heavier = {g: dict(area=round(s['r']*s['t']/(before[g]['r']*before[g]['t']), 4), r_m=round(s['r'], 4), was_r_m=round(before[g]['r'], 4)) for g, s in farm.items()
                if s['r']*s['t'] > 1.005*before[g]['r']*before[g]['t']}
     last = result['history'][-1]
     out = dict(source=f'lab/studies/outer-frame results/{case}.json', source_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), frame='WSI', family_names=DRAWN,
-               summary=dict(members_t=last['members_t'], base_members_t=result['base_members_t'], joints_t=result['joints_t'], buckling_factor=last['lam'], first_mode_Hz=last['f1_Hz'],
+               summary=dict(full_thrust_MN=FULL_THRUST_MN, members_t=last['members_t'], base_members_t=result['base_members_t'], joints_t=result['joints_t'], buckling_factor=last['lam'], first_mode_Hz=last['f1_Hz'],
                             utilisation=last['umax'], adjuster_stroke_m=result['adjuster_stroke_m'], share=result['share'], share_locked=result['share_locked'],
                             lost_beam=[dict(az_deg=q['az_deg'], x_m=q['x_m'], buckling_factor=q['lam'], utilisation=q['umax']) for q in result['lost_beam']]),
                sections=groups, ship_group_factors=heavier, nodes=nodes, members=members)
@@ -34,5 +35,5 @@ def export(case):
 
 if __name__ == '__main__':
     out, before, sections = export(sys.argv[1])
-    for g, f in sorted(out['ship_group_factors'].items(), key=lambda q: -q[1]['r'])[:25]:
-        print(g, f, round(before[g]['r'], 3))
+    for g, f in sorted(out['ship_group_factors'].items(), key=lambda q: -q[1]['area'])[:25]:
+        print(g, f)

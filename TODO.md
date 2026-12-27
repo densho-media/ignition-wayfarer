@@ -301,12 +301,10 @@ production check reports it. None is silently accepted, and none changes canon o
 - [ ] **WSI-1.1 interfaces (2026-12-03, `wsi/interfaces.py`).** The 32 designed rotor gaps all hold their allowance stacks (station load
       59.7 kN, magnetic bearings >= 6.2 MN/m per station; drum gap needs 26.5 of 30 mm). Touchdown clearance is fully allocated (margin 0):
       bearing stiffness and the 2 mm control margin are requirements, not results. ECLSS ducts 5.8 m/s, 707 Pa (PROTOTYPE sizes).
-- [ ] **Structure above the verified thrust (issue #22, `lab/studies/hardening-reconcile/REPORT.md`).** Production now draws the PSA
-      hardened record's sections (SH-03 collar:18-20 fix and the re-sized groups, `[[resize]]` in `structure_hardening.toml`); verified
-      as drawn at 21.77 MN: lambda 2.97, f1 0.106 / 0.158 Hz, utilisation 0.97, bypass 1.75 / 1.50 / 1.54. Open, by successor: SR-22-1 the
-      structure carries ~22.5 MN (23.5-24.1 MN with the Fiji district), so the FDA 46.1 MN / 1.5 g ratings need Fortress-F (XR-1) or a
-      re-sized structure, enforced by the R8-1 trip; SR-22-2 the 1,100 t district lowers f1 to 0.091-0.095 Hz (target 0.105; screening
-      placement): re-close on a WSI-placed FDA snapshot or move the R5 notch; SR-22-3 pickups govern at 0.90-0.93 with the district.
+- [ ] **Structure at full engine power (OF-1, `lab/studies/outer-frame`).** Three outer beams, the engine frame and heavier walls hold the drive's
+      full 46.1 MN: 0.25 g at departure and 0.56 g at the end of the last burn. (1.5 g is a separate short surge rating of 277 MN; the frame
+      is not sized for it.) Open: SR-22-1 joints, fatigue, creep and dust hits of the outer beams, and dynamic loads beyond the 1.12 ramp
+      factor; SR-22-2 the first mode with the Fiji district on a WSI-placed snapshot; SR-22-3 pickups with the district.
 - [ ] **R9 requirements (owner decisions 2026-12-04, `lab/studies/wsi-architecture/R9_ASSESSMENT.md`, release record section 5).** OD1: S-HUB cut (DC-5)
       accepted residual risk with the R9-D sleeve and separation items 2-5. OD2: R9-A crush stops adopted (144, 2.5 t; gap 0.30 m vs worst
       travel 240 mm, no restraint in ordinary operation); crush-stroke absorption >= the 502 kN case at every station stays a PSA sizing

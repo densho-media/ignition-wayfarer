@@ -23,7 +23,7 @@ PARTS = [
      'facts': [('Shield diameter', 'forward_shield.diameter', '{:.0f}'), ('Dust Lance length', 'forward_defense.dust_lance.length', '{:.0f}')],
      'actions': [('Run the dust test', 'engineering/dust/')]},
     {'id': 'S02', 'eyebrow': 'Structure', 'name': 'Spine and thrust structure',
-     'line': 'The central spine carries the drive’s push from the thrust ring to every other part of the ship.',
+     'line': 'The main beam runs through the whole ship. It shares the push of the engines with the three outer beams.',
      'facts': [('Body length', 'ship.length', '{:.1f}'), ('Body diameter', 'ship.body_diameter', '{:.0f}')],
      'actions': [('See it assembled', 'engineering/build/')]},
     {'id': 'S03', 'eyebrow': 'Habitat', 'name': 'Habitat rings',
@@ -68,12 +68,12 @@ PARTS = [
      'actions': [('Go outside', 'exterior/')]},
     {'id': 'S13', 'eyebrow': 'Heat', 'name': 'Heat shield',
      'line': 'Three thin foils of silver and gold keep the glow of the radiators away from the crew, the tanks and the cooler radiators.',
-     'facts': [('Radius of the first foil', 'radiators.outer_radius', '{:.0f}')],
-     'actions': [('Why it stands here', 'engineering/#studies')]},
+     'facts': [('Shield radius', 'radiators.outer_radius', '{:.0f}')],
+     'actions': [('See it assembled', 'engineering/build/')]},
     {'id': 'S14', 'eyebrow': 'Structure', 'name': 'Outer beams',
      'line': 'Three beams carry the push of the engines along the outer edge of the radiators, past the crew rings and the tanks, to the Bow Shield.',
      'facts': [],
-     'actions': [('How they are sized', 'engineering/#studies')]},
+     'actions': [('See them assembled', 'engineering/build/')]},
 ]
 UNIT_TEXT = {'m2': 'm²', 'persons': 'people'}
 

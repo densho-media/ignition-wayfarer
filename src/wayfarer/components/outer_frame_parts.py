@@ -28,7 +28,7 @@ def _merged(parts):
 def _stamp(obj, s, role, mats):
     c = outer_frame.config(s)
     obj['role'] = role; obj['track'] = 'F'; obj['material_code'] = ', '.join(sorted(mats)); obj['engineering_status'] = c['status']
-    obj['source_ref'] = 'outer_frame'; obj['mass_owner'] = c['mass_owner']
+    obj['source_ref'] = 'prototype'; obj['mass_owner'] = c['mass_owner']
     return obj
 
 

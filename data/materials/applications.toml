@@ -663,25 +663,25 @@ chain = "structure: thrust path"
 purposes = ["P14"]
 open_refs = []
 engineering_status = "PROTOTYPE"
-note = "Track F material FT-17; silver film on the side facing the 1,800 K blades, dark carbon toward space."
+note = "Drawn as carbon-carbon; its strength is the fictional advance FT-17 in data/technology_register.toml; silver film on the side facing the 1,800 K blades, dark carbon toward space."
 requirements = { beam_temperature = "CALCULATED lab/studies/outer-frame/results/heat.json" }
 
 [[application.APP-STR-OUTER-FRAME.layers]]
 role = "tube"
 purposes = ["P14"]
-material = "MAT-CNT-C"
-alternatives = ["MAT-CC", "MAT-SICSIC"]
+material = "MAT-CC"
+alternatives = ["MAT-SICSIC"]
 appearance = "APP-CC"
-selection = "CANDIDATE"
+selection = "PREFERRED"
 geometry = "DRAWN"
 
 [[application.APP-STR-OUTER-FRAME.layers]]
 role = "hot_side_film"
 purposes = ["P14"]
-material = "MAT-CNT-C"
-alternatives = ["MAT-CC", "MAT-SICSIC"]
+material = "MAT-CC"
+alternatives = ["MAT-SICSIC"]
 appearance = "APP-CC"
-selection = "CANDIDATE"
+selection = "PREFERRED"
 geometry = "DRAWN"
 
 [[application.APP-STR-OUTER-FRAME.bindings]]

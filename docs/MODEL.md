@@ -313,9 +313,20 @@ added part carries `configuration` (CANDIDATE), `protection_credit = none` and a
   `WF.EYE.FACET.0j`, owner facet Fj) is the telescope head of turret j at azimuth 45/135/225/315, hinge 2.5 m aft of the rim girder at
   r 43.5 m, stowed head inboard at r 38.5 m looking aft with its lid closed; `EYE_Pylon_0j`, `EYE_Arm_0j`, `EYE_Lid_0j`; the rig anchor
   `WF_SIM_EYE_FACET_Fj` sits at the window with boresight -X while stowed (`reconciled.eye_facet_frames`). Deployment is not posed.
-- **Crown thrust girder** (`crown_frame = "GIRDER"`): `reconciled.crown_frame` replaces the per-engine thrust struts and flank ties of
+- **Crown thrust girder** (`crown_frame = "GIRDER"`, replaced by the engine frame below): `reconciled.crown_frame` replaces the per-engine thrust struts and flank ties of
   `vertex_cluster.frame` with the 2 m girder, A-frames and flank struts (60 members). `vertex_cluster.frame` stays the released frame
   that the pinned Vertex evidence audits.
+- **Outer frame** (`crown_frame = "ENGINE_FRAME"`, `[reconciled.outer_frame]`, OF-1, PROTOTYPE, Track F: FT-17, FT-18; owner note 88 of
+  2026-12-27): three laced box beams at azimuth 30, 150 and 270 degrees run along the outer edges of the blades from the stern to the
+  Bow Shield base (x 171 m), 4 m wide and 2.6 m deep, inner tubes at r 37.6 m. A braced collar round each engine, a ring between
+  them and three legs lead the push into the beams; this engine frame replaces the thrust girder. The beams tie to the tank deck and
+  the tank collar, and to a wheel behind the Bow Shield; nothing crosses a blade, a ring or an engine cartridge
+  (`outer_frame.check`). The blades' tips slide in shoes and never carry the push. Each beam is built in sections of four bays with a
+  joint, sensor and lock; leg adjusters preload the beams by 3 MN and stay locked without power. Tubes and walls come from
+  `data/architecture/outer_frame.json` (`lab/studies/outer-frame`), sized at the full 46.1 MN, with one engine off or one beam cut
+  through, and with the adjusters neutral. The main beam keeps its outer sizes; its walls grow where the study asks
+  (`hardened_members`, 'OF-1'). The added 1,052 t stay below the 1,061.5 t reserved for the structure in the mass ledger, so ship mass and flights
+  are unchanged. The side of the beams that faces the 1,800 K blades carries silver film. OPEN: joints, fatigue, creep.
 - **Collar** (`collar_legs = "REROUTED"`): the twelve ring-side collar:14 legs land on the x 55.51 m nodes (ring A side 0.94 to 1.60 m),
   collar:15-21 take x1.10 outer radius (+4.38 t drawn, architecture hardening report `EC-1`).
 - **Dust Protection System** (`dust_protection = true`, `WF_SHIELDING`): Stern Shield (100 segments at x -186 m to r 37.6 m with engine
@@ -981,7 +992,12 @@ expansion joint. The sheets run r 7.0–37 m (a 0.5 m zone root strip; no 1800 K
 are white ceramic on both faces (ZnO/silicate family, AZ-93 as on the ISS radiators: ε 0.91, α_solar 0.15, 0.30 at end of life).
 WARM is 22.5 m along its root line; its aft edge follows the last bulkhead layer (17.0 m at the rim, 19.7 m mean); LOW is 20.0 m.
 
-The bulkhead (`Radiator_Bulkhead_Layer_1–3`, each with a segmented rim ring and three spokes along the blade planes) has three thin
+The bulkhead stays here and does not move forward: pumping the cooler sections' heat into the hot loop would take 44 MW
+(`lab/studies/heat-shield-position`). The blades stay flat: closed curved or straight surfaces between the beams need 31 to 36 % more panel
+mass for the same cooling (`lab/studies/radiator-shape`).
+
+The bulkhead (`Radiator_Bulkhead_Layer_1–3`, rims stepped inward by 0, 0.6 and 1.2 m so that all three layers show, silver ribs `Heat_Shield_Ribs`
+on the forward face, each layer with a segmented rim ring and three spokes along the blade planes) has three thin
 specular sheets from the casing (r 6.1 m) to r 37 m at 0.5, 0.8 and 1.1 m ahead of the hot blade front: the aft one flat (polished Mo or
 Nb alloy, ε 0.12), the others leaning forward with radius by 5° and 10° (polished Ti, ε 0.08; gold or silver on Ti, ε 0.05), so the gaps
 between them open to deep space at the rim and the heat they pick up leaves sideways (the V-groove principle of Planck's cryogenic

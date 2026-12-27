@@ -94,15 +94,15 @@ def blade_shoes(s):
 
 
 def strengthen_ship(s, ship_members):
-    """The ship's own members at the sizes that share the full push with the beams: outer radii stay, walls take the added section."""
+    """The ship's own members at the sizes that share the full push with the beams: walls take the added section, and only slender tubes and the tank deck's grow outward."""
     factors = record(s)['ship_group_factors']; out = []
     rep = dict(problem='full thrust of 46.1 MN shared with the outer beams (OF-1)', resized=0, added_kg=0.0)
     for m in ship_members:
         f = factors.get(m['group'])
         if f:
-            wall = m['t']*f['area']; rep['resized'] += 1
-            rep['added_kg'] += architecture.DENSITY[m['mat']]*2*math.pi*m['r']*(wall-m['t'])*math.dist(m['p0'], m['p1'])
-            m = dict(m, t=wall, hardening='OF-1 full thrust')
+            r = m['r']*f['r_m']/f['was_r_m']; wall = m['t']*f['area']*m['r']/r; rep['resized'] += 1
+            rep['added_kg'] += architecture.DENSITY[m['mat']]*2*math.pi*(r*wall-m['r']*m['t'])*math.dist(m['p0'], m['p1'])
+            m = dict(m, r=r, t=wall, hardening='OF-1 full thrust')
         out.append(m)
     return out, rep
 

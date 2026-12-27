@@ -154,13 +154,13 @@ def build(e, d, out_dir, revision, built, page):
 <p>{st("PHYSICS")} The rocket equation fixes the propellant: each 0.016 c burn at {dr["ve_m_s"] / 1e6:.2f} Mm/s needs a mass ratio of
 {2.718281828 ** (0.016 * 299792458 / dr["ve_m_s"]):.4f}. That costs {num(ref["accelerate"]["propellant_t"])} t to speed up from {num(dr["departure_t"])} t and
 {num(ref["brake"]["propellant_t"])} t to stop with the wide plume, {wide_extra:.0%} more than the narrow plume needs. {st("SOURCE")} The reference scenarios hold
-thrust at the verified {num(dr["cap_MN"], 2)} MN, so the engines run at {100 * dr["cap_power_share"]:.0f} % power and the burns take {num(ref["accelerate"]["days"], 1)} and
+thrust at an economical {num(dr["cap_MN"], 2)} MN, so the engines run at {100 * dr["cap_power_share"]:.0f} % power and the burns take {num(ref["accelerate"]["days"], 1)} and
 {num(ref["brake"]["days"], 1)} days. Acceleration rises from {ref["accelerate"]["a_start_g"]:.3f} g to {peak_g(ref):.3f} g as propellant is used, never above
-the 0.25 g sizing. The drive's own 0.25 g rating needs {num(rat["max_thrust_MN"], 1)} MN at departure. The structure is verified only to 21.77 MN, so that
-scenario runs only as a labelled comparison.</p>
+the 0.25 g sizing. The drive's own 0.25 g rating needs {num(rat["max_thrust_MN"], 1)} MN at departure. Since the three outer beams were added the structure is
+calculated for that full push too; this leg keeps the gentler burn, for which its dust and braking were calculated.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Accelerate</th><th scope="col">Coast</th><th scope="col">Brake</th>
 <th scope="col">Trip</th><th scope="col">Distance</th><th scope="col">Peak thrust</th><th scope="col">Acceleration</th><th scope="col">Propellant</th>
-<th scope="col">End mass</th><th scope="col">Within 21.77 MN</th></tr></thead><tbody>{rows}</tbody></table></div>
+<th scope="col">End mass</th><th scope="col">At or below 21.77 MN</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="meta">The flip takes {num(ref["flip_s"])} s with the engines off (a candidate timing, not verified attitude performance).
 The table shows propellant closing for one modeled leg, not that the ship survives it. The reference leg ends at {num(ref["r_end_AU"], 1)} AU, and its ship clock runs
 {num(ref["ship_clock_behind_min"], 0)} min behind the departure frame (special relativity at 0.016 c). The leg uses {energy}. Propellant left: {num(ref["propellant_left_t"])} t
@@ -198,7 +198,7 @@ bow before the flip and along the stern after it. The Bow Shield does not lead a
 <li><b>Candidate hardware.</b> The L4 carriage (DPA-2), the EYE turrets and the stern Lance (DPA-3) are candidates. Their timings and interlocks are the
 ones those studies set, and the replay checks every interlock on every row. The production model carries the turrets and the Lance as candidates but draws them only at rest, with the engine ends at the narrow station; only the replay and the film move them.</li>
 <li><b>Open.</b> The stroke-to-angle field solve; plume wings, glare and heating on the stern; FD-DPA-P effectiveness; Lance field strength and stored energy
-(OD-018); passive stern protection mass; Fortress-F or a re-sized structure above 21.77 MN (SR-22-1).</li></ul>
+(OD-018); passive stern protection mass; the joints and long-term ageing of the outer beams.</li></ul>
 <details><summary>Assumptions of this replay</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Why</th></tr></thead>
 <tbody>{assumptions}</tbody></table></div></details>
 <details><summary>Released values it rests on</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>

@@ -21,12 +21,13 @@ FULL_THRUST_N = VF.FDA['ship']['thrust_MN']*1e6
 TARGET = dict(lam=2.2, f1_Hz=0.105, lam_damaged=1.35)
 AZIMUTHS_DEG = (30.0, 150.0, 270.0)
 ENGINE_AZIMUTHS_DEG = (45.0, 135.0, 225.0, 315.0)
-ENGINE_R_M = 24.0/math.sqrt(2)
+ENGINE_R_M = 24.0
+BOW_END_X_M = 204.65
 
 ENGINE_FRAME_X_M = (-142.75, -137.25)
 HUB_RING_R_M = 7.2
 COLLAR_R_M = 7.2
-LEG_FOOT_R_M = 25.0
+LEG_FOOT_R_M = 30.0
 BEAM_MATERIALS = {
     'CCUHM': dict(E=200.0, G=12.0, rho=1800, alpha=0.0, Fty=300, Ftu=300, Fcy=200, T_max_K=2000, min_gauge_mm=3.0),
     'CNTC': dict(E=350.0, G=20.0, rho=1650, alpha=0.0, Fty=1000, Ftu=1000, Fcy=500, T_max_K=1600, min_gauge_mm=3.0),
@@ -39,8 +40,8 @@ a3.HOOP_RATIO.update(CCUHM=0.3, CNTC=0.3)
 DEFAULT = dict(
     material='CNTC', beams=True, depth_radial_m=2.6, half_width_m=2.0, inner_chord_r_m=37.6, bay_m=7.18,
     leg_foot_x=-142.25, leg_knee_x=-107.8, deck_web_to_x=126.0,
-    chord=(0.30, 0.012), lace=(0.14, 0.004), frame=(0.40, 0.010), strut=(0.25, 0.006), chord_area_floor_m2=0.020, preload_N=5.0e6,
-    seam_struts_x=(), passes=6, drop_fortress=True, thrust=FULL_THRUST_N)
+    chord=(0.30, 0.012), lace=(0.14, 0.004), frame=(0.40, 0.010), strut=(0.25, 0.006), chord_area_floor_m2=0.020, preload_N=3.0e6,
+    seam_struts_x=(), rounds=6, passes=6, drop_fortress=True, thrust=FULL_THRUST_N)
 
 
 def polar(x, r, az_deg, tangential=0.0):
@@ -57,7 +58,7 @@ class OuterFrame:
         self.x_shield = 41.5
         self.x_ring_aft = mdl.X_CAGE_END
         self.x_bow = b.brow[0]+0.6
-        self.collar_x = [q for q in sorted({round(float(self.m.X[n][0]), 4) for n in self.collar_nodes(None)}) if q >= self.x_ring_aft-0.01]
+        self.collar_x = [q for q in sorted({round(float(self.m.X[n][0]), 4) for n in self.collar_nodes(None)}) if self.x_ring_aft-0.01 <= q <= BOW_END_X_M]
         self.beam_nodes = {}
 
     def collar_nodes(self, az):
@@ -248,7 +249,13 @@ class OuterFrame:
                 b.m.mass(a, own); b.m.inertia(a, np.diag([own*12.5, own*86.0, own*86.0]))
         b.attach = attach
 
+    def keep_ship_radii(self):
+        """The ship's own tubes gain wall, not radius, so their clearances stay; only slender tubes and the tank deck's may grow outward."""
+        for section in self.b.sec.values():
+            section['rmax'] = max(section['r']+0.001, 0.47 if section['fam'] == 'deck' else 0.2)
+
     def build(self):
+        self.keep_ship_radii()
         for az in AZIMUTHS_DEG:
             self.build_beam(az)
         self.engine_frame(); self.knee_struts(); self.shield_wheel()
@@ -454,6 +461,43 @@ def steady_envelope(b, s):
                 T=get(lambda q: abs(q['T'])), V=get(lambda q: math.hypot(q['Vy'], q['Vz'])))
 
 
+def full_envelope(b, hs, preload_N):
+    """Largest forces over every load case and, scaled to the accidental factor, every lost-beam event."""
+    env = a3.envelope3(b, all_cases(b, hs, preload_N)); accidental = 1.0/a3.LF
+    for az, x0 in EVENTS:
+        with Cut(b, az, x0) as cut:
+            for s in (hs[0], hs[-1]):
+                lost = steady_envelope(b, s)
+                for key, values in lost.items():
+                    values[cut.members] = 0.0; env[key] = np.maximum(env[key], accidental*values)
+    return env
+
+
+def balance(b, hs, base, log, preload_N, rounds, settle):
+    """Fully stressed design: every tube follows its forces up and down, the ship's own never below their size today; then growth only."""
+    for k in range(rounds+settle):
+        env = full_envelope(b, hs, preload_N); u, _ = a3.utilisation(b, env); worst = {}
+        for v, md in zip(u, b.meta):
+            worst[md['group']] = max(worst.get(md['group'], 0.0), v)
+        entry = dict(k=k, members_t=round(b.structure_mass()[0]/1e3, 1), umax=round(float(u.max()), 3), at=b.meta[int(u.argmax())]['group']); log(json.dumps(entry))
+        if k >= rounds and u.max() <= 1.0:
+            return
+        kept = {g: dict(s) for g, s in b.sec.items() if worst.get(g, 0.0) <= 1.0} if k >= rounds else {}
+        a3.size3(b, env); grown = {g: dict(s) for g, s in b.sec.items()}
+        for g, s in base.items():
+            b.sec[g].update(s)
+        b.update_sections(); u, _ = a3.utilisation(b, env); fails = {md['group'] for v, md in zip(u, b.meta) if v > 1.0}
+        for g in base:
+            if g in fails:
+                b.sec[g].update(grown[g])
+        for g, s in kept.items():
+            b.sec[g].update(s)
+        for s in b.sec.values():
+            if s['fam'] == 'ochord' and s.get('area_floor', 0.0) > 2*math.pi*s['r']*s['t']:
+                s['t'] = s['area_floor']/(2*math.pi*s['r'])
+        b.update_sections()
+
+
 def survive(b, hs, log, rounds=12):
     """Every lost-beam event at full thrust: strengthen what fails, then report stability and strength."""
     for _ in range(rounds):
@@ -481,15 +525,20 @@ def run(case, overrides):
     t0 = time.time(); cfg = copy.deepcopy(DEFAULT); cfg.update(overrides)
     log = lambda *a: print(f'[{time.time()-t0:5.0f}s]', *a, flush=True)
     d, b, hs = load(cfg, case); base_t = b.structure_mass()[0]/1e3; log('loaded', len(b.m.el), 'elements', round(base_t, 1), 't members')
+    base = {g: dict(s) for g, s in b.sec.items()}
     if cfg['beams']:
         OuterFrame(b, cfg).build(); log('outer frame built', len(b.m.el), 'elements', family_mass_t(b))
+    if cfg.get('start_from'):
+        for g, s in json.loads((HERE/'results'/f"{cfg['start_from']}.json").read_text())['sections'].items():
+            if s['fam'] in OUTER and g in b.sec:
+                b.sec[g].update(r=s['r'], t=s['t'])
+        b.update_sections()
     every = {s['fam'] for s in b.sec.values()}
     extra_N = cfg['preload_N'] if cfg['beams'] else 0.0
-    history, rows = close(b, hs, 0 if cfg['beams'] else cfg['passes'], every, log, preload_N=extra_N)
-    events = []
     if cfg['beams']:
-        events = survive(b, hs, log)
-        more, rows = close(b, hs, cfg['passes'], every, log, sizing_rounds=0, preload_N=extra_N); history += more
+        balance(b, hs, base, log, extra_N, cfg['rounds'], 6)
+    history, rows = close(b, hs, cfg['passes'], every, log, sizing_rounds=0 if cfg['beams'] else 4, preload_N=extra_N)
+    events = survive(b, hs, log, 1) if cfg['beams'] else []
     joints_t = an.joints(b, a3.envelope3(b, an.cases(b, hs)))[0]/1e3
     out = dict(case=case, lost_beam=events, config=cfg, base_members_t=base_t, history=history, joints_t=joints_t,
                stability=[{k: v for k, v in r.items() if 'mode' not in k} for r in rows],

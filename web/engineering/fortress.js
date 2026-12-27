@@ -52,9 +52,10 @@ function build() {
   const aft = G.x_aft, deck = G.farm_x[0];
   // body and core casing
   parts.body = cyl(G.body_r, aft, deck, mat(COL.neutral, 0.18)); root.add(parts.body);
-  // WSI rails: six paired rails at the rail radius (the released structure)
+  // WSI rails: six paired rails at the rail radius (the main beam), then the three outer beams along the blade edges
   parts.rails = new THREE.Group(); parts.railMat = mat(COL.ok);
   for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6; parts.rails.add(rod([aft, G.rail_r * Math.cos(a), G.rail_r * Math.sin(a)], [deck, G.rail_r * Math.cos(a), G.rail_r * Math.sin(a)], 0.35, parts.railMat)); }
+  for (const deg of G.beam_az_deg) { const a = deg * Math.PI / 180, y = G.beam_r * Math.cos(a), z = G.beam_r * Math.sin(a); parts.rails.add(rod([aft, y, z], [G.brow_x[0], y, z], 0.8, parts.railMat)); }
   root.add(parts.rails);
   // radiator blades by zone
   parts.bladeMats = {}; parts.blades = new THREE.Group();
@@ -146,7 +147,7 @@ function side(A) {
   t += '</table>';
   const nat = ui.g <= cw.natural.sustainable ? 'a natural crew can keep working for a week' : ui.g <= cw.stack.sustainable ? 'for days only with the Burn Stack' : 'beyond a week for any crew; minutes or hours only, lying down';
   t += `<p><b>Crew at ${ui.g.toFixed(2)} g:</b> ${nat}.</p>`;
-  if (ui.ship === 'wsi' && ui.bigEngine && A.structure > 1) t += `<p class="st-over"><b>A bigger engine alone breaks the ship:</b> the rails carry ${D.ships.wsi.structure_g.toFixed(2)} g; this load is ${A.structure.toFixed(1)} times that, and the radiators must reject ${A.heat.toFixed(1)} times their design heat.</p>`;
+  if (ui.ship === 'wsi' && ui.bigEngine && A.structure > 1) t += `<p class="st-over"><b>A bigger engine alone breaks the ship:</b> the main beam and the three outer beams carry ${D.ships.wsi.structure_g.toFixed(2)} g; this load is ${A.structure.toFixed(1)} times that, and the radiators must reject ${A.heat.toFixed(1)} times their design heat.</p>`;
   if (ui.ship === 'fortress_s') t += `<p class="meta">${S.verdict}</p>`;
   $('#fx-side').innerHTML = t;
 }

@@ -150,7 +150,7 @@ def ship_data():
     return {'mass_kg': env['masses_kg']['main_departure'], 'end_kg': env['masses_kg']['main_burnout'], 'config': env['ship']['config'],
             'research_kg': env['masses_kg']['wsi_departure'], 'thrust_N': env['drive']['thrust_N'],
             've': env['ship']['ve'], 'jet_power_W': env['drive']['jet_power_W'],
-            'design_thrust_N': env['ship']['design_thrust_N'], 'proof_g': 10.0, 'base_g': b, 'manoeuvres': mans,
+            'design_thrust_N': 1e6 * json.loads((LAB.parents[1] / 'data/architecture/outer_frame.json').read_text())['summary']['full_thrust_MN'], 'proof_g': 10.0, 'base_g': b, 'manoeuvres': mans,
             'check': {'profile': man['crew'], 'lead_s': 10.0, 'ramp_s': r, 'hold_s': man['emergency']['hold_s'], 'g': man['emergency']['g']},
             'cruise': [{k: c[k] for k in ('burn', 'days', 'g_start', 'g_end', 'limit_natural_8h', 'limit_stack_8h')} for c in pro['cruise']],
             'gap': env['gaps']['main_departure'], 'envelopes': env['envelopes']['main_departure'], 'turn_s': d['turn_s']}
