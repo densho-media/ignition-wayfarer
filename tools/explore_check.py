@@ -270,7 +270,7 @@ def check_parts(page, name, profile, start, record, out):
     sheet = page.js("({ title: document.getElementById('sheet-title').textContent, facts: document.querySelectorAll('#part-facts > div').length, "
                     "marks: [...document.querySelectorAll('#part-facts .explore-mark')].map(m => m.textContent), "
                     "sources: [...document.querySelectorAll('#part-facts .explore-mark')].every(m => m.title.length > 0), "
-                    "actions: [...document.querySelectorAll('#part-actions a')].map(a => a.textContent), focus: document.activeElement.id })")
+                    "actions: [...document.querySelectorAll('#part-actions a, #part-more a')].map(a => a.textContent), focus: document.activeElement.id })")
     record(f'{name}: a tap on a part highlights and frames it and opens one sheet with its sourced values and ways on',
            opened and math.dist(framed[3:], start[3:]) > 1 and sheet['actions'] and sheet['sources'] and sheet['focus'] == 'sheet-title',
            part=wanted, **sheet)
@@ -320,8 +320,8 @@ def check_ways_on(page, traffic, url, record):
     page.send('Page.navigate', {'url': url + 'explore/#part=S01'})
     page.wait("!!(window.wayfarerExplore && window.wayfarerExplore.ready && window.wayfarerExplore.selected === 'S01')", READY_SECONDS)
     framed = settle(page)
-    page.js("[...document.querySelectorAll('#part-actions a')].find(a => a.textContent === 'Show with the tools').dispatchEvent(new PointerEvent('pointerdown'))")
-    page.click(*page.centre_of('#part-actions a:last-child'))
+    page.js("[...document.querySelectorAll('#part-more a')].find(a => a.textContent === 'Show with the tools').dispatchEvent(new PointerEvent('pointerdown'))")
+    page.click(*page.centre_of('#part-more a:last-child'))
     focused = page.wait(f"location.pathname === '{BASE}viewer/' && !!(window.wayfarer && window.wayfarer.model) && /focus=s:S01/.test(location.hash)", READY_SECONDS)
     hash_pose = page.js("(/cam=([-\\d.,e]+)/.exec(location.hash) || [])[1] || ''")
     pose = [float(v) for v in hash_pose.split(',')] if hash_pose else []

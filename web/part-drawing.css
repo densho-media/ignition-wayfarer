@@ -1,0 +1,25 @@
+/* The small drawing of a ship part (tools/part_drawings.py): a complete still picture; its movement plays once while the holder has the class `play`. */
+.pd svg{display:block;width:100%;height:auto;background:#04070b;border-radius:8px}
+.pd .pd-name{fill:#d5dee8;font:600 13px/1 system-ui,sans-serif;paint-order:stroke;stroke:#04070b;stroke-width:3px}
+.pd .pd-n circle{fill:#fff}
+.pd .pd-n text{fill:#0a0f15;font:700 12.5px/1 system-ui,sans-serif;text-anchor:middle}
+.pd-steps{display:grid;grid-template-columns:repeat(var(--steps),1fr);gap:6px 10px;margin:8px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.35}
+.pd-steps b{display:block}
+.pd-steps span{color:var(--muted,#a9b5c2)}
+.pd .pd-fic{fill:var(--accent-2,#c595f1);font:600 13px/1 system-ui,sans-serif;paint-order:stroke;stroke:#04070b;stroke-width:3px}
+.pd-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;font-size:13px;color:var(--muted,#a9b5c2)}
+.pd-foot .pd-again{min-height:var(--tap,44px);padding:0;font:600 14px/1 var(--font,system-ui);letter-spacing:0;color:var(--link);background:transparent;border:0}
+.pd-foot .pd-again:hover:not(:disabled){background:transparent;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.pd-again{display:none}.pd-foot{min-height:32px}}
+@media (prefers-reduced-motion:no-preference){
+.play .pd-show{animation:pd-show .5s ease-out var(--at,0s) both}
+.play .pd-move{animation:pd-move var(--for,1.2s) cubic-bezier(.25,.6,.35,1) var(--at,0s) both}
+.play .pd-grow{animation:pd-grow var(--for,1s) ease-out var(--at,0s) both}
+.play .pd-turn{animation:pd-turn var(--for,2s) ease-in-out var(--at,0s) both}
+.play .pd-flow{animation:pd-flow var(--for,3s) linear var(--at,0s) both}
+}
+@keyframes pd-show{from{opacity:0}}
+@keyframes pd-move{from{transform:translate(var(--dx),var(--dy));opacity:0}25%{opacity:1}}
+@keyframes pd-grow{from{transform:scale(0);opacity:0}}
+@keyframes pd-turn{from{transform:rotate(var(--deg))}}
+@keyframes pd-flow{from{stroke-dashoffset:135}to{stroke-dashoffset:0}}

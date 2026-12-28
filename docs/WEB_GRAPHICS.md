@@ -62,8 +62,8 @@ After load the opaque meshes are merged in the browser per tappable part, materi
 #161): 606 draw calls (578 before the part split, +4.8 %, SW) instead of 5,731 at the whole-ship view, the same triangles, each batch keeping its placements' node names and triangle ranges; the merged
 arrays are freed after upload (JS heap 81 → 33 MB), GPU buffers grow 34 → 65 MB (one copy per placement, Float32 positions). The viewer's
 `shield.js` and GLSL draw the Brow ram-face pattern; a portrait canvas opens at the steeper bow quarter that needs the least distance.
-Parts (#161): the twelve M5 subsystems are the tappable parts (`explore/parts-<hash>.json`, `tools/explore_parts.py`: node runs of the
-GLB, 4.8 kB gzip); a tap renders the scene once at one pixel with a flat colour per part into a 1 × 1 target (the merged geometry keeps no
+Parts (#161): the twenty M5 subsystems are the tappable parts (`explore/parts-<hash>.json`, `tools/explore_parts.py`: node runs of the
+GLB and the side sheet's SVG drawings, 21 kB gzip); a tap renders the scene once at one pixel with a flat colour per part into a 1 × 1 target (the merged geometry keeps no
 CPU copy to raycast), and the selected part is drawn a second time through a translucent cyan, depth-tested overlay of its own batches
 (extra draw calls only while a part is selected). The camera frames the part above the sheet with a view offset, flies 0.45 s or cuts
 under reduced motion. The build fails above 5 MB of gzip on the wire for the page, the shell, the three.js modules, the picture, the

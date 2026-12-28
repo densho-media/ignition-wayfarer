@@ -7,6 +7,7 @@ import { patchShield } from '../viewer/shield.js';
 import { loadSkin, patchSkins } from '../viewer/skin.js';
 import { createViewControls, showHelp } from '../viewer/view-controls.js';
 import { batchStaticMeshes } from './batch.js';
+import { showDrawing } from '../part-drawing.js';
 
 const OPENING_DIRECTION = new THREE.Vector3(0.95, 0.2, 0.5).normalize();
 const PORTRAIT_ELEVATION_RAD = THREE.MathUtils.degToRad(40);
@@ -34,6 +35,7 @@ const fullViewerLinks = [document.getElementById('go-full'), document.getElement
 const toolsButton = document.getElementById('tools-open');
 const tools = document.getElementById('tools');
 const sheet = document.getElementById('sheet');
+const sheetBody = sheet.querySelector('.explore-sheet-body');
 const partsButton = document.getElementById('parts-open');
 const explore = window.wayfarerExplore = { ready: false, error: null, model: null, draws: 0, startedMs: performance.now(), readyMs: null };
 
@@ -452,20 +454,23 @@ if (renderer) {
     el('part-eyebrow').style.setProperty('--part', `rgb(${part.color.map((c) => Math.round(c * 255)).join(' ')})`);
     el('sheet-title').textContent = part.name;
     el('part-line').textContent = part.line;
+    showDrawing(el('part-drawing'), part.drawing);
     el('part-facts').replaceChildren(...part.facts.map(factRow));
     el('part-facts').hidden = !part.facts.length;
-    const actions = part.actions.map((action, i) => Object.assign(document.createElement('a'), {
-      className: i ? 'button secondary' : 'button', href: `../${action.href}`, textContent: action.label,
+    const [mainAction, ...furtherLinks] = part.actions.map((action, i) => Object.assign(document.createElement('a'), {
+      className: i ? 'explore-textlink' : 'button', href: `../${action.href}`, textContent: action.label,
     }));
-    const inViewer = Object.assign(document.createElement('a'), { className: 'button secondary', textContent: 'Show with the tools', href: '../viewer/' });
+    const inViewer = Object.assign(document.createElement('a'), { className: 'explore-textlink', textContent: 'Show with the tools', href: '../viewer/' });
     inViewer.addEventListener('pointerdown', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}&tools=1`; });
     inViewer.addEventListener('focus', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}&tools=1`; });
-    el('part-actions').replaceChildren(...actions, inViewer);
+    el('part-actions').replaceChildren(mainAction);
+    el('part-more').replaceChildren(...furtherLinks, inViewer);
     el('part-subsystem').textContent = `Subsystem ${part.id}: ${part.subsystem}.`;
     el('part-maturity').textContent = `Maturity: ${part.maturity}`;
     el('part-sources').textContent = `Sources: ${part.sources}`;
     el('part-view').hidden = false;
     el('list-view').hidden = true;
+    sheetBody.scrollTop = 0;
   }
 
   function showList() {
