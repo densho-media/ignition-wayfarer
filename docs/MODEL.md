@@ -107,8 +107,9 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
   (S&E 15 OWN-B01-FULL-RETURN-2026-10-31); since TANK-AXIAL (2026-11-01) all of it sits in
   thirteen axial vessels in the same forward zone. The LOW and WARM radiator sections and the thermal bulkhead (RAD-ZONE, Graded Thermal Blade) add
   44.5 m between the rings and the hot blades, so the 1800 K blades stand 44.5 m further from the rings and the tank farm.
-- **Protection names (owner 2026-12-12, #77):** the fixed forward shield is the **Bow Shield** (earlier the Bow Shield); the DUST-5 candidate's stern bumper plane is the **Stern Shield** (earlier Stern Bow Shield or stern annulus), its ring hung from the Bow Shield rim the **Shield Skirt** (earlier Bow Shield skirt) and the protective engine surfaces (cowl armour, cowl lips, Crown-face facing) **Engine Armour**. **Strike Net** stays the impact monitoring and **Dust Protection System** the name of the whole. These are passive shields, distinct from the speculative Lance fields and the proposed protective plume. Identifiers, object names, TOML keys, source references, routes and older lab records keep the earlier words (`brow_*`, `BROW_*`, `40_BROW_SHIELD`, `lab/variants/brow-eye-closure`); `tools/shield_terms.py` maps them for the pages.
-- **Forward defense:** `WF_FORWARD_SHIELD` holds the fixed 90 m conical shield (flat hub to r 7.4 m at X 122.5 m, then a cone sweeping aft by the ~3 m crown depth to X 119.5 m at r 45 m) on a conical truss, one full-diameter sacrificial disruptor layer 2.0 m ahead of it, the four EYE facets (with `reconciled.eye_mount = "TURRET"`, the EC-1 candidate below, the Bow Shield is closed and the facets ride four stowed turrets behind its rim; `"WELL"` restores the recessed wells described here), the Dust Lance, an elongated display-only diversion-field zone, damage/repair display cells and the concealed Aegis Dustbreak Crown (12 sector bays in the rim, shuttered in every preset). One normalized control, `FORWARD_DEFENSE_CTRL`, drives the field zone, damage, repair and Crown engagement. Rear construction (M4 slice 3, `forward_shield.rear_construction`, PROTOTYPE judgment): a gusset plate at every truss node in its spoke's plane, a dark rib on each Crown bay partition and one ochre service hatch per bay on the housing aft plate (the ring service-cover ochre), and (S04 slice 2, `brow_panel_joints`) the Bow Shield's replaceable-panel joints as dark grooves on the skin's aft face: radial joints 10° either side of every spoke, splitting each truss bay into thirds, and hoop joints midway between the truss rings at r 11.2, 20, 30 and 38 m, broken round each spoke's forward chord. Every replaceable panel carries two ochre handling fixtures on its centre line (S04 2026-10-31, `brow_panel_fixtures`: a post and a target flange at a quarter and three quarters of each hoop band, off the truss rings, 0.30 m from every truss member; 216 in all) so the Bow Shield crawler or the crew can lift a panel out and set a new one in; grip interface and loads OPEN. All of it stays inside the truss envelope (`rear_construction_screen`); joint, rib and hatch sizing and the carriage service path are OPEN.
+- **Protection names (owner 2026-12-12, #77):** the fixed forward shield is the **Bow Shield** (earlier the Bow Shield); the DUST-5 candidate's stern bumper plane is the **Stern Shield** (earlier Stern Bow Shield or stern annulus), the plates that close the back of the Bow Shield rim the **Rim Back Cover** (it replaces the removed ring, the Shield Skirt) and the protective engine surfaces (cowl armour, cowl lips, Crown-face facing) **Engine Armour**. **Strike Net** stays the impact monitoring and **Dust Protection System** the name of the whole. These are passive shields, distinct from the speculative Lance fields and the proposed protective plume. Identifiers, object names, TOML keys, source references, routes and older lab records keep the earlier words (`brow_*`, `BROW_*`, `40_BROW_SHIELD`, `lab/variants/brow-eye-closure`); `tools/shield_terms.py` maps them for the pages.
+- **Front of the ship (review of 2026-12-27, issues 86, 90, 91, 92; `lab/studies/front-protection`, PROTOTYPE):** the chain is See, Act early, Break, Guide, Stop. The Bow Shield (r 45 m, rim aft face X 171.4 m) is a 30° cone, 12 m deep, with a flat nose of r 24.2 m at X 187 m (`forward_shield.steep_cone`). Seven telescoping lances (`forward_shield.lance_set`, `front_lances.py`: one on the axis, six at r 20 m, canister, four moving stages, replaceable tip) carry two thin sacrificial layers with truss frames (`forward_shield.front_layers`): pulled in 1.20 and 1.85 m ahead of the nose, extended 12 and 43 m. Overall length 390 m pulled in and 430.5 m extended; COAST shows them extended, DOCKED pulled in; above 0.56 g, for docking and for spacewalks they are pulled in. `ship.length` keeps its meaning (355.99 m to the FWD datum); the nose stands 9.0 m ahead of that datum (`forward_shield.nose_growth_m`). The twelve Dustbreak bays hold 3 m light heads on telescoping arms (`dust_guns.py`) behind flush plug doors in the skin and in both layers (`forward_shield.gun_doors`); only doors that face danger open. The four EYE turrets carry a detailed telescope with lid leaves, mirror, laser window and cooling (`eye_telescope.py`), and six scouts park behind the rim (`scouts.py`). The Rim Back Cover and Turret Guards replace the ring at X 155 m, which is gone with its frame and struts. Counts: 0.107 harmful grains on today's leg in expected dust with no fiction counted; telescopes, scouts, guns, field and dust map are technology entries FT-FP-01 to 05 with zero credit. Where the older paragraphs of this file give a 3 m crown depth, a layer at 2.0 m or one 12 m Lance, they describe the source values and the earlier front.
+- **Forward defense:** `WF_FORWARD_SHIELD` holds the fixed 90 m conical shield on a conical truss, the sacrificial front layers ahead of it, the four EYE facets (with `reconciled.eye_mount = "TURRET"`, the EC-1 candidate below, the Bow Shield is closed and the facets ride four stowed turrets behind its rim; `"WELL"` restores the recessed wells described here), the Dust Lance, an elongated display-only diversion-field zone, damage/repair display cells and the concealed Aegis Dustbreak Crown (12 sector bays in the rim, shuttered in every preset). One normalized control, `FORWARD_DEFENSE_CTRL`, drives the field zone, damage, repair and Crown engagement. Rear construction (M4 slice 3, `forward_shield.rear_construction`, PROTOTYPE judgment): a gusset plate at every truss node in its spoke's plane, a dark rib on each Crown bay partition and one ochre service hatch per bay on the housing aft plate (the ring service-cover ochre), and (S04 slice 2, `brow_panel_joints`) the Bow Shield's replaceable-panel joints as dark grooves on the skin's aft face: radial joints 10° either side of every spoke, splitting each truss bay into thirds, and hoop joints midway between the truss rings at r 11.2, 20, 30 and 38 m, broken round each spoke's forward chord. Every replaceable panel carries two ochre handling fixtures on its centre line (S04 2026-10-31, `brow_panel_fixtures`: a post and a target flange at a quarter and three quarters of each hoop band, off the truss rings, 0.30 m from every truss member; 216 in all) so the Bow Shield crawler or the crew can lift a panel out and set a new one in; grip interface and loads OPEN. All of it stays inside the truss envelope (`rear_construction_screen`); joint, rib and hatch sizing and the carriage service path are OPEN.
 - **Structure and thermal:** a 12-node thrust ring and three longitudinal trussed
   thermal blades (the BASELINE production direction), each the owner's equivalent
   rectangle 182.149 × 30.5 m between r 6.5 and 37 m with root booms and four bay stays.
@@ -151,19 +152,18 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
   boresight and a coarse sun sensor on its pedestal's forward face. The boresights are 120° apart, so with a 40° sun exclusion the
   sun can blind at most one head and two always see stars (`nav_screen`: the whole sky checked); each head's 30° stray-light cone meets
   no blade, ring, shield, hull or plume. FOV, exclusion and size are typical flight values, not requirements.
-  Aft of the skin (which ends at X −111.75 m) the only structure is the thrust ring (X −113 m), so every
-  aft part stands on its nodes. Each node carries a 0.06 m diaphragm plate filling the ring section
+  Each thrust-ring node carries a 0.06 m diaphragm plate filling the ring section
   (S04 slice 4, `Thrust_Node_Plate_*`, PROTOTYPE judgment); the ring is built from twelve bay segments joined by a
-  0.40 m bolted splice sleeve on each chord at mid-bay (S04 slice 6, `Thrust_Ring_Splice_*`). Primary comms sit on booms slanted aft from the ring to gimbals at
-  X −115 m, aft of the blades, where the aft hemisphere (Earth during outbound coast) is free of blades,
-  rings and shield: two gimballed 4 m Ka-band dishes at 90° and 210° and a 0.5 m optical terminal at 330°,
-  beside the independent survival terminals. In COAST they point aft; their sweeps clear the blades, hull,
-  beacons and RCS pods, and the inspection bounds them inside the shield shadow. During a burn the main
-  plume (15°/20° study cones) blocks the aft axis. RCS: three aft pods on the ring nodes at the keel
-  azimuths (their jets canted 20° aft, which also settles ullage) and four pods on the shield rim's aft face
-  between Crown bays, docking corridors and rim beacons. Every nozzle fires outward or tangentially, canted
+  0.40 m bolted splice sleeve on each chord at mid-bay (S04 slice 6, `Thrust_Ring_Splice_*`). The engine frame fills the space round
+  that ring, so the aft outside parts stand on the outward faces of the outer beams (`outer_frame.outer_face_r`). Primary comms sit on
+  short booms at X −158 m: two gimballed 4 m Ka-band dishes at 30° and 150° and a 0.5 m optical terminal at 270°, beside the
+  independent survival terminals. There they look aft past the Stern Shield and the engines, outside the blade tips and inside the Bow
+  Shield's shadow. In COAST they point aft; 98 % of the 60° pointing cone is free, and the two dishes together see the whole aft
+  hemisphere. During a burn the main plume (15°/20° study cones) blocks the aft axis. RCS: three aft pods on the beam legs at
+  X −168 m (their jets canted 20° aft, which also settles ullage; the roll lever is about 35 m instead of 6 m) and four pods on the
+  shield rim's aft face between Crown bays, docking corridors and rim beacons. Every nozzle fires outward or tangentially, canted
   so that its 15° jet cone meets no hull, blade, ring, tank farm, shield or antenna sweep (screened). Owner brief 2026-11-01
-  (OWN-RCS-PODS): each aft pod also has an axial jet (+X, 20° cant) and each rim pod a forward-outboard jet (-X, 50° cant), so the
+  (OWN-RCS-PODS): each aft pod also has an axial jet (+X, 25° cant) and each rim pod a forward-outboard jet (-X, 50° cant), so the
   ship has ±X translation for station-keeping (visiting craft close the last metres). The sizing behind these is a stated bounding case in `exterior_hardware.sizing()`:
   a free-space link budget, a mass-budget inertia bound, flip time at 100 N per nozzle and momentum storage
   at twice the ring residual. Momentum storage is internal and not built. The M5 readback (`studies/m5_attitude.py`) spreads the
@@ -313,15 +313,26 @@ added part carries `configuration` (CANDIDATE), `protection_credit = none` and a
   `WF.EYE.FACET.0j`, owner facet Fj) is the telescope head of turret j at azimuth 45/135/225/315, hinge 2.5 m aft of the rim girder at
   r 43.5 m, stowed head inboard at r 38.5 m looking aft with its lid closed; `EYE_Pylon_0j`, `EYE_Arm_0j`, `EYE_Lid_0j`; the rig anchor
   `WF_SIM_EYE_FACET_Fj` sits at the window with boresight -X while stowed (`reconciled.eye_facet_frames`). Deployment is not posed.
-- **Crown thrust girder** (`crown_frame = "GIRDER"`): `reconciled.crown_frame` replaces the per-engine thrust struts and flank ties of
+- **Crown thrust girder** (`crown_frame = "GIRDER"`, replaced by the engine frame below): `reconciled.crown_frame` replaces the per-engine thrust struts and flank ties of
   `vertex_cluster.frame` with the 2 m girder, A-frames and flank struts (60 members). `vertex_cluster.frame` stays the released frame
   that the pinned Vertex evidence audits.
+- **Outer frame** (`crown_frame = "ENGINE_FRAME"`, `[reconciled.outer_frame]`, OF-1, PROTOTYPE, Track F: FT-17, FT-18; owner note 88 of
+  2026-12-27): three laced box beams at azimuth 30, 150 and 270 degrees run along the outer edges of the blades from the stern to the
+  Bow Shield base (x 171 m), 4 m wide and 2.6 m deep, inner tubes at r 37.6 m. A braced collar round each engine, a ring between
+  them and three legs lead the push into the beams; this engine frame replaces the thrust girder. The beams tie to the tank deck and
+  the tank collar, and to a wheel behind the Bow Shield; nothing crosses a blade, a ring or an engine cartridge
+  (`outer_frame.check`). The blades' tips slide in shoes and never carry the push. Each beam is built in sections of four bays with a
+  joint, sensor and lock; leg adjusters preload the beams by 3 MN and stay locked without power. Tubes and walls come from
+  `data/architecture/outer_frame.json` (`lab/studies/outer-frame`), sized at the full 46.1 MN, with one engine off or one beam cut
+  through, and with the adjusters neutral. The main beam keeps its outer sizes; its walls grow where the study asks
+  (`hardened_members`, 'OF-1'). The added 1,060 t (1,052 t of tubes and joints, 7.4 t of casing sleeves) stay below the 1,061.5 t reserved for the structure in the mass ledger, so ship mass and flights
+  are unchanged. The side of the beams that faces the 1,800 K blades carries silver film. OPEN: joints, fatigue, creep.
 - **Collar** (`collar_legs = "REROUTED"`): the twelve ring-side collar:14 legs land on the x 55.51 m nodes (ring A side 0.94 to 1.60 m),
   collar:15-21 take x1.10 outer radius (+4.38 t drawn, architecture hardening report `EC-1`).
 - **Dust Protection System** (`dust_protection = true`, `WF_SHIELDING`): Stern Shield (100 segments at x -186 m to r 37.6 m with engine
-  ports, C/SiC frame), Shield Skirt (84 segments r 37-45 m behind the Bow Shield rim, 24 struts), Engine Armour (16 plates of 26.6 mm
+  ports, C/SiC frame), Rim Back Cover (plates on the aft face of the Bow Shield rim, r 37.4-44.6 m, with openings for the three outer beams) and Turret Guards (`reconciled.rim_cover`), Engine Armour (16 plates of 26.6 mm
   per engine from r 5.0 m, Crown-face facing, lips), Strike Net (236 witness tiles, refractory on the stern), stern Lance (four
-  telescoping stages, stowed, tip x -186.74 m). The model draws one object per shield ring band (`SB_*`, `SK_*`, segment count and
+  telescoping stages, stowed, tip x -186.74 m). The model draws one object per shield ring band (`SB_*`, segment count and
   area as properties), per engine armour item (`EA_*`) and per Strike Net face (`SN_*`), with the panels' 0.25 m cells merged
   into spans, which keeps Explore Ship's viewer inside its 12 MB budget.
 - **LOW radiator tabs** (`low_tabs = "CANOPY"`, EC-H #111): the six tab panels leave the ring bay. `reconciled.low_tab_panels` lays
@@ -981,7 +992,12 @@ expansion joint. The sheets run r 7.0–37 m (a 0.5 m zone root strip; no 1800 K
 are white ceramic on both faces (ZnO/silicate family, AZ-93 as on the ISS radiators: ε 0.91, α_solar 0.15, 0.30 at end of life).
 WARM is 22.5 m along its root line; its aft edge follows the last bulkhead layer (17.0 m at the rim, 19.7 m mean); LOW is 20.0 m.
 
-The bulkhead (`Radiator_Bulkhead_Layer_1–3`, each with a segmented rim ring and three spokes along the blade planes) has three thin
+The bulkhead stays here and does not move forward: pumping the cooler sections' heat into the hot loop would take 44 MW
+(`lab/studies/heat-shield-position`). The blades stay flat: closed curved or straight surfaces between the beams need 31 to 36 % more panel
+mass for the same cooling (`lab/studies/radiator-shape`).
+
+The bulkhead (`Radiator_Bulkhead_Layer_1–3`, rims stepped inward by 0, 0.6 and 1.2 m so that all three layers show, silver ribs `Heat_Shield_Ribs`
+on the forward face, each layer with a segmented rim ring and three spokes along the blade planes) has three thin
 specular sheets from the casing (r 6.1 m) to r 37 m at 0.5, 0.8 and 1.1 m ahead of the hot blade front: the aft one flat (polished Mo or
 Nb alloy, ε 0.12), the others leaning forward with radius by 5° and 10° (polished Ti, ε 0.08; gold or silver on Ti, ε 0.05), so the gaps
 between them open to deep space at the rim and the heat they pick up leaves sideways (the V-groove principle of Planck's cryogenic
@@ -1736,7 +1752,7 @@ geometry and carries no load. It changes no pressure boundary, interface, volume
 - **Hologram styles (WEB-003):** the web viewer redraws the same meshes as the M5 subsystem hologram (overlay
   colour per subsystem, additive rim and scan) or the engine exposition hologram (one colour, rim glow), from `wf_holo.json`
   (`representation.py holo-style`: `shots/m5_subsystems.toml` and the SH_ENGINE_HOLOGRAM colour). Instance overrides only.
-  The twelve subsystem overlay colours are the sRGB encoding of the matching `functional_colors.py` function (WEB-005, owner
+  The subsystem overlay colours are the sRGB encoding of the matching `functional_colors.py` function (WEB-005, owner
   2026-11-10), so holograms, Blender review colours and the website agree (docs/WEB_IDENTITY.md).
 - **Value hierarchy (M7.1, owner 2026-10-20):** `[production.materials]` steps from inhabited panels (warm off-white, ~0.69 linear)
   through service panels (~0.45), machinery (~0.26) and structure and housings (~0.15) to trays and seams (0.05). Fasteners are dulled.
@@ -2009,8 +2025,8 @@ from `look.runtime_grammar`) apply the same `[production.exterior]` data. Depict
 - **Library coverage:** every exterior-visible generated material has a family or keeps its own look (probe of the saved vehicle):
   the 450 K warm panels take the dark thermal depiction (no capacity credit), the coolant trunks, bellows and the hub's rotor-interface
   parts graphite, the crew tubes, transfer drums and the port neck light shell; `none` now keeps the material's own colour (the
-  exterior lights' lenses). Hatches and closures stay proxy grey (physics-locked), as do the SIMPLIFIED/HOLD drive core, tanks and EYE
-  optics.
+  exterior lights' lenses). Hatches and closures stay proxy grey (physics-locked); the engines, tanks, shields and beams take the
+  material they are made of (docs/MATERIALS.md "The ship's outside").
 - **Ram face** (`[production.exterior.ram_face]`, ILLUSTRATIVE, OWN-P4-LOCKED (b)): on the forward-facing faces of the disruptor layer and
   the Bow Shield skin ahead of X 110 m, a running-bond tile pattern (1.6 × 0.8 m, dark 30 mm seams), each tile's value varied by ±4.5 % and 3 %
   of the tiles a fresh repair; no tile size, layer or repair-rate claim. `fractal_shield.pattern = "running_bond"` selects it; the
@@ -2032,10 +2048,12 @@ from `look.runtime_grammar`) apply the same `[production.exterior]` data. Depict
   look builds the same formulas as nodes (`hero_preview.fractal_nodes`, Blender white noise for the hash, fixed footprint, Bump node).
   `python3 src/wayfarer/fractal_shield.py [--png out.png --centre y z --half m]` prints the fit screen and draws a preview raster.
 - **Exterior production families** (2026-11-01, depiction only): every thermal surface reads by its own finish: the HOT blades keep the
-  dark COAST depiction, WARM/LOW are matte white ceramic (`xf_ceramic`, two panel lots), the bulkhead layers polished Mo, Ti and gold
-  foil (`xf_foil_mo/ti/au`, two lots each), its trusses near-black C/C; the cryogenic vessels wear quilted aluminized MLI (`xf_mli`) and
-  the transfer lines insulation wrap (`xf_insul_line`); deck, skirts and guides structure grey, valves and cryocoolers graphite.
-  `[production.exterior.surface]` adds foil pillowing, MLI quilting and crinkle and ceramic lot jitter (`hero_preview.finish`). The
+  black COAST depiction, WARM/LOW are matte white ceramic (`xf_ceramic`, two panel lots), the bulkhead layers polished Mo, Ti and gold
+  foil (`xf_foil_mo/ti/au`, two lots each), its trusses near-black C/C; the cryogenic vessels wear quilted aluminized MLI, metal side out
+  on hydrogen and deuterium (`xf_mli`), gold polyimide side out on helium-3 (`xf_mli_gold`), and the transfer lines insulation wrap
+  (`xf_insul_line`); deck and guides bare titanium, skirts carbon fibre, valves and cryocoolers graphite.
+  `[production.exterior.surface]` adds foil pillowing, MLI quilting and crinkle and ceramic lot jitter to the review stills
+  (`hero_preview.finish`); the hero look, the website and the games draw the ship skin instead (docs/MATERIALS.md "The ship's outside"). The
   coatings' optical data stay in `[radiators.zones]`; a shader qualifies nothing.
 - **Wear layer** (`[production.exterior.wear]`, off for the Y155 launch baseline): handling grime on service covers, heat staining on the
   root boots and blade frames, load marks on structure and machinery, faint weathering on shells; on the ram face denser repairs, more
@@ -2151,7 +2169,7 @@ interior standard).
   (blue ≤ 3 %, amber ≤ 10 %, ochre ≤ 8 %).
 - **Blender/Godot mapping:** `[[production.exterior.ship_families]]` maps generated engineering materials by name prefix to a family
   (`production_detail.ship_family`; `none` keeps the material's own display look); production materials keep their pack finishes;
-  unmatched materials (interiors, display layers, the SIMPLIFIED/HOLD drive core, tanks and EYE optics) keep the hero proxy grey. The
+  unmatched materials (interiors, display layers, EYE optics) keep the hero proxy grey. The
   grammar look `hero_preview.dress(grammar=True)` applies it in memory for stills, including the dark COAST blade depiction; the 1800 K
   IGNITION emission is unchanged. The runtime exterior applies the same mapping (S9).
 - **Review set:** `presentation/p4_review.py` renders the matched cameras from the saved assets in the grammar look (or the pre-Phase-4

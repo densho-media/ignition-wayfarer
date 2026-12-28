@@ -53,7 +53,7 @@
 .dp-layers label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; min-height: 36px; cursor: pointer; }
 .dp-layers input { accent-color: #E7C876; width: 18px; height: 18px; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
-.sw-bow, .sw-skirt, .sw-stern { background: #E7C876; } .sw-armour { background: #F0A860; } .sw-net, .sw-eye { background: #59E7EF; }
+.sw-front, .sw-bow, .sw-cover, .sw-stern { background: #E7C876; } .sw-armour { background: #F0A860; } .sw-net, .sw-eye { background: #59E7EF; }
 .sw-lance { background: #C5C5C8; } .sw-fiction { background: none; border: 2px dashed #D99AC9; }
 .dp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; list-style: none; padding: 0; counter-reset: s; }
 .dp-steps li { background: var(--surface-1); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; counter-increment: s; }
@@ -87,3 +87,4 @@
   .story section.ign.dp { grid-template-columns: minmax(0, 1fr); }
   .dp .dp-stage { height: max(460px, calc(100dvh - var(--bar-h) - 260px)); }
 }
+@media (max-width: 760px) { .story table caption { display: block; text-align: left; padding-bottom: 8px; } }

@@ -6,6 +6,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src/wayfarer'))
 from spec import load
 import forward_shield as fs
+import front_lances
 
 
 class ForwardShieldTests(unittest.TestCase):
@@ -20,11 +21,13 @@ class ForwardShieldTests(unittest.TestCase):
 
 
     def test_lance_profile_and_working_length(self):
-        L=fs.lance(self.s)
-        self.assertAlmostEqual(L['x1']-L['x0'],12.0);self.assertAlmostEqual(L['x1']-L['cone_end'],1.5)
-        self.assertAlmostEqual(fs.lance_radius_at(self.s,L['x0']),1.0);self.assertAlmostEqual(fs.lance_radius_at(self.s,L['cone_end']),0.25);self.assertAlmostEqual(fs.lance_radius_at(self.s,L['x1']),0.25)
-        radii=[fs.lance_radius_at(self.s,L['x0']+i*.5) for i in range(25)]
-        self.assertTrue(all(a>=b for a,b in zip(radii,radii[1:])),'the Lance never widens ahead of the shield')
+        L=fs.lance(self.s);travel=front_lances.stages(self.s)[-1]['travel_m']
+        self.assertAlmostEqual(L['x1']-fs.stations(self.s)['datum'],12.0)
+        self.assertAlmostEqual(front_lances.tip_extended_x(self.s)-L['x1'],travel)
+        self.assertGreater(min(front_lances.overlaps_m(self.s)),1.2)
+        radii=[q['radius'] for q in front_lances.stages(self.s)]
+        self.assertTrue(all(a>b for a,b in zip(radii,radii[1:])),'every stage slides inside the one before it')
+        self.assertAlmostEqual(fs.lance_radius_at(self.s,L['x1']),0.25)
         # Q2 (2026-10-03b): the 12 m length and the 1.0 -> 0.25 m taper with the 1.5 m tip are WORKING source values; the geometry reads them from the
         # sourced tables, not from forward_shield.prototype (one place per value), and the overall length INCLUDES the Lance.
         d=self.s['forward_defense']['dust_lance'];ln=d['length']

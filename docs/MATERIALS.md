@@ -263,6 +263,43 @@ Material Preview, Eevee and Cycles. Plasma, fields, photon paths, glows and debu
 materials) are representations of phenomena, not solids: both views leave them as they are. Object colours (Solid shading), Outliner tags,
 render materials and engineering identity stay four separate things. The 14 purpose colours are never Outliner colours.
 
+## The ship's outside
+
+Seen from outside, colour comes from the material; a coating appears only where it does a job (owner's issue 87, 2026-12-27). Three records
+decide it, all PROTOTYPE depiction without a claim on thickness, mass or temperature:
+
+- `[production.exterior.families]` (data/wayfarer_3d.toml): the colour, roughness and metalness of each family;
+- `[[production.exterior.ship_families]]`: which part belongs to which family. A part with a PMDS application takes that material's family;
+- `data/materials/ship_skins.toml`: the surface of each family, drawn alike in Blender, on the website and in the games.
+
+| Family | Made of | Parts |
+| --- | --- | --- |
+| `xf_refractory` | nickel alloy, stainless and refractory metal, straw, bronze and blue near the nozzle mouths | engine casings, frames, armour plates |
+| `xf_copper` | copper and bronze | coils, power lines, heat trunks |
+| `xf_thermal` | black high-emissivity face on C/C | hot radiators |
+| `xf_ceramic` | white ceramic (AZ-93) | warm and low radiators |
+| `xf_foil_mo`, `xf_foil_ti`, `xf_foil_au` | polished Mo, Ti and gold foil, creased | heat shield |
+| `xf_film` | silver metal film | hot side of the outer beams, heat-shield ribs |
+| `xf_alloy`, `xf_structure`, `xf_frame` | bare aluminium-lithium, titanium, light alloy, tone differing by segment | main beam casing, trusses and fittings, blade frames |
+| `xf_carbon`, `xf_cc`, `xf_sic` | carbon fibre, carbon-carbon, carbon and silicon-carbide ceramic | longerons and skirts, outer beams, engine frame, lance canisters, dust-gun housings; heat-shield trusses; stern shield, Rim Back Cover, rim guards |
+| `xf_mli`, `xf_mli_gold` | quilted aluminized blankets, metal side out or polyimide (gold) side out | hydrogen and deuterium tanks; helium-3 tanks |
+| `xf_bumper` | thin bare aluminium | plates of the two front layers, the first thing a grain hits |
+| `xf_carbon_cloth` | matt woven carbon | the unbroken sheets behind those plates |
+| `xf_shield` | pale oxide ceramic | Bow Shield, covers of telescopes and dust guns |
+| `xf_optic` | gold-coated mirror | telescopes and laser arms |
+| `xf_contact` | bare hard steel | docking ports |
+| `xf_fabric` | woven glass cloth, sewn fields | habitat rings |
+
+Wear appears only where something causes it:
+
+- **Heat** colours the engines: the tint begins where `heat_from` says, grows to `heat_to` and stays within `heat_reach` of an engine's axis.
+- **Dust** pits the faces that look forward, on the Bow Shield and the front layers (`pit_*` in `[production.exterior.ram_face]`, drawn by the
+  hexagon pattern `fractal_shield`): many small pits, few large ones, spread by chance. They are not a count of impacts.
+- **Contact** scratches docking ports and service covers (`scrape`).
+
+The front layers are drawn solid (`forward_shield.display.disruptor_alpha = 1`). Their material and thickness stay OPEN
+(`forward_shield.stack`); the aluminium and carbon are the look chosen for a thin breaking layer.
+
 ## Dependencies and staleness
 
 The catalogue travels outside the spec hash, like the detail packs. Each asset with bindings records `materials_hash`, the hash of exactly

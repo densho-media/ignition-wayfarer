@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "section": "LOW",
+   "K": 320.0,
+   "heat_MW": 1.585974,
+   "pump_MW": 14.6702595,
+   "into_hot_loop_MW": 16.2562335
+  },
+  {
+   "section": "WARM",
+   "K": 489.7795682615865,
+   "heat_MW": 5.496468,
+   "pump_MW": 29.407452424189643,
+   "into_hot_loop_MW": 34.90392042418964
+  },
+  {
+   "section": "L2",
+   "K": 895.7966704780663,
+   "heat_MW": 46.14545,
+   "pump_MW": 93.15700963706485,
+   "into_hot_loop_MW": 139.30245963706483
+  }
+ ],
+ "pumps_for_warm_and_low_MW": 44.07771192418964,
+ "pumps_for_all_three_MW": 137.2347215612545,
+ "generator_MW": 10.5,
+ "warm_and_low_as_multiple_of_generator": 4.197877326113299,
+ "turbine_inlet_K": 1500.0,
+ "hot_loop_K": 1800.0,
+ "generator_can_reject_into_hot_loop": false
+}

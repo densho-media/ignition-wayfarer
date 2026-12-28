@@ -1,10 +1,10 @@
 // High-g flight from outside: the ship at its true size and attitude (../fortress/fortress.json), the debris cloud at its true place.
 import * as THREE from 'three';
-import { cyl, mat, v3 } from './ship-shapes.js';
+import { cyl, mat, rod, v3 } from './ship-shapes.js';
 
 const DOTS = 4200, STARS = 1400, CLOUD_DEPTH_M = 16e3, CLOUD_HEIGHT_M = 60e3, STAR_DISTANCE_M = 4e6;
 const CAMERA_DISTANCE_M = 620, CAMERA_HEIGHT_M = 170, PAN_PER_S = 0.9;
-const FULL_THRUST_G = 10, PLUME_LENGTH_M = 260;
+const FULL_THRUST_G = 10, PLUME_LENGTH_M = 260, OUTER_BEAM_RADIUS_M = 0.8;
 const UP = new THREE.Vector3(0, 1, 0);
 
 const seeded = seed => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -28,6 +28,10 @@ function shipFrom(shape) {
     panel.position.copy(v3((zone.x[0] + zone.x[1]) / 2, r * Math.cos(a), r * Math.sin(a)));
     panel.rotation.x = -a;
     ship.add(panel);
+  }
+  for (const azimuth of shape.beam_az_deg) {
+    const a = azimuth * Math.PI / 180, y = shape.beam_r * Math.cos(a), z = shape.beam_r * Math.sin(a);
+    ship.add(rod([aft, y, z], [shape.brow_x[0], y, z], OUTER_BEAM_RADIUS_M, hull));
   }
   for (const x of shape.ring_x) {
     const torus = new THREE.Mesh(new THREE.TorusGeometry(shape.ring_r, 2, 10, 64), ring);

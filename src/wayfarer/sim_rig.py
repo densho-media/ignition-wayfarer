@@ -216,15 +216,15 @@ def proxies(s):
                     'mass_region':'habitat_pressure_structure; life_support_garden_medical; water_radiation_shielding; rotating share of main_structure',
                     'geometry_status':'PROTOTYPE','source_ref':'ring_architecture','basis':'Body radius to the sourced ring outer radius (08!A20, WORKING); axial half-length is half the PROTOTYPE frame depth plus the allowance.'})
     st=forward_shield.stations(s)
-    out.append({'name':'WF_SIMPROXY_SHIELD','anchor':'WF_SIM_FORWARD_SHIELD','shape':'cylinder','x0_m':-(st['face']-st['truss_aft']),'x1_m':forward_shield.layer_x(s,forward_shield.disruptor_layers(s)[0],0.0)[1]-st['face'],'radius_m':st['shield_r'],
-                'purpose':'occlusion and shadow envelope of the fixed forward shield: the conical skin, rim and truss behind the face and the disruptor layer ahead of it (a cylinder bounding the cone)','configurations':buildable_configurations(s),
+    out.append({'name':'WF_SIMPROXY_SHIELD','anchor':'WF_SIM_FORWARD_SHIELD','shape':'cylinder','x0_m':-(st['face']-st['truss_aft']),'x1_m':forward_shield.layer_x(s,forward_shield.disruptor_layers(s)[-1],0.0)[1]-st['face'],'radius_m':st['shield_r'],
+                'purpose':'occlusion and shadow envelope of the fixed forward shield: the conical skin, rim and truss behind the face and the stowed disruptor layers ahead of it (a cylinder bounding the cone)','configurations':buildable_configurations(s),
                 'motion':{'type':'FIXED'},'mass':no_mass,'geometry_status':'PROTOTYPE','source_ref':'forward_shield_diameter',
                 'basis':'WORKING 90 m shield diameter (radius 45 m DERIVED); the cylinder spans the aft face of the truss at the rim to the front of the PROTOTYPE disruptor layer, so it bounds the conical profile. The shield stack and mass are OPEN.'})
     lance=forward_shield.lance(s)
-    out.append({'name':'WF_SIMPROXY_DUST_LANCE','anchor':'WF_SIM_DUST_LANCE_TIP','shape':'frustum','x0_m':-lance['length'],'x1_m':0.0,'radius0_m':lance['base_r'],'radius1_m':lance['tip_r'],
-                'purpose':'contact envelope of the central Dust Lance from its root at the shield face to the tip, drawn in the tip frame','configurations':buildable_configurations(s),
+    out.append({'name':'WF_SIMPROXY_DUST_LANCE','anchor':'WF_SIM_DUST_LANCE_TIP','shape':'frustum','x0_m':lance['x0']-lance['x1'],'x1_m':0.0,'radius0_m':forward_shield.lance_radius_at(s,lance['x0']),'radius1_m':lance['tip_r'],
+                'purpose':'contact envelope of the stowed central Dust Lance from where it leaves at the shield face to the tip, drawn in the tip frame','configurations':buildable_configurations(s),
                 'motion':{'type':'FIXED'},'mass':no_mass,'geometry_status':'PROTOTYPE','source_ref':'dust_lance',
-                'basis':'WORKING 12 m length and 1.0 to 0.25 m radii (Q2); the shape is a PROTOTYPE simplification (one cone over the full length, the 1.5 m tip cartridge not separated); material, detailed taper and tip life are OPEN.'})
+                'basis':'The four stages and the 0.25 m tip of forward_shield.lance_set, stowed; the six outer lances and the extended length are left out. PROTOTYPE simplification (one cone); material and tip life are OPEN.'})
     angle=p['sim_plume_study_half_angle_deg'];x_exit=-length/2;r0=math.sqrt(2)*p['nozzle_offset_m']+p['nozzle_exit_radius_m']
     thrust=[a for a in anchors(s) if a['name']=='WF_SIM_THRUST_CENTER'][0]['position_m'][0]
     reach=p['sim_plume_study_reach_m']       # PROTOTYPE display reach; the blades lie wholly ahead of the exit plane

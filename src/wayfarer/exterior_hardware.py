@@ -83,11 +83,23 @@ def thrust_ring(s):
     return layout.at(s, p['thrust_ring_x']), st['ring_node_radius_m']+0.2+table(s)['mount_gap_m']
 
 
+def aft_seat(s, deg, x):
+    """Where aft hardware stands: (X, radius) on the outer beam's outward face, or on the thrust ring when the ship has no beams."""
+    import outer_frame
+    if not outer_frame.enabled(s):
+        return thrust_ring(s)
+    return x, outer_frame.outer_face_r(s, deg, x)+table(s)['mount_gap_m']
+
+
+def rcs_aft_x(s):
+    return aft_seat(s, table(s)['rcs_aft_deg'][0], table(s)['beam_rcs_x_m'])[0]
+
+
 def aft_beacons(s):
     """On top of each aft RCS pod, at its aft end: white strobes marking the aft extremity at the keel azimuths."""
-    q = table(s); x0, rb = thrust_ring(s); L, W, D = q['rcs_pod_m']; x = x0-L/2+0.2; r = rb+D; out = []
+    q = table(s); L, W, D = q['rcs_pod_m']; out = []
     for k, deg in enumerate(q['rcs_aft_deg'], 1):
-        a = math.radians(deg); u = (math.cos(a), math.sin(a))
+        x0, rb = aft_seat(s, deg, q['beam_rcs_x_m']); x = x0-L/2+0.2; r = rb+D; a = math.radians(deg); u = (math.cos(a), math.sin(a))
         out.append(disc(f'Ext_Beacon_Aft_{k}', 'exterior_hardware', 'white position strobe marking the aft extremity (on the aft RCS pod)',
                         (x, r*u[0], r*u[1]), (x, (r+q['beacon_depth_m'])*u[0], (r+q['beacon_depth_m'])*u[1]), q['beacon_radius_m'], light='white'))
     return out
@@ -150,7 +162,7 @@ def sizing(s):
     q = table(s); ph = s['physics']; burn = ph['protected_burnout_mass']['value']
     cases = [('burnout', 0.0), ('inventory_lower', ph['propulsion_inventory']['lower_kg']), ('inventory_upper', ph['propulsion_inventory']['upper_kg']),
              ('departure_upper', ph['departure_mass']['upper_kg']-burn)]
-    F = q['rcs_thrust_N']; lever = layout.at(s, {'datum': 'FWD', 'offset_m': 0.0})-3.0-thrust_ring(s)[0]
+    F = q['rcs_thrust_N']; lever = layout.at(s, {'datum': 'FWD', 'offset_m': 0.0})-3.0-rcs_aft_x(s)
     tau_pitch = F*math.cos(math.radians(q['rcs_aft_jet_aft_cant_deg']))*lever; Rr = forward_shield_r(s); tau_roll = 2*F*math.cos(math.radians(q['rcs_rim_cant_deg']))*Rr
     rows = []
     for name, prop in cases:
@@ -186,23 +198,23 @@ def unit(v):
 
 
 def comms(s):
-    """Two gimballed Ka-band dishes and one optical terminal on radial booms at X comms_x_m, COAST pose: boresight aft (-X), Earth during
+    """Two gimballed Ka-band dishes and one optical terminal on radial booms on the outer beams, COAST pose: boresight aft (-X), Earth during
     outbound coast. Each part carries its gimbal centre and sweep radius for the screen."""
-    q = table(s); x = q['comms_x_m']+layout.legacy_shift(s); xm, rm = thrust_ring(s)      # each boom stands on the thrust-ring node at its azimuth
+    q = table(s); x = q['beam_comms_x_m']
     br = q['boom_radius_m']; g = q['hga_gimbal_m']; out = []
     D = q['hga_dish_diameter_m']; f = q['hga_focal_ratio']*D; depth = D*D/(16*f)
     for k, deg in enumerate(q['hga_deg'], 1):
-        a = math.radians(deg); top = q['hga_boom_top_r_m']; c = radial(x, top+g/2, a); sweep = math.hypot(D/2, depth+g/2)
+        xm, rm = aft_seat(s, deg, x); a = math.radians(deg); top = rm+q['beam_hga_boom_m']; c = radial(x, top+g/2, a); sweep = math.hypot(D/2, depth+g/2)
         tag = dict(gimbal=c, sweep=max(sweep, f-g/2), antenna=f'HGA_{k}')
-        out.append(disc(f'Ext_HGA_{k}_Boom', 'comms_antenna', 'boom from the thrust ring carrying the high-gain dish clear of the hull and blades', radial(xm, rm, a), radial(x, top, a), br, **tag))
+        out.append(disc(f'Ext_HGA_{k}_Boom', 'comms_antenna', 'boom from the outer beam carrying the high-gain dish clear of the blades and the engines', radial(xm, rm, a), radial(x, top, a), br, **tag))
         out.append(box(f'Ext_HGA_{k}_Gimbal', 'comms_antenna', 'two-axis gimbal (azimuth / elevation) of the high-gain dish', c, a, (g, g, g), **tag))
         v = (c[0]-g/2, c[1], c[2])
         out.append(dict(name=f'Ext_HGA_{k}_Dish', shape='dish', kind='comms_antenna', role=f'{D:.0f} m Ka-band high-gain dish (primary downlink); boresight aft in COAST',
                         vertex=v, axis=(-1.0, 0.0, 0.0), radius=D/2, depth=depth, **tag))
         out.append(disc(f'Ext_HGA_{k}_Feed', 'comms_antenna', 'feed and subreflector support on the dish axis', v, (v[0]-f, v[1], v[2]), 0.09, **tag))
-    a = math.radians(q['optical_deg']); top = q['optical_boom_top_r_m']; c = radial(x, top+g/2, a); d0, L = q['optical_tube_m']
+    xm, rm = aft_seat(s, q['optical_deg'], x); a = math.radians(q['optical_deg']); top = rm+q['beam_optical_boom_m']; c = radial(x, top+g/2, a); d0, L = q['optical_tube_m']
     tag = dict(gimbal=c, sweep=math.hypot(L+g/2, d0/2), antenna='OPT')
-    out.append(disc('Ext_Optical_Boom', 'comms_antenna', 'boom of the primary optical terminal, from the thrust ring', radial(xm, rm, a), radial(x, top, a), br, **tag))
+    out.append(disc('Ext_Optical_Boom', 'comms_antenna', 'boom of the primary optical terminal, from the outer beam', radial(xm, rm, a), radial(x, top, a), br, **tag))
     out.append(box('Ext_Optical_Gimbal', 'comms_antenna', 'coarse gimbal of the optical terminal (fine pointing inside)', c, a, (g, g, g), **tag))
     out.append(disc('Ext_Optical_Telescope', 'comms_antenna', f'primary optical terminal: {q["optical_aperture_m"]:.1f} m aperture telescope with sunshade; '
                     'high-rate path beside the independent survival terminal (Eye A25)', (c[0]-g/2, c[1], c[2]), (c[0]-g/2-L, c[1], c[2]), d0/2, **tag))
@@ -215,11 +227,11 @@ def radial(x, r, a):
 
 def rcs_aft(s):
     """Three aft pods on the hull at the bisectors: per pod a housing, one radial-outward nozzle and two tangential nozzles."""
-    q = table(s); x, rh = thrust_ring(s); L, W, D = q['rcs_pod_m']; nr, nl = q['rcs_nozzle_radius_m'], q['rcs_nozzle_length_m']; out = []
+    q = table(s); L, W, D = q['rcs_pod_m']; nr, nl = q['rcs_nozzle_radius_m'], q['rcs_nozzle_length_m']; out = []
     back = math.radians(q['rcs_aft_jet_aft_cant_deg'])   # every aft jet canted aft: its cone never reaches the blades' aft edge (and settles ullage)
     for k, deg in enumerate(q['rcs_aft_deg'], 1):
-        a = math.radians(deg); c = radial(x, rh+D/2, a); t = (0.0, -math.sin(a), math.cos(a)); u = (0.0, math.cos(a), math.sin(a))
-        out.append(box(f'Ext_RCS_Aft_{k}', 'exterior_hardware', 'RCS pod on a thrust-ring node: valves, thrusters and feed from the internal bottles', c, a, (L, W, D), rcs=True))
+        x, rh = aft_seat(s, deg, q['beam_rcs_x_m']); a = math.radians(deg); c = radial(x, rh+D/2, a); t = (0.0, -math.sin(a), math.cos(a)); u = (0.0, math.cos(a), math.sin(a))
+        out.append(box(f'Ext_RCS_Aft_{k}', 'exterior_hardware', 'RCS pod on an outer beam: valves, thrusters and bottles', c, a, (L, W, D), rcs=True))
         xr = x+L/2-0.25; j = (-math.sin(back), u[1]*math.cos(back), u[2]*math.cos(back)); b0 = radial(xr, rh+D, a); b1 = tuple(b0[i]+j[i]*nl for i in range(3))
         out.append(disc(f'Ext_RCS_Aft_{k}_Radial', 'exterior_hardware', 'radial-outward thruster canted aft (pitch / yaw couple, ullage)', b0, b1, nr, jet=j, exit=b1))
         cant = math.radians(q['rcs_aft_cant_deg'])         # canted outward so the jet cone clears the hull it runs along
@@ -446,13 +458,13 @@ def screen(s):
         if p['antenna'] in seen:
             continue
         c, w = p['gimbal'], p['sweep']; seen[p['antenna']] = 1
-        fwd = d['aft_x_m']-(c[0]+w); lift = math.hypot(c[1], c[2])-w-hg.radius_at(s, layout.at(s, s['prototype']['thrust_ring_x'])); gap = min(math.dist(c, oc)-w-orad for oc, orad, _ in others)
-        rows.append(dict(name=f"Ext_{p['antenna']}_sweep", sweep_r_m=round(w, 2), aft_of_blades_m=round(fwd, 2), above_hull_m=round(lift, 2), nearest_part_m=round(gap, 2),
+        fwd = max(d['aft_x_m']-(c[0]+w), math.hypot(c[1], c[2])-w-d['outer_radius_m']); lift = math.hypot(c[1], c[2])-w-hg.radius_at(s, layout.at(s, s['prototype']['thrust_ring_x'])); gap = min(math.dist(c, oc)-w-orad for oc, orad, _ in others)
+        rows.append(dict(name=f"Ext_{p['antenna']}_sweep", sweep_r_m=round(w, 2), clear_of_blades_m=round(fwd, 2), above_hull_m=round(lift, 2), nearest_part_m=round(gap, 2),
                          ok=min(fwd, lift, gap) >= clr))
     for p in rcs_aft(s):
         if p.get('rcs'):
             top = max(math.hypot(v[1], v[2]) for v in __import__('human_entry').box_corners(None, p))+q_len(s)
-            rows.append(dict(name=p['name'], inside_body_envelope=top <= s['ship']['body_diameter']['max']/2, ok=top <= s['ship']['body_diameter']['max']/2))
+            rows.append(dict(name=p['name'], inside_shield_shadow=top <= R, ok=top <= R))
     corr = [f['theta'] for f in hg.service_fittings(s) if f['name'].startswith('Dock_')]; beacons = [math.radians(v) for v in table(s)['rim_beacon_deg']]
     for p in rcs_rim(s):
         if not p.get('rcs'):

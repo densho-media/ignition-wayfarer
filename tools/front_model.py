@@ -1,0 +1,179 @@
+"""The front protection for the "Dust warning" simulation (engineering/protection/): the same part shapes that Blender draws, straight from the
+pure geometry modules, with the motions the picture may show.
+
+`write(spec, folder)` returns the file names. front.json names the shared meshes, where each part sits and how far it moves; front.bin holds
+positions (float32) and triangles (uint32). Ship frame, metres, +X bow, +Z dorsal. No number of the ship is typed here.
+"""
+import hashlib
+import json
+import math
+import struct
+import sys
+from array import array
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src' / 'wayfarer'))
+import drone_bodies  # noqa: E402
+import dust_guns  # noqa: E402
+import eye_telescope  # noqa: E402
+import forward_shield as fsh  # noqa: E402
+import front_facing  # noqa: E402
+import front_lances  # noqa: E402
+import reconciled  # noqa: E402
+import scouts  # noqa: E402
+
+HIT_NEAR_M = (-13.0, 20.0)
+REPAIR_DRONE = 'DR-EVA-01'
+
+
+class Store:
+    def __init__(self):
+        self.points, self.triangles, self.meshes = array('f'), array('I'), {}
+
+    def mesh(self, name, geometry):
+        vertices, faces = geometry[:2]
+        first, start = len(self.points) // 3, len(self.triangles)
+        for v in vertices:
+            self.points.extend(v)
+        for face in faces:
+            for i in range(1, len(face) - 1):
+                self.triangles.extend((face[0], face[i], face[i + 1]))
+        self.meshes[name] = [first, len(vertices), start, len(self.triangles) - start]
+        return name
+
+    def bytes(self):
+        return struct.pack(f'<{len(self.points)}f', *self.points) + struct.pack(f'<{len(self.triangles)}I', *self.triangles)
+
+
+def box(centre, size):
+    vertices = [tuple(centre[i] + corner[i] * size[i] / 2 for i in range(3)) for corner in ((x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1))]
+    return vertices, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+
+
+def drone(spec):
+    """The repair drone in its stowed pose as one mesh, from the drone fleet's own body."""
+    _, data = drone_bodies.load(ROOT)
+    body = drone_bodies.bodies(spec, data)[REPAIR_DRONE]
+    pose, parts = drone_bodies.pose(body), []
+    for shape in body.shapes:
+        if shape['kind'] == 'box':
+            vertices, faces = box(shape['c'], shape['s'])
+        elif shape['kind'] == 'cyl':
+            vertices, faces = front_lances.strut_mesh(shape['a'], shape['b'], max(shape['r'], shape['r2']), 10)
+        else:
+            continue
+        turn, shift = pose[shape['node']]
+        parts.append(([tuple(sum(turn[i][k] * v[k] for k in range(3)) + shift[i] for i in range(3)) for v in vertices], faces))
+    return fsh.merged(parts)
+
+
+def hit_plate(plates):
+    return min(plates, key=lambda p: math.dist((p['y'], p['z']), HIT_NEAR_M))
+
+
+def layers(spec, store):
+    beam, rings = store.mesh('beam', front_lances.frame_beam_mesh(spec)), store.mesh('rings', front_lances.frame_rings_mesh(spec))
+    plates = fsh.bumper_plates(spec)
+    struck = hit_plate(plates)
+    others = [p for p in plates if p is not struck]
+    rows = []
+    for layer in fsh.disruptor_layers(spec):
+        flat = fsh.disruptor_flat(spec, layer)
+        rows.append(dict(index=layer['index'], aft_x=layer['aft_hub'], travel_m=front_lances.layer_travel_m(spec, layer), standoff_m=layer['standoff'],
+                         sheet=store.mesh(f"sheet_{layer['index']}", fsh.disruptor_mesh(spec, layer)), flat=dict(x=flat['x_front'], loops=flat['loops']),
+                         collars=store.mesh(f"collars_{layer['index']}", front_lances.layer_collar_mesh(spec, layer)), beam=beam, rings=rings))
+    rows[-1].update(plates=store.mesh('plates', fsh.merged([fsh.bumper_plate_mesh(spec, p) for p in others])),
+                    skin=store.mesh('sensor_skin', fsh.merged([front_facing.sensor_skin_mesh(spec, p) for p in others])),
+                    rim=store.mesh('rim_guard', fsh.merged([(g['vertices'], g['faces']) for g in fsh.rim_guard(spec)])),
+                    panel=store.mesh('panel', fsh.bumper_plate_mesh(spec, struck)), panel_skin=store.mesh('panel_skin', front_facing.sensor_skin_mesh(spec, struck)))
+    radius = math.hypot(struck['y'], struck['z'])
+    return rows, dict(y=struck['y'], z=struck['z'], stowed_x=fsh.layer_x(spec, fsh.disruptor_layers(spec)[-1], radius)[1], shield_x=fsh.face_x_at(spec, radius)), len(plates)
+
+
+def lances(spec, store):
+    return dict(axes=[[a['y'], a['z']] for a in front_lances.axes(spec)], canister=store.mesh('canister', front_lances.canister_mesh(spec)),
+                stages=[dict(mesh=store.mesh(f"stage_{q['index']}", front_lances.stage_mesh(spec, q)), travel_m=q['travel_m']) for q in front_lances.stages(spec)],
+                tip=dict(mesh=store.mesh('lance_tip', front_lances.tip_mesh(spec)), travel_m=front_lances.tip(spec)['travel_m']), tip_x=front_lances.tip(spec)['x1'])
+
+
+def guns(spec, store):
+    crown = fsh.crown(spec)
+    travel = {0: 0.0, **{q['index']: front_lances.layer_travel_m(spec, q) for q in fsh.disruptor_layers(spec)}}
+    doors = [dict(mesh=store.mesh(f"door_{d['layer']}_{'a' if side < 0 else 'b'}", dust_guns.leaf_mesh(spec, d, side)), x=dust_guns.leaf_datum_x(spec, d), side=side,
+                  drop_m=d['drop'], slide_m=d['slide'], travel_m=travel[d['layer']], layer=d['layer']) for d in dust_guns.doors(spec) for side in (-1, 1)]
+    head = dict(shell=dust_guns.head_shell_mesh(spec), mirror=dust_guns.mirror_mesh(spec), feed=dust_guns.feed_mesh(spec))
+    return dict(azimuths=[b['azimuth'] for b in crown['bays']], radius_m=crown['stowed_r'], stroke_m=dust_guns.stroke_m(spec), carriage_x=crown['carriage_x'],
+                head_x=crown['carriage_x'] + crown['carriage']['axial'] / 2, head_radius_m=dust_guns.head_radius_m(spec), doors=doors,
+                carriage=store.mesh('gun_carriage', dust_guns.carriage_mesh(spec)), head={k: store.mesh(f'gun_{k}', v) for k, v in head.items()},
+                arms=[dict(mesh=store.mesh(f"gun_arm_{q['index']}", dust_guns.arm_stage_mesh(spec, q)), x=q['x0'], share=q['travel_share']) for q in dust_guns.arm_stages(spec)])
+
+
+def telescopes(spec, store):
+    sizes, table = eye_telescope.sizes(spec), eye_telescope.table(spec)
+    first = reconciled.turrets(spec)[0]
+    parts = dict(barrel=eye_telescope.barrel_mesh, tube=eye_telescope.inner_tube_mesh, mirror=eye_telescope.mirror_mesh, second=eye_telescope.secondary_mesh,
+                 cooling=eye_telescope.cooling_mesh, bearing=eye_telescope.bearing_mesh)
+    hinge_x, hinge_r = eye_telescope.leaf_hinge(spec)
+    head_r = math.hypot(*first['arm'][1][1:])
+    pylon_a, pylon_b, pylon_r = first['pylon']
+    return dict(azimuths=[math.radians(t['azimuth_deg']) for t in reconciled.turrets(spec)], hinge_x=first['hinge'][0], hinge_r=math.hypot(*first['hinge'][1:]),
+                arm_m=math.hypot(*first['hinge'][1:]) - head_r, arm_radius_m=sizes['arm'], pylon=[pylon_a[0], pylon_b[0], pylon_r], head_radius_m=sizes['radius'],
+                parts={k: store.mesh(f'eye_{k}', build(spec)) for k, build in parts.items()}, leaf=store.mesh('eye_leaf', eye_telescope.leaf_mesh(spec)),
+                leaves=eye_telescope.lid_leaf_count(spec), leaf_x=hinge_x, leaf_r=hinge_r, open_deg=table['lid_open_deg'], half_m=sizes['half'], aperture_m=2 * sizes['aperture'])
+
+
+def scout_fleet(spec, store):
+    film, frame = scouts.film_petal_mesh(spec)
+    hinge_x, hinge_r = scouts.petal_hinge(spec)
+    return dict(bus=store.mesh('scout_bus', scouts.bus_mesh(spec)), dish=store.mesh('scout_dish', scouts.dish_mesh(spec)), petal=store.mesh('scout_petal', scouts.whole_petal(film, frame)),
+                petals=scouts.FILM_PETALS, hinge_x=hinge_x, hinge_r=hinge_r, parked=[list(p['p']) for p in scouts.parked(spec)], film_radius_m=scouts.table(spec)['film_radius_m'])
+
+
+def side_outline(spec):
+    """The front seen from the side, for the 2-D pages: shield profile, extended layers and lances (x along the ship, r or z across it)."""
+    st = fsh.stations(spec)
+    layers = []
+    for q in fsh.disruptor_layers(spec):
+        travel = front_lances.layer_travel_m(spec, q)
+        layers.append(dict(x_nose=fsh.layer_x(spec, q, 0.0)[1] + travel, x_rim=fsh.layer_x(spec, q, st['shield_r'])[1] + travel, standoff_m=q['standoff'] + travel))
+    return (dict(face_x=st['face'], cone_r=st['cone_r'], rim_x=st['rim_face'], rim_aft_x=st['truss_aft'], layers=layers),
+            dict(root_x=st['face'], tip_x=st['lance_tip_extended'], z=sorted({round(a['z'], 3) for a in front_lances.axes(spec)})))
+
+
+def shield(spec, store):
+    st, neck = fsh.stations(spec), fsh.shield_neck(spec)
+    rim = front_lances.turned_profile([(st['truss_aft'], fsh.shield_radius(spec) - 0.5), (st['truss_aft'], fsh.shield_radius(spec)), (st['skin_aft_rim'], fsh.shield_radius(spec))], 96)
+    frame = fsh.truss(spec)
+    ribs = [front_lances.strut_mesh(a, b, frame['member_radius'], 6) for spoke in frame['spokes'] for _, line in spoke['members'] for a, b in zip(line, line[1:])]
+    cover = reconciled.config(spec)['rim_cover']
+    return dict(skin=store.mesh('shield_skin', fsh.shield_skin_mesh(spec)), rim=store.mesh('shield_rim', rim), neck=[neck['x0'], neck['x1'], neck['radius']],
+                nose=dict(x=st['face'], radius=fsh.cone_start_radius(spec)), rim_x=st['rim_face'], radius_m=fsh.shield_radius(spec), hull_x=fsh.stations(spec)['spine_end'],
+                truss=store.mesh('truss', fsh.merged(ribs)),
+                cover=dict(x=reconciled.rim_cover_x(spec), r=[cover['bands_m'][0], cover['bands_m'][-1]], openings=[list(o) for o in reconciled.beam_openings(spec)]))
+
+
+def model(spec):
+    store = Store()
+    rows, struck, plate_count = layers(spec, store)
+    out = dict(contract='WF_FRONT_MODEL', version=1, frame='ship, metres, +X bow, +Z dorsal', shield=shield(spec, store), layers=rows, hit=struck, plate_count=plate_count,
+               lances=lances(spec, store), guns=guns(spec, store), telescopes=telescopes(spec, store), scouts=scout_fleet(spec, store), drone=store.mesh('drone', drone(spec)))
+    out['meshes'] = store.meshes
+    out['points'] = len(store.points) // 3
+    return out, store.bytes()
+
+
+def write(spec, folder):
+    out, blob = model(spec)
+    name = f'front-{hashlib.sha256(blob).hexdigest()[:12]}.bin'
+    (folder / name).write_bytes(blob)
+    (folder / 'front.json').write_text(json.dumps({**out, 'file': name}, separators=(',', ':'), default=lambda v: round(v, 5)))
+    return ['front.json', name]
+
+
+if __name__ == '__main__':
+    import spec
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        for name in write(spec.load(ROOT)[0], Path(folder)):
+            print(name, (Path(folder) / name).stat().st_size)

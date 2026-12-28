@@ -4,18 +4,33 @@
 
 The clock, burn laws, interlocks, dust rules and the drawn geometry are replay.py's, unchanged. Only the ship and its drive differ: departure
 and end mass, exhaust velocity, thrust and power come from the ship's operating point (src/wayfarer/operating_point.py), the same numbers the
-other pages show. The nozzle ratio of the wide plume is a pure angle and stays. results/dpa4.json (the 18,811 t ship) is kept unchanged: the
+other pages show, and the bow is today's front (issue 91: a steep cone behind two sacrificial layers on lances). The nozzle ratio of the wide plume is a pure angle and stays. results/dpa4.json (the 18,811 t ship) is kept unchanged: the
 films and the dust studies cite it. Still not modelled here: the Stern Shield, so the dust counts stay those of bare faces.
 """
 import json
 import math
 
 import replay as R
-from ship_today import inputs_hash, ship_values
+from ship_today import front_faces, inputs_hash, ship_values
 
 RESULT = R.HERE / 'results' / 'leg_today.json'
 EARLIER = R.HERE / 'results' / 'dpa4.json'
 earlier_ship = R.ship
+earlier_dust_step = R.dust_step
+
+
+def dust_step_with_todays_front(front):
+    def step(items, case, before, after, open_windows):
+        met = earlier_dust_step(items, case, before, after, open_windows)
+        if 'brow' in met:
+            speed = max(0.5 * (before['v'] + after['v']), 1.0)
+            segment = dict(phase=before['phase'], orient='ENGINE_FIRST' if before['body_deg'] > 90 else 'BOW_FIRST', r=max(0.5 * (before['r'] + after['r']), 0.05),
+                           v=speed, ds=speed * (after['t'] - before['t']), dt=after['t'] - before['t'])
+            stopped_J = R.P.bumper_defeat_energy(front['layer_standoff_m'], case)
+            met['brow'] = sum(R.P.events(dict(items[0]['brow'], area_m2=face['area_m2']), [segment], stopped_J / math.cos(math.radians(face['slope_deg'])), case)
+                              for face in front['faces'])
+        return met
+    return step
 
 
 def ship():
@@ -39,6 +54,7 @@ def scenarios(departure_t):
 def build():
     today = ship()
     R.ship, R.SCENARIOS = (lambda: today), scenarios(today['departure_t'])
+    R.dust_step = dust_step_with_todays_front(front_faces())
     out, _ = R.build()
     earlier = json.loads(EARLIER.read_text())
     out.pop('dpa1_comparison')

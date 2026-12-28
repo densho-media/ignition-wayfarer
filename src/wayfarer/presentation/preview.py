@@ -229,10 +229,10 @@ def render(root=ROOT, views=None, size=768, state="COAST", out_dir=None, hull='s
             focus,local_corners=box(c[0]-3.7,c[1]+1.1,6.5,6.5)
         elif name in ('shield_detail','shield_rear_detail'):
             # FGR-006 whole forward structure: shield disc, truss depth, Dust Lance and the field zone; the rear view shows the truss and Crown housing.
-            fs=forward_shield.stations(s);focus,local_corners=box(fs['truss_aft'],fs['lance_tip'],fs['shield_r'],fs['shield_r'])
+            fs=forward_shield.stations(s);focus,local_corners=box(fs['truss_aft'],fs['lance_tip_extended'],fs['shield_r'],fs['shield_r'])
         elif name=='shield_profile_detail':
             # FWD-001 side profile of the conical Brow: flat hub, cone to the swept rim, truss depth, the layer ahead and the Lance (hull hidden is best for the truss).
-            fs=forward_shield.stations(s);focus,local_corners=box(fs['truss_aft']-2,fs['lance_tip']+1,fs['shield_r'],fs['shield_r'])
+            fs=forward_shield.stations(s);focus,local_corners=box(fs['truss_aft']-2,fs['lance_tip_extended']+1,fs['shield_r'],fs['shield_r'])
         elif name=='eye_well_detail':
             # The four recessed EYE wells around the Lance root, from ahead and above.
             fs=forward_shield.stations(s);focus,local_corners=box(fs['front']-1.0,fs['face']+6.0,7,7)

@@ -37,9 +37,11 @@ def data():
     fi = json.loads((LAB / 'first-ignition-d/results/first_ignition_d.json').read_text())          # Concept D (FDA Phase V), FX-E12
     q = json.loads((LAB / 'fortress-qualification/results/qualification.json').read_text())          # FX-S8: the qualified addition
     sb = json.loads((LAB / 'sustained-burn/results/sustained.json').read_text())
+    beams = json.loads((ROOT / 'data/architecture/outer_frame.json').read_text())['summary']
+    full_push_g = beams['full_thrust_MN'] * 1e6 / fw['reference']['departure_kg'] / 9.80665
     D, R = w['dimensions'], w['radiators']['layout']
     geo = {'length_m': D['ship_length_m'], 'x_aft': R['hot_x'][0], 'farm_x': D['farm_x'], 'brow_x': D['brow_x'], 'brow_r': D['brow_radius_m'],
-           'body_r': D['body_radius_m'], 'rail_r': D['rail_radius_m'], 'ring_r': D['ring_radius_m'], 'ring_x': [93.65, 106.95],
+           'body_r': D['body_radius_m'], 'rail_r': D['rail_radius_m'], 'beam_r': 39.0, 'beam_az_deg': [30, 150, 270], 'ring_r': D['ring_radius_m'], 'ring_x': [93.65, 106.95],
            'blades': R['blades'], 'r_root': R['r_root'], 'r_outer': R['r_outer'],
            'zones': [{'id': 'HOT', 'x': R['hot_x'], 'T': 1800}, {'id': 'L2', 'x': R['l2_x'], 'T': 896}, {'id': 'WARM', 'x': R['warm_x'], 'T': 489},
                      {'id': 'LOW', 'x': R['low_x'], 'T': 320}],
@@ -47,7 +49,7 @@ def data():
     V = top['verify']; F = fi['d']
     ships = {
         'wsi': {'name': 'Today\'s ship', 'role': 'The ship as designed', 'class': 'MODEL', 'departure_t': fw['reference']['departure_kg'] / 1e3,
-                'thrust_N': fw['reference']['thrust_N'], 'structure_g': fw['wsi_limits']['g_full'], 'sustained_structure_g': fw['wsi_limits']['g_full'],
+                'thrust_N': fw['reference']['thrust_N'], 'structure_g': full_push_g, 'sustained_structure_g': full_push_g,
                 'design_g': fw['reference']['g_ref'], 'surge': None, 'added_t': 0},
         'fortress_f': {'name': 'Braced ship', 'role': 'A research variant with a braced frame', 'class': 'RESEARCH', 'departure_t': F['departure_t'],
                        'thrust_N': F['thrust_N'], 'jet_W': F['jet_W'], 've': F['ve_m_s'], 'structure_g': 10.0, 'sustained_structure_g': 1.5,
@@ -98,7 +100,7 @@ as they reach their limits.</p></header>
     <li><i class="k-new"></i>added for the load (braced ship)</li><li><i class="k-req"></i>what holding 3 g would need (3 g ship)</li></ul>
 </section>
 <section><h2>Why a bigger engine alone is not enough</h2>
-<p><b>The structure.</b> On today's full ship the drive gives {values.ship()["start_g"]:.2f} g, and the structure allows {W["structure_g"]:.2f} g. A drive ten times stronger pushes the farm, 80 % of the ship's mass and 245 m
+<p><b>The structure.</b> Three outer beams and the main beam carry the engines' full {W["structure_g"] * W["departure_t"] * 9.80665 / 1e3:.0f} MN; today's full ship flies at {values.ship()["start_g"]:.2f} g. A drive ten times stronger pushes the farm, 80 % of the ship's mass and 245 m
 forward, through a frame that was never meant to carry it. Fortress-F answers with a braced core of {C["struts"]} carbon struts, held every {C["bay_m"]:.1f} m by battens and stays ({C["bays"]} bays,
 {C["nodes"]} nodes), four compartments in every tank, burn stays on the locked rings and a cone of struts under the farm that takes its 1.1 GN at 10 g: {Fo["added_t"]:,.0f} t added,
 qualified item by item against operational, proof and ultimate loads (<a href="#qualified">below</a>). It carries a 10 g minute in strength and 1.5 g for days.</p>

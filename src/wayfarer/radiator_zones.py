@@ -48,9 +48,10 @@ def inner_radius_m(s):
 def layers(s):
     """Bulkhead layers aft to front: x at the inner edge and at the rim, slope, emissivity, material (ship X from RADIATOR_FRONT)."""
     import layout
-    b = bulkhead_cfg(s); x = layout.origin(s, 'RADIATOR_FRONT'); r0 = inner_radius_m(s); r1 = s['radiators']['outer_radius']['value']
+    b = bulkhead_cfg(s); x = layout.origin(s, 'RADIATOR_FRONT'); r0 = inner_radius_m(s)
     out = []
     for i, L in enumerate(b['layers']):
+        r1 = s['radiators']['outer_radius']['value']-L.get('rim_inset_m', 0.0)
         t = math.tan(math.radians(L['slope_deg']))
         out.append(dict(L, name=f"Radiator_Bulkhead_Layer_{i+1}", index=i+1, x_inner=x+L['offset_m'], x_rim=x+L['offset_m']+(r1-r0)*t,
                         r0=r0, r1=r1, tan=t, area_m2=math.pi*(r1*r1-r0*r0)/math.cos(math.radians(L['slope_deg']))))
@@ -157,8 +158,8 @@ def trusses(s):
     """Radial trusses in the layer 1-2 gap along the blade planes: chord lines (aft on layer 1, forward on layer 2, less the clearance)
     sampled at the bay stations, so the depth grows from about 0.2 m at the casing to about 2.9 m at the rim."""
     b = bulkhead_cfg(s); tr = b['truss']; L1, L2 = layers(s)[:2]; out = []
-    nb = max(2, round((L1['r1']-L1['r0'])/tr['bay_m']))
-    rs = [L1['r0']+0.15+(L1['r1']-0.1-L1['r0']-0.15)*i/nb for i in range(nb+1)]
+    nb = max(2, round((L2['r1']-L1['r0'])/tr['bay_m']))
+    rs = [L1['r0']+0.15+(L2['r1']-0.1-L1['r0']-0.15)*i/nb for i in range(nb+1)]
     for k in range(tr['count']):
         az = math.radians(s['prototype']['radiator_phase_deg']+120*k)
         aft = [(x_on(L1, r)+tr['clearance_m'], r) for r in rs]; fwd = [(x_on(L2, r)-tr['clearance_m'], r) for r in rs]

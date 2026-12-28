@@ -181,9 +181,9 @@ def work_site(s, c):
 def lanes(s, tour):
     """Lane nodes: circles of eight points beside the body, round the shield's rim and in front of it."""
     where = places(s); body_r, rim_r = tour['lane_r_m'], tour['rim_lane_r_m']
-    skirt_x = where['shield_rim']-28.0; aft_x = where['engine_exit']-4.0; n = math.ceil((skirt_x-aft_x)/LANE_SPACING_M)
-    circles = [(aft_x+(skirt_x-aft_x)*k/n, body_r) for k in range(n+1)]
-    circles += [(skirt_x, rim_r), (where['shield_rim']-9.0, rim_r), (where['shield_face']+18.0, rim_r), (where['shield_face']+18.0, body_r*0.6)]
+    widening_x = where['shield_rim']-28.0; aft_x = where['engine_exit']-4.0; n = math.ceil((widening_x-aft_x)/LANE_SPACING_M)
+    circles = [(aft_x+(widening_x-aft_x)*k/n, body_r) for k in range(n+1)]
+    circles += [(widening_x, rim_r), (where['shield_rim']-9.0, rim_r), (where['shield_face']+18.0, rim_r), (where['shield_face']+18.0, body_r*0.6)]
     return [[at(x, r, az) for az in LANE_AZIMUTHS_DEG] for x, r in circles]
 
 

@@ -40,7 +40,7 @@ def report(s):
     z = eh.sizing(s); r = z['rcs']; ht = eh.table(s); F = ht['rcs_thrust_N']; tau = r['pitch_yaw_couple_N_m']
     states = mass_model.burn_states(s); dep, end = states[0], states[-1]
     mp = s['physics']['mass_placement']; lim = mp['max_differential_thrust']; r_noz = s['prototype']['nozzle_offset_m']
-    x_thrust = eh.thrust_ring(s)[0]; storage = z['momentum']['storage_N_m_s']; rd = s['physics']['rotor_dynamics']
+    x_thrust = eh.rcs_aft_x(s); storage = z['momentum']['storage_N_m_s']; rd = s['physics']['rotor_dynamics']
     H_ring = rd['angular_momentum_each_N_m_s']; H_res = rd['allowed_residual_momentum_N_m_s']; fails = []
 
     flips = {}

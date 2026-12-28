@@ -15,7 +15,7 @@
    "passed": true
   },
   "spine_core_under_trunk_and_vestibules": {
-   "value_m": 0.10000000000000853,
+   "value_m": 0.10000000000000142,
    "need_m": -1e-09,
    "passed": true
   },
@@ -148,7 +148,7 @@
   {
    "part": "Crew_Vestibule_2_Guard_Aft",
    "state": "ROTATING",
-   "min_gap_m": 0.15063752276866182,
+   "min_gap_m": 0.15443752276864586,
    "nearest": "Path:Hub1_MOTOR_S1",
    "need_m": 0.15,
    "failures": [],
@@ -175,7 +175,7 @@
   {
    "part": "Crew_Vestibule_1_Guard_Fwd",
    "state": "ROTATING",
-   "min_gap_m": 0.16063752276865273,
+   "min_gap_m": 0.16443752276865098,
    "nearest": "Ring_Stop_Lock_1_1",
    "need_m": 0.15,
    "failures": [],
@@ -184,7 +184,7 @@
   {
    "part": "Crew_Vestibule_2_Guard_Fwd",
    "state": "ROTATING",
-   "min_gap_m": 0.16063752276865273,
+   "min_gap_m": 0.16443752276865098,
    "nearest": "Ring_Stop_Lock_2_1",
    "need_m": 0.15,
    "failures": [],
@@ -267,6 +267,10 @@
     [
      "TRUNK",
      "STOREROOM"
+    ],
+    [
+     "TRUNK",
+     "HELM_ROOM"
     ],
     [
      "TRUNK",
@@ -386,6 +390,10 @@
     [
      "TRUNK",
      "STOREROOM"
+    ],
+    [
+     "TRUNK",
+     "HELM_ROOM"
     ],
     [
      "TRUNK",
@@ -632,6 +640,10 @@
      ],
      [
       "TRUNK",
+      "HELM_ROOM"
+     ],
+     [
+      "TRUNK",
       "VESTIBULE_1"
      ],
      [
@@ -693,6 +705,10 @@
      [
       "TRUNK",
       "STOREROOM"
+     ],
+     [
+      "TRUNK",
+      "HELM_ROOM"
      ],
      [
       "TRUNK",

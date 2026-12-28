@@ -18,4 +18,5 @@ study; `REPORT.md` proposes what the pages should say.
 - **Added:** 148 head-on shots transcribed from NASA/TP-2003-210788 Appendix C, and NASA's equations for all three speed ranges.
 - **Varied:** only the heaviest grain the shield stops as a function of speed.
 - **Not modelled:** the cloud at cruise speed, angled hits, repeated hits, carbon in place of aluminium.
+- **Today's front:** the pages follow `lab/studies/front-protection`; the 2 m gap here is the earlier front, kept as the record.
 - **Next, as separate work:** the wording and the 10 km/s mark proposed in the report.

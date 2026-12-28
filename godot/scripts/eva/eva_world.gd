@@ -96,9 +96,14 @@ func build(p: Dictionary) -> void:
 			tr.add_child(mi)
 	add_child(tr)
 	_ship_solids(sh["solids"])
-	# ---- the Dust Lance (keep-out, but solid)
+	# ---- the stowed Dust Lances (keep-out, but solid)
 	var L_: Dictionary = s["lance"]
-	_static("DUST_LANCE", _lathe_x([Vector2(float(L_["x0"]), float(L_["r0"])), Vector2(float(L_["x1"]), float(L_["r1"]))], true))
+	var lance_faces := PackedVector3Array()
+	for yz in L_["axes_yz"]:
+		var axis := Vector3(0, float(yz[1]), -float(yz[0]))
+		for point in _lathe_x([Vector2(float(L_["x0"]), float(L_["r0"])), Vector2(float(L_["x1"]), float(L_["r1"]))], true):
+			lance_faces.append(point + axis)
+	_static("DUST_LANCE", lance_faces)
 	# ---- the airlock fitting and the route rail with its anchors
 	hatch = WfEvaPkg.v(rt["hatch"])
 	rail_up = WfEvaPkg.v(rt["rail_up"]).normalized()

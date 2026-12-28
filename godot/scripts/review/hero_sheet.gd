@@ -19,6 +19,7 @@ func _shoot(views: Dictionary, fov_deg: float, out: String) -> void:
 	var world := WorldEnvironment.new()
 	world.environment = look.environment(hero)
 	var ship: Node3D = load("res://generated/wayfarer_docked.glb").instantiate()
+	load("res://scripts/ship_skin.gd").apply(ship, manifest)
 	var camera := Camera3D.new()
 	for n in [world, look.key_light(hero), look.fill_light(hero), ship, camera]:
 		root.add_child(n)

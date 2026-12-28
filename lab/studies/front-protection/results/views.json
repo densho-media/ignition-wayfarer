@@ -1,0 +1,14 @@
+{
+ "study": "lab/studies/front-protection",
+ "status": "ray count past the shield and the layers; hull and radiators lie behind and are not counted",
+ "stowed": {
+  "seen_by_one_share": 1.0,
+  "seen_by_two_share": 1.0,
+  "straight_ahead": 4
+ },
+ "extended": {
+  "seen_by_one_share": 1.0,
+  "seen_by_two_share": 1.0,
+  "straight_ahead": 4
+ }
+}

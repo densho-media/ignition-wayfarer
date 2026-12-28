@@ -71,7 +71,7 @@ PACK = {
     'sim-fortress': ('capture/sim-fortress.png', None, CARD, 'Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view'),
     'sim-fusion': ('capture/sim-fusion.png', (170, 40, 1000, 507), CARD, 'Chrome: engineering/fusion/#engine, stage'),
     'sim-fiji': ('capture/sim-fiji.png', None, CARD, 'Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage'),
-    'sim-protection': ('capture/sim-protection.png', None, CARD, 'Chrome: engineering/protection/, Braking engine first, Stern close, the stage without the panels'),
+    'sim-protection': ('capture/sim-protection.png', None, CARD, 'Chrome: engineering/protection/, a grain of 1 mg bursting on the front layer, the 3D view without the words'),
     'sim-mission': ('capture/sim-mission.png', None, CARD, 'Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
     'sim-build': ('capture/sim-build.png', (0, 40, 443, 290), CARD, 'Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half'),
@@ -90,8 +90,8 @@ SHARE = {'ship-side': (ROOT / 'web/share.jpg', (270, 95, 1872, 545), (1200, 630)
 LIMIT = {360: 16_000, 480: 32_000, 600: 10_000, 960: 70_000, 1920: 120_000}       # bytes per width (band 960 shares the 960 limit)
 START_PAGE_LIMIT = {'home-1920': 90_000, 'home-960': 40_000, 'home-tall-960': 70_000}      # web_export.START_IMAGE_BUDGET holds the start page
 
-HIDE_INTERFACE = ("const s = document.createElement('style'); s.textContent = '.wos-bar, .wos-subw, .wos-skip, .wos-guide, "
-                  ".viewer-work > :not(canvas) { display: none !important }'; document.head.append(s);")
+HIDE_INTERFACE = ("{ const s = document.createElement('style'); s.textContent = '.wos-bar, .wos-subw, .wos-skip, .wos-guide, "
+                  ".viewer-work > :not(canvas) { display: none !important }'; document.head.append(s); }")
 
 
 def render():
@@ -122,6 +122,7 @@ def record_identity(sources):
 
 
 def capture(site, chrome_bin, only=()):
+    import set_cards
     import web_check as wc
     site = Path(site).resolve()
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(wc.Site, directory=str(site)))
@@ -165,7 +166,7 @@ def capture(site, chrome_bin, only=()):
         viewer = '!!(window.wayfarer && window.wayfarer.model)'
         shot('ship-side', 'viewer/', 1920, 640, viewer, "dispatchEvent(new Event('resize')); window.wayfarer.frame('side');")
         shot('ship-3d', 'viewer/', 1600, 900, viewer, "dispatchEvent(new Event('resize')); window.wayfarer.frame('threequarter');")
-        for name, position, target in (('first-look', (330, 62, 172), (18, 0, 0)), ('exterior', (84, 40, 128), (52, 0, 0)),
+        for name, position, target in (('first-look', (378, 66, 186), (44, 0, 0)), ('exterior', (84, 40, 128), (52, 0, 0)),
                                        ('engines', (-262, 34, 78), (-172, 0, 0)), ('radiators', (-30, 58, 104), (-66, 0, 0)), ('sim-lab', (-290, 14, -34), (-150, 0, 0))):
             shot(name, 'viewer/', 1600, 900, viewer, f"dispatchEvent(new Event('resize')); (() => {{ const w = window.wayfarer; "
                  f"w.camera.position.set(...{list(position)}); w.controls.target.set(...{list(target)}); w.controls.update(); w.wake(); }})()",
@@ -194,16 +195,19 @@ def capture(site, chrome_bin, only=()):
         shot('sim-mission', 'engineering/mission/', 1600, 900, '!!(window.__mission && window.__mission.ready)',
              "const M = window.__mission; M.seekSpan(M.data.scenarios[0].spans.findIndex(s => s.phase === 'BRAKING')); M.seek(M.state().disp + 6); "
              "document.querySelectorAll('.mr .hud, .mr-tag, .mr-key, .mr-cap').forEach(e => e.style.display = 'none')", '#stage', 2)
-        shot('sim-protection', 'engineering/protection/', 1600, 900, '!!(window.__protection && window.__protection.ready)',
-             "window.__protection.select('BRAKING'); window.__protection.frame('stern'); window.__protection.settle(); "
-             "document.querySelectorAll('.dp-side, .dp-key, .dp-cap, .dp-tag, .dp-banner').forEach(e => e.style.display = 'none'); dispatchEvent(new Event('resize'))", '#stage', 3)
+        shot('sim-protection', 'engineering/protection/', 1600, 900, '!!window.__watch', 'window.__watch.begin()', '#fw-stage', 4,
+             then='window.__watch.ready', finish="const w = window.__watch; w.choose('size', 'milligram'); w.choose('warning', '1000'); w.goTo(4, 0.5); w.settle();" + hide('.fw-hud, .fw-cap, .fw-aid'))
         shot('sim-build', 'engineering/build/#radiator_blades', 1600, 900, '!!window.buildSeq', 'window.buildSeq.start()', '#build-view', 8,
              then='!!window.buildSeq.ready', finish="window.buildSeq.select('radiator_blades')")
-        shot('luna-yard', 'engineering/build/#visit-ship', 1600, 900, '!!window.buildSeq', hide('.step-label') + "document.getElementById('vload').click()", '#build-view', 8,
-             then='!!(window.buildSeq.visit() && window.buildSeq.visit().live)', finish=hide('.step-label'), pixel_ratio=SCENE_PIXEL_RATIO)
+        shot('luna-yard', 'engineering/build/#visit-ship', 1600, 900, '!!window.buildSeq', hide('.step-label, .cstatus') + "document.getElementById('vload').click()", '#build-view', 8,
+             then='!!(window.buildSeq.visit() && window.buildSeq.visit().live)', finish=hide('.step-label, .cstatus'), pixel_ratio=SCENE_PIXEL_RATIO)
         shot('sim-compare', 'engineering/compare/#P08', 1600, 900, '!!window.compare', 'window.compare.start()', '#stage', 8,
              then='!!window.compare.ready', finish="window.compare.select('P08')")
+        for part, state, _ in set_cards.device_states():
+            shot(f'device-{part}-{state}', f'engineering/protection/?{part}-{state}#part-{part}-{state}', 1600, 900, '!!(window.__watch && window.__watch.ready)',
+                 hide('.fw-aid') + "document.getElementById('fw-stage').style.cssText = 'width:1280px;height:720px;max-height:none'; window.__watch.settle();", '#fw-stage', 4)
         chrome.close()
+    set_cards.pack_devices(out)
     record_identity(captured)
     server.shutdown()
 

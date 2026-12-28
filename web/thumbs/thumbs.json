@@ -1,7 +1,95 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "e7ddbb4",
+ "git_revision": "18c5449",
  "thumbs": {
+  "home": {
+   "class": "MODEL",
+   "alt": "Wayfarer whole against the stars, lit from one side: the Bow Shield on one end, the engines on the other",
+   "method": "Blender: home_picture.py home (the whole ship, COAST, exterior grammar look, one sun)",
+   "source_size": [
+    1920,
+    1080
+   ],
+   "files": {
+    "home-960.webp": {
+     "bytes": 17906,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    },
+    "home-1920.webp": {
+     "bytes": 47712,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
+    }
+   },
+   "revision": "18c5449",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "ENGINE_FRAME",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
+    }
+   }
+  },
+  "home-tall": {
+   "class": "MODEL",
+   "alt": "Wayfarer whole against the stars, for an upright screen",
+   "method": "Blender: home_picture.py home-tall (the same ship for an upright screen)",
+   "source_size": [
+    1080,
+    1920
+   ],
+   "files": {
+    "home-tall-480.webp": {
+     "bytes": 7832,
+     "quality": 78,
+     "size": [
+      480,
+      853
+     ]
+    },
+    "home-tall-960.webp": {
+     "bytes": 22392,
+     "quality": 78,
+     "size": [
+      960,
+      1707
+     ]
+    }
+   },
+   "revision": "18c5449",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "ENGINE_FRAME",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
+    }
+   }
+  },
   "ship-side": {
    "class": "MODEL",
    "alt": "Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right",
@@ -12,37 +100,37 @@
    ],
    "files": {
     "ship-side-960.webp": {
-     "bytes": 24388,
-     "quality": 60,
+     "bytes": 33786,
+     "quality": 78,
      "size": [
       960,
       320
      ]
     },
     "ship-side-1920.webp": {
-     "bytes": 59988,
-     "quality": 48,
+     "bytes": 101046,
+     "quality": 78,
      "size": [
       1920,
       640
      ]
     }
    },
-   "revision": "3864c67",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    }
   },
@@ -56,7 +144,7 @@
    ],
    "files": {
     "ship-3d-480.webp": {
-     "bytes": 12854,
+     "bytes": 13112,
      "quality": 78,
      "size": [
       480,
@@ -64,29 +152,81 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 27726,
-     "quality": 60,
+     "bytes": 39924,
+     "quality": 78,
      "size": [
       960,
       540
      ]
     }
    },
-   "revision": "3864c67",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
+    }
+   }
+  },
+  "first-look": {
+   "class": "MODEL",
+   "alt": "Wayfarer from low beside the bow: the Bow Shield close in front, the tank farm, rings and radiators running back to the engines",
+   "method": "Chrome: viewer/, from low beside the bow, Standard style, interface hidden",
+   "source_size": [
+    2400,
+    1350
+   ],
+   "files": {
+    "first-look-480.webp": {
+     "bytes": 11146,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "first-look-960.webp": {
+     "bytes": 35120,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    },
+    "first-look-1920.webp": {
+     "bytes": 95874,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
+    }
+   },
+   "revision": "18c5449",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "ENGINE_FRAME",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    }
   },
@@ -100,7 +240,7 @@
    ],
    "files": {
     "interior-480.webp": {
-     "bytes": 12850,
+     "bytes": 12100,
      "quality": 78,
      "size": [
       480,
@@ -108,7 +248,7 @@
      ]
     },
     "interior-960.webp": {
-     "bytes": 33570,
+     "bytes": 31904,
      "quality": 78,
      "size": [
       960,
@@ -116,7 +256,7 @@
      ]
     },
     "interior-1920.webp": {
-     "bytes": 93678,
+     "bytes": 105248,
      "quality": 78,
      "size": [
       1920,
@@ -124,591 +264,23 @@
      ]
     }
    },
-   "revision": "e7ddbb4",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    }
-  },
-  "exterior": {
-   "class": "MODEL",
-   "alt": "The two habitat rings from outside, with the tank farm in front of them and the bulkhead and radiators behind",
-   "method": "Chrome: viewer/, the habitat rings from outside, Standard style, interface hidden",
-   "source_size": [
-    2400,
-    1350
-   ],
-   "files": {
-    "exterior-480.webp": {
-     "bytes": 12834,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "exterior-960.webp": {
-     "bytes": 34858,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    },
-    "exterior-1920.webp": {
-     "bytes": 94990,
-     "quality": 78,
-     "size": [
-      1920,
-      1080
-     ]
-    }
-   },
-   "revision": "5786e6d",
-   "model": {
-    "configuration": "EC-1",
-    "status": "CANDIDATE",
-    "track": "F",
-    "switches": {
-     "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
-     "collar_legs": "REROUTED",
-     "dust_protection": true,
-     "low_tabs": "CANOPY"
-    },
-    "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
-    }
-   }
-  },
-  "sim-dust": {
-   "class": "SIM",
-   "alt": "The Dust simulation: one grain hitting the shield layer at test speed and at cruise speed",
-   "method": "Chrome: engineering/dust/#autostart, stage",
-   "source_size": [
-    1107,
-    532
-   ],
-   "files": {
-    "sim-dust-480.webp": {
-     "bytes": 4066,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-dust-960.webp": {
-     "bytes": 10734,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "b878d8f"
-  },
-  "sim-ignition": {
-   "class": "SIM",
-   "alt": "The Ignition simulation: the engine cluster at the moment of overload",
-   "method": "Chrome: engineering/ignition/#autostart, overload, stage",
-   "source_size": [
-    1107,
-    532
-   ],
-   "files": {
-    "sim-ignition-480.webp": {
-     "bytes": 17456,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-ignition-960.webp": {
-     "bytes": 48478,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "b878d8f"
-  },
-  "sim-build": {
-   "class": "MODEL",
-   "alt": "The ship partly assembled at Luna Yard",
-   "method": "Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half",
-   "source_size": [
-    1076,
-    574
-   ],
-   "files": {
-    "sim-build-480.webp": {
-     "bytes": 9052,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-build-960.webp": {
-     "bytes": 19742,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "3864c67",
-   "model": {
-    "configuration": "EC-1",
-    "status": "CANDIDATE",
-    "track": "F",
-    "switches": {
-     "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
-     "collar_legs": "REROUTED",
-     "dust_protection": true,
-     "low_tabs": "CANOPY"
-    },
-    "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
-    }
-   }
-  },
-  "sim-compare": {
-   "class": "MODEL",
-   "alt": "The Compare view: the ship next to what one problem needs, at one scale",
-   "method": "Chrome: engineering/compare/#P08, the stage",
-   "source_size": [
-    1078,
-    552
-   ],
-   "files": {
-    "sim-compare-480.webp": {
-     "bytes": 7380,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-compare-960.webp": {
-     "bytes": 17432,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "3864c67",
-   "model": {
-    "configuration": "EC-1",
-    "status": "CANDIDATE",
-    "track": "F",
-    "switches": {
-     "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
-     "collar_legs": "REROUTED",
-     "dust_protection": true,
-     "low_tabs": "CANOPY"
-    },
-    "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
-    }
-   }
-  },
-  "sim-lab": {
-   "class": "MODEL",
-   "alt": "The four engines from astern, the part of the ship that the breakthroughs would change most",
-   "method": "Chrome: viewer/, the four engines from astern, Standard style, interface hidden",
-   "source_size": [
-    1600,
-    900
-   ],
-   "files": {
-    "sim-lab-480.webp": {
-     "bytes": 11924,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-lab-960.webp": {
-     "bytes": 34916,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "3864c67",
-   "model": {
-    "configuration": "EC-1",
-    "status": "CANDIDATE",
-    "track": "F",
-    "switches": {
-     "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
-     "collar_legs": "REROUTED",
-     "dust_protection": true,
-     "low_tabs": "CANOPY"
-    },
-    "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
-    }
-   }
-  },
-  "engineering": {
-   "class": "MODEL",
-   "alt": "The whole ship with each subsystem in its own colour: structure, drive, thermal, habitat, forward and service",
-   "method": "Chrome: viewer/, three-quarter view, Subsystems style (each functional subsystem in its overlay colour), interface hidden",
-   "source_size": [
-    2400,
-    1350
-   ],
-   "files": {
-    "engineering-480.webp": {
-     "bytes": 6820,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "engineering-960.webp": {
-     "bytes": 21080,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    },
-    "engineering-1920.webp": {
-     "bytes": 70456,
-     "quality": 78,
-     "size": [
-      1920,
-      1080
-     ]
-    }
-   },
-   "revision": "5786e6d",
-   "model": {
-    "configuration": "EC-1",
-    "status": "CANDIDATE",
-    "track": "F",
-    "switches": {
-     "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
-     "collar_legs": "REROUTED",
-     "dust_protection": true,
-     "low_tabs": "CANOPY"
-    },
-    "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
-    }
-   }
-  },
-  "sim-fusion": {
-   "class": "SIM",
-   "alt": "The Energy budget simulation: fuel enters the burn, charged particles leave as exhaust, X-rays and neutrons strike the shield",
-   "method": "Chrome: engineering/fusion/#engine, stage",
-   "source_size": [
-    1107,
-    532
-   ],
-   "files": {
-    "sim-fusion-480.webp": {
-     "bytes": 5116,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-fusion-960.webp": {
-     "bytes": 10914,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "b878d8f"
-  },
-  "sim-fusion-ignition": {
-   "class": "SIM",
-   "alt": "The Fusion Ignition simulation: the four engines with their field lines and particle paths",
-   "method": "Chrome: engineering/fusion-ignition/?autostart, Thrust stage, stage",
-   "source_size": [
-    1122,
-    667
-   ],
-   "files": {
-    "sim-fusion-ignition-480.webp": {
-     "bytes": 13020,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-fusion-ignition-960.webp": {
-     "bytes": 40518,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   }
-  },
-  "sim-human-g": {
-   "class": "SIM",
-   "alt": "The Human limits chart: tolerable acceleration against duration for a natural human and the full Burn Stack",
-   "method": "Chrome: engineering/human-g/#stack, the envelope chart",
-   "source_size": [
-    1122,
-    667
-   ],
-   "files": {
-    "sim-human-g-480.webp": {
-     "bytes": 4372,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-human-g-960.webp": {
-     "bytes": 11678,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   }
-  },
-  "sim-burn": {
-   "class": "ILLUSTRATIVE",
-   "alt": "The Burn: a chest lying on a burn couch at 6 g in 3D, ribs, lungs with air and blood, heart and vessels",
-   "method": "Chrome: engineering/burn/, the chest at 6 G, side view",
-   "source_size": [
-    680,
-    382
-   ],
-   "files": {
-    "sim-burn-480.webp": {
-     "bytes": 8254,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-burn-960.webp": {
-     "bytes": 17158,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   }
-  },
-  "sim-flight": {
-   "class": "SIM",
-   "alt": "High-g flight from outside: the ship turning in front of the red debris cloud",
-   "method": "Chrome: engineering/flight/, the ship turning in front of the debris cloud, the outside view",
-   "source_size": [
-    680,
-    382
-   ],
-   "files": {
-    "sim-flight-480.webp": {
-     "bytes": 14604,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-flight-960.webp": {
-     "bytes": 33850,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "b878d8f",
-   "figure": "e8f5ff75da42"
-  },
-  "sim-fortress": {
-   "class": "SIM",
-   "alt": "Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 g",
-   "method": "Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view",
-   "source_size": [
-    757,
-    558
-   ],
-   "files": {
-    "sim-fortress-480.webp": {
-     "bytes": 2772,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-fortress-960.webp": {
-     "bytes": 6648,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   }
-  },
-  "sim-first-ignition": {
-   "class": "SIM",
-   "alt": "First Ignition from couch 4: the drive display over the chest while the four lattices run away (candidate scenario)",
-   "method": "Chrome: engineering/first-ignition/, day 3 of the candidate runaway after the failed shutdown, the couch view",
-   "source_size": [
-    678,
-    382
-   ],
-   "files": {
-    "sim-first-ignition-480.webp": {
-     "bytes": 10932,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-first-ignition-960.webp": {
-     "bytes": 20926,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "b503fc1",
-   "figure": "e8f5ff75da42"
-  },
-  "sim-fiji": {
-   "class": "SCHEMATIC",
-   "alt": "The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle",
-   "method": "Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage",
-   "source_size": [
-    757,
-    428
-   ],
-   "files": {
-    "sim-fiji-480.webp": {
-     "bytes": 6960,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-fiji-960.webp": {
-     "bytes": 14332,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   }
-  },
-  "sim-mission": {
-   "class": "SIM",
-   "alt": "The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed",
-   "method": "Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD",
-   "source_size": [
-    1543,
-    626
-   ],
-   "files": {
-    "sim-mission-480.webp": {
-     "bytes": 3054,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-mission-960.webp": {
-     "bytes": 6928,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   }
-  },
-  "sim-protection": {
-   "class": "SIM",
-   "alt": "The Dust Protection System: the stern of Wayfarer braking engine first, the Stern Shield and Engine Armour leading into the dust past the wide plumes",
-   "method": "Chrome: engineering/protection/, Braking engine first, Stern close, the stage without the panels",
-   "source_size": [
-    1543,
-    596
-   ],
-   "files": {
-    "sim-protection-480.webp": {
-     "bytes": 5116,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-protection-960.webp": {
-     "bytes": 11568,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "f8e0f71"
   },
   "aboard-inside": {
    "class": "MODEL",
@@ -720,7 +292,7 @@
    ],
    "files": {
     "aboard-inside-360.webp": {
-     "bytes": 6148,
+     "bytes": 6080,
      "quality": 78,
      "size": [
       360,
@@ -728,7 +300,7 @@
      ]
     },
     "aboard-inside-600.webp": {
-     "bytes": 9544,
+     "bytes": 9468,
      "quality": 72,
      "size": [
       600,
@@ -736,21 +308,21 @@
      ]
     }
    },
-   "revision": "3864c67",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    },
    "figure": "e8f5ff75da42"
@@ -765,7 +337,7 @@
    ],
    "files": {
     "aboard-outside-360.webp": {
-     "bytes": 9166,
+     "bytes": 9952,
      "quality": 78,
      "size": [
       360,
@@ -773,7 +345,7 @@
      ]
     },
     "aboard-outside-600.webp": {
-     "bytes": 9994,
+     "bytes": 10816,
      "quality": 36,
      "size": [
       600,
@@ -781,76 +353,24 @@
      ]
     }
    },
-   "revision": "3864c67",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    },
    "figure": "e8f5ff75da42"
-  },
-  "first-look": {
-   "class": "MODEL",
-   "alt": "Wayfarer from low beside the bow: the Bow Shield close in front, the tank farm, rings and radiators running back to the engines",
-   "method": "Chrome: viewer/, from low beside the bow, Standard style, interface hidden",
-   "source_size": [
-    2400,
-    1350
-   ],
-   "files": {
-    "first-look-480.webp": {
-     "bytes": 9760,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "first-look-960.webp": {
-     "bytes": 29944,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    },
-    "first-look-1920.webp": {
-     "bytes": 73788,
-     "quality": 78,
-     "size": [
-      1920,
-      1080
-     ]
-    }
-   },
-   "revision": "5786e6d",
-   "model": {
-    "configuration": "EC-1",
-    "status": "CANDIDATE",
-    "track": "F",
-    "switches": {
-     "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
-     "collar_legs": "REROUTED",
-     "dust_protection": true,
-     "low_tabs": "CANOPY"
-    },
-    "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
-    }
-   }
   },
   "engines": {
    "class": "MODEL",
@@ -862,7 +382,7 @@
    ],
    "files": {
     "engines-480.webp": {
-     "bytes": 19566,
+     "bytes": 22770,
      "quality": 78,
      "size": [
       480,
@@ -870,37 +390,37 @@
      ]
     },
     "engines-960.webp": {
-     "bytes": 61288,
-     "quality": 78,
+     "bytes": 61934,
+     "quality": 72,
      "size": [
       960,
       540
      ]
     },
     "engines-1920.webp": {
-     "bytes": 115014,
-     "quality": 48,
+     "bytes": 109878,
+     "quality": 36,
      "size": [
       1920,
       1080
      ]
     }
    },
-   "revision": "5786e6d",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    }
   },
@@ -914,7 +434,7 @@
    ],
    "files": {
     "radiators-480.webp": {
-     "bytes": 23164,
+     "bytes": 25678,
      "quality": 78,
      "size": [
       480,
@@ -922,15 +442,15 @@
      ]
     },
     "radiators-960.webp": {
-     "bytes": 62972,
-     "quality": 72,
+     "bytes": 66844,
+     "quality": 66,
      "size": [
       960,
       540
      ]
     },
     "radiators-1920.webp": {
-     "bytes": 115770,
+     "bytes": 134004,
      "quality": 36,
      "size": [
       1920,
@@ -938,73 +458,21 @@
      ]
     }
    },
-   "revision": "5786e6d",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
-    }
-   }
-  },
-  "luna-yard": {
-   "class": "MODEL",
-   "alt": "Luna Yard on the Moon: a cargo pod at the foot of the lift, inside a ring of lattice towers under a black sky",
-   "method": "Chrome: engineering/build/, Visit Luna Yard, the first stop on the Moon, the stage",
-   "source_size": [
-    1617,
-    861
-   ],
-   "files": {
-    "luna-yard-480.webp": {
-     "bytes": 14606,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "luna-yard-960.webp": {
-     "bytes": 38088,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    },
-    "luna-yard-1920.webp": {
-     "bytes": 80976,
-     "quality": 78,
-     "size": [
-      1920,
-      1080
-     ]
-    }
-   },
-   "revision": "e7ddbb4",
-   "model": {
-    "configuration": "EC-1",
-    "status": "CANDIDATE",
-    "track": "F",
-    "switches": {
-     "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
-     "collar_legs": "REROUTED",
-     "dust_protection": true,
-     "low_tabs": "CANOPY"
-    },
-    "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    }
   },
@@ -1018,7 +486,7 @@
    ],
    "files": {
     "fly-ship-480.webp": {
-     "bytes": 10286,
+     "bytes": 11654,
      "quality": 78,
      "size": [
       480,
@@ -1026,7 +494,7 @@
      ]
     },
     "fly-ship-960.webp": {
-     "bytes": 25588,
+     "bytes": 30632,
      "quality": 78,
      "size": [
       960,
@@ -1034,7 +502,7 @@
      ]
     },
     "fly-ship-1920.webp": {
-     "bytes": 65508,
+     "bytes": 80534,
      "quality": 78,
      "size": [
       1920,
@@ -1042,21 +510,21 @@
      ]
     }
    },
-   "revision": "e7ddbb4",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    }
   },
@@ -1070,7 +538,7 @@
    ],
    "files": {
     "film-sets-480.webp": {
-     "bytes": 12472,
+     "bytes": 11644,
      "quality": 78,
      "size": [
       480,
@@ -1078,7 +546,7 @@
      ]
     },
     "film-sets-960.webp": {
-     "bytes": 31706,
+     "bytes": 30352,
      "quality": 78,
      "size": [
       960,
@@ -1086,7 +554,7 @@
      ]
     },
     "film-sets-1920.webp": {
-     "bytes": 84654,
+     "bytes": 92216,
      "quality": 78,
      "size": [
       1920,
@@ -1094,43 +562,51 @@
      ]
     }
    },
-   "revision": "e7ddbb4",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    }
   },
-  "home": {
+  "luna-yard": {
    "class": "MODEL",
-   "alt": "Wayfarer whole against the stars, lit from one side: the Bow Shield on one end, the engines on the other",
-   "method": "Blender: home_picture.py home (the whole ship, COAST, exterior grammar look, one sun)",
+   "alt": "Luna Yard on the Moon: a cargo pod at the foot of the lift, inside a ring of lattice towers under a black sky",
+   "method": "Chrome: engineering/build/, Visit Luna Yard, the first stop on the Moon, the stage",
    "source_size": [
-    1920,
-    1080
+    1617,
+    861
    ],
    "files": {
-    "home-960.webp": {
-     "bytes": 19306,
+    "luna-yard-480.webp": {
+     "bytes": 14596,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "luna-yard-960.webp": {
+     "bytes": 38220,
      "quality": 78,
      "size": [
       960,
       540
      ]
     },
-    "home-1920.webp": {
-     "bytes": 49286,
+    "luna-yard-1920.webp": {
+     "bytes": 81280,
      "quality": 78,
      "size": [
       1920,
@@ -1138,65 +614,595 @@
      ]
     }
    },
-   "revision": "5786e6d",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    }
   },
-  "home-tall": {
+  "exterior": {
    "class": "MODEL",
-   "alt": "Wayfarer whole against the stars, for an upright screen",
-   "method": "Blender: home_picture.py home-tall (the same ship for an upright screen)",
+   "alt": "The two habitat rings from outside, with the tank farm in front of them and the bulkhead and radiators behind",
+   "method": "Chrome: viewer/, the habitat rings from outside, Standard style, interface hidden",
    "source_size": [
-    1080,
-    1920
+    2400,
+    1350
    ],
    "files": {
-    "home-tall-480.webp": {
-     "bytes": 9122,
+    "exterior-480.webp": {
+     "bytes": 24098,
      "quality": 78,
      "size": [
       480,
-      853
+      270
      ]
     },
-    "home-tall-960.webp": {
-     "bytes": 25582,
-     "quality": 78,
+    "exterior-960.webp": {
+     "bytes": 61834,
+     "quality": 72,
      "size": [
       960,
-      1707
+      540
+     ]
+    },
+    "exterior-1920.webp": {
+     "bytes": 119332,
+     "quality": 42,
+     "size": [
+      1920,
+      1080
      ]
     }
    },
-   "revision": "5786e6d",
+   "revision": "18c5449",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
     "track": "F",
     "switches": {
      "eye_mount": "TURRET",
-     "crown_frame": "GIRDER",
+     "crown_frame": "ENGINE_FRAME",
      "collar_legs": "REROUTED",
      "dust_protection": true,
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_open_corridors_2026_12_25",
-     "digest": "4e0d2f106ca6"
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
+    }
+   }
+  },
+  "sim-fusion-ignition": {
+   "class": "SIM",
+   "alt": "The Fusion Ignition simulation: the four engines with their field lines and particle paths",
+   "method": "Chrome: engineering/fusion-ignition/?autostart, Thrust stage, stage",
+   "source_size": [
+    1109,
+    532
+   ],
+   "files": {
+    "sim-fusion-ignition-480.webp": {
+     "bytes": 9088,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-fusion-ignition-960.webp": {
+     "bytes": 22910,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-dust": {
+   "class": "SIM",
+   "alt": "The Dust simulation: one grain hitting the shield layer at test speed and at cruise speed",
+   "method": "Chrome: engineering/dust/#autostart, stage",
+   "source_size": [
+    1109,
+    532
+   ],
+   "files": {
+    "sim-dust-480.webp": {
+     "bytes": 4414,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-dust-960.webp": {
+     "bytes": 12078,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-human-g": {
+   "class": "SIM",
+   "alt": "The Human limits chart: tolerable acceleration against duration for a natural human and the full Burn Stack",
+   "method": "Chrome: engineering/human-g/#stack, the envelope chart",
+   "source_size": [
+    1109,
+    532
+   ],
+   "files": {
+    "sim-human-g-480.webp": {
+     "bytes": 5350,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-human-g-960.webp": {
+     "bytes": 14588,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-burn": {
+   "class": "ILLUSTRATIVE",
+   "alt": "The Burn: a chest lying on a burn couch at 6 g in 3D, ribs, lungs with air and blood, heart and vessels",
+   "method": "Chrome: engineering/burn/, the chest at 6 G, side view",
+   "source_size": [
+    680,
+    382
+   ],
+   "files": {
+    "sim-burn-480.webp": {
+     "bytes": 9188,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-burn-960.webp": {
+     "bytes": 19392,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-flight": {
+   "class": "SIM",
+   "alt": "High-g flight from outside: the ship turning in front of the red debris cloud",
+   "method": "Chrome: engineering/flight/, the ship turning in front of the debris cloud, the outside view",
+   "source_size": [
+    680,
+    382
+   ],
+   "files": {
+    "sim-flight-480.webp": {
+     "bytes": 15062,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-flight-960.webp": {
+     "bytes": 34780,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449",
+   "figure": "e8f5ff75da42"
+  },
+  "sim-first-ignition": {
+   "class": "SIM",
+   "alt": "First Ignition from couch 4: the drive display over the chest while the four lattices run away (candidate scenario)",
+   "method": "Chrome: engineering/first-ignition/, day 3 of the candidate runaway after the failed shutdown, the couch view",
+   "source_size": [
+    680,
+    382
+   ],
+   "files": {
+    "sim-first-ignition-480.webp": {
+     "bytes": 11092,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-first-ignition-960.webp": {
+     "bytes": 20950,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449",
+   "figure": "e8f5ff75da42"
+  },
+  "sim-fortress": {
+   "class": "SIM",
+   "alt": "Three ships: the Fortress-F braced core inside the released ship, coloured by load at 1.5 g",
+   "method": "Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view",
+   "source_size": [
+    1195,
+    558
+   ],
+   "files": {
+    "sim-fortress-480.webp": {
+     "bytes": 2430,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-fortress-960.webp": {
+     "bytes": 6422,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-fusion": {
+   "class": "SIM",
+   "alt": "The Energy budget simulation: fuel enters the burn, charged particles leave as exhaust, X-rays and neutrons strike the shield",
+   "method": "Chrome: engineering/fusion/#engine, stage",
+   "source_size": [
+    1109,
+    532
+   ],
+   "files": {
+    "sim-fusion-480.webp": {
+     "bytes": 4720,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-fusion-960.webp": {
+     "bytes": 10148,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-fiji": {
+   "class": "SCHEMATIC",
+   "alt": "The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle",
+   "method": "Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage",
+   "source_size": [
+    890,
+    418
+   ],
+   "files": {
+    "sim-fiji-480.webp": {
+     "bytes": 7434,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-fiji-960.webp": {
+     "bytes": 15396,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-protection": {
+   "class": "SIM",
+   "alt": "The dust protection simulation: a grain bursts on the front layer of Wayfarer and spreads out before it reaches the Bow Shield",
+   "method": "Chrome: engineering/protection/, a grain of 1 mg bursting on the front layer, the 3D view without the words",
+   "source_size": [
+    1545,
+    532
+   ],
+   "files": {
+    "sim-protection-480.webp": {
+     "bytes": 9660,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-protection-960.webp": {
+     "bytes": 29168,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-mission": {
+   "class": "SIM",
+   "alt": "The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed",
+   "method": "Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD",
+   "source_size": [
+    1545,
+    602
+   ],
+   "files": {
+    "sim-mission-480.webp": {
+     "bytes": 3600,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-mission-960.webp": {
+     "bytes": 9090,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-ignition": {
+   "class": "SIM",
+   "alt": "The Ignition simulation: the engine cluster at the moment of overload",
+   "method": "Chrome: engineering/ignition/#autostart, overload, stage",
+   "source_size": [
+    1109,
+    532
+   ],
+   "files": {
+    "sim-ignition-480.webp": {
+     "bytes": 17612,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-ignition-960.webp": {
+     "bytes": 52448,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449"
+  },
+  "sim-build": {
+   "class": "MODEL",
+   "alt": "The ship partly assembled at Luna Yard",
+   "method": "Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half",
+   "source_size": [
+    1078,
+    574
+   ],
+   "files": {
+    "sim-build-480.webp": {
+     "bytes": 9662,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-build-960.webp": {
+     "bytes": 20808,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "ENGINE_FRAME",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
+    }
+   }
+  },
+  "sim-compare": {
+   "class": "MODEL",
+   "alt": "The Compare view: the ship next to what one problem needs, at one scale",
+   "method": "Chrome: engineering/compare/#P08, the stage",
+   "source_size": [
+    1080,
+    552
+   ],
+   "files": {
+    "sim-compare-480.webp": {
+     "bytes": 7978,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-compare-960.webp": {
+     "bytes": 18984,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "ENGINE_FRAME",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
+    }
+   }
+  },
+  "sim-lab": {
+   "class": "MODEL",
+   "alt": "The four engines from astern, the part of the ship that the breakthroughs would change most",
+   "method": "Chrome: viewer/, the four engines from astern, Standard style, interface hidden",
+   "source_size": [
+    1600,
+    900
+   ],
+   "files": {
+    "sim-lab-480.webp": {
+     "bytes": 12610,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-lab-960.webp": {
+     "bytes": 37980,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "18c5449",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "ENGINE_FRAME",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
+    }
+   }
+  },
+  "engineering": {
+   "class": "MODEL",
+   "alt": "The whole ship with each subsystem in its own colour: structure, drive, thermal, habitat, forward and service",
+   "method": "Chrome: viewer/, three-quarter view, Subsystems style (each functional subsystem in its overlay colour), interface hidden",
+   "source_size": [
+    2400,
+    1350
+   ],
+   "files": {
+    "engineering-480.webp": {
+     "bytes": 7090,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "engineering-960.webp": {
+     "bytes": 22696,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    },
+    "engineering-1920.webp": {
+     "bytes": 79844,
+     "quality": 78,
+     "size": [
+      1920,
+      1080
+     ]
+    }
+   },
+   "revision": "18c5449",
+   "model": {
+    "configuration": "EC-1",
+    "status": "CANDIDATE",
+    "track": "F",
+    "switches": {
+     "eye_mount": "TURRET",
+     "crown_frame": "ENGINE_FRAME",
+     "collar_legs": "REROUTED",
+     "dust_protection": true,
+     "low_tabs": "CANOPY"
+    },
+    "identity": {
+     "baseline": "baseline_one_ship_2026_12_27",
+     "digest": "7d140ae0cf81"
     }
    }
   }

@@ -104,6 +104,13 @@ One outbound leg of today's ship, bow first. Only the shield limit changes; the 
   mixes dust and damage, but holds energy constant throughout, so it does not show this doubt.
 - The published count comes out again exactly (7,203.4), so the leg is the same one the pages show.
 
+### The same doubt on today's front
+
+The table above belongs to the earlier front with one layer 2 m ahead. Since the review of 2026-12-27 the ship carries a layer 43 m ahead
+(`lab/studies/front-protection`, `results/certainty.json`). On the same leg the harsher damage rule gives about 260 grains, the published
+rule 0.107, the milder rule 0.005 and the 7 km/s rule with the same momentum 0.04. The pages show these counts. The finding stays: the
+tests end far below cruise speed, and the choice of rule moves the count by a factor of tens of thousands.
+
 ## What the pages should say
 
 No page was changed. These are proposals for a later piece.

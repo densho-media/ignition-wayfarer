@@ -229,7 +229,7 @@ def structure(c,s):
     import architecture as arch_data
     if arch_data.enabled(s):                 # WSI-1.0: the PSA-sized cage replaces the production frames, rails and braces (one owner)
         import architecture_parts
-        architecture_parts.structure(c,s);architecture_parts.sector_interfaces(c,s,sorted(at['roots']+at['stays']),st['sector_radius_m']);xs=[]
+        architecture_parts.structure(c,s);__import__('outer_frame_parts').draw(c,s);architecture_parts.sector_interfaces(c,s,sorted(at['roots']+at['stays']),st['sector_radius_m']);xs=[]
     for n,xx in enumerate(xs):
         rr=node_r if n==0 else st['sector_radius_m']
         # Transverse ring avoids routing a solid triangular chord through machinery.
@@ -637,7 +637,7 @@ def bulkhead_geometry(c,s):
         obj=mesh(c,f"Radiator_Bulkhead_Layer_{i}_Hoops",*_merge(parts),batten,kind='radiator_bulkhead_frame')
         obj['function']=bh['hoop']['note'];obj['engineering_status']='PROTOTYPE';obj['source_ref']='radiator_zoning'
         rr=bh['rim']['radius_m'];n=bh['rim']['segments'];xr=Li['x_rim']
-        obj=mesh(c,f"Radiator_Bulkhead_Layer_{i}_Rim",*_tube_loop([P(xr,Li['r1']+rr*.5,2*math.pi*m/(4*n)) for m in range(4*n)],rr,10),rimm,kind='radiator_bulkhead_frame')
+        obj=mesh(c,f"Radiator_Bulkhead_Layer_{i}_Rim",*_tube_loop([P(xr,Li['r1']+rr*.5,2*math.pi*m/(4*n)) for m in range(4*n)],rr,10),foil[i-1][0],kind='radiator_bulkhead_frame')
         obj['function']=bh['rim']['note']+'; the foil hems wrap over it (rolled edge)';obj['segments']=n;obj['joint_travel_m']=bh['rim']['joint_travel_m']
         obj['engineering_status']='PROTOTYPE; segment joints slide for the layer growth (radiator_zones.construction)';obj['source_ref']='radiator_zoning'
         parts=[]

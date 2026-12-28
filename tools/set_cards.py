@@ -2,6 +2,9 @@
 3D file open below it. The first set is the page's opening scene. Pictures are the walk's own Set view stills:
 
   python3 tools/set_cards.py <stills dir>      # wayfarer-<set>-<camera>-day.png of set_view.gd --set-stills -> web/sets/<set>-<camera>.webp
+
+The outside devices (telescope and gun bay, issue 92) show every state the dust warning simulation can draw; `tools/thumbs.py capture <site>`
+takes their pictures there.
 """
 import html
 import sys
@@ -12,6 +15,9 @@ PICTURES = ROOT / 'web/sets'
 WIDTH_PX = 720
 sys.path[:0] = [str(ROOT / 'src/wayfarer'), str(ROOT / 'tools')]
 import room_files  # noqa: E402
+import story_front_watch  # noqa: E402
+
+DEVICES = {'eye': ('Telescope at the shield rim', 'watching'), 'gun': ('Gun bay in the Bow Shield', 'out')}
 
 
 def _size(q):
@@ -49,6 +55,23 @@ def _room_file(q):
             '<span class="meta">GLB, walls and ceiling as separate parts</span></p>')
 
 
+def device_states():
+    return [(part, state, words) for part, _, _, _, _, states in story_front_watch.PARTS if part in DEVICES for state, words in states]
+
+
+def _device(part):
+    title, first = DEVICES[part]
+    line = next(text for key, _, _, text, _, _ in story_front_watch.PARTS if key == part)
+    picture = lambda state, words: (f'<a href="../engineering/protection/#part-{part}-{state}"><img src="device-{part}-{state}.webp" width="{WIDTH_PX}" '
+                                    f'height="{WIDTH_PX * 9 // 16}" alt="{html.escape(title)}, {html.escape(words.lower())}" loading="lazy" decoding="async"></a>')
+    states = [(state, words) for key, state, words in device_states() if key == part and (PICTURES / f'device-{part}-{state}.webp').exists()]
+    lead = ''.join(picture(state, words) for state, words in states if state == first)
+    views = ''.join(f'<figure>{picture(state, words)}<figcaption>{html.escape(words)}</figcaption></figure>' for state, words in states)
+    return (f'<li class="set" id="{part}">{lead}<h2>{html.escape(title)}</h2><p>{html.escape(line)}</p>'
+            f'<p><a class="button secondary" href="../engineering/protection/#part-{part}-{first}">Open it in 3D</a></p>'
+            f'<details><summary>All {len(states)} states</summary><div class="set-views">{views}</div></details></li>')
+
+
 def cards():
     import film_sets
     import spec
@@ -57,7 +80,7 @@ def cards():
     missing = ''.join(f'<li><b>{html.escape(q["name"])}</b>: {html.escape(q["state"])}.</li>' for q in film_sets.cfg(s)['missing'])
     not_built = f'<details class="more"><summary>Rooms that are not built yet</summary><ul class="plain">{missing}</ul></details>' if missing else ''
     return (f'<details class="more"><summary>About this room</summary>{_about(opening)}</details>'
-            f'<ul class="sets">{"".join(map(_card, others))}</ul>{not_built}')
+            f'<ul class="sets">{"".join(map(_card, others))}{"".join(map(_device, DEVICES))}</ul>{not_built}')
 
 
 def pack(stills):
@@ -67,6 +90,14 @@ def pack(stills):
         out = PICTURES / f'{set_id}-{camera_id}.webp'
         Image.open(png).convert('RGB').resize((WIDTH_PX, WIDTH_PX * 9 // 16), Image.LANCZOS).save(out, quality=78, method=6)
         print(out.relative_to(ROOT), out.stat().st_size)
+
+
+def pack_devices(captures):
+    from PIL import Image
+    for part, state, _ in device_states():
+        png = Path(captures) / f'device-{part}-{state}.png'
+        if png.exists():
+            Image.open(png).convert('RGB').resize((WIDTH_PX, WIDTH_PX * 9 // 16), Image.LANCZOS).save(PICTURES / f'device-{part}-{state}.webp', quality=78, method=6)
 
 
 if __name__ == '__main__':

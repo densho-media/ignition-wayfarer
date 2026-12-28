@@ -941,13 +941,81 @@ eye_seam_overlap_m = 0.05
 eye_window_inset_m = 0.40
 eye_window_thickness_m = 0.05
 
+# Front protection of 2026-12-27 (issues 91 and 90; study lab/studies/front-protection): a 30 degree cone with a flat nose, seven telescoping
+# Dust Lances and two sacrificial layers parallel to the cone. The rim stays where it was and the nose grows forward, so the source crown depth
+# (forward_defense.shield_profile, ~3 m WORKING) is a declared study deviation until the owner rows are updated. Fields, guns and the veil
+# count zero in every protection number. The outer-Eye well studies (eye_placement.variant) drop these tables and keep the shallow shield.
+[forward_shield.steep_cone]
+status = "PROTOTYPE"
+slope_deg = 30.0
+crown_depth_m = 12.0
+
+# Values of forward_shield.prototype that the steep shield replaces: 3 m light heads on short telescoping arms instead of the small carriages.
+# 0.4 degrees of pointing covers every arrival direction at 0.016 c and keeps the beam inside the layer ports (PROTOTYPE; accuracy OPEN, OD-021).
+[forward_shield.steep_cone.prototype]
+crown_axial_m = 3.6
+crown_window_width_m = 3.3
+crown_carriage_axial_m = 0.3
+crown_carriage_radial_m = 1.0
+crown_carriage_tangential_m = 1.0
+crown_stowed_radius_m = 42.7
+crown_emitter_diameter_m = 3.0
+crown_emitter_length_m = 0.8
+crown_launcher_diameter_m = 0.25
+crown_launcher_length_m = 0.7
+crown_head_max_deg = 0.4
+
+[forward_shield.lance_set]
+status = "PROTOTYPE"
+canon_status = "PROTOTYPE"
+unit = "m"
+outer_count = 6
+outer_radius_m = 20.0
+canister_radius_m = 1.0
+canister_aft_of_nose_m = 11.7
+canister_proud_m = 0.60
+base_collar_radius_m = 1.60
+base_fin_count = 6
+stage_radii_m = [0.88, 0.76, 0.64, 0.52]
+stage_aft_of_nose_m = [11.5, 11.4, 11.3, 11.2]
+stage_head_ahead_of_nose_m = [1.26, 1.31, 1.36, 1.50]
+brace_radius_m = 0.15
+minimum_overlap_m = 1.2
+flight_rule = "Extended up to 0.56 g along the ship with 0.05 g sideways; stowed above that, for docking and for spacewalks."
+
+[forward_shield.front_layers]
+status = "PROTOTYPE"
+canon_status = "PROTOTYPE"
+unit = "m"
+stowed_standoff_m = [1.20, 1.85]
+extended_standoff_m = [12.0, 43.0]
+carried_by_stage = [1, 4]
+frame_depth_m = 0.45
+frame_chord_radius_m = 0.04
+frame_lace_radius_m = 0.025
+frame_ring_offset_m = 1.25
+frame_bay_m = 1.8
+
+# Dustbreak gun doors (issue 90): plug doors that close flush with the skin and with each front layer. An opening door first drops aft, then
+# parts sideways. A gun fires only with the lances extended, along the flight axis: at 0.016 c even dust at 30 km/s arrives within 0.36 degrees of it.
+[forward_shield.gun_doors]
+status = "PROTOTYPE"
+unit = "m"
+joint_m = 0.025
+plate_gap_to_port_m = 0.10
+drop_m = 0.28
+beam_clearance_m = 0.05
+head_forward_clearance_m = 0.15
+arm_stage_radii_m = [0.46, 0.39, 0.32, 0.25]
+arm_wall_clearance_m = 0.05
+
 # FWD-001 renderer settings of the forward displays, not physical values: translucency never changes a physical claim; checks treat the layer as opaque.
 [forward_shield.display]
 kind = "IMPLEMENTATION"
 field_zone_axial_samples = 33
 field_zone_around = 48
 field_zone_alpha = 0.25
-disruptor_alpha = 0.35
+disruptor_alpha = 1.0
 
 # HSFP design classes (S&E 98_DECISION_LOG!A58, LOCKED 2026-10-04; owner: Art Style Bible, bounded extrapolation: Technology T16). Every object kind the
 # forward recipe builds belongs to exactly one class. PHYSICS_LOCKED = a sourced volume, interface or topology; ENGINEERING_FLEXIBLE = a PROTOTYPE
@@ -958,7 +1026,7 @@ status = "PROTOTYPE"
 doctrine_ref = "hsfp_design_doctrine"
 rationale = "Skin = the sourced 90 m diameter and ~3 m crown depth; wells, Lance, spine column, disruptor layer (existence, full diameter, ahead of the Brow), Crown housing band and bays are physics-locked. Hub, rim, truss, struts, the three sector keels (the sector radius and azimuths, 07!A10/A13, are sourced; the keels' existence ahead of ring B and their length are F2 selections), the Q45 bypass collar, the Crown port covers, ties, posts, Crown carriages, shutters, emitters and the control rig are engineering-flexible PROTOTYPE selections. The diversion-field zone and the damage cells are artistic displays over OPEN or DIAGNOSTIC values. M8.1: the production layer on the shield (production_detail: Brow aft-face panels, Crown rim module) is an artistic presentation layer over the unchanged engineering geometry (L4_VISUAL_CANDIDATE); each object also carries its element surface classes."
 PHYSICS_LOCKED = ["shield_skin", "eye_well", "dust_lance", "dust_lance_tip", "shield_spine_column", "disruptor_layer", "crown_housing", "crown_bay"]
-ENGINEERING_FLEXIBLE = ["shield_hub", "shield_rim", "shield_truss", "shield_mount", "sector_keel", "sector_tie", "sector_frame", "bypass_collar", "disruptor_post", "crown_shutter", "crown_port_cover", "eye_shutter_frame", "eye_shutter", "eye_window", "eye_facet_frame", "eye_raceway", "eye_service", "truss_node", "crown_housing_rib", "crown_service_hatch", "crown_carriage_frame", "crown_head_frame", "crown_carriage", "crown_emitter", "crown_launcher", "state_control", "nav_light", "rcs_thruster", "brow_panel_joint", "brow_panel_fixture", "bumper_plate", "bumper_clamp", "bumper_socket", "rim_guard", "crown_port_frame", "eye_port_coaming", "eye_shutter_rail", "eye_shutter_drive", "eye_baffle", "eye_cartridge_ring", "eye_lid_frame", "eye_lid", "eye_lance_panel", "eye_lance_housing", "eye_lance_frame", "eye_lance", "eye_lance_tip"]
+ENGINEERING_FLEXIBLE = ["shield_hub", "shield_rim", "shield_truss", "shield_mount", "sector_keel", "sector_tie", "sector_frame", "bypass_collar", "disruptor_post", "crown_shutter", "crown_port_cover", "eye_shutter_frame", "eye_shutter", "eye_window", "eye_facet_frame", "eye_raceway", "eye_service", "truss_node", "crown_housing_rib", "crown_service_hatch", "crown_carriage_frame", "crown_head_frame", "crown_carriage", "crown_emitter", "crown_launcher", "state_control", "nav_light", "rcs_thruster", "brow_panel_joint", "brow_panel_fixture", "bumper_plate", "bumper_clamp", "bumper_socket", "rim_guard", "shield_neck", "lance_canister", "lance_brace", "front_carrier", "front_layer_frame", "sensor_skin", "crown_arm", "crown_port_frame", "eye_port_coaming", "eye_shutter_rail", "eye_shutter_drive", "eye_baffle", "eye_cartridge_ring", "eye_lid_frame", "eye_lid", "eye_lance_panel", "eye_lance_housing", "eye_lance_frame", "eye_lance", "eye_lance_tip"]
 ARTISTIC = ["field_display", "damage_cell", "production_detail", "eye_shell"]
 
 # Forward defence (front systems). Sourced rules and values; every geometry choice is in forward_shield.prototype above.
@@ -1319,10 +1387,10 @@ note = "Captured study values as printed: 17!D30 10 MJ kinetic, 40!F48 14.286 MJ
 # IMPLEMENTATION settings of the rig: normalized controls 0-1, saved neutral at 0 (FWD2/FWD3 allow field_on, field_strength, damage_state and
 # repair_state; the two Crown controls are PROTOTYPE because 15_MODEL_INTERFACES has no Crown row, OQ-F4).
 [forward_defense.controls]
-names = ["field_on", "field_strength", "damage_state", "repair_state", "crown_engage", "crown_azimuth", "crown_prepare", "crown_point", "crown_fault", "eye_shutter_1", "eye_shutter_2", "eye_shutter_3", "eye_shutter_4"]
+names = ["lance_extend", "field_on", "field_strength", "damage_state", "repair_state", "crown_engage", "crown_azimuth", "crown_prepare", "crown_point", "crown_fault", "eye_shutter_1", "eye_shutter_2", "eye_shutter_3", "eye_shutter_4"]
 unit = "normalized 0-1"
 status = "IMPLEMENTATION"
-note = "crown_azimuth is a turn fraction measured from +Y toward +Z. crown_engage translates the carriages of the four bays around that azimuth forward through their skin windows and disruptor ports. crown_prepare opens the facing bays' shutters and covers with the carriages stowed; crown_point turns the engaged heads toward crown_azimuth (up to crown_head_max_deg); crown_fault x 12 selects a DEGRADED bay (shutter jammed half-open, carriage stowed). eye_shutter_j closes the eyelid of facet Fj (0 open/observe, 1 closed); every preset observes (all 0, PROTOTYPE), closures are display poses (FD-E03)."
+note = "lance_extend moves the seven Dust Lances and both front layers from stowed (0) to extended (1); the Crown guns move only with the lances extended. crown_azimuth is a turn fraction measured from +Y toward +Z. crown_engage translates the carriages of the four bays around that azimuth forward through their skin windows and disruptor ports. crown_prepare opens the facing bays' shutters and covers with the carriages stowed; crown_point turns the engaged heads toward crown_azimuth (up to crown_head_max_deg); crown_fault x 12 selects a DEGRADED bay (shutter jammed half-open, carriage stowed). eye_shutter_j closes the eyelid of facet Fj (0 open/observe, 1 closed); every preset observes (all 0, PROTOTYPE), closures are display poses (FD-E03)."
 
 # PROTOTYPE per-configuration selection, kept apart from [configuration.*] (preset keys must equal the buildable configurations).
 # Rationale: 14!C20 keeps the Crown concealed in normal flight. A preset row carries only the damage and Crown controls; the diversion field display follows
@@ -1330,12 +1398,12 @@ note = "crown_azimuth is a turn fraction measured from +Y toward +Z. crown_engag
 [forward_defense.presets]
 status = "PROTOTYPE"
 rationale = "The Crown stays concealed with closed shutters in every preset (14!C20). Damage and repair are display states, never part of a configuration. The diversion field follows forward_defense.field_states (Q4: on in COAST, LOW_THRUST, HIGH_POWER and FIRST_IGNITION, off in DOCKED and EVA); OQ-F3 is closed."
-COAST = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-LOW_THRUST = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-HIGH_POWER = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-FIRST_IGNITION = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-EVA = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
-DOCKED = { damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+COAST = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+LOW_THRUST = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+HIGH_POWER = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+FIRST_IGNITION = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+EVA = { lance_extend = 0.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
+DOCKED = { lance_extend = 0.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
 
 # Display poses for previews only: never saved, never a configuration.
 [forward_defense.display_poses]
@@ -2316,10 +2384,12 @@ clearance_m = 0.4                   # last layer to the WARM sheet, along X
 casing_gap_m = 0.10                 # crawler and EVA gate through every layer at the casing, open only in the coast (blades dark)
 # WSI-1.0: flat stack (no V-groove lean). With L2 at 896 K forward of it the cold face runs near L2's temperature, so it needs no venting
 # lean, and a lean would overhang the 9.38 m L2 sheet (architecture radiators.bulkhead_note). Layer temperatures bounded, not solved (WSI-P13).
+# The rims step inward toward the bow (rim_inset_m), so the silver, grey and gold layers show as separate rings from afar; only the first
+# layer has to shade everything ahead of it (lab/studies/heat-shield-position).
 layers = [
   { offset_m = 0.5, slope_deg = 0.0, emissivity = 0.12, areal_kg_m2 = 0.60, material = "polished Mo / Nb-alloy foil gores on a rib grid (about 1200 K)" },
-  { offset_m = 0.8, slope_deg = 0.0, emissivity = 0.08, areal_kg_m2 = 0.35, material = "polished Ti or superalloy foil gores (about 800 K)" },
-  { offset_m = 1.1, slope_deg = 0.0, emissivity = 0.05, areal_kg_m2 = 0.35, material = "gold or silver film on Ti foil gores (about 500 K)" },
+  { offset_m = 0.8, rim_inset_m = 0.6, slope_deg = 0.0, emissivity = 0.08, areal_kg_m2 = 0.35, material = "polished Ti or superalloy foil gores (about 800 K)" },
+  { offset_m = 1.1, rim_inset_m = 1.2, slope_deg = 0.0, emissivity = 0.05, areal_kg_m2 = 0.35, material = "gold or silver film on Ti foil gores (about 500 K)" },
 ]
 # Construction (exterior production refinement 2026-11-01, PROTOTYPE, Claude under the owner's delegation; radiator_zones.construction):
 # a tension-membrane wheel, not a plate. Each layer: gores of polished foil (each split into replaceable panels at the anti-flutter
@@ -2336,7 +2406,7 @@ shingle_step_m = 0.03               # axial step between overlapping foils (the 
 gore_phase = [0.0, 0.5, 0.0]        # seam phase per layer in gores, from the blade plane (layer 2 staggered half a gore)
 tendon = { radius_m = 0.012, kg_m = 0.15, note = "seam batten: braided C/C or Mo cable with clip track, carries the gore edges" }
 hoop = { radius_m = 0.010, kg_m = 0.10, note = "anti-flutter catenary hoop, panel break" }
-rim = { radius_m = 0.06, kg_m = 2.5, segments = 36, joint_travel_m = 0.06, note = "segmented compression rim, sliding sleeve joint per segment" }
+rim = { radius_m = 0.11, kg_m = 2.5, segments = 36, joint_travel_m = 0.06, note = "segmented compression rim, sliding sleeve joint per segment" }
 hub = { radius_m = 0.05, kg_m = 3.0, brackets = 12, slide_m = 0.25, note = "hub ring on radial-slot sliding brackets to the casing" }
 truss = { count = 3, chord_kg_m = 2.0, web_kg_m = 1.2, bay_m = 2.5, clearance_m = 0.05, note = "C/C tapered truss in the layer 1-2 gap, one per blade plane" }
 hanger = { pitch_m = 4.0, kg = 1.5, note = "layer 3 hanger from the WARM aft root boom, sliding clevis" }
@@ -3750,7 +3820,7 @@ hatch_depth_m = 0.04
 # bay into thirds, and hoop joints midway between the truss rings, broken round each spoke's forward chord. Panel size, edge seal and
 # attachment are OPEN; the grooves stand joint_height_m proud of the aft face, inside the truss envelope.
 joint_deg_offsets = [-10.0, 10.0]
-joint_hoop_r_m = [11.2, 20.0, 30.0, 38.0]
+joint_hoop_r_m = [11.2, 17.5, 30.0, 38.0]
 joint_r_m = [7.8, 40.6]
 joint_width_m = 0.12
 joint_height_m = 0.012
@@ -3784,7 +3854,7 @@ clamp_height_m = 0.035
 socket_half_m = 0.14
 socket_height_m = 0.03
 closeout_m = 0.35
-rim_guard_inner_radius_m = 44.0
+rim_guard_inner_radius_m = 44.7
 rim_guard_segments = 36
 rim_guard_joint_m = 0.06
 rim_guard_thickness_m = 0.12
@@ -4631,33 +4701,46 @@ wayfinding_uses = ["service-lane boundary", "pressure-segment identifier", "navi
 # matched COAST and IGNITION light, no blown-out whites at human scale; not a reflectance specification and no coating claim.
 [production.exterior.families]
 xf_shell = [0.73, 0.72, 0.68, 0.58, 0.0]          # light, calm institutional shells and cladding on protected/pressure volumes
-xf_structure = [0.25, 0.26, 0.27, 0.52, 0.12]     # middle-value load-bearing members at their real interfaces
+xf_structure = [0.50, 0.46, 0.41, 0.42, 1.0]      # bare machined titanium (Ti-6Al-4V): fittings, frames, trusses at their real interfaces
 xf_machinery = [0.050, 0.053, 0.058, 0.48, 0.35]  # graphite machinery and articulated interfaces, readable assembly logic
-xf_thermal = [0.028, 0.029, 0.033, 0.43, 0.0]     # dark high-emissivity-looking COAST blade depiction (OWN-P4-LOCKED (a))
+xf_thermal = [0.006, 0.006, 0.007, 0.95, 0.0]     # HOT radiators: black, high-emissivity COAST blade depiction (OWN-P4-LOCKED (a))
 xf_root = [0.68, 0.67, 0.63, 0.62, 0.0]           # radiator root boots and thermal-break cloth: off-white (M4 grammar)
 xf_service = [0.80, 0.59, 0.21, 0.56, 0.0]        # restrained ochre: maintenance access and service covers
 xf_amber = [0.83, 0.40, 0.065, 0.58, 0.0]         # muted amber: occupied pressure sectors only
 xf_wayfinding = [0.025, 0.085, 0.33, 0.56, 0.0]   # GU deep blue: functional wayfinding only
 xf_joint = [0.030, 0.030, 0.035, 0.85, 0.0]       # dark seams, joint gaps, closeouts
-xf_mark = [0.030, 0.032, 0.035, 0.70, 0.0]        # charcoal stencils on light shells
+xf_mark = [0.020, 0.021, 0.023, 0.90, 0.0]        # charcoal stencils on light shells
 xf_mark_light = [0.84, 0.84, 0.81, 0.62, 0.0]     # off-white stencils on dark machinery and structure
 xf_fastener = [0.30, 0.31, 0.33, 0.45, 0.60]      # micro tier only
-xf_frame = [0.58, 0.58, 0.55, 0.55, 0.10]         # radiator blade frames, edge chords and joint beads (S5); the raised casing straps (S6): light-mid frames, calm fields
+xf_frame = [0.66, 0.65, 0.63, 0.44, 1.0]          # bare light alloy: radiator blade frames, edge chords, joint beads (S5), raised casing straps (S6)
 # Exterior production refinement (2026-11-01, PROTOTYPE depiction; the physical coatings and their optical data stay in [radiators.zones],
 # a render finish qualifies nothing). Each thermal surface reads by its own finish: the HOT blades stay the dark COAST depiction above;
 # the WARM/LOW sheets are matte white ceramic (AZ-93 family); the bulkhead layers are bright polished foils, refractory grey Mo (about
 # 1200 K), warmer Ti (about 800 K) and gold (about 500 K); the C/C trusses near-black; the cryogenic tanks wear quilted aluminized MLI.
 # The B variants are the panel-to-panel manufacturing differences (a slightly different value and roughness per panel lot).
+xf_alloy = [0.72, 0.73, 0.74, 0.40, 1.0]          # bare aluminium-lithium: the main beam's casing, its tone a little different from segment to segment
+xf_fabric = [0.76, 0.72, 0.64, 0.86, 0.0]         # woven glass cloth (beta cloth) over the habitat rings, in sewn fields
+xf_carbon = [0.030, 0.031, 0.034, 0.42, 0.0]      # carbon-fibre composite: longerons, tank skirts, light frames
+xf_sic = [0.050, 0.047, 0.046, 0.62, 0.0]         # carbon and silicon-carbide ceramic plates: stern shield, shadow shields
+xf_refractory = [0.52, 0.48, 0.44, 0.36, 1.0]     # bare nickel alloy and refractory metal of the engines, with heat colours near the hottest places
+xf_copper = [0.78, 0.44, 0.29, 0.36, 1.0]         # copper and bronze: coils, power lines
 xf_ceramic = [0.74, 0.75, 0.74, 0.82, 0.0]        # WARM/LOW white ceramic radiator sheets (matte, panel lots A)
 xf_ceramic_b = [0.71, 0.72, 0.71, 0.86, 0.0]
 xf_foil_mo = [0.72, 0.72, 0.73, 0.20, 1.0]        # bulkhead layer 1, polished Mo/TZM foil
 xf_foil_mo_b = [0.69, 0.69, 0.70, 0.24, 1.0]
 xf_foil_ti = [0.62, 0.58, 0.54, 0.22, 1.0]        # bulkhead layer 2, polished Ti foil (warmer grey)
 xf_foil_ti_b = [0.59, 0.55, 0.51, 0.26, 1.0]
-xf_foil_au = [0.92, 0.66, 0.32, 0.20, 1.0]        # bulkhead layer 3, gold film
-xf_foil_au_b = [0.89, 0.63, 0.30, 0.24, 1.0]
+xf_foil_au = [1.0, 0.73, 0.34, 0.20, 1.0]         # bulkhead layer 3, gold film
+xf_foil_au_b = [0.96, 0.69, 0.31, 0.24, 1.0]
+xf_film = [0.82, 0.82, 0.82, 0.24, 1.0]           # silver film on structure that faces a hot surface: outer beams' hot side, heat-shield ribs
+xf_bumper = [0.68, 0.69, 0.70, 0.46, 1.0]         # thin bare aluminium sheet: plates of the front layers, the first thing a dust grain hits
+xf_carbon_cloth = [0.010, 0.010, 0.011, 0.95, 0.0]   # matt woven carbon: the unbroken sheets behind the plates of the front layers
+xf_shield = [0.74, 0.69, 0.60, 0.80, 0.0]         # pale oxide ceramic plates: the Bow Shield and the covers of its telescopes and dust guns
+xf_contact = [0.56, 0.55, 0.53, 0.40, 1.0]        # bare hard steel where other craft touch the ship: docking ports, scratched by use
+xf_optic = [1.0, 0.77, 0.38, 0.07, 1.0]           # gold-coated mirrors of telescopes and laser arms
 xf_cc = [0.040, 0.040, 0.044, 0.62, 0.0]          # carbon-carbon trusses, battens' clip tracks
-xf_mli = [0.64, 0.64, 0.63, 0.48, 0.70]           # aluminized MLI outer layer of the cryogenic vessels (quilted, crinkled)
+xf_mli = [0.84, 0.84, 0.83, 0.32, 1.0]            # aluminized MLI, metal side out (quilted, creased): hydrogen and deuterium vessels
+xf_mli_gold = [1.0, 0.71, 0.30, 0.32, 1.0]        # aluminized MLI, polyimide side out, which looks gold: the helium-3 vessels, so a crew tells them apart
 xf_insul_line = [0.70, 0.69, 0.66, 0.78, 0.0]     # insulated (beta-cloth wrapped) cryogenic transfer lines
 # Habitat ring refinement (2026-11-02, PROTOTYPE depiction): a crew viewport pane lit from the cabin. A sixth value is an emission strength
 # (the cabin's warm light seen through the pane, about 3000 K; a display of occupancy, not a lighting or glazing specification).
@@ -4667,16 +4750,129 @@ xf_viewport = [1.0, 0.70, 0.40, 0.08, 0.0, 6.0]
 # draws soft highlights instead of a mirror of black space); MLI is quilted (stitched seams on a grid) and finely crinkled.
 [production.exterior.surface]
 foil = { families = ["xf_foil_mo", "xf_foil_mo_b", "xf_foil_ti", "xf_foil_ti_b", "xf_foil_au", "xf_foil_au_b"], scale_m = 1.6, bump = 0.025, detail = 1.0 }
-mli = { families = ["xf_mli"], quilt_m = 0.9, seam_m = 0.025, seam_value = 0.55, crinkle_m = 0.06, bump = 0.03 }
+mli = { families = ["xf_mli", "xf_mli_gold"], quilt_m = 0.9, seam_m = 0.025, seam_value = 0.55, crinkle_m = 0.06, bump = 0.03 }
 ceramic = { families = ["xf_ceramic", "xf_ceramic_b"], scale_m = 6.0, value_jitter = 0.03 }
 
+# Issue 87 (2026-12-27): the first rules below name what each part is made of (docs/MATERIALS.md, the PMDS applications where one is bound):
+# copper coils and leads, nickel alloy and refractory metal at the engines, carbon and silicon-carbide shields, carbon-fibre members, gold-side
+# blankets on helium-3. Their surface (quilt, creases, joints, heat colours) is data/materials/ship_skins.toml.
 # Generated engineering materials (WF_MAT_<name>) to family for the grammar look (hero_preview.dress(grammar=True), the review set and,
 # from S9, the runtime exterior): the first rule whose prefixes match wins; "none" keeps the material's own display colour (the exterior
 # lights' lenses; display layers keep their own handling). Production materials (WF_MAT_Prod_*) keep their pack finishes. Unmatched
-# materials keep the hero proxy grey: interiors, hatches and closures (physics-locked), and the SIMPLIFIED/HOLD drive core, tanks and EYE
-# optics (P4-SCOPE). S9 coverage (probe of every exterior-visible material): the warm panels are radiators (dark thermal depiction, no
+# materials keep the hero proxy grey: interiors, hatches and closures (physics-locked). S9 coverage (probe of every exterior-visible material): the warm panels are radiators (dark thermal depiction, no
 # capacity claim), coolant trunks, bellows and the hub's rotor-interface parts graphite, crew tubes, transfer drums and the port neck light
 # shell. Readback of the saved vehicle: <review run>/materials.json.
+[[production.exterior.ship_families]]
+prefixes = ["DisruptorLayer"]
+family = "xf_bumper"
+[[production.exterior.ship_families]]
+prefixes = ["DisruptorBacking"]
+family = "xf_carbon_cloth"
+[[production.exterior.ship_families]]
+prefixes = ["CrownHousing"]
+family = "xf_carbon"
+[[production.exterior.ship_families]]
+prefixes = ["Shield", "EyeLid", "EyeShutter"]
+family = "xf_shield"
+[[production.exterior.ship_families]]
+prefixes = ["BumperRimGuard"]
+family = "xf_sic"
+[[production.exterior.ship_families]]
+prefixes = ["EyeMirror", "CrownMirror"]
+family = "xf_optic"
+[[production.exterior.ship_families]]
+prefixes = ["EyeHousing"]
+family = "xf_film"
+[[production.exterior.ship_families]]
+prefixes = ["EyeInner"]
+family = "xf_cc"
+[[production.exterior.ship_families]]
+prefixes = ["EyeCooling", "CrownCoolingLine", "CrownEmitter", "SensorSkin"]
+family = "xf_copper"
+[[production.exterior.ship_families]]
+prefixes = ["ScoutFilm"]
+family = "xf_foil_au"
+[[production.exterior.ship_families]]
+prefixes = ["ScoutBody"]
+family = "xf_frame"
+[[production.exterior.ship_families]]
+prefixes = ["CrownCarriage"]
+family = "xf_structure"
+[[production.exterior.ship_families]]
+prefixes = ["BrowPanelFixture"]
+family = "xf_refractory"
+[[production.exterior.ship_families]]
+prefixes = ["Dock", "Ext_Dock", "Drone_Dock", "Collar", "EntryShell"]
+family = "xf_contact"
+[[production.exterior.ship_families]]
+prefixes = ["Outer_Beam_Joint"]
+family = "xf_refractory"
+[[production.exterior.ship_families]]
+prefixes = ["Outer_Beam_Film", "Heat_Shield_Rib"]
+family = "xf_film"
+[[production.exterior.ship_families]]
+prefixes = ["Outer_Beam", "Engine_Frame"]
+family = "xf_carbon"
+[[production.exterior.ship_families]]
+prefixes = ["NozzleCasingJoint"]
+family = "xf_joint"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_COIL", "VTX_POWER", "NozzleServiceLeads", "Arch_electrical", "H6a_Trunk"]
+family = "xf_copper"
+[[production.exterior.ship_families]]
+prefixes = ["EngineArmour", "VTX_ARMOUR", "VTX_STRUCTURE", "VTX_HOT", "VTX_CRYOSTAT", "VTX_RIM", "VTX_PICKUP", "StrikeNet", "NozzleYoke", "NozzleCasing", "NozzlePickupLug", "BulkheadGateCable", "BulkheadGateGuide"]
+family = "xf_refractory"
+[[production.exterior.ship_families]]
+prefixes = ["ProtectionPanel", "VTX_SHIELD"]
+family = "xf_sic"
+[[production.exterior.ship_families]]
+prefixes = ["ProtectionFrame", "Fuel_Skirt_CFRP", "Structure_Longeron_CFRP", "VTX_DECK"]
+family = "xf_carbon"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_CRYO"]
+family = "xf_insul_line"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_RAIL"]
+family = "xf_structure"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_SERVICE", "EyeService"]
+family = "xf_machinery"
+[[production.exterior.ship_families]]
+prefixes = ["VTX_ROBOT"]
+family = "xf_service"
+[[production.exterior.ship_families]]
+prefixes = ["BulkheadYokeCC"]
+family = "xf_cc"
+[[production.exterior.ship_families]]
+prefixes = ["Fuel_He3"]
+family = "xf_mli_gold"
+[[production.exterior.ship_families]]
+prefixes = ["RingPressureBand"]
+family = "xf_amber"
+[[production.exterior.ship_families]]
+prefixes = ["RingSpinIndex"]
+family = "xf_mark"
+[[production.exterior.ship_families]]
+prefixes = ["RingServiceCover"]
+family = "xf_service"
+[[production.exterior.ship_families]]
+prefixes = ["RingJoint"]
+family = "xf_joint"
+[[production.exterior.ship_families]]
+prefixes = ["Habitat", "Ring"]
+family = "xf_fabric"
+[[production.exterior.ship_families]]
+prefixes = ["Casing_Sleeve_Ti"]
+family = "xf_structure"
+[[production.exterior.ship_families]]
+prefixes = ["Casing_Strap"]
+family = "xf_frame"
+[[production.exterior.ship_families]]
+prefixes = ["Casing_Access_Panel"]
+family = "xf_service"
+[[production.exterior.ship_families]]
+prefixes = ["Hull", "Casing_Skin", "Spine"]
+family = "xf_alloy"
 [[production.exterior.ship_families]]
 prefixes = ["RadiatorZoneLowA", "RadiatorZoneWarmA", "RadiatorZoneL2A", "RadiatorZoneLOW_Tab"]
 family = "xf_ceramic"
@@ -4684,7 +4880,7 @@ family = "xf_ceramic"
 prefixes = ["RadiatorZoneLowB", "RadiatorZoneWarmB", "RadiatorZoneL2B"]
 family = "xf_ceramic_b"
 [[production.exterior.ship_families]]
-prefixes = ["RadiatorZoneRootStrip", "BulkheadRim", "BulkheadPanelClip", "Arch_h6a_hardware", "Protection", "EngineArmour", "StrikeNet", "FPS_Support", "BumperClamp", "VTX_RIM", "VTX_PICKUP"]
+prefixes = ["RadiatorZoneRootStrip", "BulkheadRim", "BulkheadPanelClip", "Arch_h6a_hardware", "Protection", "FPS_Support", "BumperClamp"]
 family = "xf_structure"
 [[production.exterior.ship_families]]
 prefixes = ["BulkheadFoilMoA"]
@@ -4711,7 +4907,7 @@ family = "xf_cc"
 prefixes = ["BulkheadGateFrame"]
 family = "xf_service"
 [[production.exterior.ship_families]]
-prefixes = ["Fuel_He3", "Fuel_H2", "Fuel_D2", "Tank"]
+prefixes = ["Fuel_H2", "Fuel_D2", "Tank"]
 family = "xf_mli"
 [[production.exterior.ship_families]]
 prefixes = ["Fuel_Line", "FPS_Target_Feed", "CryoFeed", "VTX_FUEL"]
@@ -4720,10 +4916,9 @@ family = "xf_insul_line"
 prefixes = ["Fuel_Skirt", "Fuel_Deck", "Fuel_Guide"]
 family = "xf_structure"
 [[production.exterior.ship_families]]
-prefixes = ["Fuel_Valve", "Fuel_Cryocooler", "Hot_Fin_Manifold", "Arch_l2_internals", "Arch_nak_loops", "Arch_cryo_gnc", "Arch_electrical",
-            "Arch_power_unit", "Arch_avionics", "Arch_mru", "Arch_logistics", "Arch_ext_ta", "PulseBank", "MainBattery", "SurvivalReserve",
-            "VTX_LATTICE", "VTX_HOOP", "VTX_SENSOR", "NaK_Loop", "H6a_", "BulkheadGateDrive", "BulkheadGateLatch", "Engineering", "Envelope",
-            "SternLance"]
+prefixes = ["Fuel_Valve", "Fuel_Cryocooler", "Hot_Fin_Manifold", "Arch_l2_internals", "Arch_nak_loops", "Arch_cryo_gnc", "Arch_power_unit",
+            "Arch_avionics", "Arch_mru", "Arch_logistics", "Arch_ext_ta", "PulseBank", "MainBattery", "SurvivalReserve", "VTX_LATTICE",
+            "VTX_HOOP", "VTX_SENSOR", "NaK_Loop", "H6a_", "BulkheadGateDrive", "BulkheadGateLatch", "Engineering", "Envelope", "SternLance"]
 family = "xf_machinery"
 [[production.exterior.ship_families]]
 prefixes = ["RadiatorA", "RadiatorB", "WarmPanel"]
@@ -4732,38 +4927,23 @@ family = "xf_thermal"
 prefixes = ["RadiatorRoot", "RootBoot", "CasingBoot"]
 family = "xf_root"
 [[production.exterior.ship_families]]
-prefixes = ["BladeFrame", "ExpansionJoint", "Casing_Strap", "Dry_Store", "FPS_Equipment"]
+prefixes = ["BladeFrame", "ExpansionJoint", "Dry_Store", "FPS_Equipment"]
 family = "xf_frame"
 [[production.exterior.ship_families]]
-prefixes = ["RingPressureBand"]
-family = "xf_amber"
-[[production.exterior.ship_families]]
-prefixes = ["RingSpinIndex"]
-family = "xf_mark"
-[[production.exterior.ship_families]]
-prefixes = ["RingServiceCover", "CrownServiceHatch", "Casing_Access_Panel"]
+prefixes = ["CrownServiceHatch"]
 family = "xf_service"
 [[production.exterior.ship_families]]
-prefixes = ["RingJoint", "BrowPanelJoint", "CrownRib"]
+prefixes = ["BrowPanelJoint", "CrownRib"]
 family = "xf_joint"
 # Propulsion engineering detail (2026-11-02): the warm coil casings and yokes read as light machined casings against the graphite field
 # envelope, their split flanges as dark joints, handling posts and inspection covers ochre (maintenance access), the cryogen line
 # insulated like the fuel lines, the pickup lugs mid-value structure. Depiction only.
-[[production.exterior.ship_families]]
-prefixes = ["NozzleCasingJoint"]
-family = "xf_joint"
-[[production.exterior.ship_families]]
-prefixes = ["NozzleYoke", "NozzleCasing"]
-family = "xf_frame"
 [[production.exterior.ship_families]]
 prefixes = ["NozzleHandling", "NozzleInspectionCover"]
 family = "xf_service"
 [[production.exterior.ship_families]]
 prefixes = ["NozzleServiceCryogen"]
 family = "xf_insul_line"
-[[production.exterior.ship_families]]
-prefixes = ["NozzlePickupLug"]
-family = "xf_structure"
 [[production.exterior.ship_families]]
 prefixes = ["Drive_Plasma", "Plasma", "Debug", "Radiator", "Prod_", "Ext_Light"]
 family = "none"
@@ -4773,13 +4953,12 @@ prefixes = ["RootSteel", "Structure", "SectorKeel", "MountSlide", "MountDatum", 
 family = "xf_structure"
 [[production.exterior.ship_families]]
 prefixes = ["Crown", "Carriage", "Shutter", "Emitter", "Launcher", "Drive", "Nozzle", "Thrust", "Coil", "Manifold", "Rotor", "Hub", "Bearing",
-            "Ext_RCS", "Ext_Antenna", "Ext_Sensor", "Antenna", "Mast", "Drone", "EyeHousing", "EyeShutter", "OpticsHardware", "ServiceFitting",
+            "Ext_RCS", "Ext_Antenna", "Ext_Sensor", "Antenna", "Mast", "Drone", "OpticsHardware", "ServiceFitting",
             "Coolant", "Locks", "EyeWell", "MagneticBearing", "Survival_SP51", "Survival_SP53", "Survival_A29", "TrunkBellows",
             "TouchdownBearing", "Contactless", "EmergencyPower", "FluidCoupling", "SealGuard"]
 family = "xf_machinery"
 [[production.exterior.ship_families]]
-prefixes = ["Shield", "Brow", "Forward", "Lance", "Habitat", "Ring", "Hull", "Casing", "Spine", "Body", "Collar", "Dock", "Ext_Dock",
-            "DisruptorLayer", "DisruptorBacking", "BumperRimGuard", "CrewPassage", "CrewVestibule", "EntryShell"]
+prefixes = ["Brow", "Forward", "Lance", "Casing", "Body", "CrewPassage", "CrewVestibule"]
 family = "xf_shell"
 
 # S9: the regenerative ram face (OWN-P4-LOCKED (b), S&E 15 row 228): a subtle tile-and-repair look on the Brow's forward face by shading
@@ -4801,6 +4980,10 @@ seam_value = 0.55
 jitter = 0.045
 repair_share = 0.03
 repair_value = 1.10
+pit_cell_m = 0.55       # dust pits, the wear of this face: one place for a pit per square of this side
+pit_share = 0.40        # of the places that hold one
+pit_radius_m = 0.05     # the largest; most are far smaller
+pit_value = 0.30        # value inside a pit
 
 # Fractal shielding (user brief 2026-10-27): the selected ram-face pattern is a hexagonal facing-plate tiling with Sierpinski-subdivided
 # triangles inside each plate, on the same ram faces as above (the Brow skin and the disruptor layer ahead of it); pattern =
@@ -5081,11 +5264,11 @@ hidden_kinds = ["scale_reference", "hull_envelope", "field_display", "magnetic_f
 [look.hero]
 sun_direction = [0.60, -0.50, 0.80]
 sun_kelvin = 5772.0
-sun_energy = 2.6
+sun_energy = 3.3
 fill_direction = [-0.70, 0.60, -0.30]
 fill_color = [0.62, 0.76, 1.0]
-fill_energy = 0.26
-exposure = 1.0
+fill_energy = 0.16
+exposure = 0.80
 sky_energy = 0.55                    # the soft surround that lights shaded sides and shows in metal, never drawn as background
 background = [0.0012, 0.0017, 0.0030]
 star_cells = 90.0
@@ -5205,6 +5388,7 @@ crawler_rail_gauge_m = 0.30
 crawler_rail_standoff_m = 0.15
 crawler_rail_radius_m = 0.03
 crawler_rail_end_gap_m = 2.0
+crawler_rail_aft_gap_m = 6.5
 crawler_m = [0.60, 0.60, 0.40]
 crawler_dock_m = [0.80, 0.70, 0.45]
 
@@ -5335,18 +5519,20 @@ rim_beacon_deg = [45.0, 135.0, 225.0, 315.0]
 # 38 S20 "external safe arcs + internal bottles/wheels", THRUSTERS/PROPELLANT UNSIZED; 06 / 15 S3 "roll needs tangential vectoring and/or RCS /
 # Momentum Spine"); data rate, band, aperture, thrust, slew and flip times are NOT FOUND (reader 2026-10-18), so every value below is a
 # PROTOTYPE bounding case, labelled as such in exterior_hardware.sizing(). Comms: two gimballed Ka-band high-gain dishes and one primary
-# optical terminal on short booms aft of the blades (X < RADIATOR_AFT), where the aft hemisphere (Earth during outbound coast) is free of
+# optical terminal on short booms on the outer beams, outside the blade tips, where the aft hemisphere (Earth during outbound coast) is free of
 # blades, rings and shield; the main plume (15 R2 study cone 15 deg, stress 20 deg, OPEN) blocks the aft axis during burns. RCS: three aft
-# pods on the bisectors and four pods on the shield rim's aft face between Crown bays, docking corridors and rim beacons; radial-outward
+# pods on the outer beams and four pods on the shield rim's aft face between Crown bays, docking corridors and rim beacons; radial-outward
 # and tangential nozzles only, so no jet fires along the hull, onto a blade, a ring or the shield.
-hga_deg = [90.0, 210.0]
-optical_deg = 330.0
-comms_x_m = -137.25
-hga_boom_top_r_m = 8.6
+hga_deg = [30.0, 150.0]
+optical_deg = 270.0
+beam_parts_shadow_margin_m = 3.0
+beam_comms_x_m = -158.0          # behind the beams' knee, outside the blade tips and the Stern Shield, so the dishes look aft past the engines
+beam_hga_boom_m = 2.3
+beam_rcs_x_m = -168.0            # on the beams' legs, aft of the blades: six times the roll lever of the old seat on the hull
 hga_gimbal_m = 0.5
 hga_dish_diameter_m = 4.0
 hga_focal_ratio = 0.4
-optical_boom_top_r_m = 7.6
+beam_optical_boom_m = 1.6
 optical_aperture_m = 0.5
 optical_tube_m = [0.62, 1.0]
 boom_radius_m = 0.12
@@ -5358,9 +5544,8 @@ link_required_Eb_N0_dB = 5.5
 link_range_cases_AU = [6.970320784, 30.0, 100.0]
 plume_half_angle_deg = [15.0, 20.0]
 pointing_cone_deg = 60.0
-# Aft mounts: the skin ends at X -101.75 and the cage starts at the thrust ring (prototype.thrust_ring_x, nodes at structure.ring_node_radius_m),
-# so every aft part stands on the ring: the RCS pods on its nodes at the keel azimuths (load into the keel rails) carrying the aft position
-# strobes on their tops, the comms booms on the hoop at the bisectors, slanted aft to their gimbals.
+# Aft mounts: the engine frame fills the space round the thrust ring, so the RCS pods (with the aft position strobes on top) and the comms
+# booms stand on the outward faces of the three outer beams, whose legs lead their loads into the engine frame.
 rcs_aft_deg = [30.0, 150.0, 270.0]
 mount_gap_m = 0.02
 rcs_aft_jet_aft_cant_deg = 20.0
@@ -5371,7 +5556,7 @@ rcs_nozzle_length_m = 0.18
 rcs_thrust_N = 100.0
 rcs_rim_cant_deg = 20.0
 rcs_aft_cant_deg = 25.0
-rcs_axial_cant_deg = 20.0          # aft axial jet canted outward from -X (its cone clears the nozzle cluster and the hull line); +X thrust 0.94 F
+rcs_axial_cant_deg = 25.0          # aft axial jet canted outward from -X (its cone clears the Stern Shield's edge); +X thrust 0.91 F
 rcs_rim_forward_cant_deg = 50.0    # rim forward jet from the pod top at its aft end, 50 deg outboard of +X: its 15 deg cone clears the rim girder; -X thrust 0.64 F
 rcs_isp_s = [300.0, 800.0]
 flip_case_s = [1800.0, 3600.0]
@@ -6625,9 +6810,9 @@ status = "CANDIDATE"
 track = "F"
 source = "lab/variants/reconciled-wayfarer (#79, 43a2523): #51 Bow Shield closure, #57 Crown and collar legs, #66 Dust Protection System, #74 collar stiffening, #78 forced items"
 eye_mount = "TURRET"           # released "WELL": the four EYE telescopes in Bow Shield wells. TURRET: closed Bow Shield, telescopes on deployable turrets (#51 B1/B4; U1, B2)
-crown_frame = "GIRDER"         # released "STRUTS": thrust struts and flank ties. GIRDER: A-frames and flank struts to a two-ring thrust girder (#57 H1/H3, #74 C; U1)
+crown_frame = "ENGINE_FRAME"   # ENGINE_FRAME: the outer frame's collars replace the girder's struts (reconciled.outer_frame). Released "STRUTS": thrust struts and flank ties. GIRDER: A-frames and flank struts to a two-ring thrust girder (#57 H1/H3, #74 C; U1)
 collar_legs = "REROUTED"       # released "RELEASED": collar:14 ring-side legs land at x 59.51/60.36. REROUTED: on the x 55.51 nodes with collar:15-21 stiffened (#57 H2, #74; U4)
-dust_protection = true         # released false. true: Stern Shield, Shield Skirt, Engine Armour (inner edge r 5.0 m), Strike Net, stern Lance (#66 W1-W3, W5; #78 A6-A8; U2)
+dust_protection = true         # released false. true: Stern Shield, Rim Back Cover, Turret Guards, Engine Armour (inner edge r 5.0 m), Strike Net, stern Lance (#66 W1-W3, W5; #78 A6-A8; U2)
 low_tabs = "CANOPY"            # released "RELEASED": the six LOW forward tabs over the ring bay. CANOPY: the same six panels and face area over the farm, facing outward (#111 EC-H, H-TAB)
 
 [reconciled.turrets]
@@ -6644,6 +6829,48 @@ head_len_m = 4.0
 aperture_m = 2.5
 lid_thickness_m = 0.25
 rest_pose = "STOWED"           # hinge 0 deg, head axis aft (polar 180 deg), lid closed; the B3 turret table (A9) is a state rule, not geometry
+
+# EYE telescope detail (issue 92; eye_telescope.py): display construction inside the head envelope of reconciled.turrets, all PROTOTYPE.
+[reconciled.telescope]
+status = "PROTOTYPE"
+band_x_m = [-1.55, -0.55, 0.55, 1.45]
+band_width_m = 0.12
+band_height_m = 0.08
+mirror_vertex_x_m = -1.35
+mirror_focal_length_m = 1.6    # a deep f/0.64 dish: 0.24 m deep over the 2.5 m opening
+mirror_joint_m = 0.012
+secondary_x_m = 0.05
+secondary_radius_m = 0.26
+cone_radius_m = 0.20
+stray_light_ring_count = 7
+laser_window_radius_m = 0.12
+laser_window_deg = 180.0
+cooling_line_radius_m = 0.03
+cooling_line_deg = 100.0
+fin_count = 15
+fin_step_deg = 5.0
+bearing_bolt_count = 24
+lid_leaf_count = 8
+lid_joint_m = 0.03
+lid_skin_m = 0.05
+lid_boss_radius_m = 0.05
+lid_lap_m = 0.12
+lid_open_deg = 105.0
+hinge_half_width_m = 0.75
+hinge_radius_m = 0.62
+
+# Scouts (issue 92; scouts.py): probes that fly thousands of kilometres ahead and report dust by laser. Parked in the rim of the Bow Shield behind
+# hinged segments of the Rim Back Cover. Fiction beyond today, no protection counted.
+[reconciled.scouts]
+status = "PROTOTYPE"
+azimuths_deg = [7.5, 67.5, 112.5, 187.5, 247.5, 292.5]
+r_m = 39.2
+body_radius_m = 0.55
+body_length_m = 1.7
+film_radius_m = 1.35
+petal_half_width_m = 0.17
+parked_radius_m = 0.62
+gap_to_cover_m = 0.45
 
 [reconciled.stern_lance]
 status = "CANDIDATE"
@@ -6671,15 +6898,23 @@ spokes = { n = 4, tube_r_m = 0.4 }
 posts = { n = 8, tube_r_m = 0.08, foot_r_m = 4.5 }
 frame_material = "C/SiC"       # #78 A7: CFRP is not tenable at about 1,590 K
 
-[reconciled.shield_skirt]
+[reconciled.rim_cover]
 status = "CANDIDATE"
-source = "lab/variants/whole-ship-dust-protection variant.py PARAMS (#66 C37K skirt)"
-aft_of_rim_m = 16.394          # x 155.0: 16.4 m aft of the Bow Shield rim aft face, 6.9 m aft of the turret swing
-bands_m = [37.0, 41.0, 45.0]
-panel_thickness_m = 0.06
-hoops = [{ r_m = 37.0, tube_r_m = 0.08 }, { r_m = 41.0, tube_r_m = 0.08 }, { r_m = 45.0, tube_r_m = 0.08 }]
-struts = { n = 24, tube_r_m = 0.12, r_m = 44.0, phase_deg = 7.5 }
+source = "lab/studies/front-protection braking.py (issue 86): replaces the free-standing ring of 84 panels at x 155"
+aft_of_rim_m = 0.30            # closes the back of the Bow Shield's rim; 3.8 m ahead of it the skin at r 45, 7.9 m at r 37.4 because the cone is steep
+bands_m = [37.4, 41.0, 44.6]
+panel_thickness_m = 0.06       # drawn C/C bumper panel with its edge frame, the Stern Shield's sheet
+hoops = [{ r_m = 37.4, tube_r_m = 0.08 }, { r_m = 41.0, tube_r_m = 0.08 }, { r_m = 44.6, tube_r_m = 0.08 }]
+frame_offset_m = 0.14
 rib_tube_r_m = 0.08
+post_tube_r_m = 0.10           # from the two inner hoops to the aft chord of each truss spoke
+beam_openings = { azimuths_deg = [30.0, 150.0, 270.0], r_m = 38.85, radius_m = 3.0 }   # the outer beams (corner tubes at r 37.6 and 40.2, 2 m either side) pass here; closed by their end frame
+
+[reconciled.turret_guard]
+status = "CANDIDATE"
+source = "lab/studies/front-protection braking.py (issue 86)"
+plate_thickness_m = 0.015      # C/C sleeve on the parked arm, hinge and pylon; the closed lid shadows the head
+sleeve_gap_m = 0.05
 
 [reconciled.engine_armour]
 status = "CANDIDATE"
@@ -6710,6 +6945,26 @@ ring_tube_r_m = 0.36
 post_tube_r_m = 0.30
 aframe_tube_r_m = 0.80
 flank_tube_r_m = 0.60
+
+[reconciled.outer_frame]
+enabled = true
+track = "F"
+status = "PROTOTYPE (Track F, screened by finite elements at 46.1 MN with the smart sections passive; joints, fatigue and dynamics OPEN)"
+source = "lab/studies/outer-frame"
+data = "data/architecture/outer_frame.json"   # sized members, exported by lab/studies/outer-frame/export.py
+technology = ["FT-17", "FT-18"]
+mass_owner = "architecture ledger, FORTRESS row (1,061.5 t reserved for the full-thrust structure)"
+shadow_margin_m = 4.0          # outermost tube inside the Bow Shield rim (r 45 m)
+bow_end_x_m = 171.4            # the beams end on the Bow Shield base
+ring_sweep_r_m = 31.5          # keep-out of the turning rings, hub to rim
+engine_front_r_m = 4.6         # largest part of an engine cartridge forward of its cradle
+inner_side_r_m = 38.0         # beam tubes nearer to the axis than this face the blade and carry the silver film
+end_cover_x_m = 171.094       # plane of the Rim Back Cover, whose three openings these sheets close
+end_cover_centre_r_m = 38.85
+end_cover_r_m = 3.0
+sections_every_bays = 4        # one smart section is four bays, about 29 m
+shoes_x_m = [-138.0, 2.0]
+shoes_per_blade = 21
 
 [reconciled.collar]
 status = "CANDIDATE"

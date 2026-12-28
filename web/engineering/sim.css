@@ -1,5 +1,5 @@
 /* The layout every simulation page shares (tools/story_sim.py): the title line, the simulation on the first screen, the text below it. */
-.wrap.story:has(> .sim-title) { padding-top: 8px; gap: 10px; }
+.wrap.story:has(> .sim-title) { --story-gap: 10px; padding-top: 8px; }
 .sim-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; margin: 0; padding: 0; }
 .sim-title h1 { margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: 0.02em; }
 .sim-title p { margin: 0; font-size: 14px; color: var(--muted); }

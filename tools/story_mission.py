@@ -11,7 +11,10 @@ import shutil
 from pathlib import Path
 from html import escape as esc
 
+import front_model
+import science_values
 import shield_terms
+import spec
 import story_fold
 from marks import mark
 from wos import SIM_NAME
@@ -91,11 +94,15 @@ def build(e, d, out_dir, revision, built, page):
     d = shield_terms.apply(d)                      # lab sentences under the current shield names (#77)
     keep = ('study', 'status', 'contract', 'inputs_hash', 'model_base', 'sources', 'assumptions', 'drive', 'ship', 'enums', 'exposure_keys',
             'exposure_labels', 'target_events', 'scenarios', 'headline')
+    brow, lances = front_model.side_outline(spec.load()[0])
+    d = dict(d, ship=dict(d['ship'], brow=dict(d['ship']['brow'], **brow), fwd_lance=lances))
     (out_dir / 'mission.json').write_text(json.dumps({k: d[k] for k in keep}, separators=(',', ':')))
     sc = {x['id']: x for x in d['scenarios']}
     ref, rat, h, dr = sc['ref']['summary'], sc['rating']['summary'], d['headline'], d['drive']
     S, A = d['sources'], d['assumptions']
     earlier = d['earlier']
+    front_m = science_values.front()['standoff_m']
+    before = next(x['summary'] for x in science_values.record('lab/studies/mission-replay/results/dpa4.json')['scenarios'] if x['id'] == 'ref')
     wide_extra = ref['brake']['propellant_t'] / sc['narrow']['summary']['brake']['propellant_t'] - 1
     brake_start_au = ref['r_end_AU'] - ref['brake']['distance_AU']
     return_t = sc['narrow']['summary']['end_t'] - dr['dry_t']
@@ -128,7 +135,7 @@ def build(e, d, out_dir, revision, built, page):
     body = f'''<header><p class="eyebrow">Simulation · mission</p><h1>{SIM_NAME["mission"]}</h1>
 <p class="lead">Wayfarer speeds up bow first, turns end over end with its engines off, and brakes engine first. Fly one leg from rest to 0.016 c
 ({0.016 * 299792.458:,.0f} km/s) and back to rest.</p>
-<p class="meta">The replay flies today's ship: {num(dr["departure_t"])} t at departure. Its dust counts do not yet include the Stern Shield.</p></header>
+<p class="meta">The replay flies today's ship: {num(dr["departure_t"])} t at departure. Its dust counts use today's front and do not yet include the Stern Shield. <a href="../protection/">See what happens when dust comes</a>.</p></header>
 <section class="ign mr" id="mr" aria-label="Mission replay">
   <p class="presets mr-scn" role="group" aria-label="Scenario">{buttons}</p>
   <div class="stage mr-stage" id="stage">
@@ -154,13 +161,13 @@ def build(e, d, out_dir, revision, built, page):
 <p>{st("PHYSICS")} The rocket equation fixes the propellant: each 0.016 c burn at {dr["ve_m_s"] / 1e6:.2f} Mm/s needs a mass ratio of
 {2.718281828 ** (0.016 * 299792458 / dr["ve_m_s"]):.4f}. That costs {num(ref["accelerate"]["propellant_t"])} t to speed up from {num(dr["departure_t"])} t and
 {num(ref["brake"]["propellant_t"])} t to stop with the wide plume, {wide_extra:.0%} more than the narrow plume needs. {st("SOURCE")} The reference scenarios hold
-thrust at the verified {num(dr["cap_MN"], 2)} MN, so the engines run at {100 * dr["cap_power_share"]:.0f} % power and the burns take {num(ref["accelerate"]["days"], 1)} and
+thrust at an economical {num(dr["cap_MN"], 2)} MN, so the engines run at {100 * dr["cap_power_share"]:.0f} % power and the burns take {num(ref["accelerate"]["days"], 1)} and
 {num(ref["brake"]["days"], 1)} days. Acceleration rises from {ref["accelerate"]["a_start_g"]:.3f} g to {peak_g(ref):.3f} g as propellant is used, never above
-the 0.25 g sizing. The drive's own 0.25 g rating needs {num(rat["max_thrust_MN"], 1)} MN at departure. The structure is verified only to 21.77 MN, so that
-scenario runs only as a labelled comparison.</p>
+the 0.25 g sizing. The drive's own 0.25 g rating needs {num(rat["max_thrust_MN"], 1)} MN at departure. Since the three outer beams were added the structure is
+calculated for that full push too; this leg keeps the gentler burn, for which its dust and braking were calculated.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Accelerate</th><th scope="col">Coast</th><th scope="col">Brake</th>
 <th scope="col">Trip</th><th scope="col">Distance</th><th scope="col">Peak thrust</th><th scope="col">Acceleration</th><th scope="col">Propellant</th>
-<th scope="col">End mass</th><th scope="col">Within 21.77 MN</th></tr></thead><tbody>{rows}</tbody></table></div>
+<th scope="col">End mass</th><th scope="col">At or below 21.77 MN</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="meta">The flip takes {num(ref["flip_s"])} s with the engines off (a candidate timing, not verified attitude performance).
 The table shows propellant closing for one modeled leg, not that the ship survives it. The reference leg ends at {num(ref["r_end_AU"], 1)} AU, and its ship clock runs
 {num(ref["ship_clock_behind_min"], 0)} min behind the departure frame (special relativity at 0.016 c). The leg uses {energy}. Propellant left: {num(ref["propellant_left_t"])} t
@@ -169,16 +176,15 @@ above the dry mass. The same trip home needs {num(return_t)} t of that with the 
 </section>
 <section id="dust"><h2>Dust met on the way</h2>
 <p>{mark("model")} Expected numbers of grains that would breach each face, from the dust-impacts environment through the DPA-1 faces: bare 5 mm faces, the Bow Shield behind
-its 2 m stand-off, and no credit for any field or plume. The design rule is {d["target_events"]:g} per mission. The small figures give the LOW to HIGH dust bracket.</p>
+its front layer {front_m:.0f} m ahead, and no credit for any field or plume. The design rule is {d["target_events"]:g} per mission. The small figures give the LOW to HIGH dust bracket.</p>
 <div class="scroll" tabindex="0"><table class="mr-dust"><thead><tr><th scope="col">Scenario (NOMINAL dust)</th>{dust_head}</tr></thead><tbody>{dust_rows}</tbody></table></div>
 <ul><li>{mark("model")} Braking engine first, the engine fronts and the stern disc lead into the dust:
 {cnt(ref["exposure"]["engine_fronts"])} and {cnt(ref["exposure"]["stern_disc"])} on the reference leg, braking far out at {num(brake_start_au)}–{num(ref['r_end_AU'])} AU.
 Braking inbound through the Kuiper belt raises that to {cnt(sc["inbound"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["inbound"]["summary"]["exposure"]["stern_disc"])}.
 The shortest leg stops inside the belt: {cnt(sc["short"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["short"]["summary"]["exposure"]["stern_disc"])}.</li>
-<li>{st("OPEN")} The bow-first Bow Shield count ({cnt(ref["exposure"]["brow"])}) is the existing gap of the dust-impacts study: grains above about 7 µg defeat the 2 m stand-off. It stays open; this replay does not change it
-and does not show that the Bow Shield stops these grains.</li>
-<li>{mark("model")} These counts are not proven. At test speeds our rule is usually too strict.
-At cruise nobody knows: the same shield could let through from fewer than one to about 73,000 grains per leg in expected dust. <a href="../dust/#certainty">How sure is this?</a></li>
+<li>{mark("model")} The bow-first Bow Shield count ({cnt(ref["exposure"]["brow"])}) is for today's front: a front layer {front_m:.0f} m ahead on lances and a steep cone. The earlier layer, 2 m ahead,
+let through {cnt(before["exposure"]["brow"])} on its flight of this leg. In the thickest dust today's front still lets through {cnt(ref["exposure_high"]["brow"])}, and a mission of several legs adds up.</li>
+<li>{mark("model")} These counts are not proven. {science_values.shield_doubt()} <a href="../dust/#certainty">How sure is this?</a></li>
 <li>{st("CANDIDATE")} Engine out keeps the thrust: at the verified rating one diagonal pair at {100 * 2 * dr["cap_power_share"]:.0f} % power carries the whole flow, so the
 braking time and the dust count stay the same. Only the plume cover halves, and that cover is credited zero anyway.</li>
 <li>{st("CANDIDATE")} In the power loss ship-wide power is out for {A["power_loss_h"]["value"]:g} h. The first pair then recharges its seed fields, so the ship falls engine
@@ -198,7 +204,7 @@ bow before the flip and along the stern after it. The Bow Shield does not lead a
 <li><b>Candidate hardware.</b> The L4 carriage (DPA-2), the EYE turrets and the stern Lance (DPA-3) are candidates. Their timings and interlocks are the
 ones those studies set, and the replay checks every interlock on every row. The production model carries the turrets and the Lance as candidates but draws them only at rest, with the engine ends at the narrow station; only the replay and the film move them.</li>
 <li><b>Open.</b> The stroke-to-angle field solve; plume wings, glare and heating on the stern; FD-DPA-P effectiveness; Lance field strength and stored energy
-(OD-018); passive stern protection mass; Fortress-F or a re-sized structure above 21.77 MN (SR-22-1).</li></ul>
+(OD-018); passive stern protection mass; the joints and long-term ageing of the outer beams.</li></ul>
 <details><summary>Assumptions of this replay</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Why</th></tr></thead>
 <tbody>{assumptions}</tbody></table></div></details>
 <details><summary>Released values it rests on</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>

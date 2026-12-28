@@ -1,4 +1,4 @@
-# M5 functional cutaway: the ship's twelve functional subsystems, as presentation data over the saved assets.
+# M5 functional cutaway: the ship's functional subsystems, as presentation data over the saved assets.
 # An explanatory overlay colour per subsystem (never a ship material; since WEB-005 the sRGB encoding of the matching
 # src/wayfarer/functional_colors.py function, so the holograms, the Blender review colours and the website agree), the selectors that assign each shot item to it, its
 # source references and its maturity. Classification: the first subsystem (file order) whose `select` matches wins; an item no `select`
@@ -9,13 +9,13 @@ schema = 1
 
 [[subsystem]]
 id = "S01"
-name = "Forward protection, EYE and Dust Lance"
+name = "Bow Shield"
 color = [0.906, 0.786, 0.461]   # functional_colors SHIELD in sRGB (WEB-005)
-select = []   # rim RCS pods and rim strobes are claimed by S11 (a select beats every fallback)
-fallback = ["group:Assembly_FORWARD_SHIELD*", "group:Assembly_EYE*"]
+select = ["name:SN_Bow_Shield*"]   # rim RCS pods and rim strobes are claimed by S11 (a select beats every fallback)
+fallback = ["group:Assembly_FORWARD_SHIELD*"]
 sources = "14_HULL_SERVICE / 15 Q2, FD-V2 rows 15!A189:A192, Eye 45/50; forward_shield.py, eye_placement.py"
-maturity = "WORKING envelope (90 m shield, 12 m Lance); truss, Crown, EYE wells PROTOTYPE"
-label = { text = "S01 FORWARD SHIELD / EYE / DUST LANCE", select = ["kind:shield_skin"], offset = [0.0, 0.0, 52.0], size = 2.4 }
+maturity = "WORKING envelope (90 m shield); 30 degree cone, neck and truss PROTOTYPE"
+label = { text = "S01 BOW SHIELD", select = ["kind:shield_skin"], offset = [0.0, 0.0, 52.0], size = 2.4 }
 
 [[subsystem]]
 id = "S02"
@@ -104,7 +104,7 @@ id = "S10"
 name = "Reactor, magnetic manifold and four-nozzle propulsion"
 color = [0.936, 0.437, 0.886]   # functional_colors MAIN_PROPULSION in sRGB (WEB-005)
 select = ["name:Reactor_Shadow_Shield*", "name:Engineering_Envelope*"]
-fallback = ["group:Assembly_PROPULSION*", "group:Assembly_SHIELDING*"]
+fallback = ["group:Assembly_PROPULSION*"]
 sources = "Fiji lattice manifold, 28 (4 nozzles LOCKED), Q40 magnetic nozzles; drive_manifold.py"
 maturity = "P0 PHYSICS HOLD (15!A200); rigged PROTOTYPE geometry; pickup as built, axial bipod PREFERRED STUDY (15!A214); coils OD-024/025 HOLD (15!A215)"
 label = { text = "S10 REACTOR / MANIFOLD / 4 MAGNETIC NOZZLES", select = ["name:Fusion_Core*"], offset = [0.0, 0.0, -30.0], size = 2.4 }
@@ -129,3 +129,83 @@ fallback = ["group:Assembly_CREW_TRANSFER*", "group:Assembly_SERVICE*", "group:A
 sources = "HUM-001 route, SERV-002, DRONE-001 L2, BODY-001 spine tunnel; EVA exterior rails NOT released (44 RUN-011)"
 maturity = "PROTOTYPE route (built, inspected); service tunnel and lanes STUDY; aft service ROBOTIC ONLY, WORKING (15!A213, 98!A117); FLIGHT_EVA HOLD"
 label = { text = "S12 CREW TRUNK / DOCKS / SERVICE TUNNEL", select = ["kind:crew_trunk"], offset = [-40.0, 0.0, 14.0], size = 2.4 }
+
+[[subsystem]]
+id = "S13"
+name = "Front layers"
+color = [0.945, 0.845, 0.560]
+select = ["kind:disruptor_layer", "kind:front_layer_frame", "kind:sensor_skin", "kind:bumper_*", "kind:rim_guard", "kind:crown_port_cover"]
+fallback = []
+sources = "forward_shield.front_layers, lab/studies/front-protection; front_lances.py, front_facing.py"
+maturity = "CANDIDATE two layers 12 and 43 m ahead of the shield, stowed on it above 0.56 g; stack and material OPEN (OD-014)"
+label = { text = "S13 FRONT LAYERS", select = ["name:Front_Layer_2_Rings*"], offset = [0.0, 0.0, 52.0], size = 2.4 }
+
+[[subsystem]]
+id = "S14"
+name = "Dust Lances"
+color = [0.866, 0.700, 0.330]
+select = ["kind:dust_lance*", "kind:lance_canister", "kind:lance_brace", "kind:front_carrier", "kind:stern_lance", "kind:field_display"]
+fallback = []
+sources = "forward_shield.lance_set, lab/studies/front-protection; front_lances.py; reconciled.stern_lance"
+maturity = "CANDIDATE one centre and six outer telescoping lances; field strength and power OPEN (OD-018)"
+label = { text = "S14 DUST LANCES", select = ["name:Dust_Lance_01_Stage_4*"], offset = [0.0, 0.0, -30.0], size = 2.4 }
+
+[[subsystem]]
+id = "S15"
+name = "Dustbreak guns"
+color = [0.790, 0.640, 0.420]
+select = ["kind:crown_*"]
+fallback = []
+sources = "forward_defense.crown, forward_shield.gun_doors; dust_guns.py"
+maturity = "CANDIDATE twelve guns behind flush doors; beam power, range and heat are fiction inside stated limits"
+label = { text = "S15 DUSTBREAK GUNS", select = ["name:Crown_Emitter_01*"], offset = [0.0, 0.0, 30.0], size = 2.4 }
+
+[[subsystem]]
+id = "S16"
+name = "EYE telescopes"
+color = [0.349, 0.906, 0.936]   # functional_colors SENSORS_COMMS in sRGB (WEB-005)
+select = ["kind:eye_facet", "name:EYE_*"]
+fallback = ["group:Assembly_EYE*"]
+sources = "Eye 45/50; reconciled.turrets; eye_placement.py"
+maturity = "WORKING four 2.5 m telescopes; turret mounts CANDIDATE"
+label = { text = "S16 EYE TELESCOPES", select = ["kind:eye_facet"], offset = [-14.0, 0.0, 30.0], size = 2.4 }
+
+[[subsystem]]
+id = "S17"
+name = "Braking shields"
+color = [0.906, 0.786, 0.461]   # functional_colors SHIELD in sRGB (WEB-005)
+select = ["kind:protection_segment", "kind:protection_frame", "kind:engine_armour", "kind:strike_net_tile"]
+fallback = ["group:Assembly_SHIELDING*"]
+sources = "reconciled.stern_shield, rim_cover, turret_guard, engine_armour; lab/variants/whole-ship-dust-protection, lab/studies/front-protection"
+maturity = "CANDIDATE; no protection credit"
+label = { text = "S17 BRAKING SHIELDS", select = ["name:SB_WEB_5*"], offset = [0.0, 0.0, 44.0], size = 2.4 }
+
+[[subsystem]]
+id = "S18"
+name = "Scouts"
+color = [0.520, 0.780, 0.690]
+select = ["kind:scout_probe", "name:RC_Scout_Door*"]
+fallback = []
+sources = "reconciled.scouts; scouts.py; lab/studies/front-protection"
+maturity = "PROTOTYPE six probes parked in the Bow Shield rim; range and life in flight are fiction beyond today"
+label = { text = "S18 SCOUTS", select = ["name:Scout_01_Body*"], offset = [0.0, 0.0, 24.0], size = 2.4 }
+
+[[subsystem]]
+id = "S19"
+name = "Heat shield between the radiators and the crew"
+color = [0.902, 0.749, 0.420]
+select = ["kind:radiator_bulkhead*", "kind:heat_shield_rib"]
+fallback = []
+sources = "radiator_zones.py bulkhead layers, lab/studies/heat-shield-position"
+maturity = "PROTOTYPE; layer temperatures from the graded thermal blade study"
+label = { text = "S19 HEAT SHIELD", select = ["kind:heat_shield_rib"], offset = [0.0, 0.0, 44.0], size = 2.4 }
+
+[[subsystem]]
+id = "S20"
+name = "Outer beams and engine frame"
+color = [0.612, 0.671, 0.745]
+select = ["kind:outer_frame"]
+fallback = []
+sources = "outer_frame.py, data/architecture/outer_frame.json, lab/studies/outer-frame"
+maturity = "PROTOTYPE, Track F; screened by finite elements at 46.1 MN, joints and fatigue OPEN"
+label = { text = "S20 OUTER BEAMS", select = ["kind:outer_frame"], offset = [-60.0, 0.0, 46.0], size = 2.4 }

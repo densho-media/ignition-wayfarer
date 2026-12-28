@@ -53,6 +53,20 @@ def leg_grains():
 
 
 @functools.cache
+def front():
+    """Today's front (lab/studies/front-protection): the layer's distance, what it stops, and how far the count could be off in expected dust."""
+    record_of_doubt = record('lab/studies/front-protection/results/certainty.json')
+    counts = [row['grains_per_leg'] for row in record_of_doubt['rows'].values()]
+    return {**record_of_doubt['dust_page'], 'standoff_m': record_of_doubt['layer_standoff_m'], 'doubt': (min(counts), max(counts))}
+
+
+def shield_doubt():
+    low, high = front()['doubt']
+    return (f'At test speeds our rule is usually too strict. At cruise nobody knows: the same shield could let through from {low:.1g} '
+            f'to about {float(f"{high:.2g}"):,.0f} grains per leg in expected dust.')
+
+
+@functools.cache
 def cases():
     return {case['id']: case for case in record('lab/studies/wayfarer-science-coherence/results/coherence.json')['cases']}
 

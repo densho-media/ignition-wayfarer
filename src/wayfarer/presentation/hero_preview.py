@@ -176,7 +176,13 @@ def fractal_nodes(nt, op, pos, u, ram, fw=0.003):
     clamp_ = lt(df, u['fs_fastener']); fd = sub(u['fs_fastener'], df)
     pv = mix(pv, mul(tone, add(1.0, mul(line(fd, u['fs_groove']), u['fs_groove_value']-1.0))), clamp_)
     ph = mix(ph, mul(-u['fs_relief'], vgroove(fd, u['fs_groove'])), clamp_)
-    return mix(pv, cv, inside), mix(ph, ch, inside)
+    value, height = mix(pv, cv, inside), mix(ph, ch, inside)
+    cell = u['fs_pit_cell']; cy, cz = (op('FLOOR', op('DIVIDE', at, cell)) for at in (y, z))
+    middle = lambda index, seed: mul(add(add(index, .2), mul(.6, noise(cy, cz, seed))), cell)
+    size = noise(cy, cz, 22.5); pit_r = mul(u['fs_pit_r'], add(.2, mul(.8, mul(size, size))))
+    py, pz = sub(y, middle(cy, 23.5)), sub(z, middle(cz, 24.5))
+    pit = mul(lt(op('SQRT', add(mul(py, py), mul(pz, pz))), pit_r), lt(noise(cy, cz, 21.5), u['fs_pit_share']))
+    return mul(value, add(1.0, mul(pit, u['fs_pit_value']-1.0))), mn(height, mul(pit, -u['fs_relief']))
 
 
 def finish_families(X):
@@ -318,11 +324,11 @@ def frame(name, s):
     R = fs['shield_r']
     if name == 'establishing':
         # Aft and below on the sun side: the thrust axis runs as a diagonal from the nozzles in front to the Brow, with space ahead of it.
-        return Vector(((dm['exit']+fs['lance_tip'])/2+12, 0, 0)), Vector((-.62, -1.0, -.30)), box(dm['exit'], fs['lance_tip'], R), 35.0
+        return Vector(((dm['exit']+fs['lance_tip_extended'])/2+12, 0, 0)), Vector((-.62, -1.0, -.30)), box(dm['exit'], fs['lance_tip_extended'], R), 35.0
     if name == 'brow':
         # Ahead and well to the sun side: the forward face lies in its own shadow (the burn points away from the sun), so the Brow reads as
         # a dark disc against the glowing blades and hull behind it, with the sunlit rim and Lance.
-        return Vector((fs['face']-25, 0, 0)), Vector((.62, -1.0, .20)), box(fs['face']-60, fs['lance_tip'], R), 50.0
+        return Vector((fs['face']-25, 0, 0)), Vector((.62, -1.0, .20)), box(fs['face']-60, fs['lance_tip_extended'], R), 50.0
     if name == 'drive':
         # Behind and below: the four nozzles and their exhaust run, the blade roots and the aft hull.
         return Vector((dm['exit']+8, 0, 0)), Vector((-1.0, -.42, -.30)), box(dm['exit']-6, dm['exit']+28, 14.0), 40.0
@@ -333,8 +339,8 @@ def frame(name, s):
         target = Vector((b['aft_x_m']+.42*b['blade_length_m'], 0, 0))+out*(b['root_radius_m']+.45*b['ribbon_width_m'])
         return target, eye, None, 24.0
     if name == 'silhouette_side':
-        return Vector(((dm['exit']+fs['lance_tip'])/2, 0, 0)), Vector((0, -1.0, 0)), box(dm['exit']-6, fs['lance_tip'], R), None
-    return Vector(((dm['exit']+fs['lance_tip'])/2, 0, 0)), Vector((1.0, -1.4, .9)), box(dm['exit']-6, fs['lance_tip'], R), 50.0
+        return Vector(((dm['exit']+fs['lance_tip_extended'])/2, 0, 0)), Vector((0, -1.0, 0)), box(dm['exit']-6, fs['lance_tip_extended'], R), None
+    return Vector(((dm['exit']+fs['lance_tip_extended'])/2, 0, 0)), Vector((1.0, -1.4, .9)), box(dm['exit']-6, fs['lance_tip_extended'], R), 50.0
 
 
 def place(camera, focus, direction, corners, lens, aspect):

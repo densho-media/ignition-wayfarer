@@ -1,0 +1,16 @@
+{
+ "cooling_without_beams_GW": 15.64066010380374,
+ "cooling_with_closed_boxes_GW": 15.357487170042798,
+ "loss_closed_box": 0.01810492216323234,
+ "loss_lattice": 0.005431476648969702,
+ "hot_view": {
+  "INNER": 0.5002,
+  "SIDES": 0.0463,
+  "OUTER": 0.0
+ },
+ "beam_K": {
+  "bare_K": 1155.4911255431882,
+  "shiny_inside_K": 772.7234876933009
+ },
+ "inner_chord_bare_K": 1272.9194662689697
+}

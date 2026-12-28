@@ -20,6 +20,10 @@ uniform float fs_inset_value;
 uniform float fs_jitter;
 uniform float fs_repair_share;
 uniform float fs_repair_value;
+uniform float fs_pit_cell;      // dust pits: one place for a pit per square of this side, m
+uniform float fs_pit_share;     // share of the places that hold one
+uniform float fs_pit_r;         // radius of the largest pit, m
+uniform float fs_pit_value;     // value inside a pit
 uniform float fs_well_q;        // EYE well keep-outs: centres at (+-q, +-qz), radius (or, with fs_well_hex 1, the flat-top hexagon's apothem)
 uniform float fs_well_qz;       // EYE well centre |z| (the wells sit on facing cells, so |y| and |z| may differ)
 uniform float fs_well_r;
@@ -75,9 +79,20 @@ float fs_closeout(vec2 p) {
 	return min(min(dw, dl), min(dc, fs_rim_r - r));
 }
 
-// p: the point in the plane across the ship axis (Blender Y, Z), m; fw: metres per pixel there. value multiplies the shell colour; height
-// is the relief in metres (0 the plate face, negative into it).
-void fs_pattern(vec2 p, float fw, out float value, out float height) {
+// Share of the pixel at p that lies in a dust pit; many small pits, few large ones.
+float fs_pit(vec2 p, float fw) {
+	vec2 cell = floor(p / fs_pit_cell);
+	if (fs_hash3(vec3(cell, 21.0)) >= fs_pit_share) {
+		return 0.0;
+	}
+	float size = fs_hash3(vec3(cell, 22.0));
+	float r = fs_pit_r * (0.2 + 0.8 * size * size);
+	vec2 middle = (cell + vec2(0.2) + 0.6 * vec2(fs_hash3(vec3(cell, 23.0)), fs_hash3(vec3(cell, 24.0)))) * fs_pit_cell;
+	float drawn = max(r, 0.5 * fw);
+	return clamp(0.5 + (drawn - length(p - middle)) / fw, 0.0, 1.0) * (r * r) / (drawn * drawn);
+}
+
+void fs_plates(vec2 p, float fw, out float value, out float height) {
 	float e = fs_closeout(p);
 	if (e < 0.0) {
 		value = 1.0 + fs_line(-e, fs_gap, fw) * (fs_gap_value - 1.0);
@@ -154,6 +169,15 @@ void fs_pattern(vec2 p, float fw, out float value, out float height) {
 	float cg = fs_line(bc * h0, fs_gap, fw);
 	value = v + cg * (fs_gap_value - v);
 	height = min(h, -2.0 * fs_relief * fs_vgroove(bc * h0, fs_gap, fw));
+}
+
+// p: the point in the plane across the ship axis (Blender Y, Z), m; fw: metres per pixel there. value multiplies the shell colour; height
+// is the relief in metres (0 the plate face, negative into it).
+void fs_pattern(vec2 p, float fw, out float value, out float height) {
+	fs_plates(p, fw, value, height);
+	float pit = fs_pit(p, fw);
+	value *= 1.0 + pit * (fs_pit_value - 1.0);
+	height = min(height, -fs_relief * pit);
 }
 
 // Surface-gradient bump (Mikkelsen 2010): the normal of a surface at pos with normal n displaced by a height whose screen derivatives are

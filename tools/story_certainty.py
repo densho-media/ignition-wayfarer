@@ -17,8 +17,10 @@ def section(idea, experiment, rows, sources=''):
             f'<th scope="col">Value</th><th scope="col">Could be</th><th scope="col">Rests on</th></tr></thead><tbody>{body}</tbody></table></div>{sources}</details></section>')
 
 
-def dust_rows(stopped_range_kg, stopped_kg):
+def dust_rows():
     ship, leg, test, wall = values.ship(), values.leg_grains(), values.shield_test(), values.cases()['DMG-4']
+    front = values.front()
+    stopped_range_kg, stopped_kg = front['largest_stopped_cruise_range_kg'], min(front['largest_stopped_kg'].values())
     grain_kg = 1e-9
     return [
         ('Speed', f'{ship["target_c"]:g} c, {ship["target_m_s"] / 1e3:,.0f} km/s', f'{values.drive_study_target_c():.4f} c in our four-engine drive study', 'target',
@@ -26,8 +28,8 @@ def dust_rows(stopped_range_kg, stopped_kg):
         ('Energy of a 1 µg grain', f'{values.energy(values.energy_J(grain_kg, ship["target_m_s"]))}, or {values.tnt(values.energy_J(grain_kg, ship["target_m_s"]))} of TNT',
          '1 % more head on, 1 % less from behind', 'phys', 'Mass and speed alone'),
         ('Smallest grain through a bare 5 mm wall', f'{wall["ship"]:.0f} µm wide', '37 to 80 µm', 'model', 'A crater rule carried 40 times beyond the fastest laboratory dust'),
-        ('Heaviest grain the Bow Shield stops', values.mass(stopped_kg), ' to '.join(values.mass(kg) for kg in stopped_range_kg), 'model',
-         'The same stopped energy at every speed; shields are tested to about 10 km/s'),
+        ('Heaviest grain the front stops', values.mass(stopped_kg), ' to '.join(values.mass(kg) for kg in stopped_range_kg), 'model',
+         f'The front layer {front["standoff_m"]:.0f} m ahead; the same stopped energy at every speed; shields are tested to about 10 km/s'),
         ('Our shield rule against a tested shield', f'{test["rule_g"]:.2g} g', f'NASA\'s fit to its tests: {test["nasa_g"]:.2g} g', 'model',
          f'At 7 km/s our rule stops {test["stricter"]:.0f} times less mass than the tested double wall. It called 15 of 22 walls that held failed, and one of 11 that failed safe'),
         ('Grains past the Bow Shield, one leg of today\'s ship', values.count(leg['expected']), f'{values.count(leg["low"])} to {values.count(leg["high"])}', 'model',

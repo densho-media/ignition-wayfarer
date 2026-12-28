@@ -301,12 +301,10 @@ production check reports it. None is silently accepted, and none changes canon o
 - [ ] **WSI-1.1 interfaces (2026-12-03, `wsi/interfaces.py`).** The 32 designed rotor gaps all hold their allowance stacks (station load
       59.7 kN, magnetic bearings >= 6.2 MN/m per station; drum gap needs 26.5 of 30 mm). Touchdown clearance is fully allocated (margin 0):
       bearing stiffness and the 2 mm control margin are requirements, not results. ECLSS ducts 5.8 m/s, 707 Pa (PROTOTYPE sizes).
-- [ ] **Structure above the verified thrust (issue #22, `lab/studies/hardening-reconcile/REPORT.md`).** Production now draws the PSA
-      hardened record's sections (SH-03 collar:18-20 fix and the re-sized groups, `[[resize]]` in `structure_hardening.toml`); verified
-      as drawn at 21.77 MN: lambda 2.97, f1 0.106 / 0.158 Hz, utilisation 0.97, bypass 1.75 / 1.50 / 1.54. Open, by successor: SR-22-1 the
-      structure carries ~22.5 MN (23.5-24.1 MN with the Fiji district), so the FDA 46.1 MN / 1.5 g ratings need Fortress-F (XR-1) or a
-      re-sized structure, enforced by the R8-1 trip; SR-22-2 the 1,100 t district lowers f1 to 0.091-0.095 Hz (target 0.105; screening
-      placement): re-close on a WSI-placed FDA snapshot or move the R5 notch; SR-22-3 pickups govern at 0.90-0.93 with the district.
+- [ ] **Structure at full engine power (OF-1, `lab/studies/outer-frame`).** Three outer beams, the engine frame and heavier walls hold the drive's
+      full 46.1 MN: 0.25 g at departure and 0.56 g at the end of the last burn. (1.5 g is a separate short surge rating of 277 MN; the frame
+      is not sized for it.) Open: SR-22-1 joints, fatigue, creep and dust hits of the outer beams, and dynamic loads beyond the 1.12 ramp
+      factor; SR-22-2 the first mode with the Fiji district on a WSI-placed snapshot; SR-22-3 pickups with the district.
 - [ ] **R9 requirements (owner decisions 2026-12-04, `lab/studies/wsi-architecture/R9_ASSESSMENT.md`, release record section 5).** OD1: S-HUB cut (DC-5)
       accepted residual risk with the R9-D sleeve and separation items 2-5. OD2: R9-A crush stops adopted (144, 2.5 t; gap 0.30 m vs worst
       travel 240 mm, no restraint in ordinary operation); crush-stroke absorption >= the 502 kN case at every station stays a PSA sizing
@@ -344,7 +342,7 @@ production check reports it. None is silently accepted, and none changes canon o
       collar fittings). CL-09 closed by the SH-09 and SH-10 K-braces (az 66 and 4, r 5.30, first-order; PSA re-verifies).
 
 - [ ] **EC-1 reconciled candidate in production (#105).** `[reconciled]` builds the #79 candidate (closed Bow Shield and turrets,
-      Crown girder, rerouted collar legs, Stern Shield, Shield Skirt, Engine Armour, Strike Net, stern Lance) as CANDIDATE with zero
+      Crown girder, rerouted collar legs, Stern Shield, Rim Back Cover, Engine Armour, Strike Net, stern Lance) as CANDIDATE with zero
       protection credit and no booked mass. **Open (owner):** U1-U9, T4, T6, K9, E1-E7; EC-H (#111) moved the LOW tabs over the farm
       as an outward canopy (no ledger change; the LOW capacity gain, the tab feed lines and the clevis joints are not booked or drawn); PMDS bindings for the new display materials; the Vertex evidence stays on the released strut frame
       until re-run; EC-2 (#106) synced the public pages and pictures; EC-3 (#107) filmed the production ship on the pinned DPA-4
@@ -449,6 +447,9 @@ exists yet (the owner's first desktop run, 2026-12-19, is in `lab/studies/device
   reference phone, Android tab memory, a real 4G cold load, the walk handoff) and whether #146's batching (578 draw calls, +31 MB GPU
   buffers, about 0.4 s SW of merging at load) pays on a phone (#145). The wire headroom is 0.45 % of 5 MB: win margin before any growth,
   never raise the budget silently. Evidence: `references/evidence/gfx_explore_first_look.json`, `gfx_explore_draw_calls_146.json`.
+- [ ] **GFX-11 — The ship's real materials (issue 87, 2026-12-27).** Families, light, surface pattern and wear cover the whole outside
+  (docs/MATERIALS.md "The ship's outside"). Left: new model pictures with the new baseline, and a check on a real phone and a Mac with weak
+  graphics (HW PENDING).
 - [ ] **Fusion Ignition page (P08) follow-ups.** Render on demand while paused (it draws every frame today) and the Dust page's
   pixel-ratio policy; SW numbers in `references/evidence/gfx_fusion_ignition.json`, HW PENDING.
 
