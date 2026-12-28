@@ -70,7 +70,8 @@ SIM_NAME = {sim['href'].split('/')[1]: sim['title'] for sim in SIMS}
 ENGINEERING_AREAS = [
     {'id': 'engineering', 'label': 'Engineering', 'icon': 'engineering', 'key': 'n', 'alias': 'r', 'href': 'engineering/',
      'station': 'Engineering Workstation', 'paths': ['engineering/'],
-     'sub': [{'label': 'Open problems', 'icon': 'alert', 'href': 'engineering/problems/', 'paths': ['engineering/problems/']},
+     'sub': [{'label': 'How the parts work', 'href': 'engineering/parts/', 'paths': ['engineering/parts/']},
+             {'label': 'Open problems', 'icon': 'alert', 'href': 'engineering/problems/', 'paths': ['engineering/problems/']},
              {'label': 'Weakest links', 'href': 'engineering/weakest-links/', 'paths': ['engineering/weakest-links/']},
              {'label': 'Baseline', 'href': 'engineering/baseline/', 'paths': ['engineering/baseline/']},
              {'label': 'Ship evolution', 'href': 'engineering/evolution/', 'paths': ['engineering/evolution/']},

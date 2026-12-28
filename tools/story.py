@@ -19,6 +19,7 @@ Writes <site>/engineering/:
   dust/                       the dust-impacts training simulation: one grain on the Bow Shield stack at any speed, the Vertex research trip
                               through the T02 dust and the visitor's stand-offs, from the dust-impacts study's `site.py --json`, drawn
                               by web/engineering/dust.js (procedural, no model file)
+  parts/                      how the parts work that no experiment explains (tools/story_parts.py), with the side sheet's drawings
   protection/                 the Dust Protection System (tools/story_protection.py, DUST-6 #67): the hazard, the layered passive protection
                               through every flight state and what still gets through, from the whole-ship-dust-protection variant's
                               `site.py --json`, drawn by web/engineering/protection.js (2-D canvas, no model file)
@@ -56,6 +57,7 @@ import story_certainty
 import story_engine
 import story_fold
 import story_how
+import story_parts
 import story_records
 import story_related
 import story_sim
@@ -2882,7 +2884,7 @@ def main_page(site, spec, engine, entries, dropped, problem, revision, built, pl
   <p class="lead">Choose a part of the ship.</p>
 </header>
 {story_how.parts(engine, ring, mission, walk)}
-<p class="scene-act how-go"><a class="button" href="../simulations/">Five questions to try</a></p>
+<p class="scene-act how-go"><a class="button" href="../simulations/">Five questions to try</a><a class="quiet" href="parts/">Six more parts explained</a></p>
 
 <div class="deeper">
 {story_fold.fold("The ship today", f"""
@@ -2999,7 +3001,7 @@ def problems_page(entry, data, spec, out_dir, revision, built):
                                              body, 2, revision, built))
 
 
-PLAIN_PAGES = ('.', 'problems', 'fusion-ignition', 'fusion', 'fiji-drive', 'ignition', 'dust', 'protection', 'mission', 'burn', 'human-g', 'flight',
+PLAIN_PAGES = ('.', 'parts', 'problems', 'fusion-ignition', 'fusion', 'fiji-drive', 'ignition', 'dust', 'protection', 'mission', 'burn', 'human-g', 'flight',
                'fortress', 'first-ignition', 'build', 'compare', 'breakthrough-lab')
 
 
@@ -3092,6 +3094,8 @@ def build(root, site, revision=None, built=None, play=True):
         pages += vertex
     problems_page(problem['entry'], problem['data'], spec, out / 'problems', revision, built)
     pages.append('engineering/problems/index.html')
+    story_parts.build(spec, out / 'parts', revision, built, page)
+    pages.append('engineering/parts/index.html')
     main_page(Path(site), spec, engine, entries, dropped, problem, revision, built, play, lab2, seq, vertex)
     story_related.connect(out)
     for slug in PLAIN_PAGES:

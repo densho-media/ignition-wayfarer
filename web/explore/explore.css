@@ -53,7 +53,7 @@
 .explore-sheet {
   position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; background: var(--surface-1);
   border-top: 1px solid var(--line-strong); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
-  transition: height var(--dur, 160ms) ease-out; height: min(372px, 58%);
+  transition: height var(--dur, 160ms) ease-out; height: min(520px, 76%);
 }
 .explore-sheet[data-size="peek"] { height: 132px; }
 .explore-sheet[data-size="full"] { height: calc(100% - 48px); }
@@ -75,19 +75,20 @@
 .explore-sheet h2:focus, .explore-sheet h2:focus-visible { outline: none; }
 .explore-eyebrow { margin: 4px 0 0; font-size: var(--fs-s); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .explore-eyebrow::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--part, var(--accent)); }
-.explore-line { margin: 0 0 12px; font-size: 16px; line-height: 24px; color: var(--ink); max-width: 60ch; }
+.explore-line { margin: 0 0 10px; font-size: 15px; line-height: 22px; color: var(--ink); max-width: 60ch; }
 .explore-facts { margin: 0 0 12px; }
-.explore-facts > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.explore-facts > div { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 2px 10px; padding: 7px 0; border-top: 1px solid var(--line); }
 .explore-facts dt { font-size: var(--fs-m); color: var(--ink); }
 .explore-facts dd { margin: 0; }
 .explore-facts .num { font: 500 var(--fs-m) var(--mono); color: var(--ink-strong); text-align: right; }
 .explore-facts .explore-open { color: var(--warn); }
-.explore-mark { grid-column: 1 / -1; justify-self: start; font-size: var(--fs-s); padding: 1px 8px; border: 1px solid; border-radius: 999px; }
+.explore-mark { font-size: var(--fs-xs); padding: 1px 8px; border: 1px solid; border-radius: 999px; }
 .explore-mark::before { margin-right: 6px; }
 .explore-mark.ev-phys::before { content: '●'; } .explore-mark.ev-model::before { content: '◐'; } .explore-mark.ev-target::before { content: '◇'; }
 .explore-mark.ev-open::before { content: '○'; } .explore-mark.ev-fic::before { content: '✦'; }
-.explore-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
-.explore-actions .button { min-height: var(--tap); display: inline-flex; align-items: center; padding: 0 18px; }
+.explore-actions { position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom)); margin: 0 -16px; padding: 8px 16px; background: linear-gradient(transparent, var(--surface-1) 8px); }
+.explore-actions .button { min-height: var(--tap); display: flex; align-items: center; justify-content: center; padding: 0 18px; }
+.explore-more-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .explore-sources { margin: 0 0 8px; font-size: var(--fs-s); color: var(--muted); }
 .explore-sources summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; color: var(--link); }
 .explore-sources p { margin: 0 0 6px; }
@@ -111,8 +112,16 @@
     top: 0; left: auto; width: var(--sheet-dock); height: auto; border-top: 0; border-left: 1px solid var(--line-strong); border-radius: 0;
     box-shadow: -8px 0 24px rgba(0, 0, 0, 0.45); transition: none;
   }
-  .explore-grip { visibility: hidden; min-height: 12px; }
+  .explore-grip { display: none; }
+  .explore-sheet-body { padding-top: 12px; }
   .explore-stage.sheet-open .explore-tools { right: calc(var(--sheet-dock) + var(--edge)); }
+}
+@media (max-height: 760px) and (max-width: 699px), (max-height: 499px) {
+  #part-view .explore-eyebrow { display: none; }
+  .explore-sheet .explore-grip { min-height: 24px; height: 24px; }
+  .explore-sheet h2 { margin-bottom: 4px; font-size: 20px; line-height: 24px; }
+  .explore-line { margin-bottom: 8px; font-size: 14px; line-height: 19px; }
+  .explore-close { top: 4px; }
 }
 @media (max-height: 499px) {
   .explore-stage { --edge: 8px; }

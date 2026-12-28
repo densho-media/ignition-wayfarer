@@ -25,7 +25,7 @@ ENCODER_FILES = ('package.json', 'package-lock.json')
 ENCODER_SCRIPTS = ('encode.mjs', 'ship3d.mjs')
 MESHOPT_DECODER = 'package/examples/jsm/libs/meshopt_decoder.module.js'
 WIRE_BUDGET_BYTES = 5_000_000
-VIEW_PAGE_FILES = ('explore/index.html', 'explore/explore.css', 'explore/explore.js', 'explore/batch.js', 'explore/vendor/meshopt_decoder.module.js',
+VIEW_PAGE_FILES = ('explore/index.html', 'explore/explore.css', 'explore/explore.js', 'explore/batch.js', 'part-drawing.js', 'part-drawing.css', 'explore/vendor/meshopt_decoder.module.js',
                    'explore/build.json', 'site.css', 'wos.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/skin.js')
 THREE_MODULES = ('three.module.min.js', 'addons/loaders/GLTFLoader.js', 'addons/controls/OrbitControls.js',
                  'addons/environments/RoomEnvironment.js', 'addons/utils/BufferGeometryUtils.js')

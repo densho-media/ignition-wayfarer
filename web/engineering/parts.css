@@ -1,0 +1,10 @@
+/* How the parts work (tools/story_parts.py): one section per part, the drawing beside its words where there is room. */
+.story .how-part { display: grid; gap: 14px 32px; scroll-margin-top: calc(var(--bar-h) + 16px); }
+.how-part h2 { margin: 0; }
+.how-part .pd { max-width: 640px; }
+@media (min-width: 900px) {
+  .story .how-part { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .how-part h2 { grid-column: 1 / -1; }
+  .how-part .pd { grid-column: 1; }
+  .how-part .how-part-words { grid-column: 2; grid-row: 2 / span 2; }
+}

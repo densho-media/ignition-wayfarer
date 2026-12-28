@@ -1,10 +1,11 @@
 """Explore · First look parts (#161): what a visitor can tap on the ship, and what the sheet then says.
 
 A part is one of the M5 functional subsystems (shots/m5_subsystems.toml), so the nodes it covers are exactly the ones the full
-viewer's Subsystems style colours. `catalogue()` gives each part a plain name, one sentence, at most two values read from
-data/wayfarer_3d.toml with their canon status and source reference, an evidence mark derived from that status, and the ways on into
-Explore and Science. `node_runs()` maps the first-look GLB's node indices to parts. Values are never typed here: a value comes
-from its owner in the parameters, and an unknown stays OPEN.
+viewer's Subsystems style colours. `catalogue()` gives each part a plain name, two short sentences (what it is, what it does), its small
+drawing (part_drawings.py), at most two values read from data/wayfarer_3d.toml with their canon status and source reference, an
+evidence mark derived from that status, and the ways on: the first leads to the deeper explanation of the same part and is the
+sheet's main button. `node_runs()` maps the first-look GLB's node indices to parts. Values are never typed here: a value comes from
+its owner in the parameters, and an unknown stays OPEN.
 """
 import sys
 from pathlib import Path
@@ -13,93 +14,94 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import marks  # noqa: E402
+import part_drawings  # noqa: E402
 
 EVIDENCE = {key: word for key, (_, word, *_) in marks.MARKS.items()}
 STATUS_EVIDENCE = {'DERIVED': 'model', 'CALCULATED': 'model', 'OPEN': 'open', 'HOLD': 'open'}
 
 PARTS = [
     {'id': 'S01', 'eyebrow': 'Shielding', 'name': 'Bow Shield',
-     'line': 'The last wall at the front. Its steep cone stops what the layers ahead of it leave of a dust grain.',
+     'line': 'The last wall at the front of the ship. Its steep cone stops what the layers ahead leave of a dust grain.',
      'facts': [('Shield diameter', 'forward_shield.diameter', '{:.0f}'), ('Slope of the cone', 'forward_shield.steep_cone.slope_deg', '{:.0f}', '°')],
      'actions': [('Run the dust test', 'engineering/dust/')]},
     {'id': 'S02', 'eyebrow': 'Structure', 'name': 'Spine and thrust structure',
-     'line': 'The main beam runs through the whole ship. It shares the push of the engines with the three outer beams.',
+     'line': 'The main beam of the ship, from the engines to the Bow Shield. It carries the push, together with the three outer beams.',
      'facts': [('Body length', 'ship.length', '{:.1f}'), ('Body diameter', 'ship.body_diameter', '{:.0f}')],
-     'actions': [('See it assembled', 'engineering/build/')]},
+     'actions': [('How the push gets through', 'engineering/parts/#push'), ('See it assembled', 'engineering/build/')]},
     {'id': 'S03', 'eyebrow': 'Habitat', 'name': 'Habitat rings',
-     'line': 'Two rings turn in opposite directions, so the crew stand on the floor while the ship itself does not spin.',
+     'line': 'Two turning rings where the crew live. The turning presses their feet to the floor, and the ship itself does not spin.',
      'facts': [('Ring rate', 'habitat.rpm', '{:.1f}', 'rpm'), ('Gravity at the floor', 'spin_gravity', '{:.2f}')],
-     'actions': [('Walk inside', 'interior/'), ('Ring rate and gravity', 'status/#ship-state')]},
+     'actions': [('How the rings work', 'engineering/#part-rings'), ('Walk inside', 'interior/'), ('Ring rate and gravity', 'status/#ship-state')]},
     {'id': 'S04', 'eyebrow': 'Habitat', 'name': 'Crew spaces and storm refuge',
-     'line': 'The pressurized rooms in the rings, and the shielded refuge the whole crew retreats to in a radiation storm.',
+     'line': 'The rooms in the rings and one shielded room in the middle of the ship. In a radiation storm the whole crew moves into the middle.',
      'facts': [('Crew', 'crew.rated_occupancy', '{:d}', 'people'), ('Cabin pressure', 'habitat.atmosphere.cabin_pressure_kpa', '{:.0f}', 'kPa')],
-     'actions': [('Walk inside', 'interior/')]},
+     'actions': [('How the refuge works', 'engineering/parts/#refuge'), ('Walk inside', 'interior/')]},
     {'id': 'S05', 'eyebrow': 'Fuel', 'name': 'Fusion fuel cryostats',
-     'line': 'Deuterium and helium-3 kept a few degrees above absolute zero until the drive burns them.',
+     'line': 'Tanks for the fuel that burns, helium-3 and deuterium. They keep it close to absolute zero until the engines need it.',
      'facts': [('Fuel for the whole mission', 'physics.fusion_fuel', None)],
      'actions': [('Where the fusion energy goes', 'engineering/fusion/')]},
     {'id': 'S06', 'eyebrow': 'Propellant', 'name': 'Hydrogen tanks',
-     'line': 'The long tank farm holds the hydrogen the drive heats and throws out of the nozzles as reaction mass.',
+     'line': 'Long tanks full of liquid hydrogen. The engines heat it and throw it out behind the ship, and that pushes the ship forward.',
      'facts': [('Reaction mass for the whole mission', 'physics.reaction_mass', None)],
-     'actions': [('Fly the 0.016 c leg', 'engineering/mission/')]},
+     'actions': [('How the tanks set the trip', 'engineering/#part-tanks'), ('Fly the 0.016 c leg', 'engineering/mission/')]},
     {'id': 'S07', 'eyebrow': 'Fuel', 'name': 'Refrigeration and transfer',
-     'line': 'Coolers, pumps, vents and insulation that keep the cold fuel cold and move it to the drive.',
+     'line': 'Coolers, pumps and insulation round the tanks. They keep the fuel cold and move it to the engines.',
      'facts': [],
-     'actions': [('Open problems', 'engineering/#problems')]},
+     'actions': [('How the fuel stays cold', 'engineering/parts/#cold'), ('Open problems', 'engineering/problems/')]},
     {'id': 'S08', 'eyebrow': 'Power', 'name': 'Power and auxiliary equipment',
-     'line': 'Batteries and distribution that keep the ship alive with the drive off and restart it from cold.',
+     'line': 'Batteries and cables for the time when the engines are off. They keep the crew alive and start the engines again.',
      'facts': [('Electrical load', 'power.rating', None), ('Main battery', 'power.storage.main_battery.usable_energy_Wh', '{:.1f}')],
      'actions': [('Light the drive', 'engineering/first-ignition/')]},
     {'id': 'S09', 'eyebrow': 'Heat', 'name': 'Radiators',
-     'line': 'In vacuum heat can only leave as light, so the radiator blades glow away what the drive and the crew produce.',
+     'line': 'Large blades that glow. In space heat can only leave as light, so they shine away what the engines and the crew produce.',
      'facts': [('Effective radiating area', 'radiators.effective_area', '{:,.0f}')],
-     'actions': [('Fusion drive, end to end', 'engineering/fusion-ignition/')]},
+     'actions': [('How the radiators work', 'engineering/#part-radiators'), ('Fusion drive, end to end', 'engineering/fusion-ignition/')]},
     {'id': 'S10', 'eyebrow': 'Drive', 'name': 'Fusion drive',
-     'line': 'One fusion core feeds a magnetic manifold and four magnetic nozzles that push the ship.',
+     'line': 'Four engines at the stern. In each one fuel fuses, and magnets send the hot gas out behind the ship.',
      'facts': [('Nozzles', 'propulsion.nozzle_count', '{:d}'), ('Cruise speed', 'mission.target_speed', '{:.3f}')],
      'actions': [('Open the Fiji Drive', 'engineering/fiji-drive/')]},
     {'id': 'S11', 'eyebrow': 'Navigation', 'name': 'Communications and attitude',
-     'line': 'Antennas, thrusters and momentum wheels that keep the ship pointed and in touch with home.',
+     'line': 'Wheels, thrusters and antennas. They turn the ship and keep it in touch with home.',
      'facts': [],
-     'actions': [('Go outside', 'exterior/')]},
+     'actions': [('How the ship turns', 'engineering/parts/#turning'), ('Go outside', 'exterior/')]},
     {'id': 'S12', 'eyebrow': 'Access', 'name': 'Corridors and service routes',
-     'line': 'The routes people and drones use to reach every system for inspection and repair.',
+     'line': 'Tunnels, airlocks and outside rails. People and drones use them to reach what needs a check or a repair.',
      'facts': [],
-     'actions': [('Go outside', 'exterior/')]},
+     'actions': [('Follow a repair', 'engineering/parts/#repair'), ('Go outside', 'exterior/')]},
     {'id': 'S13', 'eyebrow': 'Shielding', 'name': 'Front layers',
-     'line': 'Two thin sheets far ahead of the shield. A dust grain bursts on them and spreads out before it lands. Fine sensor lines show where it hit.',
+     'line': 'Two thin sheets far ahead of the shield. A dust grain bursts on them and spreads out before it lands.',
      'facts': [('Far layer ahead of the shield', 'forward_shield.front_layers.extended_standoff_m.1', '{:.0f}'),
                ('Near layer ahead of the shield', 'forward_shield.front_layers.extended_standoff_m.0', '{:.0f}')],
      'actions': [('See a grain arrive', 'engineering/protection/')]},
     {'id': 'S14', 'eyebrow': 'Shielding', 'name': 'Dust Lances',
-     'line': 'Seven telescoping poles that hold the front layers. Their magnetic field guides charged fragments aside; whole grains it cannot move.',
+     'line': 'Seven poles that hold the front layers. Their magnetic field guides charged fragments aside, but it cannot move whole grains.',
      'facts': [('Outer lances round the centre one', 'forward_shield.lance_set.outer_count', '{:d}', 'lances')],
      'actions': [('Look at it closely', 'engineering/protection/#part-lance'), ('How sure is this?', 'engineering/protection/#sure')]},
     {'id': 'S15', 'eyebrow': 'Shielding', 'name': 'Dustbreak guns',
-     'line': 'Light guns behind flush doors in the shield. They come out only to turn a grain seen in time to vapour.',
+     'line': 'Light guns behind doors in the shield. They come out only to turn a grain seen in time to vapour.',
      'facts': [('Guns round the rim', 'forward_shield.prototype.crown_bay_count', '{:d}', 'guns'),
                ('Light head', 'forward_shield.steep_cone.prototype.crown_emitter_diameter_m', '{:.0f}', 'm wide')],
      'actions': [('Look at it closely', 'engineering/protection/#part-gun'), ('How sure is this?', 'engineering/protection/#sure')]},
     {'id': 'S16', 'eyebrow': 'Sensing', 'name': 'EYE telescopes',
-     'line': 'Four telescopes on arms behind the rim that look far ahead for dust, rocks and ice.',
+     'line': 'Four telescopes on arms behind the rim. They look far ahead for dust, rocks and ice.',
      'facts': [('Mirror width', 'eye.aperture', '{:.1f}')],
      'actions': [('Look at it closely', 'engineering/protection/#part-eye'), ('How sure is this?', 'engineering/protection/#sure')]},
     {'id': 'S17', 'eyebrow': 'Shielding', 'name': 'Braking shields',
-     'line': 'To brake, the ship flies tail first. The Stern Shield, the engine armour and the cover on the back of the bow rim then meet the dust.',
+     'line': 'Shields for the stern and the back of the bow rim. To brake, the ship flies tail first, and they meet the dust.',
      'facts': [('Stern Shield radius', 'reconciled.stern_shield.bands_m.6', '{:.1f}', 'm')],
      'actions': [('See a grain arrive', 'engineering/protection/')]},
     {'id': 'S18', 'eyebrow': 'Sensing', 'name': 'Scouts',
-     'line': 'Six small probes parked in the rim. They fly far ahead of the ship, measure the dust there and report by laser.',
+     'line': 'Six small probes parked in the rim. They fly far ahead, measure the dust there and report by laser.',
      'facts': [],
      'actions': [('Look at it closely', 'engineering/protection/#part-scout'), ('How sure is this?', 'engineering/protection/#sure')]},
     {'id': 'S19', 'eyebrow': 'Heat', 'name': 'Heat shield',
-     'line': 'Three thin foils of silver and gold keep the glow of the radiators away from the crew, the tanks and the cooler radiators.',
+     'line': 'Three thin, shiny foils beside the hot radiators. They keep the glow away from the crew and the tanks.',
      'facts': [('Shield radius', 'radiators.outer_radius', '{:.0f}')],
-     'actions': [('See it assembled', 'engineering/build/')]},
+     'actions': [('How the heat shield works', 'engineering/parts/#heat-shield'), ('See it assembled', 'engineering/build/')]},
     {'id': 'S20', 'eyebrow': 'Structure', 'name': 'Outer beams',
-     'line': 'Three beams carry the push of the engines along the outer edge of the radiators, past the crew rings and the tanks, to the Bow Shield.',
+     'line': 'Three beams along the outer edge of the radiators. They carry part of the push past the rings and tanks to the Bow Shield.',
      'facts': [],
-     'actions': [('See them assembled', 'engineering/build/')]},
+     'actions': [('How the push gets through', 'engineering/parts/#push'), ('See them assembled', 'engineering/build/')]},
 ]
 UNIT_TEXT = {'m2': 'm²', 'persons': 'people'}
 
@@ -175,6 +177,7 @@ def catalogue(spec=None):
     for p in PARTS:
         sub = subsystems[p['id']]
         parts.append({'id': p['id'], 'eyebrow': p['eyebrow'], 'name': p['name'], 'subsystem': sub['name'], 'line': p['line'],
+                      'drawing': part_drawings.drawing(spec, p['id']),
                       'color': [round(c, 3) for c in sub['color']],
                       'facts': [fact(spec, *f, wos_items=wos_items) for f in p['facts']],
                       'actions': [{'label': label, 'href': href} for label, href in p['actions']],
@@ -186,7 +189,7 @@ def problems(parts, source_map):
     out = []
     for part in parts:
         if not part['line'] or len(part['facts']) > 2:
-            out.append(f"part {part['id']}: needs one sentence and at most two values")
+            out.append(f"part {part['id']}: needs its sentences and at most two values")
         for f in part['facts']:
             if f['source_ref'] and f['source_ref'] not in source_map:
                 out.append(f"part {part['id']} {f['label']}: source_ref {f['source_ref']!r} is not in data/source_map.toml")
@@ -196,7 +199,7 @@ def problems(parts, source_map):
 
 
 def plain_names():
-    """Subsystem id -> the plain name, the sentence and the pages the first look and Ship 3D show for its parts."""
+    """Subsystem id -> the plain name, the two sentences and the pages the first look and Ship 3D show for its parts."""
     return {p['id']: {'plain': p['name'], 'line': p['line'], 'pages': [{'label': label, 'href': href} for label, href in p['actions']]} for p in PARTS}
 
 

@@ -66,6 +66,14 @@ also `SIMS`); it is never an isolated page with its own navigation. A destinatio
 `web/simulations/`, `web/status/`, `web/engineering/*` and `tools/story*.py` with the `web_check` pages part. A destination's page styles never restyle the shell's classes (`.wos-*`); a shell change that a page needs
 goes to the shell's owner.
 
+**Drawings of parts.** Every part of the ship has one small drawing that shows what it is and does (`tools/part_drawings.py`; the side sheet of
+the Ship page, and `engineering/parts/` for the parts no experiment explains). One idea per drawing, two to four numbered steps with a few words
+each, side view with the bow to the right. Shapes, places and counts of the ship come from the geometry modules; people, grains, light and heat
+are signs, and the page says that it is not to scale. One colour means one thing in all of them (`COLOURS`: orange heat, light blue front
+layers, green push). Movement plays once when the drawing opens and rests as the complete still picture; "Play again" repeats it, and reduced
+motion shows the still at once. A drawing that shows fiction says so inside the picture (`FICTION`). The first link of a part leads to the deeper
+explanation of the same part. On a phone the drawing, its steps and the main button are visible without scrolling.
+
 **Questions.** `simulations/` holds five questions (propulsion, gravity, dust, heat, what still does not work), one per screen: a
 picture, the question, one sentence, one experiment (the action). "What we know, and how sure it is" lies closed under each:
 one row per claim, led by its mark and linked to its record. The marks are glyph and word, never colour alone (#158): ● Physics
