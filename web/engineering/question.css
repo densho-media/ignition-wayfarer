@@ -84,6 +84,7 @@ body:has(#q[data-mode="steps"]) .wos-scn { display: none; }
   #q[data-mode="steps"] [data-q="picture"] { height: max(240px, calc(100dvh - var(--bar-h) - var(--nav-h) - var(--q-words) - 162px)); }
   .q-poster.sim-dust { object-position: 100% 50%; }
   .q-poster.sim-ignition { object-position: 14% 50%; }
+  .q-poster.sim-compare { object-position: 50% 100%; transform: scale(1.14); transform-origin: 50% 100%; }
   .q-deep { margin-top: 36px; }
   .q-row { gap: 8px; flex-wrap: nowrap; }
   .q-count { white-space: nowrap; }
@@ -101,3 +102,9 @@ body:has(#q[data-mode="steps"]) .wos-scn { display: none; }
   .q[data-mode="steps"] .q-guide { align-content: space-between; }
   .q-say { font-size: 16px; } .q-ask { font-size: 15px; }
 }
+
+#q[data-mode="steps"] .compare .side-label { top: auto; bottom: 10px; z-index: 4; }
+#q[data-mode="steps"] .compare .stacked .side-label.left { bottom: calc(50% + 10px); }
+#q[data-mode="steps"] .compare .stacked .side-label.right { top: auto; }
+#q[data-mode="steps"] .compare .side-label span,
+#q[data-mode="steps"] .compare .stage:not(.live) .side-label { display: none; }

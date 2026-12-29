@@ -26,6 +26,7 @@ const fmtT = t => t >= 10 ? `${Math.round(t).toLocaleString('en')} t` : `${t.toF
 
 let seq = null, cur = 0, loaded = false, starting = false;
 let visit = null, opening = null;                    // the visit to Luna Yard while it is open; the promise of its modules
+let told = null;                                        // while the page's steps run: { from, to }, the first and last step drawn as new
 let tracing = -1;                                    // the followed part's stage (seq.trace.stage index), -1 for the overview
 const counts = {};                                   // step id -> parts in the model (after loading)
 
@@ -82,6 +83,7 @@ function marks() {
 const visitHash = id => '#visit-' + id;
 // Kept with the history entry, so Back and Forward return to the same place, with the 3D view if it was on.
 function remember(hash) {
+  if (told || $('q')?.dataset.mode === 'steps') return;
   history.replaceState({ ...history.state, live: loaded, visit: visit?.where() ?? null }, '', hash);
 }
 // Coming from the visit the picture cuts, as between the visit's own places: a flight would begin with the ship filling the screen.
@@ -300,6 +302,7 @@ function draw() {
 
 function show(animate) {
   gatherParts();
+  if (told) return showTold(animate);
   if (tracing >= 0) return showTrace(animate);
   const ghosted = $('ghost').checked;
   const box = new THREE.Box3(), built = new THREE.Box3();
@@ -319,6 +322,53 @@ function show(animate) {
   frame(focus.getCenter(new THREE.Vector3()), Math.max(size / 2, minR), animate);
   wake();
 }
+
+// The ship as far as it is built, always seen whole, with the parts of steps `from` to `to` highlighted. Nothing is highlighted when it is done.
+function showTold(animate) {
+  const done = told.to === seq.steps.length - 1;
+  for (const { o, step, material, visible } of meshes) {
+    const built = step <= told.to;
+    o.material = !built ? ghost : done || step < told.from ? material : hot;
+    o.visible = visible;
+    o.renderOrder = built ? 0 : 1;
+  }
+  drawTogether();
+  showWholeShip(animate);
+}
+const CLOSE_LOOK = 0.45, TOLD_FILL = 0.56, TOLD_FILL_TALL = 0.76;
+function showWholeShip(animate, share = 1) {
+  const whole = new THREE.Box3().setFromObject(ship), size = whole.getSize(new THREE.Vector3()).length();
+  frame(whole.getCenter(new THREE.Vector3()), size / 2 * (camera.aspect < 1.2 ? TOLD_FILL_TALL : TOLD_FILL) * share, animate, 'threequarter');
+  wake();
+}
+function tell(phases) {
+  const steps = seq.steps.flatMap((step, i) => phases.includes(step.phase) ? [i] : []);
+  play(false);
+  leaveVisit();
+  told = { from: steps[0], to: steps.at(-1) };
+  show(false);
+}
+function tellFreely() {
+  if (!told) return;
+  told = null;
+  select(cur, false);
+}
+let nameParts = null;
+const centres = new Map();
+function placeNames() {
+  if (!told) return nameParts([]);
+  const at = Object.entries(NAMED_PHASES).filter(([phase]) => seq.steps.findIndex(s => s.phase === phase) <= told.to);
+  nameParts(at.map(([phase, name]) => {
+    if (!centres.has(phase)) {
+      const box = new THREE.Box3();
+      for (const m of meshes) if (m.visible && seq.steps[m.step].phase === phase) box.expandByObject(m.o);
+      centres.set(phase, box.getCenter(new THREE.Vector3()));
+    }
+    const p = centres.get(phase).clone().project(camera);
+    return { name, x: (p.x + 1) / 2 * stage.clientWidth, y: (1 - p.y) / 2 * stage.clientHeight };
+  }));
+}
+const NAMED_PHASES = { P1: 'Frame', P2: 'Engines', P4: 'Radiators', P6: 'Crew rings', P7: 'Tanks', P8: 'Shield' };
 
 function showTrace(animate) {
   // The part alone while it is stock, a bracket and an inspected set; then on the ship built up to its step; then on the finished ship.
@@ -403,6 +453,7 @@ function render(now) {
   if (!dirty) return;
   dirty = false;
   if (!draw()) wake();
+  if (nameParts) placeNames();
 }
 function layout() {
   renderer.setSize(stage.clientWidth, stage.clientHeight, false);
@@ -494,7 +545,8 @@ async function start() {
   else if (!visitWanted) { if (tracing >= 0) traceCaption(); else caption(); show(false); }
   remember(location.hash);
   wake();
-  window.buildSeq = { ready: true, step: () => seq.steps[cur].id, select: id => select(seq.steps.findIndex(s => s.id === id), true), counts, unplaced,
+  window.buildSeq = { ready: true, tell, tellFreely, ledger: seq.ledger, look: { whole: () => showWholeShip(true), close: () => showWholeShip(true, CLOSE_LOOK), drag: viewControls.modeButtons,
+                        named: place => { nameParts = place; wake(); } }, step: () => seq.steps[cur].id, select: id => select(seq.steps.findIndex(s => s.id === id), true), counts, unplaced,
                       trace: id => trace(stages().findIndex(s => s.id === id), true), stage: () => (tracing >= 0 ? stages()[tracing].id : null),
                       traceParts: () => traceMeshes.length, visibleParts: () => traceMeshes.filter(m => m.o.visible).length,
                       stats: () => ({ meshes: meshes.length, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, ...renderer.info.memory }),
@@ -549,6 +601,7 @@ async function init() {
     if (loaded) show(true);
   });
   window.addEventListener('keydown', e => {
+    if (told || $('q')?.dataset.mode === 'steps') return;
     if (e.defaultPrevented || e.target.closest?.('input, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (visitWanted) {
       if (!visit) return;
@@ -572,7 +625,7 @@ async function init() {
     renderer?.forceContextLoss();
   });
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
-  window.buildSeq = { ready: false, start, visit: () => visit?.report() ?? null };
+  window.buildSeq = { ready: false, listed: true, start, visit: () => visit?.report() ?? null };
   const returned = ['back_forward', 'reload'].includes(performance.getEntriesByType('navigation')[0]?.type);
   if (returned && history.state?.live) start();
 }

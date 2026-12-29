@@ -49,7 +49,7 @@ function select(id, push) {
   current = pair;
   for (const b of document.querySelectorAll('.pairs button')) b.setAttribute('aria-selected', String(b.dataset.pair === pair.id));
   caption(pair);
-  if (push) history.replaceState(null, '', '#' + pair.id);
+  if (push && $('q')?.dataset.mode !== 'steps') history.replaceState(null, '', '#' + pair.id);
   if (PAIR_VIEW[pair.id] && !viewChosen) view = PAIR_VIEW[pair.id];
   else if (!viewChosen) view = 'threequarter';
   if (loaded) show(pair);
@@ -182,6 +182,17 @@ function buildBlockout() {
     if (g) blockParts.push({ p, g });
   }
 }
+const outline = new THREE.LineBasicMaterial({ color: 0xffb35c }), OUTLINE_POINTS = 96, OUTLINE_SPREAD_M = [-0.4, 0, 0.4];
+/** The magnet rings are thinner than a pixel from afar, so the steps trace them with bright lines. */
+function magnetOutlines() {
+  const rings = new Map(data.parts.filter(p => p.group === 'fdp1_nozzle' && p.shape === 'torus').map(p => [p.R.toFixed(0), p]));
+  const lines = new THREE.Group();
+  for (const { R, x } of rings.values()) for (const spread of OUTLINE_SPREAD_M) {
+    const points = Array.from({ length: OUTLINE_POINTS }, (_, i) => 2 * Math.PI * i / OUTLINE_POINTS).map(t => new THREE.Vector3(x, (R + spread) * Math.cos(t), (R + spread) * Math.sin(t)));
+    lines.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points), outline));
+  }
+  return lines;
+}
 function showRight(pair) {
   const side = sides.right;
   side.root.clear();
@@ -203,6 +214,7 @@ function showRight(pair) {
   side.meshes = 0;
   for (const [f, gs] of byFunc) { frame.add(new THREE.Mesh(mergeGeometries(gs), funcMat(f))); side.meshes += gs.length; }
   if (rest.length) { const gm = new THREE.Mesh(mergeGeometries(rest), ghost); gm.renderOrder = 1; frame.add(gm); }
+  if (told && (all || pair.needed.includes('fdp1_nozzle'))) frame.add(magnetOutlines());
   const b = new THREE.Box3();                                  // the frame: the solid parts, in the Blender frame
   for (const gs of byFunc.values()) for (const g of gs) b.union(g.boundingBox || (g.computeBoundingBox(), g.boundingBox));
   side.root.position.set(0, 0, 0);
@@ -266,7 +278,7 @@ function showLeft(pair) {
     o.renderOrder = on ? 0 : 1;
     if (on) { side.meshes++; side.focusBox.expandByObject(o); }
   }
-  if (side.focusBox.isEmpty()) side.focusBox.setFromObject(ship);
+  if (side.focusBox.isEmpty() || (told && pair.id === 'P11')) side.focusBox.setFromObject(ship);
   if (pair.id === 'P11') {
     const frame = new THREE.Group();
     frame.rotation.x = -Math.PI / 2;
@@ -334,6 +346,20 @@ function frameAll() {
   dirty = true;
 }
 
+const CLOSE_LOOK = 0.45;
+let told = false;
+function tell(id) {
+  told = true;
+  viewChosen = false;
+  select(id, false);
+}
+function tellFreely() {
+  told = false;
+  if (loaded) show(current);
+}
+const closer = () => { frameAll(); camera.position.multiplyScalar(CLOSE_LOOK); controls.update(); };
+const reachM = groups => Math.max(...data.parts.filter(p => groups.includes(p.group)).flatMap(p => [p.r1, p.r0, p.R, ...(p.corners || []).map(([, y, z]) => Math.hypot(y, z))]).filter(Number.isFinite));
+
 let dirty = true, raf = 0;
 function layout() {
   const w = stage.clientWidth, h = stage.clientHeight, stacked = w < 700;
@@ -398,7 +424,8 @@ async function start() {
   if (sides.left.error) cstatus.textContent = `Today's ship could not load (${sides.left.error}); the right side still shows the need.`;
   show(current);
   render();
-  window.compare = { ready: true, pair: () => current.id, select: id => select(id, true), sides, camera, controls, renderer,
+  window.compare = { ready: true, tell, tellFreely, reachM, shadowM: data.shadow.radius_m,
+                     look: { whole: frameAll, close: closer, drag: viewControls.modeButtons }, pair: () => current.id, select: id => select(id, true), sides, camera, controls, renderer,
                      stats: () => ({ left_meshes: sides.left.meshes, right_parts: sides.right.meshes, left_error: sides.left.error,
                                      calls: renderer.info.render.calls }) };
 }
@@ -413,6 +440,6 @@ async function init() {
   window.addEventListener('resize', () => { if (renderer) { layout(); frameAll(); } });
   window.addEventListener('hashchange', () => select(location.hash.slice(1), false));
   window.addEventListener('pagehide', () => { cancelAnimationFrame(raf); renderer?.dispose(); renderer?.forceContextLoss(); });
-  window.compare = { ready: false, start };
+  window.compare = { ready: false, listed: true, start };
 }
 init().catch(err => { $('caption').textContent = `The comparison data could not load: ${err.message || err}`; });

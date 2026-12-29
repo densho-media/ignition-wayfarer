@@ -627,8 +627,8 @@ one camera and one scale, so a size difference is a real size difference.</p></h
   <div class="pairs" role="tablist" aria-label="Problem">{tabs}</div>
   <div class="stage" id="stage">
     <canvas id="compare-view" aria-label="Side-by-side 3D comparison"></canvas>
-    <div class="side-label left"><b>Today</b><span id="label-left"></span></div>
-    <div class="side-label right"><b>Needed</b><span id="label-right"></span></div>
+    <div class="side-label left" data-q-keep><b>Today</b><span id="label-left"></span></div>
+    <div class="side-label right" data-q-keep><b>Needed</b><span id="label-right"></span></div>
     <div class="gate" id="gate"><button id="load" class="primary">Load the 3D comparison</button>
       <span class="meta">Loads the 3D ship, a few MB.</span></div>
     <div class="cstatus" id="cstatus" hidden></div>

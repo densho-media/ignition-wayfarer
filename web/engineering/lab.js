@@ -50,6 +50,55 @@
   const valid = (k) => Object.prototype.hasOwnProperty.call(D.cases, k);
   const levelOf = (b, key) => BT[b].levels.find((x) => x.key === key);
 
+  /* ---------------------------------------------------------------- Breakthrough Lab picture: how the ship grows, and which inventions work */
+  const picture = $('#lab-stage');
+  const INVENTIONS = {
+    'BT-001': ['Squeeze the fuel', '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/>'],
+    'BT-005': ['Deliver the fuel', '<circle cx="18" cy="12" r="3"/><path d="M2 12h10M4 8h6M4 16h6"/>'],
+    'BT-003': ['Steer the fire', '<path d="M3 9v6M7 6c0 4 0 8 0 12M7 6c5 0 9-1 14-3M7 18c5 0 9 1 14 3M11 12h9"/>'],
+    'BT-002': ['Stronger materials', '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 3v9M4 7.5l8 4.5 8-4.5M12 12v9"/>'],
+    'BT-004': ['Lighter radiators', '<path d="M4 4v16M20 4v16M4 7h16M4 12h16M4 17h16"/>'],
+    'BT-006': ['Lighter electrics', '<path d="M13 2L5 13h6l-1 9 8-12h-6z"/>'],
+  };
+  const SHIP_PARTS = [['Fuel', 'propellant_t'], ['Engine', 'drive_t'], ['Radiators', 'radiator_t'], ['Tanks', 'tank_t']];
+  const TALLEST_T = 12, ROUNDS = 7;
+  const closes = (c) => c && c.status === 'CLOSES';
+  const extraOf = (c) => { const m = /loop gain ([\d.]+)/.exec((c && c.reason) || ''); return m ? +m[1] : null; };
+  const filled = (lv) => Object.fromEntries(D.order.map((b) => [b, lv[b] || 'L0']));
+  const worksWithout = (b) => Object.values(D.cases).some((c) => closes(c) && c.levels[b] === 'L0');
+  const tonnesShort = (t) => (t < 10 ? t.toFixed(1).replace('.0', '') : Math.round(t).toLocaleString('en')) + ' t';
+  if (picture) {
+    picture.innerHTML = '<div class="lab-draw" data-q-keep><div class="lab-growth"></div><ul class="lab-inventions"></ul></div>';
+    const growth = $('.lab-growth', picture);
+    const tiles = $('.lab-inventions', picture);
+    tiles.innerHTML = Object.entries(INVENTIONS).map(([b, [name, icon]]) => `<li data-bt="${b}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${name}</span></li>`).join('');
+    const light = (on) => $$('li', tiles).forEach((li) => li.classList.toggle('on', on.includes(li.dataset.bt)));
+    const drawGrowing = (extra, rounds) => {
+      const columns = Array.from({ length: ROUNDS }, (_, i) => extra ** i);
+      growth.innerHTML = `<div class="lab-columns">${columns.map((t, i) => `<div class="${i ? 'round' : 'first'}${t > TALLEST_T ? ' over' : ''}" ${i < rounds ? '' : 'data-later'}>`
+        + `<b>${tonnesShort(t)}</b><i style="height:${Math.min(100, 100 * t / TALLEST_T).toFixed(1)}%"></i></div>`).join('')}</div>`
+        + '<p><span>One extra tonne</span><span>What it needs, round after round</span></p>';
+    };
+    const drawShip = (s) => {
+      const rest = s.departure_t - SHIP_PARTS.reduce((sum, [, k]) => sum + s[k], 0);
+      growth.innerHTML = `<div class="lab-ship"><b>${Math.round(s.departure_t).toLocaleString('en')} t</b><div class="lab-bar-ship">`
+        + [...SHIP_PARTS.map(([name, k]) => [name, s[k]]), ['Everything else', rest]].map(([name, t]) => `<i style="flex-grow:${(t / s.departure_t).toFixed(4)}" data-part="${name}"></i>`).join('')
+        + `</div><ul>${[...SHIP_PARTS.map(([name]) => name), 'Everything else'].map((name) => `<li data-part="${name}">${name}</li>`).join('')}</ul></div>`;
+    };
+    const draw = (lv, { rounds = ROUNDS } = {}) => {
+      const levels = filled(lv), c = D.cases[keyOf(levels)];
+      light(D.order.filter((b) => levels[b] !== 'L0'));
+      if (closes(c)) drawShip(c.summary);
+      else if (extraOf(c)) drawGrowing(extraOf(c), rounds);
+      else growth.innerHTML = '<p>This combination was not calculated.</p>';
+    };
+    const needed = () => D.order.filter((b) => !worksWithout(b));
+    const names = (list) => { const n = list.map((b) => INVENTIONS[b][0].toLowerCase()); return n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n.at(-1)}` : n.join(''); };
+    const all = parseKey(D.v4_key);
+    window.__lab = { all, draw, needed, names, extraPerTonne: (lv) => extraOf(D.cases[keyOf(filled(lv))]), ship: (lv) => D.cases[keyOf(filled(lv))].summary,
+      drawNeeded: () => { draw(all); light(needed()); } };
+  }
+
   /* ---------------------------------------------------------------- Breakthrough Lab builder */
   const form = $('form[data-lab]');
   const out = $('[data-result]');
@@ -101,6 +150,7 @@
       } else if (c.status === 'NOT_COMPUTED') {
         note = c.inferred ? 'Not calculated, because it already fails when the fuel pellets always arrive; a slower launcher only makes it harder.' : 'Not calculated.';
       }
+      if (window.__lab && document.getElementById('q')?.dataset.mode !== 'steps') window.__lab.draw(lv);
       const ref = D.cases[D.reference_key];
       const v4 = D.cases[D.v4_key];
       const on = D.order.filter((b) => lv[b] !== 'L0');
@@ -128,7 +178,7 @@
         + `<p class="note">Not addressed by any switched-on breakthrough:</p><ul class="plain">${no}</ul></div></div>`
         + `<div class="panel"><h3>Still not computed in this scenario</h3><ul class="plain open-list">${open}</ul></div>`;
       paintBar(c);
-      if (!cust.length && valid(k)) history.replaceState(null, '', '#' + k);
+      if (!cust.length && valid(k) && document.getElementById('q')?.dataset.mode !== 'steps') history.replaceState(null, '', '#' + k);
       $$('.preset').forEach((p) => { if (p.dataset.case === k) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
       $$('table.grid tr').forEach((r) => r.classList.toggle('sel', !!r.querySelector(`a[data-case="${CSS.escape(k)}"]`)));
     };
@@ -156,6 +206,7 @@
     const h = decodeURIComponent(location.hash.slice(1));
     setLevels(parseKey(valid(h) ? h : D.v4_key));
     render();
+    if (window.__lab) window.__lab.render = render;
   }
 
   /* ---------------------------------------------------------------- Ship Evolution picker */

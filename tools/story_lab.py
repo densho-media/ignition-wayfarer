@@ -401,6 +401,7 @@ def lab_page(d, page, revision, built, out):
   <li><b>{len(closing)}</b>give a ship that works on paper</li>
   <li><b>{num("departure_t", min(c["summary"]["departure_t"] for c in closing))} t</b>is the lightest of them</li></ul>
 <section id="builder"><h2>Build a scenario</h2>
+<div class="lab-stage" id="lab-stage"></div>
 <p>A combination <b>closes</b> when the ship can carry its own engine, radiators and propellant for the whole trip.</p>
 <div class="presets">{presets}</div>
 <div class="lab-pick">
