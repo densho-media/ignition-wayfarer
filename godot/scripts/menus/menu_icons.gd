@@ -117,8 +117,11 @@ static var _made := {}
 static func has(name: String) -> bool:
 	return DRAWN.has(name)
 
-static func of_action(id: String) -> String:
-	return OF_ACTION.get(id, "dot")
+const OF_NAME := {"Close": "close", "Close map": "close", "Run": "run", "Normal time": "clock", "Show all": "expand"}
+
+## The icon of an action; a button that now does the opposite of its action says so in its name.
+static func of_action(id: String, name := "") -> String:
+	return OF_NAME.get(name, OF_ACTION.get(id, "dot"))
 
 static func picture(name: String) -> Texture2D:
 	if not _made.has(name):

@@ -675,7 +675,7 @@ func _make_button(text: String, role: String, id: String) -> Button:
 	bn.mouse_filter = Control.MOUSE_FILTER_IGNORE     # fingers are hit-tested here by touch index (multitouch), never by mouse emulation
 	var big := role in ["primary", "primary_game"]
 	var icon_px := BUTTON_ICON_PX + (3.0 if big else 0.0)
-	bn.draw.connect(func(): WfMenuIcons.put(bn, WfMenuIcons.of_action(id), Vector2(bn.size.x * 0.5, BUTTON_PAD_PX.y + icon_px * 0.5), icon_px, WfReviewGuide.C_TITLE))
+	bn.draw.connect(func(): WfMenuIcons.put(bn, WfMenuIcons.of_action(id, text), Vector2(bn.size.x * 0.5, BUTTON_PAD_PX.y + icon_px * 0.5), icon_px, WfReviewGuide.C_TITLE))
 	bn.add_theme_font_size_override("font_size", 14 if big else 13)
 	var c: Color = WfReviewGuide.C_NEXT if big else (Color("5F5E5A") if role == "util" else (Color("3A8FD6") if role == "hold" else WfReviewGuide.C_NOW))
 	var bg := Color(0.07, 0.08, 0.09, 0.78)
@@ -764,7 +764,7 @@ func _switch(text: String, f: Callable, icon: String, spot: String, is_on: bool)
 
 ## Every control on the screen now: what it is called, where it stands and what it does.
 func _screen_now() -> Array:
-	var out := buttons.map(func(b): return {"id": b.id, "name": b.label, "rect": _rect(b), "icon": WfMenuIcons.of_action(str(b.id)), "what": _what_it_does(str(b.id))})
+	var out := buttons.map(func(b): return {"id": b.id, "name": b.label, "rect": _rect(b), "icon": WfMenuIcons.of_action(str(b.id), str(b.label)), "what": _what_it_does(str(b.id))})
 	var vs := _size()
 	var stick_px := Vector2.ONE * STICK_R
 	if _turn_on():
@@ -976,9 +976,8 @@ func _show_more() -> void:
 	for m in items:
 		var id := str(m[0])
 		var spot: String = WfCoursePicture.SPOT_OF.get(id, "") if at_the_helm else "ship" if id in OUTSIDE_SHIP else "drone" if id in OUTSIDE_DRONE else "you"
-		var icon := "run" if id == "helm.pause" and str(m[1]) == "Run" else WfMenuIcons.of_action(id)
 		var value := str(m[1]).get_slice(WfMenuPlace.VALUE_AFTER, 1) if str(m[1]).contains(WfMenuPlace.VALUE_AFTER) else ""
-		_panel_button(str(m[1]), _menu_pick.bind(id), icon, spot, {"on": WfMenuPlace.Tone.ON, "off": WfMenuPlace.Tone.OFF}.get(value, WfMenuPlace.Tone.PLAIN))
+		_panel_button(str(m[1]), _menu_pick.bind(id), WfMenuIcons.of_action(id, str(m[1])), spot, {"on": WfMenuPlace.Tone.ON, "off": WfMenuPlace.Tone.OFF}.get(value, WfMenuPlace.Tone.PLAIN))
 	_close_button()
 
 ## A More item: close the panel (the scene runs again), then the action reaches the scene like its key.
