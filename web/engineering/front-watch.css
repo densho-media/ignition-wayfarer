@@ -35,7 +35,8 @@
 .fw-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .fw #fw-play { color: var(--action-ink); background: var(--action); border-color: var(--action); font-weight: 600; }
 .fw-count { font-size: 14px; color: var(--muted); } .fw-count b { color: var(--ink-strong); }
-.fw-parts { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.fw-scenes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .fw-scenes span { font-size: 13px; color: var(--muted); }
+.fw-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .fw-parts small { display: block; font-size: 12px; color: var(--muted); }
 .fw-part { padding: 12px 14px; background: var(--surface-1); border: 1px solid var(--line); border-radius: 6px; }
 .fw-part h3 { margin: 0 0 4px; font-size: 17px; } .fw-part h3 small { font: 12px var(--mono); color: var(--muted); }

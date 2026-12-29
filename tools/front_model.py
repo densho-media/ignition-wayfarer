@@ -18,8 +18,11 @@ import drone_bodies  # noqa: E402
 import dust_guns  # noqa: E402
 import eye_telescope  # noqa: E402
 import forward_shield as fsh  # noqa: E402
+import front_arms  # noqa: E402
 import front_facing  # noqa: E402
 import front_lances  # noqa: E402
+import part_drawings  # noqa: E402
+import plate_magazine  # noqa: E402
 import reconciled  # noqa: E402
 import scouts  # noqa: E402
 
@@ -69,26 +72,33 @@ def drone(spec):
 
 
 def hit_plate(plates):
-    return min(plates, key=lambda p: math.dist((p['y'], p['z']), HIT_NEAR_M))
+    return min((p for p in plates if p['kind'] == 'WHOLE'), key=lambda p: math.dist((p['y'], p['z']), HIT_NEAR_M))
 
 
 def layers(spec, store):
-    beam, rings = store.mesh('beam', front_lances.frame_beam_mesh(spec)), store.mesh('rings', front_lances.frame_rings_mesh(spec))
-    plates = fsh.bumper_plates(spec)
-    struck = hit_plate(plates)
-    others = [p for p in plates if p is not struck]
-    rows = []
-    for layer in fsh.disruptor_layers(spec):
-        flat = fsh.disruptor_flat(spec, layer)
-        rows.append(dict(index=layer['index'], aft_x=layer['aft_hub'], travel_m=front_lances.layer_travel_m(spec, layer), standoff_m=layer['standoff'],
-                         sheet=store.mesh(f"sheet_{layer['index']}", fsh.disruptor_mesh(spec, layer)), flat=dict(x=flat['x_front'], loops=flat['loops']),
-                         collars=store.mesh(f"collars_{layer['index']}", front_lances.layer_collar_mesh(spec, layer)), beam=beam, rings=rings))
-    rows[-1].update(plates=store.mesh('plates', fsh.merged([fsh.bumper_plate_mesh(spec, p) for p in others])),
-                    skin=store.mesh('sensor_skin', fsh.merged([front_facing.sensor_skin_mesh(spec, p) for p in others])),
-                    rim=store.mesh('rim_guard', fsh.merged([(g['vertices'], g['faces']) for g in fsh.rim_guard(spec)])),
-                    panel=store.mesh('panel', fsh.bumper_plate_mesh(spec, struck)), panel_skin=store.mesh('panel_skin', front_facing.sensor_skin_mesh(spec, struck)))
+    """Both layers share one plate, one sixth of the face and the frame. The far layer's struck sixth comes in two parts: the struck plate and the rest."""
+    everyone = front_facing.plates(spec); struck = hit_plate(everyone); sixth = struck['sector']
+    rest = [p for p in everyone if p['sector'] == sixth and p is not struck]
+    lips = [m for m in (front_facing.lip_mesh(spec, p, everyone) for p in rest) if m[1]]
+    shared = dict(beam=store.mesh('beam', front_lances.frame_beam_mesh(spec)), rings=store.mesh('rings', front_lances.frame_rings_mesh(spec)),
+                  middle=store.mesh('plate_middle', front_facing.sector_mesh(spec, 0)), sixth=store.mesh('plate_sixth', front_facing.sector_mesh(spec, 1)),
+                  rim=store.mesh('rim_guard', front_facing.rim_guard_mesh(spec)))
+    rows = [dict(index=q['index'], aft_x=q['aft_hub'], front_x=q['front_hub'], travel_m=front_lances.layer_travel_m(spec, q), standoff_m=q['standoff'],
+                 collars=store.mesh(f"collars_{q['index']}", front_lances.layer_collar_mesh(spec, q)), lance_collar=store.mesh(f"lance_collar_{q['index']}", front_facing.collar_mesh(spec, q)), **shared)
+            for q in fsh.disruptor_layers(spec)]
+    rows[-1].update(struck_sixth=sixth, skin_middle=store.mesh('skin_middle', front_facing.sensor_skin_mesh(spec, 0)), skin_sixth=store.mesh('skin_sixth', front_facing.sensor_skin_mesh(spec, 1)),
+                    struck_rest=store.mesh('struck_rest', fsh.merged([front_facing.plate_mesh(spec, p) for p in rest] + lips)))
     radius = math.hypot(struck['y'], struck['z'])
-    return rows, dict(y=struck['y'], z=struck['z'], stowed_x=fsh.layer_x(spec, fsh.disruptor_layers(spec)[-1], radius)[1], shield_x=fsh.face_x_at(spec, radius)), len(plates)
+    return rows, dict(y=struck['y'], z=struck['z'], stowed_x=fsh.layer_x(spec, fsh.disruptor_layers(spec)[-1], radius)[1], shield_x=fsh.face_x_at(spec, radius)), dict(
+        mesh=store.mesh('panel', front_facing.plate_mesh(spec, struck)), side_m=front_facing.lattice(spec)['side'], mass_kg=front_facing.whole_plate_mass_kg(spec), per_layer=len(everyone))
+
+
+def magazine(spec, store):
+    racks = plate_magazine.racks(spec); table = plate_magazine.table(spec); count = table['plates_per_rack']
+    spare = plate_magazine._prism(plate_magazine._hexagon(front_facing.lattice(spec)['side'] - 0.03), 0.0, -fsh.bumper(spec)['plate_thickness_m'])
+    return dict(racks=[dict(azimuth=r['azimuth'], x=r['x'], y=r['y'], z=r['z']) for r in racks], plate=store.mesh('spare_plate', spare), frame=store.mesh('rack_frame', plate_magazine.frame_mesh(spec)),
+                lid=store.mesh('rack_lid', plate_magazine.lid_mesh(spec)), foot_m=table['foot_m'], slot_m=table['slot_m'], per_rack=count, spares=plate_magazine.spare_count(spec), depth_m=racks[0]['depth_m'],
+                lid_reach_m=racks[0]['reach_m'])
 
 
 def lances(spec, store):
@@ -97,30 +107,32 @@ def lances(spec, store):
                 tip=dict(mesh=store.mesh('lance_tip', front_lances.tip_mesh(spec)), travel_m=front_lances.tip(spec)['travel_m']), tip_x=front_lances.tip(spec)['x1'])
 
 
+def arm_parts(spec, store, kind):
+    """What the arms of one kind share: pylon, tube, joints, sleeve and the place of the head on the tilt joint."""
+    first = next(a for a in front_arms.arms(spec) if a['kind'] == kind); turrets = spec['reconciled']['turrets']; joint = spec['reconciled']['telescope']
+    half = joint['hinge_half_width_m']; start, end, radius = front_arms.arm_tube(spec, first); sleeve_a, sleeve_b, sleeve_r = front_arms.guard_sleeve(spec, first)
+    rod = front_lances.strut_mesh
+    meshes = dict(pylon=rod((first['hinge_x'], 0.0, 0.0), (fsh.stations(spec)['truss_aft'], 0.0, 0.0), turrets['pylon_radius_m'], 20), hinge=rod((0.0, 0.0, -half), (0.0, 0.0, half), joint['hinge_radius_m'], 24),
+                  tube=rod(start, end, radius, 20), sleeve=rod(sleeve_a, sleeve_b, sleeve_r, 16), roll=front_arms.roll_mesh(spec), knuckle=front_arms.knuckle_mesh(spec, kind))
+    mine = [a for a in front_arms.arms(spec) if a['kind'] == kind]
+    return dict(azimuths=[a['azimuth'] for a in mine], reserve=[a['reserve'] for a in mine], hinge_x=first['hinge_x'], hinge_r=first['hinge_r'], reach_m=first['reach_m'], joint_m=first['joint_m'],
+                seat=list(front_arms.head_seat(spec, kind)), arm={k: store.mesh(f'{kind.lower()}_arm_{k}', v) for k, v in meshes.items()}, leaves=front_arms.lid_leaves(spec, kind),
+                open_deg=front_arms.lid_open_deg(spec, kind), half_m=front_arms.head_half_m(spec, kind), head_radius_m=front_arms.head_radius_m(spec, kind))
+
+
 def guns(spec, store):
-    crown = fsh.crown(spec)
-    travel = {0: 0.0, **{q['index']: front_lances.layer_travel_m(spec, q) for q in fsh.disruptor_layers(spec)}}
-    doors = [dict(mesh=store.mesh(f"door_{d['layer']}_{'a' if side < 0 else 'b'}", dust_guns.leaf_mesh(spec, d, side)), x=dust_guns.leaf_datum_x(spec, d), side=side,
-                  drop_m=d['drop'], slide_m=d['slide'], travel_m=travel[d['layer']], layer=d['layer']) for d in dust_guns.doors(spec) for side in (-1, 1)]
-    head = dict(shell=dust_guns.head_shell_mesh(spec), mirror=dust_guns.mirror_mesh(spec), feed=dust_guns.feed_mesh(spec))
-    return dict(azimuths=[b['azimuth'] for b in crown['bays']], radius_m=crown['stowed_r'], stroke_m=dust_guns.stroke_m(spec), carriage_x=crown['carriage_x'],
-                head_x=crown['carriage_x'] + crown['carriage']['axial'] / 2, head_radius_m=dust_guns.head_radius_m(spec), doors=doors,
-                carriage=store.mesh('gun_carriage', dust_guns.carriage_mesh(spec)), head={k: store.mesh(f'gun_{k}', v) for k, v in head.items()},
-                arms=[dict(mesh=store.mesh(f"gun_arm_{q['index']}", dust_guns.arm_stage_mesh(spec, q)), x=q['x0'], share=q['travel_share']) for q in dust_guns.arm_stages(spec)])
+    hinge_x, hinge_r = dust_guns.lid_leaf_hinge(spec)
+    head = dict(shell=dust_guns.shell_mesh, mirror=dust_guns.mirror_mesh, launcher=dust_guns.launcher_mesh, bearing=dust_guns.bearing_mesh)
+    return dict(arm_parts(spec, store, front_arms.GUN), parts={k: store.mesh(f'gun_{k}', build(spec)) for k, build in head.items()}, leaf=store.mesh('gun_leaf', dust_guns.lid_leaf_mesh(spec)), leaf_x=hinge_x, leaf_r=hinge_r,
+                inward_limit=front_arms.INWARD_LIMIT, swing_s=front_arms.table(spec)['swing_s'])
 
 
 def telescopes(spec, store):
-    sizes, table = eye_telescope.sizes(spec), eye_telescope.table(spec)
-    first = reconciled.turrets(spec)[0]
-    parts = dict(barrel=eye_telescope.barrel_mesh, tube=eye_telescope.inner_tube_mesh, mirror=eye_telescope.mirror_mesh, second=eye_telescope.secondary_mesh,
-                 cooling=eye_telescope.cooling_mesh, bearing=eye_telescope.bearing_mesh)
+    head = dict(barrel=eye_telescope.barrel_mesh, tube=eye_telescope.inner_tube_mesh, mirror=eye_telescope.mirror_mesh, second=eye_telescope.secondary_mesh,
+                cooling=eye_telescope.cooling_mesh, bearing=eye_telescope.bearing_mesh)
     hinge_x, hinge_r = eye_telescope.leaf_hinge(spec)
-    head_r = math.hypot(*first['arm'][1][1:])
-    pylon_a, pylon_b, pylon_r = first['pylon']
-    return dict(azimuths=[math.radians(t['azimuth_deg']) for t in reconciled.turrets(spec)], hinge_x=first['hinge'][0], hinge_r=math.hypot(*first['hinge'][1:]),
-                arm_m=math.hypot(*first['hinge'][1:]) - head_r, arm_radius_m=sizes['arm'], pylon=[pylon_a[0], pylon_b[0], pylon_r], head_radius_m=sizes['radius'],
-                parts={k: store.mesh(f'eye_{k}', build(spec)) for k, build in parts.items()}, leaf=store.mesh('eye_leaf', eye_telescope.leaf_mesh(spec)),
-                leaves=eye_telescope.lid_leaf_count(spec), leaf_x=hinge_x, leaf_r=hinge_r, open_deg=table['lid_open_deg'], half_m=sizes['half'], aperture_m=2 * sizes['aperture'])
+    return dict(arm_parts(spec, store, front_arms.EYE), parts={k: store.mesh(f'eye_{k}', build(spec)) for k, build in head.items()}, leaf=store.mesh('eye_leaf', eye_telescope.leaf_mesh(spec)), leaf_x=hinge_x, leaf_r=hinge_r,
+                aperture_m=2 * eye_telescope.sizes(spec)['aperture'])
 
 
 def scout_fleet(spec, store):
@@ -153,11 +165,18 @@ def shield(spec, store):
                 cover=dict(x=reconciled.rim_cover_x(spec), r=[cover['bands_m'][0], cover['bands_m'][-1]], openings=[list(o) for o in reconciled.beam_openings(spec)]))
 
 
+def whole_ship(spec):
+    """The ship behind the shield in plain solids, for the pictures of the turn and of braking."""
+    m = part_drawings.measures(spec)
+    return dict(spine_r=m['spine_r'], blades_deg=m['blade_deg'], blade_x=[m['blade_aft_x'], m['blade_front_x'], m['cool_front_x']], blade_r=m['blade_r'], ring_x=[m['ring_x'], m['ring_x'] + m['ring_step_m']], ring_r=m['ring_r'],
+                stern_x=m['stern_x'], stern_r=m['stern_r'], engine_x=m['engine_x'], engine_r=m['engine_r'], engine_z=m['engine_z'], tanks=[dict(y=t['y'], z=t['z'], r=t['a'], x=[t['x0'], t['x1']]) for t in m['tanks']])
+
+
 def model(spec):
     store = Store()
-    rows, struck, plate_count = layers(spec, store)
-    out = dict(contract='WF_FRONT_MODEL', version=1, frame='ship, metres, +X bow, +Z dorsal', shield=shield(spec, store), layers=rows, hit=struck, plate_count=plate_count,
-               lances=lances(spec, store), guns=guns(spec, store), telescopes=telescopes(spec, store), scouts=scout_fleet(spec, store), drone=store.mesh('drone', drone(spec)))
+    rows, struck, panel = layers(spec, store)
+    out = dict(contract='WF_FRONT_MODEL', version=2, frame='ship, metres, +X bow, +Z dorsal', shield=shield(spec, store), layers=rows, hit=struck, panel=panel, plate_count=panel['per_layer'],
+               magazine=magazine(spec, store), lances=lances(spec, store), guns=guns(spec, store), telescopes=telescopes(spec, store), scouts=scout_fleet(spec, store), drone=store.mesh('drone', drone(spec)), whole=whole_ship(spec))
     out['meshes'] = store.meshes
     out['points'] = len(store.points) // 3
     return out, store.bytes()

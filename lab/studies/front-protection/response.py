@@ -25,7 +25,7 @@ GUN_RING_RADIUS_M = SHIP['reconciled']['turrets']['hinge_r_m'] + SHIP['reconcile
 
 SIZES = {'grain': 1e-9, 'milligram': 1e-6, 'gram': 1e-3, 'kilogram': 1.0}
 SPEEDS_KM_S = {'slow': 1000.0, 'half': 2400.0, 'cruise': 4797.0}
-WARNINGS_KM = {'none': 0.0, '1000': 1e3, '10000': 1e4, '30000': 3e4, '150000': 1.5e5, '300000': 3e5}
+WARNINGS_KM = {'none': 0.0, '1000': 1e3, '10000': 1e4, '30000': 3e4, '100000': 1e5, '150000': 1.5e5, '300000': 3e5}
 MAP_WARNING_S = 86400.0
 SMALLEST_SEEN_KG = 1e-7
 

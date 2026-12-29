@@ -34,6 +34,7 @@
   "1000": 1000.0,
   "10000": 10000.0,
   "30000": 30000.0,
+  "100000": 100000.0,
   "150000": 150000.0,
   "300000": 300000.0
  },
@@ -120,6 +121,24 @@
    "bare": "stopped"
   },
   "grain|slow|30000": {
+   "energy_J": 500.0,
+   "seen": false,
+   "time_s": 0.0,
+   "sidestep_s": 30.0,
+   "shot": null,
+   "hammer": null,
+   "push_m": 0.0,
+   "options": {
+    "vaporise": false,
+    "hammer": false,
+    "sidestep": false,
+    "push": false,
+    "close": false
+   },
+   "layer": "stopped",
+   "bare": "stopped"
+  },
+  "grain|slow|100000": {
    "energy_J": 500.0,
    "seen": false,
    "time_s": 0.0,
@@ -245,6 +264,24 @@
    "layer": "stopped",
    "bare": "open"
   },
+  "grain|half|100000": {
+   "energy_J": 2880.0,
+   "seen": false,
+   "time_s": 0.0,
+   "sidestep_s": 30.0,
+   "shot": null,
+   "hammer": null,
+   "push_m": 0.0,
+   "options": {
+    "vaporise": false,
+    "hammer": false,
+    "sidestep": false,
+    "push": false,
+    "close": false
+   },
+   "layer": "stopped",
+   "bare": "open"
+  },
   "grain|half|150000": {
    "energy_J": 2880.0,
    "seen": false,
@@ -336,6 +373,24 @@
    "bare": "through"
   },
   "grain|cruise|30000": {
+   "energy_J": 11510.0,
+   "seen": false,
+   "time_s": 0.0,
+   "sidestep_s": 30.0,
+   "shot": null,
+   "hammer": null,
+   "push_m": 0.0,
+   "options": {
+    "vaporise": false,
+    "hammer": false,
+    "sidestep": false,
+    "push": false,
+    "close": false
+   },
+   "layer": "stopped",
+   "bare": "through"
+  },
+  "grain|cruise|100000": {
    "energy_J": 11510.0,
    "seen": false,
    "time_s": 0.0,
@@ -454,6 +509,31 @@
    "energy_J": 500000.0,
    "seen": true,
    "time_s": 30.0,
+   "sidestep_s": 30.0,
+   "shot": {
+    "guns": 2,
+    "fire_km": 10050.0,
+    "light_J": 10000000.0,
+    "vapour_load_J_m2": 0.0007876,
+    "spread_m": 10050.0,
+    "harmless": true
+   },
+   "hammer": null,
+   "push_m": 0.0,
+   "options": {
+    "vaporise": true,
+    "hammer": false,
+    "sidestep": true,
+    "push": false,
+    "close": true
+   },
+   "layer": "stopped",
+   "bare": "through"
+  },
+  "milligram|slow|100000": {
+   "energy_J": 500000.0,
+   "seen": true,
+   "time_s": 100.0,
    "sidestep_s": 30.0,
    "shot": {
     "guns": 2,
@@ -611,6 +691,31 @@
    "layer": "stopped by the rule",
    "bare": "through"
   },
+  "milligram|half|100000": {
+   "energy_J": 2880000.0,
+   "seen": true,
+   "time_s": 41.67,
+   "sidestep_s": 30.0,
+   "shot": {
+    "guns": 2,
+    "fire_km": 10050.0,
+    "light_J": 10000000.0,
+    "vapour_load_J_m2": 0.02613,
+    "spread_m": 4188.0,
+    "harmless": true
+   },
+   "hammer": null,
+   "push_m": 0.0,
+   "options": {
+    "vaporise": true,
+    "hammer": false,
+    "sidestep": true,
+    "push": false,
+    "close": true
+   },
+   "layer": "stopped by the rule",
+   "bare": "through"
+  },
   "milligram|half|150000": {
    "energy_J": 2880000.0,
    "seen": true,
@@ -726,6 +831,31 @@
    "energy_J": 11510000.0,
    "seen": true,
    "time_s": 6.254,
+   "sidestep_s": 30.0,
+   "shot": {
+    "guns": 2,
+    "fire_km": 10050.0,
+    "light_J": 10000000.0,
+    "vapour_load_J_m2": 0.4171,
+    "spread_m": 2095.0,
+    "harmless": true
+   },
+   "hammer": null,
+   "push_m": 0.0,
+   "options": {
+    "vaporise": true,
+    "hammer": false,
+    "sidestep": false,
+    "push": false,
+    "close": true
+   },
+   "layer": "stopped by the rule",
+   "bare": "through"
+  },
+  "milligram|cruise|100000": {
+   "energy_J": 11510000.0,
+   "seen": true,
+   "time_s": 20.85,
    "sidestep_s": 30.0,
    "shot": {
     "guns": 2,
@@ -883,6 +1013,31 @@
    "layer": "through",
    "bare": "through"
   },
+  "gram|slow|100000": {
+   "energy_J": 500000000.0,
+   "seen": true,
+   "time_s": 100.0,
+   "sidestep_s": 30.0,
+   "shot": {
+    "guns": 2,
+    "fire_km": 3179.0,
+    "light_J": 10000000.0,
+    "vapour_load_J_m2": 7.876,
+    "spread_m": 3179.0,
+    "harmless": true
+   },
+   "hammer": null,
+   "push_m": 0.0,
+   "options": {
+    "vaporise": true,
+    "hammer": false,
+    "sidestep": true,
+    "push": false,
+    "close": true
+   },
+   "layer": "through",
+   "bare": "through"
+  },
   "gram|slow|150000": {
    "energy_J": 500000000.0,
    "seen": true,
@@ -1019,6 +1174,31 @@
    "layer": "through",
    "bare": "through"
   },
+  "gram|half|100000": {
+   "energy_J": 2880000000.0,
+   "seen": true,
+   "time_s": 41.67,
+   "sidestep_s": 30.0,
+   "shot": {
+    "guns": 2,
+    "fire_km": 3179.0,
+    "light_J": 10000000.0,
+    "vapour_load_J_m2": 261.3,
+    "spread_m": 1324.0,
+    "harmless": true
+   },
+   "hammer": null,
+   "push_m": 0.0,
+   "options": {
+    "vaporise": true,
+    "hammer": false,
+    "sidestep": true,
+    "push": false,
+    "close": true
+   },
+   "layer": "through",
+   "bare": "through"
+  },
   "gram|half|150000": {
    "energy_J": 2880000000.0,
    "seen": true,
@@ -1134,6 +1314,31 @@
    "energy_J": 11510000000.0,
    "seen": true,
    "time_s": 6.254,
+   "sidestep_s": 30.0,
+   "shot": {
+    "guns": 2,
+    "fire_km": 3179.0,
+    "light_J": 10000000.0,
+    "vapour_load_J_m2": 4171.0,
+    "spread_m": 662.6,
+    "harmless": true
+   },
+   "hammer": null,
+   "push_m": 0.0,
+   "options": {
+    "vaporise": true,
+    "hammer": false,
+    "sidestep": false,
+    "push": false,
+    "close": true
+   },
+   "layer": "through",
+   "bare": "through"
+  },
+  "gram|cruise|100000": {
+   "energy_J": 11510000000.0,
+   "seen": true,
+   "time_s": 20.85,
    "sidestep_s": 30.0,
    "shot": {
     "guns": 2,
@@ -1291,6 +1496,31 @@
    "layer": "through",
    "bare": "through"
   },
+  "kilogram|slow|100000": {
+   "energy_J": 500000000000.0,
+   "seen": true,
+   "time_s": 100.0,
+   "sidestep_s": 30.0,
+   "shot": null,
+   "hammer": {
+    "fire_km": 98000.0,
+    "light_J": 20000000.0,
+    "vapour_load_J_m2": 8.286,
+    "spread_m": 98000.0,
+    "harmless": true,
+    "longest_wave_nm": 1.606
+   },
+   "push_m": 2.062,
+   "options": {
+    "vaporise": false,
+    "hammer": true,
+    "sidestep": true,
+    "push": false,
+    "close": true
+   },
+   "layer": "through",
+   "bare": "through"
+  },
   "kilogram|slow|150000": {
    "energy_J": 500000000000.0,
    "seen": true,
@@ -1427,6 +1657,31 @@
    "layer": "through",
    "bare": "through"
   },
+  "kilogram|half|100000": {
+   "energy_J": 2880000000000.0,
+   "seen": true,
+   "time_s": 41.67,
+   "sidestep_s": 30.0,
+   "shot": null,
+   "hammer": {
+    "fire_km": 95200.0,
+    "light_J": 20000000.0,
+    "vapour_load_J_m2": 291.3,
+    "spread_m": 39670.0,
+    "harmless": true,
+    "longest_wave_nm": 1.653
+   },
+   "push_m": 0.8844,
+   "options": {
+    "vaporise": false,
+    "hammer": true,
+    "sidestep": true,
+    "push": false,
+    "close": true
+   },
+   "layer": "through",
+   "bare": "through"
+  },
   "kilogram|half|150000": {
    "energy_J": 2880000000000.0,
    "seen": true,
@@ -1556,6 +1811,31 @@
    "options": {
     "vaporise": false,
     "hammer": false,
+    "sidestep": false,
+    "push": false,
+    "close": true
+   },
+   "layer": "through",
+   "bare": "through"
+  },
+  "kilogram|cruise|100000": {
+   "energy_J": 11510000000000.0,
+   "seen": true,
+   "time_s": 20.85,
+   "sidestep_s": 30.0,
+   "shot": null,
+   "hammer": {
+    "fire_km": 90410.0,
+    "light_J": 20000000.0,
+    "vapour_load_J_m2": 5156.0,
+    "spread_m": 18850.0,
+    "harmless": true,
+    "longest_wave_nm": 1.741
+   },
+   "push_m": 0.466,
+   "options": {
+    "vaporise": false,
+    "hammer": true,
     "sidestep": false,
     "push": false,
     "close": true

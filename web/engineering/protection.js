@@ -144,6 +144,8 @@ function leadKeys(s) {
   return s.attitude === 'BOW_FIRST' ? ['front', 'bow'] : ['stern', 'armour', 'cover'];
 }
 
+const CURTAIN_M = 390, CURTAIN_AHEAD_M = 230;
+const curtainX = T => Math.min(T.W - 26, T.cx + CURTAIN_AHEAD_M * T.k);
 function drawSide(dt) {
   const s = S(), m = s.mechanisms, ctx = sctx, T = sideTransform(), g = G, k = T.k;
   ctx.setTransform(ui.dpr, 0, 0, ui.dpr, 0, 0); ctx.clearRect(0, 0, ui.w, ui.h);
@@ -154,8 +156,10 @@ function drawSide(dt) {
     const n = Math.round((touch ? 70 : 140) * Math.max(0.12, Math.min(1, (Math.log10(s.row.hazard_rate + 1e-6) + 3) / 4.5)));
     const len = 8 + 30 * vrel, drift = calm ? 0 : ui.t * (0.25 + 0.6 * vrel);
     ctx.strokeStyle = COL.dust; ctx.lineWidth = 1;
+    const wall = ui.curtain ? curtainX(T) : -Infinity;
     for (let i = 0; i < n; i++) {
       const x = ((hash(i) - drift * (0.6 + 0.8 * hash(i + 99))) % 1 + 1) % 1 * (T.W + 60) - 30, y = hash(i + 7) * ui.h;
+      if (x < wall && Math.abs(y - T.cy) < CURTAIN_M / 2 * k) continue;
       ctx.globalAlpha = 0.25 + 0.45 * hash(i + 3); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y); ctx.stroke();
     }
     ctx.globalAlpha = 1;
@@ -275,6 +279,16 @@ function drawSide(dt) {
       ctx.beginPath(); ctx.moveTo(a - 6, b - 6); ctx.lineTo(a + 6, b); ctx.lineTo(a - 6, b + 6); ctx.stroke(); ctx.setLineDash([]);
       if (sg > 0) text(ctx, 'dust guns · zero credit', a, b - 12, COL.fiction, 'center');
     }
+  }
+
+  if (ui.curtain) {
+    const x = curtainX(T), half = CURTAIN_M / 2 * k; ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, T.cy - half); ctx.lineTo(x, T.cy + half); ctx.stroke();
+    ctx.fillStyle = '#d5bd85'; for (const y of [-half, half]) { ctx.beginPath(); ctx.arc(x, T.cy + y, 4, 0, 7); ctx.fill(); }
+    if (ui.names) text(ctx, 'Curtain', x - 8, Math.max(70, T.cy - half + 16), '#cfe6ff', 'right', true);
+  }
+  if (ui.scouts) for (const dy of [-0.24, 0, 0.24]) {
+    const x = T.W - 34, y = T.cy + dy * ui.h; ctx.strokeStyle = COL.sensing; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(T.P(G.turret.hinge_x, 0)[0], T.cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = COL.sensing; ctx.beginPath(); ctx.moveTo(x + 8, y); ctx.lineTo(x, y - 6); ctx.lineTo(x - 8, y); ctx.lineTo(x, y + 6); ctx.fill(); if (ui.names && !dy) text(ctx, 'Scouts', x, y - 12, COL.sensing, 'center', true);
   }
 
   // ---- what is not covered (Science Baseline: always shown) ----
@@ -456,7 +470,7 @@ async function main() {
   requestAnimationFrame(frame);
   window.__protection = {
     ready: true, data: D, state: () => ({ id: S().id, i: ui.i, view: ui.view, frame: ui.frame, phi: ui.phi, layers: [...ui.on], playing: ui.playing }),
-    parts: Object.keys(COMP), plainly: on => { ui.plain = on; ui.counts = !on; ui.names = true; resize(); }, names: on => { ui.names = on; ui.dirty = true; },
+    parts: Object.keys(COMP), helpers: ({ curtain = false, scouts = false } = {}) => { Object.assign(ui, { curtain, scouts }); ui.dirty = true; }, plainly: on => { ui.plain = on; ui.curtain = ui.scouts = false; ui.counts = !on; ui.names = true; resize(); }, names: on => { ui.names = on; ui.dirty = true; },
     select: id => select(D.states.findIndex(s => s.id === id)), view: v => radio('view', 'view', v), frame: f => radio('frame', 'frame', f),
     layer: (k, on) => { const c = $(`[data-layer="${k}"]`); if (c.checked !== on) c.click(); }, settle: () => { ui.phi = ui.phiTo; ui.dirty = true; },
   };
