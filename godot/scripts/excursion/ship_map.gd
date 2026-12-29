@@ -40,7 +40,7 @@ var title := Label.new()
 var caption := Label.new()
 var go := Button.new()
 var close := Button.new()
-var stops := RichTextLabel.new()          # the walk's checklist: a tap on a row shows the way there
+var stops := WfStopLine.new()             # the walk's stops: a tap on a station shows the way there
 var stops_button := Button.new()
 var zoom := Button.new()
 var room_labels: Array = []               # {label, id of its checkpoint}
@@ -278,6 +278,7 @@ func _show_whole_ship(yes: bool) -> void:
 	whole_ship = yes
 	dist = (WHOLE_SHIP_M if yes else RINGS_M) * (UPRIGHT_FARTHER if size.y > size.x else 1.0)
 	zoom.text = "Show the rings" if yes else "Whole ship"
+	zoom.icon = WfMenuIcons.picture("inside" if yes else "ship")
 
 ## Marks and names keep their size on the screen while the walk's map zooms from the whole ship into the rings.
 func _size_marks() -> void:
@@ -339,20 +340,14 @@ func _paint_pins() -> void:
 
 func _list_stops() -> void:
 	var t = host.tour
-	var rows := []
-	for i in t.checkpoints.size():
+	var shown: int = selected if selected >= 0 else t.suggested
+	stops.show_stops(range(t.checkpoints.size()).map(func(i):
 		var cp: Dictionary = t.checkpoints[i]
-		var shown: bool = i == (selected if selected >= 0 else t.suggested)
-		var mark := "[x]" if t.is_done(cp) else ("[>]" if shown else "[ ]")
-		rows.append("%s  [url=%d][color=%s]%s[/color][/url]" % [WfKeyText.rich(mark), i,
-			(WfHabitatTour.COLOR_NEXT if shown else Color(0.86, 0.90, 0.95)).to_html(false), cp["title"]])
-	if host.learning != null and not host.learning.stations.is_empty():
-		rows.append("[color=#8fb4ff]%s[/color]" % host.learning.count_line())
-	stops.text = "\n".join(rows)
-	stops.reset_size()
+		return {"title": cp["title"], "icon": WfStopLine.icon_of(cp), "line": TRUNK_COLOR if int(cp["ring"]) < 0 else RING_COLORS[int(cp["ring"])], "done": t.is_done(cp), "shown": i == shown}),
+		host.learning.count_line() if host.learning != null and not host.learning.stations.is_empty() else "")
 
-func _choose_row(meta: Variant) -> void:
-	selected = int(str(meta))
+func _choose_stop(i: int) -> void:
+	selected = i
 	_paint_pins()
 	_update_path()
 
@@ -470,7 +465,8 @@ func _ui() -> void:
 	title.add_theme_constant_override("outline_size", 6)
 	add_child(title)
 	close.text = "Close map"
-	close.custom_minimum_size = Vector2(120, 48)
+	WfMenuLook.dress(close, "close")
+	close.custom_minimum_size = Vector2(130, 48)
 	close.pressed.connect(close_map)
 	add_child(close)
 	caption.add_theme_font_size_override("font_size", 17)
@@ -480,7 +476,8 @@ func _ui() -> void:
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(caption)
 	go.text = "Guide me there"
-	go.custom_minimum_size = Vector2(170, 48)
+	WfMenuLook.dress(go, "walk" if _is_walk() else "flight", true)
+	go.custom_minimum_size = Vector2(180, 48)
 	go.pressed.connect(func():
 		host.tour.choose(selected)
 		selected = -1
@@ -496,20 +493,15 @@ func _ui() -> void:
 	_layout()
 
 func _walk_ui() -> void:
-	stops.bbcode_enabled = true
-	stops.fit_content = true
-	stops.scroll_active = false
-	stops.autowrap_mode = TextServer.AUTOWRAP_OFF
-	stops.meta_underlined = false
-	stops.add_theme_constant_override("line_separation", 7)
-	stops.add_theme_stylebox_override("normal", WfKeyText.dark_panel(0.7))
-	stops.meta_clicked.connect(_choose_row)
+	stops.chosen.connect(_choose_stop)
 	add_child(stops)
-	zoom.custom_minimum_size = Vector2(150, 48)
+	WfMenuLook.dress(zoom, "inside")
+	zoom.custom_minimum_size = Vector2(160, 48)
 	zoom.pressed.connect(func(): _show_whole_ship(not whole_ship))
 	add_child(zoom)
 	stops_button.text = "Stops"
-	stops_button.custom_minimum_size = Vector2(90, 48)
+	WfMenuLook.dress(stops_button, "sections")
+	stops_button.custom_minimum_size = Vector2(104, 48)
 	stops_button.pressed.connect(func():
 		stops_shown = not stops_shown
 		_layout())
@@ -517,10 +509,8 @@ func _walk_ui() -> void:
 
 func _place_walk_ui(s: Vector2, compact: bool) -> void:
 	cam.keep_aspect = Camera3D.KEEP_WIDTH if s.y > s.x else Camera3D.KEEP_HEIGHT
-	stops.add_theme_font_size_override("normal_font_size", 13 if compact else 16)
-	stops.add_theme_constant_override("line_separation", 3 if compact else 7)
 	stops.visible = stops_shown
-	stops.reset_size()
+	stops.fit(s.y - ((182.0 if s.y > s.x else 66.0) if compact else 52.0) - (160.0 if compact and s.y > s.x else 10.0 if compact else 130.0))
 	stops_button.visible = compact
 	if compact:
 		title.visible = false

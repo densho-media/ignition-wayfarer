@@ -37,6 +37,7 @@ var list := VBoxContainer.new()
 var scroll := ScrollContainer.new()
 var detail := Label.new()
 var buttons := HFlowContainer.new()
+var sheet := WfMenuSheet.new()                 # the drawn menus: the sound map, and the keyboard where the window has room for it
 var card := PanelContainer.new()
 var card_head := Label.new()
 var card_body := Label.new()
@@ -73,6 +74,7 @@ func _ready() -> void:
 	add_child(panel)
 	col.add_theme_constant_override("separation", 10)
 	panel.add_child(col)
+	add_child(sheet)
 	_style(title, 24, WfReviewGuide.C_TITLE)
 	_style(body, 16, WfReviewGuide.C_BODY)
 	_style(status, 15, WfReviewGuide.C_OK)
@@ -336,6 +338,8 @@ func card_shown() -> bool:
 
 func _process(dt: float) -> void:
 	_show_captions()
+	if sheet.visible:
+		sheet.layout(I.touch.safe if I.compact() else [0.0, 0.0, 0.0, I.touch.PAGE_FOOT_PX], I.touch.PAGE_ROW if I.compact() else Vector2.ZERO)
 	if I.compact():
 		_compact_layout()
 	if state in ["listen", "validate"] and not armed and not Input.is_anything_pressed():
@@ -782,7 +786,8 @@ func _show() -> void:
 		return
 	var modal := state != ""
 	dim.visible = modal
-	panel.visible = modal
+	sheet.visible = state == "sound" or state == "codex" and _keyboard_fits()
+	panel.visible = modal and not sheet.visible
 	controls_button.visible = not modal and I.experience != "" and not I.compact()
 	controls_button.text = "Controls  %s" % I.label("ui.codex")
 	sound_button.visible = controls_button.visible
@@ -844,7 +849,10 @@ func _show() -> void:
 			_hint("Backspace", "choose again")
 			_button("Choose again", _choose_again)
 		"codex":
-			_show_codex()
+			if sheet.visible:
+				_show_the_keyboard()
+			else:
+				_show_codex()
 		"sound":
 			_show_sound()
 
@@ -870,14 +878,53 @@ func _show_setup(a: Dictionary) -> void:
 		_button("Play with the controller", controller_only)
 
 func _show_sound() -> void:
-	title.text = "SOUND"
-	body.text = WfSound.ABOUT
-	_hint("Up / Down arrow", "choose")
-	_hint(I.label("ui.confirm"), "switch", "next")
-	_hint("Esc", "back" if sound_returns_to == "codex" else "close", "exit")
-	for i in WfSound.ROWS.size():
-		_button(WfSound.row_text(WfSound.ROWS[i]), _press_sound_row.bind(i), i == sound_pick)
-	_button("Close (Esc)", _close_sound)
+	I.touch.show_sound_on(sheet, func(row: String): _press_sound_row(WfSound.ROWS.map(func(r): return r[0]).find(row)))
+	var picked: WfMenuPlace = sheet.map.places()[sound_pick]
+	picked.focus_mode = Control.FOCUS_ALL
+	picked.grab_focus()
+	_add_place("Close" if sound_returns_to != "codex" else "Back", _close_sound, "close" if sound_returns_to != "codex" else "previous", WfMenuSheet.CLOSE)
+	sheet.tell_keys("[Up arrow] [Down arrow] choose   [%s] switch   [Esc] %s" % [I.label("ui.confirm"), "back" if sound_returns_to == "codex" else "close"])
+
+func _add_place(text: String, f: Callable, icon: String, spot: String, tone := WfMenuPlace.Tone.PLAIN) -> void:
+	var place := WfMenuPlace.make(text, icon, spot, "", tone)
+	place.focus_mode = Control.FOCUS_NONE
+	place.pressed.connect(f)
+	sheet.add(place)
+
+func _keyboard_fits() -> bool:
+	return not I.compact() and not codex_all and WfKeyboardPicture.fits(get_viewport().get_visible_rect().size)
+
+const KEYBOARD_LINES := [["keys", "keys", "Every key"], ["read", "lessons", "Reading"], ["pad", "stick", "Controller"], ["senses", "look", "See and hear"]]
+
+## The controls drawn as the keyboard they are on (WfKeyboardPicture); a small window and "every context" keep the list.
+func _show_the_keyboard() -> void:
+	var s: Dictionary = I.ACTIONS[codex_pick]
+	var board := WfKeyboardPicture.new(I, _codex_ids(), codex_pick, s.what, KEYBOARD_LINES)
+	board.chosen.connect(_pick)
+	board.redraw = sheet.map.queue_redraw
+	var kept := "" if I.persistent() and I.storage_ok else "Kept for this visit only."
+	sheet.begin("Controls", message if message != "" else kept if kept != "" else "Press a key on the board to see what it does. Amber edges: what you need to move.", board)
+	sheet.words.add_theme_color_override("font_color", WfMenuLook.QUIET.lightened(0.25) if message == "" else WfReviewGuide.C_OK if message_ok else WfReviewGuide.C_BAD)
+	_add_place("Change key", _rebind_pick, "keys", "picked", WfMenuPlace.Tone.MAIN)
+	_add_place("Add", _add_pick, "plus", "picked")
+	_add_place("Remove", _remove_pick, "minus", "picked")
+	_add_place("Suggested", _restore_pick, "again", "picked")
+	if s.kind == "hold":
+		_add_place("Hold or toggle: %s" % ("toggle" if I.toggles.has(s.id) else "hold"), _toggle_hold, "hands", "picked")
+	if I.experience != "":
+		_add_place("Set up again", _setup_again, "tasks", "keys")
+	_add_place("Suggested for all", _restore_all, "again", "keys")
+	_add_place("Clear all", _clear_all, "close", "keys")
+	_add_place("Show every context", _toggle_all, "more", "keys")
+	_add_place("Text: %d %%" % roundi(I.ui_scale * 100.0), _cycle_scale, "expand", "read")
+	_add_place("Lessons: %s" % I.preference.to_lower(), _cycle_pref, "tips", "read")
+	_add_place("Replay lessons", _replay, "again", "read")
+	_add_place("Dead zone: %.2f" % I.stick_deadzone, _cycle_deadzone, "position", "pad")
+	_add_place("Sensitivity: ×%.2f" % I.stick_sensitivity, _cycle_sensitivity, "speed", "pad")
+	_add_place("Graphics: %s" % I.quality.setting_label(), _cycle_graphics, "picture", "senses")
+	_add_place("Sound: %s" % WfSound.value_text("on"), open_sound, "sound" if WfSound.on else "silent", "senses", WfMenuPlace.Tone.ON if WfSound.on else WfMenuPlace.Tone.OFF)
+	_add_place("Close", _leave_modal, "close", WfMenuSheet.CLOSE)
+	sheet.tell_keys("[Up arrow] [Down arrow] choose   [%s] change   [Insert] add   [Delete] remove   [Backspace] suggested   [Tab] every context   [A] sound   [Esc] close" % I.label("ui.confirm"))
 
 func _show_codex() -> void:
 	title.text = "CONTROLS"
@@ -1018,7 +1065,7 @@ func _pick(i: int) -> void:
 
 func _show_captions() -> void:
 	caption_label.text = WfSound.caption_text()
-	caption_box.visible = caption_label.text != "" and state == ""
+	caption_box.visible = caption_label.text != "" and state == "" and not I.touch.is_modal()
 
 func _show_card() -> void:
 	toast_box.visible = toast_label.text != "" and state == ""

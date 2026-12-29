@@ -34,7 +34,10 @@ func follow(other: WfFlightModel) -> void:
 	span_au = _span_wanted()
 
 func _orbit(id: String) -> PackedVector2Array:
-	var shape := WfSolarCatalogue.ellipse_shape(voyage.tracks.catalogue.bodies[id]["orbit"], voyage.tracks.jd(voyage.t))
+	return orbit_au(voyage, id)
+
+static func orbit_au(of: WfVoyage, id: String) -> PackedVector2Array:
+	var shape := WfSolarCatalogue.ellipse_shape(of.tracks.catalogue.bodies[id]["orbit"], of.tracks.jd(of.t))
 	var a_au: float = shape["a_m"] / AU
 	var points := PackedVector2Array()
 	for i in ORBIT_POINTS + 1:

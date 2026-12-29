@@ -13,6 +13,7 @@ const BAR_WIDEST_PX := 1180.0
 const BAR_MARGIN_PX := 12.0
 const BAR_FONT_PX := 14
 const BAR_FONT_PHONE_PX := 13
+const BAR_ICON_PX := 18
 const OUTSIDE_SUN_SHARE := 0.5
 const DRIFT_LOOP_S := 10.0
 const DRIFT_PUSH_SHARE := 0.12
@@ -136,9 +137,12 @@ func _build_open_button() -> void:
 	open_button.pressed.connect(func(): enter(_nearest_set()))
 	add_child(open_button)
 
-func _button(text: String, tip: String, action: Callable) -> Button:
+func _button(text: String, tip: String, action: Callable, icon := "") -> Button:
 	var b := Button.new()
 	b.text = text
+	if icon != "":
+		b.icon = WfMenuIcons.picture(icon)
+		b.add_theme_constant_override("icon_max_width", BAR_ICON_PX)
 	if not WfInput.compact():
 		b.tooltip_text = tip
 	b.focus_mode = Control.FOCUS_NONE
@@ -156,22 +160,22 @@ func _build_bar() -> void:
 	words.default_font_size = BAR_FONT_PHONE_PX if WfInput.compact() else BAR_FONT_PX
 	row.theme = words
 	bar.add_child(row)
-	row.add_child(_button("<", "Previous set (up arrow)", func(): show_camera(set_i - 1, 0)))
+	row.add_child(_button("", "Previous set (up arrow)", func(): show_camera(set_i - 1, 0), "previous"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.custom_minimum_size = Vector2(150, 44)
 	row.add_child(title)
-	row.add_child(_button(">", "Next set (down arrow)", func(): show_camera(set_i + 1, 0)))
-	camera_button = _button("", "Next camera of this set (left and right arrows)", func(): show_camera(set_i, camera_i + 1))
-	mood_button = _button("", "Next light (1 to %d)" % film.get("moods", []).size(), func(): set_mood(mood_i + 1))
-	people_button = _button("", "Show or hide the people (H)", func(): show_people(not people_shown))
-	drift_button = _button("", "Let the camera drift in a %d second loop (M)" % int(DRIFT_LOOP_S), func(): drift(not drifting))
+	row.add_child(_button("", "Next set (down arrow)", func(): show_camera(set_i + 1, 0), "next"))
+	camera_button = _button("", "Next camera of this set (left and right arrows)", func(): show_camera(set_i, camera_i + 1), "film")
+	mood_button = _button("", "Next light (1 to %d)" % film.get("moods", []).size(), func(): set_mood(mood_i + 1), "light")
+	people_button = _button("", "Show or hide the people (H)", func(): show_people(not people_shown), "people")
+	drift_button = _button("", "Let the camera drift in a %d second loop (M)" % int(DRIFT_LOOP_S), func(): drift(not drifting), "drift")
 	for b in [camera_button, mood_button, people_button, drift_button]:
 		row.add_child(b)
-	row.add_child(_button("Save", "4K picture (P)", func(): save("plain")))
-	row.add_child(_button("No background", "4K picture of the set without its walls (T)", func(): save("transparent")))
-	row.add_child(_button("Depth", "4K depth picture: white is near (D)", func(): save("depth")))
-	row.add_child(_button("Leave", "Back to the walk (Esc)", leave))
+	row.add_child(_button("Save", "4K picture (P)", func(): save("plain"), "save"))
+	row.add_child(_button("No background", "4K picture of the set without its walls (T)", func(): save("transparent"), "picture_cut"))
+	row.add_child(_button("Depth", "4K depth picture: white is near (D)", func(): save("depth"), "depth"))
+	row.add_child(_button("Leave", "Back to the walk (Esc)", leave, "leave"))
 
 func _nearest_set() -> int:
 	var best := 0

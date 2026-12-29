@@ -14,37 +14,37 @@ const RESULT_READ_FOR_S := 4.0
 const DISTANCE := "distance"
 
 const LIST := [
-	{"id": "ball", "perspective": "interior", "lesson": "weight", "title": "Drop a ball", "asks": "Where does it land when the floor turns?",
+	{"id": "ball", "icon": "ball", "at": "ring_a", "perspective": "interior", "lesson": "weight", "title": "Drop a ball", "asks": "Where does it land when the floor turns?",
 		"why": "The ball keeps the speed the ring gave it and flies straight on. The floor is farther out and moves faster, so its mark runs ahead of the ball.",
 		"certainty": "Physics. The ring's size and speed are this ship's design.", "science": ["engineering/human-g/", "Human limits"]},
-	{"id": "air", "perspective": "interior", "lesson": "life", "title": "Stop the air unit", "asks": "How long does the garden ring stay fit to live in?",
+	{"id": "air", "icon": "leaf", "at": "ring_b", "perspective": "interior", "lesson": "life", "title": "Stop the air unit", "asks": "How long does the garden ring stay fit to live in?",
 		"why": "A ring full of air takes our breath for hours before it matters. Heat has no way out but the cooling, so it is felt within minutes.",
 		"certainty": "Model: the ring's air as one well mixed room, on a training copy with this ship's design values. Open: how large the surfaces that give the heat off must be."},
-	{"id": "fixture", "perspective": "exterior", "title": "Check a fixture", "asks": "Is a mount of the Bow Shield sound? The drone looks behind it.",
+	{"id": "fixture", "icon": "inspect", "at": "fixture", "perspective": "exterior", "title": "Check a fixture", "asks": "Is a mount of the Bow Shield sound? The drone looks behind it.",
 		"why": "The Bow Shield meets the dust first, and its fixtures carry the panels. A drone gets behind them while you keep hold of the rail.",
 		"certainty": "A look, not a load test. The fixtures are this ship's design; the way the work is done is made up for practice.", "science": ["engineering/dust/", "Dust impacts"]},
-	{"id": "drone", "perspective": "exterior", "title": "Bring the drone back", "asks": "It drifts away. What does it cost to stop it and bring it home?",
+	{"id": "drone", "icon": "drone_home", "at": "HOME", "perspective": "exterior", "title": "Bring the drone back", "asks": "It drifts away. What does it cost to stop it and bring it home?",
 		"why": "Nothing slows the drone but its own gas. Every bit of speed is paid for twice, once to start and once to stop, so a slow way home is a cheap one.",
 		"certainty": "Physics: cold gas and momentum. The drone's tank and thrusters are this ship's design.", "science": ["engineering/mission/", "The 0.016 c leg"]},
-	{"id": "cooling", "perspective": "helm", "title": "Find the cold blade", "asks": "One of three blades stops cooling. Fly on slower, or go and look?",
+	{"id": "cooling", "icon": "cold", "at": "blade", "perspective": "helm", "title": "Find the cold blade", "asks": "One of three blades stops cooling. Fly on slower, or go and look?",
 		"why": "The drive's heat can only leave as light from the blades. With one blade less the engine has to run slower, or the lithium gets too hot.",
 		"certainty": "Simple model, made-up fault. Design target: how little of the drive's heat reaches the ship. Research has not shown this yet.",
 		"science": ["engineering/fusion/", "Energy budget"]},
-	{"id": "burn", "perspective": "helm", "group": DISTANCE, "title": "A first burn", "asks": "How much speed does an hour of the engine buy?",
+	{"id": "burn", "icon": "flame", "at": "burn", "perspective": "helm", "group": DISTANCE, "title": "A first burn", "asks": "How much speed does an hour of the engine buy?",
 		"why": "The engine throws out little matter, very fast. The push is soft but lasts, so speed comes from time. In space nothing slows the ship: stopping costs a burn as well.",
 		"certainty": "Our flight model with this ship's masses and thrust. Design target: the exhaust speed, which no engine has shown. A training burn, not the ship's First Ignition.",
 		"science": ["engineering/burn/", "The Burn"]},
-	{"id": "delay", "perspective": "helm", "group": DISTANCE, "title": "Ask the Earth", "asks": "Does the answer come before it is too late?",
+	{"id": "delay", "icon": "dish", "at": "delay", "perspective": "helm", "group": DISTANCE, "title": "Ask the Earth", "asks": "Does the answer come before it is too late?",
 		"why": "A radio call travels at the speed of light and not a bit faster. Beyond the Moon nobody can steer the ship from the Earth, so it needs a crew that may decide.",
 		"certainty": "Physics: the light time. The places are where this model has the planets on the day the ship leaves. The faults are made up; how long each may last comes from the ship's own models, in which the ring's air is one well mixed room."},
-	{"id": "sunlight", "perspective": "helm", "group": DISTANCE, "title": "Live on sunlight", "asks": "How large would the solar panels have to be out there?",
+	{"id": "sunlight", "icon": "sunlight", "at": "sunlight", "perspective": "helm", "group": DISTANCE, "title": "Live on sunlight", "asks": "How large would the solar panels have to be out there?",
 		"why": "Sunlight spreads over a larger and larger sphere. Twice as far out, a quarter is left; at 3,000 times the Earth's distance, a nine millionth. So the ship carries its own fire.",
 		"certainty": "Measured: the sunlight near the Earth. Physics: how it thins. Estimates: solar cells that keep 30 %, though real ones do worse in faint light, and the power the coasting ship needs."},
-	{"id": "return", "perspective": "helm", "group": DISTANCE, "title": "Come home again", "asks": "How fast may we fly out and still come back?",
+	{"id": "return", "icon": "return", "at": "return", "perspective": "helm", "group": DISTANCE, "title": "Come home again", "asks": "How fast may we fly out and still come back?",
 		"why": "The first burn has to push the propellant of all the later ones. Fly out twice as fast, and the tanks are empty where the way home begins.",
 		"certainty": "Physics: the rocket equation, on a straight way at full thrust. Design targets: the exhaust speed and the tanks. Left out: any reserve, food, wear, repairs and dust. A trip that closes here is not yet a trip that can be flown.",
 		"science": ["engineering/mission/", "The 0.016 c leg"]},
-	{"id": "dust", "perspective": "helm", "group": DISTANCE, "title": "A grain of dust", "asks": "What does a grain do at the speed of our cruise?",
+	{"id": "dust", "icon": "grain", "at": "dust", "perspective": "helm", "group": DISTANCE, "title": "A grain of dust", "asks": "What does a grain do at the speed of our cruise?",
 		"why": "Energy grows with the square of the speed. Ten times faster means a hundred times the energy, so a grain nobody would feel becomes a blow.",
 		"certainty": "Physics: the energy. Walls of this kind have been tested to about 10 km/s, and the ship cruises 480 times faster. Beyond the tests every rule is a guess, in both directions. How much dust there is on the way is an estimate as well.",
 		"science": ["engineering/dust/", "Dust impacts"]},
@@ -199,9 +199,7 @@ static func arrival_line() -> String:
 	return "%s. This is a practice ship; your own visit waits." % title() if under_way() != "" else "Your own visit goes on where you left it."
 
 static func list_words(of_group := "") -> String:
-	return "\n".join(["A few minutes each, in any order, on a practice ship. Your own visit waits as it is." if of_group == ""
-			else "Set one thing, see what follows, try again. On a practice ship at the helm; your own flight waits."]
-		+ offered(of_group).map(func(job): return "%s: %s" % [job["title"], job["asks"]]))
+	return "A few minutes each, in any order, on a practice ship. Your own visit waits as it is." if of_group == "" else "Set one thing, see what follows, try again. On a practice ship at the helm; your own flight waits."
 
 static func words() -> String:
 	return WfSession.assignments["seen"] if finished() else of(under_way())["asks"]

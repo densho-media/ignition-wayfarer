@@ -629,11 +629,32 @@ model's thrust (`plume.gdshader`; places from `wf_eva_ops.json` `engines`), `key
 `distance_test.gd` the far-coordinate test. Check `flight` (`scripts/flight/check_flight.gd`, `res://scenes/helm.tscn -- --training --check-flight`,
 WF_GODOT_FLIGHT) in `runtime-export` and the web package; the `walk` part of `web_check.py` flies the helm leg on a phone.
 
+**Drawn menus.** A menu shows what its entries have to do with each other: a place on a picture and a line to it, never a list of words
+(`scripts/menus/`). `WfMenuSheet` is the whole-screen sheet, `WfMenuMap` holds the places (`WfMenuPlace`, buttons with an icon and a name) and
+one `WfMenuPicture`, which says where they stand and draws what is behind them. A wide screen gets the picture lying down with its places above
+and below, a tall one gets it upright with its places beside it. The ship in them is `WfShipDrawing`, the package's own solids from the side.
+
+| Menu | What its entries share | Picture |
+| --- | --- | --- |
+| Where do you want to go? (helm) | direction, distance, whether the way is free | `solar_chart.gd`: true directions and orbit order on the day, distances squeezed; the way, the Sun in the way, the tanks |
+| More (helm) | where along the voyage it acts | `course_picture.gd`: Yard, last stop, ship, goal |
+| More (spacewalk) | whom it acts on | `lines_picture.gd`: you, the drone, the ship |
+| Help on a phone | where the control is on the screen | `screen_picture.gd`: the real screen, small; settings on lines |
+| Touch welcome | which thumb and button does what | `welcome_picture.gd` |
+| Sound (touch and keyboard) | how each source reaches the ear | `sound_picture.gd` |
+| Short assignments, Distance and speed | where on the ship, how far out | `ship_picture.gd`, `distance_picture.gd` |
+| Controls (F10) | where the key is | `keyboard_picture.gd`; "every context" and small windows keep the list |
+| Stops on the walk's map | the order of the walk and the ring | `stop_line.gd` |
+
+`menu_icons.gd` is the one icon family (vectors on a 24-unit grid, as `wos.ICONS` on the site) and says which icon an action wears
+(`OF_ACTION`), on the touch buttons, the small screen, the keyboard and the menus alike. `menu_look.gd` holds the colours: amber is chosen or
+next, green is where you are, grey is shut. One-question dialogs (setup, a key already in use) stay dialogs.
+
 **Voyage (#202).** `WfSession.fly("voyage")` starts the flight (`"training"`, the #88 scenario, only with `--training` for check `flight`); `WfVoyage` (`scripts/flight/voyage.gd`) extends `WfFlightModel` with the
 phases MOORED, TOW, CLEAR, TURN, BURN, COAST, FLIP, BRAKE, PORT and LOST and reads `generated/wf_voyage_v1.json` (copied like the training
 scenario's file; written by `python3 src/wayfarer/voyage_scenario.py`). `orbit_tracks.gd` turns the solar catalogue into smooth tracks for the
 integration, `solar_view.gd` draws the voyage with `WfCelestialView`, `voyage_helm.gd` holds the voyage's part of the helm (desk, look ahead,
-yard, readings), `helm_camera.gd` the shot of each phase and the handover to the visitor, `voyage_desk.gd` the destinations, `voyage_preview.gd` the look ahead, `helm_yard.gd` the staged yard and tugs, `sky_names.gd` the names
+yard, readings), `helm_camera.gd` the shot of each phase and the handover to the visitor, `voyage_desk.gd` the destinations on a chart of the Solar System (`scripts/menus/solar_chart.gd`), `voyage_preview.gd` the look ahead, `helm_yard.gd` the staged yard and tugs, `sky_names.gd` the names
 and `voyage_map.gd` the map. `warp()` is the chosen warp held down by `pace_limit()` while a scene is
 shown or a near body sweeps the sky; the pacing sets only the tick's mission time, so the flight stays bit for bit the same. The saved state holds no list of
 pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`).
