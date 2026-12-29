@@ -150,7 +150,7 @@ function wire() {
     $('play').textContent = playing ? '❚❚' : '▶'; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
     if (playing) loop(); else draw(0);
   });
-  new ResizeObserver(() => { size(); if (!playing) draw(0); }).observe(stage);
+  new ResizeObserver(() => { size(); nameTheEngine(); if (!playing) draw(0); }).observe(stage);
   new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; if (visible && playing) loop(); }).observe(stage);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && playing) loop(); });
 }
@@ -274,6 +274,7 @@ function dot(x, y, r, c, ring) {
   if (ring) { ctx.strokeStyle = c; ctx.lineWidth = 1.5; ctx.stroke(); } else { ctx.fillStyle = c; ctx.fill(); }
 }
 function label(x, y, txt, c = COL.muted, align = 'left', size = 12) {
+  if (plain) return;
   ctx.fillStyle = c; ctx.font = `${size}px ${tok('--mono', 'monospace')}`; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y);
 }
 function wiggle(p) {
@@ -287,6 +288,7 @@ function wiggle(p) {
   ctx.strokeStyle = COL.photon; ctx.lineWidth = 1.4; ctx.stroke();
 }
 function legend(items) {
+  if (plain) return;
   // wraps onto a second line on narrow stages instead of dropping entries
   ctx.font = `12px ${tok('--mono', 'monospace')}`;
   const rows = [[]]; let x = 12;
@@ -377,6 +379,7 @@ function drawBudget(t) {
   const r = R, top = narrow ? 94 : 78, hT = H - top - 46, gap = 10, colW = 14;
   const x0 = narrow ? 14 : 30, x1 = W * (narrow ? 0.3 : 0.36), x2 = W * (narrow ? 0.55 : 0.7);
   const fusion = r.pt.charged + r.pt.neutron;                    // = 1
+  if (plain) return drawPlainBudget();
   const minH = v => v > 0 ? Math.max(2, v * (hT - 3 * gap)) : 0;
   // stage 1
   ctx.fillStyle = COL.p; ctx.fillRect(x0, top, colW, hT);
@@ -435,6 +438,36 @@ function drawBudget(t) {
     dot(xx, top + 4 + (r.thrust * scale - 8) * ((i * 0.37) % 1), 1.8, COL.thrust);
   }
 }
+// The steps of the page: the same shares as four streams with plain words, and the engine without its captions.
+let plain = false, placeNames = () => {};
+const PLAIN_COLOURS = { push: COL.thrust, side: COL.muted, heat: COL.heat, space: COL.photon };
+const shares = () => ({ push: R.thrust, side: R.spread, heat: R.heat, space: R.escape });
+function drawPlainBudget() {
+  const words = { push: 'Push', side: 'Sideways', heat: 'Heat in the ship', space: 'Lost to space' }, narrow = W < 520;
+  const top = H * 0.24, tall = H * 0.62, gap = tall * 0.06, thick = (tall - 3 * gap), x0 = W * 0.08, x1 = W * (narrow ? 0.42 : 0.6), bar = 16;
+  ctx.fillStyle = COL.p; ctx.fillRect(x0, top + 1.5 * gap, bar, thick);
+  let from = top + 1.5 * gap, to = top;
+  for (const [name, share] of Object.entries(shares())) {
+    const h = share * thick, c = PLAIN_COLOURS[name];
+    band(x0 + bar, from, h, x1, to, h, c); ctx.fillStyle = c; ctx.fillRect(x1, to, bar, h);
+    ctx.font = `600 ${narrow ? 15 : 18}px ${tok('--sans', 'system-ui, sans-serif')}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = COL.ink;
+    ctx.fillText(`${words[name]} ${Math.round(100 * share)} %`, x1 + bar + 10, to + h / 2);
+    from += h; to += h + gap;
+  }
+}
+function nameTheEngine() {
+  const g = geo();
+  placeNames([{ name: 'Ship', x: g.shieldX * 0.4, y: g.cy }, { name: 'Shield', x: g.shieldX, y: g.cy - g.rh * 1.1 }, { name: 'Fire', x: g.cx, y: g.cy - g.rh * 0.4 },
+    { name: 'Magnets', x: g.coils[1][0], y: g.coils[1][1] - 6 }, { name: 'Exhaust', x: W * 0.85, y: g.cy }].slice(S.view === 'engine' ? 0 : 5));
+}
+function tell({ view = 'engine', hitting = D.constants.photon_exposure_ref } = {}) {
+  plain = true; parts.length = 0;
+  Object.assign(S, { view, x: hitting, d: D.axes.d_share.indexOf(D.reference.d_share), t: D.axes.Ti.indexOf(D.reference.Ti), mode: D.reference.mode, pol: D.reference.pol });
+  sync(); nameTheEngine();
+  if (reduced) { for (let i = 0; i < 120; i++) update(1 / 30); draw(0); }
+}
+function plainly(on) { plain = on; parts.length = 0; if (!playing) draw(0); }
+
 function draw(t) {
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
@@ -461,7 +494,7 @@ async function start() {
   size(); wire(); sync();
   if (reduced) { for (let i = 0; i < 120; i++) update(1 / 30); draw(0); $('play').textContent = '▶'; $('play').setAttribute('aria-label', 'Play'); }
   else loop();
-  window.__fusion = { ready: true, data: D, evaluate, keyOf, state: S, stats, get result() { return R; },
+  window.__fusion = { ready: true, tell, plainly, shares, named: place => { placeNames = place; nameTheEngine(); }, data: D, evaluate, keyOf, state: S, stats, get result() { return R; },
     set: o => { Object.assign(S, o); sync(); } };
 }
 start().catch(err => {

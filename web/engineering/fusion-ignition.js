@@ -83,7 +83,7 @@ let si = 0, u = 0, su = 0, segK = '', playing = false, view = 'concept', last = 
 const layers = { field: true, fuel: true, paths: true, rad: true, neut: true, thrust: true, heat: true, problems: true, cut: false, ship: true, mirrors: true, cooling: true, flow: true };
 const lab = { variant: 'C1', field: '1', d: 0.5, Ti: 100, mode: 'thermal', pol: 'none', armour: 0.22, mirror: 0, rhoR: null, Ti0: null, mix: 1, rate: 1, h2: 0 };
 let focusCat = null, catMode = 'highlight';
-window.__fi = { ready: false };
+window.__fi = { ready: false, load, tell, plainly, wholeView: () => { userCam = false; camGo(SC()); }, drag: () => viewControls.modeButtons(), kilometresPerSecond: beta => Math.round(beta * 299792.458 / 100) * 100 };
 
 // ---- three.js state -----------------------------------------------------------------------------------------------------------------------
 let renderer, scene, camera, controls, shipGroup, engineGroup, fieldGroup, pathGroup, fxGroup, radGroup, markerEls = [];
@@ -102,7 +102,7 @@ async function boot() {
   lab.rhoR = D.plasma.burn.rhoR_design; lab.Ti0 = D.plasma.burn.Ti_design;
   buildLab(); setStage(0, true);
   $('load').addEventListener('click', load);
-  window.__fi.data = { variants: D.channels.variants, heat_over: D.ledger.pulse.heat_over, thrust_N: D.ledger.pulse.thrust_N };
+  window.__fi.data = { variants: D.channels.variants, heat_over: D.ledger.pulse.heat_over, thrust_N: D.ledger.pulse.thrust_N, needed_N: D.ledger.need.thrust_per_engine_N, products: D.nuclear.products };
   if (new URLSearchParams(location.search).has('autostart')) load(); else requestAnimationFrame(frame2d);
 }
 // Before the 3D view is loaded the 2-D stages still play; a 3D stage waits at its load button.
@@ -120,7 +120,8 @@ function advance(dt, twoOnly) {
   const id = STAGES[si];
   if (!playing || id === 'lab') return;
   if (twoOnly && !TWO_D.has(SC())) { playing = false; syncPlay(); return; }
-  su += dt / DURS[id];
+  su += dt * (told?.rate ?? 1 / DURS[id]);
+  if (told && su >= told.to) { su = told.to; playing = false; syncPlay(); }
   if (su >= 1) {
     const nx = STAGES[si + 1];
     if (si < STAGES.length - 2 && (!twoOnly || TWO_D.has(segs(nx)[0][0]))) { setStage(si + 1); return; }
@@ -155,6 +156,43 @@ async function load() {
   }
 }
 
+// ---- the steps of the page: one stretch of a stage at a time, without the words in the picture ------------------------------------------------
+let plain = false, told = null, aimed = true, strays = null;
+const STRAYS = 90, STRAY_REACH_M = 70;
+function buildStrays() {                      // without a field nothing bends a charged product: straight lines, evenly in every direction
+  strays = new THREE.Group(); scene.add(strays);
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  strays.userData.ways = Array.from({ length: STRAYS }, (_, i) => { const y = 1 - 2 * (i + 0.5) / STRAYS, r = Math.sqrt(1 - y * y); return new THREE.Vector3(r * Math.cos(golden * i), y, r * Math.sin(golden * i)); });
+  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: COL.warn, transparent: true, opacity: 0.6 }));
+  lines.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(STRAYS * 6), 3));
+  const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.45, 10, 8), new THREE.MeshBasicMaterial({ color: COL.warn }), STRAYS);
+  lines.frustumCulled = heads.frustumCulled = false; strays.add(lines, heads);
+}
+function strayUpdate(shown) {
+  if (!strays) return;
+  strays.visible = shown;
+  if (!shown) return;
+  const [lines, heads] = strays.children, at = lines.geometry.attributes.position, reach = STRAY_REACH_M * sm(0.36, 0.56, u), place = new THREE.Matrix4();
+  strays.userData.ways.forEach((way, i) => {
+    const end = burnW[0].clone().addScaledVector(way, reach);
+    at.setXYZ(2 * i, ...burnW[0].toArray()); at.setXYZ(2 * i + 1, ...end.toArray());
+    heads.setMatrixAt(i, place.makeTranslation(end.x, end.y, end.z));
+  });
+  at.needsUpdate = true; heads.instanceMatrix.needsUpdate = true;
+}
+function plainly(on) {
+  if (plain === on) return;
+  plain = on; aimed = true; told = null;
+  if (ready) { if (OPT()) setCfg(on ? 'original' : 'research'); setView('concept'); }
+}
+function tell(stageName, from, to, { seconds = 5, aim = true, model = false } = {}) {
+  plainly(true);
+  setStage(STAGES.indexOf(stageName), true);
+  aimed = aim; setView(model ? 'model' : 'concept');
+  su = reduced ? to : from; syncU(); applyScene(false);
+  told = { to, rate: (to - from) / seconds }; playing = !reduced; syncPlay(); dirty = true;
+}
+
 function init(bin, field) {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: !touch, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, touch ? 1.5 : 2));
@@ -181,6 +219,7 @@ function init(bin, field) {
   buildField(field);
   buildPaths();
   buildFx();
+  buildStrays();
   buildMarkers();
   buildThermal();
   buildResearch(); if (OPT()) setCfg(CFG); else CFG = 'original';
@@ -193,14 +232,11 @@ function init(bin, field) {
 }
 
 const ROUND_THE_SHIP_M = 60;
-let viewControls, viewRow;
+let viewControls;
 function shareTheControls() {
   const subject = new THREE.Box3().setFromObject(shipGroup).expandByObject(engineGroup).expandByScalar(ROUND_THE_SHIP_M);
   viewControls = createViewControls({ THREE, camera, controls, canvas, bounds: () => subject, whole: () => { userCam = false; camGo(SC()); },
     letGo: () => { focusCat = null; applyCats(); }, meshes: () => Object.values(catMeshes).filter(m => m.material.visible), changed: () => { dirty = true; } });
-  viewRow = viewControls.controlRow({ pick: true });
-  document.querySelector('.itools').append(viewRow);
-  viewRow.hidden = TWO_D.has(SC());
 }
 
 // ---- the ship (SCHEMATIC, from the measured numbers in the data) ----------------------------------------------------------------------------
@@ -584,7 +620,7 @@ function seg() { const L = segs(); return L.find(x => su < x[2]) || L[L.length -
 function SC() { return seg()[0]; }                                   // the scene the current stage shows now
 function syncU() { const [, a, b, u0, u1] = seg(); u = u0 + (u1 - u0) * Math.min(1, Math.max(0, (su - a) / (b - a))); }
 function setStage(i, quiet) {
-  si = Math.max(0, Math.min(STAGES.length - 1, i)); su = 0; syncU(); segK = '';
+  si = Math.max(0, Math.min(STAGES.length - 1, i)); told = null; su = 0; syncU(); segK = '';
   enterT = performance.now() / 1000; PLX.prods = []; PLX.phot = []; IGN.fl = []; IGN.ph = []; IGN.nn = []; ASM.dir = 1;
   const id = STAGES[si], ch = CH_OF[id];
   root.dataset.stage = id; root.dataset.chapter = ch; tip.hidden = true;
@@ -607,7 +643,6 @@ function applyScene(first) {
   const flat = TWO_D.has(sc);
   $('replay').hidden = sc !== 'nucleus';
   $('graphs').hidden = !GRAPHS.has(sc);
-  if (viewRow) viewRow.hidden = flat;
   c2.classList.toggle('on', flat);
   stage.classList.toggle('twod', flat);
   stage.classList.toggle('flat', !ready && flat); gate.hidden = ready || flat;
@@ -683,7 +718,7 @@ function camKey(id) {
     case 'fuel': return near(20, 0.3, 0.2);
     case 'nucleus': return near(1.4, 0.15, 0.05);           // into the burn point; the 2-D scene fades in over it
     case 'many': case 'ignition': return near(3, 0.2, 0.1);
-    case 'nozzle': { const k = stepOf(id);                 // close on one engine for the field and one proton, then back out for the exhaust
+    case 'nozzle': { const k = stepOf(id); if (plain && k <= 2) return near(38, 0.3, 0.2);                 // close on one engine for the field and one proton, then back out for the exhaust
       if (k === 0) return near(34, 0.3, 0.15); if (k <= 2) return near(24, 0.22, 0.05);
       if (k === 3) return { t: c.clone().add(new THREE.Vector3(-45, 0, 0)), p: c.clone().add(new THREE.Vector3(-120, 55, 100)) };
       return { t: c.clone().add(new THREE.Vector3(-30, 0, 0)), p: c.clone().add(new THREE.Vector3(-150, 70, 120)) }; }
@@ -723,7 +758,7 @@ function update(t) {
   const A = stg === 'assembly' ? asmState() : null;
   // categories
   const charge = id === 'magnets' ? Math.min(1, u * 1.4) : ['need', 'hardware'].includes(id) ? 0 : 1;
-  const heatOn = layers.heat && ((id === 'losses' && LS >= 2) || (id === 'lab') || (view !== 'concept' && NZ >= 2) || TS === 4);
+  const heatOn = layers.heat && !(plain && NZ >= 0) && ((id === 'losses' && LS >= 2) || (id === 'lab') || (view !== 'concept' && NZ >= 2) || TS === 4);
   const over = Math.log10(Math.max(1, LEDc.heat_over));
   Object.entries(catMats).forEach(([cat, { mat, base }]) => {
     let op = 1, em = 0;
@@ -731,7 +766,7 @@ function update(t) {
       if (cat === focusCat) em = 0.35;
       else if (catMode === 'isolate') op = 0; else if (catMode === 'xray') op = 0.12; else op = 0.55;
     }
-    if ((NZ >= 0 && NZ <= 2) || (LS >= 0 && LS <= 1)) op = Math.min(op, 0.16);
+    if ((NZ >= 0 && NZ <= 2) || (LS >= 0 && LS <= 1)) op = Math.min(op, plain ? cat === 'MAGNETIC_COILS' && aimed ? 0.32 : 0.05 : 0.16);
     if (TS >= 1 && !['HOT_THERMAL', 'CRYOGENIC'].includes(cat)) op = Math.min(op, TS <= 3 ? 0.35 : 0.22);
     if (TS === 4 && cat === 'CRYOGENIC') op = Math.min(op, 0.22);      // the physics leads: hardware turns to glass while one mechanism is shown
     if (heatOn && ['MAGNETIC_NOZZLE', 'SHIELDING', 'MAGNETIC_COILS', 'HOT_THERMAL'].includes(cat)) em = Math.max(em, Math.min(1, over / 4) * (0.6 + 0.4 * Math.sin(t * 3)));
@@ -749,7 +784,7 @@ function update(t) {
   shipGroup.visible = layers.ship;
   // field lines grow with the coil current
   if (fieldGroup.userData.mat) {
-    const show = layers.field && !['need', 'hardware'].includes(id) && !(A && A.k < 3);
+    const show = aimed && layers.field && !['need', 'hardware'].includes(id) && !(A && A.k < 3);
     fieldGroup.visible = show;
     fieldGroup.userData.mat.opacity = show ? (NZ === 0 ? 0.85 : NZ > 0 ? 0.2 : LS >= 0 && LS < 3 ? 0 : LS === 3 ? 0.15 : 0.55) * charge : 0;
     const fk = id === 'magnets' ? Math.min(1, u * 1.6) : 1;
@@ -795,9 +830,10 @@ function update(t) {
     a.needsUpdate = true; plume.material.opacity = 0.35 + 0.4 * eff;
   }
   // paths
-  const pathsOn = layers.paths && CFG !== 'research' && (NZ >= 2 || id === 'lab' || LS >= 2);
+  strayUpdate(!aimed && NZ >= 0);
+  const pathsOn = aimed && layers.paths && CFG !== 'research' && (NZ >= 2 || id === 'lab' || LS >= 2);
   const rep = pathGroup.userData.rep;
-  if (rep) { const on = layers.paths && NZ >= 1; rep.line.visible = on; rep.head.visible = on && NZ === 1;
+  if (rep) { const on = aimed && layers.paths && NZ >= 1; rep.line.visible = on; rep.head.visible = on && NZ === 1;
     if (on) { const k = NZ === 1 ? sm(0.16, 0.34, u) : 1, n = Math.max(2, Math.floor(rep.pts.length * k)); rep.line.geometry.setDrawRange(0, n); rep.head.position.copy(rep.pts[n - 1]); rep.line.material.opacity = NZ === 1 ? 1 : 0.5; } }
   pathGroup.visible = pathsOn;
   if (pathsOn) {
@@ -806,7 +842,7 @@ function update(t) {
     pathLines.forEach(l => {
       l.visible = (!conceptOnly || l.userData.key === 'AFT') && !(LS === 2 && l.userData.key === 'AFT');
       l.geometry.setDrawRange(0, 2 * upTo(l.userData.frac, k));
-      l.material.opacity = NZ >= 3 ? 0.35 : 0.85;
+      l.material.opacity = NZ >= 3 ? 0.35 : 0.85; l.material.depthTest = !plain; l.renderOrder = plain ? 6 : 0;
     });
     const hm = pathGroup.userData.heads, mx = new THREE.Matrix4(), zero = new THREE.Matrix4().makeScale(0, 0, 0);
     hm.userData.heads.forEach((h, i) => {
@@ -829,11 +865,11 @@ function update(t) {
       a.needsUpdate = true; });
     radGroup.userData.ship.material.opacity = LS >= 0 && LS < 3 ? 0 : (view === 'exp' || id === 'lab') && lab.variant === 'C4' ? 0.15 : 0.55;
   }
-  thrustArrow.visible = ((id === 'need' && u > 0.5) || NZ === 4 || SHIP || OP) && layers.thrust;
+  thrustArrow.visible = ((id === 'need' && u > 0.5) || NZ === 4 && aimed || SHIP || OP) && layers.thrust;
   // markers
   markerEls.forEach(m => {
     const thp = /^ENG-0[456]/.test(m.p.id);
-    const on = layers.problems && !A && (thp ? id === 'thermal' && (TH_MARK[TS] || []).includes(m.p.id) : SHIP ? ['ENG-032', 'ENG-035'].includes(m.p.id) : (LS === 3 || id === 'lab' || (view === 'model' && (NZ === 4 || id === 'magnets'))));
+    const on = !plain && layers.problems && !A && (thp ? id === 'thermal' && (TH_MARK[TS] || []).includes(m.p.id) : SHIP ? ['ENG-032', 'ENG-035'].includes(m.p.id) : (LS === 3 || id === 'lab' || (view === 'model' && (NZ === 4 || id === 'magnets'))));
     const appl = m.p.variants.includes(id === 'lab' || view === 'exp' ? lab.variant : 'C1');
     m.el.hidden = !(on && appl && !TWO_D.has(id));
   });
@@ -890,7 +926,7 @@ function sizeC2() {
   if (Math.round(r.width * dpr) !== c2.width || Math.round(r.height * dpr) !== c2.height) { c2.width = Math.round(r.width * dpr); c2.height = Math.round(r.height * dpr); }
   ctx = c2.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); c2w = r.width; c2h = r.height;
 }
-function txt(s, x, y, col = COL.ink, size = 13, align = 'left', weight = 400) { ctx.fillStyle = col; ctx.font = `${weight} ${size}px system-ui, sans-serif`; ctx.textAlign = align; ctx.fillText(s, x, y); }
+function txt(s, x, y, col = COL.ink, size = 13, align = 'left', weight = 400) { if (plain && s !== '+') return; ctx.fillStyle = col; ctx.font = `${weight} ${size}px system-ui, sans-serif`; ctx.textAlign = align; ctx.fillText(s, x, y); }
 function nucleus(x, y, pr, nn, r, label, col) {
   const k = pr + nn, pts = [];
   for (let i = 0; i < k; i++) { const a = i / k * Math.PI * 2 + 0.6; pts.push([x + (k > 1 ? r * 0.55 : 0) * Math.cos(a), y + (k > 1 ? r * 0.55 : 0) * Math.sin(a), i < pr]); }
@@ -930,7 +966,7 @@ function banner(title, sub, col = COL['ink-strong']) {
   if (sub) wrap(sub, Math.floor(band / (narrow ? 6.4 : 6.6))).forEach((s, i) => txt(s, c2w / 2, y + 2 + T.length * lh + i * 15, COL.muted, narrow ? 11 : 12, 'center'));
 }
 function wrap(s, n) { const out = []; let line = ''; s.split(' ').forEach(w => { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; }); if (line.trim()) out.push(line.trim()); return out; }
-function chipC(x, y, label, col) { ctx.font = '600 10px ui-monospace, monospace'; const w = ctx.measureText(label).width + 10; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(x, y - 10, w, 14); ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.fillText(label, x + 5, y + 1); return w; }
+function chipC(x, y, label, col) { if (plain) return; ctx.font = '600 10px ui-monospace, monospace'; const w = ctx.measureText(label).width + 10; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(x, y - 10, w, 14); ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.fillText(label, x + 5, y + 1); return w; }
 // zoom rings: the camera passing through scales on the way in (or out) of the microscopic view
 function zoomRings(k, inward, labels, note = 'a jump in scale, not a continuous zoom') {
   if (k >= 1) return;
@@ -1054,8 +1090,10 @@ function drawNucleus() {
     if (move > 0.3) { arrow(px_, py_, px_ + 46 * Math.cos(ang), py_ + 46 * Math.sin(ang), PC.p, 2); arrow(ax_, ay_, ax_ - 12 * Math.cos(ang), ay_ - 12 * Math.sin(ang), PC.a, 2); }
     // energy split bar
     const bw = Math.min(420, c2w - 60), bx = cx - bw / 2, by = c2h - (graphs ? c2h * 0.36 : 70), fp = pp.MeV / nu.Q_MeV;
-    ctx.fillStyle = hexA(PC.p, 0.85); ctx.fillRect(bx, by, bw * fp * sm(0.1, 0.4, k), 10);
-    ctx.fillStyle = hexA(PC.a, 0.85); ctx.fillRect(bx + bw * fp, by, bw * (1 - fp) * sm(0.1, 0.4, k), 10);
+    if (!plain) {
+      ctx.fillStyle = hexA(PC.p, 0.85); ctx.fillRect(bx, by, bw * fp * sm(0.1, 0.4, k), 10);
+      ctx.fillStyle = hexA(PC.a, 0.85); ctx.fillRect(bx + bw * fp, by, bw * (1 - fp) * sm(0.1, 0.4, k), 10);
+    }
     (narrow ? [`${nu.Q_MeV.toFixed(2)} MeV: ${pct(fp)} proton, ${pct(1 - fp)} ⁴He`, 'equal and opposite momentum: the proton is 4× faster'] : [`${nu.Q_MeV.toFixed(2)} MeV released: ${pct(fp)} to the proton, ${pct(1 - fp)} to the ⁴He; equal and opposite momentum, so the proton is 4× faster`])
       .forEach((l, i) => txt(l, cx, by + 26 + i * 14, COL.ink, narrow ? 11 : 12, 'center'));
     txt(`${(tReal * 1e21).toPrecision(2)} × 10⁻²¹ s after fusion · frame ≈ ${frame_m < 1e-12 ? `${(frame_m * 1e15).toFixed(0)} fm` : `${(frame_m * 1e12).toFixed(1)} pm`}`, cx, by - 12, COL.muted, 11, 'center');
@@ -1976,7 +2014,7 @@ document.querySelector('.fi-chapters').addEventListener('keydown', ev => {
 });
 $('prev').addEventListener('click', () => setStage(si - 1));
 $('next').addEventListener('click', () => setStage(si + 1));
-$('play').addEventListener('click', () => { playing = !playing; if (playing && su >= 1) { su = 0; syncU(); } syncPlay(); });
+$('play').addEventListener('click', () => { told = null; playing = !playing; if (playing && su >= 1) { su = 0; syncU(); } syncPlay(); });
 $('scrub').addEventListener('input', ev => { su = +ev.target.value / 1000; syncU(); applyScene(false); playing = false; syncPlay(); stageReadout(); dirty = true; draw2d(); });
 $('graphs').addEventListener('click', () => { graphs = !graphs; $('graphs').setAttribute('aria-pressed', String(graphs)); draw2d(); });
 function ctlUpdate() {                       // in-scene controls: one small row per scene that has a choice to make
@@ -2004,15 +2042,16 @@ ctlEl.addEventListener('click', ev => { const b = ev.target.closest('button'); i
 ctlEl.addEventListener('input', ev => { if (ev.target.id === 'mir-a') { MIR.psi = 10 ** +ev.target.value; stageReadoutT(); draw2d(); } });
 ctlEl.addEventListener('change', ev => { if (ev.target.id === 'mir-e') { MIR.E = +ev.target.value; stageReadout(); draw2d(); } if (ev.target.id === 'mir-a') stageReadout(); });
 $('replay').addEventListener('click', () => { su = 0.07; syncU(); playing = true; syncPlay(); });
-document.querySelectorAll('.itools .views [data-view]').forEach(b => b.addEventListener('click', () => {
-  view = b.dataset.view; root.dataset.view = view;
-  document.querySelectorAll('.itools .views [data-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+function setView(name) {
+  view = name; root.dataset.view = view;
+  document.querySelectorAll('.itools .views [data-view]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.view === view)));
   stageReadout(); ctlUpdate(); draw2d();
-}));
+}
+document.querySelectorAll('.itools .views [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 document.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('change', () => { layers[b.dataset.layer] = b.checked; dirty = true; }));
 addEventListener('keydown', ev => {
   if (ev.target.closest('input, textarea, select')) return;
-  if (ev.key === ' ' && document.activeElement === document.body) { ev.preventDefault(); $('play').click(); }
+  if (!plain && ev.key === ' ' && document.activeElement === document.body) { ev.preventDefault(); $('play').click(); }
 });
 
 boot().catch(err => { cstatus.hidden = false; cstatus.textContent = `The simulation data could not load: ${err.message}`; cstatus.classList.add('error'); });

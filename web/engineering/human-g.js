@@ -144,7 +144,7 @@ function crossAt(ev) {
 const PARTS = { neural: [0, -78, 11], breath: [0, -44, 15], heart: [5, -40, 6], vascular: [-14, -8, 7], web: [0, -14, 13], metabolic: [14, -8, 7], bone: [0, 40, 9] };
 function body(c, cx, cy, sc, F, lying, fitted) {
   c.save(); c.translate(cx, cy); if (lying) c.rotate(-Math.PI / 2); c.scale(sc, sc);
-  c.strokeStyle = css('--line-strong'); c.lineWidth = 2 / sc; c.lineCap = 'round'; c.fillStyle = 'rgba(220,229,239,0.06)';
+  c.strokeStyle = css(ui.mode === 'story' ? '--muted' : '--line-strong'); c.lineWidth = 2 / sc; c.lineCap = 'round'; c.fillStyle = 'rgba(220,229,239,0.06)';
   c.beginPath(); c.arc(0, -78, 13, 0, 7); c.fill(); c.stroke();
   c.beginPath(); c.roundRect(-20, -62, 40, 66, 12); c.fill(); c.stroke();
   for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(sx * 20, -54); c.lineTo(sx * 31, -6); c.moveTo(sx * 9, 4); c.lineTo(sx * 11, 84); c.stroke(); }
@@ -160,12 +160,48 @@ function body(c, cx, cy, sc, F, lying, fitted) {
 function draw() {
   const cv = $('#hg-view'), box = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   if (!box.width) return;
-  if (cv.width !== Math.round(box.width * dpr)) { cv.width = Math.round(box.width * dpr); cv.height = Math.round(box.height * dpr); }
+  if (cv.width !== Math.round(box.width * dpr) || cv.height !== Math.round(box.height * dpr)) { cv.width = Math.round(box.width * dpr); cv.height = Math.round(box.height * dpr); }
   const c = cv.getContext('2d'), w = box.width, h = box.height;
   c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+  if (ui.mode === 'story') return drawStory(c, w, h);
   if (ui.mode === 'envelope') return chart(c, 0, w, h);
   if (ui.mode === 'ride' || ui.mode === 'ship') return drawRide(c, w, h);
   drawLive(c, w, h);
+}
+
+// ---- the steps of the page: one body, one push, one length of time -----------------------------------------------------------------------------
+const STORY_S = 4, ONSET_SHARE = 0.25;                // seconds a push is shown for, however long it lasts, and the part of them in which it grows
+const NAMES = { neural: 'Brain', breath: 'Lungs', heart: 'Heart', vascular: 'Blood vessels', web: 'Organs', metabolic: 'Muscles', bone: 'Bones' };
+let story = null, storyZoom = 1, placeNames = () => {};
+function tell({ g, lasting_s, lying = true, rebuilt = false }) {
+  const fitted = new Set(rebuilt ? D.mod_order : []), p = params([...fitted]), th = D.postures[lying ? 'couch' : 'upright'].theta_deg;
+  stopRun(); cancelAnimationFrame(ui.raf);
+  story = { g, lying, fitted, s: newState(), share: 0, began: performance.now(), step: share => {
+    for (const end = lasting_s * share, dt = lasting_s / 600; story.s.t < end - dt / 2;) step(p, story.s, Math.min(g, 1 + story.s.t), th, dt, 'none');
+    story.share = share;
+  } };
+  ui.mode = 'story';
+  if (ui.calm || !lasting_s) { story.step(1); draw(); } else tellOn(story);
+}
+function tellOn(told) {
+  if (told !== story || ui.mode !== 'story') return;
+  story.step(clamp((performance.now() - story.began) / 1000 / STORY_S)); draw();
+  if (story.share < 1) ui.raf = requestAnimationFrame(() => tellOn(told));
+}
+const longest = (seconds, { lying = true, rebuilt = false } = {}) => longestG(envelope(rebuilt ? D.mod_order : [], lying ? 'couch' : 'upright', 'none'), 'operate', seconds);
+function drawStory(c, w, h) {
+  const { g, lying, fitted, s, share } = story, sc = storyZoom * (lying ? Math.min(w / 250, h / 190) : Math.min(w / 160, h / 270));
+  const cx = w / 2, cy = lying ? h * 0.46 : h * 0.44, support = lying ? cy + 30 * sc : cy + 92 * sc, half = (lying ? 108 : 46) * sc;
+  c.fillStyle = css('--surface-3'); c.beginPath(); c.roundRect(cx - half, support, 2 * half, 9 * sc, 4 * sc); c.fill();
+  const push = 1 + (g - 1) * clamp(share / ONSET_SHARE), length = Math.min(h - support - 14 * sc, (8 + 5 * push) * sc), top = support + 13 * sc;
+  c.strokeStyle = c.fillStyle = css('--action'); c.lineWidth = 3 * sc; c.lineCap = 'butt';
+  for (let i = -2; i <= 2; i++) {
+    const x = cx + i * half * 0.42;
+    c.beginPath(); c.moveTo(x, top + length); c.lineTo(x, top + 6 * sc); c.stroke();
+    c.beginPath(); c.moveTo(x, top); c.lineTo(x - 5 * sc, top + 8 * sc); c.lineTo(x + 5 * sc, top + 8 * sc); c.fill();
+  }
+  body(c, lying ? cx + 4 * sc : cx, cy, sc, s.F, lying, fitted);
+  placeNames(Object.entries(NAMES).map(([part, name]) => { const [x, y] = PARTS[part]; return { name, x: lying ? cx + 4 * sc + y * sc : cx + x * sc, y: lying ? cy - x * sc : cy + y * sc }; }));
 }
 
 // ---- the ride: one acceleration run from the couch or the seat ----
@@ -334,6 +370,7 @@ function drawLive(c, w, h) {
 }
 
 function setMod(m, on) {
+  if (ui.mode === 'story') ui.mode = 'envelope';
   stopRun(); on ? ui.mods.add(m) : ui.mods.delete(m);
   $$('#mods input').forEach(i => { i.checked = ui.mods.has(i.value); });
   $('#stack-n').textContent = who(); recompute(); if (ui.mode === 'live') live();
@@ -367,7 +404,8 @@ async function boot() {
   const cv = $('#hg-view'); cv.addEventListener('pointermove', crossAt); cv.addEventListener('pointerdown', crossAt); cv.addEventListener('pointerleave', () => { if (ui.cross) { ui.cross = null; draw(); } });
   $('#r-g-o').textContent = (+$('#r-g').value).toFixed(1) + ' g'; rideWhat();
   recompute();
-  window.__humang = { ready: true, data: D, params, hold, step, newState, duty, envelope, longestG, ui, setMod, setMode, startRide, startShip, runProfile };
+  window.__humang = { ready: true, tell, longest, named: place => { placeNames = place; }, look: zoom => { storyZoom = zoom; draw(); },
+    leaveSteps: () => { if (ui.mode === 'story') setMode('envelope'); }, data: D, params, hold, step, newState, duty, envelope, longestG, ui, setMod, setMode, startRide, startShip, runProfile };
   if (location.hash === '#stack') $('#stack-all').click();
 }
 boot();
