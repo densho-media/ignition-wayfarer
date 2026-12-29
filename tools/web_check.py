@@ -1216,7 +1216,7 @@ def check_first_screens(page, record_check, url):
         page.wait(f"location.pathname.endsWith('/engineering/{slug}/') && !!window.__question", 60)
         seen[slug] = page.js("""(() => { const fold = Math.min(innerHeight, document.querySelector('.wos-nav, .wos-tabs')?.getBoundingClientRect().top || innerHeight);
           const shown = [...document.querySelectorAll('#wos-work :is(button, a, summary, input, select)')].filter(e => { const r = e.getBoundingClientRect();
-            return r.width && r.height && r.bottom <= fold && getComputedStyle(e).visibility !== 'hidden'; }).filter(e => !e.matches('.q-line, .q-numbers > summary'));
+            return r.width && r.height && r.bottom <= fold && e.checkVisibility({ visibilityProperty: true }); }).filter(e => !e.matches('.q-line, .q-numbers > summary'));
           const first = { question: document.querySelector('h1').textContent, controls: shown.length, overflow: document.documentElement.scrollWidth > innerWidth };
           document.getElementById('q-lab').click();
           return { ...first, lab: document.getElementById('q').dataset.mode === 'lab' && !document.querySelector('.q-guide').offsetParent }; })()""")
