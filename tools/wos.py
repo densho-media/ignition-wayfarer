@@ -30,42 +30,61 @@ import visitor_words  # noqa: E402
 # sections of a destination or area; `key` and `alias` are the `g` shortcut letters (the earlier module letters stay); `station` is the
 # fictional station label (PROTOTYPE, published in wos.json only).
 # The simulations in the order every list shows them. `title` is the one name of a simulation: cards, sections, the guided tour, page
-# titles and headlines all read it from here (thumbnail names in web/thumbs/, tools/thumbs.py).
+# titles and headlines all read it from here; `question` is what its page asks, and the next one of its group follows it (thumbnail names in web/thumbs/, tools/thumbs.py).
 SIMS = [
     {'group': 'drive', 'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion drive', 'icon': 'atom', 'flagship': True,
+     'question': 'How does fusion push the ship?',
      'line': 'Six chapters from one nuclear reaction to the running engine, and where the drive still fails.', 'meta': '2-D stages at once · 3D engine on request, about 1.2 MB'},
     {'group': 'drive', 'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'title': 'Fiji Drive', 'icon': 'propulsion',
+     'question': 'What is inside one engine?',
      'line': 'Open a Fiji engine, light the four-engine crown and trip one, and see what a harder push costs.', 'meta': 'Drawn live · no model download'},
     {'group': 'drive', 'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Energy budget', 'icon': 'power',
+     'question': 'Where does the heat go?',
      'line': 'Where the energy of a fusion burn goes: thrust, neutrons, X-rays or heat.', 'meta': 'Drawn live · no model download'},
     {'group': 'drive', 'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'What breaks at start-up', 'icon': 'alert',
+     'question': 'What breaks first?',
      'line': 'Switch the drive on and see what breaks first.', 'meta': 'Engine parts in 3D · about 0.4 MB'},
     {'group': 'drive', 'href': 'engineering/first-ignition/', 'thumb': 'sim-first-ignition', 'title': 'First Ignition', 'icon': 'flame',
+     'question': 'Can you stop the drive?',
      'line': 'Light the drive from a couch, and try to stop it when it will not shut down.', 'meta': 'First person · 3D · candidate scenario'},
     {'group': 'crew', 'href': 'engineering/human-g/', 'thumb': 'sim-human-g', 'title': 'Human limits', 'icon': 'body',
+     'question': 'How much push can a body take?',
      'line': 'How much acceleration a body can take, and what the seven Burnmods change.', 'meta': 'Drawn live · no model download'},
     {'group': 'crew', 'href': 'engineering/burn/', 'thumb': 'sim-burn', 'title': 'The Burn', 'icon': 'body',
+     'question': 'What does a hard burn feel like?',
      'line': 'Take a hard burn on a Wayfarer couch, look inside your chest, and fly it again with the first Burnmod.', 'meta': 'First person · 3D · sound optional'},
     {'group': 'crew', 'href': 'engineering/flight/', 'thumb': 'sim-flight', 'title': 'High-g flight', 'icon': 'flight',
+     'question': 'Can you still fly under a heavy load?',
      'line': 'Fly the ship out of a debris cloud from the couch, and find out whether your body can still decide.', 'meta': 'First person · 3D · sound optional'},
     {'group': 'crew', 'href': 'engineering/fortress/', 'thumb': 'sim-fortress', 'title': 'Three ships', 'icon': 'ship',
+     'question': 'What bends first when the ship pushes harder?',
      'line': 'Push the released ship, the Fortress variant and the 3 g requirement, and see what gives way first.', 'meta': 'Drawn in 3D from the study numbers'},
     {'group': 'dust', 'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust impacts', 'icon': 'shield',
+     'question': 'Why is a tiny grain so dangerous?',
      'line': 'One grain of dust at 0.016 c, and the shield that has to stop it.', 'meta': 'Drawn live · no model download'},
     {'group': 'dust', 'href': 'engineering/protection/', 'thumb': 'sim-protection', 'title': 'Dust protection', 'icon': 'shield',
+     'question': 'What happens when dust comes?',
      'line': 'Send dust at the ship and watch it see, act, break, guide and stop.', 'meta': '3D · about 1.5 MB when started'},
+    {'group': 'dust', 'href': 'engineering/leading-side/', 'thumb': 'sim-leading-side', 'title': 'Leading side', 'icon': 'shield',
+     'question': 'Which side meets the dust?',
+     'line': 'Turn the ship through a whole flight and see which side takes the dust, and which part guards it.', 'meta': 'Drawn live · no model download'},
     {'group': 'dust', 'href': 'engineering/mission/', 'thumb': 'sim-mission', 'title': 'The 0.016 c leg', 'icon': 'mission',
+     'question': 'How does the ship travel and stop?',
      'line': 'Speed up bow first, flip, brake engine first, and see what leads into the dust.', 'meta': 'Drawn live · candidate · about 0.3 MB of data'},
     {'group': 'design', 'href': 'engineering/build/', 'thumb': 'luna-yard', 'title': 'Visit Luna Yard', 'icon': 'build',
+     'question': 'How is the ship built?',
      'line': 'Ride the Moon lift, cross the harbour and put the ship together, step by step.', 'meta': 'Ship model in 3D'},
     {'group': 'design', 'href': 'engineering/compare/', 'thumb': 'sim-compare', 'title': 'Compare', 'icon': 'compare',
+     'question': 'What is still missing?',
      'line': 'What the design has, next to what each problem needs.', 'meta': 'Ship model in 3D'},
     {'group': 'design', 'href': 'engineering/breakthrough-lab/', 'thumb': 'sim-lab', 'title': 'Breakthrough Lab', 'icon': 'lab',
+     'question': 'Which inventions does the ship need?',
      'line': 'Switch on assumed breakthroughs and see whether the design closes.', 'meta': 'Illustrative scenarios'},
 ]
 SIM_GROUPS = [{'id': 'drive', 'label': 'The drive'}, {'id': 'crew', 'label': 'Crew and acceleration'},
               {'id': 'dust', 'label': 'Dust and shields'}, {'id': 'design', 'label': 'Building the ship'}]
 SIM_BY_TITLE = {sim['title']: sim for sim in SIMS}
+NEXT_SIM = {sim['title']: after for sim, after in zip(SIMS, SIMS[1:]) if sim['group'] == after['group']}
 SIM_NAME = {sim['href'].split('/')[1]: sim['title'] for sim in SIMS}
 ENGINEERING_AREAS = [
     {'id': 'engineering', 'label': 'Engineering', 'icon': 'engineering', 'key': 'n', 'alias': 'r', 'href': 'engineering/',
@@ -380,6 +399,7 @@ THUMBS = {
     'sim-fiji': ('SCHEMATIC', 'The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle'),
     'sim-ignition': ('SIM', 'The Ignition simulation: the engine cluster at the moment of overload'),
     'sim-mission': ('SIM', 'The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed'),
+    'sim-leading-side': ('SIM', 'The leading side simulation: Wayfarer from the side, with the dust coming at the end that flies first'),
     'sim-protection': ('SIM', 'The dust protection simulation: a grain bursts on the front layer of Wayfarer and spreads out before it reaches the Bow Shield'),
     'sim-dust': ('SIM', 'The Dust simulation: one grain hitting the shield layer at test speed and at cruise speed'),
     'sim-burn': ('ILLUSTRATIVE', 'The Burn: a chest lying on a burn couch at 6 g in 3D, ribs, lungs with air and blood, heart and vessels'),

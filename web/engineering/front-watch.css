@@ -56,3 +56,5 @@
   .fw-cap { min-height: 5.4em; }
   .fw-part dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .fw-part dd { margin-bottom: 8px; }
 }
+.q[data-mode="lab"] .fw-hud { top: 64px; }
+@media (max-width: 760px) { .q[data-mode="lab"] .fw-hud { top: auto; } }

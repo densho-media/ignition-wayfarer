@@ -85,7 +85,7 @@ def section(folder):
   <div class="fw-parts" role="group" aria-label="Look at one part">{chips}</div>
   <div class="fw-part" id="fw-part" aria-live="polite" hidden></div>
   <details id="sure"><summary>How sure is each part?</summary><ul class="dp-gaps">
-    <li>{mark("model")} <b>Front layers and shield.</b> Real principles, calculated far beyond any test. {values.count(counts["all_on"])} harmful grains expected per leg; {values.count(counts["without_far_layer"])} without the far layer.</li>
+    <li>{mark("model")} <b>Front layers and shield.</b> Real principles, calculated far beyond any test. {values.count(counts["all_on"])} harmful grains expected per leg; {values.count(counts["without_far_layer"])} without the far layer. {values.two_flight_plans()}</li>
     <li>{mark("fic")} <b>Telescopes, scouts, guns and lance field.</b> Fiction built on real science. They count zero: the number above is the same with all of them off.</li>
     <li>{mark("open")} <b>Seeing it in time is not proven.</b> The distance you choose is an assumption. To find a grain of 1 mg at 10,000 km with its own light the ship would need about {finding["light_per_look_J"] / 1e12:.0f} million million joules per look; its store holds 20 million.</li>
     <li>{mark("open")} <b>Aiming.</b> At 10,000 km the joint light spot is about {guns["joint_spot_m"] * 100:.0f} cm wide. The heads must keep step to {guns["step_error_m"] * 1e9:.0f} millionths of a millimetre while the ship shakes.</li>

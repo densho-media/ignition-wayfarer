@@ -29,7 +29,7 @@ const FRAMES = { ship: { x: -5, z: 0, wx: 440, wz: 120 }, bow: { x: 196, z: 0, w
 const stage = $('#stage'), side = $('#dp-side'), aft = $('#dp-aft'), sctx = side.getContext('2d'), actx = aft.getContext('2d');
 const hud = $('#hud'), cap = $('#cap'), banner = $('#banner'), note = $('#layer-note');
 let D, G, ui = { i: 1, view: 'baseline', frame: 'ship', on: new Set(Object.keys(COMP)), hot: null, phi: 0, phiTo: 0, t: 0, last: 0,
-  playing: false, playAt: 0, dpr: 1, w: 0, h: 0, aw: 0, ah: 0, dirty: true };
+  playing: false, playAt: 0, plain: false, names: true, counts: true, dpr: 1, w: 0, h: 0, aw: 0, ah: 0, dirty: true };
 const S = () => D.states[ui.i];
 const fiction = () => ui.view === 'fiction';
 const cellOf = (s, id) => (s.layers.find(l => l.id === id) || {}).cell || 'X';
@@ -101,7 +101,7 @@ function arrow(ctx, x0, y0, x1, y1, col, w = 2) {
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - 11 * Math.cos(a - 0.4), y1 - 11 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 11 * Math.cos(a + 0.4), y1 - 11 * Math.sin(a + 0.4)); ctx.fill();
 }
 function text(ctx, t, x, y, col = COL.muted, align = 'left', bold = false) {
-  ctx.font = `${bold ? '600 ' : ''}${touch ? 11 : 12}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+  ctx.font = `${bold ? '600 ' : ''}${ui.plain ? '14px Inter, system-ui, sans-serif' : '12px ui-monospace, SFMono-Regular, Menlo, monospace'}`;
   if (ctx === sctx && ui.free) {                                    // keep side-view labels clear of the docked panels
     const w = ctx.measureText(t).width, x0 = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
     x += Math.min(0, ui.free - 6 - (x0 + w)) + Math.max(0, 6 - x0);
@@ -175,7 +175,7 @@ function drawSide(dt) {
   // structure for context (not toggled): radiator blades, body, rings, engine hub and engines
   poly(ctx, T, box(-166.49, 5.8, -37, -6.5), COL.blade + '0.11)', COL.blade + '0.40)');
   poly(ctx, T, box(-166.49, 5.8, 3.25, 18.5), COL.blade + '0.07)', COL.blade + '0.28)');
-  { const [a, b] = T.P(-80, -30); if (ui.frame === 'ship') text(ctx, 'radiators', a, b, 'rgba(255,132,60,0.8)', 'center'); }
+  { const [a, b] = T.P(-80, -30); if (ui.frame === 'ship' && !(ui.plain && s.id === 'FLIP')) text(ctx, 'radiators', a, b, 'rgba(255,132,60,0.8)', 'center'); }
   const hg = ctx.createLinearGradient(...T.P(0, 6.5), ...T.P(0, -6.5));
   hg.addColorStop(0, '#3A4A5E'); hg.addColorStop(0.5, COL.hull); hg.addColorStop(1, '#1A2431');
   poly(ctx, T, box(g.hub_aft_x, g.hull.fwd_x, -6.5, 6.5), hg, COL.hullEdge);
@@ -278,7 +278,7 @@ function drawSide(dt) {
   }
 
   // ---- what is not covered (Science Baseline: always shown) ----
-  for (const u of s.uncovered) {
+  for (const u of ui.counts ? s.uncovered : []) {
     ctx.strokeStyle = COL.lead; ctx.fillStyle = 'rgba(255,127,115,0.18)'; ctx.lineWidth = 2;
     if (u.zone === 'GAP-BOW') {
       const [a, b] = T.P(br.layers.at(-1).x_nose, -60); text(ctx, `≈${cnt(u.events_leg)} grains/leg get past`, a, Math.min(b + 26, ui.h - (ui.w < 700 ? 40 : 120)), u.events_leg > D.rule ? COL.lead : COL.text, 'center', true);
@@ -302,7 +302,7 @@ function drawSide(dt) {
     eye: [[g.turret.hinge_x, g.turret.hinge_r], [g.turret.hinge_x - 16, 66]], lance: [[sl.root_x - len, 0], [sl.root_x - len - 4, 66]],
   };
   const inFrame = key => ui.frame === 'ship' || Math.abs(lab[key][0][0] - FRAMES[ui.frame].x) < FRAMES[ui.frame].wx * 0.6;
-  const show = ui.hot ? [ui.hot] : (ui.frame === 'ship' ? lk.filter(k => k !== 'net') : Object.keys(lab).filter(inFrame));
+  const show = !ui.names ? [] : ui.hot ? [ui.hot] : (ui.frame === 'ship' || ui.plain ? lk.filter(k => k !== 'net') : Object.keys(lab).filter(inFrame));
   for (const key of show) {
     if (!lab[key]) continue;
     const [a, b] = T.P(...lab[key][0]); let [c, d] = T.P(...lab[key][1]);
@@ -313,18 +313,19 @@ function drawSide(dt) {
   }
 
   // ---- arrows: velocity in the departure frame (screen right), thrust on the ship along the body axis ----
-  const A = Math.min(T.W, ui.h) * 0.2, ty = ui.w < 700 ? 74 : 32;
+  const A = Math.min(T.W, ui.h) * 0.2, ty = ui.plain ? ui.h - 84 : ui.w < 700 ? 74 : 32;
   if (v > 0) {
-    arrow(ctx, T.W - 24 - A, ty, T.W - 24, ty, COL.vel, 3); text(ctx, `velocity ${fmt(v / 1000)} km/s`, T.W - 24, ty + 18, COL.vel, 'right');
-    arrow(ctx, T.W - 24, ty + 40, T.W - 24 - A * 0.7, ty + 40, COL.dust, 2); text(ctx, 'grains arrive from here', T.W - 24, ty + 58, COL.dust, 'right');
+    arrow(ctx, T.W - 24 - A, ty, T.W - 24, ty, COL.vel, 3); text(ctx, ui.plain ? 'flies this way' : `velocity ${fmt(v / 1000)} km/s`, T.W - 24, ty + 18, COL.vel, 'right');
+    arrow(ctx, T.W - 24, ty + 40, T.W - 24 - A * 0.7, ty + 40, COL.dust, 2); text(ctx, ui.plain ? 'dust comes from here' : 'grains arrive from here', T.W - 24, ty + 58, COL.dust, 'right');
   } else text(ctx, 'docked: no dust stream', T.W - 24, ty + 4, COL.muted, 'right');
   const burning = m.plumes.some(p => p !== 'OFF');
   if (burning) {
     const bx = Math.cos(T.phi), by = -Math.sin(T.phi), L = A * 0.55 * (m.plumes.filter(p => p !== 'OFF').length / 4);
     const ay = ui.h - 58;
     arrow(ctx, T.cx - bx * L / 2, ay, T.cx + bx * L / 2, ay, COL.thrust, 3);
-    text(ctx, 'thrust on the ship', T.cx + bx * L / 2 + (bx > 0 ? 8 : -8), ay + 4, COL.thrust, bx > 0 ? 'left' : 'right');
+    text(ctx, ui.plain ? 'the engines push' : 'thrust on the ship', T.cx + bx * L / 2 + (bx > 0 ? 8 : -8), ay + 4, COL.thrust, bx > 0 ? 'left' : 'right');
   }
+  if (ui.plain) return;
   // scale bar
   const sb = ui.frame === 'ship' ? 50 : 10, px = sb * k;
   ctx.strokeStyle = COL.muted; ctx.lineWidth = 1; ctx.beginPath(); const yb = ui.h - 30; ctx.moveTo(14, yb); ctx.lineTo(14 + px, yb); ctx.moveTo(14, yb - 4); ctx.lineTo(14, yb + 4);
@@ -455,6 +456,7 @@ async function main() {
   requestAnimationFrame(frame);
   window.__protection = {
     ready: true, data: D, state: () => ({ id: S().id, i: ui.i, view: ui.view, frame: ui.frame, phi: ui.phi, layers: [...ui.on], playing: ui.playing }),
+    parts: Object.keys(COMP), plainly: on => { ui.plain = on; ui.counts = !on; ui.names = true; resize(); }, names: on => { ui.names = on; ui.dirty = true; },
     select: id => select(D.states.findIndex(s => s.id === id)), view: v => radio('view', 'view', v), frame: f => radio('frame', 'frame', f),
     layer: (k, on) => { const c = $(`[data-layer="${k}"]`); if (c.checked !== on) c.click(); }, settle: () => { ui.phi = ui.phiTo; ui.dirty = true; },
   };

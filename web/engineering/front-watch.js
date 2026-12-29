@@ -16,12 +16,15 @@ const TOTAL_S = STAGE_SECONDS.reduce((a, b) => a + b, 0);
 const SLOW_FACTOR = 3;
 const SCOUT_KM = 10000;
 const CLOUD_ANGLE = Math.PI / 6;
+const BREACH_M = 7;
+const BREACH_RADIUS_M = 34;
+const FRONT_SLOPE = Math.tan(Math.PI / 6);
 const COLOUR = { shield: '#8b9299', frame: '#6d7782', layer: '#4b535c', plate: '#757d85', skin: '#2f7480', lance: '#aeb8c2', canister: '#59636e', tip: '#c89b4a', gun: '#56616c',
   mirror: '#dfe6ec', dark: '#0c0f13', eye: '#4d5a63', gold: '#d5bd85', copper: '#b06d38', hull: '#4a545f', mark: '#d9772f' };
 
 let D, M, geo, three, parts, watch = { size: 'gram', speed: 'cruise', warning: '30000' };
 const on = { eyes: true, guns: true, layers: true, field: true };
-const ui = { t: 0, playing: false, slow: false, follow: true, part: null, state: null, dirty: true, last: 0 };
+const ui = { t: 0, playing: false, slow: false, follow: true, part: null, state: null, dirty: true, last: 0, stopAt: null, rate: 1, named: null };
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = v => { const x = clamp(v); return x * x * (3 - 2 * x); };
@@ -171,6 +174,11 @@ function scoutOf(scene, mats) {
   return { group: g, petals };
 }
 
+function tornDisc(radius, x) {
+  const edge = Array.from({ length: 28 }, (_, i) => { const a = 2 * Math.PI * i / 28, r = radius * (0.8 + 0.2 * Math.abs(Math.sin(i * 2.4))); return new THREE.Vector2(r * Math.cos(a), r * Math.sin(a)); });
+  return new THREE.ShapeGeometry(new THREE.Shape(edge)).rotateY(Math.PI / 2).translate(x, 0, 0);
+}
+
 function buildEffects(scene, ship) {
   const dot = soft(), E = {}, hit = M.hit, far = M.layers.at(-1);
   E.hitX = hit.stowed_x + far.travel_m; E.gap = E.hitX - hit.shield_x;
@@ -184,6 +192,8 @@ function buildEffects(scene, ship) {
   E.warm = disc(E.gap * Math.tan(CLOUD_ANGLE), '#ff8a4c'); E.warm.position.set(hit.shield_x + 1.5, hit.y, hit.z); E.breath = disc(M.shield.radius_m, '#9f8cff'); E.breath.position.x = E.hitX + 1;
   E.hole = new THREE.Mesh(new THREE.CircleGeometry(1, 24).rotateY(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#000000' })); E.hole.position.set(E.hitX + 0.25, hit.y, hit.z); ship.add(E.hole);
   E.ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 48).rotateY(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#59e7ef', transparent: true, side: THREE.DoubleSide, depthWrite: false })); E.ring.position.set(E.hitX + 0.6, hit.y, hit.z); ship.add(E.ring);
+  E.breach = new THREE.Group(); ship.add(E.breach);
+  E.breach.add(new THREE.Mesh(tornDisc(BREACH_M, 0), new THREE.MeshBasicMaterial({ color: '#000000', side: THREE.DoubleSide })), new THREE.Mesh(tornDisc(BREACH_M * 1.35, -0.12), new THREE.MeshBasicMaterial({ color: '#ff6a3c', side: THREE.DoubleSide })));
   E.field = new THREE.Group(); ship.add(E.field);
   const base = M.shield.nose.x + 2, tip = E.hitX + 6;
   for (const [y, z] of M.lances.axes) for (let k = 0; k < 6; k++) {
@@ -258,11 +268,21 @@ function poseStory() {
 
   const struck = on.layers && q.lands && !guns && !q.broken, repaired = k === AFTER ? u : 0, holeR = Math.max(0.25, q.hole / 2);
   E.hole.visible = on.layers && q.lands && !guns && ((k === IMPACT && burst > 0) || (k === AFTER && repaired < 0.35)); E.hole.scale.setScalar(holeR);
+  poseBreach(E.breach);
+  E.breach.visible = q.broken && (k === AFTER || (k === IMPACT && burst >= 0.85));
   E.ring.visible = k === AFTER && q.lands && !guns && on.layers; const beat = (repaired * 14) % 1; E.ring.scale.setScalar(1 + 5 * beat); E.ring.material.opacity = repaired < 0.45 ? 1 - beat : 0;
   poseRepair(struck ? repaired : 0);
   parts.scout.group.visible = false;
   ship3dCamera(k, u, q);
   paint(k, u, q);
+}
+// The hole goes through the near layer and the shield behind it, on the sloped front where the spread burst lands.
+function poseBreach(breach) {
+  const hit = M.hit, hitRadius = Math.hypot(hit.y, hit.z), y = hit.y / hitRadius, z = hit.z / hitRadius, near = M.layers[0];
+  const surfaceX = hit.shield_x + (on.layers ? near.standoff_m + near.travel_m : 0) - (BREACH_RADIUS_M - hitRadius) * FRONT_SLOPE;
+  const outward = new THREE.Vector3(1, y * FRONT_SLOPE, z * FRONT_SLOPE).normalize();
+  breach.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), outward);
+  breach.position.set(surfaceX, y * BREACH_RADIUS_M, z * BREACH_RADIUS_M).addScaledVector(outward, 0.6);
 }
 function poseCloud(progress, after) {
   const E = three.effects, hit = M.hit, reach = E.gap * progress, bend = on.field ? 1 : 0;
@@ -284,7 +304,7 @@ function poseRepair(u) {
 
 // ---------- one part by itself ------------------------------------------------------------------------------------------------------
 function posePart() {
-  for (const e of [three.effects.piece, three.effects.trail, three.effects.vapour, three.effects.cloud, three.effects.hole, three.effects.ring, three.effects.field, ...three.effects.sparks]) e.visible = false;
+  for (const e of [three.effects.piece, three.effects.trail, three.effects.vapour, three.effects.cloud, three.effects.hole, three.effects.breach, three.effects.ring, three.effects.field, ...three.effects.sparks]) e.visible = false;
   for (const e of ['flash', 'warm', 'breath']) three.effects[e].material.opacity = 0;
   parts.ship.position.y = 0; for (const l of parts.layers) l.visible = !(PART_ALONE[ui.part] || []).includes('layer'); poseRepair(0);
   const s = ui.state;
@@ -309,12 +329,12 @@ function cameraTo(target, offset, snap = false) {
 function ship3dCamera(k, u, q) {
   if (!ui.follow) return;
   const hit = M.hit, guns = q.answer === 'guns', side = [hit.shield_x + 22, 0, 0];
-  const view = k === QUIET ? [[190, 0, 0], [95, -118, 42]] : k === WARNING ? [[182, 22, 30], [26, -44, 26]] : k === DECISION ? [[195, 0, 5], [110, -105, 40]]
+  const view = k === QUIET ? [[190, 0, 0], [95, -118, 42]] : k === WARNING ? [[176, 30, 33], [21, -25, 15]] : k === DECISION ? [[195, 0, 5], [110, -105, 40]]
     : k === ACTION ? (guns ? [[178, 0, 30], [44, -54, 34]] : q.answer === 'sidestep' ? [[200, -20, 0], [120, -60, 105]] : q.answer === 'brace' ? [[172, 30, 32], [24, -12, 16]] : [[195, 0, 5], [95, -105, 40]])
       : k === IMPACT ? (guns ? [[215, 0, 0], [120, -120, 40]] : q.answer === 'sidestep' ? [[200, -18, 0], [115, 130, 60]] : q.lands && !isCloud() ? [[side[0], hit.y, hit.z - 2], [18, -78, 22]] : [[205, -15, 0], [110, -115, 55]])
         : q.lands && !guns ? [[hit.stowed_x + 40, hit.y, hit.z], [24 + 6 * u, -20, 12]] : guns ? [[180, 0, 30], [46, -50, 36]] : [[190, 0, 0], [95, -118, 42]];
   const key = JSON.stringify([k, q.answer]);
-  if (key !== three.viewKey) { three.viewKey = key; cameraTo(...view, k === IMPACT && ui.slow); }
+  if (key !== three.viewKey) { three.viewKey = key; three.storyView = view; cameraTo(...view, k === IMPACT && ui.slow); }
 }
 
 // ---------- words, the way ahead -----------------------------------------------------------------------------------------------------
@@ -353,7 +373,7 @@ function drawMap(k, left, q) {
 }
 function paintCounts() {
   const c = D.counts_text, now = on.layers ? c.all_on : c.without_both_layers;
-  $('fw-count').innerHTML = `Harmful grains expected per leg: <b>${now}</b>${on.layers ? '' : ` instead of ${c.all_on}`}${!on.guns || !on.field || !on.eyes ? '. Guns, lance field and telescopes count zero, so the number stays.' : ''}`;
+  $('fw-count').innerHTML = `Harmful grains expected per leg, counted on the earlier flight plan: <b>${now}</b>${on.layers ? '' : ` instead of ${c.all_on}`}${!on.guns || !on.field || !on.eyes ? '. Guns, lance field and telescopes count zero, so the number stays.' : ''}`;
 }
 
 // ---------- loop and controls ----------------------------------------------------------------------------------------------------------
@@ -364,8 +384,9 @@ function resize() {
 function frame(now) {
   const dt = Math.min(0.1, (now - (ui.last || now)) / 1000); ui.last = now;
   if (ui.playing) {
-    const [k] = stageAt(ui.t); ui.t = Math.min(TOTAL_S - 1e-6, ui.t + dt / (ui.slow && k === IMPACT ? SLOW_FACTOR : 1)); ui.dirty = true;
+    const [k] = stageAt(ui.t); ui.t = Math.min(TOTAL_S - 1e-6, ui.t + dt * ui.rate / (ui.slow && k === IMPACT ? SLOW_FACTOR : 1)); ui.dirty = true;
     if (ui.slow && k > IMPACT) { ui.slow = false; setPlaying(false); }
+    if (ui.stopAt !== null && ui.t >= ui.stopAt) { ui.t = ui.stopAt; setPlaying(false); }
     if (ui.t >= TOTAL_S - 1e-5) setPlaying(false);
   }
   if (three.goal) {
@@ -373,12 +394,25 @@ function frame(now) {
     if (three.camera.position.distanceTo(three.goal.position) < 0.05) three.goal = null;
   }
   if (three.controls.update()) ui.dirty = true;
-  if (ui.dirty) { ui.dirty = false; ui.part ? posePart() : poseStory(); three.renderer.render(three.scene, three.camera); }
+  if (ui.dirty) { ui.dirty = false; ui.part ? posePart() : poseStory(); three.renderer.render(three.scene, three.camera); ui.named?.(namedParts()); }
   requestAnimationFrame(frame);
 }
 function setPlaying(yes) { ui.playing = yes; ui.last = 0; $('fw-play').textContent = yes ? '❚❚ Pause' : ui.t > TOTAL_S - 0.1 ? '↺ Again' : '▶ Play'; ui.dirty = true; }
 function goTo(k, u = 0) { showPart(null); follow(); ui.t = stageStart(k) + u * STAGE_SECONDS[k]; three.viewKey = null; ui.dirty = true; }
 function follow() { ui.follow = true; three.viewKey = null; $('fw-view').hidden = true; ui.dirty = true; }
+function tell(next, [fromStage, fromShare], [toStage, toShare], rate) {
+  Object.assign(watch, next); for (const s of document.querySelectorAll('[data-pick]')) s.value = watch[s.dataset.pick];
+  for (const s of document.querySelectorAll('[data-switch]')) s.checked = on[s.dataset.switch] = true;
+  paintCounts(); ui.slow = false; ui.rate = rate; ui.stopAt = stageStart(toStage) + toShare * STAGE_SECONDS[toStage];
+  goTo(...(calm ? [toStage, toShare] : [fromStage, fromShare])); setPlaying(!calm);
+}
+function tellFreely() { ui.rate = 1; ui.stopAt = null; }
+const NAMED_PARTS = [['Bow Shield', () => [M.shield.rim_x, -34, -28]], ['Front layer', () => [three.effects.hitX - 14, -24, 26]],
+  ['Lances', () => [M.shield.nose.x + 14, 0, 0]], ['Dust gun', () => PART_VIEW.gun()[0]], ['Telescope', () => PART_VIEW.eye()[0]]];
+function namedParts() {
+  const w = stage.clientWidth, h = stage.clientHeight; three.camera.updateMatrixWorld();
+  return ui.part ? [] : NAMED_PARTS.map(([name, at]) => { const p = parts.ship.localToWorld(new THREE.Vector3(...at())).project(three.camera); return { name, x: p.z < 1 ? (p.x + 1) / 2 * w : -1, y: (1 - p.y) / 2 * h }; });
+}
 function restart() { ui.slow = false; goTo(calm ? WARNING : QUIET); setPlaying(!calm); }
 
 function showPart(key, state) {
@@ -409,11 +443,12 @@ async function start() {
   const controls = new OrbitControls(camera, canvas); controls.enableDamping = !calm; controls.minDistance = 2; controls.maxDistance = 420;
   three = { renderer, scene, camera, controls }; parts = buildShip(frameOfShip); three.effects = buildEffects(frameOfShip, parts.ship);
   const leave = () => { three.goal = null; if (!ui.part) { ui.follow = false; $('fw-view').hidden = false; } };
+  const showWhole = () => { leave(); cameraTo([190, 0, 0], [95, -118, 42]); }, showClose = () => { leave(); const [target, offset] = three.storyView || [[190, 0, 0], [95, -118, 42]]; cameraTo(target, offset.map(v => v * 0.45)); };
   controls.addEventListener('start', leave); controls.addEventListener('change', () => { ui.dirty = true; });
-  createViewControls({ THREE, camera, controls, canvas, bounds: () => new THREE.Box3(new THREE.Vector3(60, -60, -60), new THREE.Vector3(360, 100, 60)), whole: () => { leave(); cameraTo([190, 0, 0], [95, -118, 42]); }, letGo: () => canvas.blur(), wheelNeedsFocus: true, changed: () => { ui.dirty = true; } });
+  three.view = createViewControls({ THREE, camera, controls, canvas, bounds: () => new THREE.Box3(new THREE.Vector3(60, -60, -60), new THREE.Vector3(360, 100, 60)), whole: showWhole, letGo: () => canvas.blur(), wheelNeedsFocus: true, changed: () => { ui.dirty = true; } });
   new ResizeObserver(resize).observe(stage); resize(); cameraTo([190, 0, 0], [95, -118, 42], true);
   $('fw-gate').remove(); caption.hidden = hud.hidden = false; stage.classList.add('live'); root.classList.add('ready'); paintCounts(); restart(); requestAnimationFrame(frame);
-  Object.assign(window.__watch, { ready: true, data: D, situation, words: k => words(k, situation()), goTo: (k, u) => { setPlaying(false); goTo(k, u); if (three.goal) { camera.position.copy(three.goal.position); } ui.dirty = true; }, settle: () => { if (three.goal) { camera.position.copy(three.goal.position); controls.target.copy(three.goal.target); three.goal = null; } controls.update(); ui.dirty = true; },
+  Object.assign(window.__watch, { ready: true, data: D, tell, tellFreely, showWhole, showClose, follow, turn: three.view.modeButtons, name: place => { ui.named = place; ui.dirty = true; }, inWords: { seconds, distance, energy }, situation, words: k => words(k, situation()), goTo: (k, u) => { setPlaying(false); goTo(k, u); if (three.goal) { camera.position.copy(three.goal.position); } ui.dirty = true; }, settle: () => { if (three.goal) { camera.position.copy(three.goal.position); controls.target.copy(three.goal.target); three.goal = null; } controls.update(); ui.dirty = true; },
     part: showPart, info: () => ({ triangles: renderer.info.render.triangles, calls: renderer.info.render.calls }), state: () => ({ stage: stageAt(ui.t)[0], playing: ui.playing, part: ui.part, state: ui.state, answer: situation().answer }) });
 }
 
