@@ -456,12 +456,14 @@ function setSize() {
   if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) renderer.setSize(w, h, false);
   return [w, h];
 }
+const TELLING = 2.3;                                 // visual seconds: the layer still glows and the cloud lands on the wall
+let stopAt = Infinity;
 const VEND = () => mode === 'grain' ? GT.V : TRIP.V;
 let gRes = null, gRef = null;
 function frame(now) {
   const dt = Math.min((now - (last || now)) / 1000, 0.1); last = now;
   const moving = controls.update();
-  if (playing) { u = Math.min(u + dt * (mode === 'grain' ? 1 : 1), VEND()); if (u >= VEND()) { playing = false; syncPlay(); } dirty = true; }
+  if (playing) { u = Math.min(u + dt, stopAt); if (u >= stopAt) { playing = false; syncPlay(); } dirty = true; }
   if (!dirty && !moving) return;
   dirty = false;
   const [w, h] = setSize();
@@ -568,6 +570,7 @@ function paintShield() {
 }
 
 function paintCase() { $('case-note').innerHTML = `<b>${esc(D.case_labels[dcase][0])}:</b> ${esc(D.case_labels[dcase][1])}.`; $('case-note').classList.toggle('stress', dcase === 'HIGH'); }
+const keepAddress = (...address) => { if (document.getElementById('q')?.dataset.mode !== 'steps') history.replaceState(...address); };
 function setMode(m) {
   mode = m;
   document.querySelector('.ign').dataset.mode = m;
@@ -577,9 +580,9 @@ function setMode(m) {
   if (m !== 'grain') tripData();
   if (m === 'shield') paintShield();
   if (camera) placeCamera();
-  u = 0; lastTripU = 0; playing = !reduced; syncPlay(); paintHud.ph = -2; dirty = true;
+  u = 0; lastTripU = 0; stopAt = VEND(); playing = !reduced; syncPlay(); paintHud.ph = -2; dirty = true;
   if (renderer && reduced) { u = VEND() * (m === 'grain' ? 0.62 : 1); }
-  history.replaceState(null, '', `#mode=${m}${m === 'shield' ? `&lv=${lv.brow},${lv.eng},${lv.att}` : ''}${dcase !== 'NOMINAL' ? `&case=${dcase}` : ''}`);
+  keepAddress(null, '', `#mode=${m}${m === 'shield' ? `&lv=${lv.brow},${lv.eng},${lv.att}` : ''}${dcase !== 'NOMINAL' ? `&case=${dcase}` : ''}`);
 }
 function placeCamera() {
   if (mode === 'grain') {
@@ -608,7 +611,6 @@ async function load() {
     view = createViewControls({ THREE, camera, controls, canvas, bounds: () => mode === 'grain' ? shieldBounds : shipBounds, whole: placeCamera,
       meshes: () => mode === 'grain' ? [G.wall, G.bump] : [TR.ship], paneAt: (x, y) => paneUnder(canvas, mode === 'grain' && split === 'split', x, y),
       changed: () => { dirty = true; } });
-    document.querySelector('.itools').append(view.controlRow());
     placeCamera();
     new ResizeObserver(() => { dirty = true; }).observe(stage);
     gate.hidden = true; stage.classList.add('live'); hud.hidden = false;
@@ -645,7 +647,7 @@ async function start() {
   for (const b of document.querySelectorAll('[data-preset]')) b.addEventListener('click', () => { lv = { ...PRE[b.dataset.preset] }; onLever(); });
   $('share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; } catch { $('share').textContent = 'Copy the address bar'; } });
   for (const b of document.querySelectorAll('.ign-modes [data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode));
-  $('play').addEventListener('click', () => { if (!playing && u >= VEND()) { u = 0; lastTripU = 0; } playing = !playing; syncPlay(); dirty = true; });
+  $('play').addEventListener('click', () => { stopAt = VEND(); if (!playing && u >= stopAt) { u = 0; lastTripU = 0; } playing = !playing; syncPlay(); dirty = true; });
   $('restart').addEventListener('click', replay);
   $('scrub').addEventListener('input', ev => { u = (+ev.target.value / 1000) * VEND(); lastTripU = u; playing = false; syncPlay(); dirty = true; });
   for (const b of document.querySelectorAll('[data-split]')) b.addEventListener('click', () => {
@@ -653,18 +655,18 @@ async function start() {
     if (mode === 'grain') stage.dataset.split = split; dirty = true; });
   for (const li of document.querySelectorAll('#phases li')) li.addEventListener('click', () => {
     if (mode === 'grain') setMode('trip');
-    u = TRIP.vis[TRIP.t.phases[+li.dataset.i].i0]; lastTripU = u; playing = true; syncPlay(); dirty = true; });
+    stopAt = VEND(); u = TRIP.vis[TRIP.t.phases[+li.dataset.i].i0]; lastTripU = u; playing = true; syncPlay(); dirty = true; });
   paintCase(); paintGrainPanel(); paintShield();
   setMode(mode);
   $('load').addEventListener('click', load);
   if (INLINE || auto) load();
 }
-function replay() { u = 0; lastTripU = 0; playing = true; syncPlay(); dirty = true; }
+function replay() { stopAt = VEND(); u = 0; lastTripU = 0; playing = true; syncPlay(); dirty = true; }
 let leverTimer = 0;
 function onLever() {
   paintShield();
   if (mode !== 'shield') setMode('shield');
-  else { history.replaceState(null, '', `#mode=shield&lv=${lv.brow},${lv.eng},${lv.att}${dcase !== 'NOMINAL' ? `&case=${dcase}` : ''}`); }
+  else { keepAddress(null, '', `#mode=shield&lv=${lv.brow},${lv.eng},${lv.att}${dcase !== 'NOMINAL' ? `&case=${dcase}` : ''}`); }
   clearTimeout(leverTimer); leverTimer = setTimeout(() => { tripData(); dirty = true; }, 120);
 }
 function bench(n = 30) {      // measurement only: n synchronous redraws of the current view, each finished with a 1-pixel read
@@ -673,6 +675,14 @@ function bench(n = 30) {      // measurement only: n synchronous redraws of the 
   t.sort((a, b) => a - b);
   return { p50: t[Math.floor(n / 2)], p95: t[Math.floor(n * 0.95)], calls: renderer.info.render.calls, dpr: renderer.getPixelRatio() };
 }
-window.__dust = { ready: false, bench, impact: (m, v, c) => impact(m, v, c), shield: null, grain: null,
+// One hit for the steps of the page: the same grain model, one side or both.
+function tell({ speed = K.v_cruise, mass = 1e-9, both = false }) {
+  document.querySelector(`[data-split="${both ? 'split' : 'b'}"]`).click();
+  gv = speed; gm = mass; paintGrainPanel();
+  if (mode !== 'grain') setMode('grain');
+  replay(); stopAt = TELLING;
+  if (reduced) { u = TELLING; playing = false; syncPlay(); }
+}
+window.__dust = { ready: false, bench, load, tell, reset: placeCamera, drag: () => view.modeButtons(), inWords: { speed: KMS, mass: KG, tnt: TNTF }, impact: (m, v, c) => impact(m, v, c), shield: null, grain: null,
   seek: x => { u = x * VEND(); playing = false; dirty = true; syncPlay(); }, mode: m => setMode(m), get data() { return D; } };
 start();

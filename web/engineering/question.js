@@ -86,6 +86,7 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
       await ready();
       at = to;
       await steps[at].show?.();
+      history.replaceState(null, '', at ? `#step-${at + 1}` : location.pathname);
       paint();
     } catch (error) {
       paint();

@@ -48,6 +48,14 @@ def mark_picture(simulation):
     return simulation
 
 
+def with_poster(simulation, thumb, up):
+    """A picture that waits for a press shows the still of its card until then."""
+    gate = re.search(r'<div class="(?:[^"]* )?gate"[^>]*>', simulation)
+    if not gate or '<img' in simulation[gate.end():gate.end() + 200]:
+        return simulation
+    return f'{simulation[:gate.end()]}<img class="q-poster" src="{up}thumbs/{thumb}-960.webp" alt="" width="960" height="540">{simulation[gate.end():]}'
+
+
 def arrange(body, simulation, following, up):
     """The page of one simulation from its plain body; `following` is the simulation that asks the next question, if any."""
     start, end = simulation_span(body)
@@ -59,7 +67,7 @@ def arrange(body, simulation, following, up):
     return f'''<header class="q-head"><h1>{simulation["question"]}</h1></header>
 <div class="q" id="q" data-mode="steps">
 <div class="q-labhead"><h2>The full lab</h2><button type="button" class="secondary" id="q-steps">Back to the steps</button></div>
-{mark_picture(picture)}
+{with_poster(mark_picture(picture), simulation['thumb'], up)}
 <div class="q-guide">
 <div class="q-words"><p class="q-say" id="q-say" aria-live="polite"></p><p class="q-ask" id="q-ask"></p></div>
 <div class="q-row"><button type="button" id="q-go">Next</button>{onward}<button type="button" class="secondary" id="q-back" hidden>Back</button><span class="q-count" id="q-count"></span></div>
