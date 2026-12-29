@@ -227,10 +227,30 @@ def cut_radius_m(s):
     return max(h['radius'] for layer in fsh.disruptor_layers(s) for h in front_lances.layer_holes(s, layer))+0.02
 
 
+def _shares_at_bend(edges, bend):
+    """Shares along parallel edges (outer, inner) where they pass the bend line; an edge that misses it takes the share of the other."""
+    shares = [_crossings(a, b, bend) for a, b in edges]; most = max(shares, key=len)
+    return [u if len(u) == len(most) else most for u in shares]
+
+
+def _between(a, b, share):
+    return a[0]+share*(b[0]-a[0]), a[1]+share*(b[1]-a[1])
+
+
+def _bent(s, rings):
+    """Matching outlines with a corner added wherever they pass the bend line, so that their edges follow the bend."""
+    bend = fsh.cone_start_radius(s); out = [[] for _ in rings]; n = len(rings[0])
+    for i in range(n):
+        edges = [(ring[i], ring[(i+1) % n]) for ring in rings]
+        for bent, (a, b), shares in zip(out, edges, _shares_at_bend(edges, bend)):
+            bent += [a, *(_between(a, b, u) for u in shares)]
+    return out
+
+
 def plate_mesh(s, plate):
     """Edge, bevel and top face of one plate; the top follows the flat nose and the cone, a folded plate bends on the line between them."""
-    b = fsh.bumper(s); rim = plate['outline']; n = len(rim); vs = []; fs = []; top = inset(rim, b['plate_bevel_m'])
-    for ring, dx in ((rim, 0.0), (rim, b['plate_edge_m']), (top, b['plate_thickness_m'])):
+    b = fsh.bumper(s); top = inset(plate['outline'], b['plate_bevel_m']); rim, slope = _bent(s, (plate['outline'], top)); n = len(rim); vs = []; fs = []
+    for ring, dx in ((rim, 0.0), (rim, b['plate_edge_m']), (slope, b['plate_thickness_m'])):
         vs += [(surface_x(s, y, z)+dx, y, z) for y, z in ring]
     fs = [(o+i, o+(i+1) % n, o+n+(i+1) % n, o+n+i) for o in (0, n) for i in range(n)]
     parts = [(vs, fs)]+[([(surface_x(s, y, z)+b['plate_thickness_m'], y, z) for y, z in points], faces) for points, faces in _top(s, plate, top)]
@@ -248,10 +268,11 @@ def lip_mesh(s, plate, everyone):
         other = min(near, key=lambda p: math.dist((p['y'], p['z']), mid)); theirs = (round(other['radius'], 4), round(math.atan2(other['z'], other['y']), 4))
         if mine[0] > theirs[0] or mine[0] == theirs[0] and math.remainder(theirs[1]-mine[1], 2*math.pi) < 0:
             continue
-        w = q['joint_m']+q['lip_m']; o = len(vs)
-        for y, z in (a, (a[0]+out[0]*w, a[1]+out[1]*w), (b[0]+out[0]*w, b[1]+out[1]*w), b):
+        w = q['joint_m']+q['lip_m']; edges = [(a, b), tuple((p[0]+out[0]*w, p[1]+out[1]*w) for p in (a, b))]; o = len(vs)
+        stops = list(zip(*([0.0, *shares, 1.0] for shares in _shares_at_bend(edges, fsh.cone_start_radius(s)))))
+        for y, z in (_between(*edge, share) for pair in stops for edge, share in zip(edges, pair)):
             vs.append((surface_x(s, y, z)+LIP_LIFT_M, y, z))
-        fs.append((o, o+1, o+2, o+3))
+        fs += [(k, k+1, k+3, k+2) for k in range(o, o+2*len(stops)-2, 2)]
     return vs, fs
 
 

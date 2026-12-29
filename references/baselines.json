@@ -188,7 +188,7 @@
     },
     {
       "baseline": "references/baseline_one_ship_2026_12_27",
-      "replaced_utc": "2026-12-29T11:31:21Z"
+      "replaced_utc": "2026-12-29T11:56:27Z"
     }
   ],
   "pruned": "2026-11-06: every history baseline folder was removed from the tree; restore one with `git checkout 9115cc8 -- <baseline>`."

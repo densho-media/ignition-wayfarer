@@ -95955,8 +95955,8 @@
    "Front_Plates_1_0": {
     "centroid": [
      0.03546153782651974,
-     -1.9450199597664398e-11,
-     1.7451814772912426e-11
+     -1.945019876907444e-11,
+     1.7451815030575028e-11
     ],
     "component_id": "WF.FORWARD.PLATES.1.0",
     "faces": 72,
@@ -96004,12 +96004,12 @@
    },
    "Front_Plates_1_1": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.1.1",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96050,16 +96050,16 @@
     ],
     "parent": "Front_Carrier_1",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_1_2": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.1.2",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96100,16 +96100,16 @@
     ],
     "parent": "Front_Carrier_1",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_1_3": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.1.3",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96150,16 +96150,16 @@
     ],
     "parent": "Front_Carrier_1",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_1_4": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.1.4",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96200,16 +96200,16 @@
     ],
     "parent": "Front_Carrier_1",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_1_5": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.1.5",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96250,16 +96250,16 @@
     ],
     "parent": "Front_Carrier_1",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_1_6": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.1.6",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96300,13 +96300,13 @@
     ],
     "parent": "Front_Carrier_1",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_2_0": {
     "centroid": [
      0.03546153782651974,
-     -1.9450199597664398e-11,
-     1.7451814772912426e-11
+     -1.945019876907444e-11,
+     1.7451815030575028e-11
     ],
     "component_id": "WF.FORWARD.PLATES.2.0",
     "faces": 72,
@@ -96354,12 +96354,12 @@
    },
    "Front_Plates_2_1": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.2.1",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96400,16 +96400,16 @@
     ],
     "parent": "Front_Carrier_4",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_2_2": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.2.2",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96450,16 +96450,16 @@
     ],
     "parent": "Front_Carrier_4",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_2_3": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.2.3",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96500,16 +96500,16 @@
     ],
     "parent": "Front_Carrier_4",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_2_4": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.2.4",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96550,16 +96550,16 @@
     ],
     "parent": "Front_Carrier_4",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_2_5": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.2.5",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96600,16 +96600,16 @@
     ],
     "parent": "Front_Carrier_4",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Front_Plates_2_6": {
     "centroid": [
-     -4.650954421729069,
-     28.687354712031954,
-     -1.241600621499892
+     -4.572474998223899,
+     28.589068975951594,
+     -1.2397623032097542
     ],
     "component_id": "WF.FORWARD.PLATES.2.6",
-    "faces": 2193,
+    "faces": 2233,
     "instance": null,
     "kind": "bumper_plate",
     "matrix_world": [
@@ -96650,7 +96650,7 @@
     ],
     "parent": "Front_Carrier_4",
     "type": "MESH",
-    "vertices": 3747
+    "vertices": 3811
    },
    "Gun_Arm_01": {
     "centroid": [
