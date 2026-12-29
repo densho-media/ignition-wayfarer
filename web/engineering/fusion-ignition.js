@@ -1991,7 +1991,7 @@ function frame(now) {
   const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
   if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); sizeC2(); }
   update(t);
-  if (!TWO_D.has(id) || t - enterT < 3) renderer.render(scene, camera);          // the 3D view keeps moving under the fade into a 2-D scene
+  if (!TWO_D.has(id) || (!reduced && t - enterT < 3)) renderer.render(scene, camera);          // the 3D view keeps moving under the fade into a 2-D scene
   placeMarkers(w, h);
   draw2d(t);
   fpsN++; if (t - fpsT > 1) { window.__fi.fps = fpsN / (t - fpsT); window.__fi.calls = renderer.info.render.calls; window.__fi.tris = renderer.info.render.triangles; fpsN = 0; fpsT = t; }

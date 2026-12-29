@@ -18,6 +18,7 @@ const cnt = v => (v >= 10 ? fmt(v) : v > 0 ? String(+v.toPrecision(2)) : '0');
 const COL = { vel: '#E7D36A', thrust: '#86DA95', lead: '#FF7F73', dust: '#C5C5C8', passive: '#E7C876', sensing: '#59E7EF', charged: '#8C83C5',
   fiction: '#D99AC9', narrow: '#D8EAFF', wide: '#5FE1F0', hull: '#263445', hullEdge: '#55667B', blade: 'rgba(255,132,60,', ring: 'rgba(134,218,149,',
   engine: '#34445A', engineEdge: '#8C9DB2', ghost: 'rgba(154,169,186,0.45)', text: '#C9D4E0', muted: '#9AA9BA' };
+const BELOW_VIEW_BUTTON = 80;
 const COMP = { front: 'Front layers', bow: 'Bow Shield', cover: 'Rim Back Cover', stern: 'Stern Shield', armour: 'Engine Armour', net: 'Strike Net', eye: 'EYE turrets', lance: 'Lances' };
 const COMP_COL = { front: COL.passive, bow: COL.passive, cover: COL.passive, stern: COL.passive, armour: '#F0A860', net: COL.sensing, eye: COL.sensing, lance: '#C5C5C8' };
 const TITLE = { STOWED: 'At rest', ACCELERATION: 'Acceleration', COAST: 'Coast', SURVEY: 'Survey', FLIP: 'Flip', BRAKING: 'Braking', ENGINE_OUT: 'Engine out',
@@ -320,7 +321,7 @@ function drawSide(dt) {
   for (const key of show) {
     if (!lab[key]) continue;
     const [a, b] = T.P(...lab[key][0]); let [c, d] = T.P(...lab[key][1]);
-    c = Math.max(60, Math.min(T.W - 60, c)); d = Math.max(64, Math.min(ui.h - (touch || ui.w < 700 ? 60 : 150), d));
+    c = Math.max(60, Math.min(T.W - 60, c)); d = Math.max(ui.plain ? BELOW_VIEW_BUTTON : 64, Math.min(ui.h - (touch || ui.w < 700 ? 60 : 150), d));
     if (a < 0 || a > T.W || b < 0 || b > ui.h) continue;
     ctx.strokeStyle = ui.on.has(key) ? COMP_COL[key] : COL.ghost; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke();
     text(ctx, COMP[key] + (ui.on.has(key) ? '' : ' (off)'), c, d + (d > b ? 12 : -4), ui.on.has(key) ? COMP_COL[key] : COL.muted, 'center', true);
@@ -333,7 +334,7 @@ function drawSide(dt) {
     arrow(ctx, T.W - 24, ty + 40, T.W - 24 - A * 0.7, ty + 40, COL.dust, 2); text(ctx, ui.plain ? 'dust comes from here' : 'grains arrive from here', T.W - 24, ty + 58, COL.dust, 'right');
   } else text(ctx, 'docked: no dust stream', T.W - 24, ty + 4, COL.muted, 'right');
   const burning = m.plumes.some(p => p !== 'OFF');
-  if (burning) {
+  if (burning && !(ui.plain && ui.frame !== 'ship')) {
     const bx = Math.cos(T.phi), by = -Math.sin(T.phi), L = A * 0.55 * (m.plumes.filter(p => p !== 'OFF').length / 4);
     const ay = ui.h - 58;
     arrow(ctx, T.cx - bx * L / 2, ay, T.cx + bx * L / 2, ay, COL.thrust, 3);
