@@ -57,7 +57,7 @@ export function partNames(picture, shown = false) {
 }
 
 /** Runs the steps of a page. `open` makes the picture ready; with `opensAtOnce` it runs with the page, else on the first Next.
-    `lab` runs when the full lab opens, so that the picture leaves the step it shows. */
+    `lab` runs when the full lab opens after a step was shown, so that the picture leaves that step. */
 export function askQuestion({ steps, open = async () => {}, opensAtOnce = false, lab = () => {} }) {
   const page = $('q'), picture = page.querySelector('[data-q="picture"]'), say = $('q-say'), ask = $('q-ask'), go = $('q-go'), back = $('q-back');
   const fiction = element('span', { className: 'q-fiction', textContent: '✦ Fiction', hidden: true }), facts = element('dl', { className: 'q-facts', hidden: true });
@@ -105,7 +105,8 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
     page.dataset.mode = on ? 'lab' : 'steps';
     $('q-lab').setAttribute('aria-expanded', String(on));
     window.dispatchEvent(new Event('resize'));
-    if (on) lab(); else if (opening) show(at);
+    if (!opening) return;
+    if (on) opening.then(() => { if (page.dataset.mode === 'lab') lab(); }, () => {}); else show(at);
   }
   $('q-lab').addEventListener('click', () => { const on = page.dataset.mode !== 'lab'; setLab(on); page.scrollIntoView({ block: 'start' }); (on ? $('q-steps') : go).focus({ preventScroll: true }); });
   $('q-steps').addEventListener('click', () => { setLab(false); go.focus({ preventScroll: true }); });
@@ -114,7 +115,7 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
   function follow() {
     const step = STEP_ADDRESS.exec(location.hash);
     if (step) { setLab(false); show(Math.min(steps.length, Math.max(1, +step[1])) - 1); return; }
-    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
     if (target && $('q-deep').contains(target)) { $('numbers').open = true; target.scrollIntoView(); return; }
     if (location.hash.length > 1 || location.search.length > 1) { setLab(true); target?.scrollIntoView(); }
   }

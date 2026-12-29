@@ -370,16 +370,7 @@ def tag(status):
     return f'<span class="st st-{s or "NONE"}">{esc(status)}</span>'
 
 
-def guide_strip(key, what, tryit, more=None):
-    """The WOS guidance strip (docs/WOS.md section 7): what this shows, what to try, a link to the detail; dismissed per browser."""
-    link = f' <a href="{more[1]}">{esc(more[0])}</a>' if more else ''
-    return (f'<aside class="wos-guide" data-guide="{key}" aria-label="What this shows">'
-            '<svg class="wos-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>'
-            f'<p><b>What this shows:</b> {esc(what)}<br><b>Try this:</b> {esc(tryit)}{link}</p>'
-            '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
-
-
-def page(title, description, body, depth, revision, built, head='', kind='record', crumb=('Engineering', 'engineering/'), guide=None):
+def page(title, description, body, depth, revision, built, head='', kind='record', crumb=('Engineering', 'engineering/')):
     up = '../' * depth
     fold_css, fold_js = story_fold.assets(body, up)
     name = title.split(' · ')[0]
@@ -387,8 +378,8 @@ def page(title, description, body, depth, revision, built, head='', kind='record
                                              f'<span aria-current="page">{esc(name)}</span></nav>\n')
     simulation = SIM_BY_TITLE[name] if crumb[0] == 'Simulations' else None
     body = body.replace('</header>', marks.key_line(up) + '\n</header>', 1)
-    slug = simulation['href'].split('/')[1] if simulation else None
-    if simulation and (ROOT / f'web/engineering/questions/{slug}.js').exists():
+    if simulation:
+        slug = simulation['href'].split('/')[1]
         breadcrumb = ''
         head = f'''
 <link rel="stylesheet" href="{up}engineering/question.css">
@@ -396,8 +387,6 @@ def page(title, description, body, depth, revision, built, head='', kind='record
 <link rel="stylesheet" href="{up}engineering/sim.css">{head}
 <script type="module" src="{up}engineering/questions/{slug}.js"></script>'''
         body = story_question.arrange(body, simulation, NEXT_SIM.get(name), up)
-    elif guide:
-        body = body.replace('</header>', '</header>\n' + guide_strip(*guide), 1) if '</header>' in body else guide_strip(*guide) + body
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -644,8 +633,7 @@ one camera and one scale, so a size difference is a real size difference.</p></h
 </section>'''
     (out_dir / 'index.html').write_text(page(SIM_NAME['compare'],
                                              'Per open problem, the ship as built beside what the problem needs, in 3D at one scale.',
-                                             body, 2, revision, built, COMPARE_HEAD, crumb=('Simulations', 'simulations/'),
-                                             guide=('compare', 'What the design has, next to what each open problem needs, at one scale.', 'Pick a problem in the list, then load the 3D view.')))
+                                             body, 2, revision, built, COMPARE_HEAD, crumb=('Simulations', 'simulations/')))
     return True
 
 
@@ -791,8 +779,7 @@ def build_page(e, seq, out_dir, revision, built):
 </section>'''
     (out_dir / 'index.html').write_text(page(SIM_NAME['build'],
                                              'The assembly sequence of G.U. Wayfarer 001, step by step from the spine to first ignition.',
-                                             body, 2, revision, built, BUILD_HEAD, crumb=('Simulations', 'simulations/'),
-                                             guide=('build', 'How the ship would be assembled at Luna Yard, step by step, and where its parts come from.', 'Visit Luna Yard and press Play, or load the build sequence and step through it with Next or the slider.')))
+                                             body, 2, revision, built, BUILD_HEAD, crumb=('Simulations', 'simulations/')))
     return True
 
 IGNITION_HEAD = '''
@@ -945,8 +932,7 @@ of today's ship hides most of its parts from the burn.</p></details>
     body = story_fold.records(body, keep=('The question for you', 'What if the drive runs away?', story_certainty.TITLE), basis=('The numbers', 'How the simulation works'), rename=SOURCE_TITLE)
     (out_dir / 'index.html').write_text(page(SIM_NAME['ignition'],
                                              'A training simulation of the open problem: the Vertex cluster at ignition, as budgeted and as measured.',
-                                             body, 2, revision, built, IGNITION_HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('ignition', 'The drive switched on as budgeted, next to what measured physics allows.', 'Start, let it run to Overload, then open Your design and pull one lever.', ('Open problems', '../problems/'))))
+                                             body, 2, revision, built, IGNITION_HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True
 
 
@@ -1110,8 +1096,7 @@ Today's front layer flies {front["standoff_m"]:.0f} m ahead of the shield on the
     body = story_fold.records(body, keep=('The question for you', story_certainty.TITLE), basis=('The numbers', 'How the simulation works'), rename=SOURCE_TITLE)
     (out_dir / 'index.html').write_text(page(SIM_NAME['dust'],
                                              'A training simulation of the open problem: what dust does to Wayfarer at speeds up to 0.016 c.',
-                                             body, 2, revision, built, DUST_HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('dust', 'One grain of dust hitting the shield at test speed (left) and at cruise speed (right).', 'Start, then move Impact speed and watch the right side.', ('Open problems', '../problems/'))))
+                                             body, 2, revision, built, DUST_HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True
 
 
@@ -1271,9 +1256,7 @@ stand in the light. The <a href="../fiji-drive/">Fiji Drive</a> of today's ship 
     body = story_fold.records(body, keep=(story_certainty.TITLE,), basis=('How the simulation works',), rename=SOURCE_TITLE)
     (out_dir / 'index.html').write_text(page(SIM_NAME['fusion'],
                                              'An interactive explainer of a D-3He fusion engine concept: which reactions help, which hurt, and where the energy goes.',
-                                             body, 2, revision, built, FUSION_HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('fusion', 'Where the energy of a D-3He fusion burn goes: thrust, neutrons, X-rays or heat in the ship.',
-                                                    'Open Energy budget, then move the fuel mix and switch on polarisation.', ('Open problems', '../problems/'))))
+                                             body, 2, revision, built, FUSION_HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True
 
 

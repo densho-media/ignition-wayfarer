@@ -159,3 +159,5 @@ form[data-evo] label, form[data-evo] select { max-width: 100%; min-width: 0; }
   .lab-ship { gap: 6px; }
   .lab-ship ul { gap: 2px 12px; font-size: 12px; }
 }
+.lever legend .bt { white-space: normal; }
+.lever legend { max-width: 100%; overflow-wrap: anywhere; }

@@ -438,8 +438,7 @@ def lab_page(d, page, revision, built, out):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(page(SIM_NAME['breakthrough-lab'], 'Explore provisional breakthroughs for the Wayfarer drive '
                                          'against the hard-science reference.', body, 2, revision, built, head=LAB_HEAD,
-                                         crumb=('Simulations', 'simulations/'),
-                                         guide=('lab', 'Which assumed breakthroughs would let the design close. The scenarios are illustrative.', 'Switch one breakthrough on and watch the gaps.')))
+                                         crumb=('Simulations', 'simulations/')))
 
 
 def lab_data(d):

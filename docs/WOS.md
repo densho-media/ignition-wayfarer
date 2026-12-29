@@ -114,8 +114,7 @@ screen and the rail 76 px of a landscape one. `body.wos[data-kind]` names the wo
   button; what the page knows more about lies in closed folds (`.more`) below. A picture there carries no class chip, since the visitor has not chosen anything yet.
 - `sim` (Fusion Ignition, Ignition, Dust, The Burn, Human limits): on a workstation the width limit goes, the stage takes the remaining height and the side panel docks right;
   on a terminal the stage is sticky (about 46 % of the height) and every control scrolls beneath it. No control is hidden at any size.
-  Every simulation page has one layout (`tools/story_sim.py`, `web/engineering/sim.css`): a title line, the simulation on the first screen, the
-  text and the labels below it. Text that changes while it runs has a box of fixed height, so the picture and the controls stay where they are.
+  A simulation page opens with its question and steps (section 9); this layout is its full lab.
 - `record` (Status, Engineering): long reading pages keep a reading width and scroll. The ship-state table reads as rows on a terminal
   (name and value, then class and status).
 
@@ -265,3 +264,21 @@ contextual guidance and progressive disclosure. A budget increase needs a measur
 - Function makes the look: colour carries state and hierarchy through the generated tokens; no decorative hardware, glow, scan lines or
   controls without a function.
 - Light: vanilla CSS and one script, heavy modules on demand, the budgets of `tools/web_export.py` and `docs/WEB_GRAPHICS.md`.
+
+## 9. One question per simulation
+
+Every simulation page answers one question in three levels (issue 94). `tools/story_question.py` lays the page out,
+`web/engineering/question.js` runs it, and `web/engineering/questions/<page>.js` holds the steps as one plain list. A new simulation needs that
+file and its question in `SIMS` (`tools/wos.py`).
+
+- **Watch and try** fill the first screen: the question as heading (never the name of the simulation), one large picture, one or two sentences,
+  and the button to the next step, always in the same place. The first press needs no setting. A step brings one new idea and changes the picture.
+  A "What if" follows from the last answer. The last step says in one sentence what was learned and leads to the next question.
+- **At most three controls** stand on the first screen, the View button included.
+- **One View button** in the picture's corner holds everything that changes only the view, with the same words and order everywhere: Whole, Close,
+  Turn and Move, Names, Reset. A page leaves out what its picture cannot do.
+- **Go deeper** is two closed lines: *The full lab* (the whole earlier page with every setting) and *The numbers, and how sure they are*.
+  An address `#step-N` opens a step; an address that names a setting opens the full lab, so older links keep working.
+- **Answers come from the simulation**: a number in a step is read from the running model or its data, never typed. A picture that shows something nobody
+  can build carries "✦ Fiction".
+- **Nothing moves on by itself.** A step may play a short scene and then rests; with reduced motion it shows the end of the scene.

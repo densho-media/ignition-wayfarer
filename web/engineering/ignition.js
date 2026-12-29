@@ -649,8 +649,8 @@ async function start() {
   $('play').addEventListener('click', () => { if (!run) return; told = null; if (!playing && u >= run.V + run.tail) u = 0; playing = !playing; syncPlay(); dirty = true; });
   $('restart').addEventListener('click', () => { if (!run) return; told = null; u = 0; playing = true; syncPlay(); dirty = true; });
   $('scrub').addEventListener('input', ev => { if (!run) return; u = (+ev.target.value / 1000) * (run.V + run.tail); playing = false; syncPlay(); dirty = true; });
-  for (const b of document.querySelectorAll('[data-split]')) b.addEventListener('click', () => {
-    split = b.dataset.split; for (const x of document.querySelectorAll('[data-split]')) x.setAttribute('aria-pressed', String(x === b));
+  for (const b of document.querySelectorAll('button[data-split]')) b.addEventListener('click', () => {
+    split = b.dataset.split; for (const x of document.querySelectorAll('button[data-split]')) x.setAttribute('aria-pressed', String(x === b));
     stage.dataset.split = split; dirty = true; });
   stage.dataset.split = split;
   paintLevers(); setMode(mode);

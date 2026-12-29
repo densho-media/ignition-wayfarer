@@ -70,6 +70,9 @@ const server = http.createServer((req, res) => {
   // Breakthrough Lab: selection, comparison, states
   await page.goto(base + 'breakthrough-lab/', { waitUntil: 'load' });
   const data = JSON.parse(await page.locator('#bt-data').textContent());
+  await page.waitForFunction(() => window.__question?.state().opened);
+  ok(await page.evaluate(() => __lab.needed().length > 0 && __lab.extraPerTonne({}) > 1), 'lab: the steps read their answers from the computed cases');
+  await page.click('#q-lab');
   const status = () => page.locator('[data-result] .scenario-status .bt').first().getAttribute('class');
   ok(decodeURIComponent((await page.evaluate(() => location.hash)).slice(1)) === data.v4_key, 'lab: opens on the V4 equivalent');
   ok((await status()).includes('bt-st-CLOSES'), 'lab: the V4 equivalent closes');

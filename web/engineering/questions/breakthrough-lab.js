@@ -22,5 +22,8 @@ askQuestion({
   opensAtOnce: true,
   lab: () => lab()?.render(),
 });
-until(() => lab(), Infinity).then(() => viewMenu(document.getElementById('lab-stage'), {
-  names: viewButton('Names', button => button.setAttribute('aria-pressed', String(!document.getElementById('lab-stage').classList.toggle('no-names'))), true) }));
+until(() => lab(), Infinity).then(() => {
+  if (document.getElementById('q').dataset.mode === 'lab') lab().render();
+  const picture = document.getElementById('lab-stage');
+  viewMenu(picture, { names: viewButton('Names', button => button.setAttribute('aria-pressed', String(!picture.classList.toggle('no-names'))), true) });
+});
