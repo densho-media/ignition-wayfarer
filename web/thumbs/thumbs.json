@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "ce16ebd",
+ "git_revision": "92186f6",
  "thumbs": {
   "home": {
    "class": "MODEL",
@@ -12,7 +12,7 @@
    ],
    "files": {
     "home-960.webp": {
-     "bytes": 17906,
+     "bytes": 17926,
      "quality": 78,
      "size": [
       960,
@@ -20,7 +20,7 @@
      ]
     },
     "home-1920.webp": {
-     "bytes": 47712,
+     "bytes": 48602,
      "quality": 78,
      "size": [
       1920,
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -41,8 +41,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -56,7 +56,7 @@
    ],
    "files": {
     "home-tall-480.webp": {
-     "bytes": 7832,
+     "bytes": 7710,
      "quality": 78,
      "size": [
       480,
@@ -64,7 +64,7 @@
      ]
     },
     "home-tall-960.webp": {
-     "bytes": 22392,
+     "bytes": 22280,
      "quality": 78,
      "size": [
       960,
@@ -72,7 +72,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -85,8 +85,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -100,7 +100,7 @@
    ],
    "files": {
     "ship-side-960.webp": {
-     "bytes": 33786,
+     "bytes": 33748,
      "quality": 78,
      "size": [
       960,
@@ -108,7 +108,7 @@
      ]
     },
     "ship-side-1920.webp": {
-     "bytes": 101046,
+     "bytes": 101202,
      "quality": 78,
      "size": [
       1920,
@@ -116,7 +116,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -129,8 +129,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -144,7 +144,7 @@
    ],
    "files": {
     "ship-3d-480.webp": {
-     "bytes": 13112,
+     "bytes": 12832,
      "quality": 78,
      "size": [
       480,
@@ -152,7 +152,7 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 39924,
+     "bytes": 38868,
      "quality": 78,
      "size": [
       960,
@@ -160,7 +160,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -173,8 +173,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -188,7 +188,7 @@
    ],
    "files": {
     "first-look-480.webp": {
-     "bytes": 11146,
+     "bytes": 9680,
      "quality": 78,
      "size": [
       480,
@@ -196,7 +196,7 @@
      ]
     },
     "first-look-960.webp": {
-     "bytes": 35120,
+     "bytes": 32244,
      "quality": 78,
      "size": [
       960,
@@ -204,7 +204,7 @@
      ]
     },
     "first-look-1920.webp": {
-     "bytes": 95874,
+     "bytes": 93478,
      "quality": 78,
      "size": [
       1920,
@@ -212,7 +212,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -225,8 +225,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -264,7 +264,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -277,8 +277,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -292,7 +292,7 @@
    ],
    "files": {
     "aboard-inside-360.webp": {
-     "bytes": 6080,
+     "bytes": 6082,
      "quality": 78,
      "size": [
       360,
@@ -300,7 +300,7 @@
      ]
     },
     "aboard-inside-600.webp": {
-     "bytes": 9468,
+     "bytes": 9528,
      "quality": 72,
      "size": [
       600,
@@ -308,7 +308,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -321,8 +321,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    },
    "figure": "e8f5ff75da42"
@@ -337,7 +337,7 @@
    ],
    "files": {
     "aboard-outside-360.webp": {
-     "bytes": 9952,
+     "bytes": 9864,
      "quality": 78,
      "size": [
       360,
@@ -345,7 +345,7 @@
      ]
     },
     "aboard-outside-600.webp": {
-     "bytes": 10816,
+     "bytes": 10870,
      "quality": 36,
      "size": [
       600,
@@ -353,7 +353,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -366,8 +366,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    },
    "figure": "e8f5ff75da42"
@@ -382,7 +382,7 @@
    ],
    "files": {
     "engines-480.webp": {
-     "bytes": 22770,
+     "bytes": 22772,
      "quality": 78,
      "size": [
       480,
@@ -390,7 +390,7 @@
      ]
     },
     "engines-960.webp": {
-     "bytes": 61934,
+     "bytes": 61912,
      "quality": 72,
      "size": [
       960,
@@ -398,7 +398,7 @@
      ]
     },
     "engines-1920.webp": {
-     "bytes": 109878,
+     "bytes": 109868,
      "quality": 36,
      "size": [
       1920,
@@ -406,7 +406,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -419,8 +419,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -434,7 +434,7 @@
    ],
    "files": {
     "radiators-480.webp": {
-     "bytes": 25678,
+     "bytes": 25752,
      "quality": 78,
      "size": [
       480,
@@ -442,7 +442,7 @@
      ]
     },
     "radiators-960.webp": {
-     "bytes": 66844,
+     "bytes": 66696,
      "quality": 66,
      "size": [
       960,
@@ -450,7 +450,7 @@
      ]
     },
     "radiators-1920.webp": {
-     "bytes": 134004,
+     "bytes": 134138,
      "quality": 36,
      "size": [
       1920,
@@ -458,7 +458,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -471,8 +471,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -510,7 +510,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -523,8 +523,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -562,7 +562,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -575,8 +575,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -585,12 +585,12 @@
    "alt": "Luna Yard on the Moon: a cargo pod at the foot of the lift, inside a ring of lattice towers under a black sky",
    "method": "Chrome: engineering/build/, Visit Luna Yard, the first stop on the Moon, the stage",
    "source_size": [
-    1617,
+    2315,
     861
    ],
    "files": {
     "luna-yard-480.webp": {
-     "bytes": 14596,
+     "bytes": 13934,
      "quality": 78,
      "size": [
       480,
@@ -598,7 +598,7 @@
      ]
     },
     "luna-yard-960.webp": {
-     "bytes": 38220,
+     "bytes": 35198,
      "quality": 78,
      "size": [
       960,
@@ -606,7 +606,7 @@
      ]
     },
     "luna-yard-1920.webp": {
-     "bytes": 81280,
+     "bytes": 71784,
      "quality": 78,
      "size": [
       1920,
@@ -614,7 +614,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -627,8 +627,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -642,7 +642,7 @@
    ],
    "files": {
     "exterior-480.webp": {
-     "bytes": 24098,
+     "bytes": 24092,
      "quality": 78,
      "size": [
       480,
@@ -650,7 +650,7 @@
      ]
     },
     "exterior-960.webp": {
-     "bytes": 61834,
+     "bytes": 61800,
      "quality": 72,
      "size": [
       960,
@@ -658,7 +658,7 @@
      ]
     },
     "exterior-1920.webp": {
-     "bytes": 119332,
+     "bytes": 119400,
      "quality": 42,
      "size": [
       1920,
@@ -666,7 +666,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -679,8 +679,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -690,11 +690,11 @@
    "method": "Chrome: engineering/fusion-ignition/?autostart, Thrust stage, stage",
    "source_size": [
     1109,
-    532
+    684
    ],
    "files": {
     "sim-fusion-ignition-480.webp": {
-     "bytes": 9088,
+     "bytes": 6190,
      "quality": 78,
      "size": [
       480,
@@ -702,7 +702,7 @@
      ]
     },
     "sim-fusion-ignition-960.webp": {
-     "bytes": 22910,
+     "bytes": 15404,
      "quality": 78,
      "size": [
       960,
@@ -710,7 +710,7 @@
      ]
     }
    },
-   "revision": "18c5449"
+   "revision": "92186f6"
   },
   "sim-dust": {
    "class": "SIM",
@@ -718,11 +718,11 @@
    "method": "Chrome: engineering/dust/#autostart, stage",
    "source_size": [
     1109,
-    532
+    572
    ],
    "files": {
     "sim-dust-480.webp": {
-     "bytes": 4414,
+     "bytes": 4254,
      "quality": 78,
      "size": [
       480,
@@ -730,7 +730,7 @@
      ]
     },
     "sim-dust-960.webp": {
-     "bytes": 12078,
+     "bytes": 11502,
      "quality": 78,
      "size": [
       960,
@@ -738,7 +738,7 @@
      ]
     }
    },
-   "revision": "18c5449"
+   "revision": "92186f6"
   },
   "sim-human-g": {
    "class": "SIM",
@@ -746,11 +746,11 @@
    "method": "Chrome: engineering/human-g/#stack, the envelope chart",
    "source_size": [
     1109,
-    532
+    572
    ],
    "files": {
     "sim-human-g-480.webp": {
-     "bytes": 5350,
+     "bytes": 5248,
      "quality": 78,
      "size": [
       480,
@@ -758,7 +758,7 @@
      ]
     },
     "sim-human-g-960.webp": {
-     "bytes": 14588,
+     "bytes": 14104,
      "quality": 78,
      "size": [
       960,
@@ -766,19 +766,19 @@
      ]
     }
    },
-   "revision": "18c5449"
+   "revision": "92186f6"
   },
   "sim-burn": {
    "class": "ILLUSTRATIVE",
    "alt": "The Burn: a chest lying on a burn couch at 6 g in 3D, ribs, lungs with air and blood, heart and vessels",
    "method": "Chrome: engineering/burn/, the chest at 6 G, side view",
    "source_size": [
-    680,
-    382
+    976,
+    549
    ],
    "files": {
     "sim-burn-480.webp": {
-     "bytes": 9188,
+     "bytes": 10236,
      "quality": 78,
      "size": [
       480,
@@ -786,7 +786,7 @@
      ]
     },
     "sim-burn-960.webp": {
-     "bytes": 19392,
+     "bytes": 24388,
      "quality": 78,
      "size": [
       960,
@@ -794,19 +794,19 @@
      ]
     }
    },
-   "revision": "18c5449"
+   "revision": "92186f6"
   },
   "sim-flight": {
    "class": "SIM",
    "alt": "High-g flight from outside: the ship turning in front of the red debris cloud",
    "method": "Chrome: engineering/flight/, the ship turning in front of the debris cloud, the outside view",
    "source_size": [
-    680,
-    382
+    976,
+    549
    ],
    "files": {
     "sim-flight-480.webp": {
-     "bytes": 15062,
+     "bytes": 12396,
      "quality": 78,
      "size": [
       480,
@@ -814,7 +814,7 @@
      ]
     },
     "sim-flight-960.webp": {
-     "bytes": 34780,
+     "bytes": 32926,
      "quality": 78,
      "size": [
       960,
@@ -822,7 +822,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "figure": "e8f5ff75da42"
   },
   "sim-first-ignition": {
@@ -830,12 +830,12 @@
    "alt": "First Ignition from couch 4: the drive display over the chest while the four lattices run away (candidate scenario)",
    "method": "Chrome: engineering/first-ignition/, day 3 of the candidate runaway after the failed shutdown, the couch view",
    "source_size": [
-    680,
-    382
+    976,
+    549
    ],
    "files": {
     "sim-first-ignition-480.webp": {
-     "bytes": 11092,
+     "bytes": 11954,
      "quality": 78,
      "size": [
       480,
@@ -843,7 +843,7 @@
      ]
     },
     "sim-first-ignition-960.webp": {
-     "bytes": 20950,
+     "bytes": 23120,
      "quality": 78,
      "size": [
       960,
@@ -851,7 +851,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "figure": "e8f5ff75da42"
   },
   "sim-fortress": {
@@ -880,7 +880,7 @@
      ]
     }
    },
-   "revision": "18c5449"
+   "revision": "92186f6"
   },
   "sim-fusion": {
    "class": "SIM",
@@ -888,11 +888,11 @@
    "method": "Chrome: engineering/fusion/#engine, stage",
    "source_size": [
     1109,
-    532
+    572
    ],
    "files": {
     "sim-fusion-480.webp": {
-     "bytes": 4720,
+     "bytes": 4958,
      "quality": 78,
      "size": [
       480,
@@ -900,7 +900,7 @@
      ]
     },
     "sim-fusion-960.webp": {
-     "bytes": 10148,
+     "bytes": 10288,
      "quality": 78,
      "size": [
       960,
@@ -908,7 +908,7 @@
      ]
     }
    },
-   "revision": "18c5449"
+   "revision": "92186f6"
   },
   "sim-fiji": {
    "class": "SCHEMATIC",
@@ -920,7 +920,7 @@
    ],
    "files": {
     "sim-fiji-480.webp": {
-     "bytes": 7434,
+     "bytes": 7444,
      "quality": 78,
      "size": [
       480,
@@ -928,7 +928,7 @@
      ]
     },
     "sim-fiji-960.webp": {
-     "bytes": 15396,
+     "bytes": 15432,
      "quality": 78,
      "size": [
       960,
@@ -936,7 +936,7 @@
      ]
     }
    },
-   "revision": "18c5449"
+   "revision": "92186f6"
   },
   "sim-protection": {
    "class": "SIM",
@@ -944,94 +944,10 @@
    "method": "Chrome: engineering/protection/, a grain of 1 mg bursting on the front layer, the 3D view without the words",
    "source_size": [
     1545,
-    532
+    612
    ],
    "files": {
     "sim-protection-480.webp": {
-     "bytes": 9660,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-protection-960.webp": {
-     "bytes": 29168,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "18c5449"
-  },
-  "sim-mission": {
-   "class": "SIM",
-   "alt": "The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed",
-   "method": "Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD",
-   "source_size": [
-    1545,
-    602
-   ],
-   "files": {
-    "sim-mission-480.webp": {
-     "bytes": 3600,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-mission-960.webp": {
-     "bytes": 9090,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "18c5449"
-  },
-  "sim-ignition": {
-   "class": "SIM",
-   "alt": "The Ignition simulation: the engine cluster at the moment of overload",
-   "method": "Chrome: engineering/ignition/#autostart, overload, stage",
-   "source_size": [
-    1109,
-    532
-   ],
-   "files": {
-    "sim-ignition-480.webp": {
-     "bytes": 17612,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-ignition-960.webp": {
-     "bytes": 52448,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "18c5449"
-  },
-  "sim-build": {
-   "class": "MODEL",
-   "alt": "The ship partly assembled at Luna Yard",
-   "method": "Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half",
-   "source_size": [
-    1078,
-    574
-   ],
-   "files": {
-    "sim-build-480.webp": {
      "bytes": 9662,
      "quality": 78,
      "size": [
@@ -1039,8 +955,8 @@
       270
      ]
     },
-    "sim-build-960.webp": {
-     "bytes": 20808,
+    "sim-protection-960.webp": {
+     "bytes": 27502,
      "quality": 78,
      "size": [
       960,
@@ -1048,7 +964,119 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6"
+  },
+  "sim-leading-side": {
+   "class": "SIM",
+   "alt": "The leading side simulation: Wayfarer from the side, with the dust coming at the end that flies first",
+   "method": "Chrome: engineering/leading-side/, the ship speeding up bow first, the side view without the readouts",
+   "source_size": [
+    1545,
+    592
+   ],
+   "files": {
+    "sim-leading-side-480.webp": {
+     "bytes": 2510,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-leading-side-960.webp": {
+     "bytes": 5544,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "92186f6"
+  },
+  "sim-mission": {
+   "class": "SIM",
+   "alt": "The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed",
+   "method": "Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD",
+   "source_size": [
+    1545,
+    622
+   ],
+   "files": {
+    "sim-mission-480.webp": {
+     "bytes": 3576,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-mission-960.webp": {
+     "bytes": 9040,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "92186f6"
+  },
+  "sim-ignition": {
+   "class": "SIM",
+   "alt": "The Ignition simulation: the engine cluster at the moment of overload",
+   "method": "Chrome: engineering/ignition/#autostart, overload, stage",
+   "source_size": [
+    1109,
+    572
+   ],
+   "files": {
+    "sim-ignition-480.webp": {
+     "bytes": 17346,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-ignition-960.webp": {
+     "bytes": 48468,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "92186f6"
+  },
+  "sim-build": {
+   "class": "MODEL",
+   "alt": "The ship partly assembled at Luna Yard",
+   "method": "Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half",
+   "source_size": [
+    1543,
+    574
+   ],
+   "files": {
+    "sim-build-480.webp": {
+     "bytes": 3568,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-build-960.webp": {
+     "bytes": 7944,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1061,8 +1089,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -1071,12 +1099,12 @@
    "alt": "The Compare view: the ship next to what one problem needs, at one scale",
    "method": "Chrome: engineering/compare/#P08, the stage",
    "source_size": [
-    1080,
+    1545,
     552
    ],
    "files": {
     "sim-compare-480.webp": {
-     "bytes": 7978,
+     "bytes": 6436,
      "quality": 78,
      "size": [
       480,
@@ -1084,7 +1112,7 @@
      ]
     },
     "sim-compare-960.webp": {
-     "bytes": 18984,
+     "bytes": 14060,
      "quality": 78,
      "size": [
       960,
@@ -1092,7 +1120,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1105,8 +1133,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -1120,7 +1148,7 @@
    ],
    "files": {
     "sim-lab-480.webp": {
-     "bytes": 12610,
+     "bytes": 12624,
      "quality": 78,
      "size": [
       480,
@@ -1128,7 +1156,7 @@
      ]
     },
     "sim-lab-960.webp": {
-     "bytes": 37980,
+     "bytes": 37562,
      "quality": 78,
      "size": [
       960,
@@ -1136,7 +1164,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1149,8 +1177,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
   },
@@ -1164,7 +1192,7 @@
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 7090,
+     "bytes": 6928,
      "quality": 78,
      "size": [
       480,
@@ -1172,7 +1200,7 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 22696,
+     "bytes": 22060,
      "quality": 78,
      "size": [
       960,
@@ -1180,7 +1208,7 @@
      ]
     },
     "engineering-1920.webp": {
-     "bytes": 79844,
+     "bytes": 77710,
      "quality": 78,
      "size": [
       1920,
@@ -1188,7 +1216,7 @@
      ]
     }
    },
-   "revision": "18c5449",
+   "revision": "92186f6",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1201,38 +1229,10 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_one_ship_2026_12_27",
-     "digest": "7d140ae0cf81"
+     "baseline": "baseline_guns_on_arms_2026_12_29",
+     "digest": "d89f61f221fc"
     }
    }
-  },
-  "sim-leading-side": {
-   "class": "SIM",
-   "alt": "The leading side simulation: Wayfarer from the side, with the dust coming at the end that flies first",
-   "method": "Chrome: engineering/leading-side/, the ship speeding up bow first, the side view without the readouts",
-   "source_size": [
-    1545,
-    592
-   ],
-   "files": {
-    "sim-leading-side-480.webp": {
-     "bytes": 2506,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-leading-side-960.webp": {
-     "bytes": 5640,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "ce16ebd"
   }
  }
 }
