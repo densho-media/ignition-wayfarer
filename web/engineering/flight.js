@@ -4,7 +4,7 @@
 // extend or cut the burn when the track changes, if the body still allows it. Senses (senses.js) show the body state; nothing feeds back.
 import { init, params } from './human-model.js';
 import { initFlight, newFlight, tick, outcome, gLimit, runCase } from './flight-model.js';
-import { couchParts, couchEye, crewFigure } from './couch-scene.js';
+import { couchParts, couchEye, crewFigure, drawWeightScreen } from './couch-scene.js';
 import { perceive, applyVision, Sound, Voice } from './senses.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -67,6 +67,41 @@ function advance(dt, pilot = visitor) {
   }
   if (Fl.done && !ui.skip) finish();
 }
+
+// ---- the steps of the page: one approach played from one moment to another, seen from the couch or from outside ----
+let told = null;
+const CLOSE_LOOK = 0.6, SCREENS_LOOK = 0.55, SCREENS_LOOK_TALL = 0.7;
+function tell({ ship = 'fortress_f', rebuilt = false, posture = 'couch', from = 0, to = 0, seconds = 5, outside: watch = false }) {
+  const Fl = ui.run = newFlight(ship, rebuilt ? [...H.mod_order] : [], posture, 'emergency');
+  ui.skip = true; ui.hist = []; ui.acc = 0; ui.peak = { s: 0, l: 0, h: 0, capLow: 1 };
+  ui.stage = 'run'; ui.view = watch ? 'outside' : 'couch';
+  told = { at: from, to, rate: (to - from) / seconds };
+  resize();
+  while (Fl.sh.t < (ui.motion ? from : (told.at = to)) - DT / 2) advance(DT, autopilot);
+}
+function drawPlainMap(cv, Fl) {
+  const c = cv.getContext('2d'), w = cv.width, h = cv.height, S = Fl.S, sh = Fl.sh, ahead = S.v_approach_m_s * S.cross_s;
+  const place = (aside, far) => [w * (0.24 + 0.62 * aside / S.cloud_half_width_update_m), h * (0.88 - 0.62 * far / ahead)];
+  c.fillStyle = '#05080D'; c.fillRect(0, 0, w, h); c.textBaseline = 'alphabetic'; c.font = `600 ${0.075 * h}px system-ui, sans-serif`;
+  const [edge, cy] = place(Fl.half, ahead);
+  c.fillStyle = 'rgba(255,107,91,0.35)'; c.fillRect(0, cy - 0.04 * h, edge, 0.08 * h);
+  c.fillStyle = '#FF8F84'; c.fillText('Broken metal', 0.04 * w, cy - 0.08 * h);
+  c.strokeStyle = '#6FB6E8'; c.lineWidth = 0.012 * h; c.beginPath();
+  for (const p of ui.hist) c.lineTo(...place(p.y, S.v_approach_m_s * p.t + p.x));
+  c.stroke();
+  const left = Math.max(0, S.cross_s - sh.t), far = S.v_approach_m_s * sh.t + sh.x, [x, y] = place(sh.y, far);
+  c.setLineDash([14, 12]); c.strokeStyle = '#DCE8F5'; c.beginPath(); c.moveTo(x, y); c.lineTo(...place(sh.y + sh.vy * left, far + (S.v_approach_m_s + sh.vx) * left)); c.stroke(); c.setLineDash([]);
+  c.save(); c.translate(x, y); c.rotate(sh.th); c.fillStyle = '#DCE8F5'; c.beginPath(); c.moveTo(0, -0.05 * h); c.lineTo(0.025 * h, 0.04 * h); c.lineTo(-0.025 * h, 0.04 * h); c.fill(); c.restore();
+  c.fillStyle = '#DCE8F5'; c.textAlign = x > 0.6 * w ? 'right' : 'left'; c.fillText('Your ship', x + (x > 0.6 * w ? -0.06 : 0.06) * h, y + 0.03 * h); c.textAlign = 'left';
+}
+function drawPlainScreens(S, Fl, r) {
+  const awake = Fl.body.conscious, able = awake && Fl.capable, sh = Fl.sh;
+  const past = sh.y + sh.vy * Math.max(0, Fl.S.cross_s - sh.t) > Fl.half;
+  drawPlainMap(S.tac, Fl);
+  drawWeightScreen(S.pan, Fl.burnEnd != null && awake ? { g: sh.g, good: past, status: past ? 'You get past it' : 'You will hit it' }
+    : { g: sh.g, good: able, status: able ? 'Your hands work' : awake ? 'Hands too heavy' : 'You have fainted' });
+}
+function look(close) { ui.close = close; resize(); }
 
 // ---- the guide follows the phases of the run ----
 function narrate(Fl, r) {
@@ -219,10 +254,10 @@ function updateStation(S, Fl, r, P, dt) {
   if (P) S.hands.forEach((h, i) => { h.rotation.z = ui.motion ? 0.03 * P.heavy * Math.sin(S.t * 17 + i) : 0; });
   const alarm = Fl && (Fl.guardian || (r && r.capability < FD.operate_cap) || (Fl.phase === 'detect' && Fl.sh.t < 6)) ? 1 : 0;
   S.warn.intensity = 8 * alarm * (0.6 + 0.4 * Math.sin(S.t * 5)); S.key.intensity = 20 - 7 * alarm;
-  if ((S.n = (S.n || 0) + 1) % 3 === 0) { drawTac(S.tac, Fl, true); drawPanel(S.pan, Fl, r); S.tacTex.needsUpdate = S.panTex.needsUpdate = true; }
+  if ((S.n = (S.n || 0) + 1) % 3 === 0) { if (told) drawPlainScreens(S, Fl, r); else { drawTac(S.tac, Fl, true); drawPanel(S.pan, Fl, r); } S.tacTex.needsUpdate = S.panTex.needsUpdate = true; }
 }
 
-const OUTSIDE_BEFORE_CROSSING_S = 14;
+const OUTSIDE_BEFORE_CROSSING_S = 14, OUTSIDE_FOV = 42, OUTSIDE_FOV_TALL = 56;
 function seesOutside(Fl) {
   if (!outside || ui.view !== 'follow') return Boolean(outside) && ui.view === 'outside';
   return ui.stage !== 'run' || Fl.phase === 'turn' || Fl.sh.t > Fl.S.cross_s - OUTSIDE_BEFORE_CROSSING_S;
@@ -231,15 +266,16 @@ function seesOutside(Fl) {
 function resize() {
   const box = $('#b-stage').getBoundingClientRect(); if (renderer && box.width) {
     renderer.setPixelRatio(Math.min(box.width < 600 ? 1.5 : 1.75, devicePixelRatio || 1)); renderer.setSize(box.width, box.height, false);
-    if (outside) { outside.camera.aspect = box.width / box.height; outside.camera.updateProjectionMatrix(); }
-    station.camera.aspect = box.width / box.height; station.camera.fov = box.width < box.height ? 100 : 80; station.camera.updateProjectionMatrix();
+    if (outside) { outside.camera.aspect = box.width / box.height; outside.camera.fov = (box.width < box.height ? OUTSIDE_FOV_TALL : OUTSIDE_FOV) * (ui.close ? CLOSE_LOOK : 1); outside.camera.updateProjectionMatrix(); }
+    station.camera.aspect = box.width / box.height; station.camera.fov = (box.width < box.height ? 100 : 80) * (!told ? 1 : box.width < box.height ? SCREENS_LOOK_TALL : SCREENS_LOOK) * (ui.close ? CLOSE_LOOK : 1); station.camera.updateProjectionMatrix();
   }
   const t = $('#f-tac'), tb = t.getBoundingClientRect(); t.width = Math.round(tb.width * Math.min(2, devicePixelRatio || 1)); t.height = Math.round(t.width * 0.62);
 }
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - ui.last) / 1000 || 0); ui.last = now;
-  if (ui.stage === 'run') advance(dt * ui.speed);
+  if (told) { const go = Math.min(told.to - told.at, dt * told.rate); if (go > 0) { told.at += go; advance(go, autopilot); } }
+  else if (ui.stage === 'run') advance(dt * ui.speed);
   const Fl = ui.run, r = Fl && Fl.last, P = r && ui.stage === 'run' ? perceive(r.body, Fl.body, Fl.p.body) : null;
   ui.phases = sound.update(P, ui.stage === 'run' && Fl ? clamp(Fl.sh.g / 10) : 0, dt);
   if (renderer) {
@@ -275,6 +311,7 @@ async function boot() {
   addEventListener('resize', resize); resize();
   say(`Approach to the station, 2 km/s. Choose the ship, the body you fly it with, and where you are when the alarm sounds. Then start the approach.${n ? ` Your Burn Stack from The Burn is loaded: ${n} of 7 Burnmods.` : ''}`);
   ui.last = performance.now(); requestAnimationFrame(frame);
-  window.__flight = { ready: true, runCase, ui, start, decide, extend, cut, advance, finish, data: FD, failed: ui.failed || null };
+  window.__flight = { ready: true, runCase, ui, start, decide, extend, cut, advance, finish, data: FD, tell, look,
+    tellFreely: () => { told = null; look(false); ui.run = null; ui.skip = false; ui.stage = 'setup'; ui.view = 'follow'; }, failed: ui.failed || null };
 }
 boot();

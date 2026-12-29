@@ -202,6 +202,42 @@ function drawScreen(Z) {
   S.tex.needsUpdate = true;
 }
 
+// The same display for the steps of the page: only the push of the four engines, the day and whether the ship can still stop.
+const LINE_OF_THE_PLAN = 0.5;                       // the planned power fills half of a bar
+function drawPlainScreen(Z) {
+  const c = S.screen.getContext('2d'), W = c.canvas.width, Hh = c.canvas.height, P = D.plant;
+  const ok = '#7FD39B', bad = '#FF6B5B', ink = '#DDE7F2', dim = '#9AA7B6', font = px => `600 ${px}px system-ui, sans-serif`;
+  c.fillStyle = '#05080D'; c.fillRect(0, 0, W, Hh);
+  const top = 90, foot = 440, plan = foot - (foot - top) * LINE_OF_THE_PLAN;
+  c.font = font(34); c.fillStyle = ink; c.fillText('Push of the four engines', 36, 56);
+  for (let i = 0; i < 4; i++) {
+    const x = 36 + i * 118, h = Math.min(1, Z.k[i] * LINE_OF_THE_PLAN) * (foot - top);
+    c.strokeStyle = '#2A3542'; c.lineWidth = 3; c.strokeRect(x, top, 92, foot - top);
+    c.fillStyle = Z.k[i] > 1.05 ? bad : ok; c.fillRect(x + 3, foot - h, 86, h);
+  }
+  c.strokeStyle = ink; c.lineWidth = 4; c.setLineDash([12, 10]); c.beginPath(); c.moveTo(24, plan); c.lineTo(500, plan); c.stroke(); c.setLineDash([]);
+  c.fillStyle = dim; c.font = font(30); c.fillText('- - as planned', 36, 492);
+  c.fillStyle = dim; c.font = font(34); c.fillText('Day', 560, 56);
+  c.fillStyle = ink; c.font = font(150); c.fillText(String(Math.floor(Z.t / DAY)), 552, 200);
+  const dark = Z.ended && Z.ended.why === 'stopped', stops = canStop(Z);
+  c.font = font(46);
+  if (dark) { c.fillStyle = ok; c.fillText('Engines are off', 560, 300); }
+  c.fillStyle = stops ? ok : bad; c.fillText(stops ? 'Fuel left to stop' : 'Too little fuel', 560, dark ? 366 : 300); if (!stops) c.fillText('to stop the ship', 560, 356);
+  if (Z.lit != null) { c.fillStyle = dim; c.font = font(30); c.fillText('Computer: all is well', 560, 492); }
+  S.tex.needsUpdate = true;
+}
+// One flight for the steps of the page: what the crew does on which day, played from one day to another.
+let told = null;
+function tell({ from = 0, to = 0, seconds = 5, plan = [] }) {
+  restart();
+  const Z = ui.sim, orders = [...plan].sort((a, b) => a.day - b.day);
+  const until = day => { while (!Z.ended && Z.t < day * DAY) { while (orders.length && orders[0].day * DAY <= Z.t) orders.shift().order(Z); step(Z, Math.min(20, day * DAY - Z.t)); } };
+  told = { until, day: from, to, rate: (to - from) / seconds };
+  until(matchMedia('(prefers-reduced-motion: reduce)').matches ? (told.day = to) : from);
+}
+function look(close) { S.close = close; resize(); }
+const CLOSE_LOOK = 0.55;
+
 // ---------------------------------------------------------------- the page
 const speed = (v, P) => v / P.c_m_s < 0.001 ? `${Math.round(v / 1e3).toLocaleString('en')} km/s` : `${(v / P.c_m_s).toFixed(4)} c`;
 const clock = t => { const d = Math.floor(t / DAY), s = t - d * DAY; return `T+ ${d ? d + 'd ' : ''}${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
@@ -262,17 +298,18 @@ function restart() { ui.sim = newSim(); ui.sig = ''; ui.drawn = -1; const o = $(
 function resize() {
   const box = $('#ig-stage').getBoundingClientRect(); if (!renderer || !box.width) return;
   renderer.setPixelRatio(Math.min(box.width < 600 ? 1.5 : 1.75, devicePixelRatio || 1)); renderer.setSize(box.width, box.height, false);
-  S.camera.aspect = box.width / box.height; S.camera.fov = stationFov(box.width / box.height); S.camera.updateProjectionMatrix();
+  S.camera.aspect = box.width / box.height; S.camera.fov = stationFov(box.width / box.height) * (S.close ? CLOSE_LOOK : 1); S.camera.updateProjectionMatrix();
 }
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - ui.last) / 1000 || 0); ui.last = now; const Z = ui.sim;
-  if (!ui.paused && !Z.ended) { let left = dt * ui.warp; while (left > 1e-9 && !Z.ended) { const h = Math.min(20, left); step(Z, h); left -= h; } }
+  if (told) { told.day = Math.min(told.to, told.day + dt * told.rate); told.until(told.day); }
+  else if (!ui.paused && !Z.ended) { let left = dt * ui.warp; while (left > 1e-9 && !Z.ended) { const h = Math.min(20, left); step(Z, h); left -= h; } }
   if (S) {
     const s = Z.lit == null ? -1 : Z.t - Z.lit, shake = Z.ended && Z.ended.why === 'stopped' ? 0 : s >= 0 && s < D.play.activate_s ? 0.004 : Z.g > 0 ? 0.0012 * Z.g : 0;
     S.camera.position.copy(S.eye).add(new THREE.Vector3((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake, 0));
     S.warn.intensity = Z.shutdown && !Z.ended ? 6 * (0.5 + 0.5 * Math.sin(now / 250)) : Z.T > D.play.heat_warn_K ? 3 : 0;
-    if (now - (ui.scr || 0) > 100) { drawScreen(Z); ui.scr = now; }
+    if (now - (ui.scr || 0) > 100) { (told ? drawPlainScreen : drawScreen)(Z); ui.scr = now; }
     renderer.render(S.scene, S.camera);
   }
   render(Z);
@@ -288,6 +325,6 @@ async function boot() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; S = buildScene();
   } catch (e) { $('#ig').dataset.view = 'none'; ui.failed = String(e); }
   addEventListener('resize', resize); resize(); ui.last = performance.now(); requestAnimationFrame(frame);
-  window.__ignite = { ready: true, ui, run, act, step, newSim, press, setWarp, data: D };
+  window.__ignite = { ready: true, ui, run, act, step, newSim, press, setWarp, tell, look, tellFreely: () => { told = null; restart(); }, data: D };
 }
 boot();

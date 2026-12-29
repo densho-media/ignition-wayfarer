@@ -53,6 +53,15 @@ def leg_grains():
 
 
 @functools.cache
+def two_flight_plans():
+    """Why the same front has two counts: the study of the front flew the earlier plan, the mission replay flies today's ship."""
+    earlier, today = record('lab/studies/mission-replay/results/dpa4.json')['drive']['departure_t'], leg_grains()
+    return (f"The same front has two counts, because the flights differ. On an earlier flight plan with a {earlier:,.0f} t ship, "
+            f"about {count(record('lab/studies/front-protection/results/response.json')['counts']['all_on'])} harmful grains get through per leg. "
+            f"On the leg of today's {today['departure_t']:,.0f} t ship it is about {count(today['expected'])}.")
+
+
+@functools.cache
 def front():
     """Today's front (lab/studies/front-protection): the layer's distance, what it stops, and how far the count could be off in expected dust."""
     record_of_doubt = record('lab/studies/front-protection/results/certainty.json')

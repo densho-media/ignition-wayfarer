@@ -103,8 +103,7 @@
 .ign-side { display: contents; }
 @media (min-width: 1100px) {
   body.wos[data-kind="sim"] .wrap.story { max-width: none; padding-left: 20px; padding-right: 20px; }
-  body.wos[data-kind="sim"] .wrap.story > section:not(.ign), body.wos[data-kind="sim"] .wrap.story > header,
-  body.wos[data-kind="sim"] .wrap.story > .crumbs, body.wos[data-kind="sim"] .wrap.story > footer { max-width: 1080px; }
+  body.wos[data-kind="sim"] .wrap.story > section:not(.ign), body.wos[data-kind="sim"] .wrap.story > .crumbs, body.wos[data-kind="sim"] .wrap.story > footer { max-width: 1080px; }
   .story section.ign { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 420px); column-gap: 16px; row-gap: 10px; align-items: start; }
   .ign > * { grid-column: 1; min-width: 0; }
   .ign > .ign-side { display: flex; flex-direction: column; gap: 12px; grid-column: 2; grid-row: 1 / span 7; position: sticky;

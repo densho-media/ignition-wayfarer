@@ -614,7 +614,5 @@ the whole engine does not work yet, and every chapter shows why.</p></header>
     body = story_fold.records(body, basis=titles, rename=FOLD_TITLES)
     (out_dir / 'index.html').write_text(page(SIM_NAME['fusion-ignition'],
                                              'The flagship simulation of the Vertex fusion drive in six chapters and 24 stages: from one D-3He reaction to the assembled, running engine, with the modeled failures shown.',
-                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('fusion-ignition', 'The fusion drive in six chapters, from one nuclear reaction to the running engine, with what the models predict.',
-                                                    'Pick a chapter, press Play to be guided, or jump to any stage; switch between Intended and Modeled.', ('Open problems', '#problems'))))
+                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

@@ -284,7 +284,5 @@ replaces the baseline; 0.016 c stays the intended maximum and canon reference.</
     body = story_fold.records(body, keep=(), basis=('What is real, what is proposed, what is open',), rename={'What is real, what is proposed, what is open': 'Source and basis: what is real, proposed and open', 'Released engineering and locked canon': 'Two descriptions of the drive'})
     (out_dir / 'index.html').write_text(page(SIM_NAME['fiji-drive'], "How Wayfarer's four Fiji engines turn a fusion burn into a push: the engine, the hub, "
                                              'balanced pairs, reaction mass and waste heat, with what is physics, proposed and open.',
-                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('fiji', 'How one Fiji engine and the four-engine crown turn a fusion burn into a directed push.',
-                                                    'Choose a part, show the energy flow, then trip an engine in The crown.', ('What is open', '#standing'))))
+                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

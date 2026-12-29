@@ -345,7 +345,7 @@ function init(M, bin) {
   const clusterBounds = new THREE.Box3().setFromCenterAndSize(mid, new THREE.Vector3(2 * span, 2 * span, 2 * span));
   const view = createViewControls({ THREE, camera, controls, canvas, bounds: () => clusterBounds, whole: wholeCluster, meshes: () => [engines],
     paneAt: (x, y) => paneUnder(canvas, split === 'split', x, y), changed: () => { dirty = true; } });
-  document.querySelector('.itools').append(view.controlRow());
+  Object.assign(window.__ign, { drag: () => view.modeButtons(), reset: wholeCluster });
   controls.addEventListener('change', () => { dirty = true; });
   window.__ign.center = center.toArray(); window.__ign.span = span;
 
@@ -500,7 +500,7 @@ function setSize() {
 function frame(now) {
   const dt = Math.min((now - (last || now)) / 1000, 0.1); last = now;
   const moving = controls.update();
-  if (playing) { u = Math.min(u + dt, run.V + run.tail); if (u >= run.V + run.tail) { playing = false; syncPlay(); } dirty = true; }
+  if (playing) { const end = told?.to ?? run.V + run.tail; u = Math.min(u + dt * (told?.rate ?? 1), end); if (u >= end) { playing = false; syncPlay(); } dirty = true; }
   if (!dirty && !moving) return;
   dirty = false;
   const info = updateState();
@@ -573,7 +573,7 @@ function designEvents() {
 }
 
 function setMode(m, keepTime) {
-  mode = m;
+  mode = m; told = null;
   for (const b of document.querySelectorAll('.ign-modes [data-mode]')) b.setAttribute('aria-selected', String(b.dataset.mode === m));
   document.querySelector('.ign').dataset.mode = m;
   if (!engines) { paintReadouts(); return; }
@@ -584,6 +584,18 @@ function setMode(m, keepTime) {
   window.__ign.run = { mode, tEnd: run.tEnd, V: run.V, events: run.events.map(e => [e.id, e.t]), ratio: run.o.ratio, particles: run.particles, fragSpeed: run.fragSpeed };
 }
 
+// One run for the steps of the page, up to a moment after the event it tells.
+const AFTER_EVENT = 1.6;                              // visual seconds: long enough to see what the event does
+let told = null;
+function tell({ scenario, preset = 'drawn', event, seconds = 6, after = AFTER_EVENT }) {
+  document.querySelector('[data-split="b"]').click();
+  levers = { ...BASE(), ...PRESETS[preset] }; paintLevers(); setMode(scenario);
+  const at = run.events.find(e => e.id === event).t, to = vis(run, at) + after;
+  told = { to, rate: to / seconds };
+  if (reduced) u = to;
+  dirty = true;
+  return at;
+}
 function syncPlay() { const b = $('play'); b.textContent = playing ? '❚❚' : '▶'; b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
 
 // ---- levers -------------------------------------------------------------------------------------------------------------------------
@@ -634,11 +646,11 @@ async function start() {
   for (const b of document.querySelectorAll('[data-preset]')) b.addEventListener('click', () => { levers = { ...BASE(), ...PRESETS[b.dataset.preset] }; onLever(); });
   $('share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; } catch { $('share').textContent = 'Copy the address bar'; } });
   for (const b of document.querySelectorAll('.ign-modes [data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode));
-  $('play').addEventListener('click', () => { if (!run) return; if (!playing && u >= run.V + run.tail) u = 0; playing = !playing; syncPlay(); dirty = true; });
-  $('restart').addEventListener('click', () => { if (!run) return; u = 0; playing = true; syncPlay(); dirty = true; });
+  $('play').addEventListener('click', () => { if (!run) return; told = null; if (!playing && u >= run.V + run.tail) u = 0; playing = !playing; syncPlay(); dirty = true; });
+  $('restart').addEventListener('click', () => { if (!run) return; told = null; u = 0; playing = true; syncPlay(); dirty = true; });
   $('scrub').addEventListener('input', ev => { if (!run) return; u = (+ev.target.value / 1000) * (run.V + run.tail); playing = false; syncPlay(); dirty = true; });
-  for (const b of document.querySelectorAll('[data-split]')) b.addEventListener('click', () => {
-    split = b.dataset.split; for (const x of document.querySelectorAll('[data-split]')) x.setAttribute('aria-pressed', String(x === b));
+  for (const b of document.querySelectorAll('button[data-split]')) b.addEventListener('click', () => {
+    split = b.dataset.split; for (const x of document.querySelectorAll('button[data-split]')) x.setAttribute('aria-pressed', String(x === b));
     stage.dataset.split = split; dirty = true; });
   stage.dataset.split = split;
   paintLevers(); setMode(mode);
@@ -651,5 +663,5 @@ function bench(n = 30) {      // measurement only: n synchronous redraws of the 
   t.sort((a, b) => a - b);
   return { p50: t[Math.floor(n / 2)], p95: t[Math.floor(n * 0.95)], calls_per_side: renderer.info.render.calls, dpr: renderer.getPixelRatio() };
 }
-window.__ign = { ready: false, bench, evaluate: v => evaluate(v), seek: x => { u = x; playing = false; dirty = true; syncPlay(); }, mode: m => setMode(m), get data() { return D; } };
+window.__ign = { ready: false, bench, load, tell, moment: (scenario, event) => D.scenarios.find(s => s.id === scenario).events.find(e => e.id === event).t, evaluate: v => evaluate(v), seek: x => { u = x; playing = false; dirty = true; syncPlay(); }, mode: m => setMode(m), get data() { return D; } };
 start();

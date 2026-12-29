@@ -345,6 +345,5 @@ evidence that such a body can be built.</p>
     body = story_fold.records(body, keep=('What the model says',), basis=('How far to trust this',), rename={'How far to trust this': 'Source and basis: how far to trust this'})
     (out_dir / 'index.html').write_text(page(SIM_NAME['human-g'],
                                              'The acceleration a natural human can take, and what the seven Burnmods of IGNITION change.',
-                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('human-g', 'How much acceleration a person can take, and for how long.', 'Open Fly a burn, hold 6 g, then fit the Burnmod it offers.', ('The Burnmods', '#mods'))))
+                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

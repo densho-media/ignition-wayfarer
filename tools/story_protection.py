@@ -37,7 +37,11 @@ HEAD = '''
 <script type="importmap">
 { "imports": { "three": "../../viewer/vendor/three/three.module.min.js", "three/addons/": "../../viewer/vendor/three/addons/" } }
 </script>
-<script type="module" src="../front-watch.js"></script>
+<script type="module" src="../front-watch.js"></script>'''
+
+LEADING_SIDE_HEAD = '''
+<link rel="stylesheet" href="../ignition.css">
+<link rel="stylesheet" href="../protection.css">
 <script type="module" src="../protection.js"></script>'''
 
 REPO = 'https://github.com/densho-media/ignition-wayfarer/blob/main/'
@@ -114,13 +118,16 @@ CAPTION = {
 }
 
 
-def build(e, d, out_dir, revision, built, page):
-    out_dir.mkdir(parents=True, exist_ok=True)
+def build(e, d, out, revision, built, page):
+    """The two pages of the dust protection study: what happens when dust comes, and which side of the ship meets it."""
+    out_dir, side_dir = out / 'protection', out / 'leading-side'
+    for folder in (out_dir, side_dir):
+        folder.mkdir(parents=True, exist_ok=True)
     model = spec.load()[0]
     d = todays_front(d, model)
     keep = ('contract', 'status', 'inputs_hash', 'model_base', 'cells', 'matrix', 'matrix_order', 'layers', 'states', 'ship', 'exposure',
             'residual', 'rule', 'front', 'fiction_deltas')
-    (out_dir / 'protection.json').write_text(json.dumps({k: d[k] for k in keep}, separators=(',', ':')))
+    (side_dir / 'protection.json').write_text(json.dumps({k: d[k] for k in keep}, separators=(',', ':')))
     H, sp = d['hazard'], d['hazard']['speed']
     lab = f'../{e["kind_dir"]}/{e["folder"].name}/'
     fig = lab + 'fig/figures__'          # entry_page() publishes figures/<name> as fig/figures__<name>
@@ -255,6 +262,7 @@ def build(e, d, out_dir, revision, built, page):
 <li>{cl("ESTIMATE")} <b>Bow first, about {values.count(today["expected"])} grains get past the Bow Shield on one leg of today's ship</b> (from {values.count(today["low"])} in thin dust to
   {values.count(today["high"])} in the worst case). The front layer flies {far["standoff_m"]:.0f} m ahead, so a burst has room to spread. If one of its panels is lost, the count rises to
   {values.count(d["front"]["panel_lost"])} until drones replace it. In the worst dust the front is not enough.</li>
+<li>{cl("ESTIMATE")} <b>Two counts for one front.</b> {values.two_flight_plans()}</li>
 <li>{cl("ESTIMATE")} <b>Engine first, the back of the Bow Shield</b> lets {values.count(back["rim_back_cover"]["expected"])} grains through on one leg, and the open telescope windows {values.count(back["turret_windows_open"]["expected"])} if they watch all the way.</li>
 <li>{cl("EXTRAPOLATION")} <b>The counts are not proven.</b> {values.shield_doubt()}</li>
 <li>{cl("ESTIMATE")} <b>The flip.</b> For 300 s the long side of the ship leads with no layer in front of it: {g(ex["reference"]["flip_side"])} grains per leg in that earlier plan, {g(ex["flip_per_hour"]["reference"])} per hour if the turn hangs.</li>
@@ -285,22 +293,16 @@ that the ship survives a mission.</p>'''
 <p class="lead">At 0.016 c, the speed Wayfarer is designed for, a grain a fifth of a millimetre across carries the energy of a car at {g(car(180.0))} km/h. Wayfarer sees, acts early, breaks, guides and stops: telescopes, dust guns, front layers, lances and shield. Send something at the ship and watch what it does.</p>
 </header>
 {story_front_watch.section(out_dir)}
-<p>This happens inside <a href="../mission/">the whole 0.016 c leg</a>. Hit <a href="../dust/">one grain against the shield</a> yourself.</p>
-<h2 id="leg">Which side leads during a leg</h2>
-{stage}
+<p id="leg">This happens inside <a href="../mission/">the whole 0.016 c leg</a>. Hit <a href="../dust/">one grain against the shield</a> yourself, or see <a href="../leading-side/">which side of the ship meets the dust</a>.</p>
 <section id="hazard"><h2>Why dust is the hazard</h2>{steps}
 <details><summary>Grain by grain at cruise</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Grain</th><th scope="col">Mass</th>
 <th scope="col">Energy at 0.016 c</th><th scope="col">Same energy as a 1 t car at</th><th scope="col">What it is</th></tr></thead><tbody>{ladder}</tbody></table></div>
 <p class="meta">{esc(H["speed"]["note"])} {esc(tg["note"])}</p></details></section>
-<section id="layers"><h2>What each layer does</h2><div class="dp-cards">{lc}</div>
-<p class="meta">{cl("CANDIDATE")} {esc(mass)} The ship's mass budget does not read these numbers.</p></section>
 <section id="left"><h2>What still gets through</h2>{left}</section>
 {certainty}
 <section id="standing"><h2>What this is, and what it is not</h2>
 <p><a href="{lab}">The study behind this page</a> · <a href="../mission/">the whole 0.016 c leg</a></p>
 <ul><li><b>A candidate on the real ship.</b> {standing}</li>
-<li><b>States, not a simulation.</b> Each state is a row of the DPA-4 mission replay with the DUST-4 state matrix; nothing here is simulated again. The flip is drawn
-  mid-turn; time is not to scale.</li>
 <li><b>Environmental protection only.</b> The dust guns only fire forward at dust. They are fiction and count zero.</li>
 <li><b>Decisions still open.</b><ul>{oq}</ul></li>
 <li><b>Engineering still open.</b><ul>{op}</ul></li></ul>
@@ -312,7 +314,18 @@ DUST-1 and the architecture of DUST-4 (<a href="{REPO}lab/studies/dust-protectio
     body = story_fold.records(body, keep=('What still gets through', story_certainty.TITLE), basis=('What this is, and what it is not',), rename={'What this is, and what it is not': 'Source and basis: what this is, and what it is not'})
     (out_dir / 'index.html').write_text(page(SIM_NAME['protection'], 'How Wayfarer protects itself from dust at 0.016 c: the hazard, the layered '
                                              'passive protection on the ship through every flight state, and what still gets through.',
-                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('protection', 'What Wayfarer does when dust comes, from the first warning to the repaired panel.',
-                                                    'Start the warning, then choose a heavier piece and watch the decision change.', ('What still gets through', '#left'))))
-    return True
+                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),))
+    side = f'''<header><p class="eyebrow">Simulation · dust protection</p><h1>{SIM_NAME["leading-side"]}</h1>
+<p class="lead">The side of the ship that flies first meets the dust. The ship speeds up bow first and brakes engines first, so both ends need their own protection.</p>
+</header>
+{stage}
+<section id="layers"><h2>What each layer does</h2><div class="dp-cards">{lc}</div>
+<p class="meta">{cl("CANDIDATE")} {esc(mass)} The ship's mass budget does not read these numbers.</p></section>
+<section id="counted"><h2>How the counts were made</h2><ul class="dp-gaps">
+<li>{cl("ESTIMATE")} <b>Two flight plans, one front.</b> {values.two_flight_plans()}</li>
+<li><b>States, not a simulation.</b> Each state is a row of the DPA-4 mission replay with the DUST-4 state matrix; nothing here is simulated again. The flip is drawn mid-turn; time is not to scale.</li>
+<li><b>Everything else about these numbers</b> is on <a href="../protection/#left">What still gets through</a>.</li></ul></section>'''
+    side = story_fold.records(side, keep=(), basis=(), rename={})
+    (side_dir / 'index.html').write_text(page(SIM_NAME['leading-side'], 'Turn Wayfarer through a whole flight and see which side meets the dust, and which part guards it.',
+                                              side, 2, revision, built, LEADING_SIDE_HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
+    return ['engineering/protection/index.html', 'engineering/leading-side/index.html']

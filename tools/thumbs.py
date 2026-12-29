@@ -72,6 +72,7 @@ PACK = {
     'sim-fusion': ('capture/sim-fusion.png', (170, 40, 1000, 507), CARD, 'Chrome: engineering/fusion/#engine, stage'),
     'sim-fiji': ('capture/sim-fiji.png', None, CARD, 'Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage'),
     'sim-protection': ('capture/sim-protection.png', None, CARD, 'Chrome: engineering/protection/, a grain of 1 mg bursting on the front layer, the 3D view without the words'),
+    'sim-leading-side': ('capture/sim-leading-side.png', None, CARD, 'Chrome: engineering/leading-side/, the ship speeding up bow first, the side view without the readouts'),
     'sim-mission': ('capture/sim-mission.png', None, CARD, 'Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD'),
     'sim-ignition': ('capture/sim-ignition.png', None, CARD, 'Chrome: engineering/ignition/#autostart, overload, stage'),
     'sim-build': ('capture/sim-build.png', (0, 40, 443, 290), CARD, 'Chrome: engineering/build/#radiator_blades (step 11, hot radiator blades), the stage; left half'),
@@ -91,7 +92,7 @@ LIMIT = {360: 16_000, 480: 32_000, 600: 10_000, 960: 70_000, 1920: 120_000}     
 START_PAGE_LIMIT = {'home-1920': 90_000, 'home-960': 40_000, 'home-tall-960': 70_000}      # web_export.START_IMAGE_BUDGET holds the start page
 
 HIDE_INTERFACE = ("{ const s = document.createElement('style'); s.textContent = '.wos-bar, .wos-subw, .wos-skip, .wos-guide, "
-                  ".viewer-work > :not(canvas) { display: none !important }'; document.head.append(s); }")
+                  ".q-view, .q-over, .q-names, .viewer-work > :not(canvas) { display: none !important }'; document.head.append(s); window.__question?.setLab(true); }")
 
 
 def render():
@@ -144,6 +145,7 @@ def capture(site, chrome_bin, only=()):
             page.send('Page.navigate', {'url': url + path})
             if not page.wait(ready, 240):
                 raise SystemExit(f'{name}: {path} did not become ready')
+            page.js('window.__question?.setLab(true)')      # the captures set up the full lab of a simulation page, not its steps
             page.js(HIDE_INTERFACE + (setup or ''))
             if then:
                 if not page.wait(then, 240):
@@ -197,6 +199,9 @@ def capture(site, chrome_bin, only=()):
              "document.querySelectorAll('.mr .hud, .mr-tag, .mr-key, .mr-cap').forEach(e => e.style.display = 'none')", '#stage', 2)
         shot('sim-protection', 'engineering/protection/', 1600, 900, '!!window.__watch', 'window.__watch.begin()', '#fw-stage', 4,
              then='window.__watch.ready', finish="const w = window.__watch; w.choose('size', 'milligram'); w.choose('warning', '1000'); w.goTo(4, 0.5); w.settle();" + hide('.fw-hud, .fw-cap, .fw-aid'))
+        shot('sim-leading-side', 'engineering/leading-side/', 1600, 900, '!!(window.__protection && window.__protection.ready)',
+             "const P = window.__protection; P.plainly(true); P.names(false); P.select('ACCELERATION'); document.getElementById('dp-side').style.cssText = 'width:100%;height:100%'; "
+             + hide('.dp-side, .dp-key, .dp-banner, .dp-cap, .dp-tag') + "dispatchEvent(new Event('resize'))", '#stage', 2)
         shot('sim-build', 'engineering/build/#radiator_blades', 1600, 900, '!!window.buildSeq', 'window.buildSeq.start()', '#build-view', 8,
              then='!!window.buildSeq.ready', finish="window.buildSeq.select('radiator_blades')")
         shot('luna-yard', 'engineering/build/#visit-ship', 1600, 900, '!!window.buildSeq', hide('.step-label, .cstatus') + "document.getElementById('vload').click()", '#build-view', 8,

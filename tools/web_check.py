@@ -1198,6 +1198,32 @@ SITE_SHARDS = MAIN_SHARDS | {'main-viewer': ('viewer',), 'equivalence-eva': ('pa
 FAILED_INPUT_WAIT_S = 5
 
 
+MOST_FIRST_CONTROLS = 3           # issue 94: the View button counts as one
+
+
+def open_full_lab(page, address):
+    """A simulation page with every control on screen instead of its steps."""
+    page.send('Page.navigate', {'url': address})
+    page.wait("location.href.startsWith('%s') && !!window.__question" % address, 60)
+    page.js('window.__question.setLab(true)')
+
+
+def check_first_screens(page, record_check, url):
+    """Every simulation page opens with one question, at most three controls above the fold and a full lab one press away."""
+    seen = {}
+    for slug in sorted(path.stem for path in (Path(__file__).resolve().parent.parent / 'web/engineering/questions').glob('*.js')):
+        page.send('Page.navigate', {'url': f'{url}engineering/{slug}/'})
+        page.wait(f"location.pathname.endsWith('/engineering/{slug}/') && !!window.__question", 60)
+        seen[slug] = page.js("""(() => { const fold = Math.min(innerHeight, document.querySelector('.wos-nav, .wos-tabs')?.getBoundingClientRect().top || innerHeight);
+          const shown = [...document.querySelectorAll('#wos-work :is(button, a, summary, input, select)')].filter(e => { const r = e.getBoundingClientRect();
+            return r.width && r.height && r.bottom <= fold && e.checkVisibility({ visibilityProperty: true }); }).filter(e => !e.matches('.q-line, .q-numbers > summary'));
+          const first = { question: document.querySelector('h1').textContent, controls: shown.length, overflow: document.documentElement.scrollWidth > innerWidth };
+          document.getElementById('q-lab').click();
+          return { ...first, lab: document.getElementById('q').dataset.mode === 'lab' && !document.querySelector('.q-guide').offsetParent }; })()""")
+    record_check('simulations: every page asks one question with at most three controls on the first screen, and the full lab opens', bool(seen) and all(
+        v and v['question'].endswith('?') and v['controls'] <= MOST_FIRST_CONTROLS and v['lab'] and not v['overflow'] for v in seen.values()), pages=seen)
+
+
 def check_fixture_in_service(page, out, record_check, url):
     """Ship 3D finds the fixture the Yard released, with its record, and names nothing it cannot match (#246)."""
     ready = '!!(window.wayfarer && window.wayfarer.fixture() && document.querySelector("#fixture .fixture-body").children.length > 1)'
@@ -1982,6 +2008,8 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 record_check('benchmark page: Run offered, nothing loaded before it, all steps planned, no horizontal overflow',
                              ready and st['run'] and st['loaded'] == 0 and st['steps'] == 9 and not st['overflow'], **st)
                 page.screenshot(out / 'phone_benchmark.png')
+            if 'engineering/ignition/index.html' in release.get('files', {}):
+                check_first_screens(page, record_check, url)
             # Engineering · Ignition: what breaks, on the phone: the 3D view starts from the engine inspection parts, the page's lever model
             # gives the study's own check points (lab/studies/ignition-failures, written into ignition.json), Overload reaches its quench
             if 'engineering/ignition/index.html' in release.get('files', {}):
@@ -2020,7 +2048,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # Engineering · Human limits, on the phone: the page model reproduces the study's hold check points
             # (lab/studies/human-acceleration, written into human_g.json), the full stack lives through the 3 G burn, nothing overflows
             if 'engineering/human-g/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/human-g/'})
+                open_full_lab(page, url + 'engineering/human-g/')
                 if page.wait('!!(window.__humang && window.__humang.ready)', 120):
                     mirror = page.js("(() => { const H = window.__humang; return H.data.checks.holds.map(c => { const r = H.hold(H.params(c.mods), c.g, "
                                      "H.data.postures[c.posture].theta_deg); return [c.mods.length + ' mods ' + c.posture + ' ' + c.g + ' G', "
@@ -2051,7 +2079,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # Three ships: the page's ship answers match the studies (WSI-1.1 cannot give 0.5 G, Fortress-F spends FDA's 131 t in a 10 G minute and
             # carries it in strength, Fortress-S holds 3 G only as a requirement), and the 3D view frames on the phone without overflow
             if 'engineering/fortress/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/fortress/'})
+                open_full_lab(page, url + 'engineering/fortress/')
                 if page.wait('!!(window.__fortress && window.__fortress.ready)', 120):
                     fx = page.js("(() => { const F = window.__fortress, w = F.set('wsi', 0.5), b = F.set('wsi', 3, true), f = F.set('fortress_f', 10), s = F.set('fortress_s', 3); "
                                  "return {wsi_impossible: !!w.impossible, big_breaks: b.structure > 1, ff10_t_min: f.reaction.t_per_min, ff10_strength: f.structure, "
@@ -2065,7 +2093,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # more than the jet power, a tripped engine takes its diagonal partner and leaves a balanced half-thrust pair, the strip says step 3
             # of the journey, a Burn Stack built in The Burn survives the visit, and nothing overflows on the phone
             if 'engineering/fiji-drive/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/fiji-drive/'})
+                open_full_lab(page, url + 'engineering/fiji-drive/')
                 if page.wait('!!(window.__fiji && window.__fiji.ready)', 60):
                     page.js("localStorage.setItem('wf-burnstack', JSON.stringify(['probe']))")
                     page.send('Page.navigate', {'url': url + 'engineering/fusion/'})            # a real page change, then back by its deep link
@@ -2091,7 +2119,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # The 0.016 c leg (DPA-4, #49): the reference brakes engine first (bow 180 deg from the velocity, thrust against it) at no more
             # than the verified 21.77 MN, ends at rest with the Lance stowed, a scenario switch reloads its own timeline, no phone overflow
             if 'engineering/mission/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/mission/'})
+                open_full_lab(page, url + 'engineering/mission/')
                 if page.wait('!!(window.__mission && window.__mission.ready)', 60):
                     mr = page.js("(() => { const M = window.__mission, S = M.data.scenarios[0], b = S.spans.findIndex(x => x.phase === 'BRAKING'); "
                                  "M.seekSpan(b); M.seek(M.state().disp + 4); const s = M.state(); M.seek(M.total() + 1); const e = M.state(); "
@@ -2108,7 +2136,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # every fiction row at zero credit, the bore residual equal to the DUST-5 combined sizing, the Science Baseline by default,
             # a layer switch explains what it leaves bare, keyboard state change, no phone overflow
             if 'engineering/protection/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/protection/'})
+                page.send('Page.navigate', {'url': url + 'engineering/leading-side/#states'})
                 if page.wait('!!(window.__protection && window.__protection.ready)', 60):
                     dp = page.js("(() => { const P = window.__protection, D = P.data, base = P.state().view === 'baseline'; P.select('BRAKING'); const s = P.state(), b = D.states[s.i]; "
                                  "const bore = b.uncovered.find(u => u.zone === 'ENGINE_BORES'); P.layer('stern', false); const note = document.getElementById('layer-note').textContent; "
@@ -2119,10 +2147,12 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  "base, fic, note: note.includes('Stern Shield'), key: P.state().id === 'ENGINE_OUT', stowed: D.states[0].uncovered.length === 0, "
                                  "overflow: document.documentElement.scrollWidth > innerWidth}; })()")
                     ok = bool(dp) and all(v for k, v in dp.items() if k != 'overflow') and not dp['overflow']
-                    page.screenshot(out / 'phone_protection.png')
-                    record_check('dust protection: eight states, braking leads with the Stern Shield, zero fiction credit, bores match DUST-5, no overflow', ok, **(dp or {}))
+                    page.screenshot(out / 'phone_leading_side.png')
+                    record_check('leading side: eight states, braking leads with the Stern Shield, zero fiction credit, bores match DUST-5, no overflow', ok, **(dp or {}))
                 else:
-                    record_check('dust protection: the page starts', False)
+                    record_check('leading side: the page starts', False)
+                page.send('Page.navigate', {'url': url + 'engineering/protection/#watch'})
+                page.wait('!!window.__watch', 60)
                 front_watch = ("(async () => { const W = window.__watch; if (!W.ready) await W.begin(); const count = () => document.querySelector('#fw-count b').textContent; "
                          "const flip = k => document.querySelector(`[data-switch=${k}]`).click(), answer = (size, warning) => { W.choose('size', size); W.choose('warning', warning); return W.state().answer; }; "
                          "const answers = [answer('gram', 'none'), answer('gram', '30000'), answer('kilogram', '300000')], whole = count(); "
@@ -2138,7 +2168,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # First Ignition (candidate): the page's plant reproduces lab/studies/first-ignition-d/ship.py (the runaway to 0.016 c, the pair cut on day 4) at the ship's own thrust, the failed
             # shutdown fails, and a crew that diagnoses and pulls both trip lines stops the drive; no overflow on the phone
             if 'engineering/first-ignition/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/first-ignition/'})
+                open_full_lab(page, url + 'engineering/first-ignition/')
                 if page.wait('!!(window.__ignite && window.__ignite.ready)', 120):
                     ig = page.js("(() => { const I = window.__ignite, S = I.data.study, c4 = I.data.pair_cut.find(r => r.cut_pair_day === 4); "
                                  "const ex = I.run({exact: true, h: 100, until_day: 30}).ended, cut = I.run({exact: true, h: 100, until_day: 45, force: [[4, 0]]}).ended; "
@@ -2155,7 +2185,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # the followed part goes from lunar freight to service on the same exported geometry: alone while it is freight, on the
             # ship built to its step at installation, on the finished ship in service
             if 'engineering/build/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/build/'})
+                open_full_lab(page, url + 'engineering/build/')
                 def tap(sel):
                     x, y = page.centre_of(sel)
                     page.touch('touchStart', [(x, y)]); page.touch('touchEnd', [])
@@ -2279,7 +2309,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # Experience · High-G flight: the page's coupled model reproduces the study's scripted runs (lab/studies/fortress-flight), and a
             # visitor flight on the phone ends as the study says: a natural pilot cannot extend the burn at 10 G, the full Burn Stack can
             if 'engineering/flight/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/flight/'})
+                open_full_lab(page, url + 'engineering/flight/')
                 if page.wait('!!(window.__flight && window.__flight.ready)', 120):
                     fm = page.js("(() => { const M = window.__flight; return M.data.runs.map(x => { const j = M.runCase(x.config, x.mods, x.posture, x.plan); "
                                  "return [x.config + ' ' + x.mods.length + ' ' + x.posture + ' ' + x.plan, Math.abs(j.y_cross_km - x.y_cross_km) < 0.05 && j.extended === x.pilot_extended && j.guardian === x.guardian]; }); })()")
@@ -2300,7 +2330,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # Experience · The Burn: the chapter runs end to end on the phone (station, limit, anatomy, Breath Mod, second run), the
             # Breath Mod moves the limit from breathing to another system, nothing overflows; screenshots are kept as visual evidence
             if 'engineering/burn/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/burn/'})
+                open_full_lab(page, url + 'engineering/burn/')
                 if page.wait('!!(window.__burn && window.__burn.ready)', 120) and not page.js('window.__burn.failed || null'):
                     page.wait('!!(window.__burn.station && window.__burn.station.pano)', 30)
                     record_check('the burn: the station room is the berth sector rendered from the saved ship', bool(page.js('!!(window.__burn.station && window.__burn.station.pano)')))
