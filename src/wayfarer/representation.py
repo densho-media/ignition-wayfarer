@@ -37,7 +37,7 @@ DETAIL_CLASSES = ('BLOCKOUT', 'FUNCTIONAL', 'PRODUCTION', 'HERO')
 FUNCTIONAL_KINDS = {'interface', 'rotor', 'rotor_mechanism', 'rotor_mount', 'rotor_hub_drum', 'ring_stop_lock', 'transfer_drum',
                     'transfer_closure', 'hatch_hinge', 'crew_vestibule', 'crew_passage', 'crew_refuge', 'crew_bracket', 'vestibule_strut',
                     'entry_fixture', 'entry_control', 'route_fitout', 'landing', 'aisle', 'berth', 'storeroom_fixture', 'storeroom_stowage', 'helm_fixture', 'lookout_fixture',
-                    'eye_shutter_frame', 'crown_carriage_frame', 'crown_service_hatch', 'crown_launcher', 'deployed_lock', 'slide_stop',
+                    'eye_shutter_frame', 'crown_carriage_frame', 'crown_arm', 'eye_arm_frame', 'eye_arm', 'plate_magazine', 'crown_service_hatch', 'crown_launcher', 'deployed_lock', 'slide_stop',
                     'expansion_joint', 'joint_shoe', 'datum_lug', 'root_saddle', 'thermal_mount', 'cryo_feed_line', 'seed_coil',
                     'optical_channel', 'nozzle_yoke', 'hull_opening', 'service_fitting', 'refuge_wall'}
 

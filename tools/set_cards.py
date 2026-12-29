@@ -17,7 +17,7 @@ sys.path[:0] = [str(ROOT / 'src/wayfarer'), str(ROOT / 'tools')]
 import room_files  # noqa: E402
 import story_front_watch  # noqa: E402
 
-DEVICES = {'eye': ('Telescope at the shield rim', 'watching'), 'gun': ('Gun bay in the Bow Shield', 'out')}
+DEVICES = {'eye': ('Telescope at the shield rim', 'watching'), 'gun': ('Dust gun on its arm', 'light')}
 
 
 def _size(q):

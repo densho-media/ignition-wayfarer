@@ -140,6 +140,7 @@ def fractal_nodes(nt, op, pos, u, ram, fw=0.003):
     e = mn(mn(dw, dl), mn(dc, sub(u['fs_rim_r'], r)))
     inside = lt(e, 0.0); ne = op('ABSOLUTE', e)
     cv = add(1.0, mul(line(ne, u['fs_gap']), u['fs_gap_value']-1.0)); ch = mul(-2*u['fs_relief'], vgroove(ne, u['fs_gap']))
+    y, z = (z, y) if u['fs_turned'] else (y, z)
     # the hexagon (cube rounding)
     fq = op('DIVIDE', mul(2/3, y), a); fr = op('DIVIDE', add(mul(-1/3, y), mul(S3/3, z)), a); fs_ = sub(mul(-1.0, fq), fr)
     q0, r0, t0 = (op('FLOOR', add(c, .5)) for c in (fq, fr, fs_))

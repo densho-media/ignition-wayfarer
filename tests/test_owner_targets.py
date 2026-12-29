@@ -40,9 +40,9 @@ class OwnerTargetTests(unittest.TestCase):
                 self.assertFalse(r['ok'] or r['pending'],cid);continue
             self.assertTrue(r['ok'] and not r['pending'],cid)
         self.assertAlmostEqual(self.rows['shield_crown_depth_m']['current'],12.0,delta=1e-9);self.assertEqual(self.rows['shield_sector_truss_count']['current'],[3,4])
-        self.assertAlmostEqual(self.rows['crown_engaged_hardware_radius_m']['current'],44.204,delta=1e-3);self.assertEqual(self.rows['crown_housing_radius_m']['current'],[41.0,44.5])
+        self.assertAlmostEqual(self.rows['crown_engaged_hardware_radius_m']['current'],51.118,delta=1e-3);self.assertEqual(self.rows['crown_housing_radius_m']['current'],[41.0,44.5])
         self.assertEqual(self.rows['disruptor_layer_count']['current'],2);self.assertLess(self.rows['disruptor_ahead_of_crown']['current'],0.0)
-        self.assertEqual(self.rows['crown_engaged_motion']['current'][0],0.0);self.assertAlmostEqual(self.rows['crown_engaged_motion']['current'][1],3.412,delta=1e-3)
+        self.assertEqual(self.rows['crown_engaged_motion']['current'],[10.0,0.0])
         self.assertAlmostEqual(self.rows['overall_length_with_lance_m']['current'],367.9876,delta=1e-6)  # WSI-1.1 355.9876 m body + 12 m Lance (Q2); over 360 m only as the declared DEV-12
         self.assertEqual(self.rows['eye_wells']['target'],[3.5,2.0,4.0])
         self.assertEqual(hr.plane_spacing_m(self.s),6.0)

@@ -17,6 +17,7 @@ sys.path[:0]=[str(ROOT/'src/wayfarer'),str(ROOT/'src/wayfarer/build')]
 from common import material, pose_configuration, pose_forward_state, pose_radiator_state, pose_timeline
 from spec import load, derived, display_poses
 import drive_manifold
+import front_arms
 import forward_shield
 import habitat_ring
 import hull_geometry
@@ -151,7 +152,7 @@ def render(root=ROOT, views=None, size=768, state="COAST", out_dir=None, hull='s
             obj.hide_viewport=obj.hide_render=False
             obj.modifiers.new('Preview_Wire','WIREFRAME').thickness=.12
         bpy.context.scene.frame_set(bpy.context.scene.frame_current)
-    directions={'side':(0,-1,0),'top':(0,0,1),'bow':(1,0,0),'aft':(-1,0,0),'threequarter':(1,-1.4,.9),'threequarter_aft':(-1,-1.4,.9),'body_detail':(1,-1.6,.8),'bow_detail':(1,0,0),'aft_detail':(-1,0,0),'habitat_detail':(1,-1.4,.6),'ring_detail':(-1,-1,.8),'root_detail':(.6,-1,.8),'joint_detail':(.6,-1,.8),'hull_detail':(1,-1.3,.45),'service_detail':(.35,1,.3),'sector_keel_detail':(0,-1,0),'bay_detail':(1,-1.3,.6),'power_detail':(.45,-1,.55),'hub_detail':(1,-1.2,.7),'hub_section_detail':(0,-1,0),'refuge_section_detail':(0,-1,0),'ring_spar_detail':(0,-1,0),'dock_ring_detail':(0,1,0),'crew_detail':(-1,-1.1,.5),'gap_detail':(.4,-1,.5),'survival_detail':(.45,-1,.55),'shield_detail':(1,-.8,.5),'shield_rear_detail':(-1,-.9,.45),'shield_profile_detail':(0,-1,0),'eye_well_detail':(1,-.55,.4),'eye_facet_detail':(1,-.55,.4),'crown_detail':(.7,.55,.7),'crown_bay_detail':(1,.35,.55),'drone_spine_detail':(-.45,-.4,1.0),'drone_brow_detail':(-.35,.95,.35),'drone_root_detail':(.7,.1,1.0)}
+    directions={'side':(0,-1,0),'top':(0,0,1),'bow':(1,0,0),'aft':(-1,0,0),'threequarter':(1,-1.4,.9),'threequarter_aft':(-1,-1.4,.9),'body_detail':(1,-1.6,.8),'bow_detail':(1,0,0),'aft_detail':(-1,0,0),'habitat_detail':(1,-1.4,.6),'ring_detail':(-1,-1,.8),'root_detail':(.6,-1,.8),'joint_detail':(.6,-1,.8),'hull_detail':(1,-1.3,.45),'service_detail':(.35,1,.3),'sector_keel_detail':(0,-1,0),'bay_detail':(1,-1.3,.6),'power_detail':(.45,-1,.55),'hub_detail':(1,-1.2,.7),'hub_section_detail':(0,-1,0),'refuge_section_detail':(0,-1,0),'ring_spar_detail':(0,-1,0),'dock_ring_detail':(0,1,0),'crew_detail':(-1,-1.1,.5),'gap_detail':(.4,-1,.5),'survival_detail':(.45,-1,.55),'shield_detail':(1,-.8,.5),'shield_rear_detail':(-1,-.9,.45),'shield_profile_detail':(0,-1,0),'eye_well_detail':(1,-.55,.4),'eye_facet_detail':(1,-.55,.4),'crown_detail':(-1,1.0,.8),'crown_bay_detail':(-1,.4,.7),'drone_spine_detail':(-.45,-.4,1.0),'drone_brow_detail':(-.35,.95,.35),'drone_root_detail':(.7,.1,1.0)}
     out=out_dir or root/'runs'/'renders'/'p1'/(state.lower()+('_nohull' if hull=='hide' else '')+('_simproxies' if sim_proxies=='show' else ''));out.mkdir(parents=True,exist_ok=True)
     labels=[];extras=[]
     views=list(directions) if views==['all'] else views or list(DEFAULT_VIEWS)
@@ -240,14 +241,11 @@ def render(root=ROOT, views=None, size=768, state="COAST", out_dir=None, hull='s
             # FWD-V2: the F1 well wherever the (study) layout puts it, with its truss neighbourhood.
             fs=forward_shield.stations(s);w=forward_shield.wells(s)[0]
             focus=Vector(((w['x0']+w['x1'])/2,w['y'],w['z']));local_corners=[Vector(p) for p in itertools.product((w['x0']-2,w['x1']+3),(w['y']-6,w['y']+6),(w['z']-6,w['z']+6))]
-        elif name=='crown_bay_detail':
-            # FWD-V2 AG-008 / AVA-003: bays 1-3 (azimuth 0-60 deg) close up, shutters, carriages and gimballed heads (CROWN_* poses face 45 degrees).
-            fs=forward_shield.stations(s);cr=forward_shield.crown(s);a=math.radians(30);y,z=cr['stowed_r']*math.cos(a),cr['stowed_r']*math.sin(a)
-            focus=Vector((cr['xc']+2,y,z));local_corners=[Vector(p) for p in itertools.product((cr['x1']-1,cr['x1']+3.5),(y-2.5,y+2.5),(z-2.5,z+2.5))]
-        elif name=='crown_detail':
-            # One quadrant of the shield rim where the Crown housing, partitions and bay windows sit (best with the DEFENSE_ENGAGED pose, whose open bays surround azimuth 45 degrees).
-            fs=forward_shield.stations(s);cr=forward_shield.crown(s);y=z=cr['outer_r']*math.sqrt(.5)    # rim point at azimuth 45 degrees
-            focus=Vector((cr['xc'],y,z));local_corners=[Vector(p) for p in itertools.product((fs['truss_aft']-2,fs['face']+3),(y-12,y+12),(z-12,z+12))]
+        elif name in ('crown_bay_detail','crown_detail'):
+            fs=forward_shield.stations(s);gun=front_arms.guns(s)[0];near_gun=name=='crown_bay_detail'
+            r=gun['hinge_r']-(gun['reach_m'] if near_gun else 0);y,z=r*math.cos(gun['azimuth']),r*math.sin(gun['azimuth'])
+            focus=Vector((gun['hinge_x'],y,z));aft,ahead,half=(3,3,4) if near_gun else (6,10,14)
+            local_corners=[Vector(p) for p in itertools.product((fs['truss_aft']-aft,fs['truss_aft']+ahead),(y-half,y+half),(z-half,z+half))]
         elif name=='bay_detail':
             focus,local_corners=box(c[0]-4.7,c[1]+4.6,8,8)
         elif name=='hull_detail':

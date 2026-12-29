@@ -11,6 +11,7 @@ time to range), PROTOTYPE model geometry (named as such), or OPEN.
 """
 import math
 import eye_placement
+import front_arms
 import forward_scenario as fsc
 import forward_shield as fsh
 from forward_scenario import speed_m_s, gamma, impact_energy_j, time_to_range_s
@@ -18,7 +19,7 @@ from forward_scenario import speed_m_s, gamma, impact_energy_j, time_to_range_s
 CONTRACT = 'WF_FORWARD_EXPLORER'
 VERSION = 1
 MODES = ('OBSERVE', 'DEFENSE_SIM', 'DAMAGE_REPAIR')
-CROWN_STATES = (('STOWED', 'COAST'), ('PREPARED', 'CROWN_PREPARED'), ('ENGAGED', 'CROWN_ENGAGED'), ('RECOVERING', 'CROWN_RECOVERING'),
+CROWN_STATES = (('STOWED', 'COAST'), ('PREPARED', 'CRUISE_WATCH'), ('ENGAGED', 'DEFENSE_ENGAGED'), ('RECOVERING', 'ARMS_SWINGING'),
                 ('DEGRADED', 'CROWN_DEGRADED'))
 DAMAGE_STATES = ('EYE_F1_JAMMED', 'EYE_SHUTTERS_CLOSED', 'CROWN_DEGRADED')
 REPLAY_STEP_S = 2.0          # IMPLEMENTATION: display seconds per scenario step
@@ -59,16 +60,21 @@ def crown_states(s):
         out.append({'state': name, 'pose': pose, 'bays': [r['state'] for r in fsh.crown_pose(s, values)],
                      'controls': {k: float(values[k]) for k in ('crown_prepare', 'crown_engage', 'crown_point', 'crown_azimuth', 'crown_fault')}})
     c = fsh.crown(s)
-    marks = [[c['xc'], c['stowed_r']*math.cos(b['azimuth']), c['stowed_r']*math.sin(b['azimuth'])] for b in c['bays']]   # stowed carriage centres
-    return {'states': out, 'bay_count': len(c['bays']), 'bay_marks': marks, 'azimuth_rule': 'bay k at 30 k degrees from +Y toward +Z; poses face 45 degrees (bays 1-4)',
-            'status': 'PROTOTYPE display poses (AG-008); range, power, heat and effectiveness OPEN', 'head_max_deg': fsh.prototype(s)['crown_head_max_deg'],
+    if front_arms.active(s):
+        parked = [dict(a, swing=0.0, roll=0.0, tilt=0.0) for a in front_arms.guns(s)]; marks = [list(front_arms.to_ship(a, front_arms.to_bay(s, a, (0.0, 0.0, 0.0)))) for a in parked]
+        rule = 'gun k at 75 + 90 (k-1) degrees from +Y toward +Z, on an arm behind the rim'; reach = front_arms.FULL_AIM_DEG
+    else:
+        marks = [[c['xc'], c['stowed_r']*math.cos(b['azimuth']), c['stowed_r']*math.sin(b['azimuth'])] for b in c['bays']]   # stowed carriage centres
+        rule = 'bay k at 30 k degrees from +Y toward +Z; poses face 45 degrees (bays 1-4)'; reach = fsh.prototype(s)['crown_head_max_deg']
+    return {'states': out, 'bay_count': len(marks), 'bay_marks': marks, 'azimuth_rule': rule,
+            'status': 'PROTOTYPE display poses (AG-008); range, power, heat and effectiveness OPEN', 'head_max_deg': reach,
             'source': ref('fwd5_crown', '15_MODEL_INTERFACES!A49:I49', 'WORKING')}
 
 
 def damage(s):
     text = {'EYE_F1_JAMMED': 'F1 eyelid jammed part open: F1 is exposed and cannot close; the other three facets keep observing.',
             'EYE_SHUTTERS_CLOSED': 'All four eyelids closed: the facets are protected and the EYE is blind forward.',
-            'CROWN_DEGRADED': 'Bay 2 degraded: shutter jammed half open, carriage stowed; three facing bays remain.'}
+            'CROWN_DEGRADED': 'Gun 1 without power: its spring keeps it folded behind the shield with the lid closed; three guns remain.'}
     return {'states': [{'pose': k, 'text': text[k]} for k in DAMAGE_STATES],
             'repair': [{'label': 'microrepair', 'text': 'local self-seal after damage, not extra impact absorption', 'status': 'WORKING', **ref('eye_brow_rules', '40_BROW_SHIELD!A23', 'WORKING')},
                        {'label': 'repair rates, feedstock', 'text': 'not established', 'status': 'OPEN'},

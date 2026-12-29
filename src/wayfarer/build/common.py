@@ -573,11 +573,14 @@ def pose_drive_state(values):
 
 
 def pose_forward_state(values):
-    """In-memory forward-defence pose: set the (usually linked) FORWARD_DEFENSE_CTRL values and re-evaluate its drivers. Never saved."""
+    """In-memory forward-defence pose: set the (usually linked) FORWARD_DEFENSE_CTRL and EYE_ARM_CTRL values and re-evaluate their drivers. Never saved."""
     control = bpy.data.objects['FORWARD_DEFENSE_CTRL']
-    for key, value in values.items():
-        control[key] = float(value)
-    control.update_tag()
+    for each in (control, bpy.data.objects.get('EYE_ARM_CTRL')):
+        for key, value in values.items() if each else ():
+            if key in each:
+                each[key] = float(value)
+        if each:
+            each.update_tag()
     for obj in bpy.data.objects:
         if obj.get('forward_driven'):
             obj.update_tag()

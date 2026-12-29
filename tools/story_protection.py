@@ -124,9 +124,9 @@ def build(e, d, out, revision, built, page):
     for folder in (out_dir, side_dir):
         folder.mkdir(parents=True, exist_ok=True)
     model = spec.load()[0]
-    d = todays_front(d, model)
+    d = dict(todays_front(d, model), arms=story_front_watch.arms())
     keep = ('contract', 'status', 'inputs_hash', 'model_base', 'cells', 'matrix', 'matrix_order', 'layers', 'states', 'ship', 'exposure',
-            'residual', 'rule', 'front', 'fiction_deltas')
+            'residual', 'rule', 'front', 'arms', 'fiction_deltas')
     (side_dir / 'protection.json').write_text(json.dumps({k: d[k] for k in keep}, separators=(',', ':')))
     H, sp = d['hazard'], d['hazard']['speed']
     lab = f'../{e["kind_dir"]}/{e["folder"].name}/'
@@ -226,7 +226,7 @@ def build(e, d, out, revision, built, page):
          if P else ('Four telescopes in armoured turrets at the Bow Shield rim. Stowed and shuttered by default; one swings out past the rim '
          'for a budgeted look ahead, and two lean out 35° to look past the plumes while braking. Arms move only with the engines off.'),
          'Fail-safe: spring-stowed, lid closed on power loss.' + (' The turret table is a candidate until the owner confirms it (U3).' if P else ''), None, None),
-        ('fiction', 'Lance field, dust guns, plume and Veil', 'FICTIONAL', 'The lance field can only turn charged gas. The dust guns can vaporise a small piece that was seen early. The wide braking plume and '
+        ('fiction', 'Lance field, dust guns, plume and Veil', 'FICTIONAL', 'The lance field can only turn charged gas. The dust guns have three tools: a curtain for the turn, light for a small piece and a hammer for a rock, both seen early. The wide braking plume and '
          'the Veil, a cloud far ahead, are proposals. They appear only in the Fiction view, dashed.',
          'Zero protection credit in every count on this page.', None, None),
     ]
@@ -303,7 +303,7 @@ that the ship survives a mission.</p>'''
 <section id="standing"><h2>What this is, and what it is not</h2>
 <p><a href="{lab}">The study behind this page</a> · <a href="../mission/">the whole 0.016 c leg</a></p>
 <ul><li><b>A candidate on the real ship.</b> {standing}</li>
-<li><b>Environmental protection only.</b> The dust guns only fire forward at dust. They are fiction and count zero.</li>
+<li><b>Environmental protection only.</b> The dust guns turn to every side, but only against dust; directions toward the ship are blocked. They are fiction and count zero.</li>
 <li><b>Decisions still open.</b><ul>{oq}</ul></li>
 <li><b>Engineering still open.</b><ul>{op}</ul></li></ul>
 <details><summary>Proposed Fiction Deltas behind the dashed layers</summary><ul>{fd}</ul></details>

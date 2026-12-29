@@ -7,7 +7,8 @@ stays OPEN). The runtime and web viewer run the same formulas in GLSL (godot/sha
 reference they follow, `uniforms` the values they receive and `screen` the fit checks.
 
 Pattern, in the plane across the ship axis (Blender Y, Z; the faces are within 5 degrees of it, so the axial projection is kept):
-  - flat-top regular hexagons of side a (= circumradius), one centred on the axis; a dark plate gap on every edge;
+  - flat-top regular hexagons of side a (= circumradius), one centred on the axis; a dark plate gap on every edge; on the steep shield the
+    lattice is turned (fs_turned swaps the two axes) and takes its size from the drawn front plates (front_facing.lattice);
   - each plate is six equilateral triangles round its centre (the level-0 spokes); every triangle is subdivided Sierpinski-fashion
     to fractal_depth levels: its three edge midpoints cut it into four, the centre triangle becomes a shallow recessed face (inset_m,
     never an opening) and the three corner triangles subdivide again, each with the stable-hash chance `density`;
@@ -25,15 +26,18 @@ import sys
 import zlib
 
 import forward_shield
+import front_facing
 
 SQRT3 = math.sqrt(3.0)
 MAX_DEPTH = 6               # the shader's unrolled loop bound
+FAR_M = 1000.0
 
 
 def params(s):
     """The pattern parameters with the ram face's per-plate value jitter and repairs."""
     X = s['production']['exterior']
-    return dict(X['fractal_shield'], jitter=X['ram_face']['jitter'], repair_share=X['ram_face']['repair_share'],
+    drawn_plates = dict(plate_side_m=front_facing.lattice(s)['side']) if forward_shield.steep_cone(s) else {}
+    return dict(X['fractal_shield'], **drawn_plates, jitter=X['ram_face']['jitter'], repair_share=X['ram_face']['repair_share'],
                 repair_value=X['ram_face']['repair_value'], **{k: X['ram_face'][k] for k in ('pit_cell_m', 'pit_share', 'pit_radius_m', 'pit_value')},
                 ram_materials=list(X['ram_face']['ram_materials']),
                 x_min_m=X['ram_face']['x_min_m'], normal_x_min=X['ram_face']['normal_x_min'])
@@ -57,13 +61,19 @@ def interfaces(s):
             well_r = max(max(w['radius'] for w in wells), max(o['radius'] for o in ports))+c
     lance_r = max(forward_shield.lance_radius_at(s, forward_shield.stations(s)['face'])+forward_shield.clearance(s),
                   forward_shield.lance_hole_radius(s, layer))+c
+    return dict(well_q=q, well_qz=qz, well_r=well_r, well_hex=well_hex, lance_r=lance_r, rim_r=forward_shield.shield_radius(s)-p['rim_closeout_m'],
+                turned=1.0 if forward_shield.steep_cone(s) else 0.0, **_crown_keepouts(s, c))
+
+
+def _crown_keepouts(s, c):
     openings = forward_shield.crown_skin_windows(s)+forward_shield.crown_ports(s)
+    if not openings:
+        return dict(crown_n=1, crown_phase=0.0, crown_rm=FAR_M, crown_hr=0.0, crown_hw=0.0)
     r0 = min(o['r0'] for o in openings); r1 = max(o['r1'] for o in openings)
     hw = max(o['half_angle'] for o in openings)*r1            # the windows are angular sectors: widest at their outer radius
     n = len(forward_shield.crown_skin_windows(s))
     phase = forward_shield.crown_skin_windows(s)[0]['azimuth']
-    return dict(well_q=q, well_qz=qz, well_r=well_r, well_hex=well_hex, lance_r=lance_r, crown_n=n, crown_phase=phase, crown_rm=(r0+r1)/2, crown_hr=(r1-r0)/2+c,
-                crown_hw=hw+c, rim_r=forward_shield.shield_radius(s)-p['rim_closeout_m'])
+    return dict(crown_n=n, crown_phase=phase, crown_rm=(r0+r1)/2, crown_hr=(r1-r0)/2+c, crown_hw=hw+c)
 
 
 def uniforms(s):
@@ -169,6 +179,8 @@ def plate_sample(u, y, z, fw):
         c = _line(-e, u['fs_gap'], fw)
         return dict(value=1.0+c*(u['fs_gap_value']-1.0), height=-2*u['fs_relief']*_vgroove(-e, u['fs_gap'], fw), region='collar_seam' if c > .5 else 'closeout', level=-1)
     a = u['fs_side']; h0 = a*SQRT3/2
+    if u['fs_turned']:
+        y, z = z, y
     q, rr, ly, lz = plate_of(y, z, a)
     tone = 1.0+(_hash3(q, rr, 7.0)-.5)*2*u['fs_jitter']+(u['fs_repair_value']-1.0 if _hash3(q+37.0, rr-11.0, 3.0) < u['fs_repair_share'] else 0.0)
     k = int(math.floor(math.atan2(lz, ly)/(math.pi/3))) % 6
@@ -247,7 +259,7 @@ def screen(s):
            ('clamp covers the gap junction', p['fastener_radius_m'] > p['plate_gap_m'], f"{p['fastener_radius_m']} > {p['plate_gap_m']} m"),
            ('clamp inside its corner triangles', p['fastener_radius_m'] < a/4, f"{p['fastener_radius_m']} < {a/4} m"),
            ('EYE wells and ports inside the collar', (u['fs_well_r']-p['plate_gap_m'] if u['fs_well_hex'] else u['fs_well_r']-p['closeout_m'])
-            >= max(w['radius'] for w in forward_shield.wells(s)), f"keep-out r {u['fs_well_r']:.3f} m"),
+            >= max((w['radius'] for w in forward_shield.wells(s)), default=-p['closeout_m']), f"keep-out r {u['fs_well_r']:.3f} m"),
            ('Lance root inside the collar', u['fs_lance_r']-p['closeout_m'] >= forward_shield.lance_radius_at(s, forward_shield.stations(s)['face']),
             f"keep-out r {u['fs_lance_r']:.3f} m"),
            ('wells and Lance keep-outs inside the flat hub' if not forward_shield.eye_layout_active(s) else 'EYE keep-outs clear of the Crown keep-outs',
@@ -266,7 +278,7 @@ def screen(s):
             for k in range(16):
                 th = 2*math.pi*k/16
                 probes.append(closeout_distance(u, w['y']+w['radius']*math.cos(th), w['z']+w['radius']*math.sin(th)))
-    worst = max(probes)
+    worst = max(probes, default=-p['closeout_m'])
     out.append(('every opening edge at least closeout_m inside a collar', worst <= -p['closeout_m']+1e-9, f'worst {worst:.3f} m'))
     if u['fs_well_hex']:          # the hexagonal EYE shell: its edge (the port's) sits one plate gap inside the keep-out, like a neighbouring plate
         worst = max(eye_shell_probes(s, u))

@@ -339,11 +339,11 @@ maturity = "M2"
 [[row]]
 id = "FD-FP1"
 kind = "DELTA"
-title = "Early dust answer: telescopes, scouts and sensor skin feed one dust map; phased light guns vaporise a small piece; the lance field turns charged gas aside. Zero credit in every count"
+title = "Early dust answer: telescopes, scouts and sensor skin feed one dust map; four guns on arms answer with a curtain, light or the hammer; the lance field turns charged gas aside; drones exchange broken plates from a magazine. Zero credit in every count"
 evidence = "SPECULATIVE"
 maturity = "M4"
-where = "data/technology_register.toml:FT-FP-01..05"
-check = "lab/studies/front-protection/results/response.json:counts (all_on equals the count without guns, field and telescopes)"
+where = "data/technology_register.toml:FT-FP-01..07"
+check = "lab/studies/guns-on-arms/results/guns.json (counts without fiction kept apart); lab/studies/front-protection/results/response.json:counts (all_on equals the count without guns, field and telescopes)"
 status = "PROPOSED"
 
 [[row]]

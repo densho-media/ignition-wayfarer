@@ -449,7 +449,7 @@ def screen(s):
     ports = fs.crown_ports(s); R = fs.stations(s)['shield_r']
     for q in rim_beacons(s):
         a = math.radians(q['deg'])
-        gap = min(abs((a-pt['azimuth']+math.pi) % (2*math.pi)-math.pi)*R-pt['width']/2 for pt in ports)-q['r1']
+        gap = min((abs((a-pt['azimuth']+math.pi) % (2*math.pi)-math.pi)*R-pt['width']/2 for pt in ports), default=R)-q['r1']
         rows.append(dict(name=q['name'], inside_shield_radius=math.hypot(q['b'][1], q['b'][2]) <= R+1e-9, crown_port_gap_m=round(gap, 2), ok=gap >= clr))
     # Slice 2. Comms sweeps: aft of the blades, above the hull, clear of the aft beacons and RCS pods.
     d = __import__('thermal_geometry').blade_of(s); seen = {}
@@ -471,7 +471,7 @@ def screen(s):
             continue
         a = math.radians(p['deg']); arc = lambda b: abs((a-b+math.pi) % (2*math.pi)-math.pi)*R
         half = p['size'][1]/2+table(s)['rcs_nozzle_length_m']
-        gp = min(arc(pt['azimuth'])-pt['width']/2 for pt in ports)-half; gd = min(arc(b) for b in corr)-1.5-half; gb = min(arc(b) for b in beacons)-half
+        gp = min((arc(pt['azimuth'])-pt['width']/2 for pt in ports), default=R)-half; gd = min(arc(b) for b in corr)-1.5-half; gb = min(arc(b) for b in beacons)-half
         rows.append(dict(name=p['name'], crown_port_gap_m=round(gp, 2), dock_corridor_gap_m=round(gd, 2), rim_beacon_gap_m=round(gb, 2), ok=min(gp, gd, gb) >= clr))
     for r in jets(s):
         rows.append(r)

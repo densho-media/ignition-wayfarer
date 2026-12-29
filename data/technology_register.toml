@@ -14,7 +14,7 @@
 # values with these ids. Physical conservation holds in every entry.
 
 [register]
-version = "1.8"
+version = "1.9"
 created = "2026-11-28"
 basis = "FDA release closeout (Goal Driver issue #21, 2026-12-07: Phase VI revisions of FT-P3-02, FT-P3-03 and FT-15 and new FT-P6-D, all PROPOSED; values data/architecture/fiji_crown.json); Project FORTRESS closeout 2026-12-05 17:12Z (Concept D integration, Goal Driver issue #5: FDA Phase V reconciliation FT-P3-02..06 and FORTRESS interface requirements FX-RQ-01/02, all PROPOSED); owner FDA Phase II brief 2026-12-05 08:21Z (D3: FT-12..15 approved as working Track F assumptions); owner ISSA Phase VI brief 2026-11-28 (DR5-01..08); ISSA closeout 2026-11-28 10:51Z (DR-C-01..05); PMDS levels; existing canon fictional technologies (Fiji/Lattice drive)"
 civilization = """IGNITION's spacefaring civilization is a mature high-temperature and plasma civilization: it builds hermetic ceramic-matrix and \
@@ -504,18 +504,18 @@ page = { today = "Thin films in orbit already feel small hits.", leap = "The who
 
 [[technology]]
 id = "FT-FP-04"
-name = "Dust guns: twelve light heads in step"
+name = "Dust guns on arms: light and hammer from one mirror"
 status = "PROPOSED"
 level = "C"
-principle = "Enough light in one pulse turns a grain to vapour; the vapour spreads and most of it misses, the rest arrives thin."
-precedent = "Lasers vaporise material at short range; ground arrays combine a few beams in phase."
-limitation = "Beams from 85 m apart must stay in step to about 30 nm and point to about 1e-9 rad at 10,000 km; megajoule ultraviolet pulses from a 3 m head do not exist."
-advance = "Twelve 3 m ultraviolet heads that fire in phase on a target the size of a grain, thousands of kilometres ahead."
-adopted = { store_J = 2.0e7, light_share = 0.5, wavelength_m = 3.0e-7 }
+principle = "Enough light in one pulse turns a grain to vapour; short waves reach through a piece of a few centimetres and heat all of it at once. The remains spread and most of them miss, the rest arrives thin."
+precedent = "Lasers vaporise material at short range; X-ray free-electron lasers heat small solid samples through their whole thickness."
+limitation = "Beams from two heads must stay in step to about 30 nm and point to about 1e-9 rad at 10,000 km; megajoule pulses of ultraviolet light or of waves near 1.6 nm from a 4.2 m mirror do not exist, and no mirror reflects both."
+advance = "Four 4.2 m heads on swinging arms that fire in phase, with a surface for ultraviolet light and for waves of a few nanometres, and a store of 40 MJ per head."
+adopted = { store_J = 2.0e7, light_share = 0.5, wavelength_m = 3.0e-7, hammer_light_J = 2.0e7, hammer_charge_s = 600.0 }
 dependents = []
 consequence = "No grain is removed ahead of the ship. No protection number assumes otherwise."
-source = "lab/studies/front-protection/response.py gun_checks()"
-page = { today = "Lasers turn material to vapour at short range.", leap = "Twelve guns fire exactly in step on a grain thousands of kilometres away.", cost = "Half of the energy stays in the guns as heat. After a full shot they cool for about five minutes.", failure = "If they miss, the grain comes on and the front layer and the shield take it." }
+source = "lab/studies/guns-on-arms/study.py tools(); lab/studies/front-protection/response.py gun_checks(), hammer()"
+page = { today = "Lasers turn material to vapour at short range.", leap = "Two guns fire exactly in step on a piece thousands of kilometres away. For a rock they switch to very short waves that heat it right through.", cost = "Half of the energy stays in the guns as heat. The hammer needs ten minutes to charge again.", failure = "If they miss, the piece comes on, and the front layer and the shield take it. Without power a spring folds each arm behind the rim." }
 
 [[technology]]
 id = "FT-FP-05"
@@ -531,3 +531,33 @@ dependents = []
 consequence = "The whole cloud lands on the shield, which is what every count assumes."
 source = "data/wayfarer_3d.toml forward_defense"
 page = { today = "Magnets steer charged gas in the laboratory.", leap = "Coils in the lances turn part of the hot cloud aside in ten millionths of a second.", cost = "Cold coils and power along every lance.", failure = "Without the field the whole cloud lands on the shield. All our numbers assume that." }
+
+[[technology]]
+id = "FT-FP-06"
+name = "Curtain: a thin film that flies along during the turn"
+status = "PROPOSED"
+level = "B"
+principle = "A thin wall bursts a grain, and the burst spreads before it lands. With the engines off a released film keeps the ship's speed."
+precedent = "Solar sails opened films of up to 200 m2; weights on a spinning sail opened IKAROS."
+limitation = "A film of 390 by 90 m has never been opened, and a film thinner than the grain has never been tested as a dust wall at 4,800 km/s."
+advance = "Four weights pull a folded film of about 3 t open within a minute without a tear, thrown from the launcher tubes of the dust guns."
+adopted = { film_kg_m2 = 0.08, per_turn = 1 }
+dependents = []
+consequence = "The bare side takes the dust of the turn, as every count assumes."
+source = "lab/studies/guns-on-arms/study.py curtain()"
+page = { today = "Sails of 200 square metres have opened in space.", leap = "A film as long as the ship opens within a minute.", cost = "About three tonnes for every turn. It is lost when braking starts.", failure = "Without it the bare side meets the dust. Our count of the turn assumes that." }
+
+[[technology]]
+id = "FT-FP-07"
+name = "Plate magazine and workshop"
+status = "PROPOSED"
+level = "B"
+principle = "The front layers are made of equal plates in locks. Drones exchange a broken one from behind while the layers stay out."
+precedent = "Replaceable units on the Space Station; robot arms that exchange boxes there."
+limitation = "No robot has exchanged a 5 m plate of 13 kg in deep space without help, and no workshop has made large sandwich plates in flight."
+advance = "Two drones that release, carry and lock a plate within an hour, and a workshop that turns broken plates into new ones."
+adopted = { spares = "forward_shield.plate_magazine", workshop_counted = 0 }
+dependents = []
+consequence = "A broken plate stays open. Left open for a whole leg, the front lets about eight times as many harmful grains through."
+source = "lab/studies/guns-on-arms/study.py plates(), exchange()"
+page = { today = "Robots already change boxes outside the Space Station.", leap = "Two drones change a 5 m plate within an hour. A workshop turns broken plates into new ones, so the racks fill up again.", cost = "About 1.2 t for 60 plates and three racks.", failure = "The place stays open, and more dust gets through. In the worst dust we count with, 60 plates are not enough." }

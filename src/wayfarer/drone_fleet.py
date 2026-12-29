@@ -353,7 +353,7 @@ def check(s):
     for R in eye_placement.RADII:
         v = eye_placement.variant(s, R)
         wells[f'r{R:g}'] = min(math.hypot(p[1]-y, p[2]-z)-_points(it)[1]-port_r for it in brow for p in _points(it)[0] for y, z in forward_shield.well_centres(v))
-    crown = min(min(abs(math.hypot(p[1], p[2])-(c['r0']+c['r1'])/2)-(c['r1']-c['r0'])/2 for c in forward_shield.crown_ports(s)) for it in brow for p in _points(it)[0])
+    crown = min(min((abs(math.hypot(p[1], p[2])-(c['r0']+c['r1'])/2)-(c['r1']-c['r0'])/2 for c in forward_shield.crown_ports(s)), default=math.inf) for it in brow for p in _points(it)[0])
     rows['DGT-006'] = dict(forward_of_truss_aft_m=ahead, eye_port_gap_m=wells, crown_port_radial_gap_m=crown,
                            rule='rear side only; no 0.016c ram-face traversal; Crown no-fire service zone and shutter interlock OPEN (EYS-DR-02/03)')
     if ahead > 1e-9:

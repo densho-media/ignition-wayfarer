@@ -8,7 +8,7 @@ M8.2 against M8.1: the materials are the shared exterior families ([production.e
 structural columns, a mid-value structure deck on the service lane with exposed graphite utility trays on brackets and GU deep-blue lane
 boundary lines (functional wayfinding), graphite protected band and Crown doubler, light access panels against the graphite Crown housing,
 ochre caps; fasteners only where panels are serviced (lane deck, Crown panels and doubler), none on the calm cladding fields; markings
-sized by production_detail.marking_height for their reading distance. Both stay static: the Crown's carriages, shutters, covers and heads move, the housing plate and the rim girder the
+sized by production_detail.marking_height for their reading distance. Both stay static: the arms of the guns and telescopes move, the housing plate and the rim girder the
 detail sits on do not, and no element is parented to anything that moves.
 
 M8.3 (#187): the Brow panels are laid out from the forward shield's own panel handling fixtures (forward_shield.brow_panel_fixtures). M8.2
@@ -20,7 +20,7 @@ Owned with data/detail/m8_forward.toml (manifest, [params.brow] and [params.crow
 assets/wayfarer/detail/WF_DETAIL_M8_BROW_AFT.blend and WF_DETAIL_M8_CROWN_RIM.blend, which WF_FORWARD_SHIELD links. Scope M8 ([production.m8]:
 its own switch, L4_VISUAL_CANDIDATE until the owner's art review, the Crown bays in crown_sectors, the exterior materials and the Godot draw
 ranges); migrated unchanged from production_detail.py (MOD phase 2). Reads forward_shield; changes nothing in it: the sunward face, the EYE
-wells, the Crown windows, shutters, covers, carriages and their travel, the Lance, the truss chords and the rim hardware stay as they are.
+wells, the closed Crown bays, the arms, the Lance, the truss chords and the rim hardware stay as they are.
 """
 import math
 import production_detail as pd
@@ -30,7 +30,7 @@ PACK = 'm8_forward'
 
 # M8.1: the exterior production identity (ship frame). Everything sits aft of the skin's aft face inside the truss envelope, on the Crown
 # housing's aft plate, or as a marking film on the rim girder's outer face; nothing reaches the sunward face, the EYE wells, the Crown
-# windows, shutters, covers, carriages or their travel, the Lance, the truss chords or the rim hardware.
+# bays, the arms, the Lance, the truss chords or the rim hardware.
 def m8_element(assembly, family, name, material, cls, function, vs, fs, bevel=0.0, **meta):
     q = pd.element(assembly, family, name, material, cls, function, vs, pd.outward(vs, fs), bevel)
     q.update(meta)
@@ -297,7 +297,7 @@ def brow_aft_elements(s):
     q = pd.params(s, PACK)['brow']; f = brow_frame(s); A = 'M8.BROW.AFT'; out = []; fixtures = brow_fixtures(s)
     off0, off1 = q['standoff_m'], q['standoff_m']+q['thickness_m']; seam = q['seam_m']
     at = lambda r, off, phi: brow_point(f, r, off, phi)
-    fn = {'lane': 'service-lane deck panel in line with the Crown bay and its carriage-service hatch (crawler side, 50!AG-A02)',
+    fn = {'lane': 'service-lane deck panel in line with the Crown bay and its energy-store hatch (crawler side, 50!AG-A02)',
           'structure': 'structural cladding module over the truss bay (replaceable panel, 14 regenerative_brow)',
           'protected': 'protected-equipment cladding over the hub, the EYE mounts and the Lance root'}
     mats = {'lane': q['lane_material'], 'structure': 'xf_shell', 'protected': 'xf_machinery'}
@@ -454,14 +454,14 @@ def crown_rim_elements(s):
     for j in pd.crown_sectors(s):
         b = f['bays'][j]; B = math.degrees(b); cs, sn = math.cos(b), math.sin(b)
         local = lambda r, u, off: (x0-off, r*cs-u*sn, r*sn+u*cs)
-        # graphite doubler frame round the existing ochre carriage-service hatch
+        # graphite doubler frame round the ochre hatch of the energy store
         h0, h1 = f['hatch_r']; hu = f['hatch_half']; g = q['frame_gap_m']; w = q['frame_width_m']; o0 = q['standoff_m']; o1 = o0+q['frame_thickness_m']
         R0, R1, U = h0-g-w, h1+g+w, hu+g+w
         bars = [((R0, -U), (h0-g, U)), ((h1+g, -U), (R1, U)), ((h0-g, -U), (h1+g, -hu-g)), ((h0-g, hu+g), (h1+g, U))]
         for i, ((ra, ua), (rb, ub)) in enumerate(bars):
             vs = [local(r, u, o) for r in (ra, rb) for u in (ua, ub) for o in (o0, o1)]
             out.append(m8_element(A, 'frames', f'Prod_CrownDoubler_{j:02}_{i}', 'xf_machinery', 'ENGINEERING_FLEXIBLE',
-                                  'doubler frame round the carriage-service hatch (hatch and mechanism unchanged; service path OPEN)', vs, pd.BOX_FACES, .01))
+                                  'doubler frame round the energy-store hatch (hatch and mechanism unchanged; service path OPEN)', vs, pd.BOX_FACES, .01))
         for (ra, ua) in ((R0+.08, -U+.08), (R0+.08, U-.08), (R1-.08, -U+.08), (R1-.08, U-.08), (R0+.08, 0.0), (R1-.08, 0.0)):
             vs, fs = pd.box(local(ra, ua, o1+.006), ((1.0, 0, 0), (0, cs, sn), (0, -sn, cs)), (.012, .06, .06))
             out.append(m8_element(A, 'fasteners', f'Prod_CrownDoublerBolt_{j:02}_{len(out)}', 'xf_fastener', 'ENGINEERING_FLEXIBLE',
@@ -475,7 +475,7 @@ def crown_rim_elements(s):
                 q0, q1 = (B+lo, B+hi) if side > 0 else (B-hi, B-lo)
                 vs, fs = pd.bent(plate, p0, p1, po0, po1, q0, q1, step_deg=1.0)
                 out.append(m8_element(A, 'panels', f'Prod_CrownPanel_{j:02}_{side:+d}_{k}', 'xf_shell', 'ENGINEERING_FLEXIBLE',
-                                      'replaceable access panel on the housing aft plate (carriage bay equipment behind; access OPEN)', vs, fs, .008,
+                                      'replaceable access panel on the housing aft plate (energy store of the dust guns behind; access OPEN)', vs, fs, .008,
                                       span=(p0, p1, q0, q1)))
                 for rr, pp in ((p0+.12, q0), (p0+.12, q1), (p1-.12, q0), (p1-.12, q1)):
                     ph = math.radians(pp)+(.12/rr if pp == q0 else -.12/rr)
@@ -508,7 +508,7 @@ def crown_rim_elements(s):
         # stencil height, capped by that band (M8.1's 0.20 m was unreadable at the bay camera)
         band = f['r_out']-.05-q['closeout_m']-R1; hh = min(pd.marking_height(s, 'service_stencil'), band-.03)
         out.append(pd.lettering(A, 'markings', f'Prod_CrownHatchStencil_{j:02}', 'xf_mark_light',
-                             'carriage-service hatch identification (restrained stencil)', f'C{j:02} CARRIAGE SERVICE',
+                             'energy-store hatch identification (restrained stencil)', f'C{j:02} ENERGY STORE',
                              local(R1+band/2, 0.0, q['standoff_m']+.002), tan, (0.0, cs, sn), hh, curve_steps=q['stencil_curve_steps']))
     return out
 
@@ -537,7 +537,7 @@ def crown_rim_check(s, els):
             j = min(f['bays'], key=lambda i: abs(math.remainder(phi-f['bays'][i], 2*math.pi)))
             d = phi-f['bays'][j]; u = r*math.sin(d); rr = r*math.cos(d)
             if h0-g < rr < h1+g and abs(u) < f['hatch_half']+g and 'text' not in e:
-                fails.append(f"{e['name']}: over the carriage-service hatch"); break
+                fails.append(f"{e['name']}: over the energy-store hatch"); break
     return fails
 
 

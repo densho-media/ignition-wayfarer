@@ -94,7 +94,7 @@ def forward_anchors(s,X,Z):
                 field=quantity(d['magnetic_diversion']['field']),boundary={'known':True,'value':d['magnetic_diversion']['boundary']['rule'],'canon_status':'LOCKED','source_ref':'eye_magnetic_boundary'})]
     for b in cr['bays']:
         c,sn=math.cos(b['azimuth']),math.sin(b['azimuth'])
-        out.append(anchor(f"WF_SIM_CROWN_SECTOR_{b['index']:02}",f"Aegis Dustbreak Crown bay {b['index']:02}: stowed carriage centre; axis +X (fire direction), up radially outward",
+        out.append(anchor(f"WF_SIM_CROWN_SECTOR_{b['index']:02}",f"Aegis Dustbreak Crown bay {b['index']:02}: "+("closed bay with the energy store of the guns on their arms; axis +X" if forward_shield.steep_cone(s) else "stowed carriage centre; axis +X (fire direction)")+", up radially outward",
                           (cr['carriage_x'],cr['stowed_r']*c,cr['stowed_r']*sn),X,(0.0,c,sn),'COINCIDENT',[(asset,f"IF_CROWN_SECTOR_{b['index']:02}")],'PROTOTYPE',
                           azimuth_turns={'known':True,'value':float(b['turn']),'unit':'turn','canon_status':'PROTOTYPE','basis':'Bay k at k/12 turns from +Y toward +Z.'},
                           crown={**quantity(d['crown']['open']),'concealment':d['crown']['concealment']['rule']}))

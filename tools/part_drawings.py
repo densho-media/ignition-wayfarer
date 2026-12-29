@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src' / 'wayfarer'))
-import dust_guns  # noqa: E402
+import front_arms  # noqa: E402
 import forward_shield as fsh  # noqa: E402
 import front_lances  # noqa: E402
 import fuel_storage  # noqa: E402
@@ -283,31 +283,24 @@ def dust_lances(spec):
 
 
 def dustbreak_guns(spec):
-    crown, front = fsh.crown(spec), measures(spec)['front']
-    scale = 11.0
-    side = Side(spec, scale, front['rim_face'], 74, 84 + 40 * scale)
-    r, half = crown['stowed_r'], dust_guns.head_radius_m(spec)
-    stroke, door = dust_guns.stroke_m(spec), dust_guns.doors(spec)[0]
-    skin_x = lambda radius: fsh.face_x_at(spec, radius)
-    low, rim, aft = 33.5, front['shield_r'], front['truss_aft']
-    body = shape(side.at([(aft, rim), (skin_x(rim), rim), (skin_x(low), low), (aft, low)]), 'shield')
-    bay = shape(side.at([(aft - 1, door['r1']), (skin_x(door['r1']) + 0.2, door['r1']), (skin_x(door['r0']) + 0.2, door['r0']), (aft - 1, door['r0'])]), '#10161e')
-    lid = lambda drop: line(side.at([(skin_x(radius - drop) + 0.35, radius - drop) for radius in (door['r1'], door['r0'])]), 'layer', 5)
-    layers = ''
-    for x in (232, 296):
-        for outer, inner in ((46, door['r1']), (door['r0'], low)):
-            layers += line([(x + (skin_x(radius) - skin_x(r)) * scale, side.y(radius)) for radius in (outer, inner)], 'layer', 3)
-    muzzle = dust_guns.muzzle_x_stowed(spec) + stroke
-    gun = side.box(muzzle - stroke - 2.5, muzzle - 0.8, r - 0.45, r + 0.45, 'structure') + side.box(muzzle - 0.8, muzzle, r - half, r + half, '#c9d2dc', 3)
-    muzzle_px, y = side.x(muzzle), side.y(r)
-    beam = shape([(muzzle_px, y - 0.8 * half * scale), (muzzle_px, y + 0.8 * half * scale), (358, y + 2), (358, y - 2)], 'light', ' opacity="0.55"')
-    vapour = ''.join(dot(362 + 11 * math.cos(a), y + 11 * math.sin(a), 2, 'heat') for a in (0.3, 1.4, 2.4, 3.6, 4.7, 5.6))
-    slide = door['r1'] - door['r0']
-    drawing = (body + bay + layers + moved(lid(slide), -(skin_x(door['r1'] - slide) - skin_x(door['r1'])) * scale, -slide * scale, 0.1, 0.8) + moved(gun, -stroke * scale, 0, 0.9, 1.0)
-               + shown(beam, 2.0) + dot(362, y, 3.5, 'dust') + shown(vapour, 2.2) + label(82, 171, 'edge of the Bow Shield', 'start') + label(284, 171, 'front layers')
-               + badge(1, side.x(skin_x(39.4)) + 20, side.y(39.6), 0.3) + badge(2, muzzle_px + 2, side.y(r + half) - 14, 1.6) + badge(3, 362, y - 28, 2.2))
-    return drawing, 'Cut through the edge of the shield: a door has slid aside, a light gun has moved out, and its light turns a small grain far ahead to vapour.', [
-        ('Door', 'slides open', 0.3), ('Gun', 'moves out', 1.6), ('Light', 'turns the grain to vapour', 2.2)]
+    front, arm, scale = measures(spec)['front'], front_arms.guns(spec)[0], 7.0
+    side = Side(spec, scale, front['rim_face'], 186, 104 + 42 * scale)
+    half, radius = front_arms.head_half_m(spec, front_arms.GUN), front_arms.head_radius_m(spec, front_arms.GUN)
+    x, hinge_r, parked_r, out_r = arm['hinge_x'], arm['hinge_r'], arm['hinge_r'] - arm['reach_m'], arm['hinge_r'] + arm['reach_m']
+    head = lambda r: side.box(x - half, x + half, r - radius, r + radius, '#c9d2dc', 3)
+    arm_to = lambda r: side.box(x - 0.4, x + 0.4, min(r, hinge_r), max(r, hinge_r), 'structure')
+    shield = shape(side.at([(front['truss_aft'], 45), (front['rim_face'], 45), (fsh.face_x_at(spec, 33), 33), (front['truss_aft'], 33)]), 'shield')
+    pylon = side.box(x, front['truss_aft'], hinge_r - 0.45, hinge_r + 0.45, 'structure')
+    px, py, out_y, reach = side.x(x), side.y(hinge_r), side.y(out_r), radius * 0.8 * scale
+    swung = turned(f'<g transform="rotate(180 {num(px)} {num(py)})">{arm_to(parked_r)}{head(parked_r)}</g>', px, py, -180, 0.4, 1.2)
+    muzzle = px + half * scale
+    beam = shape([(muzzle, out_y - reach), (muzzle, out_y + reach), (366, out_y + 2), (366, out_y - 2)], 'light', ' opacity="0.5"')
+    vapour = ''.join(dot(370 + 12 * math.cos(a), out_y + 12 * math.sin(a), 2, 'heat') for a in (0.3, 1.4, 2.4, 3.6, 4.7, 5.6))
+    aim = bend(f'M{num(px + 30)} {num(out_y - 30)}A34 34 0 0 1 {num(px + 44)} {num(out_y - 6)}', px + 44, out_y - 8, 80, 'light', 1.6, 7)
+    drawing = (shield + pylon + f'<g opacity="0.4">{arm_to(parked_r)}{head(parked_r)}</g>' + swung + dot(px, py, 4, '#e6edf5') + shown(aim, 1.5) + dot(370, out_y, 3.5, 'dust') + shown(beam, 2.2) + shown(vapour, 2.4)
+               + label(242, 160, 'edge of the Bow Shield', 'start') + badge(1, px - 44, py, 0.5) + badge(2, px + 62, out_y - 28, 1.6) + badge(3, 352, out_y - 22, 2.4))
+    return drawing, 'Side view of the shield rim: an arm swings a gun from its place behind the rim outwards, the gun turns to a small piece ahead, and its light turns the piece to vapour.', [
+        ('Arm', 'swings the gun out', 0.5), ('Gun', 'turns to the piece', 1.6), ('Light', 'turns it to vapour', 2.4)]
 
 
 def telescopes(spec):

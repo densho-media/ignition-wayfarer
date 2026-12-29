@@ -950,20 +950,9 @@ status = "PROTOTYPE"
 slope_deg = 30.0
 crown_depth_m = 12.0
 
-# Values of forward_shield.prototype that the steep shield replaces: 3 m light heads on short telescoping arms instead of the small carriages.
-# 0.4 degrees of pointing covers every arrival direction at 0.016 c and keeps the beam inside the layer ports (PROTOTYPE; accuracy OPEN, OD-021).
+# Values of forward_shield.prototype that the steep shield replaces. The housing band behind the rim stays, closed: it holds the energy stores of the guns.
 [forward_shield.steep_cone.prototype]
 crown_axial_m = 3.6
-crown_window_width_m = 3.3
-crown_carriage_axial_m = 0.3
-crown_carriage_radial_m = 1.0
-crown_carriage_tangential_m = 1.0
-crown_stowed_radius_m = 42.7
-crown_emitter_diameter_m = 3.0
-crown_emitter_length_m = 0.8
-crown_launcher_diameter_m = 0.25
-crown_launcher_length_m = 0.7
-crown_head_max_deg = 0.4
 
 [forward_shield.lance_set]
 status = "PROTOTYPE"
@@ -994,20 +983,53 @@ frame_depth_m = 0.45
 frame_chord_radius_m = 0.04
 frame_lace_radius_m = 0.025
 frame_ring_offset_m = 1.25
+frame_outer_ring_m = 40.6
 frame_bay_m = 1.8
 
-# Dustbreak gun doors (issue 90): plug doors that close flush with the skin and with each front layer. An opening door first drops aft, then
-# parts sideways. A gun fires only with the lances extended, along the flight axis: at 0.016 c even dust at 30 km/s arrives within 0.36 degrees of it.
-[forward_shield.gun_doors]
+# Dustbreak guns on arms (issue 95): four heads behind the rim, between the telescope arms, instead of twelve heads behind doors in the shield. One head
+# holds three tools: the curtain (launcher tube), the light and the hammer (mirror). Fiction beyond today, no protection counted.
+[forward_shield.gun_arms]
 status = "PROTOTYPE"
 unit = "m"
-joint_m = 0.025
-plate_gap_to_port_m = 0.10
-drop_m = 0.28
-beam_clearance_m = 0.05
-head_forward_clearance_m = 0.15
-arm_stage_radii_m = [0.46, 0.39, 0.32, 0.25]
-arm_wall_clearance_m = 0.05
+head_radius_m = 2.1
+head_len_m = 2.6
+mirror_focus_m = 2.2
+launcher_radius_m = 0.45
+launcher_length_m = 2.2
+film_packing_kg_m3 = 700.0      # thin film pressed flat, half as dense as the solid
+lid_leaf_count = 8
+lid_open_deg = 105.0
+
+# Closed front plates (issue 96): one lattice of six-sided plates over the whole face of both layers, so that no joint line, hole or dark field is left.
+# 0.62 kg/m2 is what lab/studies/front-protection counts for one layer; two thin carbon skins with a light filling reach it at the drawn thickness.
+[forward_shield.front_plates]
+status = "PROTOTYPE"
+unit = "m"
+plates_to_outer_lance = 4
+joint_m = 0.02
+lip_m = 0.06
+smallest_share = 0.35
+collar_width_m = 0.22
+collar_height_m = 0.10
+collar_slide_gap_m = 0.03
+rim_cover_m = 0.25
+areal_mass_kg_m2 = 0.62
+skin_m = 7.0e-5
+skin_density_kg_m3 = 1800.0
+lightest_core_kg_m3 = 3.0
+
+# Spare plates (issue 96): three racks on the back of the Rim Back Cover, in the shield's shadow, near the drones.
+[forward_shield.plate_magazine]
+status = "PROTOTYPE"
+unit = "m"
+azimuths_deg = [90.0, 210.0, 330.0]
+plates_per_rack = 20
+r_m = 41.2
+foot_m = 0.12
+slot_m = 0.075
+lid_m = 0.12
+rail_radius_m = 0.06
+rack_mass_kg = 120.0
 
 # FWD-001 renderer settings of the forward displays, not physical values: translucency never changes a physical claim; checks treat the layer as opaque.
 [forward_shield.display]
@@ -1024,9 +1046,9 @@ disruptor_alpha = 1.0
 [forward_shield.design_classes]
 status = "PROTOTYPE"
 doctrine_ref = "hsfp_design_doctrine"
-rationale = "Skin = the sourced 90 m diameter and ~3 m crown depth; wells, Lance, spine column, disruptor layer (existence, full diameter, ahead of the Brow), Crown housing band and bays are physics-locked. Hub, rim, truss, struts, the three sector keels (the sector radius and azimuths, 07!A10/A13, are sourced; the keels' existence ahead of ring B and their length are F2 selections), the Q45 bypass collar, the Crown port covers, ties, posts, Crown carriages, shutters, emitters and the control rig are engineering-flexible PROTOTYPE selections. The diversion-field zone and the damage cells are artistic displays over OPEN or DIAGNOSTIC values. M8.1: the production layer on the shield (production_detail: Brow aft-face panels, Crown rim module) is an artistic presentation layer over the unchanged engineering geometry (L4_VISUAL_CANDIDATE); each object also carries its element surface classes."
-PHYSICS_LOCKED = ["shield_skin", "eye_well", "dust_lance", "dust_lance_tip", "shield_spine_column", "disruptor_layer", "crown_housing", "crown_bay"]
-ENGINEERING_FLEXIBLE = ["shield_hub", "shield_rim", "shield_truss", "shield_mount", "sector_keel", "sector_tie", "sector_frame", "bypass_collar", "disruptor_post", "crown_shutter", "crown_port_cover", "eye_shutter_frame", "eye_shutter", "eye_window", "eye_facet_frame", "eye_raceway", "eye_service", "truss_node", "crown_housing_rib", "crown_service_hatch", "crown_carriage_frame", "crown_head_frame", "crown_carriage", "crown_emitter", "crown_launcher", "state_control", "nav_light", "rcs_thruster", "brow_panel_joint", "brow_panel_fixture", "bumper_plate", "bumper_clamp", "bumper_socket", "rim_guard", "shield_neck", "lance_canister", "lance_brace", "front_carrier", "front_layer_frame", "sensor_skin", "crown_arm", "crown_port_frame", "eye_port_coaming", "eye_shutter_rail", "eye_shutter_drive", "eye_baffle", "eye_cartridge_ring", "eye_lid_frame", "eye_lid", "eye_lance_panel", "eye_lance_housing", "eye_lance_frame", "eye_lance", "eye_lance_tip"]
+rationale = "Skin = the sourced 90 m diameter and ~3 m crown depth; wells, Lance, spine column, disruptor layer (existence, full diameter, ahead of the Brow) and Crown housing band are physics-locked. The bays were too while the guns fired through the shield; since issue 95 the four guns ride on arms and the closed bays hold their energy stores, so nothing physical fixes the bays. Hub, rim, truss, struts, the three sector keels (the sector radius and azimuths, 07!A10/A13, are sourced; the keels' existence ahead of ring B and their length are F2 selections), the Q45 bypass collar, the Crown port covers, ties, posts, Crown carriages, shutters, emitters and the control rig are engineering-flexible PROTOTYPE selections. The diversion-field zone and the damage cells are artistic displays over OPEN or DIAGNOSTIC values. M8.1: the production layer on the shield (production_detail: Brow aft-face panels, Crown rim module) is an artistic presentation layer over the unchanged engineering geometry (L4_VISUAL_CANDIDATE); each object also carries its element surface classes."
+PHYSICS_LOCKED = ["shield_skin", "eye_well", "dust_lance", "dust_lance_tip", "shield_spine_column", "disruptor_layer", "crown_housing"]
+ENGINEERING_FLEXIBLE = ["plate_magazine", "crown_bay", "shield_hub", "shield_rim", "shield_truss", "shield_mount", "sector_keel", "sector_tie", "sector_frame", "bypass_collar", "disruptor_post", "crown_shutter", "crown_port_cover", "eye_shutter_frame", "eye_shutter", "eye_window", "eye_facet_frame", "eye_raceway", "eye_service", "truss_node", "crown_housing_rib", "crown_service_hatch", "crown_carriage_frame", "crown_head_frame", "crown_carriage", "crown_emitter", "crown_launcher", "state_control", "nav_light", "rcs_thruster", "brow_panel_joint", "brow_panel_fixture", "bumper_plate", "bumper_clamp", "bumper_socket", "rim_guard", "shield_neck", "lance_canister", "lance_brace", "front_carrier", "front_layer_frame", "sensor_skin", "crown_arm", "crown_port_frame", "eye_port_coaming", "eye_shutter_rail", "eye_shutter_drive", "eye_baffle", "eye_cartridge_ring", "eye_lid_frame", "eye_lid", "eye_lance_panel", "eye_lance_housing", "eye_lance_frame", "eye_lance", "eye_lance_tip"]
 ARTISTIC = ["field_display", "damage_cell", "production_detail", "eye_shell"]
 
 # Forward defence (front systems). Sourced rules and values; every geometry choice is in forward_shield.prototype above.
@@ -1387,17 +1409,17 @@ note = "Captured study values as printed: 17!D30 10 MJ kinetic, 40!F48 14.286 MJ
 # IMPLEMENTATION settings of the rig: normalized controls 0-1, saved neutral at 0 (FWD2/FWD3 allow field_on, field_strength, damage_state and
 # repair_state; the two Crown controls are PROTOTYPE because 15_MODEL_INTERFACES has no Crown row, OQ-F4).
 [forward_defense.controls]
-names = ["lance_extend", "field_on", "field_strength", "damage_state", "repair_state", "crown_engage", "crown_azimuth", "crown_prepare", "crown_point", "crown_fault", "eye_shutter_1", "eye_shutter_2", "eye_shutter_3", "eye_shutter_4"]
+names = ["lance_extend", "field_on", "field_strength", "damage_state", "repair_state", "crown_engage", "eye_swing", "crown_azimuth", "crown_prepare", "crown_point", "crown_fault", "eye_shutter_1", "eye_shutter_2", "eye_shutter_3", "eye_shutter_4"]
 unit = "normalized 0-1"
 status = "IMPLEMENTATION"
-note = "lance_extend moves the seven Dust Lances and both front layers from stowed (0) to extended (1); the Crown guns move only with the lances extended. crown_azimuth is a turn fraction measured from +Y toward +Z. crown_engage translates the carriages of the four bays around that azimuth forward through their skin windows and disruptor ports. crown_prepare opens the facing bays' shutters and covers with the carriages stowed; crown_point turns the engaged heads toward crown_azimuth (up to crown_head_max_deg); crown_fault x 12 selects a DEGRADED bay (shutter jammed half-open, carriage stowed). eye_shutter_j closes the eyelid of facet Fj (0 open/observe, 1 closed); every preset observes (all 0, PROTOTYPE), closures are display poses (FD-E03)."
+note = "lance_extend moves the seven Dust Lances and both front layers from stowed (0) to extended (1). crown_engage swings the dust gun arms out: two opposite guns to 0.5, the two in reserve to 1; eye_swing does the same with the telescope arms. crown_point turns every swung-out head from the bow (0) to the stern (1) toward the side crown_azimuth, a turn fraction measured from +Y toward +Z. crown_prepare opens the gun lids, eye_shutter_j closes the lid of telescope Fj; a lid opens only on a swung-out arm with a free view. crown_fault x 4 selects a gun whose arm stays folded."
 
 # PROTOTYPE per-configuration selection, kept apart from [configuration.*] (preset keys must equal the buildable configurations).
 # Rationale: 14!C20 keeps the Crown concealed in normal flight. A preset row carries only the damage and Crown controls; the diversion field display follows
 # forward_defense.field_states (Q4, WORKING) through forward_shield.configuration_state, so it is never typed here (a field_on in a row is rejected).
 [forward_defense.presets]
 status = "PROTOTYPE"
-rationale = "The Crown stays concealed with closed shutters in every preset (14!C20). Damage and repair are display states, never part of a configuration. The diversion field follows forward_defense.field_states (Q4: on in COAST, LOW_THRUST, HIGH_POWER and FIRST_IGNITION, off in DOCKED and EVA); OQ-F3 is closed."
+rationale = "All eight arms stay folded with closed lids in every preset (14!C20). Damage and repair are display states, never part of a configuration. The diversion field follows forward_defense.field_states (Q4: on in COAST, LOW_THRUST, HIGH_POWER and FIRST_IGNITION, off in DOCKED and EVA); OQ-F3 is closed."
 COAST = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
 LOW_THRUST = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
 HIGH_POWER = { lance_extend = 1.0, damage_state = 0.0, repair_state = 0.0, crown_engage = 0.0, crown_azimuth = 0.0 }
@@ -1408,15 +1430,17 @@ DOCKED = { lance_extend = 0.0, damage_state = 0.0, repair_state = 0.0, crown_eng
 # Display poses for previews only: never saved, never a configuration.
 [forward_defense.display_poses]
 status = "IMPLEMENTATION"
-DEFENSE_ENGAGED = { base = "COAST", crown_engage = 1.0, crown_azimuth = 0.125, field_on = 1.0 }
 SHIELD_DAMAGED = { base = "COAST", damage_state = 0.6, repair_state = 0.3 }
-EYE_SHUTTERS_CLOSED = { base = "COAST", eye_shutter_1 = 1.0, eye_shutter_2 = 1.0, eye_shutter_3 = 1.0, eye_shutter_4 = 1.0 }
-EYE_F1_JAMMED = { base = "COAST", eye_shutter_1 = 0.6 }
-# AG-008 sector states on the four bays facing azimuth 0.125 (bays 1-4); STOWED is every preset. Display only: no range, power or heat behind them.
-CROWN_PREPARED = { base = "COAST", crown_prepare = 1.0, crown_azimuth = 0.125, field_on = 1.0 }
-CROWN_ENGAGED = { base = "COAST", crown_prepare = 1.0, crown_engage = 1.0, crown_point = 0.7, crown_azimuth = 0.125, field_on = 1.0 }
-CROWN_RECOVERING = { base = "COAST", crown_prepare = 1.0, crown_engage = 0.4, crown_azimuth = 0.125, field_on = 1.0 }
-CROWN_DEGRADED = { base = "COAST", crown_prepare = 1.0, crown_engage = 1.0, crown_point = 0.7, crown_azimuth = 0.125, crown_fault = 0.16666666666666666, field_on = 1.0 }
+# The eight arms: two guns and two telescopes watch ahead in cruise, all eight work in a turn (toward azimuth 105 degrees, midway between a gun and
+# a telescope) and while braking tail first. Display only: no range, power or heat behind them.
+CRUISE_WATCH = { base = "COAST", crown_engage = 0.5, eye_swing = 0.5 }
+DEFENSE_ENGAGED = { base = "COAST", crown_engage = 0.5, eye_swing = 0.5, crown_prepare = 1.0 }
+TURN_WATCH = { base = "COAST", crown_engage = 1.0, eye_swing = 1.0, crown_prepare = 1.0, crown_point = 0.5, crown_azimuth = 0.2916666666666667 }
+BRAKE_WATCH = { base = "HIGH_POWER", crown_engage = 1.0, eye_swing = 1.0, crown_prepare = 1.0, crown_point = 1.0 }
+ARMS_SWINGING = { base = "COAST", crown_engage = 0.3, eye_swing = 0.3 }
+CROWN_DEGRADED = { base = "COAST", crown_engage = 1.0, eye_swing = 0.5, crown_prepare = 1.0, crown_fault = 0.25 }
+EYE_SHUTTERS_CLOSED = { base = "COAST", eye_swing = 0.5, eye_shutter_1 = 1.0, eye_shutter_2 = 1.0, eye_shutter_3 = 1.0, eye_shutter_4 = 1.0 }
+EYE_F1_JAMMED = { base = "COAST", eye_swing = 0.5, eye_shutter_1 = 0.6 }
 
 # FUT-004 First Ignition timeline (flight_timeline.py -> data/simulations/wf_first_ignition_timeline.json): the induction, then the First Ignition
 # burn, as one keyed sequence of operating states for the flight animation. Only the burn (DERIVED, first_ignition.result) and the spin-up
@@ -3805,7 +3829,7 @@ stop_m = [0.06, 0.28, 0.28]
 [forward_shield.rear_construction]
 status = "PROTOTYPE"
 unit = "m"
-rationale = "M4 slice 3, judgment, not engineering (AGENTS.md calculate constraints, model form). The shield's rear face is what the crew, drones and approaching craft see. Every truss node (spoke x ring on both chords, and each spoke's ends at the hub ring and the Crown housing) carries a gusset plate in its spoke's plane, so the conical truss reads as a jointed assembly; each plate follows the cone and stays inside the truss envelope (between truss_aft_at and skin_aft_at). The Crown housing's aft plate carries a dark rib on every bay partition (where the spokes land) and one ochre service hatch per bay for carriage maintenance from behind (Art Style Bible Objects & Tech: service access; the same ochre as the ring service covers), both inside the room between the plate and the truss envelope. Nothing touches the skin's sunward face, the Crown windows, shutters, carriages or their travel, the keels, ties or collar; shield radius, crown depth, truss depth and shadow margins are unchanged. Node, rib and hatch sizing, the hatch mechanism and the carriage service path are OPEN."
+rationale = "M4 slice 3, judgment, not engineering (AGENTS.md calculate constraints, model form). The shield's rear face is what the crew, drones and approaching craft see. Every truss node (spoke x ring on both chords, and each spoke's ends at the hub ring and the Crown housing) carries a gusset plate in its spoke's plane, so the conical truss reads as a jointed assembly; each plate follows the cone and stays inside the truss envelope (between truss_aft_at and skin_aft_at). The Crown housing's aft plate carries a dark rib on every bay partition (where the spokes land) and one ochre service hatch per bay for the energy store behind it (Art Style Bible Objects & Tech: service access; the same ochre as the ring service covers), both inside the room between the plate and the truss envelope. Nothing touches the skin's sunward face, the closed Crown bays, the keels, ties or collar; shield radius, crown depth, truss depth and shadow margins are unchanged. Node, rib and hatch sizing, the hatch mechanism and the way to the energy stores are OPEN."
 gusset_half_m = 0.9
 gusset_reach_m = 0.7
 gusset_thickness_m = 0.05
@@ -3838,8 +3862,8 @@ fixture_clear_m = 0.30
 # continuous layer, which stays whole behind every seam, so no new line of sight opens through the stack (seam_screen). Each plate hangs on three
 # tri-clamps (every other plate corner, as the shader's fasteners) and carries one ochre grapple socket at its centre for the Brow crawler or an
 # EVA crew to lift it out (forward_defense.regenerative escalation: panel replacement). Plates stay off every opening: whole tiling cells that
-# would reach an EYE port coaming, the Lance hole or a Crown port frame plus closeout_m are left out, so each opening sits in a plain closeout
-# field of the layer, framed by whole plates. The rim carries a segmented edge guard (rim_guard_*) that wraps the layer's outer edge, where
+# would reach an EYE port coaming, the Lance hole or a Crown port frame plus closeout_m are left out in the EYE well layouts; with the EYE turrets
+# the closed lattice of forward_shield.front_plates covers the whole face instead (issue 96). The rim carries a segmented edge guard (rim_guard_*) that wraps the layer's outer edge, where
 # grazing grains arrive; it ends inside r 45. Plate material, thickness, areal mass and the layer stack stay OPEN (forward_shield.stack, Eye 40!E33);
 # thickness here is a display value. seam_*: the design arrival cone and thermal range of the seam screen (attitude limit OD-015 OPEN).
 [forward_shield.bumper_facing]
@@ -6858,6 +6882,20 @@ lid_lap_m = 0.12
 lid_open_deg = 105.0
 hinge_half_width_m = 0.75
 hinge_radius_m = 0.62
+
+# The eight arms behind the rim (issues 92 and 95; front_arms.py): telescopes at reconciled.turrets.azimuths_deg, guns between them. A roll joint and a
+# tilt joint at the end of each arm let a swung-out head follow the direction of flight while the ship turns.
+[reconciled.front_arms]
+status = "PROTOTYPE"
+gun_azimuths_deg = [75.0, 165.0, 255.0, 345.0]
+eye_head_ahead_m = 0.8
+gun_head_ahead_m = 0.7
+wrist_m = 0.65
+roll_drum_half_m = 0.28
+cheek_half_gap_m = 0.20
+cheek_m = 0.08
+pin_radius_m = 0.16
+swing_s = 20.0
 
 # Scouts (issue 92; scouts.py): probes that fly thousands of kilometres ahead and report dust by laser. Parked in the rim of the Bow Shield behind
 # hinged segments of the Rim Back Cover. Fiction beyond today, no protection counted.
