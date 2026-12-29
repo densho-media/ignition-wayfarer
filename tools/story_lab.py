@@ -401,6 +401,7 @@ def lab_page(d, page, revision, built, out):
   <li><b>{len(closing)}</b>give a ship that works on paper</li>
   <li><b>{num("departure_t", min(c["summary"]["departure_t"] for c in closing))} t</b>is the lightest of them</li></ul>
 <section id="builder"><h2>Build a scenario</h2>
+<div class="lab-stage" id="lab-stage"></div>
 <p>A combination <b>closes</b> when the ship can carry its own engine, radiators and propellant for the whole trip.</p>
 <div class="presets">{presets}</div>
 <div class="lab-pick">
@@ -437,8 +438,7 @@ def lab_page(d, page, revision, built, out):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(page(SIM_NAME['breakthrough-lab'], 'Explore provisional breakthroughs for the Wayfarer drive '
                                          'against the hard-science reference.', body, 2, revision, built, head=LAB_HEAD,
-                                         crumb=('Simulations', 'simulations/'),
-                                         guide=('lab', 'Which assumed breakthroughs would let the design close. The scenarios are illustrative.', 'Switch one breakthrough on and watch the gaps.')))
+                                         crumb=('Simulations', 'simulations/')))
 
 
 def lab_data(d):

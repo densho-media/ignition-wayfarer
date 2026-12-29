@@ -420,7 +420,7 @@ function setPlay(on) {
   const b = $('#play'); b.textContent = on ? '❚❚ Pause' : (ui.i === D.states.length - 1 ? '↺ Replay' : '▶ Play'); b.setAttribute('aria-label', on ? 'Pause' : 'Play the sequence');
 }
 function radio(group, key, value) {
-  $$(`[data-${group}]`).forEach(b => b.setAttribute('aria-checked', String(b.dataset[group] === value)));
+  $$(`button[data-${group}]`).forEach(b => b.setAttribute('aria-checked', String(b.dataset[group] === value)));
   ui[key] = value; stage.dataset[key] = value; paintText(); resize();
 }
 

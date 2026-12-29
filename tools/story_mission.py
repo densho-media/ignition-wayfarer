@@ -219,8 +219,5 @@ The data on this page come from <a href="{REPO}lab/studies/mission-replay/result
     body = story_fold.records(body, keep=('The film', 'The films'), basis=('Timeline export', 'What this is, and what it is not'), rename={'Timeline export': 'Source and basis: the data behind the replay'})
     (out_dir / 'index.html').write_text(page(SIM_NAME['mission'], 'Replay one 0.016 c leg of Wayfarer from rest to rest: acceleration bow first, '
                                              'the engines-off flip, braking engine first, with the protective modes and the dust, on one clock.',
-                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),
-                                             guide=('mission', 'One leg from rest to 0.016 c and back to rest: what leads into the dust, and what protects it.',
-                                                    'Press play, then jump to the flip and watch the velocity stay put while the ship turns.',
-                                                    ('Dust met', '#dust'))))
+                                             body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     return True

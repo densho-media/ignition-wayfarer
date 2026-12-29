@@ -57,7 +57,7 @@ export function partNames(picture, shown = false) {
 }
 
 /** Runs the steps of a page. `open` makes the picture ready; with `opensAtOnce` it runs with the page, else on the first Next.
-    `lab` runs when the full lab opens, so that the picture leaves the step it shows. */
+    `lab` runs when the full lab opens after a step was shown, so that the picture leaves that step. */
 export function askQuestion({ steps, open = async () => {}, opensAtOnce = false, lab = () => {} }) {
   const page = $('q'), picture = page.querySelector('[data-q="picture"]'), say = $('q-say'), ask = $('q-ask'), go = $('q-go'), back = $('q-back');
   const fiction = element('span', { className: 'q-fiction', textContent: '✦ Fiction', hidden: true }), facts = element('dl', { className: 'q-facts', hidden: true });
@@ -65,9 +65,9 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
   let at = 0, opening = null;
   const ready = () => opening ??= Promise.resolve(open()).catch(error => { opening = null; throw error; });
 
-  function paint() {
-    const step = steps[at], next = steps[at + 1], values = now(step.facts) || [];
-    say.textContent = now(step.say);
+  function paint(loaded = true) {
+    const step = steps[at], next = steps[at + 1], values = loaded && now(step.facts) || [];
+    say.textContent = loaded || typeof step.say === 'string' ? now(step.say) : 'Loading…';
     ask.textContent = next?.ask || '';
     go.textContent = next?.go || (next ? 'Next' : 'Start again');
     go.classList.toggle('secondary', !next);
@@ -89,7 +89,7 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
       history.replaceState(null, '', at ? `#step-${at + 1}` : location.pathname);
       paint();
     } catch (error) {
-      paint();
+      paint(false);
       say.textContent = `The picture could not start: ${error.message}`;
     } finally {
       clearTimeout(slow);
@@ -105,7 +105,8 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
     page.dataset.mode = on ? 'lab' : 'steps';
     $('q-lab').setAttribute('aria-expanded', String(on));
     window.dispatchEvent(new Event('resize'));
-    if (on) lab(); else if (opening) show(at);
+    if (!opening) return;
+    if (on) opening.then(() => { if (page.dataset.mode === 'lab') lab(); }, () => {}); else show(at);
   }
   $('q-lab').addEventListener('click', () => { const on = page.dataset.mode !== 'lab'; setLab(on); page.scrollIntoView({ block: 'start' }); (on ? $('q-steps') : go).focus({ preventScroll: true }); });
   $('q-steps').addEventListener('click', () => { setLab(false); go.focus({ preventScroll: true }); });
@@ -114,11 +115,11 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
   function follow() {
     const step = STEP_ADDRESS.exec(location.hash);
     if (step) { setLab(false); show(Math.min(steps.length, Math.max(1, +step[1])) - 1); return; }
-    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
     if (target && $('q-deep').contains(target)) { $('numbers').open = true; target.scrollIntoView(); return; }
     if (location.hash.length > 1 || location.search.length > 1) { setLab(true); target?.scrollIntoView(); }
   }
-  paint();
+  paint(false);
   follow();
   addEventListener('hashchange', follow);
   if (opensAtOnce && page.dataset.mode === 'steps' && !STEP_ADDRESS.test(location.hash)) show(0);

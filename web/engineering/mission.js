@@ -101,13 +101,46 @@ function arrow(x0, y0, x1, y1, col, w = 2) {
 }
 function label(t, x, y, col = '#9AA9BA', align = 'left') { ctx.fillStyle = col; ctx.textAlign = align; ctx.fillText(t, x, y); }
 
+// ---------- the steps of the page: one stretch of a replay, with the few words that a first look needs ---------------------------------------
+let told = null, nameParts = null, zoom = 1;
+const CLOSE_LOOK = 1.7, FILL = 1.3, FILL_PHONE = 1.05, PHONE = 520;
+function tell({ scenario = 'ref', from, to, seconds, engines = false }) {
+  setScenario(scenario, true); stage.tabIndex = -1;
+  told = { to, rate: (to - from) / seconds, engines };
+  ui.u = calm ? to : from; ui.dirty = true;
+  setPlay(!calm); frame(performance.now());
+}
+function drawPlainWords(s, F, H) {
+  ctx.font = '600 16px system-ui, sans-serif';
+  if (s.v > 500) {
+    const length = Math.max(24, F * 0.34 * s.v / (0.016 * C)), y = H - 26;
+    arrow(16, y, 16 + length, y, COL.vel, 4);
+    label(`${fmt(s.v / 1000)} kilometres per second`, 16, y - 14, COL.vel);
+  } else label('Standing still', 16, H - 22, COL.vel);
+  if (told.engines) drawEngines(s, F - 74, H - 112, 28, 13, false);
+}
+function placeNames(cx, cy, k, phi, g) {
+  const parts = [['Engines', -180, 0], ['Radiators', -80, -30], ['Rings', (g.rings.x[0] + g.rings.x.at(-1)) / 2, 0], ['Front shield', g.brow.face_x, 0]];
+  nameParts(parts.map(([name, x, z]) => ({ name, x: cx + k * (x * Math.cos(phi) - z * Math.sin(phi)), y: cy - k * (x * Math.sin(phi) + z * Math.cos(phi)) })));
+}
+function drawEngines(s, ix, iy, ir, dot, tagged) {
+  ctx.strokeStyle = '#3B4B60'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ix, iy, ir + dot + 6, 0, 2 * Math.PI); ctx.stroke();
+  for (const [e, az] of [['N1', 45], ['N2', 135], ['N3', -45], ['N4', -135]]) {
+    const a = az * Math.PI / 180, x = ix - ir * Math.cos(a), y = iy - ir * Math.sin(a), m = s.plumes[e];
+    ctx.fillStyle = m === 'WIDE' ? COL.wide : m === 'NARROW' ? COL.narrow : '#2A3747'; ctx.beginPath(); ctx.arc(x, y, dot, 0, 2 * Math.PI); ctx.fill();
+    if (tagged) label(e, x, y + (y > iy ? 17 : -9), '#9AA9BA', 'center');
+  }
+  if (tagged) label('engines from behind', ix, iy + ir + 26, '#9AA9BA', 'center');
+}
+
 function draw(s) {
   const W = ui.cssW, H = ui.cssH, g = D.ship, vt = 0.016 * C;
   ctx.setTransform(ui.dpr, 0, 0, ui.dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
   ctx.font = `${touch ? 10 : 11}px ui-monospace, monospace`;
-  const k = Math.min(Math.min(W, ui.free || W) * 0.62, H * 0.74) / 400;           // px per metre: the ship fits turned either way
-  const F = Math.min(W, ui.free || W), cx = F * 0.5, cy = H * 0.54, phi = s.body_deg * Math.PI / 180;
+  const F = Math.min(W, ui.free || W);
+  const k = Math.min(F * 0.62, H * 0.74) / 400 * zoom * (!told ? 1 : F < PHONE ? FILL_PHONE : FILL);           // px per metre: the ship fits turned either way
+  const cx = F * 0.5, cy = H * 0.54, phi = s.body_deg * Math.PI / 180;
   const vrel = s.v / vt;
   // dust: illustrative streaks from the velocity side (screen +x), density from the study's breach rate
   const nMax = touch ? 110 : 220;
@@ -157,7 +190,7 @@ function draw(s) {
   const tip = g.stern_lance.root_x - (7.5 + s.lance * (20.7582 - 7.5));
   ctx.strokeStyle = '#C5C5C8'; ctx.lineWidth = Math.max(1.4, 1.6 / k); ctx.beginPath(); ctx.moveTo(g.stern_lance.root_x, 0); ctx.lineTo(tip, 0); ctx.stroke();
   const fieldGlyph = (x, dir, state) => {
-    if (state === 'OFF') return;
+    if (told || state === 'OFF') return;
     ctx.strokeStyle = COL.field; ctx.globalAlpha = state === 'DECAYING' ? 0.35 : state === 'STANDBY' ? 0.45 : 0.9;
     ctx.setLineDash(state === 'STANDBY' ? [2 / k, 4 / k] : [5 / k, 3 / k]); ctx.lineWidth = 1.2 / k;
     for (const r of [10, 18, 26]) { ctx.beginPath(); ctx.arc(x, 0, r, dir > 0 ? -1.1 : Math.PI - 1.1, dir > 0 ? 1.1 : Math.PI + 1.1); ctx.stroke(); }
@@ -166,7 +199,7 @@ function draw(s) {
   fieldGlyph(tip, -1, s.field);
   fieldGlyph(g.fwd_lance.tip_x, 1, s.fwd);
   // EYE turrets, drawn in their own plane: F1/F2 above, F3/F4 below
-  for (const [t, sgn] of [['F1', 1], ['F3', -1]]) {
+  if (!told) for (const [t, sgn] of [['F1', 1], ['F3', -1]]) {
     const e = s.eye[t], h = e.h * Math.PI / 180, p = e.p * Math.PI / 180, tu = g.turret;
     const hx = tu.hinge_x, hz = sgn * tu.hinge_r, ox = hx - tu.arm * Math.sin(h), oz = hz - sgn * tu.arm * Math.cos(h);
     ctx.strokeStyle = '#C5C5C8'; ctx.lineWidth = Math.max(1, 0.8 / k * 1.5); ctx.beginPath(); ctx.moveTo(hx, hz); ctx.lineTo(ox, oz); ctx.stroke();
@@ -179,6 +212,8 @@ function draw(s) {
     ctx.restore();
   }
   ctx.restore();
+  if (nameParts) placeNames(cx, cy, k, phi, g);
+  if (told) return drawPlainWords(s, F, H);
   // arrows: velocity and dust in the departure frame (fixed on screen), body axis and thrust on the ship
   const A = Math.min(W, H) * 0.22;
   const bx = Math.cos(phi), by = -Math.sin(phi);
@@ -193,14 +228,7 @@ function draw(s) {
   } else label('at rest in the departure frame', cx, ty, COL.vel, 'center');
   if (fdOn) label(F < 520 ? 'Fictional: drawn, not counted' : 'Fictional: drawn, not counted', F - 16, ty + 58, COL.wide, 'right');
   // inset: the crown from behind (which engines are lit, and how)
-  const ix = F - 58, iy = H - (touch ? 96 : 110), ir = 15;
-  ctx.strokeStyle = '#3B4B60'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ix, iy, ir + 12, 0, 2 * Math.PI); ctx.stroke();
-  for (const [e, az] of [['N1', 45], ['N2', 135], ['N3', -45], ['N4', -135]]) {
-    const a = az * Math.PI / 180, x = ix - ir * Math.cos(a), y = iy - ir * Math.sin(a), m = s.plumes[e];
-    ctx.fillStyle = m === 'WIDE' ? COL.wide : m === 'NARROW' ? COL.narrow : '#2A3747'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 2 * Math.PI); ctx.fill();
-    label(e, x, y + (y > iy ? 17 : -9), '#9AA9BA', 'center');
-  }
-  label('engines from behind', ix, iy + ir + 26, '#9AA9BA', 'center');
+  drawEngines(s, F - 58, H - (touch ? 96 : 110), 15, 6, true);
 }
 
 // ---------- page ---------------------------------------------------------------------------------------------------------------
@@ -218,8 +246,9 @@ function setPlay(p) { ui.playing = p && !document.hidden; playBtn.textContent = 
 
 function frame(now) {
   if (ui.playing) {
-    ui.u += Math.min(0.1, (now - ui.last) / 1000); ui.last = now;
-    if (ui.u >= total(S)) { ui.u = total(S); setPlay(false); }
+    const end = told?.to ?? total(S);
+    ui.u += Math.min(0.1, (now - ui.last) / 1000) * (told?.rate ?? 1); ui.last = now;
+    if (ui.u >= end) { ui.u = end; setPlay(false); }
     ui.dirty = true;
   }
   if (ui.dirty) {
@@ -257,12 +286,13 @@ async function start() {
   $('#fd').addEventListener('change', ev => { ui.fd = ev.target.checked; ui.dirty = true; if (!ui.playing) frame(performance.now()); });
   stage.tabIndex = 0;
   stage.addEventListener('keydown', ev => {
+    if (told) return;
     const step = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
     if (ev.key === ' ') { ev.preventDefault(); setPlay(!ui.playing); }
     else if (step) { ev.preventDefault(); ui.u = Math.max(0, Math.min(total(S), ui.u + step)); ui.dirty = true; frame(performance.now()); }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) setPlay(false); });
-  if (calm) seekSpan(S.spans.findIndex(sp => sp.phase === 'BRAKING')); else setPlay(true);
+  if (calm) seekSpan(S.spans.findIndex(sp => sp.phase === 'BRAKING')); else if ($('#q')?.dataset.mode !== 'steps') setPlay(true);
   frame(performance.now());
   window.__mission.ready = true;
 }
@@ -271,6 +301,11 @@ window.__mission = {
   ready: false, stats: null,
   get data() { return D; },
   get scn() { return ui.scn; },
+  tell,
+  tellFreely: () => { told = null; zoom = 1; stage.tabIndex = 0; setScenario('ref'); setPlay(!calm); frame(performance.now()); },
+  look: close => { zoom = close ? CLOSE_LOOK : 1; ui.dirty = true; if (!ui.playing) frame(performance.now()); },
+  named: place => { nameParts = place; ui.dirty = true; if (!ui.playing) frame(performance.now()); },
+  days: (id, phase) => { const sp = D.scenarios.find(x => x.id === id).spans.find(x => x.phase === phase); return (sp.t1 - sp.t0) / 86400; },
   scenario: id => { setScenario(id); setPlay(false); frame(performance.now()); },
   seek: u => { ui.u = u; ui.dirty = true; setPlay(false); frame(performance.now()); },
   seekSpan: n => { setPlay(false); seekSpan(n); },

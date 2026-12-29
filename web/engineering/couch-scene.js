@@ -76,3 +76,17 @@ export function crewFigure(THREE, url = '../crew_couch.glb') {
   }).catch(e => console.warn('crew figure not loaded', e));
   return { add(group, self = false, onReady = null) { const p = { group, self, onReady }; model ? place(p) : waiting.push(p); } };
 }
+
+/** What the couch display says in the steps of a page: how heavy you are and whether you can still do your job. */
+export function drawWeightScreen(canvas, { g, status, good, time = '' }) {
+  const c = canvas.getContext('2d'), w = canvas.width, h = canvas.height, text = (words, size, y, color) => {
+    c.font = `600 ${size * h}px system-ui, sans-serif`;
+    c.fillStyle = color; c.fillText(words, 0.07 * h, y * h, w - 0.14 * h);
+  };
+  c.fillStyle = '#05080D'; c.fillRect(0, 0, w, h); c.textBaseline = 'alphabetic';
+  text('You weigh', 0.09, 0.16, '#9AA7B6');
+  text(`${g < 0.05 || g > 2 ? Math.round(g) : g.toFixed(1)} ×`, 0.38, 0.54, g > 1.5 ? '#FFB14A' : '#DCE8F5');
+  text('as much as on Earth', 0.09, 0.69, '#9AA7B6');
+  text(status, 0.1, 0.9, good ? '#7FD39B' : '#FF6B5B');
+  if (time) { c.textAlign = 'right'; c.font = `600 ${0.1 * h}px system-ui, sans-serif`; c.fillStyle = '#DCE8F5'; c.fillText(time, w - 0.07 * h, 0.16 * h); c.textAlign = 'left'; }
+}

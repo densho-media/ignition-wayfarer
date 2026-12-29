@@ -145,6 +145,7 @@ def capture(site, chrome_bin, only=()):
             page.send('Page.navigate', {'url': url + path})
             if not page.wait(ready, 240):
                 raise SystemExit(f'{name}: {path} did not become ready')
+            page.js('window.__question?.setLab(true)')      # the captures set up the full lab of a simulation page, not its steps
             page.js(HIDE_INTERFACE + (setup or ''))
             if then:
                 if not page.wait(then, 240):

@@ -650,8 +650,8 @@ async function start() {
   $('play').addEventListener('click', () => { stopAt = VEND(); if (!playing && u >= stopAt) { u = 0; lastTripU = 0; } playing = !playing; syncPlay(); dirty = true; });
   $('restart').addEventListener('click', replay);
   $('scrub').addEventListener('input', ev => { u = (+ev.target.value / 1000) * VEND(); lastTripU = u; playing = false; syncPlay(); dirty = true; });
-  for (const b of document.querySelectorAll('[data-split]')) b.addEventListener('click', () => {
-    split = b.dataset.split; for (const x of document.querySelectorAll('[data-split]')) x.setAttribute('aria-pressed', String(x === b));
+  for (const b of document.querySelectorAll('button[data-split]')) b.addEventListener('click', () => {
+    split = b.dataset.split; for (const x of document.querySelectorAll('button[data-split]')) x.setAttribute('aria-pressed', String(x === b));
     if (mode === 'grain') stage.dataset.split = split; dirty = true; });
   for (const li of document.querySelectorAll('#phases li')) li.addEventListener('click', () => {
     if (mode === 'grain') setMode('trip');
