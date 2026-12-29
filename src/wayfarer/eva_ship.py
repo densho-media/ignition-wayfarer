@@ -86,6 +86,24 @@ def eye_turrets(s):
     return [capsule(f"EYE_Turret_{t['index']}_{k}", SHIELD, *t[k]) for t in reconciled.turrets(s) for k in ('pylon', 'arm', 'head')]
 
 
+def gun_arms(s):
+    """The four dust guns parked behind the shield, and the three racks with the spare plates."""
+    import front_arms
+    import plate_magazine
+    if not front_arms.active(s):
+        return []
+    out = []
+    for arm in front_arms.guns(s):
+        row = dict(arm, swing=0.0, roll=0.0, tilt=0.0); at = lambda *p: front_arms.to_ship(arm, p); half = front_arms.head_half_m(s, front_arms.GUN); radius = front_arms.head_radius_m(s, front_arms.GUN)
+        core = max(0.0, half-radius); ends = [front_arms.to_ship(arm, front_arms.to_bay(s, row, (x, 0.0, 0.0))) for x in (-core, core)]; label = f"Gun_{arm['index']}"
+        out += [capsule(f'{label}_pylon', SHIELD, at(forward_shield.stations(s)['truss_aft'], arm['hinge_r'], 0.0), at(arm['hinge_x'], arm['hinge_r'], 0.0), reconciled.config(s)['turrets']['pylon_radius_m']),
+                capsule(f'{label}_arm', SHIELD, at(arm['hinge_x'], arm['hinge_r'], 0.0), at(arm['hinge_x'], arm['hinge_r']-arm['joint_m'], 0.0), reconciled.config(s)['turrets']['arm_radius_m']),
+                capsule(f'{label}_head', SHIELD, *ends, radius)]
+    for rack in plate_magazine.racks(s):
+        half = rack['depth_m']/2; out.append(capsule(f"Plate_Rack_{rack['index']}", SHIELD, (rack['x']-half, rack['y'], rack['z']), (rack['x']-half, rack['y'], rack['z']), rack['reach_m']))
+    return out
+
+
 def engines(s):
     """One cylinder per engine body along its canted axis, its Engine Armour at the exit, and the Stern Shield plane."""
     if not reconciled.dust_protection(s):
@@ -143,7 +161,7 @@ def low_tabs(s):
 
 
 def solids(s):
-    return tanks(s)+thrust_deck(s)+blades(s)+bulkhead(s)+rings(s)+rim_cover(s)+eye_turrets(s)+engines(s)+engine_frame(s)+structure(s)+low_tabs(s)
+    return tanks(s)+thrust_deck(s)+blades(s)+bulkhead(s)+rings(s)+rim_cover(s)+eye_turrets(s)+gun_arms(s)+engines(s)+engine_frame(s)+structure(s)+low_tabs(s)
 
 
 def distance_m(solid, p):

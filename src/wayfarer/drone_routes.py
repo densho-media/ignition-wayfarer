@@ -17,6 +17,7 @@ import crew_transfer as ct
 import drone_fleet as df
 import eye_placement
 import forward_shield
+import front_arms
 import habitat_interior
 import layout
 import storeroom as sr
@@ -194,10 +195,10 @@ def eva_brow(s):
         v = eye_placement.variant(s, R); ws = [on_face(y, z) for y, z in forward_shield.well_centres(v)]
         d, q, p = _far(ws, rails)
         wells.append(_target(f'EYE wells r{R:g} ({"built" if R == 4 else "study"})', ROUTED, None, d, note=f'reach to the farthest of {len(ws)} wells', pair=(p, q)))
-    cps = [on_face(cp['r0']*math.cos(cp['azimuth']), cp['r0']*math.sin(cp['azimuth'])) for cp in forward_shield.crown_ports(s)]
+    cps = [on_face(cp['r0']*math.cos(cp['azimuth']), cp['r0']*math.sin(cp['azimuth'])) for cp in _defence_places(s)]
     crown = [_near(p, rails)[0] for p in cps]; cfar = _far(cps, rails)
     # Backplane share within reach of a rail, in plan (y, z): each rail is the radial segment at its spoke azimuth.
-    r0, r1 = st['rail_r'][0], max(cp['r1'] for cp in forward_shield.crown_ports(s)); ra, rb = st['rail_r']
+    r0, r1 = st['rail_r'][0], max(cp['r1'] for cp in _defence_places(s)); ra, rb = st['rail_r']
     def plan(rho, a):
         best = math.inf
         for deg in df._list(st['deg']):
@@ -212,8 +213,14 @@ def eva_brow(s):
     cover = {f'{reach:g}': round(sum(rho for rho, v in d2 if v <= reach)/tot, 3) for reach in (1.0, 2.0, 5.0, 10.0)}
     jobs = {'Brow rear-side panel service, damage survey': [_target(f'rear backplane r {r0:g}-{r1:g} m', ROUTED, None, None,
                                                                     note=f'share of the backplane within reach of a rail: {cover} (reach m: share)')],
-            'EYE / Crown inspection': wells+[_target('Crown bays (12)', ROUTED, None, max(crown), note=f'nearest {min(crown):.2f} m, farthest {max(crown):.2f} m', pair=(cfar[2], cfar[1]))]}
+            'EYE / Crown inspection': wells+[_target('dust gun hinges' if front_arms.active(s) else 'Crown bays (12)', ROUTED, None, max(crown), note=f'nearest {min(crown):.2f} m, farthest {max(crown):.2f} m', pair=(cfar[2], cfar[1]))]}
     return dict(cls='DR-EVA-01', stations=['DS-10'], edges=edges, jobs=jobs, backplane_cover=cover)
+
+
+def _defence_places(s):
+    if front_arms.active(s):
+        return [dict(r0=a['hinge_r'], r1=a['hinge_r'], azimuth=a['azimuth']) for a in front_arms.guns(s)]
+    return forward_shield.crown_ports(s)
 
 
 def eva_radiator(s):
@@ -311,14 +318,14 @@ def arms(s):
     v = eye_placement.variant(s, 4); cd = df.table(s)['cassette_depth_m']
     wells = [(forward_shield.truss_aft_at(s, math.hypot(y, z))-cd, y, z) for y, z in forward_shield.well_centres(v)]
     rails = [q for q in recs['DS-10']['rails']]
-    crowns = [ct.radial(forward_shield.truss_aft_at(s, cp['r0'])-cd, cp['r0'], cp['azimuth']) for cp in forward_shield.crown_ports(s)]
+    crowns = [ct.radial(forward_shield.truss_aft_at(s, cp['r0'])-cd, cp['r0'], cp['azimuth']) for cp in _defence_places(s)]
     d = thermal_geometry.blade_of(s); stn = thermal_geometry.stations(s, d)
     roots = [ct.radial(x, d['root_radius_m'], math.radians(s['prototype']['radiator_phase_deg']+j*120)) for j in range(s['radiators']['count']) for x in stn['roots']]
     return dict(cls='DR-FIX-01/02', stations=['DS-15', 'DS-16'], edges=[_edge('DS-15 / DS-16', 'arm envelope', HOLD, 'reach and load OPEN (51 G10/11, 15!A186)')], jobs={
         'DR-FIX-01: Brow / Crown / shield modules, stranded-crawler recovery': [
             _target('EYE wells r4', HOLD, None, max(math.dist(f, w) for w in wells), pair=(farp(f, wells), f)),
             _target('Brow rails (stranded crawler, farthest point)', HOLD, None, far(f, rails), pair=(farpt(f, rails), f)),
-            _target('Crown bays', HOLD, None, max(math.dist(f, q) for q in crowns), note='cannot reach all of the 90 m shield (51 M10)', pair=(farp(f, crowns), f))],
+            _target('dust gun hinges' if front_arms.active(s) else 'Crown bays', HOLD, None, max(math.dist(f, q) for q in crowns), note='cannot reach all of the 90 m shield (51 M10)', pair=(farp(f, crowns), f))],
         'DR-FIX-02: radiator roots, aft utilities, recoveries': [
             _target('radiator root stations (3 blades)', HOLD, None, max(math.dist(b, p) for p in roots), pair=(farp(b, roots), b)),
             _target('DS-14 aft cradles', HOLD, None, far(b, recs['DS-14']['docks']), pair=(farpt(b, recs['DS-14']['docks']), b))]})

@@ -35,6 +35,7 @@ uniform float fs_crown_rm;
 uniform float fs_crown_hr;
 uniform float fs_crown_hw;
 uniform float fs_rim_r;         // rim closeout radius
+uniform float fs_turned;        // 1: the lattice stands on a corner, like the drawn front plates
 
 const float FS_SQRT3 = 1.7320508;
 const float FS_PI = 3.14159265;
@@ -99,6 +100,7 @@ void fs_plates(vec2 p, float fw, out float value, out float height) {
 		height = -2.0 * fs_relief * fs_vgroove(-e, fs_gap, fw);
 		return;
 	}
+	p = fs_turned > 0.5 ? p.yx : p;
 	float a = fs_side;
 	float h0 = a * FS_SQRT3 * 0.5;
 	// the flat-top hexagon holding p (axial coordinates, cube rounding)

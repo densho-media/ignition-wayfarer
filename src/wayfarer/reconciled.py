@@ -53,15 +53,15 @@ def turrets(s):
     import forward_shield as fsh
     t = config(s)['turrets']; labels = s['eye']['facet_map']['labels']
     hinge_x = fsh.stations(s)['truss_aft']-t['hinge_aft_of_rim_m']
-    pylon_aft_x = fsh.stations(s)['truss_aft']
+    pylon_aft_x = fsh.stations(s)['truss_aft']; ahead = config(s)['front_arms']['eye_head_ahead_m']; joint = t['arm_len_m']-t['head_radius_m']-config(s)['front_arms']['wrist_m']
     out = []
     for j, (sign_y, sign_z) in enumerate(s['eye']['facet_map']['quadrants']):
         az = next(a for a in t['azimuths_deg'] if math.copysign(1, math.cos(math.radians(a))) == sign_y and math.copysign(1, math.sin(math.radians(a))) == sign_z)
-        u = _radial(az); hinge = _at(hinge_x, u, t['hinge_r_m']); head_centre = _at(hinge_x, u, t['hinge_r_m']-t['arm_len_m'])
+        u = _radial(az); hinge = _at(hinge_x, u, t['hinge_r_m']); head_centre = _at(hinge_x-ahead, u, t['hinge_r_m']-t['arm_len_m'])
         head_axis = (-1.0, 0.0, 0.0)
         out.append(dict(index=j+1, label=labels[j], azimuth_deg=az, hinge=hinge,
                         pylon=(hinge, _at(pylon_aft_x+0.05, u, t['hinge_r_m']), t['pylon_radius_m']),
-                        arm=(hinge, head_centre, t['arm_radius_m']),
+                        arm=(hinge, _at(hinge_x, u, t['hinge_r_m']-joint), t['arm_radius_m']),
                         head=(_along(head_centre, head_axis, -t['head_len_m']/2), _along(head_centre, head_axis, t['head_len_m']/2), t['head_radius_m']),
                         window=(_along(head_centre, head_axis, t['head_len_m']/2), _along(head_centre, head_axis, t['head_len_m']/2+0.03), t['aperture_m']/2),
                         lid=(_along(head_centre, head_axis, t['head_len_m']/2+0.03), _along(head_centre, head_axis, t['head_len_m']/2+0.03+t['lid_thickness_m']),
@@ -231,13 +231,12 @@ def rim_cover_frame(s):
 
 
 def turret_guards(s):
-    """Sleeves (name, p0, p1, radius) round each parked turret's arm, hinge and pylon; the head's own closed lid faces the dust."""
-    g = config(s)['turret_guard']; t = config(s)['turrets']; out = []
-    for q in turrets(s):
-        (hinge, centre, r_arm), (foot, top, r_pylon) = q['arm'], q['pylon']; u = _radial(q['azimuth_deg'])
-        inner = t['hinge_r_m']-t['arm_len_m']+t['head_radius_m']+g['sleeve_gap_m']; r = max(r_arm, r_pylon)+g['sleeve_gap_m']
-        out.append(dict(name=f"RC_Turret_Guard_{q['index']:02d}_Arm", p0=_at(hinge[0], u, inner), p1=_at(hinge[0], u, t['hinge_r_m']+r), r=r))
-        out.append(dict(name=f"RC_Turret_Guard_{q['index']:02d}_Pylon", p0=(foot[0]-r, *foot[1:]), p1=(rim_cover_x(s)-config(s)['rim_cover']['panel_thickness_m'], *top[1:]), r=r))
+    """Sleeves (name, p0, p1, radius) round the pylons of the eight arms; each arm carries its own sleeve (front_arms.guard_sleeve)."""
+    import front_arms
+    import forward_shield as fsh
+    r = config(s)['turrets']['pylon_radius_m']+config(s)['turret_guard']['sleeve_gap_m']; top = rim_cover_x(s)-config(s)['rim_cover']['panel_thickness_m']; out = []
+    for a in front_arms.arms(s) if fsh.steep_cone(s) else ():
+        u = _radial(a['azimuth_deg']); out.append(dict(name=f"RC_{'Gun' if a['kind'] == front_arms.GUN else 'Turret'}_Guard_{a['index']:02d}_Pylon", p0=_at(a['hinge_x']+config(s)['telescope']['hinge_radius_m'], u, a['hinge_r']), p1=_at(top, u, a['hinge_r']), r=r))
     return out
 
 

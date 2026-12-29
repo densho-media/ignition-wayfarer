@@ -139,7 +139,8 @@ def study_deviations(s):
     if forward_shield.steep_cone(s):
         study = 'lab/studies/front-protection'
         out['shield_crown_depth_m'] = f'forward_shield.steep_cone: a 30 degree cone 12 m deep so that the front layers lie parallel to it far ahead ({study})'
-        out['disruptor_ahead_of_crown'] = f'forward_shield.gun_doors: the guns stay behind the front layers and fire through doors opened for the shot ({study})'
+        arms = 'reconciled.front_arms: the guns ride on arms behind the rim and fire past the edge of the shield, so that the front stays closed (lab/studies/guns-on-arms)'
+        out.update({check: arms for check in ('disruptor_ahead_of_crown', 'crown_engaged_hardware_radius_m', 'crown_engaged_motion')})
     return out
 
 

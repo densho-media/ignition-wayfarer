@@ -1,11 +1,15 @@
-"""Draws the front protection of the steep Bow Shield (issues 90 and 91): neck, lances, carried layers and dust guns, from front_lances.py and
-dust_guns.py. Equal parts share one mesh."""
+"""Draws the front protection of the steep Bow Shield (issues 90, 91, 95 and 96): neck, lances, carried layers with their closed plates, the arms with the
+dust guns and the plate magazine. Equal parts share one mesh."""
 import math
 import bpy
+from mathutils import Matrix, Vector
 from common import cylinder_mesh, cut, empty, line, loft, material, mesh, ring, tag
 import dust_guns
 import forward_shield as fsh
+import front_arms
+import front_facing
 import front_lances
+import plate_magazine
 
 LANCE_NOTE = '[ENGINEERING_FLEXIBLE] Telescoping Dust Lance: carries the front layers and turns only charged matter; neutral dust is not diverted. Sizes PROTOTYPE (lab/studies/front-protection).'
 
@@ -73,42 +77,89 @@ def layer_frames(c, s, mark, carriers, structure):
             mark(place(c, f"{name}_Beam_{sp['index']:02}", beam, 'front_layer_frame', carrier, at, sp['azimuth']), 'OPEN', 'eye_disruptor_layer', 'front_layer_frame', note)
 
 
-def gun_meshes(s, skin, layer_mat, housing, carriage_mat, emitter_mat, structure):
-    mirror = material('CrownMirror', (.74, .78, .82)); lines = material('CrownCoolingLine', (.72, .45, .20))
-    doors = {(d['layer'], side): shared_mesh(f"Gun_Door_{d['layer']}_{'A' if side < 0 else 'B'}_Mesh", *dust_guns.leaf_mesh(s, d, side), layer_mat if d['layer'] else skin, 20.0)
-             for d in dust_guns.doors(s) for side in (-1, 1)}
-    return dict(doors=doors, shell=shared_mesh('Gun_Head_Mesh', *dust_guns.head_shell_mesh(s), housing), mirror=shared_mesh('Gun_Mirror_Mesh', *dust_guns.mirror_mesh(s), mirror, 1.0),
-                feed=shared_mesh('Gun_Feed_Mesh', *dust_guns.feed_mesh(s), emitter_mat), carriage=shared_mesh('Gun_Carriage_Mesh', *dust_guns.carriage_mesh(s), carriage_mat),
-                arms=[(q, shared_mesh(f"Gun_Arm_{q['index']}_Mesh", *dust_guns.arm_stage_mesh(s, q), structure)) for q in dust_guns.arm_stages(s)],
-                lines=shared_mesh('Gun_Lines_Mesh', *dust_guns.service_line_meshes(s), lines))
+def joint_meshes(s, kind, structure):
+    """Moving parts the arms of one kind share: roll joint, tilt joint and the dust sleeve round the arm."""
+    label = 'Gun' if kind == front_arms.GUN else 'Eye'; arm = next(a for a in front_arms.arms(s) if a['kind'] == kind); armour = material('EngineArmour', (.22, .21, .20)); p0, p1, r = front_arms.guard_sleeve(s, arm)
+    a, b, tube_r = front_arms.arm_tube(s, arm); q = s['reconciled']['telescope']; w = q['hinge_half_width_m']
+    return dict(tube=shared_mesh(f'{label}_Arm_Mesh', *cylinder_mesh(a, b, tube_r, 24), structure), hinge=shared_mesh(f'{label}_Hinge_Mesh', *cylinder_mesh((0.0, 0.0, -w), (0.0, 0.0, w), q['hinge_radius_m'], 28), structure),
+                roll=shared_mesh(f'{label}_Roll_Mesh', *front_arms.roll_mesh(s), structure), knuckle=shared_mesh(f'{label}_Knuckle_Mesh', *front_arms.knuckle_mesh(s, kind), structure),
+                sleeve=shared_mesh(f'{label}_Sleeve_Mesh', *cylinder_mesh(p0, p1, r, 16), armour))
 
 
-def gun(c, s, mark, bay, index, parts, carriers):
-    """One dust gun with its doors in its bay frame; frames and head keep the Crown names the rig drives."""
-    cr = fsh.crown(s); door_note = '[ENGINEERING_FLEXIBLE] Flush gun door leaf: drops aft, then parts sideways; closed it carries the same armour as its surroundings.'
-    for d in dust_guns.doors(s):
-        layer = next((q for q in fsh.disruptor_layers(s) if q['index'] == d['layer']), None); parent = bay
-        if layer:
-            carrier = carriers[front_lances.layer_stage(s, layer)['index']]
-            parent = empty(c, f"Front_Layer_{d['layer']}_Bay_{index:02}", kind='front_carrier'); parent.parent = carrier; parent.rotation_euler.x = cr['bays'][index-1]['azimuth']
-            parent.empty_display_size = .3; mark(parent, 'OPEN', 'eye_disruptor_layer', 'front_carrier', '[ENGINEERING_FLEXIBLE] Bay frame of a beam port in a front layer.')
-        kind = 'crown_port_cover' if layer else 'crown_shutter'
-        for side in (-1, 1):
-            mark(place(c, dust_guns.leaf_name(index, d, side), parts['doors'][d['layer'], side], kind, parent, (dust_guns.leaf_datum_x(s, d), 0.0, 0.0)), 'WORKING', 'eye_crown' if layer else 'crown_architecture', kind, door_note)
-    r = cr['stowed_r']
-    for q, data in parts['arms']:
-        mark(place(c, f"Crown_Arm_{index:02}_{q['index']}", data, 'crown_arm', bay, (q['x0'], r, 0.0)), 'OPEN', 'crown_architecture', 'crown_arm', '[ENGINEERING_FLEXIBLE] Telescoping arm that brings the light head out ahead of the shield; drive OPEN.')
-    mark(place(c, f'Crown_Lines_{index:02}', parts['lines'], 'crown_arm', bay, (0.0, r, 0.0)), 'OPEN', 'crown_architecture', 'crown_arm', '[ENGINEERING_FLEXIBLE] Cooling and power lines of one dust gun, drawn stowed.')
-    frame = empty(c, f'Crown_Carriage_{index:02}', ident=f'WF.FORWARD.CROWN.CARRIAGE.{index:02}', kind='crown_carriage_frame')
-    frame.parent = bay; frame.location = (cr['carriage_x'], r, 0.0); frame.empty_display_type = 'PLAIN_AXES'; frame.empty_display_size = .5
-    mark(frame, 'WORKING', 'crown_architecture', 'crown_carriage_frame', '[ENGINEERING_FLEXIBLE] Stowed behind the skin doors; the engaged pose translates it forward along +X (driver), never radially.')
-    mark(place(c, f'Crown_Carriage_Body_{index:02}', parts['carriage'], 'crown_carriage', frame), 'WORKING', 'crown_architecture', 'crown_carriage', '[ENGINEERING_FLEXIBLE] Bearing drum and pointing actuators behind the light head.')
-    head = empty(c, f'Crown_Head_{index:02}', ident=f'WF.FORWARD.CROWN.HEAD.{index:02}', kind='crown_head_frame')
-    head.parent = frame; head.location = (cr['carriage']['axial']/2, 0.0, 0.0); head.empty_display_type = 'ARROWS'; head.empty_display_size = .6
-    mark(head, 'WORKING', 'crown_architecture', 'crown_head_frame', f"[ENGINEERING_FLEXIBLE] Precision pointing pivot (FD-E04); {fsh.prototype(s)['crown_head_max_deg']:g} deg covers every arrival direction at cruise, accuracy OPEN (OD-021).")
-    note = '[ENGINEERING_FLEXIBLE] 3 m ultraviolet light head of one dust gun; pulse source and damage limits are fiction beyond today (OD-021).'
-    mark(place(c, f'Crown_Emitter_{index:02}', parts['shell'], 'crown_emitter', head), 'WORKING', 'crown_architecture', 'crown_emitter', note)
-    mark(place(c, f'Crown_Mirror_{index:02}', parts['mirror'], 'crown_emitter', head), 'WORKING', 'crown_architecture', 'crown_emitter', note)
-    mark(place(c, f'Crown_Launcher_{index:02}', parts['feed'], 'crown_launcher', head), 'WORKING', 'crown_architecture', 'crown_launcher', '[ENGINEERING_FLEXIBLE] Interceptor tube through the middle of the light head; mass and dispersion OPEN.')
-    iface = empty(c, f'IF_CROWN_SECTOR_{index:02}', (cr['carriage_x'], r, 0.0), kind='interface'); iface.parent = bay
-    iface['engineering_status'] = 'OPEN: gun mechanics, doors and effector interfaces not designed (OD-021); position PROTOTYPE'
+def arm(c, s, note_part, row, joints, kinds):
+    """The frames of one arm with its pylon, tube and joints. Returns (frames, put): put places a part of the head by its head coordinates."""
+    index = row['index']; name = row['name']; t = s['reconciled']['turrets']; names = front_arms.frame_names(row); frames = []; foot = fsh.stations(s)['truss_aft']+0.05
+    places = ((0.0, 0.0, 0.0), (row['hinge_x'], row['hinge_r'], 0.0), (0.0, -row['joint_m'], 0.0), (0.0, 0.0, 0.0))
+    for label, at in zip(names, places):
+        frame = empty(c, label, at, kind=kinds['frame']); frame.empty_display_type = 'PLAIN_AXES'; frame.empty_display_size = 0.5
+        if frames:
+            frame.parent = frames[-1]
+        frames.append(note_part(frame, kinds['frame'], 'Frame of an arm joint; the arm control turns it.'))
+    bay, swing, roll, head = frames; bay.rotation_euler.x = row['azimuth']; bay['azimuth_deg'] = row['azimuth_deg']; bay['reserve'] = row['reserve']
+    pylon = shared_mesh(f'{name}_Pylon_{index:02}_Mesh', *cylinder_mesh((row['hinge_x'], row['hinge_r'], 0.0), (foot, row['hinge_r'], 0.0), t['pylon_radius_m'], 20), joints['tube'].materials[0])
+    note_part(place(c, f'{name}_Pylon_{index:02}', pylon, kinds['arm'], bay), kinds['arm'], 'Pylon from the back of the Bow Shield frame to the hinge.')
+    for part, parent, text in (('hinge', swing, 'Hinge drum with its two motors and the spring that folds the arm without power.'), ('tube', swing, 'Arm: swings the head out past the rim.'), ('sleeve', swing, 'Dust sleeve round the arm; it turns with the arm.'),
+                               ('roll', roll, 'Joint that turns the head about the arm.'), ('knuckle', head, 'Joint that tilts the head.')):
+        label = {'tube': 'Arm'}.get(part, part.title()); note_part(place(c, f'{name}_{label}_{index:02}', joints[part], kinds['arm'], parent), kinds['arm'], text)
+    seat = Matrix.Translation(front_arms.head_seat(s, row['kind']))
+
+    def put(label, data, kind, text):
+        obj = place(c, label, data, kind, head, seat.translation); obj.rotation_euler.y = math.pi
+        return note_part(obj, kind, text)
+
+    def lid(data, hinge, kind, text):
+        shares = front_arms.lid_leaves(s, row['kind'])
+        for k in range(shares):
+            a = 2*math.pi*k/shares; at = seat @ Matrix.Rotation(math.pi, 4, 'Y') @ Matrix.Rotation(a, 4, 'X') @ Vector((*hinge, 0.0))
+            leaf = place(c, front_arms.leaf_name(row, k+1), data, kind, head, at); leaf.rotation_mode = 'ZYX'; leaf.rotation_euler = (-a, math.pi, 0.0)
+            note_part(leaf, kind, text)
+    return frames, put, lid
+
+
+def guns(c, s, mark, housing, emitter_mat, structure):
+    """The four dust guns on their arms (issue 95)."""
+    lid_mat = material('EyeLid', (.30, .32, .33)); arms = front_arms.guns(s); joints = joint_meshes(s, front_arms.GUN, structure)
+    shell = shared_mesh('Gun_Head_Mesh', *dust_guns.shell_mesh(s), housing); mirror = shared_mesh('Gun_Mirror_Mesh', *dust_guns.mirror_mesh(s), material('CrownMirror', (.74, .78, .82)), 1.0)
+    launcher = shared_mesh('Gun_Launcher_Mesh', *dust_guns.launcher_mesh(s), emitter_mat); bearing = shared_mesh('Gun_Bearing_Mesh', *dust_guns.bearing_mesh(s), structure)
+    lines = shared_mesh('Gun_Lines_Mesh', *dust_guns.supply_lines_mesh(s, arms[0]['joint_m']-0.5), material('CrownCoolingLine', (.72, .45, .20))); leaf = shared_mesh('Gun_Lid_Leaf_Mesh', *dust_guns.lid_leaf_mesh(s), lid_mat, 25.0)
+    note_part = lambda obj, kind, text: mark(obj, 'WORKING', 'crown_architecture', kind, f'[ENGINEERING_FLEXIBLE] {text} One of four dust guns; its effect is fiction beyond today, no protection credit (OD-021).')
+    for row in arms:
+        (_, swing, _, _), put, lid = arm(c, s, note_part, row, joints, dict(frame='crown_carriage_frame', arm='crown_arm')); j = row['index']
+        put(f'Gun_Head_{j:02}', shell, 'crown_emitter', 'Housing of the 4.2 m gun head.')
+        put(f'Gun_Mirror_{j:02}', mirror, 'crown_emitter', 'Mirror for the light and, with shorter waves, the hammer.')
+        put(f'Gun_Launcher_{j:02}', launcher, 'crown_launcher', 'Launcher tube of the curtain: throws four small weights that pull a thin film out ahead of the ship.')
+        put(f'Gun_Bearing_{j:02}', bearing, 'crown_carriage', 'Bearing between the tilt joint and the head.')
+        note_part(place(c, f'Gun_Lines_{j:02}', lines, 'crown_arm', swing), 'crown_arm', 'Power and cooling lines from the energy store in the closed bay.')
+        lid(leaf, dust_guns.lid_leaf_hinge(s), 'crown_shutter', 'Lid leaf: closed unless the gun is out and works.')
+
+
+def front_plates(c, s, mark, carriers, plate_mat):
+    """Closed hexagon plates on both front layers (issue 96): one middle plate and one sixth of the face, placed six times."""
+    layers = fsh.disruptor_layers(s); middle = shared_mesh('Front_Plate_Middle_Mesh', *front_facing.sector_mesh(s, 0), plate_mat, 5.0); sixth = shared_mesh('Front_Plates_Sixth_Mesh', *front_facing.sector_mesh(s, 1), plate_mat, 5.0)
+    guard = shared_mesh('Rim_Guard_Sixth_Mesh', *front_facing.rim_guard_mesh(s), material('BumperRimGuard', (.34, .33, .30)))
+    skins = [shared_mesh(f'Sensor_Skin_{k}_Mesh', *front_facing.sensor_skin_mesh(s, k), material('SensorSkin', (.16, .42, .46))) for k in (0, 1)]
+    count = {k: sum(p['sector'] == k for p in front_facing.plates(s)) for k in (0, 1)}; far = layers[-1]
+    plate_note = '[ENGINEERING_FLEXIBLE] Replaceable hexagon plates that close the whole face; each is held by locks at its back and comes out alone. Stack OPEN (Eye 40!E33, OD-014).'
+    for layer in layers:
+        i = layer['index']; carrier = carriers[front_lances.layer_stage(s, layer)['index']]; at = (layer['front_hub'], 0.0, 0.0); collar = shared_mesh(f'Lance_Collar_{i}_Mesh', *front_facing.collar_mesh(s, layer), material('BrowPanelFixture', (.78, .60, .24)))
+        for k in range(7):
+            turn = (k-1)*math.pi/3 if k else 0.0; obj = place(c, f'Front_Plates_{i}_{k}', sixth if k else middle, 'bumper_plate', carrier, at, turn); mark(obj, 'WORKING', 'eye_disruptor_layer', 'bumper_plate', plate_note)
+            obj['plate_count'] = count[1 if k else 0]; obj['component_id'] = f'WF.FORWARD.PLATES.{i}.{k}'
+            if layer is far:
+                mark(place(c, f'Sensor_Skin_{k}', skins[1 if k else 0], 'sensor_skin', carrier, at, turn), 'OPEN', 'eye_disruptor_layer', 'sensor_skin',
+                     '[ENGINEERING_FLEXIBLE] Sensor film on the far front layer: a grain cuts its fine conductors, which tells the place and size of the hit. Records only; no protection credit.')
+            if k:
+                obj = place(c, f'Rim_Guard_{i}_{k}', guard, 'rim_guard', carrier, at, turn); obj['component_id'] = f'WF.FORWARD.RIM_GUARD.{i}.{k}'
+                mark(obj, 'OPEN', 'eye_disruptor_layer', 'rim_guard', '[ENGINEERING_FLEXIBLE] Edge guard over the trimmed rim plates; ends inside r 45. Material and fixing OPEN.')
+        for q in front_lances.axes(s):
+            mark(place(c, f"Lance_Collar_{i}_{q['index']}", collar, 'front_layer_frame', carrier, (layer['front_hub'], q['y'], q['z'])), 'OPEN', 'eye_disruptor_layer', 'front_layer_frame', '[ENGINEERING_FLEXIBLE] Collar round a lance where it passes through a plate.')
+
+
+def plate_magazine_racks(c, s, mark, plate_mat, structure):
+    """Three racks of spare front plates on the back of the Rim Back Cover (issue 96)."""
+    stack = shared_mesh('Plate_Stack_Mesh', *plate_magazine.stack_mesh(s), plate_mat, 5.0); frame = shared_mesh('Plate_Rack_Mesh', *plate_magazine.frame_mesh(s), structure); lid = shared_mesh('Plate_Rack_Lid_Mesh', *plate_magazine.lid_mesh(s), material('ProtectionPanel', (.36, .34, .31)))
+    for r in plate_magazine.racks(s):
+        for part, data, text in (('Plates', stack, 'Spare front plates, all of the one whole shape; they are trimmed on board for the bend and the rim.'), ('Frame', frame, 'Open frame of the plate magazine; a drone takes the plates out from behind.'),
+                                 ('Lid', lid, 'Guard behind the spare plates against dust while braking.')):
+            obj = mark(place(c, f"Plate_Rack_{r['index']}_{part}", data, 'plate_magazine', None, (r['x'], r['y'], r['z']), r['azimuth']), 'WORKING', 'regenerative_shield', 'plate_magazine', f'[ENGINEERING_FLEXIBLE] {text}')
+            obj['component_id'] = f"WF.FORWARD.PLATE_MAGAZINE.{r['index']}.{part.upper()}"; obj['plate_count'] = s['forward_shield']['plate_magazine']['plates_per_rack'] if part == 'Plates' else 0

@@ -134,9 +134,9 @@ label = { text = "S12 CREW TRUNK / DOCKS / SERVICE TUNNEL", select = ["kind:crew
 id = "S13"
 name = "Front layers"
 color = [0.945, 0.845, 0.560]
-select = ["kind:disruptor_layer", "kind:front_layer_frame", "kind:sensor_skin", "kind:bumper_*", "kind:rim_guard", "kind:crown_port_cover"]
+select = ["kind:disruptor_layer", "kind:front_layer_frame", "kind:sensor_skin", "kind:bumper_*", "kind:rim_guard", "kind:plate_magazine"]
 fallback = []
-sources = "forward_shield.front_layers, lab/studies/front-protection; front_lances.py, front_facing.py"
+sources = "forward_shield.front_layers, forward_shield.front_plates, lab/studies/front-protection; front_lances.py, front_facing.py, plate_magazine.py"
 maturity = "CANDIDATE two layers 12 and 43 m ahead of the shield, stowed on it above 0.56 g; stack and material OPEN (OD-014)"
 label = { text = "S13 FRONT LAYERS", select = ["name:Front_Layer_2_Rings*"], offset = [0.0, 0.0, 52.0], size = 2.4 }
 
@@ -156,9 +156,9 @@ name = "Dustbreak guns"
 color = [0.790, 0.640, 0.420]
 select = ["kind:crown_*"]
 fallback = []
-sources = "forward_defense.crown, forward_shield.gun_doors; dust_guns.py"
-maturity = "CANDIDATE twelve guns behind flush doors; beam power, range and heat are fiction inside stated limits"
-label = { text = "S15 DUSTBREAK GUNS", select = ["name:Crown_Emitter_01*"], offset = [0.0, 0.0, 30.0], size = 2.4 }
+sources = "forward_defense.crown, forward_shield.gun_arms, reconciled.front_arms; dust_guns.py, front_arms.py"
+maturity = "CANDIDATE four guns on arms behind the rim; what they do to a grain is fiction inside stated limits"
+label = { text = "S15 DUSTBREAK GUNS", select = ["name:Gun_Head_01*"], offset = [0.0, 0.0, 30.0], size = 2.4 }
 
 [[subsystem]]
 id = "S16"

@@ -188,8 +188,8 @@ def frame_beam_mesh(s):
 
 
 def frame_ring_radii(s):
-    q = layers_table(s); r = table(s)['outer_radius_m']; ports = fsh.crown_ports(s)
-    return [q['frame_ring_offset_m'], r-q['frame_ring_offset_m'], r+q['frame_ring_offset_m'], ports[0]['r0']-0.4, fsh.shield_radius(s)-0.2]
+    q = layers_table(s); r = table(s)['outer_radius_m']; outer = q['frame_outer_ring_m']
+    return [q['frame_ring_offset_m'], r-q['frame_ring_offset_m'], r+q['frame_ring_offset_m'], outer, fsh.shield_radius(s)-0.2]
 
 
 def frame_rings_mesh(s, segments=72):

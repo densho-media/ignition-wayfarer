@@ -1,8 +1,13 @@
 """EC-1 reconciled protection (#79): Stern Shield, Rim Back Cover, Turret Guards, Engine Armour, Strike Net and the stern Lance, all CANDIDATE."""
 import math
+import bpy
 from mathutils import Matrix, Vector
 from common import cylinder_mesh, empty, line, material, mesh
 import eye_telescope
+import forward_shield as fsh
+from forward import add_driver
+import front_arms
+import front_drawing
 from front_drawing import place, shared_mesh
 import front_lances
 import reconciled
@@ -150,7 +155,7 @@ def stern_protection(c, s):
     if reconciled.eye_on_turrets(s):
         for guard in reconciled.turret_guards(s):
             obj = _candidate(tube(c, guard['name'], guard['p0'], guard['p1'], guard['r'], armour, kind='protection_segment'), 'Turret Guard',
-                             'C/C sleeve round the parked turret arm, hinge and pylon; the closed lid shadows the head')
+                             'C/C sleeve round the pylon of an arm; the arm carries its own sleeve and the closed lid shadows the head')
             obj['plate_thickness_m'] = cfg['turret_guard']['plate_thickness_m']
     for item in reconciled.engine_armour(s):
         vs, fs = _merged(_annular_plates(item))
@@ -174,13 +179,6 @@ def stern_protection(c, s):
     _candidate(tube(c, 'Stern_Lance_Tip', tip['p0'], tip['p1'], tip['r'], lance_mat, kind='stern_lance'), 'stern Lance tip', 'Lance tip, stowed')
 
 
-def _head_matrix(t):
-    """Head frame of a parked telescope: local X along its line of sight, local Y outward to the hinge."""
-    a, b, _ = t['head']; sight = (Vector(b)-Vector(a)).normalized(); outward = Vector((0.0, *t['hinge'][1:])).normalized()
-    frame = Matrix((sight, outward, sight.cross(outward))).transposed().to_4x4()
-    return Matrix.Translation((Vector(a)+Vector(b))/2) @ frame
-
-
 def eye_turrets(c, s):
     if not reconciled.eye_on_turrets(s):
         return
@@ -198,27 +196,31 @@ def eye_turrets(c, s):
         ('Cooling', eye_telescope.cooling_mesh(s), lines, 35.0, 'Cooling lines and heat fins of detector and laser'),
         ('Bearing', eye_telescope.bearing_mesh(s), structure, 35.0, 'Pointing bearing between arm and barrel'),
         ('Laser_Frame', frame_mesh, housing, 35.0, 'Hood of the laser window'), ('Laser_Window', glass_mesh, optical, 35.0, 'Laser window: ranging and heating'))]
-    hinge_x, hinge_r = eye_telescope.leaf_hinge(s); shares = eye_telescope.lid_leaf_count(s)
-    for t in reconciled.turrets(s):
-        j = t['index']; at = _head_matrix(t)
-        def put(name, data, role, kind='geometry', local=Matrix.Identity(4)):
-            obj = place(c, name, data, kind); obj.matrix_world = at @ local
-            return _candidate(obj, 'EYE telescope', role)
-        _candidate(tube(c, f'EYE_Pylon_{j:02}', *t['pylon'], structure), 'EYE turret pylon', 'Pylon from the Bow Shield aft truss to the turret hinge')
-        hinge, centre, arm_r = t['arm']; end = tuple(Vector(centre)+Vector((0.0, *hinge[1:])).normalized()*z['radius'])
-        _candidate(tube(c, f'EYE_Arm_{j:02}', hinge, end, arm_r, structure), 'EYE turret arm', 'Deploy arm; the head swings past the rim to look forward')
-        u = Vector((0.0, *t['hinge'][1:])).normalized(); across = Vector((1.0, 0.0, 0.0)).cross(u); joint = Vector(t['hinge'])
-        _candidate(tube(c, f'EYE_Hinge_{j:02}', tuple(joint-across*q['hinge_half_width_m']), tuple(joint+across*q['hinge_half_width_m']), q['hinge_radius_m'], structure, 28), 'EYE turret hinge', 'Hinge drum with its two motors')
-        head = put(f'EYE_Facet_{j:02}', barrel, 'Telescope barrel', 'eye_facet')
+    joints = front_drawing.joint_meshes(s, front_arms.EYE, structure); note_part = lambda obj, kind, text: _candidate(obj, 'EYE telescope', text)
+    windows = {t['index']: t['window'][0] for t in reconciled.turrets(s)}; control = _eye_arm_control(c, s)
+    for row in front_arms.telescopes(s):
+        j = row['index']; _, put, close_lid = front_drawing.arm(c, s, note_part, row, joints, dict(frame='eye_arm_frame', arm='eye_arm'))
+        head = put(f'EYE_Facet_{j:02}', barrel, 'eye_facet', 'Telescope barrel')
         head['canon_status'] = 'LOCKED'; head['source_ref'] = 'eye_architecture'; head['component_id'] = f'WF.EYE.FACET.{j:02}'
         head['owner_facet'] = labels[j-1]; head['facet_map_source'] = 'eye_facet_map'; head['mount'] = 'TURRET (stowed behind the closed Bow Shield)'
-        put(f'EYE_Aperture_{j:02}', ring, 'Rim of the 2.5 m opening')
+        put(f'EYE_Aperture_{j:02}', ring, 'geometry', 'Rim of the 2.5 m opening')
         for name, data, role in details:
-            put(f'EYE_{name}_{j:02}', data, role)
-        for k in range(shares):
-            local = Matrix.Rotation(2*math.pi*k/shares, 4, 'X') @ Matrix.Translation((hinge_x, hinge_r, 0.0))
-            put(f'EYE_Lid_{j:02}_{k+1}', leaf, 'Lid leaf, closed while the telescope is parked', local=local)
-        empty(c, f'IF_EYE_FACET_{j:02}', t['window'][0])['owner_facet'] = labels[j-1]
+            put(f'EYE_{name}_{j:02}', data, 'geometry', role)
+        close_lid(leaf, eye_telescope.leaf_hinge(s), 'geometry', 'Lid leaf, closed while the telescope is parked')
+        empty(c, f'IF_EYE_FACET_{j:02}', windows[j])['owner_facet'] = labels[j-1]
+    objects = {o.name: o for o in c.objects}
+    for name, path, index, expression in front_arms.drivers(s, front_arms.EYE):
+        add_driver(objects[name], path, index, expression, control)
+    bpy.context.view_layer.update()
+
+
+def _eye_arm_control(c, s):
+    control = empty(c, front_arms.EYE_CONTROL, (fsh.stations(s)['truss_aft']-8.0, 0.0, -(fsh.shield_radius(s)+3.0)), ident='WF.EYE.ARM_CONTROL', kind='state_control'); control.empty_display_type = 'CUBE'; control.empty_display_size = .5
+    for key in front_arms.EYE_CONTROLS:
+        control[key] = 0.0
+        control.id_properties_ui(key).update(min=0.0, max=1.0, soft_min=0.0, soft_max=1.0, description=fsh.PROPS[key])
+        control.property_overridable_library_set(f'["{key}"]', True)
+    return _candidate(control, 'EYE telescope', 'Normalized PROTOTYPE control of the four telescope arms, saved folded')
 
 
 def scout_probes(c, s):

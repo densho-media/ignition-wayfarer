@@ -96,9 +96,9 @@ def cooling_mesh(s):
     return fsh.merged(parts)
 
 
-def bearing_mesh(s):
+def bearing_mesh(s, head=None):
     """The pointing bearing where the arm meets the barrel: two rings with their bolts round the arm axis (local +Y)."""
-    z = sizes(s); q = table(s); y0 = z['radius']-0.02; r = z['arm']; about_x = front_lances.turned_profile([(y0, 0.0), (y0, r+0.42), (y0+0.10, r+0.42), (y0+0.10, r+0.34), (y0+0.13, r+0.34), (y0+0.13, r+0.26), (y0+0.24, r+0.26), (y0+0.24, 0.0)], 32)
+    z = head or sizes(s); q = table(s); y0 = z['radius']-0.02; r = z['arm']; about_x = front_lances.turned_profile([(y0, 0.0), (y0, r+0.42), (y0+0.10, r+0.42), (y0+0.10, r+0.34), (y0+0.13, r+0.34), (y0+0.13, r+0.26), (y0+0.24, r+0.26), (y0+0.24, 0.0)], 32)
     bolts = [front_lances.turned_profile([(y0+0.10, 0.0), (y0+0.10, 0.022), (y0+0.125, 0.022), (y0+0.125, 0.0)], 6) for _ in range(q['bearing_bolt_count'])]
     parts = [about_x]
     for k, (vs, fs) in enumerate(bolts):
@@ -111,15 +111,15 @@ def lid_leaf_count(s):
     return table(s)['lid_leaf_count']
 
 
-def leaf_hinge(s):
+def leaf_hinge(s, head=None):
     """Hinge of leaf 0 (x, radius) on the front lip; leaf k is the same turned by k shares about the line of sight."""
-    z = sizes(s)
+    z = head or sizes(s)
     return z['half']+0.03, z['radius']
 
 
-def leaf_mesh(s):
+def leaf_mesh(s, head=None):
     """One closed lid leaf in its hinge frame: origin on the hinge, local +Y outward. Two skins with a gap, like a small shield, on a frame of ribs."""
-    z = sizes(s); q = table(s); n = lid_leaf_count(s); hx, hr = leaf_hinge(s); half = math.pi/n; joint = q['lid_joint_m']/2; t = q['lid_skin_m']; tip = q['lid_boss_radius_m']; parts = []
+    z = head or sizes(s); q = table(s); n = lid_leaf_count(s); hx, hr = leaf_hinge(s, z); half = math.pi/n; joint = q['lid_joint_m']/2; t = q['lid_skin_m']; tip = q['lid_boss_radius_m']; parts = []
     def sector(x0, x1, inset):
         outline = []
         for r in (tip+inset, hr-inset):

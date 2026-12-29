@@ -1492,7 +1492,7 @@ def inspect(root=ROOT, output=None, scope=None):
         kinds={e['id']:(e['kind'],e['problem']) for e in tomllib.loads((architecture.ROOT/architecture.CLASHES).read_text())['clash']}
         clash_report={k:{'kind':kinds[k][0],'problem':kinds[k][1],'contacts':len(v),'pairs':sorted(v)} for k,v in by_id.items()}
         clash_report['open_contacts']=sum(len(v) for k,v in by_id.items() if kinds[k][0]=='OPEN')
-    forward_poses={name:forward_inspect.check_state(s,name,forward_shield.display_pose(s,name)) for name in (('DEFENSE_ENGAGED','SHIELD_DAMAGED','EYE_SHUTTERS_CLOSED','EYE_F1_JAMMED','CROWN_PREPARED','CROWN_ENGAGED','CROWN_RECOVERING','CROWN_DEGRADED') if in_scope('forward') else ())}
+    forward_poses={name:forward_inspect.check_state(s,name,forward_shield.display_pose(s,name)) for name in (('DEFENSE_ENGAGED','SHIELD_DAMAGED','EYE_SHUTTERS_CLOSED','EYE_F1_JAMMED','CRUISE_WATCH','TURN_WATCH','BRAKE_WATCH','ARMS_SWINGING','CROWN_DEGRADED') if in_scope('forward') else ())}
     stage('forward_poses')
     radiator_poses={name:radiator_inspect.check_state(s,name,radiator_health.display_pose(s,name)) for name in (radiator_health.pose_names(s) if in_scope('thermal') else ())}
     stage('radiator_poses')

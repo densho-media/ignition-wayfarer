@@ -176,18 +176,13 @@ def forward_bumper(c, s, plate_mat, structure, housing):
     obj = mesh(c, 'Bumper_Sockets', *hw['sockets'], material('BrowPanelFixture', (.78, .60, .24)), kind='bumper_socket')
     mark(obj, 'OPEN', 'regenerative_shield', 'bumper_socket', '[ENGINEERING_FLEXIBLE] Grapple socket at each plate centre for the Brow crawler or an EVA crew '
          '(panel replacement, forward_defense.regenerative escalation); grip interface and loads OPEN.')
-    if fsh.steep_cone(s):
-        import front_facing
-        obj = mesh(c, 'Sensor_Skin', *fsh.merged([front_facing.sensor_skin_mesh(s, p) for p in plates_all]), material('SensorSkin', (.16, .42, .46)), kind='sensor_skin')
-        mark(obj, 'OPEN', 'eye_disruptor_layer', 'sensor_skin', '[ENGINEERING_FLEXIBLE] Sensor film on the far front layer: a grain cuts its fine conductors, which tells the place and size of '
-             'the hit. Records only; no protection credit.')
     rim_mat = material('BumperRimGuard', (.34, .33, .30))
     for g in fsh.rim_guard(s):
         obj = mesh(c, g['name'], g['vertices'], g['faces'], rim_mat, kind='rim_guard')
         mark(obj, 'OPEN', 'eye_disruptor_layer', 'rim_guard', '[ENGINEERING_FLEXIBLE] Segmented rim edge guard wrapping the layer edge, where grazing grains '
              'arrive; ends inside r 45. Material, thickness and fixing OPEN.')
         obj['component_id'] = f"WF.FORWARD.RIM_GUARD.{g['index']:02}"
-    for q in [] if fsh.steep_cone(s) else fsh.crown_port_frames(s):
+    for q in fsh.crown_port_frames(s):
         obj = mesh(c, q['name'], q['vertices'], q['faces'], housing, kind='crown_port_frame')
         mark(obj, 'OPEN', 'eye_crown', 'crown_port_frame', '[ENGINEERING_FLEXIBLE] Raised frame round the Q44 Crown layer port, outside the carriage footprint '
              'and clearance; sizing OPEN.')
@@ -415,11 +410,10 @@ def forward_shield(c, s):
         if steep:
             obj.parent = carriers[front_drawing.front_lances.layer_stage(s, layer)['index']]
         obj['standoff_m'] = layer['standoff']; obj['open_fraction_diagnostic'] = fsh.disruptor_open_fraction(s, layer)
-    if bumper_on:
-        before = set(c.objects); forward_bumper(c, s, layer_mat, structure, housing)
-        if steep:
-            for obj in set(c.objects)-before:
-                obj.parent = carriers[front_drawing.front_lances.layer_stage(s, fsh.disruptor_layers(s)[-1])['index']]
+    if steep:
+        front_drawing.front_plates(c, s, mark, carriers, layer_mat); front_drawing.plate_magazine_racks(c, s, mark, layer_mat, structure); front_drawing.guns(c, s, mark, housing, emitter_mat, structure)
+    elif bumper_on:
+        forward_bumper(c, s, layer_mat, structure, housing)
     for post in fsh.disruptor_posts(s):
         mark(line(c, post['name'], [post['a'], post['b']], post['radius'], structure, kind='disruptor_post'), 'OPEN', 'eye_disruptor_layer', 'disruptor_post',
              '[ENGINEERING_FLEXIBLE] Post carrying the layer on a truss node (load path layer - post - truss node - truss); sizing OPEN.')
@@ -455,15 +449,15 @@ def forward_shield(c, s):
                   'brow_panel_fixture': '[ENGINEERING_FLEXIBLE] Handling fixtures, two per replaceable Brow panel, for the Brow crawler or the crew to lift a panel out and set a new one in; interface and loads OPEN.'}
     for q in fsh.rear_construction(s):
         mark(mesh(c, q['name'], q['vertices'], q['faces'], rear_mats[q['kind']], kind=q['kind']), 'OPEN', 'bow_form' if q['kind'] in ('truss_node', 'brow_panel_joint', 'brow_panel_fixture') else 'crown_architecture', q['kind'], rear_notes[q['kind']])
-    gun_parts = front_drawing.gun_meshes(s, skin, backing_mat, housing, carriage_mat, emitter_mat, structure) if steep else None
     for b in cr['bays']:
         j = b['index']
         bay = empty(c, f'Crown_Bay_{j:02}', ident=f'WF.FORWARD.CROWN.BAY.{j:02}', kind='crown_bay')
         bay.rotation_euler.x = b['azimuth']; bay.empty_display_type = 'PLAIN_AXES'; bay.empty_display_size = 1.0
         bay['azimuth_turns'] = b['turn']; bay['frame'] = 'local +X axial, +Y radial, +Z tangential'
-        mark(bay, 'WORKING', 'crown_architecture', 'crown_bay', '[PHYSICS_LOCKED] One of 12 bays at 30 degrees (Q6).')
+        mark(bay, 'WORKING', 'crown_architecture', 'crown_bay', f'[{CLASSES["crown_bay"]}] One of 12 bays at 30 degrees (Q6).')
         if steep:
-            front_drawing.gun(c, s, mark, bay, j, gun_parts, carriers)
+            iface = empty(c, f'IF_CROWN_SECTOR_{j:02}', (cr['carriage_x'], cr['stowed_r'], 0.0), kind='interface'); iface.parent = bay
+            iface['engineering_status'] = 'OPEN: closed bay; three bays per gun hold its energy store, their equipment is not designed (OD-021)'
             continue
         shutter = local_box(c, f'Crown_Shutter_{j:02}', (0.0, 0.0, 0.0), (sh['thickness'], sh['radial'], sh['tangential']), shutter_mat, 'crown_shutter', bay)
         shutter.location = (sh['x'], sh['r_centre'], 0.0)
@@ -508,7 +502,7 @@ def forward_shield(c, s):
     ctrl['units'] = 'normalized 0-1; no physical rating'
     ctrl['state'] = 'NEUTRAL (all controls 0); configurations are posed in memory'
     ctrl['engineering_status'] = 'OPEN: field strength and topology (OD-018), repair rates (OD-019), Crown geometry and power (OD-021) are OPEN; this is a normalized PROTOTYPE rig'
-    ctrl['crown_azimuth_rule'] = 'turn fraction from +Y toward +Z; the four bays around it open when crown_engage > 0'
+    ctrl['crown_azimuth_rule'] = 'turn fraction from +Y toward +Z; the side the swung-out heads turn to'
     mark(ctrl, 'WORKING', 'magnetic_diversion', 'state_control', '[ENGINEERING_FLEXIBLE] Normalized PROTOTYPE rig control.')
     objects = {o.name: o for o in c.objects}
     for name, path, index, expression in fsh.drivers(s):

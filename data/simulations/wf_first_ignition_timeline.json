@@ -1,7 +1,7 @@
 {
  "schema": "WF_FLIGHT_TIMELINE",
  "timeline_version": 2,
- "spec_hash": "29b7b1917e6917477a4000ec19f326e11255780a8922b8bf10acc326deec5e39",
+ "spec_hash": "2b960465ebcb044c49270bf077d00d4a4593c1230c1fd99deefbac2594fbfc74",
  "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
  "reference_frame": "Departure rest frame; Newtonian linear V1 as 20_FIRST_IGNITION (gamma is not applied to the kinematics)",
  "status": "PROTOTYPE",
@@ -2421,6 +2421,25 @@
      "FORWARD_DEFENSE_CTRL"
     ],
     "property": "crown_engage"
+   },
+   "basis": "forward_shield.configuration_state of the configuration a phase shows (field_states, Q4); the switching instant is a display choice.",
+   "keys": [
+    [
+     1,
+     0.0,
+     "CONSTANT"
+    ]
+   ],
+   "authority": "presentation"
+  },
+  "forward_defense.eye_swing": {
+   "class": "PRESENTATION",
+   "unit": "normalized",
+   "binding": {
+    "controls": [
+     "FORWARD_DEFENSE_CTRL"
+    ],
+    "property": "eye_swing"
    },
    "basis": "forward_shield.configuration_state of the configuration a phase shows (field_states, Q4); the switching instant is a display choice.",
    "keys": [
@@ -21110,6 +21129,7 @@
     "forward_defense.damage_state": 0.0,
     "forward_defense.repair_state": 0.0,
     "forward_defense.crown_engage": 0.0,
+    "forward_defense.eye_swing": 0.0,
     "forward_defense.crown_azimuth": 0.0,
     "forward_defense.crown_prepare": 0.0,
     "forward_defense.crown_point": 0.0,
@@ -21190,6 +21210,7 @@
     "forward_defense.damage_state": 0.0,
     "forward_defense.repair_state": 0.0,
     "forward_defense.crown_engage": 0.0,
+    "forward_defense.eye_swing": 0.0,
     "forward_defense.crown_azimuth": 0.0,
     "forward_defense.crown_prepare": 0.0,
     "forward_defense.crown_point": 0.0,
@@ -21270,6 +21291,7 @@
     "forward_defense.damage_state": 0.0,
     "forward_defense.repair_state": 0.0,
     "forward_defense.crown_engage": 0.0,
+    "forward_defense.eye_swing": 0.0,
     "forward_defense.crown_azimuth": 0.0,
     "forward_defense.crown_prepare": 0.0,
     "forward_defense.crown_point": 0.0,
@@ -21350,6 +21372,7 @@
     "forward_defense.damage_state": 0.0,
     "forward_defense.repair_state": 0.0,
     "forward_defense.crown_engage": 0.0,
+    "forward_defense.eye_swing": 0.0,
     "forward_defense.crown_azimuth": 0.0,
     "forward_defense.crown_prepare": 0.0,
     "forward_defense.crown_point": 0.0,
@@ -21430,6 +21453,7 @@
     "forward_defense.damage_state": 0.0,
     "forward_defense.repair_state": 0.0,
     "forward_defense.crown_engage": 0.0,
+    "forward_defense.eye_swing": 0.0,
     "forward_defense.crown_azimuth": 0.0,
     "forward_defense.crown_prepare": 0.0,
     "forward_defense.crown_point": 0.0,
@@ -21510,6 +21534,7 @@
     "forward_defense.damage_state": 0.0,
     "forward_defense.repair_state": 0.0,
     "forward_defense.crown_engage": 0.0,
+    "forward_defense.eye_swing": 0.0,
     "forward_defense.crown_azimuth": 0.0,
     "forward_defense.crown_prepare": 0.0,
     "forward_defense.crown_point": 0.0,
@@ -21590,6 +21615,7 @@
     "forward_defense.damage_state": 0.0,
     "forward_defense.repair_state": 0.0,
     "forward_defense.crown_engage": 0.0,
+    "forward_defense.eye_swing": 0.0,
     "forward_defense.crown_azimuth": 0.0,
     "forward_defense.crown_prepare": 0.0,
     "forward_defense.crown_point": 0.0,

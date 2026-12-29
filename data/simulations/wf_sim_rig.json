@@ -3,7 +3,7 @@
  "contract_version": 44,
  "asset_id": "WF.WAYFARER.001",
  "spec_schema": 5,
- "spec_hash": "29b7b1917e6917477a4000ec19f326e11255780a8922b8bf10acc326deec5e39",
+ "spec_hash": "2b960465ebcb044c49270bf077d00d4a4593c1230c1fd99deefbac2594fbfc74",
  "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
  "generated_by": "WF_PROXY_P1_001",
  "coordinates": {
@@ -1022,7 +1022,7 @@
    "role": "EYE facet F1 upper-left; boresight -X (turret stowed)",
    "known": true,
    "position_m": [
-    166.8938,
+    166.0938,
     27.223611075682083,
     27.223611075682076
    ],
@@ -1071,7 +1071,7 @@
    "role": "EYE facet F2 upper-right; boresight -X (turret stowed)",
    "known": true,
    "position_m": [
-    166.8938,
+    166.0938,
     -27.223611075682076,
     27.223611075682083
    ],
@@ -1120,7 +1120,7 @@
    "role": "EYE facet F3 lower-left; boresight -X (turret stowed)",
    "known": true,
    "position_m": [
-    166.8938,
+    166.0938,
     27.223611075682072,
     -27.223611075682086
    ],
@@ -1169,7 +1169,7 @@
    "role": "EYE facet F4 lower-right; boresight -X (turret stowed)",
    "known": true,
    "position_m": [
-    166.8938,
+    166.0938,
     -27.223611075682086,
     -27.223611075682076
    ],
@@ -1372,11 +1372,11 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_01",
    "id": "WF.SIM.CROWN_SECTOR_01",
-   "role": "Aegis Dustbreak Crown bay 01: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 01: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    42.7,
+    172.73247513459484,
+    42.75,
     0.0
    ],
    "axis": [
@@ -1422,12 +1422,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_02",
    "id": "WF.SIM.CROWN_SECTOR_02",
-   "role": "Aegis Dustbreak Crown bay 02: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 02: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    36.979284741595535,
-    21.349999999999998
+    172.73247513459484,
+    37.02258601178475,
+    21.374999999999996
    ],
    "axis": [
     1.0,
@@ -1472,12 +1472,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_03",
    "id": "WF.SIM.CROWN_SECTOR_03",
-   "role": "Aegis Dustbreak Crown bay 03: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 03: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    21.350000000000005,
-    36.97928474159553
+    172.73247513459484,
+    21.375000000000004,
+    37.02258601178475
    ],
    "axis": [
     1.0,
@@ -1522,12 +1522,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_04",
    "id": "WF.SIM.CROWN_SECTOR_04",
-   "role": "Aegis Dustbreak Crown bay 04: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 04: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    2.6146209161795992e-15,
-    42.7
+    172.73247513459484,
+    2.6176825331774673e-15,
+    42.75
    ],
    "axis": [
     1.0,
@@ -1572,12 +1572,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_05",
    "id": "WF.SIM.CROWN_SECTOR_05",
-   "role": "Aegis Dustbreak Crown bay 05: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 05: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    -21.34999999999999,
-    36.979284741595535
+    172.73247513459484,
+    -21.37499999999999,
+    37.02258601178475
    ],
    "axis": [
     1.0,
@@ -1622,12 +1622,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_06",
    "id": "WF.SIM.CROWN_SECTOR_06",
-   "role": "Aegis Dustbreak Crown bay 06: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 06: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    -36.979284741595535,
-    21.349999999999998
+    172.73247513459484,
+    -37.02258601178475,
+    21.374999999999996
    ],
    "axis": [
     1.0,
@@ -1672,12 +1672,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_07",
    "id": "WF.SIM.CROWN_SECTOR_07",
-   "role": "Aegis Dustbreak Crown bay 07: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 07: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    -42.7,
-    5.2292418323591984e-15
+    172.73247513459484,
+    -42.75,
+    5.235365066354935e-15
    ],
    "axis": [
     1.0,
@@ -1722,12 +1722,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_08",
    "id": "WF.SIM.CROWN_SECTOR_08",
-   "role": "Aegis Dustbreak Crown bay 08: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 08: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    -36.97928474159554,
-    -21.34999999999999
+    172.73247513459484,
+    -37.02258601178476,
+    -21.37499999999999
    ],
    "axis": [
     1.0,
@@ -1772,12 +1772,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_09",
    "id": "WF.SIM.CROWN_SECTOR_09",
-   "role": "Aegis Dustbreak Crown bay 09: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 09: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    -21.35000000000002,
-    -36.97928474159552
+    172.73247513459484,
+    -21.375000000000018,
+    -37.02258601178474
    ],
    "axis": [
     1.0,
@@ -1822,12 +1822,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_10",
    "id": "WF.SIM.CROWN_SECTOR_10",
-   "role": "Aegis Dustbreak Crown bay 10: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 10: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    -7.843862748538798e-15,
-    -42.7
+    172.73247513459484,
+    -7.853047599532402e-15,
+    -42.75
    ],
    "axis": [
     1.0,
@@ -1872,12 +1872,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_11",
    "id": "WF.SIM.CROWN_SECTOR_11",
-   "role": "Aegis Dustbreak Crown bay 11: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 11: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    21.350000000000005,
-    -36.97928474159553
+    172.73247513459484,
+    21.375000000000004,
+    -37.02258601178475
    ],
    "axis": [
     1.0,
@@ -1922,12 +1922,12 @@
   {
    "name": "WF_SIM_CROWN_SECTOR_12",
    "id": "WF.SIM.CROWN_SECTOR_12",
-   "role": "Aegis Dustbreak Crown bay 12: stowed carriage centre; axis +X (fire direction), up radially outward",
+   "role": "Aegis Dustbreak Crown bay 12: closed bay with the energy store of the guns on their arms; axis +X, up radially outward",
    "known": true,
    "position_m": [
-    174.07568021535167,
-    36.97928474159552,
-    -21.35000000000002
+    172.73247513459484,
+    37.02258601178474,
+    -21.375000000000018
    ],
    "axis": [
     1.0,
@@ -3674,11 +3674,12 @@
    "field_strength": "Diversion field display strength (normalized; no physical value)",
    "damage_state": "Shield damage display, fraction of the 96 cells shown as damaged, counted from the first cell (display only; repair rates are OPEN, OD-019)",
    "repair_state": "Shield repair display, fraction of the 96 cells restored, counted from the first cell (display only)",
-   "crown_engage": "Crown engagement: translates the carriages of the open bays forward through the skin windows and disruptor ports and slides their shutters aside (PROTOTYPE rig)",
-   "crown_azimuth": "Crown threat azimuth as a turn fraction from +Y toward +Z (PROTOTYPE rig)",
-   "crown_prepare": "Crown PREPARED: opens the armoured shutters and port covers of the facing bays with the carriages still stowed (PROTOTYPE rig, AG-008)",
-   "crown_point": "Crown head pointing: off-boresight angle toward crown_azimuth as a fraction of crown_head_max_deg, on engaged carriages only (PROTOTYPE gimbal; pointing range OPEN, OD-021)",
-   "crown_fault": "Crown DEGRADED: crown_fault x bay count selects one bay (0 none) whose shutter jams half-open and whose carriage stays stowed (PROTOTYPE rig, AVA-008)",
+   "crown_engage": "Dust gun arms: 0 folded behind the Bow Shield, 0.5 two opposite guns swung out, 1 also the two in reserve (PROTOTYPE rig)",
+   "eye_swing": "Telescope arms: 0 folded, 0.5 two opposite telescopes swung out, 1 also the two in reserve (PROTOTYPE rig)",
+   "crown_azimuth": "Side the swung-out heads turn to, as a turn fraction from +Y toward +Z (PROTOTYPE rig)",
+   "crown_prepare": "Dust gun lids: 0 closed, 1 open; a lid opens only on a swung-out arm with a free view (PROTOTYPE rig, AG-008)",
+   "crown_point": "Angle of the swung-out heads from the bow as a fraction of a half turn: 0 forward, 1 toward the stern (PROTOTYPE rig; accuracy OPEN, OD-021)",
+   "crown_fault": "Jammed gun: crown_fault x gun count selects the gun whose arm stays folded (0 none; PROTOTYPE rig, AVA-008)",
    "eye_shutter_1": "EYE facet F1 eyelid closure: 0 open (observe), 1 closed; the two leaves part tangentially on the face (FD-E03, PROTOTYPE rig)",
    "eye_shutter_2": "EYE facet F2 eyelid closure: 0 open (observe), 1 closed; the two leaves part tangentially on the face (FD-E03, PROTOTYPE rig)",
    "eye_shutter_3": "EYE facet F3 eyelid closure: 0 open (observe), 1 closed; the two leaves part tangentially on the face (FD-E03, PROTOTYPE rig)",
@@ -3692,6 +3693,7 @@
     "damage_state": 0.0,
     "repair_state": 0.0,
     "crown_engage": 0.0,
+    "eye_swing": 0.0,
     "crown_azimuth": 0.0,
     "crown_prepare": 0.0,
     "crown_point": 0.0,
@@ -3708,6 +3710,7 @@
     "damage_state": 0.0,
     "repair_state": 0.0,
     "crown_engage": 0.0,
+    "eye_swing": 0.0,
     "crown_azimuth": 0.0,
     "crown_prepare": 0.0,
     "crown_point": 0.0,
@@ -3724,6 +3727,7 @@
     "damage_state": 0.0,
     "repair_state": 0.0,
     "crown_engage": 0.0,
+    "eye_swing": 0.0,
     "crown_azimuth": 0.0,
     "crown_prepare": 0.0,
     "crown_point": 0.0,
@@ -3740,6 +3744,7 @@
     "damage_state": 0.0,
     "repair_state": 0.0,
     "crown_engage": 0.0,
+    "eye_swing": 0.0,
     "crown_azimuth": 0.0,
     "crown_prepare": 0.0,
     "crown_point": 0.0,
@@ -3756,6 +3761,7 @@
     "damage_state": 0.0,
     "repair_state": 0.0,
     "crown_engage": 0.0,
+    "eye_swing": 0.0,
     "crown_azimuth": 0.0,
     "crown_prepare": 0.0,
     "crown_point": 0.0,
@@ -3772,6 +3778,7 @@
     "damage_state": 0.0,
     "repair_state": 0.0,
     "crown_engage": 0.0,
+    "eye_swing": 0.0,
     "crown_azimuth": 0.0,
     "crown_prepare": 0.0,
     "crown_point": 0.0,
@@ -3783,47 +3790,16 @@
    }
   },
   "display_poses": {
-   "CROWN_DEGRADED": {
+   "ARMS_SWINGING": {
     "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
     "repair_state": 0.0,
-    "crown_engage": 1.0,
-    "crown_azimuth": 0.125,
-    "crown_prepare": 1.0,
-    "crown_point": 0.7,
-    "crown_fault": 0.16666666666666666,
-    "eye_shutter_1": 0.0,
-    "eye_shutter_2": 0.0,
-    "eye_shutter_3": 0.0,
-    "eye_shutter_4": 0.0
-   },
-   "CROWN_ENGAGED": {
-    "lance_extend": 1.0,
-    "field_on": 1.0,
-    "field_strength": 1.0,
-    "damage_state": 0.0,
-    "repair_state": 0.0,
-    "crown_engage": 1.0,
-    "crown_azimuth": 0.125,
-    "crown_prepare": 1.0,
-    "crown_point": 0.7,
-    "crown_fault": 0.0,
-    "eye_shutter_1": 0.0,
-    "eye_shutter_2": 0.0,
-    "eye_shutter_3": 0.0,
-    "eye_shutter_4": 0.0
-   },
-   "CROWN_PREPARED": {
-    "lance_extend": 1.0,
-    "field_on": 1.0,
-    "field_strength": 1.0,
-    "damage_state": 0.0,
-    "repair_state": 0.0,
-    "crown_engage": 0.0,
-    "crown_azimuth": 0.125,
-    "crown_prepare": 1.0,
+    "crown_engage": 0.3,
+    "eye_swing": 0.3,
+    "crown_azimuth": 0.0,
+    "crown_prepare": 0.0,
     "crown_point": 0.0,
     "crown_fault": 0.0,
     "eye_shutter_1": 0.0,
@@ -3831,15 +3807,50 @@
     "eye_shutter_3": 0.0,
     "eye_shutter_4": 0.0
    },
-   "CROWN_RECOVERING": {
+   "BRAKE_WATCH": {
     "lance_extend": 1.0,
     "field_on": 1.0,
     "field_strength": 1.0,
     "damage_state": 0.0,
     "repair_state": 0.0,
-    "crown_engage": 0.4,
-    "crown_azimuth": 0.125,
+    "crown_engage": 1.0,
+    "eye_swing": 1.0,
+    "crown_azimuth": 0.0,
     "crown_prepare": 1.0,
+    "crown_point": 1.0,
+    "crown_fault": 0.0,
+    "eye_shutter_1": 0.0,
+    "eye_shutter_2": 0.0,
+    "eye_shutter_3": 0.0,
+    "eye_shutter_4": 0.0
+   },
+   "CROWN_DEGRADED": {
+    "lance_extend": 1.0,
+    "field_on": 1.0,
+    "field_strength": 1.0,
+    "damage_state": 0.0,
+    "repair_state": 0.0,
+    "crown_engage": 1.0,
+    "eye_swing": 0.5,
+    "crown_azimuth": 0.0,
+    "crown_prepare": 1.0,
+    "crown_point": 0.0,
+    "crown_fault": 0.25,
+    "eye_shutter_1": 0.0,
+    "eye_shutter_2": 0.0,
+    "eye_shutter_3": 0.0,
+    "eye_shutter_4": 0.0
+   },
+   "CRUISE_WATCH": {
+    "lance_extend": 1.0,
+    "field_on": 1.0,
+    "field_strength": 1.0,
+    "damage_state": 0.0,
+    "repair_state": 0.0,
+    "crown_engage": 0.5,
+    "eye_swing": 0.5,
+    "crown_azimuth": 0.0,
+    "crown_prepare": 0.0,
     "crown_point": 0.0,
     "crown_fault": 0.0,
     "eye_shutter_1": 0.0,
@@ -3853,9 +3864,10 @@
     "field_strength": 1.0,
     "damage_state": 0.0,
     "repair_state": 0.0,
-    "crown_engage": 1.0,
-    "crown_azimuth": 0.125,
-    "crown_prepare": 0.0,
+    "crown_engage": 0.5,
+    "eye_swing": 0.5,
+    "crown_azimuth": 0.0,
+    "crown_prepare": 1.0,
     "crown_point": 0.0,
     "crown_fault": 0.0,
     "eye_shutter_1": 0.0,
@@ -3870,6 +3882,7 @@
     "damage_state": 0.0,
     "repair_state": 0.0,
     "crown_engage": 0.0,
+    "eye_swing": 0.5,
     "crown_azimuth": 0.0,
     "crown_prepare": 0.0,
     "crown_point": 0.0,
@@ -3886,6 +3899,7 @@
     "damage_state": 0.0,
     "repair_state": 0.0,
     "crown_engage": 0.0,
+    "eye_swing": 0.5,
     "crown_azimuth": 0.0,
     "crown_prepare": 0.0,
     "crown_point": 0.0,
@@ -3902,9 +3916,27 @@
     "damage_state": 0.6,
     "repair_state": 0.3,
     "crown_engage": 0.0,
+    "eye_swing": 0.0,
     "crown_azimuth": 0.0,
     "crown_prepare": 0.0,
     "crown_point": 0.0,
+    "crown_fault": 0.0,
+    "eye_shutter_1": 0.0,
+    "eye_shutter_2": 0.0,
+    "eye_shutter_3": 0.0,
+    "eye_shutter_4": 0.0
+   },
+   "TURN_WATCH": {
+    "lance_extend": 1.0,
+    "field_on": 1.0,
+    "field_strength": 1.0,
+    "damage_state": 0.0,
+    "repair_state": 0.0,
+    "crown_engage": 1.0,
+    "eye_swing": 1.0,
+    "crown_azimuth": 0.2916666666666667,
+    "crown_prepare": 1.0,
+    "crown_point": 0.5,
     "crown_fault": 0.0,
     "eye_shutter_1": 0.0,
     "eye_shutter_2": 0.0,
@@ -4004,12 +4036,12 @@
    ],
    "disruptor_open_fraction": {
     "known": true,
-    "value": 0.028642670565641116,
+    "value": 0.0028625679012345686,
     "canon_status": "DIAGNOSTIC",
-    "basis": "EYE ports, Crown ports and the Lance hole over the projected shield disc; not a performance claim"
+    "basis": "EYE ports, Crown ports and the lance holes, before the plates close them, over the projected shield disc; not a performance claim"
    },
    "eye_port_radius_m": 2.2125,
-   "crown_stroke_m": 3.412050807568903,
+   "crown_stroke_m": 0.0,
    "eye_outer_port": {
     "radius_m": 2.25,
     "diameter_m": 4.5,
@@ -4268,8 +4300,8 @@
    }
   },
   "pose_metrics": {
-   "engaged_envelope_diameter_m": 88.40751921633209,
-   "basis": "PROTOTYPE pose metric over every Crown hardware part at the stowed radius (no radial travel; the carriage corner is the outermost, about r 43.35 m); not a fixed-envelope claim."
+   "engaged_envelope_diameter_m": 102.23543070479066,
+   "basis": "PROTOTYPE pose metric: the dust gun heads swung out on their arms in every direction; not a fixed-envelope claim."
   }
  },
  "forward_explorer": {
@@ -4557,14 +4589,6 @@
       "STOWED",
       "STOWED",
       "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
       "STOWED"
      ],
      "controls": {
@@ -4577,76 +4601,52 @@
     },
     {
      "state": "PREPARED",
-     "pose": "CROWN_PREPARED",
+     "pose": "CRUISE_WATCH",
      "bays": [
       "PREPARED",
+      "STOWED",
       "PREPARED",
-      "PREPARED",
-      "PREPARED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
       "STOWED"
      ],
      "controls": {
-      "crown_prepare": 1.0,
-      "crown_engage": 0.0,
+      "crown_prepare": 0.0,
+      "crown_engage": 0.5,
       "crown_point": 0.0,
-      "crown_azimuth": 0.125,
+      "crown_azimuth": 0.0,
       "crown_fault": 0.0
      }
     },
     {
      "state": "ENGAGED",
-     "pose": "CROWN_ENGAGED",
+     "pose": "DEFENSE_ENGAGED",
      "bays": [
       "ENGAGED",
+      "STOWED",
       "ENGAGED",
-      "ENGAGED",
-      "ENGAGED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
       "STOWED"
      ],
      "controls": {
       "crown_prepare": 1.0,
-      "crown_engage": 1.0,
-      "crown_point": 0.7,
-      "crown_azimuth": 0.125,
+      "crown_engage": 0.5,
+      "crown_point": 0.0,
+      "crown_azimuth": 0.0,
       "crown_fault": 0.0
      }
     },
     {
      "state": "RECOVERING",
-     "pose": "CROWN_RECOVERING",
+     "pose": "ARMS_SWINGING",
      "bays": [
-      "RECOVERING",
-      "RECOVERING",
-      "RECOVERING",
-      "RECOVERING",
+      "ENGAGING",
       "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
+      "ENGAGING",
       "STOWED"
      ],
      "controls": {
-      "crown_prepare": 1.0,
-      "crown_engage": 0.4,
+      "crown_prepare": 0.0,
+      "crown_engage": 0.3,
       "crown_point": 0.0,
-      "crown_azimuth": 0.125,
+      "crown_azimuth": 0.0,
       "crown_fault": 0.0
      }
     },
@@ -4654,94 +4654,46 @@
      "state": "DEGRADED",
      "pose": "CROWN_DEGRADED",
      "bays": [
-      "ENGAGED",
       "DEGRADED",
       "ENGAGED",
       "ENGAGED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED",
-      "STOWED"
+      "ENGAGED"
      ],
      "controls": {
       "crown_prepare": 1.0,
       "crown_engage": 1.0,
-      "crown_point": 0.7,
-      "crown_azimuth": 0.125,
-      "crown_fault": 0.16666666666666666
+      "crown_point": 0.0,
+      "crown_azimuth": 0.0,
+      "crown_fault": 0.25
      }
     }
    ],
-   "bay_count": 12,
+   "bay_count": 4,
    "bay_marks": [
     [
-     173.3824751345948,
-     42.7,
-     0.0
+     168.1938,
+     9.964533236447048,
+     37.18814431212913
     ],
     [
-     173.3824751345948,
-     36.979284741595535,
-     21.349999999999998
+     168.1938,
+     -37.188144312129126,
+     9.964533236447059
     ],
     [
-     173.3824751345948,
-     21.350000000000005,
-     36.97928474159553
+     168.1938,
+     -9.964533236447044,
+     -37.18814431212913
     ],
     [
-     173.3824751345948,
-     2.6146209161795992e-15,
-     42.7
-    ],
-    [
-     173.3824751345948,
-     -21.34999999999999,
-     36.979284741595535
-    ],
-    [
-     173.3824751345948,
-     -36.979284741595535,
-     21.349999999999998
-    ],
-    [
-     173.3824751345948,
-     -42.7,
-     5.2292418323591984e-15
-    ],
-    [
-     173.3824751345948,
-     -36.97928474159554,
-     -21.34999999999999
-    ],
-    [
-     173.3824751345948,
-     -21.35000000000002,
-     -36.97928474159552
-    ],
-    [
-     173.3824751345948,
-     -7.843862748538798e-15,
-     -42.7
-    ],
-    [
-     173.3824751345948,
-     21.350000000000005,
-     -36.97928474159553
-    ],
-    [
-     173.3824751345948,
-     36.97928474159552,
-     -21.35000000000002
+     168.1938,
+     37.18814431212913,
+     -9.964533236447046
     ]
    ],
-   "azimuth_rule": "bay k at 30 k degrees from +Y toward +Z; poses face 45 degrees (bays 1-4)",
+   "azimuth_rule": "gun k at 75 + 90 (k-1) degrees from +Y toward +Z, on an arm behind the rim",
    "status": "PROTOTYPE display poses (AG-008); range, power, heat and effectiveness OPEN",
-   "head_max_deg": 0.4,
+   "head_max_deg": 180.0,
    "source": {
     "source_ref": "fwd5_crown",
     "range": "15_MODEL_INTERFACES!A49:I49",
@@ -4760,7 +4712,7 @@
     },
     {
      "pose": "CROWN_DEGRADED",
-     "text": "Bay 2 degraded: shutter jammed half open, carriage stowed; three facing bays remain."
+     "text": "Gun 1 without power: its spring keeps it folded behind the shield with the lid closed; three guns remain."
     }
    ],
    "repair": [
@@ -8908,12 +8860,12 @@
      {
       "choice": "e",
       "job": "Brow / EYE / Crown service",
-      "target": "Crown bays (12)",
+      "target": "dust gun hinges",
       "means": "Brow rear rail (DR-EVA-01) + DR-FIX-01 arm first; circumferential rails only if a verified gap requires",
       "route_status": "ROUTED",
       "route_m": null,
-      "reach_needed_m": 29.35,
-      "deficit": "reach 29.4 m OPEN (a geometry demand, not a verified robot capacity)",
+      "reach_needed_m": 21.8,
+      "deficit": "reach 21.8 m OPEN (a geometry demand, not a verified robot capacity)",
       "gate": "HOLD"
      },
      {
@@ -8941,12 +8893,12 @@
      {
       "choice": "e",
       "job": "Brow / EYE / Crown service",
-      "target": "Crown bays",
+      "target": "dust gun hinges",
       "means": "Brow rear rail (DR-EVA-01) + DR-FIX-01 arm first; circumferential rails only if a verified gap requires",
       "route_status": "HOLD",
       "route_m": null,
-      "reach_needed_m": 50.52,
-      "deficit": "reach 50.5 m OPEN (a geometry demand, not a verified robot capacity)",
+      "reach_needed_m": 53.67,
+      "deficit": "reach 53.7 m OPEN (a geometry demand, not a verified robot capacity)",
       "gate": "HOLD"
      }
     ],
@@ -9906,11 +9858,11 @@
      "jobs": {
       "Brow rear-side panel service, damage survey": [
        {
-        "target": "rear backplane r 8.5-44.5485 m",
+        "target": "rear backplane r 8.5-43.5 m",
         "status": "ROUTED",
         "route_m": null,
         "reach_needed_m": null,
-        "note": "share of the backplane within reach of a rail: {'1': 0.044, '2': 0.089, '5': 0.239, '10': 0.484} (reach m: share)"
+        "note": "share of the backplane within reach of a rail: {'1': 0.047, '2': 0.094, '5': 0.247, '10': 0.494} (reach m: share)"
        }
       ],
       "EYE / Crown inspection": [
@@ -9966,29 +9918,29 @@
         ]
        },
        {
-        "target": "Crown bays (12)",
+        "target": "dust gun hinges",
         "status": "ROUTED",
         "route_m": null,
-        "reach_needed_m": 29.35,
-        "note": "nearest 10.45 m, farthest 29.35 m",
+        "reach_needed_m": 21.8,
+        "note": "nearest 21.80 m, farthest 21.80 m",
         "point_m": [
-         173.729,
-         35.378,
-         -20.426
+         172.2,
+         -42.018,
+         11.259
         ],
         "from_m": [
-         178.91,
-         30.83,
-         8.106
+         174.723,
+         -37.835,
+         -9.982
         ]
        }
       ]
      },
      "backplane_cover": {
-      "1": 0.044,
-      "2": 0.089,
-      "5": 0.239,
-      "10": 0.484
+      "1": 0.047,
+      "2": 0.094,
+      "5": 0.247,
+      "10": 0.494
      }
     },
     {
@@ -11309,15 +11261,15 @@
         ]
        },
        {
-        "target": "Crown bays",
+        "target": "dust gun hinges",
         "status": "HOLD",
         "route_m": null,
-        "reach_needed_m": 50.52,
+        "reach_needed_m": 53.67,
         "note": "cannot reach all of the 90 m shield (51 M10)",
         "point_m": [
-         173.669,
-         20.426,
-         35.378
+         172.14,
+         11.259,
+         42.018
         ],
         "from_m": [
          183.274,
@@ -19608,7 +19560,7 @@
   "file": "data/simulations/wf_first_ignition_timeline.json",
   "schema": "WF_FLIGHT_TIMELINE",
   "timeline_version": 2,
-  "sha256": "269439fbc9a13b38e2d26f7fe655ee47d0dd3a8f9f5e6d91550ad073efe41dff",
+  "sha256": "fc4fc4742bc8259be4794609d6091987d3f806f9e3f080460796d46b8496d1c9",
   "status": "PROTOTYPE",
   "fps": 24,
   "frame_range": [
@@ -20011,6 +19963,12 @@
      "FORWARD_DEFENSE_CTRL"
     ],
     "property": "crown_engage"
+   },
+   "forward_defense.eye_swing": {
+    "controls": [
+     "FORWARD_DEFENSE_CTRL"
+    ],
+    "property": "eye_swing"
    },
    "forward_defense.crown_azimuth": {
     "controls": [
