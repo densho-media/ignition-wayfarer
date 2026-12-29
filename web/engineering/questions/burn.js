@@ -12,7 +12,7 @@ askQuestion({
   steps: [
     { say: 'You lie in a couch while the engines push gently. The screen shows how heavy you feel.', show: () => sim().tell({ to: 2, seconds: 2 }) },
     { go: 'Push hard', say: () => `Now you weigh ${heavy()} times as much as on Earth. You can see and think, but you cannot lift your arm.`, show: () => sim().tell({ from: 3, to: 20, seconds: 5 }) },
-    { say: () => `Every breath gets harder. After ${minutes()} minutes you are too tired to do your job.`, show: () => sim().tell({ from: 20, to: sim().workTime() + 5, seconds: 7 }) },
+    { say: () => `Every breath gets harder. After ${minutes()} minutes you are too tired to do your job.`, show: () => sim().tell({ from: 20, to: sim().workTime() + 15, seconds: 7 }) },
     { go: 'Look inside', say: 'This is your chest, lying down. The push presses the back of the lungs shut, so less air gets into your blood.', show: () => sim().tellInside({ load: load() }) },
     { ask: 'What if the body has a Burnmod?', go: 'Add a Burnmod', fiction: true,
       say: 'A Burnmod is living tissue that grows into the body. This one makes the lungs stiff, so the push cannot press them shut.', show: () => sim().tellInside({ load: load(), rebuilt: true }) },

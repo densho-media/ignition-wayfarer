@@ -22,7 +22,7 @@ askQuestion({
     { ...hold(MINUTE, '1 minute', { lying: false }), ask: 'What if the person stands?', go: 'Stand up',
       say: () => `Blood sinks into the legs and the brain gets too little. Even for one minute, ${times(sim().longest(MINUTE, { lying: false }))} is the limit.` },
     { ...hold(DAY, '1 day', { rebuilt: true }), ask: 'What if the body itself is changed?', go: 'Change the body', fiction: true,
-      say: () => `Our story gives the crew seven changes to the body. Together they allow ${times(sim().longest(DAY, { rebuilt: true }))} the weight for a day.` },
+      say: () => `Seven invented changes to the body, taken together, allow ${times(sim().longest(DAY, { rebuilt: true }))} the weight for a day.` },
     { show: () => sim().tell({ g: gentlest().g, lasting_s: DAY }), facts: () => [['Push of the ship', `${gentlest().g.toFixed(2)} times Earth weight`]],
       say: 'The longer a push lasts, the gentler it must be, so our ship pushes softly for weeks.' },
   ],
