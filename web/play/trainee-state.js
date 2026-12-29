@@ -24,7 +24,7 @@ export const CHECKPOINTS = freeze([
   { id: 'habitats', aside: true, stops: ['SECTOR_A1', 'SECTOR_A2', 'SECTOR_A3', 'LAP_A', 'TUBE_A', 'TRUNK', 'DECK_B', 'SECTOR_B1', 'SECTOR_B2',
     'SECTOR_B3', 'LAP_B', 'BACK_A'], open: launcher('interior/', '') },
   { id: 'experiments', aside: true, stops: ['fusion-ignition', 'fiji-drive', 'fusion', 'ignition', 'first-ignition', 'human-g', 'burn',
-    'flight', 'fortress', 'dust', 'protection', 'mission', 'compare', 'breakthrough-lab'],
+    'flight', 'fortress', 'dust', 'protection', 'leading-side', 'mission', 'compare', 'breakthrough-lab'],
     suggests: ['dust', 'fusion', 'fiji-drive'],
     open: stop => ({ href: `engineering/${stop}/`, start: null }) },
 ]);

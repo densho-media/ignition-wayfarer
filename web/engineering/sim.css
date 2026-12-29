@@ -1,14 +1,6 @@
-/* The layout every simulation page shares (tools/story_sim.py): the title line, the simulation on the first screen, the text below it. */
-.wrap.story:has(> .sim-title) { --story-gap: 10px; padding-top: 8px; }
-.sim-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; margin: 0; padding: 0; }
-.sim-title h1 { margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: 0.02em; }
-.sim-title p { margin: 0; font-size: 14px; color: var(--muted); }
+/* What the full lab of every simulation page shares (question.css lays the page out). */
 .sim-about { display: grid; gap: 12px; }
 .sim-about > * { margin: 0; }
-@media (max-width: 699px), (max-height: 499px) {
-  .sim-title h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .sim-title p { line-height: 1.35; }
-}
 
 /* Text that changes while a simulation runs has a fixed place, so it never moves the picture or the controls. */
 .burn #b-line { height: 10.2em; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -25,9 +17,8 @@
 .fx .fx-view-col { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .fx .fx-big[hidden] { display: flex; visibility: hidden; }
 
-/* What the shell announces about a running scenario takes the place of the title line on a phone instead of pushing the picture down. */
+/* What the shell announces about a running scenario lies over the page on a phone instead of pushing the picture down. */
 .wos-scn.below:not([hidden]) { position: absolute; z-index: 6; margin-top: 12px; }
-body:has(.wos-scn.below:not([hidden])) .sim-title p { visibility: hidden; }
 
 .flight .f-setup { display: grid; grid-template-columns: 1fr 1fr; }
 .flight .f-setup select { width: 100%; }

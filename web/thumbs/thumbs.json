@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "18c5449",
+ "git_revision": "ce16ebd",
  "thumbs": {
   "home": {
    "class": "MODEL",
@@ -1205,6 +1205,34 @@
      "digest": "7d140ae0cf81"
     }
    }
+  },
+  "sim-leading-side": {
+   "class": "SIM",
+   "alt": "The leading side simulation: Wayfarer from the side, with the dust coming at the end that flies first",
+   "method": "Chrome: engineering/leading-side/, the ship speeding up bow first, the side view without the readouts",
+   "source_size": [
+    1545,
+    592
+   ],
+   "files": {
+    "sim-leading-side-480.webp": {
+     "bytes": 2506,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-leading-side-960.webp": {
+     "bytes": 5640,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "ce16ebd"
   }
  }
 }

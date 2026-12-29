@@ -60,10 +60,10 @@ import story_how
 import story_parts
 import story_records
 import story_related
-import story_sim
+import story_question
 import visitor_words
 import web_identity
-from wos import SIM_BY_TITLE, SIM_NAME, THUMB_CLASS, THUMBS, thumb
+from wos import NEXT_SIM, SIM_BY_TITLE, SIM_NAME, THUMB_CLASS, THUMBS, thumb
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
@@ -387,10 +387,15 @@ def page(title, description, body, depth, revision, built, head='', kind='record
                                              f'<span aria-current="page">{esc(name)}</span></nav>\n')
     simulation = SIM_BY_TITLE[name] if crumb[0] == 'Simulations' else None
     body = body.replace('</header>', marks.key_line(up) + '\n</header>', 1)
-    if simulation:
+    slug = simulation['href'].split('/')[1] if simulation else None
+    if simulation and (ROOT / f'web/engineering/questions/{slug}.js').exists():
         breadcrumb = ''
-        head += f'\n<link rel="stylesheet" href="{up}engineering/sim.css">\n<link rel="stylesheet" href="{up}engineering/view-bar.css">'
-        body = story_sim.arrange(body, esc(simulation['line']), guide_strip(*guide) if guide else '')
+        head = f'''
+<link rel="stylesheet" href="{up}engineering/question.css">
+<link rel="stylesheet" href="{up}engineering/view-bar.css">
+<link rel="stylesheet" href="{up}engineering/sim.css">{head}
+<script type="module" src="{up}engineering/questions/{slug}.js"></script>'''
+        body = story_question.arrange(body, simulation, NEXT_SIM.get(name), up)
     elif guide:
         body = body.replace('</header>', '</header>\n' + guide_strip(*guide), 1) if '</header>' in body else guide_strip(*guide) + body
     return f'''<!doctype html>
@@ -3001,7 +3006,7 @@ def problems_page(entry, data, spec, out_dir, revision, built):
                                              body, 2, revision, built))
 
 
-PLAIN_PAGES = ('.', 'parts', 'problems', 'fusion-ignition', 'fusion', 'fiji-drive', 'ignition', 'dust', 'protection', 'mission', 'burn', 'human-g', 'flight',
+PLAIN_PAGES = ('.', 'parts', 'problems', 'fusion-ignition', 'fusion', 'fiji-drive', 'ignition', 'dust', 'protection', 'leading-side', 'mission', 'burn', 'human-g', 'flight',
                'fortress', 'first-ignition', 'build', 'compare', 'breakthrough-lab')
 
 
@@ -3017,6 +3022,7 @@ def build(root, site, revision=None, built=None, play=True):
     for src in (root / 'web/engineering').iterdir():
         if src.is_file():
             shutil.copy2(src, out / src.name)
+    shutil.copytree(root / 'web/engineering/questions', out / 'questions', dirs_exist_ok=True)
     entries, dropped = lab_entries()
     problem = lab2 = seq = None
     ignition = dust = fusion = False
@@ -3078,8 +3084,7 @@ def build(root, site, revision=None, built=None, play=True):
                 pages.append('engineering/mission/index.html')
         if data and data.get('contract') == 'WF_DUST_PROTECTION_SYSTEM':
             import story_protection
-            if story_protection.build(e, data, out / 'protection', revision, built, page):
-                pages.append('engineering/protection/index.html')
+            pages += story_protection.build(e, data, out, revision, built, page)
         if data and data.get('contract') == 'WF_SELECTIVE_FUSION' and not fusion:
             fusion = fusion_page(e, data, out / 'fusion', revision, built)
             pages.append('engineering/fusion/index.html')

@@ -2108,7 +2108,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # every fiction row at zero credit, the bore residual equal to the DUST-5 combined sizing, the Science Baseline by default,
             # a layer switch explains what it leaves bare, keyboard state change, no phone overflow
             if 'engineering/protection/index.html' in release.get('files', {}):
-                page.send('Page.navigate', {'url': url + 'engineering/protection/'})
+                page.send('Page.navigate', {'url': url + 'engineering/leading-side/#states'})
                 if page.wait('!!(window.__protection && window.__protection.ready)', 60):
                     dp = page.js("(() => { const P = window.__protection, D = P.data, base = P.state().view === 'baseline'; P.select('BRAKING'); const s = P.state(), b = D.states[s.i]; "
                                  "const bore = b.uncovered.find(u => u.zone === 'ENGINE_BORES'); P.layer('stern', false); const note = document.getElementById('layer-note').textContent; "
@@ -2119,10 +2119,12 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  "base, fic, note: note.includes('Stern Shield'), key: P.state().id === 'ENGINE_OUT', stowed: D.states[0].uncovered.length === 0, "
                                  "overflow: document.documentElement.scrollWidth > innerWidth}; })()")
                     ok = bool(dp) and all(v for k, v in dp.items() if k != 'overflow') and not dp['overflow']
-                    page.screenshot(out / 'phone_protection.png')
-                    record_check('dust protection: eight states, braking leads with the Stern Shield, zero fiction credit, bores match DUST-5, no overflow', ok, **(dp or {}))
+                    page.screenshot(out / 'phone_leading_side.png')
+                    record_check('leading side: eight states, braking leads with the Stern Shield, zero fiction credit, bores match DUST-5, no overflow', ok, **(dp or {}))
                 else:
-                    record_check('dust protection: the page starts', False)
+                    record_check('leading side: the page starts', False)
+                page.send('Page.navigate', {'url': url + 'engineering/protection/#watch'})
+                page.wait('!!window.__watch', 60)
                 front_watch = ("(async () => { const W = window.__watch; if (!W.ready) await W.begin(); const count = () => document.querySelector('#fw-count b').textContent; "
                          "const flip = k => document.querySelector(`[data-switch=${k}]`).click(), answer = (size, warning) => { W.choose('size', size); W.choose('warning', warning); return W.state().answer; }; "
                          "const answers = [answer('gram', 'none'), answer('gram', '30000'), answer('kilogram', '300000')], whole = count(); "

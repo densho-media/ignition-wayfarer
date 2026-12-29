@@ -23,10 +23,11 @@
  "sim-flight": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoYAA4APt0+s1SooiWjmAEQG4lnAMTYId9m+iye5jswAAD+8Ov+hW1ecCT31pNF4ggXC1lUQoS4f6WaQAA=",
  "sim-fortress": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoYAA4APt0+s1SooiWjmAEQG4lnAABc65eMFjt33gAAAP71ZtspF+ycRROXt9q/IMnpCwVKUTiTvemtLT/AAA==",
  "sim-fusion": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJaQDImCHfub99ythQAP7zAAvl4r0B5FfZQvGFUlZmMErbyPgAAA==",
- "sim-fusion-ignition": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoYAA4APt1eqU2opSQiMAgBEBuJZFefTKATjcq2qTbgAP7wQl5NI3FTrR7hbMlFxc6PYlDDcQDPOtCrXiAqBkVQiBmb+7GkvFPuCJ4qzmO9HocCFcAAAA==",
+ "sim-fusion-ignition": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZQC/OGlf27ZkfCmIhdAA/v6gHsL/kfqTTjnIX4DNonzXXFic/gkS7NqSDKPjxIauYNxdcGpdFlTkYbfZWoTCfe2KQBmEAAA=",
  "sim-human-g": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAgCdASoYAA4APt1apkyopSOiMAgBEBuJZ2kfADi6AAD+8HIB/fnUoH+zHutDXvkxr2vG6hwBh/lEeTrD30rQSvegAA==",
  "sim-ignition": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoYAA4APt1qqU4opqQiMAgBEBuJaQAAWvciO+wmai3mAAD+9FixT/xxTvi+cze9cCU6HaJKhQml83tJrEaf4Tjq5kRADo2UVzqZMTgN79fjcsOSsJeAAA==",
  "sim-lab": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAwCdASoYAA4APt1ep00opSOiMAgBEBuJaQAAetE8JhYAAP7w3f38jbuv+QW7ddF+hCzF7JD5O3nWVZSvXbjC/H83VpdiEgE0eAAA",
+ "sim-leading-side": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoYAA4APt0+s1SooiWjmAEQG4lnALsAaF+/3n9DeRAAAP79VKXFF/X7QRUKngIdnCtaqILJRcf2IuUtAu+jGeAA",
  "sim-mission": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoYAA4APt1gp00opaOiMAgBEBuJYwC7AGlw3C+lZntXoAAA/v5t6iRfDbq7I9jRAb3++Qu+0BsyhmHRSjO4HP9d4TsuRTzWz4AAAA==",
  "sim-protection": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwDKAB6XQwsHb2MkVndoAP7tKFBpKDdBiTnFOqHLOwa7qSHUdEcnDvzDwyjJo0WJBuA1Mogt9Sknt1+0xb1/rQ7zmaw8D9/jswyqpLOvReaVtAWqhgAA"
 }

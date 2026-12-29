@@ -88,3 +88,7 @@
   .dp .dp-stage { height: max(460px, calc(100dvh - var(--bar-h) - 260px)); }
 }
 @media (max-width: 760px) { .story table caption { display: block; text-align: left; padding-bottom: 8px; } }
+.q[data-mode="steps"] .dp .dp-stage > #dp-side { width: 100%; height: 100%; }
+.q[data-mode="lab"] .dp-side { top: 64px; }
+@media (max-width: 699px) { .q[data-mode="lab"] .dp-side { top: auto; } }
+.q[data-mode="lab"] .dp-banner { right: auto; max-width: calc(100% - 110px); }
