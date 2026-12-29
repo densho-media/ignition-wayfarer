@@ -53,7 +53,7 @@ def with_poster(simulation, thumb, up):
     gate = re.search(r'<div class="(?:[^"]* )?gate"[^>]*>', simulation)
     if not gate or '<img' in simulation[gate.end():gate.end() + 200]:
         return simulation
-    return f'{simulation[:gate.end()]}<img class="q-poster" src="{up}thumbs/{thumb}-960.webp" alt="" width="960" height="540">{simulation[gate.end():]}'
+    return f'{simulation[:gate.end()]}<img class="q-poster {thumb}" src="{up}thumbs/{thumb}-960.webp" alt="" width="960" height="540">{simulation[gate.end():]}'
 
 
 def arrange(body, simulation, following, up):

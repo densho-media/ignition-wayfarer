@@ -158,6 +158,13 @@ function fit() {
   const d = R / Math.sin(Math.min(vf, hf) / 2), dir = camera.position.clone().sub(controls.target).normalize();
   camera.position.copy(controls.target).addScaledVector(dir, d);
 }
+const CLOSE_LOOK = 0.5;
+let nameParts = null;
+function placeNames(width, height) {
+  const G = D.geometry, hot = G.zones[0];
+  const at = [['Radiators', (hot.x[0] + hot.x[1]) / 2, 0, G.r_outer * 0.7], ['Engines', G.x_aft - 10, 0, 0], ['Long beams', (G.farm_x[0] + G.farm_x[1]) / 2, 0, G.beam_r], ['Tanks', G.farm_x[1], 0, 0]];
+  nameParts(at.map(([name, ...place]) => { const p = v3(...place).project(camera); return { name, x: (p.x + 1) / 2 * width, y: (1 - p.y) / 2 * height }; }));
+}
 const FIRST_LOOK_FROM = [330, 260, 420];
 function wholeShip() {
   controls.target.set((D.geometry.x_aft + D.geometry.farm_x[1]) / 2, 0, 0);
@@ -172,8 +179,9 @@ function shareTheControls(canvas) {
   controls.maxDistance = 1600;
   const shipBounds = new THREE.Box3().setFromObject(ship);
   const view = createViewControls({ THREE, camera, controls, canvas, bounds: () => shipBounds, whole: wholeShip, meshes: () => [ship] });
-  $('.fx-view-col').append(view.controlRow());
   wholeShip();
+  return { whole: wholeShip, drag: view.modeButtons, close: () => { wholeShip(); camera.position.sub(controls.target).multiplyScalar(CLOSE_LOOK).add(controls.target); controls.update(); },
+    named: place => { nameParts = place; } };
 }
 function frame() {
   const box = $('#fx-stage').getBoundingClientRect();
@@ -181,6 +189,7 @@ function frame() {
     const w = Math.round(box.width), h = Math.round(box.height);
     if (renderer.domElement.width !== Math.round(w * renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit(); }
     controls.update(); renderer.render(scene, camera);
+    if (nameParts) placeNames(w, h);
   }
   requestAnimationFrame(frame);
 }
@@ -196,7 +205,7 @@ async function boot() {
   camera = new THREE.PerspectiveCamera(32, 1.6, 1, 5000); camera.position.set(...FIRST_LOOK_FROM);
   scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x20242c, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(200, 400, 300); scene.add(sun);
   build();
-  if (renderer) shareTheControls(canvas);
+  const look = renderer && shareTheControls(canvas);
   for (const b of document.querySelectorAll('.fx-ships button')) b.addEventListener('click', () => {
     ui.ship = b.dataset.ship; for (const x of document.querySelectorAll('.fx-ships button')) x.setAttribute('aria-selected', String(x === b));
     $('#fx-engine').closest('label').hidden = ui.ship !== 'wsi'; setColours(); });
@@ -206,6 +215,6 @@ async function boot() {
   $('#fx-engine').addEventListener('change', e => { ui.bigEngine = e.target.checked; setColours(); });
   if (renderer) { $('#fx-stage').classList.add('live'); requestAnimationFrame(frame); }
   ready = true;
-  window.__fortress = { ready, assess, ui, set: (ship, g, big = false) => { document.querySelector(`.fx-ships button[data-ship="${ship}"]`).click(); ui.bigEngine = big; $('#fx-engine').checked = big; gi.value = vOf(g); gi.dispatchEvent(new Event('input')); ui.g = g; $('#fx-g-out').textContent = `${g < 1 ? g.toFixed(2) : g.toFixed(1)} g`; setColours(); return assess(ship, g, big); }, data: D };
+  window.__fortress = { ready, look, data: D, assess, ui, set: (ship, g, big = false) => { document.querySelector(`.fx-ships button[data-ship="${ship}"]`).click(); ui.bigEngine = big; $('#fx-engine').checked = big; gi.value = vOf(g); gi.dispatchEvent(new Event('input')); ui.g = g; $('#fx-g-out').textContent = `${g < 1 ? g.toFixed(2) : g.toFixed(1)} g`; setColours(); return assess(ship, g, big); }, data: D };
 }
 boot();

@@ -5,7 +5,7 @@
 // The 3D station and the anatomy are generated here (no model file): ILLUSTRATIVE geometry, SIM numbers.
 import { createViewControls } from '../viewer/view-controls.js';
 import { init, params, newState, step, hold, envelope, column } from './human-model.js';
-import { couchParts, panoTurn, couchEye, archGroup, stationFov, trimRoom, crewFigure } from './couch-scene.js';
+import { couchParts, panoTurn, couchEye, archGroup, stationFov, trimRoom, crewFigure, drawWeightScreen } from './couch-scene.js';
 import { perceive, applyVision, Sound, Voice } from './senses.js';
 import { buildAnatomy } from './anatomy.js';
 
@@ -375,7 +375,7 @@ function updateStation(S, R, P, dt) {
   S.room.rotation.x = C.posture === 'upright' ? -Math.PI / 2 : trimRoom(S.trim); S.room.position.set(0, C.posture === 'upright' ? 0.75 : 0, C.posture === 'upright' ? 1.75 : 0);
   const heavy = P ? P.heavy : 0; S.hands.forEach((h, i) => { h.rotation.z = ui.motion ? 0.03 * heavy * Math.sin(S.t * 17 + i) : 0; });
   const alarm = R && R.r ? clamp((0.7 - R.r.capability) / 0.25) : 0; S.warn.intensity = 9 * alarm * (0.6 + 0.4 * Math.sin(S.t * 5)); S.key.intensity = 22 - 8 * alarm;
-  if ((S.n = (S.n || 0) + 1) % 4 === 0) drawScreen(S, R);
+  if ((S.n = (S.n || 0) + 1) % 4 === 0) (told ? drawPlainScreen : drawScreen)(S, R);
 }
 
 // ---- the anatomy (anatomy.js): your chest on the couch. The numbers (oxygen, breathing) are the model's; the geometry is ILLUSTRATIVE ----
@@ -472,6 +472,38 @@ function endRun() {
   else { setStage('compare'); compare(); }
 }
 function skip() { const R = ui.run; if (!R || R.over) return; let n = 0; while (!R.over && n++ < 400000) { R.gNow = gAt(R.s.t); const d = R.s.t < 40 ? 0.1 : 0.5; R.r = step(R.p, R.s, R.gNow, RUN.theta, d); shipStep(R, d); if (done(R)) R.over = { t: R.lostAt ?? R.s.t, why: R.r.worst_channel, conscious: R.s.conscious }; } endRun(); }
+
+// ---- the steps of the page: one burn played from one moment to another, or the chest under a chosen load ----
+let told = null, nameParts = null;
+const CLOSE_LOOK = 0.6;
+function tell({ from = 0, to = 0, seconds = 5, rebuilt = false }) {
+  startRun(rebuilt); sound.quiet();
+  const R = ui.run, until = t => {
+    while (R.s.t < t - 1e-9) { const d = Math.min(R.s.t < 40 ? 0.1 : 0.5, t - R.s.t); R.gNow = gAt(R.s.t); R.r = step(R.p, R.s, R.gNow, RUN.theta, d); shipStep(R, d); }
+  };
+  told = { R, until, at: from, to, rate: (to - from) / seconds };
+  until(ui.motion ? from : (told.at = to));
+}
+function tellInside({ load, rebuilt = false }) {
+  told = { inside: true };
+  ui.mods = rebuilt ? [...C.base, C.mod] : [...C.base];
+  toAnatomy(); ui.anat.goal = load; ui.anat.mod = 0;
+}
+const workTime = rebuilt => hold(params(rebuilt ? [...C.base, C.mod] : C.base), RUN.g, RUN.theta).operate;
+function drawPlainScreen(S, R) {
+  const able = !R?.r || R.r.capability >= K.OPERATE_CAP, minutes = Math.floor((R?.s.t ?? 0) / 60);
+  drawWeightScreen(S.screen, { g: R ? R.gNow : RUN.base, good: able, status: able ? 'You can do your job' : 'Too tired for your job', time: minutes ? `${minutes} min` : '' });
+  S.tex.needsUpdate = true;
+}
+function look(close) { ui.close = close; if (!close && ui.view === 'anatomy') anatomy.view(C.views, controls); resize(); }
+const NAMED = { lung: 'Lungs', heart: 'Heart', head: 'Head' };
+function placeNames() {
+  const box = $('#b-stage').getBoundingClientRect(), inside = ui.view === 'anatomy';
+  nameParts(!inside ? [] : Object.entries(NAMED).map(([layer, name]) => {
+    const at = new THREE.Box3().setFromObject(anatomy.layers[layer]).getCenter(new THREE.Vector3()).project(anatomy.camera);
+    return { name, x: (at.x + 1) / 2 * box.width, y: (1 - at.y) / 2 * box.height };
+  }));
+}
 
 // ---- understand, engineer ----
 const workCache = new Map();
@@ -584,7 +616,7 @@ function chapter(id) {
   C = CH[id] || CH.breath; RUN.g = C.g; RUN.theta = D.postures[C.posture].theta_deg; RUN.onset = C.onset || 0.5; ui.results = {}; colCache.clear();
   $('#b-chapter').textContent = `Chapter ${C.n} of 7 · ${C.title}`; $$('#b-chap button').forEach(b => b.setAttribute('aria-pressed', String(b.value === C.mod)));
   ui.anat.mod = 0;
-  try { history.replaceState(null, '', C.n > 1 ? `#${C.mod}` : location.pathname); } catch { /* file preview */ }
+  if ($('#q')?.dataset.mode !== 'steps') try { history.replaceState(null, '', C.n > 1 ? `#${C.mod}` : location.pathname); } catch { /* file preview */ }
   intro();
 }
 function intro() {
@@ -594,13 +626,14 @@ function intro() {
 function resize() {
   const cv = $('#b-gl'), box = $('#b-stage').getBoundingClientRect(); if (!renderer || !box.width) return;
   renderer.setPixelRatio(Math.min(box.width < 600 ? 1.5 : 1.75, devicePixelRatio || 1)); renderer.setSize(box.width, box.height, false);
-  for (const S of [station, anatomy]) { S.camera.aspect = box.width / box.height; S.camera.fov = S === station ? stationFov(box.width / box.height) : (box.width < box.height ? 58 : 38); S.camera.updateProjectionMatrix(); }
+  for (const S of [station, anatomy]) { S.camera.aspect = box.width / box.height; S.camera.fov = (S === station ? stationFov(box.width / box.height) : (box.width < box.height ? 58 : 38)) * (ui.close ? CLOSE_LOOK : 1); S.camera.updateProjectionMatrix(); }
   cv.style.width = '100%'; cv.style.height = '100%';
 }
 function frame(now) {
   ui.raf = requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - ui.last) / 1000 || 0); ui.last = now;
-  if (ui.stage === 'burn1' || ui.stage === 'burn2') advance(dt);
+  if (told) { if (told.R) { told.at = Math.min(told.to, told.at + dt * told.rate); told.until(told.at); } }
+  else if (ui.stage === 'burn1' || ui.stage === 'burn2') advance(dt);
   const R = ui.run, live = R && R.r, P = live ? perceive(R.r, R.s, R.p.body) : null, burning = ui.stage === 'burn1' || ui.stage === 'burn2';
   ui.phases = sound.update(burning ? P : null, burning && R ? clamp(R.gNow / RUN.g) : 0, dt);
   if (ui.view === 'station') { updateStation(station, R, P, dt); applyVision($('#b-gl'), $('#b-veil'), burning || ui.stage === 'limit' ? P : null, ui.vision); renderer.render(station.scene, station.camera); }
@@ -608,6 +641,7 @@ function frame(now) {
     const a = ui.anat; if (a.goal !== undefined && Math.abs(a.goal - a.load) > 0.01) { a.load += Math.sign(a.goal - a.load) * Math.min(Math.abs(a.goal - a.load), dt * 2.2); $('#a-load').value = a.load; } else a.goal = undefined;
     updateAnatomy(anatomy, dt); controls.update(); renderer.render(anatomy.scene, anatomy.camera);
   }
+  if (told && nameParts) placeNames();
   drawInstruments(R, P);
   const fx = $('#b-fx'); if (fx) fx.innerHTML = P && burning ? P.active.map(e => `<li><b>${e.label}</b> <span class="cls ${e.cls}">${e.cls}</span><br><span>${e.why}</span></li>`).join('') : '';
   $('#b-clock').textContent = R ? `Simulated time ${mmss(R.s.t)} · clock ×${R.over ? 0 : R.speed}${R.speed > 1 && !R.over ? ' (sound stays in real time)' : ''}` : 'Simulated time 00:00 · clock ×1';
@@ -635,6 +669,7 @@ async function boot() {
   $$('#b-chap button').forEach(b => { b.onclick = () => chapter(b.value); });
   addEventListener('resize', resize); resize(); chapter(location.hash.slice(1)); drawScreen(station, null);
   ui.last = performance.now(); ui.raf = requestAnimationFrame(frame);
-  window.__burn = { ready: true, ui, skip, startRun, toAnatomy, toDiscovery, fit, chapter, stack, RUN, station };
+  window.__burn = { ready: true, ui, skip, startRun, toAnatomy, toDiscovery, fit, chapter, stack, RUN, station, tell, tellInside, workTime, look, drag: view.modeButtons,
+    named: place => { nameParts = place; }, tellFreely: () => { told = null; look(false); chapter(C.mod); } };
 }
 boot();

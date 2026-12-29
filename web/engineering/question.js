@@ -65,9 +65,9 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
   let at = 0, opening = null;
   const ready = () => opening ??= Promise.resolve(open()).catch(error => { opening = null; throw error; });
 
-  function paint() {
-    const step = steps[at], next = steps[at + 1], values = now(step.facts) || [];
-    say.textContent = now(step.say);
+  function paint(loaded = true) {
+    const step = steps[at], next = steps[at + 1], values = loaded && now(step.facts) || [];
+    say.textContent = loaded || typeof step.say === 'string' ? now(step.say) : 'Loading…';
     ask.textContent = next?.ask || '';
     go.textContent = next?.go || (next ? 'Next' : 'Start again');
     go.classList.toggle('secondary', !next);
@@ -89,7 +89,7 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
       history.replaceState(null, '', at ? `#step-${at + 1}` : location.pathname);
       paint();
     } catch (error) {
-      paint();
+      paint(false);
       say.textContent = `The picture could not start: ${error.message}`;
     } finally {
       clearTimeout(slow);
@@ -118,7 +118,7 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
     if (target && $('q-deep').contains(target)) { $('numbers').open = true; target.scrollIntoView(); return; }
     if (location.hash.length > 1 || location.search.length > 1) { setLab(true); target?.scrollIntoView(); }
   }
-  paint();
+  paint(false);
   follow();
   addEventListener('hashchange', follow);
   if (opensAtOnce && page.dataset.mode === 'steps' && !STEP_ADDRESS.test(location.hash)) show(0);

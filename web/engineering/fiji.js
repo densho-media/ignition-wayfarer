@@ -146,11 +146,11 @@ function showThrust() {
     + `<tr><th>Duration</th><td>${dur(x.duration_s)}</td></tr>`
     + (x.propellant_t ? `<tr><th>Reaction mass</th><td>${f0(x.propellant_t)} t for the event</td></tr>` : '')
     + `</table><p class="meta">${esc(x.rules.join('; '))}.</p>`;
-  for (const b of $$('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === ui.mode);
+  for (const b of $$('[data-mode]', root)) b.setAttribute('aria-pressed', b.dataset.mode === ui.mode);
   for (const b of $$('[data-case]')) b.setAttribute('aria-pressed', b.dataset.case === ui.mass);
   return x;
 }
-for (const b of $$('[data-mode]')) b.addEventListener('click', () => { ui.mode = b.dataset.mode; showThrust(); });
+for (const b of $$('[data-mode]', root)) b.addEventListener('click', () => { ui.mode = b.dataset.mode; showThrust(); });
 for (const b of $$('[data-case]')) b.addEventListener('click', () => { ui.mass = b.dataset.case; showThrust(); });
 
 // ---- start ----------------------------------------------------------------------------------------------------------------------
