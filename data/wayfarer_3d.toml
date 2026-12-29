@@ -3829,7 +3829,7 @@ stop_m = [0.06, 0.28, 0.28]
 [forward_shield.rear_construction]
 status = "PROTOTYPE"
 unit = "m"
-rationale = "M4 slice 3, judgment, not engineering (AGENTS.md calculate constraints, model form). The shield's rear face is what the crew, drones and approaching craft see. Every truss node (spoke x ring on both chords, and each spoke's ends at the hub ring and the Crown housing) carries a gusset plate in its spoke's plane, so the conical truss reads as a jointed assembly; each plate follows the cone and stays inside the truss envelope (between truss_aft_at and skin_aft_at). The Crown housing's aft plate carries a dark rib on every bay partition (where the spokes land) and one ochre service hatch per bay for carriage maintenance from behind (Art Style Bible Objects & Tech: service access; the same ochre as the ring service covers), both inside the room between the plate and the truss envelope. Nothing touches the skin's sunward face, the Crown windows, shutters, carriages or their travel, the keels, ties or collar; shield radius, crown depth, truss depth and shadow margins are unchanged. Node, rib and hatch sizing, the hatch mechanism and the carriage service path are OPEN."
+rationale = "M4 slice 3, judgment, not engineering (AGENTS.md calculate constraints, model form). The shield's rear face is what the crew, drones and approaching craft see. Every truss node (spoke x ring on both chords, and each spoke's ends at the hub ring and the Crown housing) carries a gusset plate in its spoke's plane, so the conical truss reads as a jointed assembly; each plate follows the cone and stays inside the truss envelope (between truss_aft_at and skin_aft_at). The Crown housing's aft plate carries a dark rib on every bay partition (where the spokes land) and one ochre service hatch per bay for the energy store behind it (Art Style Bible Objects & Tech: service access; the same ochre as the ring service covers), both inside the room between the plate and the truss envelope. Nothing touches the skin's sunward face, the closed Crown bays, the keels, ties or collar; shield radius, crown depth, truss depth and shadow margins are unchanged. Node, rib and hatch sizing, the hatch mechanism and the way to the energy stores are OPEN."
 gusset_half_m = 0.9
 gusset_reach_m = 0.7
 gusset_thickness_m = 0.05
@@ -3862,8 +3862,8 @@ fixture_clear_m = 0.30
 # continuous layer, which stays whole behind every seam, so no new line of sight opens through the stack (seam_screen). Each plate hangs on three
 # tri-clamps (every other plate corner, as the shader's fasteners) and carries one ochre grapple socket at its centre for the Brow crawler or an
 # EVA crew to lift it out (forward_defense.regenerative escalation: panel replacement). Plates stay off every opening: whole tiling cells that
-# would reach an EYE port coaming, the Lance hole or a Crown port frame plus closeout_m are left out, so each opening sits in a plain closeout
-# field of the layer, framed by whole plates. The rim carries a segmented edge guard (rim_guard_*) that wraps the layer's outer edge, where
+# would reach an EYE port coaming, the Lance hole or a Crown port frame plus closeout_m are left out in the EYE well layouts; with the EYE turrets
+# the closed lattice of forward_shield.front_plates covers the whole face instead (issue 96). The rim carries a segmented edge guard (rim_guard_*) that wraps the layer's outer edge, where
 # grazing grains arrive; it ends inside r 45. Plate material, thickness, areal mass and the layer stack stay OPEN (forward_shield.stack, Eye 40!E33);
 # thickness here is a display value. seam_*: the design arrival cone and thermal range of the seam screen (attitude limit OD-015 OPEN).
 [forward_shield.bumper_facing]

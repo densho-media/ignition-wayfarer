@@ -406,13 +406,13 @@ id = "shield"
 phase = "P8"
 title = "Forward shield"
 select = ["kind:shield_*", "kind:truss_node", "kind:sector_frame", "kind:sector_keel", "kind:sector_tie", "kind:brow_panel_*", "kind:disruptor_*", "kind:bumper_*",
-          "kind:rim_guard", "id:M8.BROW.*", "kind:damage_cell", "kind:lance_canister", "kind:lance_brace", "kind:front_layer_frame", "kind:front_carrier", "kind:sensor_skin"]
+          "kind:rim_guard", "id:M8.BROW.*", "kind:damage_cell", "kind:lance_canister", "kind:lance_brace", "kind:front_layer_frame", "kind:front_carrier", "kind:sensor_skin", "kind:plate_magazine"]
 after = ["forward_structure", "tank_farm", "outer_frame"]
 rests_on = "the shield mount struts on the forward collar"
 why = """The 90 m conical shield closes the bow. It comes after the tank farm because it covers the vessels from forward, and it is
 built from the hub outward: spine column and hub plate, conical truss, the seven lance canisters, then the shield's own panels and the two
 front layers, which park just ahead of it."""
-detail = ["Shield spine column and hub plate", "Conical truss, spokes and nodes", "Sector keels and ties", "Shield panels and joints", "Seven lance canisters", "Two front layers on their frames"]
+detail = ["Shield spine column and hub plate", "Conical truss, spokes and nodes", "Sector keels and ties", "Shield panels and joints", "Seven lance canisters", "Two front layers of closed plates on their frames", "Magazine with 60 spare plates behind the rim"]
 open = ["WSI-P22: the shield and casing give geometric shadow out to r 37.0 m; validated dust and radiation protection is not established", "OD-014: shield stack, material and mass"]
 mass = ["forward_impact_shielding"]
 wsi_mass = ["forward_impact_shielding"]
@@ -426,10 +426,10 @@ select = ["kind:eye_*", "id:EYE_*", "id:WF.EYE.*", "kind:crown_*", "id:M8.CROWN.
 fallback = ["sub:S01"]
 after = ["shield"]
 rests_on = "the shield hub and rim"
-why = """The four EYE telescopes fold behind the closed Bow Shield, six scouts park in its rim, twelve dust guns sit behind flush doors, and the
-seven Dust Lances slide into their canisters. They are sensors and effectors, so they go in last on the bow, after the heavy panel work that could
+why = """The four EYE telescopes fold behind the closed Bow Shield, six scouts park in its rim, four dust guns fold away beside the telescopes on arms of
+their own, and the seven Dust Lances slide into their canisters. They are sensors and effectors, so they go in last on the bow, after the heavy panel work that could
 damage them."""
-detail = ["Four EYE telescopes with arms and leaf lids", "Six scouts", "Twelve dust guns behind their doors", "Seven Dust Lances with replaceable tips"]
+detail = ["Four EYE telescopes with arms and leaf lids", "Six scouts", "Four dust guns on arms, with their energy stores in the twelve closed bays", "Seven Dust Lances with replaceable tips"]
 open = ["OD-018: lance field and power"]
 mass = ["eye_sensors"]
 wsi_mass = ["eye_sensors"]
