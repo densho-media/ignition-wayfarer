@@ -48,7 +48,7 @@ def render(root=ROOT, functions=None, views=None, size=768, out_dir=None, detail
         if details:
             import modules
             anchors=modules.anchors(s)
-            for a,t in sorted(modules.assemblies(s['detail_packs']).items()):
+            for a,t in sorted(modules.linked(s['detail_packs']).items()):
                 q=anchors[t['anchor']]
                 if q['family']=='ring_sector' and q['function']==function and t['anchor'].split('.')[-2]=='1':
                     name=modules.asset_name(a)
