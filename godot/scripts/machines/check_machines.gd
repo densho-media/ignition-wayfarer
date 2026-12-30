@@ -8,6 +8,7 @@ const OWN_CHECKS := "res://scripts/machines/checks"
 const SEES_PAST_THE_WALL_M := 0.45     # the way in counts as clear only up to here within its reach, so a neighbour's wall is not taken for the machine
 const WAIT_AT_MOST_S := 60.0
 const HEADLESS_WINDOW := Vector2i(1280, 720)      # its own is too small to lay a panel out
+const STATES_AT_MOST := 12
 const LEARNING_POINT_WITHIN_M := 3.0
 
 var host: WfExcursion
@@ -68,6 +69,7 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 		await _touch(points, machine)
 	await _open(points, machine)
 	await _keys(points, machine)
+	await machine.check_in_the_room(self, points, i)
 	notes[machine.name] = {"distance_m": snappedf(host.actor.global_position.distance_to(points.centre(i)), 0.01), "opened_ms": opened_ms, "hours_to_the_limit": _hours_to_the_limit}
 
 ## The walk's Use on doors also says yes to the engineer, whose lessons keep Use for themselves.
@@ -80,6 +82,10 @@ func _pull(points: WfMachinePoints, machine: WfMachine) -> void:
 		points.sheet.pull(lever)
 
 func _touch(points: WfMachinePoints, machine: WfMachine) -> void:
+	_hours_to_the_limit = 0.0
+	if machine.dial().is_empty():
+		await _go_through_the_states(points, machine)
+		return
 	var live := points.live
 	var start := machine.dial()
 	var stopped_s := live.log.now_s
@@ -96,7 +102,7 @@ func _touch(points: WfMachinePoints, machine: WfMachine) -> void:
 		return live.waits() != WfLiveRing.Waits.FOR_NOTHING)
 	_expect(crossed_h[0] > 0.0 and float(machine.dial()["now"]) > float(start["now"]), "nothing gathers while %s stands still" % machine.name)
 	_hours_to_the_limit = snappedf(crossed_h[0], 0.01)
-	for other in points.machines.filter(func(taken): return not taken["machine"] is WfSenseRoom):
+	for other in points.machines.filter(func(one): return not one["machine"].dial().is_empty()):
 		_expect(is_equal_approx(other["machine"].people_feel(), machine.people_feel()), "%s and %s do not show the same ring" % [other["machine"].name, machine.name])
 	await player.shot("stopped " + machine.name, points.centre(points.open))
 	var waits_at := live.log.now_s
@@ -109,6 +115,22 @@ func _touch(points: WfMachinePoints, machine: WfMachine) -> void:
 	_pull(points, machine)
 	_expect(machine.runs(), "the levers do not start %s again" % machine.name)
 	await _until(func(): return machine.people_feel() <= 0.0)
+
+## A machine without a dial shows something new at every pull of its lever, until it is back where it began.
+func _go_through_the_states(points: WfMachinePoints, machine: WfMachine) -> void:
+	var began_with := machine.said()
+	var told := [began_with]
+	for pull in STATES_AT_MOST:
+		host.use()
+		await _frames(3)
+		_expect(points.sheet.words.text == machine.said(), "the panel of %s does not say what the lever did" % machine.name)
+		await player.shot("%s_%d" % [machine.name.to_snake_case(), pull], points.centre(points.open))
+		if machine.said() == began_with:
+			break
+		_expect(not machine.said() in told, "%s says the same after another pull" % machine.name)
+		told.append(machine.said())
+	_expect(told.size() > 1 and machine.said() == began_with, "the lever of %s does not come round" % machine.name)
+	notes[machine.name + " states"] = told.size()
 
 func _lamps_follow(points: WfMachinePoints) -> void:
 	await _frames(2)
@@ -131,6 +153,7 @@ func _open(points: WfMachinePoints, machine: WfMachine) -> void:
 func _keys(points: WfMachinePoints, machine: WfMachine) -> void:
 	var sheet := points.sheet
 	if not WfInput.uses_touch_labels():
+		await _frames(3)
 		var before := sheet.index_in_focus()
 		await _press("player.move_back")
 		if sheet.index_in_focus() == before:

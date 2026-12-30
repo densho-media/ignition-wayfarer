@@ -3,6 +3,8 @@ extends RefCounted
 ## One machine a visitor can see, touch and open. A new one is one file in machines/bays that extends this class and fills in what is its
 ## own; the sign on its bay, the panel, the keys, the finger and the time come from here (docs/IMPLEMENTATION.md, "Machine panels").
 
+const SHIP_TIME_H_S := 1.0 / 3600.0      # the pace of a panel at which nothing gathers: a second is a second
+
 var name := ""
 var icon := "machines"
 var bay := ""                           # the exported part it stands in, by its Blender name
@@ -12,6 +14,7 @@ var sign_above_deck_m := 1.95
 var sign_turns := true
 var stops_with := [0]                   # the levers that stop it altogether, for the check
 var stands_in := ""                     # a part of the ship at the place of a bay that is not built yet: checks and previews find the panel there
+var sign_faces_x := 0.0                 # -1 or 1 along the ship where the sign does not look towards the middle of the ring
 var live: WfLiveRing
 
 func letter() -> String:
@@ -23,6 +26,18 @@ func prepare() -> bool:
 
 func runs() -> bool:
 	return true
+
+## Once its bay is found: the place to look up other parts of the room (points.part).
+func settle_in(_points: WfMachinePoints) -> void:
+	pass
+
+## Further places on Touch beside the levers: [WfMenuPlace, what it does]. One that ends in leave closes the panel.
+func more_to_touch(_leave: Callable) -> Array:
+	return []
+
+## What its panel lets the visitor hear, told to the walk's sounds while it is open.
+func sounds(_heard: WfWalkSounds) -> void:
+	pass
 
 ## {"now", "good_to", "bad_from", "ends_at", "says"}: where the needle stands, between which marks it is well, and the number in words.
 func dial() -> Dictionary:
@@ -98,6 +113,13 @@ func out_ink() -> Color:
 
 func touch_picture() -> WfMenuPicture:
 	return WfMachineLoop.new(self)
+
+## What the machines' check tries in the room itself, once the panel has been gone through and is closed.
+func check_in_the_room(_check: WfMachinesCheck, _points: WfMachinePoints, _index: int) -> void:
+	pass
+
+func opened_picture(already_out: bool) -> WfMachineOpened:
+	return WfMachineOpened.new(self, already_out)
 
 ## The moving part in the middle of the machine.
 func draw_heart(on: CanvasItem, middle: Vector2, radius: float, seconds: float) -> void:

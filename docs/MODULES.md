@@ -77,6 +77,7 @@ A pack carrying a mass, density or centre-of-mass key is refused. Production det
 | `m7_ra1` | WF-RING-A | M7.RA1 on `WF-RING-A.SECTOR.1.1` | M7, `L4_VISUAL_ACCEPTED` |
 | `ra2_equip` | WF-RING-A | RA2.EQP, RA2.STO, RA2.SVC, RA2.FWB on `WF-RING-A.SECTOR.1.2` | pack, `L4_VISUAL_CANDIDATE` |
 | `ra3_garden` | WF-RING-A | RA3.GDN on `WF-RING-A.SECTOR.1.3` | pack, `L4_VISUAL_CANDIDATE` |
+| `ra_quiet_cabins`, `ra_gym`, `ra_clinic` (switched off, #400) | WF-RING-A | RA15.QUIET, RA75.GYM, RA90.CLINIC on `WF-RING-A.BAY.1.015`, `.075`, `.090` | pack, `L4_VISUAL_CANDIDATE` |
 | `m8_forward` | WF-FWD | M8.BROW.AFT, M8.CROWN.RIM on `WF-FWD.FORWARD_SHIELD.ORIGIN` | M8, `L4_VISUAL_CANDIDATE` |
 | `ra_galley` | WF-RING-A | RA.GAL on `WF-RING-A.BAY.1.315` | pack, off, `L4_VISUAL_CANDIDATE` |
 | `ra_long_table` | WF-RING-A | RA.TBL on `WF-RING-A.BAY.1.330` | pack, off, `L4_VISUAL_CANDIDATE` |

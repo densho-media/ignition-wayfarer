@@ -1,0 +1,58 @@
+# Detail pack ra_quiet_cabins (docs/MODULES.md, issue #400): three quiet cabins in the bay at 15 degrees of ring A. Switched off until the bay opens
+# (#379, #401). Cabins for sleep away from every machine: the beds float on soft mounts, the walls are lined, each door slides shut on a seal.
+# They belong to no named person. Sizes of the room repeat [ring_bays] of the opened ship; tests/test_rest_rooms.py compares them once it is there.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+views = ["overhead", "cutaway"]
+summary = "Quiet cabins: three beds on soft mounts behind lined walls and sealed sliding doors, with straps for the time without spin."
+
+[assembly."RA15.QUIET"]
+anchor = "WF-RING-A.BAY.1.015"
+zone = "ring-A bay at 15 degrees (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.17, -2.61, -3.48]
+envelope_max = [1.40, 0.06, 3.48]
+
+[params]
+room_u_m = [-0.17, 1.398]
+room_a_m = [-3.477, 3.477]
+room_high_m = 2.40
+rail_from_u_m = 1.32
+rail_h_m = [0.92, 0.98]
+free = { cabin_1 = [[-0.04, 0.52], [-3.40, -1.22]], cabin_2 = [[-0.04, 0.52], [-1.08, 1.08]], cabin_3 = [[-0.04, 0.52], [1.22, 3.40]], door_1 = [[-0.17, -0.04], [-2.05, -1.40]], door_2 = [[-0.17, -0.04], [0.27, 0.93]], door_3 = [[-0.17, -0.04], [2.60, 3.26]] }
+cabin_walls_a_m = [-1.15, 1.15]
+wall_m = 0.08
+front_u_m = [-0.15, -0.11]
+door_from_middle_m = 0.24
+door_clear_m = [0.72, 2.00]
+door_leaf_m = 0.028
+bed_m = [2.00, 0.74]
+bed_u_m = 0.93
+bed_top_m = 0.24
+mattress_m = 0.12
+mount_m = [0.055, 0.14]
+strap_x_m = [-0.45, 0.35]
+strap_w_m = 0.06
+shelf_h_m = 1.56
+sign_m = 0.22
+
+[materials]
+raq_wall = [0.50, 0.47, 0.42, 0.75, 0.0]
+raq_quilt = [0.30, 0.36, 0.36, 0.95, 0.0]
+raq_frame = [0.33, 0.34, 0.35, 0.45, 0.6]
+raq_door = [0.42, 0.29, 0.17, 0.60, 0.0]
+raq_seal = [0.03, 0.03, 0.035, 0.85, 0.0]
+raq_mount = [0.75, 0.33, 0.07, 0.70, 0.0]
+raq_linen = [0.72, 0.70, 0.65, 0.95, 0.0]
+raq_blanket = [0.13, 0.25, 0.29, 0.95, 0.0]
+raq_strap = [0.62, 0.40, 0.12, 0.85, 0.0]
+raq_lamp = [1.00, 0.72, 0.42, 0.40, 0.0, 1.6]
+raq_mark = [0.10, 0.16, 0.17, 0.60, 0.0]

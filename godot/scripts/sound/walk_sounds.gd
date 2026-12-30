@@ -39,6 +39,8 @@ func _listen(_dt: float) -> void:
 		airlock(host.airlock_visit.cycle, host.airlock_visit.chamber.global_transform * host.airlock_visit.chamber.at(1.4), 1.0, false)
 	if turned("station", host.station_target):
 		event("clamps" if host.station_target > 0.0 else "knock", "ship", THROUGH_STRUCTURE, 0.8, {"what": "" if host.station_target > 0.0 else "station:"})
+	if host.learning != null:
+		host.learning.sounds(self)
 	_words()
 
 func _bay_runs(ring: int) -> bool:
