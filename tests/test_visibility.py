@@ -86,6 +86,53 @@ class Lists(unittest.TestCase):
                          {'R room 1': {0, 1, 2}, 'R room 2': {0, 1, 3}, 'R room 3': {2}, 'STATIONARY 0 0 0': {1}})
 
 
+class ChangedShip(unittest.TestCase):
+    BEFORE = [f'P{i}' for i in range(PARTS)]
+    NOW = ['new', *(n for n in BEFORE if n != 'P9'), 'P9 again']
+
+    def again(self, places, **left_out):
+        lists = visibility.pack(SURVEY, SEEN, {1}, PARTS, SCENE, **left_out)
+        return visibility.places_again({'places': places}, lists, self.BEFORE, self.NOW, {'P9': ['P9 again']})
+
+    def test_a_kept_file_opens_again(self):
+        members, at = visibility.unpack(visibility.pack(SURVEY, SEEN, {1}, PARTS, SCENE))
+        self.assertEqual(members[at['R', (4, -5, 6)]], {2, 9})
+        self.assertEqual(members[at['R', (5, -5, 6)]], {2})
+        self.assertNotIn(('R', (6, -5, 6)), at)
+
+    def test_a_list_follows_its_parts_by_name(self):
+        again = self.again({'R room 1': {'frame': 'R', 'voxels': [[4, -5, 6]]}})
+        self.assertEqual({self.NOW[p] for p in again['base']['R room 1']}, {'P2', 'P9 again'})
+        self.assertEqual(again['fresh'], {})
+
+    def test_eye_positions_without_a_list_are_drawn_in_full(self):
+        again = self.again({'R room 1': {'frame': 'R', 'voxels': [[4, -5, 6], [4, -5, 7]]}, 'R room 7': {'frame': 'R', 'voxels': [[9, 9, 9]]}})
+        self.assertEqual(again['fresh'], {'R room 1': [[4, -5, 7]], 'R room 7': [[9, 9, 9]]})
+
+    def test_a_new_place_starts_from_the_lists_next_door(self):
+        places = {n: {'frame': 'R', 'voxels': [[4, -5, 6]] if i == 1 else [[9, 9, i]]} for i in range(10) for n in [f'R room {i}']}
+        base = self.again(places)['base']
+        self.assertEqual({self.NOW[p] for p in base['R room 3']}, {'P2', 'P9 again'})
+        self.assertEqual(base['R room 5'], set())
+
+    def test_an_unsafe_place_stays_without_a_list(self):
+        places = {'R room 1': SURVEY['places']['R room 1'], 'STATIONARY 0 0 0': SURVEY['places']['STATIONARY 0 0 0']}
+        self.assertEqual(self.again(places, rejected={'R room 1'})['base'], {})
+
+    def test_what_is_found_again_only_adds_to_a_list(self):
+        b = visibility.Bake.__new__(visibility.Bake)
+        b.survey = {'places': {n: {'frame': 'R', 'voxels': [[0, 0, 0]]} for n in ('R room 1', 'R room 2', 'R room 9')}}
+        b.frames, b.changed, b.base = ['R'] * 9, {8}, {'R room 1': {1}, 'R room 2': {2}, 'R room 9': {3}}
+        b.seen = {'R room 1': {4}, 'R room 2': set(), 'R room 9': set()}
+        for i in range(10, 20):
+            b.survey['places'][f'R room {i}'], b.seen[f'R room {i}'] = {'frame': 'R', 'voxels': [[0, 0, 0]]}, set()
+        shared = b.shared()
+        self.assertEqual([shared['R room 1'], shared['R room 2'], shared['R room 9']], [{1, 4}, {2, 4}, {3}])
+        b.seen['R room 1'] = {4, 8}
+        shared = b.shared()
+        self.assertEqual([shared['R room 1'], shared['R room 15'], shared['R room 16']], [{1, 4, 8}, set(), {8}])
+
+
 class Staleness(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

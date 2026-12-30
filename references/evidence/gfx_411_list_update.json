@@ -1,0 +1,97 @@
+{
+ "task": "#411: bring the lists of visible parts up to date after a change of the ship",
+ "evidence_class": "SW: software rendering (llvmpipe) on one cloud container with 4 cores; times are for such a container, no visitor's device was measured",
+ "example": {
+  "before": "main 785bb16, kept lists of that commit",
+  "after": "426d85b, the branch of #379 (first open bays)",
+  "parts": [
+   6319,
+   6556
+  ],
+  "parts_gone": 17,
+  "parts_new": 254,
+  "parts_changed": 13,
+  "where": "every bay of both rings"
+ },
+ "time": {
+  "update_min": 23.15,
+  "update_includes": "comparison, all pictures and one closing test round",
+  "build_of_the_ship_before_min": "about 7, not included",
+  "complete_drawing_h": "about 4, earlier record, not repeated here"
+ },
+ "same_test_on_both": {
+  "command": "visibility.py test, 16 eyes a place, 1000 outside views, 1600x900, seed 4242, not used before on either lists",
+  "updated_lists_on_the_ship_after": {
+   "walk_views": 10315,
+   "parts_missing": 4,
+   "pixels_missing": 12,
+   "worst_part_px": 9,
+   "losses_px": [
+    9,
+    1,
+    1,
+    1
+   ],
+   "outside_parts_missing": 8,
+   "outside_pixels_missing": 8
+  },
+  "complete_lists_on_the_ship_before": {
+   "walk_views": 9165,
+   "parts_missing": 7,
+   "pixels_missing": 7,
+   "worst_part_px": 1,
+   "losses_px": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "outside_parts_missing": 8,
+   "outside_pixels_missing": 9
+  }
+ },
+ "where_the_losses_come_from": {
+  "method": "the four lost views drawn again on both ships with the same eye, doors and ring angles",
+  "9 px, WF.ROTOR.1 corridor 50": "same 9 px on the ship before, and missing from its complete lists: inherited",
+  "1 px, WF.ROTOR.1 corridor 47": "same 1 px on the ship before: inherited",
+  "1 px, WF.ROTOR.2 corridor 9": "same 1 px on the ship before: inherited",
+  "1 px, WF.ROTOR.1 room 67": "0 px on both ships when drawn again: not explained"
+ },
+ "earlier_versions_of_the_tool": [
+  {
+   "new_parts_shared_with_places_next_door": "2 bins",
+   "seed_9000": {
+    "parts_missing": 14,
+    "pixels_missing": 119,
+    "worst_part_px": 45
+   },
+   "complete_lists_seed_9000": {
+    "parts_missing": 3,
+    "pixels_missing": 7,
+    "worst_part_px": 5
+   },
+   "cause": "new parts at the edge of sight"
+  },
+  {
+   "new_parts_shared_with_places_next_door": "4 bins, recalculated from the pictures of the run above, no run of its own",
+   "seed_9000": {
+    "worst_part_px": 4
+   },
+   "note": "5 or 6 bins found nothing more"
+  },
+  {
+   "new_parts_shared_with_places_next_door": "5 bins, the version of this change, one bin of margin",
+   "seed_4242": "see same_test_on_both"
+  }
+ ],
+ "game_check": "the baker's contract job passes with the updated lists on the ship after; godot/scripts/visibility is unchanged",
+ "limits": [
+  "One change of the ship was measured; one that touches more spots takes longer.",
+  "By lost parts the updated lists do no worse than the complete ones, by pixels and worst part they do (12 against 7, 9 against 1); the 9 px were lost before the update already.",
+  "The test samples views and proves nothing about views it did not draw. Complete lists lost up to 1,621 px with other seeds (#351).",
+  "Lists only grow, and places left out stay left out until a complete drawing."
+ ]
+}

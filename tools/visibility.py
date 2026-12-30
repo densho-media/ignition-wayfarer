@@ -1,6 +1,7 @@
 """Conservative visibility lists for the walk and the helm: which ship parts can be seen from each place an eye can reach.
 
     python3 tools/visibility.py bake    --project <Godot project with generated/> --out <work folder>
+    python3 tools/visibility.py update  --before <project the lists fit> --project <changed project> --out <work folder>        minutes, not hours
     python3 tools/visibility.py test    --project <project> --out <work folder> [--seed N]     fresh viewpoints against the lists
     python3 tools/visibility.py install --project <project> [--lists <file>]                   into generated/, only when they fit
     python3 tools/visibility.py check   --project <project> [--lists <file>]                   exit 1 when missing or out of date
@@ -8,7 +9,8 @@
 The kept lists are data/visibility/wf_seen_parts.json: a bake takes hours, so the build does not draw them, it only checks them.
 The project is the staged play project (`runs/<web run>/play/godot`). tools/visibility_bake.gd draws the real walk scene with every
 part in its own colour; this module shares out the work, joins the results, adds what a test still finds and drops the places that
-stay unsafe. The game reads the lists with godot/scripts/visibility/seen_parts.gd and draws everything whenever they do not fit.
+stay unsafe. `update` keeps the lists of the ship before a change, looks again only toward the spots where tools/ship_change.py finds a
+difference, and only ever adds parts to a list. The game reads the lists with godot/scripts/visibility/seen_parts.gd and draws everything whenever they do not fit.
 Standard library only; needs the pinned Godot and xvfb-run.
 """
 import argparse
@@ -24,6 +26,11 @@ import sys
 import tempfile
 import zlib
 
+import ship_change
+
+DEFAULTS = {'outside': 3000, 'rounds': 6, 'noticed': 1, 'test_eyes': 16, 'test_outside': 3000, 'seed': 9000}
+UPDATE_DEFAULTS = {**DEFAULTS, 'outside': 800, 'rounds': 1, 'noticed': 4, 'test_eyes': 8, 'test_outside': 400, 'seed': 1000}   # half an hour for a change of all bays
+
 ROOT = Path(__file__).resolve().parents[1]
 BAKER = Path(__file__).with_name('visibility_bake.gd')
 LISTS = 'generated/wf_seen_parts.json'
@@ -31,6 +38,7 @@ KEPT = ROOT / 'data/visibility/wf_seen_parts.json'
 FORMAT = 1
 VOXEL_M = 0.25
 NEXT_DOOR = 2
+CHANGED_PART_NEXT_DOOR = 5   # with 2 and 3, new parts were lost at the edge of sight; 4 was enough on the ship of #379 (#411)
 HUB_TUBE = 1
 ON_THE_AXIS = (99, 99)
 BAKE_PX, TEST_PX, PICTURE_PX = '1024x1024', '1600x900', '1055x487'
@@ -38,6 +46,7 @@ OUTSIDE_PX = '1536x1024'
 GLB_JSON = 0x4E4F534A
 SCENE_PX = '64x64'
 MOVED_WITHIN_M = 0.001
+PLACED_FIELDS = 7
 FRAMES_WITHOUT_LISTS = ('STATIONARY',)   # trunk, airlock and helm room: views through the turning hubs kept losing whole parts (#351)
 
 
@@ -76,18 +85,26 @@ def model_digest(glb):
     return hashlib.sha256(json.dumps(nodes).encode()).hexdigest()
 
 
-def scene_record(project, folder, engine=None):
-    """What the lists were drawn from: {'model', 'scene', 'moved'}. Read from the running walk scene, so a changed script counts only when it
-    places, cuts, hides or moves a ship part differently."""
+def scene_found(project, folder, engine=None):
+    """The ship parts as the running walk scene holds them, see _write_scene in tools/visibility_bake.gd."""
     project = Path(project)
     out = Path(folder).resolve() / 'scene.json'
     out.unlink(missing_ok=True)
     process = godot(project.resolve(), 'scene', out, SCENE_PX, headless=True, engine=engine)
     if process.wait() or not out.exists() or 'SCRIPT ERROR' in Path(f'{out}.log').read_text(errors='replace'):
         raise RuntimeError(f'scene: Godot failed, see {out}.log')
-    found = json.loads(out.read_text())
-    fixed = json.dumps([found['model_key'], found['fixed']], sort_keys=True).encode()
-    return {'model': model_digest(project / 'generated/wayfarer_docked.glb'), 'scene': hashlib.sha256(fixed).hexdigest(), 'moved': found['moved']}
+    return json.loads(out.read_text())
+
+
+def scene_record(project, folder, engine=None):
+    """What the lists were drawn from: {'model', 'scene', 'moved'}. Read from the running walk scene, so a changed script counts only when it
+    places, cuts, hides or moves a ship part differently."""
+    return record_of(project, scene_found(project, folder, engine))
+
+
+def record_of(project, found):
+    fixed = json.dumps([found['model_key'], [part[:PLACED_FIELDS] for part in found['fixed']]], sort_keys=True).encode()
+    return {'model': model_digest(Path(project) / 'generated/wayfarer_docked.glb'), 'scene': hashlib.sha256(fixed).hexdigest(), 'moved': found['moved']}
 
 
 def differs(baked, now):
@@ -190,7 +207,7 @@ def spread_round_the_ring(seen, places, frames):
     return out
 
 
-def with_neighbours(seen, places):
+def with_neighbours(seen, places, reach=NEXT_DOOR):
     """What the places next door see counts here too: a gap one eye looks through is easily missed from the few eyes of one place.
     A ring is closed, its rooms open into its corridor, and its tubes start in the trunk on the ship's axis."""
     def cell(name):
@@ -212,7 +229,7 @@ def with_neighbours(seen, places):
         if (frame, kind) != (other_frame, other_kind):
             return at_the_hub(a, b) or at_the_hub(b, a)
         steps = [abs(p - q) for p, q in zip(here, there)]
-        return all(min(n, turn[frame] - n) <= NEXT_DOOR for n in steps) if kind == 'deck' else all(n <= NEXT_DOOR for n in steps)
+        return all(min(n, turn[frame] - n) <= reach for n in steps) if kind == 'deck' else all(n <= reach for n in steps)
 
     return {name: set().union(*(seen[other] for other in seen if beside(name, other))) for name in seen}
 
@@ -265,8 +282,54 @@ def pack(survey, seen, outside, parts, drawn_from, rejected=()):
             'outside_box_m': survey['outside_box_m'], 'places_left_out': sorted(rejected), 'bits': packed(b''.join(rows)), 'grids': out}
 
 
+def unpack(lists):
+    """(members of every list, {(frame, voxel): list}) of a kept file."""
+    row = (lists['parts'] + 7) // 8
+    bits = zlib.decompress(base64.b64decode(lists['bits']))
+    members = [{p for p in range(lists['parts']) if bits[n * row + (p >> 3)] >> (p & 7) & 1} for n in range(lists['lists'])]
+    at = {}
+    for g in lists['grids']:
+        cells = zlib.decompress(base64.b64decode(g['cells']))
+        low, size = [round(c / g['voxel_m']) for c in g['from']], g['size']
+        for i, (n,) in enumerate(struct.iter_unpack('<H', cells)):
+            if n:
+                at[g['frame'], (low[0] + i % size[0], low[1] + i // size[0] % size[1], low[2] + i // size[0] // size[1])] = n - 1
+    return members, at
+
+
+def carried_over(members, before, now, successors):
+    """A list of the ship before the change in the part numbers of the ship now. A surface that another part carries now brings that part along."""
+    number = {name: i for i, name in enumerate(now)}
+    names = {before[p] for p in members}
+    names |= {b for a in names for b in successors.get(a, ())}
+    return {number[n] for n in names if n in number}
+
+
+def places_again(survey, lists, before, now, successors):
+    """Which places of the ship now get a list again: {'base': {place: parts kept from its list}, 'fresh': {place: voxels no eye reached before}}.
+    A place that had none stays without; one that is new, such as an opened bay, starts from the lists of the places next door."""
+    members, at = unpack(lists)
+    left_out = set(lists['places_left_out'])
+    base, fresh, opened = {}, {}, set()
+    for name, place in survey['places'].items():
+        if place['frame'] in FRAMES_WITHOUT_LISTS or name in left_out:
+            continue
+        had = [at.get((place['frame'], tuple(v))) for v in place['voxels']]
+        kept = set().union(*(members[n] for n in set(had) - {None}))
+        base[name] = carried_over(kept, before, now, successors)
+        new = [v for v, n in zip(place['voxels'], had) if n is None]
+        if new:
+            fresh[name] = new
+        if len(new) == len(had):
+            opened.add(name)
+    next_door = with_neighbours({name: base.get(name, set()) for name in survey['places']}, survey['places'])
+    base.update({name: next_door[name] for name in opened})
+    return {'base': base, 'fresh': fresh}
+
+
 class Bake:
     def __init__(self, project, folder, workers, only=''):
+        self.base, self.changed = {}, set()
         self.only = [f'--only={only}'] if only else []
         self.project, self.folder, self.workers = Path(project), Path(folder), workers
         self.folder.mkdir(parents=True, exist_ok=True)
@@ -286,14 +349,21 @@ class Bake:
         self.outside = {int(p) for v in views for p in v['seen']}
         self.rejected, self.rounds = set(), []
 
+    def shared(self):
+        """What the lists hold: everything found, shared with the places next door and round the ring, on top of what is kept from before."""
+        places = self.survey['places']
+        near_by = with_neighbours(self.seen, places)
+        changed = with_neighbours({n: parts & self.changed for n, parts in self.seen.items()}, places, CHANGED_PART_NEXT_DOOR) if self.changed else {}
+        return spread_round_the_ring({n: parts | changed.get(n, set()) | self.base.get(n, set()) for n, parts in near_by.items()}, places, self.frames)
+
     def write(self):
         self.rejected |= {name for name, place in self.survey['places'].items() if place['frame'] in FRAMES_WITHOUT_LISTS}
         self.outside &= set(self.survey['managed'])
-        seen = spread_round_the_ring(with_neighbours(self.seen, self.survey['places']), self.survey['places'], self.frames)
+        seen = self.shared()
         spec = pack(self.survey, seen, self.outside, len(self.manifest['nodes']), self.drawn_from, self.rejected)
         self.lists.write_text(json.dumps(spec, separators=(',', ':')) + '\n')
         self.state.write_text(json.dumps({'drawn_from': self.drawn_from, 'survey': self.survey, 'seen': {k: sorted(v) for k, v in self.seen.items()}, 'outside': sorted(self.outside),
-                                          'eyes': self.eyes, 'rejected': sorted(self.rejected), 'rounds': self.rounds}))
+                                          'base': {k: sorted(v) for k, v in self.base.items()}, 'changed': sorted(self.changed), 'eyes': self.eyes, 'rejected': sorted(self.rejected), 'rounds': self.rounds}))
 
     def load(self):
         s = json.loads(self.state.read_text())
@@ -302,6 +372,8 @@ class Bake:
             raise ValueError(f'{self.state} holds {why}: bake into a new folder')
         self.survey, self.eyes, self.rounds = s['survey'], s['eyes'], s['rounds']
         self.seen = {k: set(v) for k, v in s['seen'].items()}
+        self.base = {k: set(v) for k, v in s.get('base', {}).items()}
+        self.changed = set(s.get('changed', ()))
         self.outside, self.rejected = set(s['outside']), set(s['rejected'])
 
     def test(self, seed, eyes, outside_views):
@@ -328,6 +400,54 @@ class Bake:
         self.outside |= {x[0] for x in beyond}
 
 
+def update(args):
+    """Lists for a changed ship from those of the ship before. Returns why nothing can be kept, or ''."""
+    folder = Path(args.out)
+    (folder / 'before').mkdir(parents=True, exist_ok=True)
+    lists = json.loads((args.lists or KEPT).read_text())
+    b = Bake(args.project, folder, args.workers)
+    found = scene_found(args.before, folder / 'before')
+    why = differs(lists.get('drawn_from'), record_of(args.before, found))
+    if why:
+        return f'--before is {why} than the lists were drawn from'
+    old = ship_change.Ship(Path(args.before) / 'generated/wayfarer_docked.glb', json.loads((Path(args.before) / 'generated/manifest_docked.json').read_text()), found)
+    new = ship_change.Ship(b.project / 'generated/wayfarer_docked.glb', b.manifest, json.loads((folder / 'scene.json').read_text()))
+    change = ship_change.compare(old, new)
+    if change['why']:
+        return change['why']
+    b.survey = run(b.project, 'survey', folder, 'survey', '256x256', 1)[0]
+    again = places_again(b.survey, lists, old.names, new.names, change['successors'])
+    b.base, b.changed, b.rounds = again['base'], {i for i, n in enumerate(new.names) if n in change['changed']}, []
+    b.rejected = set(b.survey['places']) - set(b.base)
+    aim = folder.resolve() / 'aim.json'
+    slowest_first = sorted(b.base, key=lambda n: (n not in again['fresh'], n))
+    aim.write_text(json.dumps({'spots': change['spots'], 'fresh': again['fresh'], 'order': slowest_first, 'lists': {n: sorted(p) for n, p in b.base.items()}}))
+    print(json.dumps({'parts_changed': len(change['changed']), 'spots': {f: len(p) for f, p in change['spots'].items()}, 'places': len(b.base), 'new_eye_positions_in': len(again['fresh'])}), flush=True)
+    looks = run(b.project, 'walk', folder, 'again', BAKE_PX, b.workers, f'--aim={aim}', f'--quiet={args.quiet}', f'--least={args.least}', f'--most={args.most}', '--seed=1')
+    b.seen = {n: set() for n in b.survey['places']} | {n: {int(p) for p in r['seen']} for w in looks for n, r in w.items()}
+    b.eyes = {n: r['eyes'] for w in looks for n, r in w.items()}
+    b.outside = carried_over(unpack(lists)[0][lists['outside_list']], old.names, new.names, change['successors'])
+    if change['spots']:
+        views = run(b.project, 'outside', folder, 'outside_again', OUTSIDE_PX, b.workers, f'--aim={aim}', f'--most={args.outside // b.workers}', '--seed=1')
+        b.outside |= {int(p) for v in views for p in v['seen']}
+    b.write()
+    last_loss(b, args)
+    report(b)
+    return ''
+
+
+def last_loss(b, args):
+    """Tests the lists from fresh viewpoints and adds what is missing; a place that loses something in the last round is left out."""
+    for n in range(args.rounds):
+        lost, beyond, summary = b.test(args.seed + n, args.test_eyes, args.test_outside)
+        b.rounds.append(summary)
+        print(json.dumps(summary), flush=True)
+        b.extend(lost, beyond)
+        if n == args.rounds - 1:
+            b.rejected |= {name for name, found in lost.items() if any(x[1] >= args.noticed for x in found)}
+        b.write()
+
+
 def bake(args):
     b = Bake(args.project, args.out, args.workers, args.only)
     if args.resume and b.state.exists():
@@ -350,7 +470,7 @@ def bake(args):
 
 
 def report(b):
-    sizes = sorted(len(v) for v in spread_round_the_ring(with_neighbours(b.seen, b.survey['places']), b.survey['places'], b.frames).values())
+    sizes = sorted(len(v) for v in b.shared().values())
     print(json.dumps({'places': len(b.seen), 'left_out': sorted(b.rejected), 'parts': len(b.manifest['nodes']), 'managed': len(b.survey['managed']),
                       'per_place': {'least': sizes[0], 'median': sizes[len(sizes) // 2], 'most': sizes[-1]}, 'outside': len(b.outside),
                       'eyes': sum(b.eyes.values()), 'file_bytes': b.lists.stat().st_size}, indent=1))
@@ -358,8 +478,9 @@ def report(b):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=['bake', 'test', 'install', 'check'])
+    p.add_argument('command', choices=['bake', 'update', 'test', 'install', 'check'])
     p.add_argument('--project', type=Path, required=True)
+    p.add_argument('--before', type=Path, help='update: the staged project of the ship the kept lists were drawn from')
     p.add_argument('--out', type=Path)
     p.add_argument('--lists', type=Path)
     p.add_argument('--workers', type=int, default=os.cpu_count())
@@ -369,17 +490,27 @@ def main(argv=None):
     p.add_argument('--least', type=int, default=12, help='eyes per place at least')
     p.add_argument('--quiet', type=int, default=8, help='eyes in a row without a new part that end a place')
     p.add_argument('--most', type=int, default=48)
-    p.add_argument('--outside', type=int, default=3000, help='parallel pictures of the whole ship')
-    p.add_argument('--rounds', type=int, default=6, help='test and extend this often')
+    p.add_argument('--outside', type=int, help='parallel pictures of the whole ship')
+    p.add_argument('--rounds', type=int, help='test and extend this often')
     p.add_argument('--settled', type=int, default=3, help='a place that still loses parts in these last rounds ...')
     p.add_argument('--forgiven', type=int, default=0, help='... more than this often is left out: everything is drawn there')
-    p.add_argument('--noticed', type=int, default=1, help='pixels of 1600x900 from which a missing part counts for that; smaller ones are only added')
-    p.add_argument('--test-eyes', type=int, default=16)
-    p.add_argument('--test-outside', type=int, default=3000)
-    p.add_argument('--seed', type=int, default=9000)
+    p.add_argument('--noticed', type=int, help='pixels of 1600x900 from which a missing part counts for that; smaller ones are only added')
+    p.add_argument('--test-eyes', type=int)
+    p.add_argument('--test-outside', type=int)
+    p.add_argument('--seed', type=int)
     args = p.parse_args(argv)
+    for name, value in (UPDATE_DEFAULTS if args.command == 'update' else DEFAULTS).items():
+        if getattr(args, name) is None:
+            setattr(args, name, value)
+    if args.command == 'update' and not args.before:
+        p.error('update needs --before')
     if args.command == 'bake':
         bake(args)
+    elif args.command == 'update':
+        why = update(args)
+        if why:
+            print(f'{why}: a complete drawing is needed')
+        return bool(why)
     elif args.command == 'test':
         b = Bake(args.project, args.out, args.workers, args.only)
         b.load()
