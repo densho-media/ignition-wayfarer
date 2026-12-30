@@ -265,11 +265,34 @@ helm's outside view, the parts that can be seen from there. `godot/scripts/visib
 one for the camera in every frame. No list, or a doubt, means that everything is drawn: the trunk, the airlock, the helm room and the spacewalk have
 none, and a remote picture, the film sets and lists that do not fit the ship's files switch them off. `--without-lists` draws everything.
 
-- **Kept file:** `data/visibility/wf_seen_parts.json`. Drawing it takes about four hours on four cores, so the build only checks it.
+- **Kept file:** `data/visibility/wf_seen_parts.json`. Drawing it completely takes about four hours on four cores, so the build only checks it.
 - **Check:** the build starts the walk scene and compares the ship's meshes, every part's place, cuts and visibility, and where doors and rings
   move, with what the lists were drawn from. **A difference stops the build.** Changing a script without moving a part does not.
-- **When it stops:** draw the lists again, or delete the file, which is always safe: the game then draws every part.
+- **When it stops:** bring the lists up to date (`update`, minutes), or delete the file, which is always safe: the game then draws every part.
 - **Again:** always last, on the commit that holds every other change of the ship or the walk.
+
+**After a change of the ship: `update`.** It compares the ship the lists fit with the changed one, triangle by triangle, and looks again only
+toward the spots where a surface came, went or moved.
+
+```
+python3 tools/visibility.py update --before <staged project of the ship the lists fit> --project runs/<web run>/play/godot --out <folder>
+python3 tools/visibility.py test   --project <same> --out <folder> --leave-out --seed <one not used before>
+cp <folder>/wf_seen_parts.json data/visibility/ && python3 tools/visibility.py check --project <same>
+```
+
+- Both staged projects come from `workflow.py web --no-native-check`: `--before` in a worktree of the last commit whose lists fit, the changed
+  one where the build stopped at the lists. It leaves its project in `runs/<web run>/play/godot`.
+- For the first open bays (#379), which changed something in every bay of both rings, it took 23 minutes on four cores, after about 7 for the ship
+  before (`references/evidence/gfx_411_list_update.json`).
+- `tools/ship_change.py` finds the spots. A wall cut into other triangles, or carried by another part, is no change; a part whose name changed
+  hands its place on the lists to its successor.
+- It only ever adds parts to a list, so a part the lists missed before stays missed unless the test finds it. A place that loses more than specks (4 pixels) in the closing test, and every place that had no list before,
+  draws everything.
+- Eye positions that did not exist before, such as an opened bay, look all round; every other place looks toward the spots, near ones more often.
+- It refuses, and asks for the complete drawing, when the kept lists do not fit `--before` or the rings and drums stand or turn differently.
+- Lists only grow. Draw them completely now and then, when nobody waits for it.
+
+**The complete drawing: `bake`,** for the first lists and to shorten grown ones.
 
 ```
 python3 tools/visibility.py bake --project runs/<web run>/play/godot --out <folder> --rounds 3 --settled 0 --test-eyes 8 --test-outside 400

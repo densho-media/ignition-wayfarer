@@ -19,6 +19,8 @@ const LINE_EYE_R_M := 0.35
 const PIVOT_OVER_DECK_M := [1.35, 1.6]
 const CAMERA_TRIES := 12
 const TIMED_PICTURES := 5
+const AIMED_VIEWS := 2
+const COS_IN_VIEW := 0.75
 const RING_SPLIT_U_M := -0.3
 const SECTOR_HALF_WIDTH_M := 1.7
 const SECTOR_FROM_R_M := 25.1
@@ -105,6 +107,11 @@ func _set_doors(value_of: Callable) -> void:
 		walk.circ_doors[id]["value"] = value_of.call()
 	for id in walk.hatch:
 		walk.hatch[id]["value"] = value_of.call()
+	for bay in _bays():
+		walk.bay_fronts.set_shut(bay, 1.0 - value_of.call())
+
+func _bays() -> Array:
+	return walk.bay_fronts.bays if "bay_fronts" in walk else []
 
 func _survey() -> void:
 	_set_doors(func(): return 1.0)
@@ -298,7 +305,9 @@ func _write_scene() -> void:
 			for s in mesh.get_surface_count():
 				surfaces.append([mesh.surface_get_array_len(s), mesh.surface_get_array_index_len(s)])
 			meshes.append([surfaces, _rounded(mesh.get_aabb().position), _rounded(mesh.get_aabb().size)])
-		fixed.append([q["index"], str(item.name), q["role"], q["always"], item.visible, meshes, _placed(_carried_by(item).global_transform.affine_inverse() * item.global_transform)])
+		var carrier := _carried_by(item)
+		var at: Transform3D = walk.frames[carrier]["node"].global_transform.affine_inverse() * item.global_transform
+		fixed.append([q["index"], str(item.name), q["role"], q["always"], item.visible, meshes, _placed(at), carrier, _listed(at)])
 	for state in MOVED_STATES:
 		_pose_scene(state[0], state[1])
 		for id in walk.frames:
@@ -307,7 +316,11 @@ func _write_scene() -> void:
 			if q["index"] >= 0 and q["role"] == "door":
 				moved.append([str(q["item"].name), _placed(q["item"].global_transform)])
 	fixed.sort_custom(func(a, b): return [a[0], a[1]] < [b[0], b[1]])
-	_store({"model_key": WfSeenParts.model_key(walk.manifest), "fixed": fixed, "moved": moved})
+	var rest := {}
+	for id in walk.frames:
+		var at: Vector3 = walk.frames[id]["rest"]
+		rest[id] = [at.x, at.y, at.z]
+	_store({"model_key": WfSeenParts.model_key(walk.manifest), "fixed": fixed, "moved": moved, "rest_m": rest})
 
 func _pose_scene(angle: float, open: float) -> void:
 	for id in walk.frames:
@@ -316,14 +329,20 @@ func _pose_scene(angle: float, open: float) -> void:
 	_set_doors(func(): return open)
 	walk._apply_mechanisms()
 
-func _carried_by(item: Node) -> Node3D:
+func _carried_by(item: Node) -> String:
 	for id in walk.frames:
 		if id != "STATIONARY" and walk.frames[id]["node"].is_ancestor_of(item):
-			return walk.frames[id]["node"]
-	return walk.frames["STATIONARY"]["node"]
+			return id
+	return "STATIONARY"
 
 static func _rounded(v: Vector3) -> Array:
 	return [snappedf(v.x, SCENE_STEP), snappedf(v.y, SCENE_STEP), snappedf(v.z, SCENE_STEP)]
+
+static func _listed(t: Transform3D) -> Array:
+	var out := []
+	for v in [t.basis.x, t.basis.y, t.basis.z, t.origin]:
+		out.append_array([v.x, v.y, v.z])
+	return out
 
 static func _placed(t: Transform3D) -> Array:
 	return _rounded(t.basis.x) + _rounded(t.basis.y) + _rounded(t.basis.z) + _rounded(t.origin)
@@ -356,6 +375,8 @@ func _collect_parts() -> void:
 		index[str(nodes[i]["node"])] = i
 	var closure_nodes: Array = walk.closures.values().map(func(c): return c["node"])
 	var leaves: Array = walk.circ_doors.values().map(func(d): return d["node"])
+	for bay in _bays():
+		leaves.append_array(bay["leaves"].map(func(leaf): return leaf["node"]))
 	for item: GeometryInstance3D in root.find_children("*", "GeometryInstance3D", true, false):
 		var i: int = index.get(str(item.name).get_slice(".", 0), -1) if walk.ship.is_ancestor_of(item) else -1
 		var q := {"item": item, "index": i, "always": i < 0, "role": ""}
@@ -516,9 +537,13 @@ func _camera_eye(place: Dictionary) -> Transform3D:
 		return camera.follow(walk.get_world_3d().direct_space_state, walk.actor.get_rid(), pivot, look, up, float(walk.loco_params.get("camera_distance_m", 2.4)), 1.0 / 60.0)
 	return Transform3D(Basis.IDENTITY, Vector3.INF)
 
+## --aim=file: the ship changed at some spots only; see _look_again.
 ## --quiet=n: a place is done once n eyes in a row showed no new part (never before --least, never after --most eyes).
 ## --known=file: a test of baked lists; every part that shows and is not on them is reported with its pixels.
 func _walk() -> void:
+	if args.has("--aim"):
+		await _look_again()
+		return
 	var out := {}
 	var known: WfSeenParts = null
 	var testing := args.has("--known")
@@ -584,6 +609,88 @@ func _walk() -> void:
 		print("PLACE %s eyes %d parts %d lost %d" % [id, eyes, seen.size(), lost.size()])
 	_store(out)
 
+## Pictures toward the spots where the ship changed, from every place with a kept list ("lists"), until no part turns up that is not on it.
+## Eyes that could not be there before ("fresh": voxels of a place) look all round. Writes only the parts that are missing on the list.
+func _look_again() -> void:
+	var aim: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args["--aim"]))
+	var spots := _read_spots(aim)
+	var out := {}
+	var names: Array = aim["order"]
+	for n in names.size():
+		if not _mine(n):
+			continue
+		var id: String = names[n]
+		rng.seed = hash([id, int(args.get("--seed", "1")), "again"])
+		var known := {}
+		for part in aim["lists"][id]:
+			known[int(part)] = true
+		var fresh := {}
+		for v in aim["fresh"].get(id, []):
+			fresh[Vector3i(v[0], v[1], v[2])] = true
+		var added := {"frame": places[id]["frame"], "at": Array(places[id]["at"]).filter(func(p): return fresh.has(_voxel(p)))}
+		var found := {}
+		var eyes := [0, 0]
+		var views := 0
+		for all_round in [false, true]:
+			var from: Dictionary = added if all_round else places[id]
+			if from["at"].is_empty() or not all_round and (known.is_empty() or spots.is_empty()):
+				continue
+			var quiet := 0
+			while eyes[int(all_round)] < int(args["--least"]) or quiet < int(args["--quiet"]) and eyes[int(all_round)] < int(args["--most"]):
+				var i: int = eyes[int(all_round)]
+				_new_state(i % 2 == 1, 0.5 if i % 4 >= 2 else 0.0)
+				await _settled()
+				var stand := _stand(from, _eye_in(from))
+				var new_here := false
+				eye.fov = 90.0
+				for turned in _turns_all_round(stand) if all_round else _turns_toward(spots, stand.origin):
+					eye.global_transform = turned
+					views += 1
+					var picture := _seen()
+					for part in picture:
+						if not known.has(part):
+							new_here = new_here or not found.has(part)
+							found[part] = found.get(part, 0) + picture[part]
+				quiet = 0 if new_here else quiet + 1
+				eyes[int(all_round)] += 1
+		out[id] = {"eyes": eyes[0] + eyes[1], "views": views, "seen": found}
+		print("AGAIN %s eyes %s views %d missing %d" % [id, eyes, views, found.size()])
+	_store(out)
+
+static func _turns_all_round(stand: Transform3D) -> Array:
+	return FACES.map(func(face): return stand * Transform3D(Basis.looking_at(face[0], face[1]), Vector3.ZERO))
+
+static func _read_spots(aim: Dictionary) -> Array:
+	var out := []
+	for frame in aim["spots"]:
+		for p in aim["spots"][frame]:
+			out.append([frame, Vector3(p[0], p[1], p[2])])
+	return out
+
+func _spot_now(spot: Array) -> Vector3:
+	var f: Dictionary = walk.frames[spot[0]]
+	return f["node"].global_transform * (spot[1] - (f["rest"] as Vector3))
+
+## Two views at spots drawn by lot, near ones more often; the second at a spot the first does not show.
+func _turns_toward(spots: Array, at: Vector3) -> Array:
+	var ways: Array = spots.map(func(s): return _spot_now(s) - at)
+	var out := []
+	for n in AIMED_VIEWS:
+		var total := 0.0
+		var sums := PackedFloat64Array()
+		for way: Vector3 in ways:
+			total += 1.0 / (1.0 + way.length_squared())
+			sums.append(total)
+		if total == 0.0:
+			break
+		var toward: Vector3 = ways[mini(sums.bsearch(rng.randf() * total), ways.size() - 1)].normalized()
+		if toward.is_zero_approx():
+			toward = Vector3.RIGHT
+		var turned := Transform3D(Basis.looking_at(toward, Vector3.UP if absf(toward.y) < 0.9 else Vector3.RIGHT) * Basis(Vector3.BACK, rng.randf_range(0, TAU)), at)
+		out.append(turned)
+		ways = ways.filter(func(way): return way.normalized().dot(toward) < COS_IN_VIEW)
+	return out
+
 # ---- the whole ship from outside ---------------------------------------------------------------------------------------------------------
 
 ## Parallel pictures from every direction show whatever any eye outside the box round the ship can see, and whatever sunlight can reach.
@@ -598,6 +705,7 @@ func _outside() -> void:
 	var lost := []
 	var fresh_by_view := []
 	var picture_m := float(root.size.x) / root.size.y
+	var spots := _read_spots(JSON.parse_string(FileAccess.get_file_as_string(args["--aim"]))) if args.has("--aim") else []
 	for n in int(args["--most"]):
 		_new_state(n % 2 == 1, 0.5 if n % 4 >= 2 else 0.0)
 		await _settled()
@@ -606,6 +714,8 @@ func _outside() -> void:
 		var a := rng.randf_range(0, TAU)
 		var away := Vector3(y, sqrt(1 - y * y) * cos(a), sqrt(1 - y * y) * sin(a))
 		var focus := Vector3(rng.randf_range(-190, 180), rng.randf_range(-25, 25), rng.randf_range(-25, 25))
+		if not spots.is_empty():
+			focus = _spot_now(spots[rng.randi_range(0, spots.size() - 1)])
 		if testing:
 			var distance_m: float = [140.0, 250.0, 520.0, 1000.0, 1900.0][n % 5]
 			var box: Array = known._spec["outside_box_m"]
