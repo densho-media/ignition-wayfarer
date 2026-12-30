@@ -22,7 +22,7 @@ envelope_max = [1.411, 0.01, 3.50]
 
 [params]
 place = "A105"
-along_m = [-3.48, 3.48]
+along_m = [-3.475, 3.475]
 equipment_kg = 3300.0          # design value of the finished bay (lab/studies/habitat-bays)
 frame_at_m = [-3.38, -2.06, -0.64, 0.64, 2.06, 3.38]
 feed_at_m = { A = 2.72, B = -2.72 }
