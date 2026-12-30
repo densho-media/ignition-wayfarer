@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "6cbbf3d",
+ "git_revision": "426d85b",
  "thumbs": {
   "home": {
    "class": "MODEL",
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "6cbbf3d",
+   "revision": "426d85b",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -72,7 +72,7 @@
      ]
     }
    },
-   "revision": "6cbbf3d",
+   "revision": "426d85b",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
