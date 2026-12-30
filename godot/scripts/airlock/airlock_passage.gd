@@ -19,6 +19,7 @@ var ops
 var spec: Dictionary
 var cycle: WfAirlockCycle
 var chamber: WfAirlockChamber = null
+var suit_room: WfSuitRoom = null
 var path: WfHandPath
 var been_out := false
 var homeward := false
@@ -80,13 +81,21 @@ func start(kept: Dictionary) -> void:
 	else:
 		ops.say("Suited in the EVA airlock. The inner hatch shuts behind you, your tether is on the ring beside the outer hatch.")
 
+## The drum and its passages stand beside the hatch wherever the spacewalk starts.
+func stand_the_suit_room_outside() -> void:
+	if not WfSuitRoomPlan.on() or suit_room != null:
+		return
+	suit_room = WfSuitRoom.new(false)
+	ops.add_child(suit_room)
+	suit_room.make_solid(WfEvaWorld.LAYER_WORLD)
+
 func _build() -> void:
 	if built():
 		return
 	var out: Vector3 = ops.world.rail_up
 	cycle = WfAirlockCycle.new(spec)
 	cycle.reached.connect(_tell_the_state)
-	chamber = WfAirlockChamber.new(spec, cycle, out)
+	chamber = WfAirlockChamber.beside_the_trunk(spec, cycle, out)
 	path = chamber.path
 	ops.add_child(chamber)
 	if ops.ship != null:
@@ -182,6 +191,8 @@ func step(dt: float) -> void:
 		return
 	_reminder_s = maxf(0.0, _reminder_s - dt)
 	cycle.step(dt)
+	if suit_room != null:
+		suit_room.doors(cycle.inner, 0.0)
 	_step_solids()
 	if ops.rail.settled():
 		_lead_the_tether()
@@ -227,7 +238,7 @@ func _lead_the_tether() -> void:
 func _tell_the_state(state: String) -> void:
 	match state:
 		"CABIN":
-			ops.say("Cabin pressure. %s" % ("The suit can come off." if been_out else "You can start again or take the suit off."))
+			ops.say("Cabin pressure. %s" % ("Your stand waits in the suit room." if WfSuitRoomPlan.on() else "The suit can come off." if been_out else "You can start again or take the suit off."))
 			homeward = false
 		"VACUUM":
 			ops.say("Vacuum: nothing stirs any more. The outer hatch can open.")
@@ -244,12 +255,15 @@ func _tell_the_state(state: String) -> void:
 
 # ---- the two buttons -----------------------------------------------------------------------------------------------------------------------------
 
+func _inward() -> String:
+	return "To the suit room" if WfSuitRoomPlan.on() else "Suit off"
+
 func use_label() -> String:
 	if not inside():
 		return ""
 	match cycle.state():
 		"CABIN":
-			return "Suit off" if been_out else "Depressurise"
+			return _inward() if been_out else "Depressurise"
 		"VENTING", "FILLING", "OUTER_OPENING", "OUTER_CLOSING":
 			return "Cancel"
 		"VACUUM":
@@ -263,7 +277,7 @@ func other_label() -> String:
 		return ""
 	match cycle.state():
 		"CABIN":
-			return "Depressurise" if been_out else "Suit off"
+			return "Depressurise" if been_out else _inward()
 		"VACUUM":
 			return "Repressurise"
 	return ""
@@ -279,7 +293,7 @@ func _do(what: String) -> bool:
 	match what:
 		"":
 			return false
-		"Suit off":
+		"Suit off", "To the suit room":
 			go_inside()
 		"Depressurise":
 			refused = WfSession.eva_hold()
@@ -323,10 +337,16 @@ func go_inside() -> bool:
 		ops.say("The inner hatch stays locked until the chamber has cabin pressure (%.0f of %.0f kPa)." % [cycle.kpa, cycle.cabin_kpa()], false)
 		return false
 	WfInspection.on_exterior_exit(ops)
-	WfSession.walk = {"on": WfAirlockVisit.LINE_ID}
+	WfSession.walk = {"on": WfAirlockVisit.LINE_ID, "suited": WfSuitRoomPlan.on()}
 	leave_the_record_behind()
 	WfSession.switch("interior")
 	return true
+
+## In from anywhere outside at once. With a suit room the walk opens there, out of the suit; without one, where the visitor left it.
+func leave_for_inside() -> void:
+	leave_the_record_behind()
+	if WfSuitRoomPlan.on():
+		WfSession.walk = {"on": WfAirlockVisit.LINE_ID}
 
 func leave_the_record_behind() -> void:
 	left_by_the_walk = true
@@ -385,6 +405,8 @@ func _next_words() -> String:
 		"INNER_CLOSING", "INNER_OPENING", "INNER_OPEN":
 			return "The inner hatch is shutting."
 		"CABIN":
+			if WfSuitRoomPlan.on():
+				return "%s opens the way to the suit room; %s lets the air out." % ([use_key, go_key] if been_out else [go_key, use_key])
 			return "%s takes the suit off and leads back into the trunk." % use_key if been_out else "%s lets the air out; %s takes the suit off again." % [use_key, go_key]
 		"VENTING":
 			return "Wait for vacuum. %s brings the air back." % use_key

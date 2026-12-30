@@ -682,6 +682,35 @@ loop or the fan does not fit. Where a bay is also a learning point the machine a
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
 web package's native checks; it visits every file in the folder.
 
+`more_places()` puts further things to press on the machine's picture, `prepare()` loads what is the machine's own once its bay is found, and
+`let_go()` ends what the visitor holds. What only one machine does is tried by the file of the same name in `machines/checks/`. A machine whose bay is
+not in the ship yet names its place in `coming_at_deg`: visitors see nothing of it, and `scenes/excursion.tscn -- --tour --with-coming-bays` puts
+a plain front there (`WfComingBay`) with its panel. The native check `coming_bays` visits them all this way.
+
+**Food (#387).** `bays/food_*.gd` are the culture bay (A 225°), leaf and fruit farm (255°), staple farm (270°), mushroom bay (285°) and pantry (300°).
+`WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
+its own. Its `join()` turns the live ring to the layout "farms" as soon as one of these bays stands in the ship: ring A's Garden lamps rest, salad and
+tomatoes start in full light, potatoes at two thirds and wheat at one third, because the ring's cooler does not carry the Garden and the farms together
+(31 °C). `WfLiveRing.opening` is where a machine sets such a first state. Counted: one farm bay each of leaf and staple gives about 6 % of the crew's calories;
+all calories take about 15 bays of potatoes, all oxygen about 10. The Garden gets no food credit in the pantry's days. OPEN, and shown without a
+number: what mushrooms and cultures yield.
+
+**Atlas rules.** Each rule of the universe is one file in `scripts/atlas/rules/`; the Atlas finds it there (`WfAtlas`), no other file changes.
+`heat_never_disappears.gd` is an example. The file extends `WfAtlasRule` and gives:
+
+| | What to fill in |
+| --- | --- |
+| Where | `ring`, `bay_deg` (0 to 345 in steps of 15), `room` as it reads in "you will meet it in the ..." |
+| Say | `name` (up to about 22 letters, it stands on a phone beside its icon), `says` in one or two short sentences, `icon` |
+| Try | two or three `add_try(name, icon, what happens)`: ways to break the rule, and why it holds |
+| Show | `draw(on, within, tried, seconds)`: one scene, `tried` is `NO_TRY` or the number of the try (`atlas_look.gd`, `machine_look.gd`) |
+
+A rule lights up once its own bay is explored, and a bay is explored once a visitor has opened anything in it: a machine, a learning point or the
+Atlas itself. So a bay with a machine needs nothing more. A room without one names an exported part in `stands_at`; Use there shows the rule. The
+bays explored are kept in `WfSession.habitat["atlas"]`; there is no score and nothing is locked. The table and the wall map stand in the detail
+pack `ring_a_atlas`; until it is switched on the Atlas shows only with `--with-atlas`, at the shut wall of its bay. Check: `scenes/excursion.tscn
+-- --check-atlas --with-atlas --tour` (WF_GODOT_ATLAS), in the web package's native checks; it picks up every rule in the folder.
+
 A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
 the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).
 

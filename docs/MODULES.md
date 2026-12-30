@@ -276,6 +276,30 @@ asset split) follows the same proof, recorded before the change. An engineering 
 - Retired generated files are moved to `milestones/` by a full build. Detail assets are backed up there like every asset (newest three).
 - A failed integration is undone by resetting the integration branch to the last accepted commit and rebuilding (`all`).
 
+## Rooms in the rings' bays
+
+`src/wayfarer/ring_rooms.py` is the shared kit for packs that furnish a bay of a habitat ring. `Room` works in the bay's own coordinates (u to the bow, h above
+the floor, a along the floor from the bay's ring angle) and returns elements in the `ring_bay` frame. `failures` screens the result: inside the room, out of the
+way of the front and the grab rail, and few enough newtons on each fixing when the engine thrusts at 1.5 g with the bay's design equipment. Once
+`[ring_bays]` is in the ship values it also compares the pack's room sizes with them. Under thrust the aft wall is down, so everything is held on the tracks in
+the deck and the forward wall, and stands or seats take their load from the corridor side.
+
+The first rooms are ready and switched off until the opened bays are in the ship:
+
+| Pack | Rooms | For the walk |
+| --- | --- | --- |
+| `ring_a_air_bay` | air unit at 150°, in the order of the air: fan, trace filter, CO₂ trap, water maker, oxygen maker | one object per part, `Prod_RA_AIR_Fan`, `_Fan_Wheel` (turns about u), `_Trace_Filter`, `_CO2_Trap`, `_Water_Maker`, `_Oxygen_Maker`, `_Flows` |
+| `ring_a_exit` | stores and control post at 60°, two suit stands at 75° | stand places in `[params.exit]`; suits are hung by the walk; `Prod_RA_EXIT_POST_Screens` are bare, `_Drawings` hold their pictures |
+| `ring_b_navigation` | chart table at 90°, watch seats and view ahead at 105° | `Prod_RB_NAV_CHART_Chart_Surface` and `Prod_RB_NAV_WATCH_View_Ahead` are the faces for the live chart and sky |
+| `ring_a_culture_bay` | algae tubes, yeast tank, cell tank and jars at 225° | `Prod_RA_CULT_Yeast` carries the panel |
+| `ring_a_leaf_farm` | five tiers of salad and tomatoes under lamps at 255° | `Prod_RA_LEAF_Control_Board` carries the panel; lamps and plants are objects of their own |
+| `ring_a_staple_farm` | five tiers of potatoes and wheat under lamps at 270° | `Prod_RA_STAPLE_Control_Board` carries the panel |
+| `ring_a_mushroom_bay` | leaf bin, steam drum, dark shelves and fan at 285° | `Prod_RA_MUSH_Steam_Drum` carries the panel |
+| `ring_a_pantry` | two rooms of sealed boxes beside the spoke at 300° | `Prod_RA_PANTRY_A_Rack` carries the panel |
+
+`farm_racks.py` builds the racks of both farms and screens that their trays hold at least the bed areas of `data/ring_provisions.toml`; `machine_racks.py`
+holds the frame and name plate the cultures and mushrooms share. The farms take 8,800 to 9,000 triangles, more than the 7,000 a bay planned for Ship 3D.
+
 ## Session handoff template
 
 ```text
