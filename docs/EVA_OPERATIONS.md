@@ -188,6 +188,12 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
   chamber is drawn by the runtime, not built in the vehicle.
 - Check: `scenes/excursion.tscn -- --check-airlock --tour` (`check_airlock.gd`, `WF_GODOT_AIRLOCK`).
 
+**The suit taken apart (#394).** At the suit-up point Ops opens the suit of the spacewalk layer by layer: gas jets, backpack, outer shell, air
+bladder, cooling garment, body (`scripts/suit/`). Each layer has a drawing of what it does and one of what happens without it; put together
+again, its backpack stands open and Climb in suits up. Any suit stand opens it with `WfSuitView.open_over(hud, climb_in)`. The layers are
+the parts of `eva_instructor.glb` sorted by their assembly (`suit_layers.gd`), so it is the same suit and no second model. The wearer's
+body is not exported: the cooling garment's shape, drawn in by 5 mm, stands for it. Values that `data/eva_suit.toml` keeps OPEN read "open".
+
 **Out of a turning ring (#382).** From the hatch in ring A's roof (70.9°) to the main airlock and back while the ring turns, and what happens
 to somebody who lets go. Emergency and practice only, SIMULATION_ONLY: in a real rescue the ring stops first. No page links to it yet; it opens
 with `#exterior-ring-exit` or `--ring-exit` (start kind `RING_EXIT`, `eva/ring_exit/`). `src/wayfarer/ring_crossing.py` works out the way, its

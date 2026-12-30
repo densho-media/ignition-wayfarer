@@ -1,0 +1,187 @@
+# SYS-004 ring provisions: rates of the water, waste and food model (src/wayfarer/ring_provisions.py). Not canon and not a ship inventory.
+# The crew's O2, CO2, water turnover, food and waste rates and the food store stay in data/life_support.toml (owner study rows);
+# the crew's heat, vapour and CO2 in the cabin and all power stay in ring_services. Nothing here repeats them.
+# status: NASA (published reference value), LITERATURE (published elsewhere), DERIVED, PROTOTYPE (a choice of this project).
+# [[open]] lists what has no defensible value: it is shown as OPEN and never as a number.
+
+[ring_provisions]
+id = "WF.RING_PROVISIONS"
+version = 1
+status = "PROTOTYPE"
+notice = "SIMULATION: water, waste and food of both habitat rings. Study and PROTOTYPE values, nothing here is canon."
+bvad = "NASA/TP-2015-218570/REV2 Life Support Baseline Values and Assumptions Document (2022), https://ntrs.nasa.gov/citations/20210024855"
+
+[crew]
+urine_water = { value = 1.420, unit = "kg/CM-d", status = "NASA", source = "BVAD Table 3-31" }
+urine_solids = { value = 0.061, unit = "kg/CM-d", status = "NASA", source = "BVAD Table 3-31" }
+sweat_solids = { value = 0.027, unit = "kg/CM-d", status = "NASA", source = "BVAD Table 3-31" }
+fecal_water = { value = 0.101, unit = "kg/CM-d", status = "NASA", source = "BVAD Table 3-31" }
+fecal_solids = { value = 0.032, unit = "kg/CM-d", status = "NASA", source = "BVAD Table 3-31" }
+packaging = { value = 0.274, unit = "kg/CM-d", status = "NASA", source = "BVAD Table 4-40, nominal for 1.83 kg/CM-d of food and packaging" }
+adhered_food = { value = 0.10, unit = "kg/CM-d", status = "NASA", source = "BVAD Table 4-40, nominal" }
+adhered_food_moisture = { value = 0.464, unit = "-", status = "NASA", source = "BVAD Table 4-40" }
+goods_moisture = { value = 0.27, unit = "-", status = "DERIVED", source = "BVAD Table 4-43: wipes, toilet paper, gloves, tape and clothing weighted by mass" }
+
+[water]
+stock_days = { value = 3.0, unit = "days", status = "PROTOTYPE", source = "Water moving in one ring's loop: the owner's 72 h turnover for twelve (life_support WATER_LOOP_72H_12). The makeup store is OPEN" }
+strings_people = { value = 10.0, unit = "people", status = "PROTOTYPE", source = "One clean membrane string per ring: the ECLSS string at 1.7 x nominal (docs/MODEL.md, ra3_garden)" }
+machine_W = { value = 1000.0, unit = "W", status = "PROTOTYPE", source = "With the dryer 1.5 kW per ring: power.loads ECLSS.WATER, 3 kW nominal for both rings" }
+crop_reserve = { value = 0.5, unit = "-", status = "PROTOTYPE", source = "Share of the start stock the crops may not take from the crew" }
+slime_doubling_days = { value = 5.95, unit = "days", status = "LITERATURE", source = "Ellis et al. 1999, Microb. Ecol. 38, 330-347 (abstract): biofilm doubling times 2.3 to 15.4 days in drinking-water reactors; geometric mean. Not measured on this ship's membranes or feed" }
+slime_start = { value = 0.01, unit = "-", status = "PROTOTYPE", source = "Slime cover of a fresh membrane, share of full cover" }
+slime_full_flow = { value = 0.25, unit = "-", status = "PROTOTYPE", source = "Flow left under full slime cover" }
+swap_flush_kg = { value = 5.0, unit = "kg", status = "PROTOTYPE", source = "Water flushed into the brine at a membrane swap" }
+
+[waste]
+dryer_W = { value = 500.0, unit = "W", status = "PROTOTYPE", source = "Sized for one farm ring's wet waste; see machine_W" }
+dryer_efficiency = { value = 0.8, unit = "-", status = "PROTOTYPE", source = "Share of the heater's power that evaporates water" }
+brick_moisture = { value = 0.05, unit = "-", status = "PROTOTYPE", source = "Water left in a pressed brick; the ISS brine processor reports more than 95 % won from brine (https://ntrs.nasa.gov/citations/20260004140)" }
+
+[plants]
+led_efficacy = { value = 3.0, unit = "umol/J", status = "LITERATURE", source = "Horticultural LED fixtures 1.81 to 3.69 umol/J (Runkle, Michigan State University, 2022); limit about 4.1 for blue and red (Kusuma et al. 2020, doi 10.1038/s41438-020-0283-7)" }
+light_delivery = { value = 0.8, unit = "-", status = "NASA", source = "BVAD Table 4-86, light delivered to the canopy" }
+co2_full_ppm = { value = 330.0, unit = "ppm", status = "NASA", source = "BVAD 4.14.1.8: lower end of the crop models' range; growth falls in a straight line below it (PROTOTYPE shape)" }
+co2_zero_ppm = { value = 50.0, unit = "ppm", status = "PROTOTYPE", source = "Order of the CO2 compensation point of C3 plants" }
+humid_full_rh = { value = 0.75, unit = "-", status = "NASA", source = "BVAD 4.14.1.4: humidity the crop values hold for; transpiration falls to zero at saturation (PROTOTYPE shape)" }
+sugar_days = { value = 0.25, unit = "days", status = "PROTOTYPE", source = "Time constant of the sugar that carries growth and breathing through the night: most of it is used by morning" }
+solution_kg_m2 = { value = 5.0, unit = "kg/m2", status = "PROTOTYPE", source = "Nutrient solution held per tray area" }
+sugar_J_per_kg_C = { value = 3.90e7, unit = "J/kg", status = "DERIVED", source = "Heat of combustion of carbohydrate, about 468 kJ per mol of carbon" }
+
+# Crop values: BVAD Table 4-89 (light per day, photoperiod, growth period), 4-90 (harvest index, edible water), 4-91 (total dry growth, carbon
+# content, transpiration), 4-90 (inedible water 90 %), 4-97 (closure exponent), 4-99 (carbon use efficiency); closure_days from Equation 4-30 with Tables
+# 4-115 and 4-120 to 4-122 at 1,200 ppm. energy: USDA SR Legacy, kcal per kg fresh. serving_kg: most one person eats a day, PROTOTYPE.
+[crop.lettuce]
+title = "Leaf"
+light_mol_m2_d = 17.0
+photoperiod_h = 16.0
+cycle_days = 28.0
+dry_kg_m2_d = 0.00730
+harvest_index = 0.90
+edible_water = 0.95
+inedible_water = 0.90
+carbon = 0.40
+transpiration_kg_m2_d = 2.10
+closure_days = 27.5
+closure_exponent = 2.5
+carbon_use = 0.625
+energy_kcal_kg = 150.0
+energy_source = "USDA SR Legacy 169249, green leaf lettuce, raw"
+serving_kg = 0.25
+
+[crop.tomato]
+title = "Fruit"
+light_mol_m2_d = 27.0
+photoperiod_h = 12.0
+cycle_days = 85.0
+dry_kg_m2_d = 0.02317
+harvest_index = 0.45
+edible_water = 0.94
+inedible_water = 0.90
+carbon = 0.43
+transpiration_kg_m2_d = 2.77
+closure_days = 32.7
+closure_exponent = 2.5
+carbon_use = 0.65
+energy_kcal_kg = 180.0
+energy_source = "USDA SR Legacy, tomatoes, red, ripe, raw; record not opened for this model"
+serving_kg = 0.40
+
+[crop.potato]
+title = "Potato"
+light_mol_m2_d = 28.0
+photoperiod_h = 12.0
+cycle_days = 132.0
+dry_kg_m2_d = 0.03008
+harvest_index = 0.70
+edible_water = 0.80
+inedible_water = 0.90
+carbon = 0.41
+transpiration_kg_m2_d = 4.00
+closure_days = 34.9
+closure_exponent = 2.0
+carbon_use = 0.625
+energy_kcal_kg = 770.0
+energy_source = "USDA SR Legacy 170026, potatoes, flesh and skin, raw"
+serving_kg = 1.00
+
+[crop.wheat]
+title = "Wheat"
+light_mol_m2_d = 115.0
+photoperiod_h = 20.0
+cycle_days = 82.5
+dry_kg_m2_d = 0.0500
+harvest_index = 0.40
+edible_water = 0.12
+inedible_water = 0.90
+carbon = 0.42
+transpiration_kg_m2_d = 11.79
+closure_days = 17.1
+closure_exponent = 1.0
+carbon_use = 0.64
+energy_kcal_kg = 3270.0
+energy_source = "USDA SR Legacy 168890, wheat, hard red winter"
+serving_kg = 0.50
+
+# A lamp of its own burns through the photoperiod from start_h, in switched groups of these shares of its power. lamp = "GARDEN" is the ring's
+# existing Garden lighting, a day-averaged load of ring_services that already burns.
+[lamps]
+group_shares = [0.3333333333333333, 0.6666666666666666]
+status = "PROTOTYPE"
+
+[layout.today]
+title = "The rings as built: 4 m2 of Garden trays in each (12!A28)"
+beds = [
+  { ring = "A", id = "garden_leaf", crop = "lettuce", area_m2 = 3.0, plantings = 4, lamp = "GARDEN" },
+  { ring = "A", id = "garden_fruit", crop = "tomato", area_m2 = 1.0, plantings = 4, lamp = "GARDEN" },
+  { ring = "B", id = "garden_leaf", crop = "lettuce", area_m2 = 3.0, plantings = 4, lamp = "GARDEN" },
+  { ring = "B", id = "garden_fruit", crop = "tomato", area_m2 = 1.0, plantings = 4, lamp = "GARDEN" },
+]
+
+[layout.farms]
+title = "With the three farm bays of program 376, 31 m2 of trays each (PROTOTYPE)"
+beds = [
+  { ring = "A", id = "garden_leaf", crop = "lettuce", area_m2 = 3.0, plantings = 4, lamp = "GARDEN" },
+  { ring = "A", id = "garden_fruit", crop = "tomato", area_m2 = 1.0, plantings = 4, lamp = "GARDEN" },
+  { ring = "A", id = "farm_leaf", crop = "lettuce", area_m2 = 16.0, plantings = 4, lamp = "LAMP_LEAF", start_h = 16.0 },
+  { ring = "A", id = "farm_fruit", crop = "tomato", area_m2 = 15.0, plantings = 4, lamp = "LAMP_FRUIT", start_h = 0.0 },
+  { ring = "A", id = "farm_potato", crop = "potato", area_m2 = 25.0, plantings = 4, lamp = "LAMP_POTATO", start_h = 12.0 },
+  { ring = "A", id = "farm_wheat", crop = "wheat", area_m2 = 6.0, plantings = 4, lamp = "LAMP_WHEAT", start_h = 4.0 },
+  { ring = "B", id = "garden_leaf", crop = "lettuce", area_m2 = 3.0, plantings = 4, lamp = "GARDEN" },
+  { ring = "B", id = "garden_fruit", crop = "tomato", area_m2 = 1.0, plantings = 4, lamp = "GARDEN" },
+  { ring = "B", id = "farm_leaf", crop = "lettuce", area_m2 = 16.0, plantings = 4, lamp = "LAMP_LEAF", start_h = 16.0 },
+  { ring = "B", id = "farm_fruit", crop = "tomato", area_m2 = 15.0, plantings = 4, lamp = "LAMP_FRUIT", start_h = 0.0 },
+]
+
+[[open]]
+id = "WATER_MAKEUP"
+what = "The makeup water aboard. What the loop needs from it is counted as required, never as a stock that runs out."
+[[open]]
+id = "WATER_RECOVERY"
+what = "The verified recovery of the ship's membranes. The model runs the owner's 90 % scenario; 98 % is not achieved."
+[[open]]
+id = "SLIME_ON_SHIP"
+what = "How fast slime grows on these membranes with this feed, and how much flow it costs."
+[[open]]
+id = "O2_MAKING"
+what = "How the oxygen the plants do not give is made, and the water that takes. Only the plants' share is counted."
+[[open]]
+id = "GAS_AND_HEAT_OF_FARMS"
+what = "The cooling a farm bay gets of its own. Today every lamp heats the ring's one cabin."
+[[open]]
+id = "PLANTS_IN_HEAT_AND_COLD"
+what = "How growth changes with the air's temperature. The crop values hold near 23 C."
+[[open]]
+id = "NUTRIENT_SALTS"
+what = "The plants' salts, their stock and their way back out of the waste."
+[[open]]
+id = "SPOILAGE"
+what = "How long fresh food keeps and what kitchen peel is lost."
+[[open]]
+id = "DIET"
+what = "Vitamins, protein and fat. Only calories are counted."
+[[open]]
+id = "MUSHROOMS_AND_CULTURES"
+what = "Yield of the mushroom and culture bays."
+[[open]]
+id = "BRICK_VOLUME"
+what = "Density and use of the pressed waste."
