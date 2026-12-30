@@ -1,0 +1,50 @@
+# Detail pack ring_b_signal_room (docs/MODULES.md): where the ship writes home, ring B at 30 degrees.
+# Switched off until the opened bay is in the ship (#397). Every value is a PROTOTYPE choice.
+[pack]
+module = "WF-RING-B"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Signal room: the way of the light from the Earth to the ship over the whole wall, two seats before one key, a laser telescope and a rack of letters."
+
+[assembly."RB.SIGNAL.ROOM"]
+anchor = "WF-RING-B.BAY.2.030"
+zone = "ring-B bay 30 deg, signal room (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[params.room]
+place = "B030"
+along_m = [-3.477, 3.477]
+equipment_kg = 1000.0          # design value of the finished bay (lab/studies/habitat-bays)
+way_height_m = 1.58
+way_reach_m = 2.60             # from the middle of the wall to either end of the light's way; not to scale
+desk_height_m = 0.76
+seat_from_middle_m = 0.74
+seat_u_m = 0.42                # faces the bow, so thrust presses the sitter into the backrest
+side_at_m = 2.45
+
+[materials]
+signal_night = [0.018, 0.045, 0.070, 0.60, 0.0]
+signal_line = [0.30, 0.60, 0.62, 0.40, 0.0]
+signal_star = [0.92, 0.95, 1.0, 0.40, 0.0]
+signal_sea = [0.05, 0.22, 0.52, 0.35, 0.0]
+signal_land = [0.16, 0.36, 0.13, 0.70, 0.0]
+signal_shell = [0.78, 0.76, 0.70, 0.45, 0.0]
+signal_warm = [0.86, 0.38, 0.10, 0.45, 0.0]
+signal_wood = [0.34, 0.20, 0.105, 0.50, 0.0]
+signal_glass = [0.008, 0.016, 0.024, 0.10, 0.0]
+signal_cloth = [0.06, 0.20, 0.21, 0.92, 0.0]
+signal_paper = [0.86, 0.82, 0.72, 0.85, 0.0]
