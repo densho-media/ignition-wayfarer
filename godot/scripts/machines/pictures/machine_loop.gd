@@ -87,4 +87,4 @@ func _draw_the_dial(on: CanvasItem, reads: Dictionary) -> void:
 	on.draw_line(_dial_at, _dial_at + points_to * _dial_px * 0.84, WfMenuLook.INK, 3.0, true)
 	on.draw_circle(_dial_at, _dial_px * 0.1, WfMenuLook.INK, true, -1.0, true)
 	WfMenuLook.write(on, reads["says"], _dial_at + Vector2(0, _dial_px * 0.62), WfMenuLook.NAME_PX, WfMenuLook.INK)
-	WfMenuLook.write(on, machine.live.pace_in_words(), _dial_at + Vector2(0, _dial_px * 0.62 + 17.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
+	WfMenuLook.write(on, machine.pace_in_words(), _dial_at + Vector2(0, _dial_px * 0.62 + 17.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)

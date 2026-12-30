@@ -23,16 +23,18 @@ func _init() -> void:
 	icon = "runner"
 	bay = "Prod_RA75_GYM_Run_Board"
 	stands_in = "Ring_1_Circ_Light_1_12"
-	hours_pass = false
 
 func settle_in(points: WfMachinePoints) -> void:
 	_host = points.host
 	_layer = points.panel.get_parent()
 
+func pace_h_s() -> float:
+	return SHIP_TIME_H_S
+
 func throw_the_lever() -> void:
 	_does = LEVER_ORDER[_does]
 
-func left_alone() -> void:
+func let_go() -> void:
 	_does = Runs.STANDS
 
 func said() -> String:
@@ -94,11 +96,11 @@ func check_in_the_room(check: WfMachinesCheck, points: WfMachinePoints, _index: 
 	var host := points.host as WfExcursion
 	for sense in [1.0, -1.0]:
 		host.run_override = true
-		await check.until(func():
+		await check._until(func():
 			host.walk_override = _readout.way_round() * sense
 			return absf(_readout.ran.get(sense, weight_g(0.0)) - weight_g(sense * run_speed_m_s())) < 0.03)
 		await check.player.shot("gym_run_%s" % ("with" if sense > 0.0 else "against"), host.actor.global_position + _readout.way_round() * sense * 3.0 + host.ref_basis().y * host.EYE_UP)
 	host.run_override = false
 	host.walk_override = Vector3.ZERO
-	check.expect(_readout.knows_both(), "running does not change the visitor's weight: %s" % _readout.ran)
+	check._expect(_readout.knows_both(), "running does not change the visitor's weight: %s" % _readout.ran)
 	check.notes["ran_g"] = _readout.ran.values().map(func(weight): return snappedf(weight, 0.01))

@@ -3,6 +3,8 @@ extends RefCounted
 ## One machine a visitor can see, touch and open. A new one is one file in machines/bays that extends this class and fills in what is its
 ## own; the sign on its bay, the panel, the keys, the finger and the time come from here (docs/IMPLEMENTATION.md, "Machine panels").
 
+const SHIP_TIME_H_S := 1.0 / 3600.0      # the pace of a panel at which nothing gathers: a second is a second
+
 var name := ""
 var icon := "machines"
 var bay := ""                           # the exported part it stands in, by its Blender name
@@ -13,11 +15,14 @@ var sign_turns := true
 var stops_with := [0]                   # the levers that stop it altogether, for the check
 var stands_in := ""                     # a part of the ship at the place of a bay that is not built yet: checks and previews find the panel there
 var sign_faces_x := 0.0                 # -1 or 1 along the ship where the sign does not look towards the middle of the ring
-var hours_pass := true                  # an open panel speeds the ship's time up, so that the ring can be watched; off where nothing gathers
 var live: WfLiveRing
 
 func letter() -> String:
 	return ring.right(1)
+
+## Loads what is its own, once its place is found; false when it cannot work.
+func prepare() -> bool:
+	return true
 
 func runs() -> bool:
 	return true
@@ -29,10 +34,6 @@ func settle_in(_points: WfMachinePoints) -> void:
 ## Further places on Touch beside the levers: [WfMenuPlace, what it does]. One that ends in leave closes the panel.
 func more_to_touch(_leave: Callable) -> Array:
 	return []
-
-## The panel is closed, by the visitor or because they walked on.
-func left_alone() -> void:
-	pass
 
 ## What its panel lets the visitor hear, told to the walk's sounds while it is open.
 func sounds(_heard: WfWalkSounds) -> void:
@@ -58,6 +59,31 @@ func levers() -> Array:
 
 func throw_the_lever() -> void:
 	pass
+
+## The visitor closed its panel.
+func let_go() -> void:
+	pass
+
+## Ship time waits while its panel is open, for a reason of its own.
+func waits() -> bool:
+	return false
+
+## Ship hours in a second of its open panel.
+func pace_h_s() -> float:
+	return live.pace_h_s()
+
+func pace_in_words() -> String:
+	return live.pace_in_words()
+
+## The ring's doors it keeps shut now, and what it says to somebody who wants to open one.
+func holds_the_door(_id: String) -> bool:
+	return false
+
+func is_behind_the_doors(_turned_rad: float) -> bool:
+	return false
+
+func why_shut() -> String:
+	return ""
 
 ## Whatever changes the levers or the picture without a pull; the panel is drawn anew when it reads otherwise.
 func state_now() -> String:

@@ -674,7 +674,7 @@ extends `WfMachine` and gives:
 | See | `runs()`, `in_ink()`, `out_ink()`: the lit sign over the bay (`WfMachineSign`) turns and carries both colours, or stands still and red |
 | Touch | `throw_the_lever()` and `lever_name()`, or `levers()` for several; `dial()` (where the needle stands, good up to, bad from) and `also()` (other dials of the ring), from `WfRingDials` where they are shared; `said()` (one short sentence a state); `state_now()` when more than `runs()` changes the levers |
 | Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
-| More, where the room needs it | `hours_pass` off where nothing gathers in the ring, `more_to_touch()` for a second button, `opened_picture()` and `opened_says()` for another picture than the row of parts (`WfBodyOpened` hangs them on a body), `settle_in()` to take hold of real parts of the room, `left_alone()` to put them back, `sounds()` for what the open panel lets one hear, `check_in_the_room()` for what the check tries there |
+| More, where the room needs it | `more_to_touch()` for a second button, `opened_picture()` and `opened_says()` for another picture than the row of parts (`WfBodyOpened` hangs them on a body), `settle_in()` to take hold of real parts of the room, `let_go()` to put them back, `sounds()` for what the open panel lets one hear, `check_in_the_room()` for what the check tries there |
 
 Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, water and power for all panels, on `WfRingServices` and its log,
 kept in `WfSession.habitat`; never start a second model. It sets the clock for every panel: `waits()` stops ship time before anybody comes to
@@ -696,6 +696,18 @@ A machine whose bay is still closed names a corridor lamp beside it in `stands_i
 (A 165°, pack `ring_a_heat_bay`) and power (A 105°, pack `ring_a_power_bay`) wait that way. `WfRingTells` is what the walk itself notices of the
 live ring: lamps go dark with their load, and a sentence says once when it gets warm or stale. The power panel cuts a line with the service log's
 `open` and `reset`; its load switches act in both rings, because both hang on the same two lines.
+
+**Safety and balance (#386).** Both keep the ship's numbers in a pure module, which writes them with a rehearsed run as JSON for the game; the game's copy
+counts for itself and is compared with that run in the check. A machine with a model of its own loads it in `prepare()`, sets its own time with
+`pace_h_s()` and `waits()`, and ends what the visitor holds in `let_go()`; what only this machine does is tried by the file of the same name in
+`machines/checks/`.
+
+| Model | What it holds |
+| --- | --- |
+| `ring_leak.py`, `systems/ring_leak.gd` (`WfRingLeak`), `data/ring_leak.toml` | a 6 mm hole in the section behind the door beside the kit: air lost through it, the pull on the doors, foam that sets, new air from bottles, a plate for good. The machine's `holds_the_door()` keeps the real doors of that section shut from outside for the visitor, the automatic doors and the crew; from inside they open, and time waits before the air is too thin |
+| `ring_trim.py`, `systems/ring_trim.gd` (`WfRingTrim`), `data/ring_trim.toml` | twelve people on one side of the ring, water in three stores, and the wobble that is left. The wobble is taken as linear in the unbalance |
+
+Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md), switched off until the bays are open.
 
 **Atlas rules.** Each rule of the universe is one file in `scripts/atlas/rules/`; the Atlas finds it there (`WfAtlas`), no other file changes.
 `heat_never_disappears.gd` is an example. The file extends `WfAtlasRule` and gives:

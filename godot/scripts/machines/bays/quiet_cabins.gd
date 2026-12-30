@@ -21,7 +21,6 @@ func _init() -> void:
 	bay = "Prod_RA15_QUIET_Front_2"
 	stands_in = "Ring_1_Circ_Light_1_02"
 	sign_faces_x = -1.0
-	hours_pass = false
 
 func settle_in(points: WfMachinePoints) -> void:
 	_door = points.part(DOOR)
@@ -31,11 +30,14 @@ func settle_in(points: WfMachinePoints) -> void:
 func is_shut() -> bool:
 	return _shut
 
+func pace_h_s() -> float:
+	return SHIP_TIME_H_S
+
 func throw_the_lever() -> void:
 	_shut = not _shut
 	_slide(1.0 if _shut else 0.0, DOOR_MOVES_S)
 
-func left_alone() -> void:
+func let_go() -> void:
 	if _shut:
 		_shut = false
 		_slide(0.0, OPENS_AGAIN_S)
@@ -83,13 +85,13 @@ func parts() -> Array:
 func check_in_the_room(check: WfMachinesCheck, points: WfMachinePoints, index: int) -> void:
 	if _door == null:
 		return
-	await check.until(func(): return _over_the_opening == 0.0)
+	await check._until(func(): return _over_the_opening == 0.0)
 	var stood := _door.transform.origin
 	points.advance(index)
 	points.sheet.pull(0)
-	await check.until(func(): return _over_the_opening == 1.0)
-	check.expect(absf(_door.transform.origin.distance_to(stood) - DOOR_TRAVEL_M) < 0.02, "the cabin's door does not slide over its opening")
+	await check._until(func(): return _over_the_opening == 1.0)
+	check._expect(absf(_door.transform.origin.distance_to(stood) - DOOR_TRAVEL_M) < 0.02, "the cabin's door does not slide over its opening")
 	points.close()
 	await check.player.shot("quiet_cabin_door_in_the_room", points.centre(index))
-	await check.until(func(): return _over_the_opening == 0.0)
-	check.expect(_door.transform.origin.is_equal_approx(stood), "the cabin's door does not open again")
+	await check._until(func(): return _over_the_opening == 0.0)
+	check._expect(_door.transform.origin.is_equal_approx(stood), "the cabin's door does not open again")

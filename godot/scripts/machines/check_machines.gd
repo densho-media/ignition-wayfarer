@@ -2,8 +2,9 @@ class_name WfMachinesCheck
 extends RefCounted
 ## The machine panels as a visitor uses them (-- --check-machines --tour [--shots=DIR]): walk to each machine, stop it, watch the ring until time
 ## waits, start it again, take it apart part by part, and leave by the keys. A machine whose bay is not built yet is visited at its stand-in
-## (WfMachine.stands_in). Prints one WF_GODOT_MACHINES line and quits.
+## (WfMachine.stands_in). A machine that works another way has a file of its own name in checks/, whose touch(check, points, machine) uses it. Prints one WF_GODOT_MACHINES line and quits.
 
+const OWN_CHECKS := "res://scripts/machines/checks"
 const WAIT_AT_MOST_S := 60.0
 const HEADLESS_WINDOW := Vector2i(1280, 720)      # its own is too small to lay a panel out
 const STATES_AT_MOST := 12
@@ -22,11 +23,11 @@ func run(of: WfExcursion) -> void:
 	host = of
 	if DisplayServer.get_name() == "headless":
 		host.get_tree().root.size = HEADLESS_WINDOW
-	await frames(30)
+	await _frames(30)
 	player = WfCheckPlayer.new(host)
 	var points := host.learning
-	expect(points.machines.size() == WfMachinePoints.files().size() and not points.machines.is_empty(), "%d of %d machine files stand in the ship" % [points.machines.size(), WfMachinePoints.files().size()])
-	expect(points.stations.size() == points.doc["stations"].size(), "the learning points are not all there")
+	_expect(points.machines.size() == WfMachinePoints.files().size() and not points.machines.is_empty(), "%d of %d machine files stand in the ship" % [points.machines.size(), WfMachinePoints.files().size()])
+	_expect(points.stations.size() == points.doc["stations"].size(), "the learning points are not all there")
 	for i in range(points.stations.size(), points.stations.size() + points.machines.size()):
 		await _visit(points, i)
 	fails.append_array(player.fails)
@@ -47,19 +48,23 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 		fails.append("%s was not reached" % machine.name)
 		return
 	if points.stations.any(func(station): return points.centre_of(station["mesh"]).distance_to(points.centre(i)) < LEARNING_POINT_WITHIN_M):
-		expect(not points.is_machine(first_offer[0]), "the learning point of the bay is hidden behind %s" % machine.name)
-	await frames(20)
+		_expect(not points.is_machine(first_offer[0]), "the learning point of the bay is hidden behind %s" % machine.name)
+	await _frames(20)
 	player.ex.face(points.centre(i) - (host.actor.global_position + host.ref_basis().y * host.EYE_UP))
-	await frames(3)
-	expect(host.use_label() == "Use · " + points.short_offer(i), "in front of %s Use offers '%s'" % [machine.name, host.use_label()])
+	await _frames(3)
+	_expect(host.use_label() == "Use · " + points.short_offer(i), "in front of %s Use offers '%s'" % [machine.name, host.use_label()])
 	await player.shot("sign " + machine.name, points.centre_of(points.machines[i - points.stations.size()]["mesh"]))
-	expect(machine.runs(), "%s does not run at the start" % machine.name)
+	_expect(machine.runs(), "%s does not run at the start" % machine.name)
 	var began := Time.get_ticks_usec()
 	host.use()
 	var opened_ms := (Time.get_ticks_usec() - began) / 1000
-	await frames(3)
-	expect(points.sheet.visible and host._at_a_console(), "Use does not open the panel of %s" % machine.name)
-	await _touch(points, machine)
+	await _frames(3)
+	_expect(points.sheet.visible and host._at_a_console(), "Use does not open the panel of %s" % machine.name)
+	var own_check := OWN_CHECKS.path_join(machine.get_script().resource_path.get_file())
+	if ResourceLoader.exists(own_check):
+		await load(own_check).new().touch(self, points, machine)
+	else:
+		await _touch(points, machine)
 	await _open(points, machine)
 	await _keys(points, machine)
 	await machine.check_in_the_room(self, points, i)
@@ -84,30 +89,30 @@ func _touch(points: WfMachinePoints, machine: WfMachine) -> void:
 	var stopped_s := live.log.now_s
 	var name_before := points.sheet.main_name()
 	host.use()
-	expect(points.sheet.main_name() != name_before, "Use does not throw the lever of %s" % machine.name)
+	_expect(points.sheet.main_name() != name_before, "Use does not throw the lever of %s" % machine.name)
 	host.use()
 	_pull(points, machine)
-	expect(not machine.runs(), "the levers do not stop %s" % machine.name)
+	_expect(not machine.runs(), "the levers do not stop %s" % machine.name)
 	var crossed_h := [-1.0]
-	await until(func():
+	await _until(func():
 		if crossed_h[0] < 0.0 and float(machine.dial()["now"]) > float(machine.dial()["good_to"]):
 			crossed_h[0] = (live.log.now_s - stopped_s) / WfLiveRing.HOUR_S
 		return live.waits() != WfLiveRing.Waits.FOR_NOTHING)
-	expect(crossed_h[0] > 0.0 and float(machine.dial()["now"]) > float(start["now"]), "nothing gathers while %s stands still" % machine.name)
+	_expect(crossed_h[0] > 0.0 and float(machine.dial()["now"]) > float(start["now"]), "nothing gathers while %s stands still" % machine.name)
 	_hours_to_the_limit = snappedf(crossed_h[0], 0.01)
 	for other in points.machines.filter(func(one): return not one["machine"].dial().is_empty()):
-		expect(is_equal_approx(other["machine"].people_feel(), machine.people_feel()), "%s and %s do not show the same ring" % [other["machine"].name, machine.name])
+		_expect(is_equal_approx(other["machine"].people_feel(), machine.people_feel()), "%s and %s do not show the same ring" % [other["machine"].name, machine.name])
 	await player.shot("stopped " + machine.name, points.centre(points.open))
 	var waits_at := live.log.now_s
-	await frames(60)
-	expect(live.log.now_s == waits_at, "time goes on although people are unwell")
+	await _frames(60)
+	_expect(live.log.now_s == waits_at, "time goes on although people are unwell")
 	live.keep_in_session()
 	var again := WfLiveRing.new()
-	expect(again.load_once() and again.log.save() == live.log.save(), "the session does not keep what the visitor did")
+	_expect(again.load_once() and again.log.save() == live.log.save(), "the session does not keep what the visitor did")
 	await _lamps_follow(points)
 	_pull(points, machine)
-	expect(machine.runs(), "the levers do not start %s again" % machine.name)
-	await until(func(): return machine.people_feel() <= 0.0)
+	_expect(machine.runs(), "the levers do not start %s again" % machine.name)
+	await _until(func(): return machine.people_feel() <= 0.0)
 
 ## A machine without a dial shows something new at every pull of its lever, until it is back where it began.
 func _go_through_the_states(points: WfMachinePoints, machine: WfMachine) -> void:
@@ -115,18 +120,18 @@ func _go_through_the_states(points: WfMachinePoints, machine: WfMachine) -> void
 	var told := [began_with]
 	for pull in STATES_AT_MOST:
 		host.use()
-		await frames(3)
-		expect(points.sheet.words.text == machine.said(), "the panel of %s does not say what the lever did" % machine.name)
+		await _frames(3)
+		_expect(points.sheet.words.text == machine.said(), "the panel of %s does not say what the lever did" % machine.name)
 		await player.shot("%s_%d" % [machine.name.to_snake_case(), pull], points.centre(points.open))
 		if machine.said() == began_with:
 			break
-		expect(not machine.said() in told, "%s says the same after another pull" % machine.name)
+		_expect(not machine.said() in told, "%s says the same after another pull" % machine.name)
 		told.append(machine.said())
-	expect(told.size() > 1 and machine.said() == began_with, "the lever of %s does not come round" % machine.name)
+	_expect(told.size() > 1 and machine.said() == began_with, "the lever of %s does not come round" % machine.name)
 	notes[machine.name + " states"] = told.size()
 
 func _lamps_follow(points: WfMachinePoints) -> void:
-	await frames(2)
+	await _frames(2)
 	var is_lit := points.live.has_power("A", "LIGHT")
 	for lamp: OmniLight3D in points.tells.lamps_on("A", "LIGHT"):
 		if (lamp.light_cull_mask != 0) != is_lit:
@@ -137,27 +142,27 @@ func _open(points: WfMachinePoints, machine: WfMachine) -> void:
 	points.sheet.turn_to(WfMachineSheet.Page.OPEN)
 	for part in machine.parts():
 		host.use()
-		await frames(3)
-		expect(points.sheet.page == WfMachineSheet.Page.PART and points.sheet.title.text == part.name, "%s shows %s, not its %s" % [machine.name, points.sheet.title.text, part.name])
+		await _frames(3)
+		_expect(points.sheet.page == WfMachineSheet.Page.PART and points.sheet.title.text == part.name, "%s shows %s, not its %s" % [machine.name, points.sheet.title.text, part.name])
 	host.use()
 	host.use()
-	expect(points.sheet.page == WfMachineSheet.Page.TOUCH, "%s is not put together again" % machine.name)
+	_expect(points.sheet.page == WfMachineSheet.Page.TOUCH, "%s is not put together again" % machine.name)
 
 func _keys(points: WfMachinePoints, machine: WfMachine) -> void:
 	var sheet := points.sheet
 	if not WfInput.uses_touch_labels():
-		await frames(3)
+		await _frames(3)
 		var before := sheet.index_in_focus()
 		await _press("player.move_back")
 		if sheet.index_in_focus() == before:
 			await _press("player.move_right")
-		expect(sheet.index_in_focus() >= 0 and sheet.index_in_focus() != before, "the keys do not go from place to place")
+		_expect(sheet.index_in_focus() >= 0 and sheet.index_in_focus() != before, "the keys do not go from place to place")
 	await _press("exc.ops")
-	expect(sheet.page == WfMachineSheet.Page.OPEN, "Ops does not open %s" % machine.name)
+	_expect(sheet.page == WfMachineSheet.Page.OPEN, "Ops does not open %s" % machine.name)
 	await _press("ui.cancel")
-	expect(sheet.page == WfMachineSheet.Page.TOUCH and sheet.visible, "Esc does not go one step back")
+	_expect(sheet.page == WfMachineSheet.Page.TOUCH and sheet.visible, "Esc does not go one step back")
 	await _press("ui.cancel")
-	expect(not sheet.visible and points.open < 0, "Esc does not leave the panel")
+	_expect(not sheet.visible and points.open < 0, "Esc does not leave the panel")
 
 func _press(action: String) -> void:
 	for down in [true, false]:
@@ -165,19 +170,19 @@ func _press(action: String) -> void:
 		key.action = action
 		key.pressed = down
 		Input.parse_input_event(key)
-		await frames(2)
+		await _frames(2)
 
-func until(done: Callable) -> void:
+func _until(done: Callable) -> void:
 	var left := int(WAIT_AT_MOST_S * Engine.physics_ticks_per_second)
 	while not done.call() and left > 0:
 		left -= 1
 		await host.get_tree().physics_frame
-	expect(left > 0, "waited %d s in vain" % int(WAIT_AT_MOST_S))
+	_expect(left > 0, "waited %d s in vain" % int(WAIT_AT_MOST_S))
 
-func frames(count: int) -> void:
+func _frames(count: int) -> void:
 	for i in count:
 		await host.get_tree().process_frame
 
-func expect(holds: bool, otherwise: String) -> void:
+func _expect(holds: bool, otherwise: String) -> void:
 	if not holds:
 		fails.append(otherwise)

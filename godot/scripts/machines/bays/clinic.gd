@@ -23,7 +23,6 @@ func _init() -> void:
 	icon = "heart"
 	bay = "Prod_RA90_CLINIC_Figure"
 	stands_in = "Ring_1_Circ_Light_1_14"
-	hours_pass = false
 
 func settle_in(points: WfMachinePoints) -> void:
 	for mod in LAYERS_IN_THE_ROOM:
@@ -33,6 +32,9 @@ func settle_in(points: WfMachinePoints) -> void:
 
 func wears() -> Array:
 	return STAGES[_stage]["wears"]
+
+func pace_h_s() -> float:
+	return SHIP_TIME_H_S
 
 func throw_the_lever() -> void:
 	_stage = (_stage + 1) % STAGES.size()
@@ -79,9 +81,9 @@ func _part(called: String, drawn_as: String, mod: String, because: String, shown
 func check_in_the_room(check: WfMachinesCheck, points: WfMachinePoints, index: int) -> void:
 	if points.part(bay) == null:
 		return
-	check.expect(_layers.size() == LAYERS_IN_THE_ROOM.size(), "the figure has %d of its layers" % _layers.size())
+	check._expect(_layers.size() == LAYERS_IN_THE_ROOM.size(), "the figure has %d of its layers" % _layers.size())
 	throw_the_lever()
-	check.expect(_layers.keys().all(func(mod): return ((_layers[mod][0] as MeshInstance3D).layers != 0) == (mod == "heart")), "the figure does not wear only the heart")
+	check._expect(_layers.keys().all(func(mod): return ((_layers[mod][0] as MeshInstance3D).layers != 0) == (mod == "heart")), "the figure does not wear only the heart")
 	await check.player.shot("clinic_only_the_heart", points.centre(index))
 	while _stage != 0:
 		throw_the_lever()

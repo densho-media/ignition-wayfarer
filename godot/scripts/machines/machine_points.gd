@@ -57,6 +57,8 @@ func _take_in(machine: WfMachine) -> void:
 		return
 	machine.live = live
 	machine.settle_in(self)
+	if not machine.prepare():
+		return
 	var sign := WfMachineSign.new(machine)
 	sign.hang_on(mesh, _up_in(mesh))
 	machines.append({"machine": machine, "mesh": mesh, "sign": sign})
@@ -100,6 +102,19 @@ func in_reach(p: Vector3, zone: String) -> int:
 			return nearest
 	return super(p, zone)
 
+## Why the ring's door stays shut, or "" while nothing holds it. Nobody is kept in: from inside the closed section every door opens.
+func holds_shut(door_id: String) -> String:
+	for q in machines:
+		var machine: WfMachine = q["machine"]
+		if machine.holds_the_door(door_id) and not machine.is_behind_the_doors(_turned_rad()):
+			return machine.why_shut()
+	return ""
+
+## How far round the ring the visitor stands, from the middle of its first sector.
+func _turned_rad() -> float:
+	var p: Vector3 = host.actor.global_position
+	return atan2(p.y, -p.z) - float(host.stages["circuit"][host.walk_zone]["phase_rad"])
+
 ## A machine and the engineer's lever or the engineer may stand side by side: Use goes to the one the visitor looks at.
 func is_looked_at_before(other: Vector3) -> bool:
 	var i: int = host._learning_in_reach()
@@ -139,10 +154,9 @@ func close() -> void:
 	if not is_machine(open):
 		super()
 		return
-	var left := machine_at(open)
+	machine_at(open).let_go()
 	open = -1
 	sheet.close()
-	left.left_alone()
 
 func remote_camera() -> Dictionary:
 	return {} if is_machine(open) else super()
