@@ -45,8 +45,7 @@ static func with_layout(ring_services: WfRingServices, package: Dictionary, layo
 	a.SUGAR_PER_C = a.CO2_PER_C + a.H2O_PER_C - a.O2_PER_C
 	return a
 
-static func _with_machines(from: WfRingServices, machines: Array) -> WfRingServices:
-	var to := WfRingServices.new()
+static func _with_machines(from: WfRingServices, machines: Array, to := WfRingServices.new()) -> WfRingServices:
 	for field in ["doc", "k", "slots", "conv_slots", "lru", "verified", "errors", "R", "R_V", "M_CO2", "H_FG", "CP_AIR", "CP_W", "M_AIR", "COIL_TOLERANCE_K", "COIL_MAX_ITERATIONS"]:
 		to.set(field, from.get(field))
 	to.p = from.p.duplicate()
@@ -381,7 +380,9 @@ func take_condensate(pv: Dictionary, ring: String, kg: float) -> void:
 # ---- the coupled step --------------------------------------------------------------------------------------------------------------------
 
 func _derivs(st: Dictionary, plan: Dictionary, y: PackedFloat64Array, given: Dictionary) -> PackedFloat64Array:
-	var dy := services.derivs(st, plan, y)
+	return add_to(services.derivs(st, plan, y), given)
+
+func add_to(dy: PackedFloat64Array, given: Dictionary) -> PackedFloat64Array:
 	for i in RINGS.size():
 		var o := i * WfRingServices.Y_RING
 		var g: Dictionary = given[RINGS[i]]
@@ -418,26 +419,35 @@ func _services_step(st: Dictionary, plan: Dictionary, given: Dictionary, dt: flo
 func step(st: Dictionary, pv: Dictionary, dt: float) -> void:
 	switch_lamps(pv, st)
 	var plan := services.settle(st)
-	var given := {}
+	var given := flows_in_air(st, plan, pv, dt)
 	var condensed := {}
 	for r in RINGS:
-		var rr: Dictionary = st["ring"][r]
-		var run: Dictionary = plan["run"][r]
-		given[r] = flows(pv, r, int(st["occ"][r]), services.x_co2(float(rr["T"]), float(rr["m_c"])), services.rh(float(rr["T"]), float(rr["m_w"])),
-			func(machine: String) -> bool: return WfRingServices._powered(run, machine), dt)
 		condensed[r] = float(st["acc"][r + ".w_cond"])
 	_services_step(st, plan, given, dt)
 	for r in RINGS:
 		take_condensate(pv, r, float(st["acc"][r + ".w_cond"]) - condensed[r])
 	pv["t_s"] += dt
 
+## The flows of both rings from the air, the people and the powered machines of `st`.
+func flows_in_air(st: Dictionary, plan: Dictionary, pv: Dictionary, dt: float) -> Dictionary:
+	var given := {}
+	for r in RINGS:
+		var rr: Dictionary = st["ring"][r]
+		var run: Dictionary = plan["run"][r]
+		given[r] = flows(pv, r, int(st["occ"][r]), services.x_co2(float(rr["T"]), float(rr["m_c"])), services.rh(float(rr["T"]), float(rr["m_w"])),
+			func(machine: String) -> bool: return WfRingServices._powered(run, machine), dt)
+	return given
+
 ## Weeks and months without the air model: every machine powered, steady CO2 and humidity, all vapour condensed.
 func run_ahead(pv: Dictionary, occupants: Dictionary, days: float, dt := HOUR_S, x_co2 := 0.003, rh := 0.45) -> void:
 	for _i in int(round(days * DAY_S / dt)):
 		for r in RINGS:
-			var g := flows(pv, r, int(occupants[r]), x_co2, rh, func(_machine: String) -> bool: return true, dt)
-			take_condensate(pv, r, g["vapour"] * dt + int(occupants[r]) * float(q["vapour"]) * dt)
+			step_ahead(pv, r, int(occupants[r]), x_co2, rh, func(_machine: String) -> bool: return true, dt)
 		pv["t_s"] += dt
+
+func step_ahead(pv: Dictionary, ring: String, n: int, x_co2: float, rh: float, has_power: Callable, dt: float) -> void:
+	var g := flows(pv, ring, n, x_co2, rh, has_power, dt)
+	take_condensate(pv, ring, g["vapour"] * dt + n * float(q["vapour"]) * dt)
 
 # ---- ledgers and readouts ------------------------------------------------------------------------------------------------------------------
 
@@ -512,11 +522,11 @@ func apply(st: Dictionary, pv: Dictionary, event: Array) -> void:
 		"makeup": set_makeup(pv, event[2], bool(event[3]))
 		"pick_when_ripe": set_pick_when_ripe(pv, event[2], bool(event[3]))
 
-## Every packaged case replayed: {name: {points, worst share of the tolerance, failures}}.
-static func verify(ring_services: WfRingServices, package: Dictionary) -> Dictionary:
+## Every case of wf_ring_provisions_cases.json replayed: {name: {points, worst share of the tolerance, failures}}.
+static func verify(ring_services: WfRingServices, package: Dictionary, proof: Dictionary) -> Dictionary:
 	var out := {}
-	for name in package["proof"]:
-		var case: Dictionary = package["proof"][name]
+	for name in proof:
+		var case: Dictionary = proof[name]
 		out[name] = with_layout(ring_services, package, case["layout"])._replayed(case)
 	return out
 

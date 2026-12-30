@@ -511,7 +511,7 @@ hangs it otherwise. Godot's version comes from `WAYFARER_GODOT` (default `/snap/
 
 **Package.** `runtime-export` exports `wayfarer.glb` + `manifest.json` (COAST) and `wayfarer_docked.glb` + `manifest_docked.json`
 (DOCKED, with the characters asset appended in memory: the `Characters` group, records with `layer` and `scene`), the rig
-`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the rings' water, waste and food `wf_ring_provisions.json` (`ring_provisions.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
+`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the rings' water, waste and food `wf_ring_provisions.json` and its cases `wf_ring_provisions_cases.json` (`ring_provisions.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
 revision/dirty state, Blender version, node provenance, exclusions, triangle count, measured bounds, package checksums, `look` (changed
 materials, light count) and per emitter `light` (class, colour, energy, range, emitter centre). Geometry uses metres and Blender's glTF
 basis `(x,y,z) -> (x,z,-y)`: bow +X, dorsal +Y. The rig keeps its canonical Blender coordinates and declares them; unknown physics stays
@@ -674,8 +674,9 @@ aside (`whole_screen` in the touch state) and the body stands still. The touch p
 | Touch | `set_running()`, `lever_name()`, `dial()` (where the needle stands, good up to, bad from), `said()` (one short sentence a state), `time_waits()` (ship time stops before anybody comes to harm) |
 | Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
 
-Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, water and power for all panels, on `WfRingServices` and its log,
-kept in `WfSession.habitat`; never start a second model. The engineer's lesson and the trainings have their own copies, and trainings show no
+Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, power, water, waste and food for all panels, on `WfRingServices`
+with `WfRingProvisions` (joined in `WfProvisionedServices`) and one log, kept in `WfSession.habitat`; never start a second model. What people do with
+water, waste and food goes through `live.provide(["swap", "A"])` (the events of `WfRingProvisions.apply`, and `["ahead", days]`). The engineer's lesson and the trainings have their own copies, and trainings show no
 machine panels. An unknown value stays out of the dial and is named open in words. `touch_picture()` and `draw_heart()` can be replaced when the
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the

@@ -19,7 +19,7 @@ ring_services' own Runge-Kutta equations run with them added. `run_ahead` plays 
 condensed, all machines powered. Godot (godot/scripts/systems/ring_provisions.gd) repeats both and must reproduce `proof`.
 
     python3 src/wayfarer/ring_provisions.py             # what the rings give and need, today and with the farm bays
-    python3 src/wayfarer/ring_provisions.py <out.json>  # the runtime package with its proof
+    python3 src/wayfarer/ring_provisions.py <out.json>  # the runtime package, and beside it the cases a check replays
 """
 import json
 import math
@@ -34,6 +34,7 @@ import ring_services as rs   # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 DATA = 'data/ring_provisions.toml'
 FILE = 'wf_ring_provisions.json'
+CASES_FILE = 'wf_ring_provisions_cases.json'
 SCHEMA = 'WF_RING_PROVISIONS'
 TOLERANCE = {'rel': 1e-9, 'abs': 1e-9}
 DAY_S = 86400.0
@@ -649,7 +650,10 @@ def contract(s=None, reg=None, doc=None):
 
 
 def write(root, out):
-    Path(out).write_text(json.dumps(contract(doc=load(root), reg=life_support.load(root)), separators=(',', ':')) + '\n')
+    package = contract(doc=load(root), reg=life_support.load(root))
+    cases = dict(schema=SCHEMA + '_CASES', version=package['version'], proof=package.pop('proof'))
+    for path, content in ((Path(out), package), (Path(out).with_name(CASES_FILE), cases)):
+        path.write_text(json.dumps(content, separators=(',', ':')) + '\n')
 
 
 def loop_water(pv):
