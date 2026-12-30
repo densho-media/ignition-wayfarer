@@ -34,7 +34,7 @@ fixing_rated_N = 5000.0
 
 [params.chart]
 place = "B090"
-along_m = [-3.48, 3.48]
+along_m = [-3.475, 3.475]
 equipment_kg = 1000.0          # design value of the finished bay (lab/studies/habitat-bays)
 table_u_m = 0.56
 table_at_m = 0.0
@@ -44,11 +44,11 @@ orbit_radii_m = [0.10, 0.17, 0.24, 0.31, 0.38, 0.45]    # engraved circles, not 
 
 [params.watch]
 place = "B105"
-along_m = [-3.48, 3.48]
+along_m = [-3.475, 3.475]
 equipment_kg = 1000.0
 view_at_m = 0.0
-view_height_m = 1.62
-view_radius_m = 0.56
+view_height_m = 1.47
+view_radius_m = 0.45
 seats_at_m = [-0.62, 0.62]
 seat_u_m = 0.32                # facing the bow, so thrust presses the watch into the backrest
 
@@ -58,6 +58,7 @@ ledge_u_m = [1.02, 1.30]
 ledge_height_m = 0.74
 band_height_m = [1.98, 2.12]
 course_height_m = 1.10
+name_plate_half_m = 1.22       # the bay's own name plate hangs in the middle of the band
 
 [materials]
 nav_wood = [0.34, 0.20, 0.105, 0.50, 0.0]

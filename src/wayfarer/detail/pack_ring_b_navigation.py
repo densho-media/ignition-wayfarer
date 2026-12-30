@@ -1,7 +1,7 @@
 """Detail pack ring_b_navigation (docs/MODULES.md): the navigation room of ring B.
 
 RB.NAV.CHART holds the round chart table, RB.NAV.WATCH two seats before the view ahead. A web frame stands between the bays, so everything on the forward wall
-runs on at the same height in both and turns the corner at the frame: the wooden ledge, the blue band and the orange course line, which starts at the chart
+runs on at the same height in both, and on both sides of the frame stands the same blue wall: the wooden ledge, the blue band and the orange course line, which starts at the chart
 and ends in the view ahead. Table and view are bare glass with engraved circles; the walk draws the live chart and sky on them.
 Owned with data/detail/ring_b_navigation.toml.
 """
@@ -46,8 +46,11 @@ def shared_wall(room, q, toward_frame, ledge_gaps=()):
     corner = (end-0.012, end) if toward_frame > 0 else (end, end+0.012)
     depth = (-0.17, wall)
     low, high = w['band_height_m']
-    room.add('Band', 'band', 'nav_blue', room.block((wall-0.012, wall), (low, high), (a0, a1)), room.block(depth, (low, high), corner))
+    plate = w['name_plate_half_m']
+    room.add('Band', 'band', 'nav_blue', *[room.block((wall-0.012, wall), (low, high), span) for span in ((a0, -plate), (plate, a1))])
+    room.add('Portal', 'panel', 'nav_blue', room.block(depth, (0.13, high), corner))
     line = w['course_height_m']
+    corner = (corner[0]-0.004, corner[1]) if toward_frame > 0 else (corner[0], corner[1]+0.004)
     room.add('Course_Line', 'corner', 'nav_course', room.block(depth, (line-0.014, line+0.014), corner))
     return a0, a1, wall, corner
 
@@ -76,7 +79,6 @@ def chart(s):
     room.add('Sky_Panel', 'panel', 'nav_blue', room.block((wall-0.012, wall), (1.20, 1.88), (picture_a-0.95, picture_a+0.95)))
     room.add('Sky_Panel', 'rings', 'nav_orbit', *[room.hoop(picture_a, (wall-0.014, 1.54, 0.0), 'u', radius, 0.004, 32, 4) for radius in (0.12, 0.21, 0.30)])
     room.add('Sky_Panel', 'stars', 'nav_star', *[room.turned(picture_a, (0.0, 1.54+dh, da), 'u', [(size, wall-0.016), (size, wall-0.010)], 6) for dh, da, size in STARS])
-    room.text('chart', 'placard', 'NAVIGATION', wall-0.0135, sum(q['shared']['band_height_m'])/2, a+1.75, 0.10)
     return room
 
 
@@ -112,7 +114,6 @@ def watch(s):
     room.add('Watch_Console', 'legs', 'frame_structural', *[room.block((0.98, 1.05), (0.04, ledge_h-0.04), (a+d-0.03, a+d+0.03)) for d in (-1.0, 0.0, 1.0)])
     for seat_a in q['seats_at_m']:
         watch_seat(room, a+seat_a, q['seat_u_m'])
-    room.text('watch', 'placard', 'VIEW AHEAD', wall-0.0135, sum(q['shared']['band_height_m'])/2, a-1.75, 0.10)
     return room
 
 

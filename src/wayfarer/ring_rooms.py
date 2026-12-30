@@ -15,6 +15,7 @@ TOUCH_M = 0.0005
 RAIL_CLEAR_M = 0.012
 RAIL_RADIUS_M = 0.0175
 RAIL_OFF_WALL_M = 0.07
+RAIL_FROM_END_M = 0.18
 
 
 class Room:
@@ -115,7 +116,8 @@ class Room:
                 self.failures.append(f'{name}: {axis} {low:.3f} to {high:.3f} m leaves the room ({first:.3f} to {last:.3f})')
         rail_u = self.bay['forward_u_m']-RAIL_OFF_WALL_M-RAIL_RADIUS_M-RAIL_CLEAR_M
         reach = RAIL_RADIUS_M+RAIL_CLEAR_M
-        if max(u) > rail_u and min(h) < self.rail_h+reach and max(h) > self.rail_h-reach:
+        beside_rail = max(a) < self.span[0]+RAIL_FROM_END_M or min(a) > self.span[1]-RAIL_FROM_END_M
+        if not beside_rail and max(u) > rail_u and min(h) < self.rail_h+reach and max(h) > self.rail_h-reach:
             self.failures.append(f'{name}: closes in on the grab rail')
 
 

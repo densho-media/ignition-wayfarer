@@ -50,7 +50,7 @@ along_m = [2.02, 3.475]
 equipment_kg = 400.0
 
 # Stand places: the pair of lab/studies/suit-room (#378) moved for the bay's sliding front, which the study did not have. With the study's own suit hulls and
-# climbing-in poses everything keeps 14 cm or more: walls, front, grab rail, the other suit, an open back hatch and a 0.75 m way in from the corridor.
+# climbing-in poses, seen mirrored so that the back hatch opens to the wearer's right, everything keeps 14 cm or more: walls, front, grab rail, the other suit, an open back hatch and a 0.75 m way in from the corridor.
 # along: metres from the room's middle; face_deg: turn of the suit's face from the corridor, positive toward the spoke.
 [params.exit]
 place = "A075near"
@@ -58,7 +58,6 @@ along_m = [-3.475, -1.18]
 middle_m = -2.33
 equipment_kg = 1600.0
 stands = [{ along_m = 0.490, u_m = 0.242, face_deg = -32.2 }, { along_m = -0.695, u_m = 0.775, face_deg = 80.9 }]
-hatch_hinge_side = "right"     # the wearer's right, as in the study
 step_height_m = 0.35           # folding step and overhead bar for climbing in with aft down (data of #381)
 bar_height_m = 2.15
 

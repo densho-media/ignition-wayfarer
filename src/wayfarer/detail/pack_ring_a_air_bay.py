@@ -88,7 +88,7 @@ def oxygen_maker(room, q):
     ends = [room.slab(a, (0.66, 1.08, d), (0.62, 0.70, 0.05)) for d in (-0.48, 0.48)]
     ties = [room.rod([(u, h, a-0.52), (u, h, a+0.52)], 0.014, 6) for u in (0.39, 0.93) for h in (0.77, 1.39)]
     room.add('Oxygen_Maker', 'press', 'ra5_shell', *ends, *ties, room.block((0.42, 1.10), (0.13, 0.66), (a-0.48, a+0.48)), bevel=0.0)
-    room.add('Oxygen_Maker', 'cylinders', 'ra5_air', *[room.turned(a, (0.70, 0.0, d), 'h', [(0.05, 1.50), (0.10, 1.55), (0.10, 1.88), (0.05, 1.93)], 14) for d in (-0.22, 0.22)])
+    room.add('Oxygen_Maker', 'cylinders', 'ra5_air', *[room.turned(a, (0.70, 0.0, d), 'h', [(0.05, 1.42), (0.10, 1.49), (0.10, 1.86), (0.05, 1.92)], 14) for d in (-0.22, 0.22)])
     name_plate(room, q, a, 'OXYGEN MAKER')
 
 
