@@ -1,0 +1,78 @@
+{
+ "drum": {
+  "aft_face_x_m": 103.1,
+  "forward_face_x_m": 105.5,
+  "axis_yz_m": [
+   2.27,
+   1.31
+  ],
+  "clear_radius_m": 1.35,
+  "clear_height_m": 2.3,
+  "from_ship_axis_m": 2.62,
+  "angle_deg": 30.0,
+  "nearest_m": 0.272,
+  "nearest_part": "Structural_Spine",
+  "needed_m": 0.15
+ },
+ "gaps_by_family_m": {
+  "Survival_Reserve": 1.697,
+  "Dock_": 4.02,
+  "Shield_": 0.847,
+  "Fuel_Tank": 7.846,
+  "Crew_Trunk": 1.683,
+  "Structural_Spine": 0.272,
+  "Hull_Forward_Collar": 2.363,
+  "Arch_": 0.282,
+  "Airlock_EVA": 1.142
+ },
+ "largest_drum_that_fits": {
+  "clear_radius_m": 1.47,
+  "aft_face_and_axis_m": [
+   103.3,
+   2.27,
+   1.31
+  ]
+ },
+ "passages": {
+  "lock_1.10_m": {
+   "gap_m": 0.738,
+   "nearest": "Arch_hard_SH_04"
+  },
+  "lock_1.35_m": {
+   "gap_m": 0.613,
+   "nearest": "Arch_hard_SH_04"
+  },
+  "trunk_branch": {
+   "gap_m": 0.156,
+   "nearest": "Airlock_EVA",
+   "clear_m": 0.75,
+   "points_m": [
+    [
+     100.95,
+     0.89,
+     -0.32
+    ],
+    [
+     101.2,
+     2.5,
+     -0.2
+    ],
+    [
+     102.5,
+     2.12,
+     1.52
+    ]
+   ],
+   "length_m": 3.82
+  }
+ },
+ "passage_length_outside_lock_m": 1.29,
+ "suited_body_into_lock": {
+  "least_margin_m": {
+   "instructor": 0.098,
+   "newcomer": 0.137
+  },
+  "turn_deg": 96,
+  "needed_m": 0.05
+ }
+}
