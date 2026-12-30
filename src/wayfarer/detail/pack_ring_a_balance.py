@@ -15,10 +15,10 @@ WAY_HEIGHTS_M = (0.98, 1.20, 1.42)
 PLATE_U_M = 0.26
 
 
-def name_plate(room, q, a, title, h=2.03):
+def name_plate(room, q, a, title, h, u=PLATE_U_M):
     key = title.replace(' ', '_')
-    room.add('Lettering_Plates', key, 'placard', room.slab(a, (PLATE_U_M+0.006, h, 0.0), (0.012, 0.13, 0.055*len(title)+0.10)))
-    room.text(key, 'gasket', title, PLATE_U_M-0.001, h, a, q['name_height_m'])
+    room.add('Lettering_Plates', key, 'placard', room.slab(a, (u+0.006, h, 0.0), (0.012, 0.13, 0.055*len(title)+0.10)))
+    room.text(key, 'gasket', title, u-0.001, h, a, q['name_height_m'])
 
 
 def frame(room, q):
@@ -44,7 +44,7 @@ def water_store(room, q):
     room.add('Water_Store', 'gauge', 'rb_glass', room.rod([(gauge_u, 1.18, a), (gauge_u, 1.70, a)], 0.030, 10))
     room.add('Water_Store', 'level', 'rb_water', room.rod([(gauge_u, 0.50, a), (gauge_u, 1.18, a)], 0.030, 10))
     room.add('Water_Store', 'gauge_ends', 'rb_dark', *[room.block((gauge_u-0.04, u-r+0.04), (h-0.03, h+0.03), (a-0.045, a+0.045)) for h in (0.47, 1.73)])
-    name_plate(room, q, a, 'WATER STORE', 2.16)
+    name_plate(room, q, a, 'WATER STORE', 1.88, u-r-0.035)
 
 
 def pumps(room, q):
@@ -71,7 +71,7 @@ def ways(room, q):
     for title, h in zip(WAYS, WAY_HEIGHTS_M):
         room.add('Lettering_Plates', title, 'placard', room.slab(a-0.02, (0.60, h, -0.30), (0.012, 0.12, 0.50)))
         room.text(title, 'gasket', title, 0.593, h, a-0.32, q['name_height_m'])
-    name_plate(room, q, a+0.19, 'PUMPS', 0.215)
+    name_plate(room, q, a+0.19, 'PUMPS', 0.215, 0.345)
 
 
 def ring_plan(room, q):
@@ -104,8 +104,8 @@ def hub(room, q):
     room.add('Turning_Pipe', 'sleeves', 'rb_shell', *[room.turned(pipe+d, (u, h, 0.0), 'a', [(0.17, -0.035), (0.17, 0.035)], 24) for d in (-0.13, 0.0, 0.13)])
     room.add('Turning_Pipe', 'seals', 'safety_orange', *[room.hoop(pipe+d, (u, h, 0.0), 'a', 0.17, 0.010, 24, 6) for d in (-0.065, 0.065)])
     room.add('Turning_Pipe', 'water', 'rb_water', room.rod([(u, h+0.15, pipe), (u, h+0.40, pipe), (1.18, h+0.40, pipe)], 0.032, 10), room.rod([(u, 0.62, pipe), (u, h-0.15, pipe)], 0.032, 10))
-    for a, title in ((magnet, 'MAGNETS'), (catch, 'CATCHER'), (power, 'POWER GAP'), (pipe, 'TURNING PIPE')):
-        name_plate(room, q, a, title, 0.40)
+    for a, title in ((magnet, 'MAGNETS'), (catch, 'CATCHER'), (power, 'POWER'), (pipe, 'WATER')):
+        name_plate(room, q, a, title, 0.40, 0.345)
     name_plate(room, q, middle, 'HUB OF THE RING', 1.90)
     room.add('Lettering_Plates', 'hub_arm', 'bracket', room.block((PLATE_U_M+0.012, 1.26), (1.87, 1.91), (middle-0.02, middle+0.02)))
 

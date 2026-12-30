@@ -88,9 +88,15 @@ func _draw_the_water(on: CanvasItem, trim: WfRingTrim, now_s: float) -> void:
 		if trim.state["by_itself"]:
 			WfMenuIcons.put(on, "tank", at, WfMenuPlace.ICON_PX, WfMenuLook.INK)
 		var below := at + Vector2(0, STORE_PX + 10.0)
-		WfMenuLook.write(on, trim.p["tanks"][i]["name"], below, WfMenuLook.NOTE_PX, WfMenuLook.INK)
+		_label(on, trim.p["tanks"][i]["name"], below, WfMenuLook.INK)
 		if absf(more_t) >= 0.005:
-			WfMenuLook.write(on, "%+.2f t" % more_t, below + Vector2(0, 14.0), WfMenuLook.NOTE_PX, WfMachineLook.WATER)
+			_label(on, "%+.2f t" % more_t, below + Vector2(0, 14.0), WfMachineLook.WATER)
+
+## Lettering that stays readable where the ring's rim runs behind it.
+func _label(on: CanvasItem, text: String, at: Vector2, ink: Color) -> void:
+	var wide := ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, WfMenuLook.NOTE_PX).x + 4.0
+	on.draw_rect(Rect2(at.x - wide * 0.5, at.y - 7.0, wide, 14.0), WfMenuLook.RAISED)
+	WfMenuLook.write(on, text, at, WfMenuLook.NOTE_PX, ink)
 
 func _flow_round(on: CanvasItem, from: int, to: int, trim: WfRingTrim, now_s: float) -> void:
 	var starts := float(trim.p["tanks"][from]["angle_deg"])
