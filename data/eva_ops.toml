@@ -82,11 +82,15 @@ approach_gate_m = 0.50             # final docking approach starts here (eva_dro
 # published hardware is thrusters this many times stronger, because the MMU's own need about 25 s to stop from 2.2 m/s. Real flight keeps the
 # rated thrust. All values are PROTOTYPE training values.
 [easy_flight]
-top_speed_m_s = 3.0
-stop_s = 5.0                       # from the top speed to rest
-top_speed_share_of_dv = 0.13       # never faster than this share of the speed changes the nitrogen still buys
-thruster_strength = 8.0            # times the rated thrust, astronaut only
+top_speed_m_s = 2.0
+stop_s = 2.2                       # from the top speed to rest
+top_speed_share_of_dv = 0.12       # never faster than this share of the speed changes the nitrogen still buys
+thruster_strength = 12.0           # times the rated thrust, astronaut only
 drone_top_speed_m_s = 1.0
+view_turn_deg_s = 70.0             # the picture at full turn stick, left and right ...
+view_climb_deg_s = 45.0            # ... and up and down; it turns at once, it has no mass
+thrust_share_while_turning = 0.4   # of the braking thrust, as long as the turn stick is out: a turn at full speed costs nitrogen
+body_turn_deg_s = 40.0             # astronaut and drone turn after the picture no faster than this, on their thrusters
 settle_s = 0.4                     # time constant of the last part of a stop
 nearing_m_s2 = 0.25                # towards a surface ahead: never faster than this deceleration stops before it ...
 nearing_s = 2.5                    # ... nor than its distance over this time ...

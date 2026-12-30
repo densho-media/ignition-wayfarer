@@ -656,6 +656,9 @@ itself; arrows or the walking keys go from switch to switch, Enter does it, Esc 
 aside (`whole_screen` in the touch state) and the body stands still. The touch probe lists the switches as `places`, which
 `web_check.py --part training` presses on an emulated phone.
 
+A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
+the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).
+
 `menu_icons.gd` is the one icon family (vectors on a 24-unit grid, as `wos.ICONS` on the site) and says which icon an action wears
 (`OF_ACTION`), on the touch buttons, the small screen, the keyboard and the menus alike. `menu_look.gd` holds the colours: amber is chosen or
 next, green is where you are, grey is shut. One-question dialogs (setup, a key already in use) stay dialogs.

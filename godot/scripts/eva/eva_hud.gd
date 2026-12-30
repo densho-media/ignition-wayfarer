@@ -181,16 +181,23 @@ static func _sentence(text: String) -> String:
 	return text.left(1).to_upper() + text.substr(1)
 
 func _warnings() -> Array:
+	return _hazard_warnings() + _nitrogen_warnings()
+
+func _hazard_warnings() -> Array:
 	var w := []
 	for k in ["suit", "drone"]:
 		var h: Dictionary = ops.hazard_now[k]
 		if not h.is_empty():
 			w.append("! %s %s: %s (%.1f m)" % ["INSIDE" if h["inside"] else "NEAR", "ASTRONAUT" if k == "suit" else "DRONE", h["label"], maxf(0.0, h["distance"])])
+	return w
+
+func _nitrogen_warnings() -> Array:
+	var w := []
 	if GAS_WARNINGS.has(ops.suit_status()):
 		w.append("! " + GAS_WARNINGS[ops.suit_status()])
 	if ops.drone_gas_low():
 		w.append("! The drone's nitrogen is only just enough for its way back.")
-	if ops.suit.gas_short:
+	if ops.suit.gas_short and not GAS_WARNINGS.has(ops.suit_status()):
 		w.append("! Your thrusters have no nitrogen left.")
 	return w
 
@@ -290,28 +297,28 @@ func _card() -> String:
 		return WfInspection.card(ops)
 	return ops.tour.card() if ops.tour.touring else ops.scenario.card()
 
-## The compact status: the task, the numbers that decide the next move, and the last message.
+## A small screen shows one thing at a time: the next step while there is one, a message while it is read, and the nitrogen when it runs low.
 func _refresh_compact() -> void:
-	card.text = WfKeyText.rich(_card())
-	var gas := _gas()
-	var brief := ["%.2f m/s · nitrogen %.0f %% · %s" % [_speed_m_s(), gas[1] * 100.0, _contact()]]
-	if not ops.drone_parked:
-		brief.append("Drone %s · nitrogen %.0f %%" % ["docked" if ops.docked else str(ops.dops.name()).to_lower(), ops.drone_gas.fraction() * 100.0])
+	card.text = WfKeyText.rich(_brief_card())
+	card.visible = card.text != ""
 	if shows_details:
 		_refresh_details()
 	else:
-		left.text = "\n".join(brief)
-	left.size.y = 0.0
-	left.position = Vector2(card.position.x, card.position.y + card.get_combined_minimum_size().y + 4.0)
-	mid.text = WfKeyText.rich("\n".join(_warnings() + _recent_messages(1)))
+		left.text = "\n".join(_low_nitrogen())
+	left.visible = left.text != ""
+	mid.text = WfKeyText.rich("\n".join(_hazard_warnings() + _being_read(_nitrogen_warnings()) + _message_being_read()))
 	mid.visible = mid.text != "" and not _opens()
-	left.visible = not _opens()
 	var t = WfInput.touch
 	var sz := get_viewport().get_visible_rect().size
+	var y: float = t.text_top()
+	for panel in [card, left] + ([mid] if t.narrow() else []):
+		if panel.visible:
+			panel.size.y = 0.0
+			panel.position = Vector2(t.safe[0] + t.EDGE, y)
+			y += panel.get_combined_minimum_size().y + 4.0
 	if t.narrow():
 		mid.custom_minimum_size.x = left.size.x
 		mid.size = Vector2(left.size.x, 0)
-		mid.position = Vector2(left.position.x, left.position.y + left.get_combined_minimum_size().y + 4.0)
 		return
 	# between the thumbs: right of the move stick, left of where the turn stick rests (it moves with the button columns)
 	var x0: float = t.safe[0] + t.EDGE + t.STICK_R * 2.4 + 8.0
@@ -320,6 +327,50 @@ func _refresh_compact() -> void:
 	mid.custom_minimum_size.x = mw
 	mid.size = Vector2(mw, 0)
 	mid.position = Vector2(x0, sz.y - 10.0 - mid.get_combined_minimum_size().y)
+
+func _brief_card() -> String:
+	if WfAssignments.under_way() != "" or ops.airlock.has_a_card() or WfInspection.active():
+		return _card()
+	if ops.scenario.running:
+		return ops.scenario.brief()
+	if not ops.tour.touring:
+		return ops.scenario.brief_first_goal() if ops.scenario.first_goal != "" and ops.active == "suit" else ""
+	if ops.tour.viewing >= 0 or ops.tour.resting():
+		return ops.tour.card()
+	if ops.tour.travelling or ops.active != "suit" or not ops.easy.flies(ops.suit_ctl):
+		return ""
+	return ops.coach.line(ops.tour.checkpoints[ops.tour.suggested]["title"], ops.suit.held, ops.key("evaops.go"))
+
+const NITROGEN_WORTH_A_LOOK := 0.4
+
+func _low_nitrogen() -> Array:
+	var share: float = ops.drone_gas.fraction() if ops.active == "drone" else _gas()[1]
+	return ["Nitrogen %.0f %%" % (share * 100.0)] if share < NITROGEN_WORTH_A_LOOK else []
+
+const READ_FROM_S := 1.5
+const READ_PER_WORD_S := 0.3
+const READ_AT_MOST_S := 8.0
+
+func _message_being_read() -> Array:
+	if ops.messages.is_empty():
+		return []
+	var last: Dictionary = ops.messages[-1]
+	return [("" if last["ok"] else "! ") + str(last["t"])] if ops.t_sim - float(last["at"]) < _reads_s(str(last["t"])) else []
+
+func _reads_s(text: String) -> float:
+	return minf(READ_FROM_S + READ_PER_WORD_S * text.split(" ").size(), READ_AT_MOST_S)
+
+var _warned_at_s := {}
+
+## A warning that stays true leaves once read and comes back when it has been untrue in between.
+func _being_read(warnings: Array) -> Array:
+	for text in _warned_at_s.keys():
+		if not text in warnings:
+			_warned_at_s.erase(text)
+	for text in warnings:
+		if not _warned_at_s.has(text):
+			_warned_at_s[text] = ops.t_sim
+	return warnings.filter(func(text): return ops.t_sim - float(_warned_at_s[text]) < _reads_s(text))
 
 func _main_keys() -> String:
 	var k = func(id): return ops.key(id)

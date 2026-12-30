@@ -192,6 +192,7 @@ func _move(stick: float, dt: float) -> void:
 	elif goal_x != null:
 		stick = signf(goal_x - _x)
 	if absf(stick) <= STICK_MOVES:
+		_blocked_toward = 0.0
 		return
 	if _something_in_the_way(signf(stick)):
 		goal_x = null
@@ -209,14 +210,14 @@ func _move(stick: float, dt: float) -> void:
 	if goal_x != null and absf(goal_x - _x) < AT_GOAL_M:
 		goal_x = null
 
-## The body hangs back where a part of the ship holds it: that way is closed, the way back stays free.
+## The body hangs back where a part of the ship holds it: that way stays closed until the stick is let go, the way back is free.
 func _something_in_the_way(toward: float) -> bool:
 	var hangs_back: bool = ops.suit.carried_to != null and ops.suit.global_position.distance_to((ops.suit.carried_to as Transform3D).origin) > SLACK_M
-	if not hangs_back:
-		_blocked_toward = 0.0
-	elif _blocked_toward == 0.0:
+	if hangs_back and _blocked_toward == 0.0:
 		_blocked_toward = toward
-	return hangs_back and toward == _blocked_toward
+	elif not hangs_back and toward != _blocked_toward:
+		_blocked_toward = 0.0
+	return toward == _blocked_toward
 
 ## The runs forward and aft of the hatch lie on one line: where that rail begins and ends.
 func _run() -> Array:

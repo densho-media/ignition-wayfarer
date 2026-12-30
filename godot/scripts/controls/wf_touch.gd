@@ -10,7 +10,7 @@ extends CanvasLayer
 ## WfInput.touch_provider ({move: "" | "1d" | "2d", actions: [[id, label, role]], utility: [[id, label]], look: bool}).
 ## MOB-002 (Explore Exterior) adds, all optional: turn: [left, right, up, down] hold ids for a second stick under the right thumb
 ## (the right thumb then turns; "Right thumb" under More switches it to looking), menu: [[id, label]] behind a More button,
-## help: [lines] for the help panel, and the role "hold" for a button held like a key (Up, Down, Brake). whole_screen: a menu of the scene fills
+## help: [lines] for the help panel, help_in_more: the Help button stands under More, waits_for_the_first_move: the buttons stay bright, and the role "hold" for a button held like a key (Up, Down, Brake). whole_screen: a menu of the scene fills
 ## the screen and brings its own buttons, so these step aside.
 ## On a touch-first device (coarse pointer, no fine pointer, or -- --touch) the 2-D interface is scaled to CSS pixels, the 3-D
 ## quality adapts to the frame time (wf_quality.gd, #124), and a touch welcome replaces the keyboard first launch. A desktop browser
@@ -533,6 +533,9 @@ func _fire(b: Dictionary) -> void:
 	else:
 		I.trigger(id)
 
+func _help_is_under_more() -> bool:
+	return state.has("menu") and state.get("help_in_more", false)
+
 func _press_look(b: Dictionary, down: bool) -> void:
 	if b.has("node") and is_instance_valid(b.node):
 		(b.node as Button).modulate = Color(1.25, 1.25, 1.25) if down else Color.WHITE
@@ -565,8 +568,8 @@ func _process(dt: float) -> void:
 
 func _refresh(force: bool, for_the_welcome := false) -> void:
 	var want: bool = visible_controls() and not state.is_empty() and not state.get("whole_screen", false) and (for_the_welcome or not welcome_due())
-	var sig := "%s|%s|%s|%s|%s|%s|%s" % [want, state.get("actions", []), state.get("utility", []), _size(), safe, right_look,
-		state.has("menu")]
+	var sig := "%s|%s|%s|%s|%s|%s|%s|%s" % [want, state.get("actions", []), state.get("utility", []), _size(), safe, right_look,
+		state.has("menu"), _help_is_under_more()]
 	if sig == signature and not force:
 		pad.queue_redraw()
 		return
@@ -583,7 +586,8 @@ func _refresh(force: bool, for_the_welcome := false) -> void:
 		var util: Array = state.get("utility", []).duplicate()
 		if state.has("menu"):
 			util.append(["touch.menu", "More"])
-		util.append(["touch.help", "Help", "util"])
+		if not _help_is_under_more():
+			util.append(["touch.help", "Help", "util"])
 		util.reverse()
 		util_without_room.clear()
 		var row_left: float = float(safe[0]) + (EDGE if narrow() else PAGE_ROW.x)
@@ -896,6 +900,8 @@ func finish_welcome(pref: String) -> void:
 ## [the control it speaks of, icon, name, what it does]
 func _welcome_rows() -> Array:
 	var rest := [["touch.menu", "more", "More", "Everything else."], ["touch.help", "why", "Help", "This help and your settings."]]
+	if _help_is_under_more():
+		rest = [["touch.menu", "more", "More", "Everything else, and help."]]
 	if I.context == "helm":
 		return [["look", "look", "Drag", "Look around the ship."], ["helm.go", "course", "Go to", "Choose a destination. The ship flies there by itself."],
 			["helm.warp_up", "speed", "Warp +", "Speeds up time."]] + rest
@@ -969,6 +975,8 @@ static func show_sound_on(sheet: WfMenuSheet, press: Callable) -> void:
 
 func _show_more() -> void:
 	var items: Array = util_without_room + state.get("menu", [])
+	if _help_is_under_more():
+		items.push_front(["touch.help", "Help and settings"])
 	if state.get("turn", []).size() == 4:
 		items.append(["touch.right", "Right thumb: %s" % ("looks" if right_look else "turns")])
 	var flight := WfSession.flight as WfVoyage
