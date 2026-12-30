@@ -23,7 +23,7 @@ def label(room, q, title, a, h, u):
 
 
 def board(room, a0, a1):
-    room.add('Rack', 'board', 'rs_board', room.block((BOARD_U_M, BOARD_U_M+0.03), (0.12, 2.24), (a0, a1)), bevel=0.006)
+    room.add('Board', 'board', 'rs_board', room.block((BOARD_U_M, BOARD_U_M+0.03), (0.12, 2.24), (a0, a1)), bevel=0.006)
     posts = (a0+0.10, a1-0.10)
     room.add('Rack', 'posts', 'frame_structural', *[room.block((BOARD_U_M+0.03, BOARD_U_M+0.09), (0.0, 2.24), (a-0.03, a+0.03)) for a in posts],
              *[room.block((BOARD_U_M+0.09, 1.36), (h-0.03, h+0.03), (a-0.03, a+0.03)) for a in posts for h in (0.50, 1.90)], *[room.block((0.72, BOARD_U_M+0.03), (0.05, 0.12), (a-0.03, a+0.03)) for a in posts],
@@ -33,15 +33,15 @@ def board(room, a0, a1):
 
 def masks(room, q, a0, a1):
     places = [a0+(a1-a0)*(k+0.5)/4 for k in range(4)]
-    room.add('Masks', 'faces', 'rs_mask', *[room.turned(a, (0.0, 1.88, 0.0), 'u', [(0.105, 1.04), (0.125, 1.08), (0.125, BOARD_U_M)], 18) for a in places], *[room.turned(a, (0.0, 1.79, 0.0), 'u', [(0.035, 0.99), (0.045, 1.06)], 12) for a in places])
-    room.add('Masks', 'visors', 'rs_visor', *[room.turned(a, (0.0, 1.90, 0.0), 'u', [(0.075, 1.015), (0.095, 1.045)], 18) for a in places])
-    label(room, q, 'MASKS', (a0+a1)/2, 2.13, BOARD_U_M-0.03)
+    room.add('Masks', 'faces', 'rs_mask', *[room.turned(a, (0.0, 1.76, 0.0), 'u', [(0.105, 1.04), (0.125, 1.08), (0.125, BOARD_U_M)], 18) for a in places], *[room.turned(a, (0.0, 1.67, 0.0), 'u', [(0.035, 0.99), (0.045, 1.06)], 12) for a in places])
+    room.add('Masks', 'visors', 'rs_visor', *[room.turned(a, (0.0, 1.78, 0.0), 'u', [(0.075, 1.015), (0.095, 1.045)], 18) for a in places])
+    label(room, q, 'MASKS', (a0+a1)/2, 1.97, BOARD_U_M-0.03)
 
 
 def leak_ear(room, q, a):
     room.add('Leak_Ear', 'horn', 'rs_ear', room.turned(a, (0.0, 1.30, 0.0), 'u', [(0.125, 0.92), (0.045, 1.04), (0.035, 1.10)], 20), room.rod([(1.08, 1.30, a), (1.08, 1.08, a)], 0.024, 10))
     room.add('Leak_Ear', 'rim', 'rs_steel', room.hoop(a, (0.92, 1.30, 0.0), 'u', 0.125, 0.008, 24, 6), room.block((1.09, BOARD_U_M), (1.27, 1.33), (a-0.03, a+0.03)))
-    label(room, q, 'LISTEN', a, 1.52, BOARD_U_M-0.03)
+    label(room, q, 'LISTEN', a, 1.51, BOARD_U_M-0.03)
 
 
 def foam(room, q, a):
@@ -49,7 +49,7 @@ def foam(room, q, a):
     room.add('Foam_Gun', 'gun', 'rs_mask', room.rod([(1.00, 1.24, a), (1.00, 1.32, a), (0.78, 1.32, a)], 0.026, 10), room.rod([(0.93, 1.30, a), (0.90, 1.18, a)], 0.018, 8))
     room.add('Foam_Gun', 'nozzle', 'rs_foam', room.turned(a, (0.0, 1.32, 0.0), 'u', [(0.020, 0.70), (0.040, 0.78)], 12))
     room.add('Foam_Gun', 'strap', 'rs_strap', room.turned(a, (1.00, 1.05, 0.0), 'h', [(0.101, -0.02), (0.101, 0.02)], 18), room.block((1.09, BOARD_U_M), (1.03, 1.07), (a-0.03, a+0.03)))
-    label(room, q, 'FOAM', a, 1.52, BOARD_U_M-0.03)
+    label(room, q, 'FOAM', a, 1.51, BOARD_U_M-0.03)
 
 
 def air(room, q, places):
@@ -58,7 +58,7 @@ def air(room, q, places):
     room.add('Air_Bottles', 'valves', 'rs_steel', *[room.turned(a, (0.99, 0.0, 0.0), 'h', [(0.022, 1.34), (0.022, 1.40)], 10) for a in places], *[room.hoop(a, (0.92, 1.37, 0.0), 'u', 0.032, 0.007, 14, 6) for a in places],
              *[room.rod([(0.92, 1.37, a), (0.99, 1.37, a)], 0.008, 6) for a in places])
     room.add('Air_Bottles', 'straps', 'rs_strap', *[room.block((0.865, BOARD_U_M), (h, h+0.05), (places[0]-0.13, places[-1]+0.13)) for h in (0.42, 0.90)])
-    label(room, q, 'NEW AIR', sum(places)/2, 1.52, BOARD_U_M-0.03)
+    label(room, q, 'NEW AIR', sum(places)/2, 1.51, BOARD_U_M-0.03)
 
 
 def plates(room, q, a):

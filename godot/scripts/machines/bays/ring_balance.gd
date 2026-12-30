@@ -14,6 +14,7 @@ func _init() -> void:
 	bay = "Prod_RA_BAL_Pumps"
 	stands_in = "Ring_1_Circ_Light_2_02"
 	reach_m = 2.4
+	sign_above_deck_m = 2.09
 
 func prepare() -> bool:
 	trim = WfRingTrim.load_package()

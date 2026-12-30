@@ -19,6 +19,7 @@ func _init(kit: String, own_bay: String, lamp_before_it: String) -> void:
 	bay = own_bay
 	stands_in = lamp_before_it
 	reach_m = 2.4
+	sign_above_deck_m = 2.1
 	_kit = kit
 
 func prepare() -> bool:
