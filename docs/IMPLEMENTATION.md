@@ -654,6 +654,7 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Trainings: the ops console | the line that feeds a load, the tie between the two | `power_picture.gd` |
 | Trainings: the intercom | who goes where | `errand_picture.gd`: a row for every goal, a letter for every pair that can be sent |
 | A machine of the rings: Touch, Open, a part's reason | the loop between the people and the machine, the way through its parts, the same scene with and without the part | `scripts/machines/pictures/`: `machine_loop.gd`, `machine_opened.gd`, `reason_picture.gd` |
+| The making rooms of ring B | all the metal as one bar; warmth against field; the drone, its way and its job; the room and the way down | `scripts/making/pictures/`, one file a room |
 
 The trainings' consoles (`WfTrainingConsole`, one subclass beside each training in `scripts/deadship/`) read the training and press its own
 choices (`_items()`, Use for the next one, Ops to do it), so keys, fingers and checks take the same path. A finger or the mouse presses a switch
@@ -677,6 +678,17 @@ machine panels. An unknown value stays out of the dial and is named open in word
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
 web package's native checks; it visits every file in the folder.
+
+**Making rooms (#402, trial, off by default).** Fabrication bay (135°), lattice lab (150°), drone dock (165°) and burn deck (315°) of ring B are
+machine panels whose page follows a piece of work instead of a lever. With `--with-ring-b-making` the walk puts them at their bays, or at the shut
+fronts while the bays are closed (`WfMakingPoints`). A room is one file in `scripts/making/rooms/` that extends `WfMakingRoom`: `choices()` (what can be
+done now, one of them the next step), `said()`, `pass_seconds()`, `touch_picture()` and `rule()`, the one sentence it teaches with its picture. They
+are practice pieces of their own and change nothing in `WfLiveRing`.
+
+- Numbers: `data/ring_b_making.toml` (PROTOTYPE). `src/wayfarer/ring_b_making.py` adds the lattice law, the drone's shapes, the ring's weight and the
+  thrust load from their owners and writes `data/simulations/wf_ring_b_making.json`; rerun it after one of them changes.
+- Furniture: the detail pack `ring_b_making`, switched off until #403 opens the bays.
+- Check: `scenes/excursion.tscn -- --check-making --with-ring-b-making --tour` (`check_making.gd`, `WF_GODOT_MAKING`).
 
 A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
 the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).

@@ -8,6 +8,7 @@ package the walk reads, all from the saved assets and tracked inputs:
   wf_eva_ops.json                                              data/simulations/ (EVA-OPS-001, src/wayfarer/eva_ops.py)
   wf_flight_v1.json                                            data/simulations/ (WF-9 #93: the #88 flight, imported for the helm)
   wf_voyage_v1.json                                            data/simulations/ (#202: src/wayfarer/voyage_scenario.py)
+  wf_ring_b_making.json                                        data/simulations/ (#402: src/wayfarer/ring_b_making.py)
   wf_cooling_exercise_v1.json                                  data/simulations/ (#249: src/wayfarer/cooling_exercise.py)
   wf_flight_exercises_v1.json                                  data/simulations/ (#253: src/wayfarer/flight_exercises.py)
   characters/                                                  `workflow.py play-characters` (LOCO-001/002): the player and the Y155
@@ -81,6 +82,7 @@ FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
 MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-machines', '--tour']
+MAKING_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-making', '--with-ring-b-making', '--tour']
 CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
@@ -375,6 +377,10 @@ def machines_result(log):
     return marked_result(log, 'WF_GODOT_MACHINES')
 
 
+def making_result(log):
+    return marked_result(log, 'WF_GODOT_MAKING')
+
+
 def crew_result(log):
     return marked_result(log, 'WF_GODOT_CREW_ROUNDS')
 
@@ -512,6 +518,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
     NativeCheck('machines', [], MACHINES_CHECK, machines_result, False),
+    NativeCheck('making', [], MAKING_CHECK, making_result, False),
     NativeCheck('crew_a', [], [*CREW_CHECK, '--ring=A'], crew_result, True),
     NativeCheck('crew_b', [], [*CREW_CHECK, '--ring=B'], crew_result, True),
     NativeCheck('shared_ship', [], SHARED_SHIP_CHECK, shared_ship_result, False),
@@ -631,6 +638,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_eva_ops.json', generated / 'wf_eva_ops.json')
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
+    shutil.copy2(root / 'data/simulations/wf_ring_b_making.json', generated / 'wf_ring_b_making.json')
     shutil.copy2(root / 'data/simulations/wf_cooling_exercise_v1.json', generated / 'wf_cooling_exercise_v1.json')
     shutil.copy2(root / 'data/simulations/wf_flight_exercises_v1.json', generated / 'wf_flight_exercises_v1.json')
     if (project / CORRIDOR_READER).exists():

@@ -18,7 +18,7 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 		by_source[str(record.get("source_name", ""))] = str(record.get("node", ""))
 	for file in files():
 		_take_in(load(FOLDER.path_join(file)).new(), by_name, by_source)
-	sheet = WfMachineSheet.new(live)
+	sheet = _new_sheet()
 	sheet.stand_over(layer)
 	sheet.left.connect(close)
 	if live.was_touched():
@@ -27,6 +27,9 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 	if WfMachinesCheck.asked():
 		_check = WfMachinesCheck.new()
 		_check.run(owner)
+
+func _new_sheet() -> WfMachineSheet:
+	return WfMachineSheet.new(live)
 
 var _check: WfMachinesCheck = null
 
