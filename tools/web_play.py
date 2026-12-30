@@ -79,6 +79,7 @@ VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #2
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
+MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-machines', '--tour']
 CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
@@ -369,6 +370,10 @@ def mentor_result(log):
     return marked_result(log, 'WF_GODOT_MENTOR')
 
 
+def machines_result(log):
+    return marked_result(log, 'WF_GODOT_MACHINES')
+
+
 def crew_result(log):
     return marked_result(log, 'WF_GODOT_CREW_ROUNDS')
 
@@ -501,6 +506,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('return', [], RETURN_CHECK, return_result, False),
     NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
+    NativeCheck('machines', [], MACHINES_CHECK, machines_result, False),
     NativeCheck('crew_a', [], [*CREW_CHECK, '--ring=A'], crew_result, True),
     NativeCheck('crew_b', [], [*CREW_CHECK, '--ring=B'], crew_result, True),
     NativeCheck('shared_ship', [], SHARED_SHIP_CHECK, shared_ship_result, False),

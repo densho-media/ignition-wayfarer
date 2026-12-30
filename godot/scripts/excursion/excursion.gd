@@ -141,7 +141,7 @@ var hud_width := {}               # HUD label -> the widest it may get before it
 var _ring_seen := false
 var steps_open := false           # the shift's and the excursion's step list, folded into Map
 var ring_map: Control = null
-var learning: WfLearning = null   # UJ-013 learning stations (WHAT / WHY / SHOW ME), from the package
+var learning: WfMachinePoints = null   # UJ-013 learning stations (WHAT / WHY / SHOW ME), from the package, and the machines' panels
 var equipment: WfEquipment = null # SYS-001 Phase 0 proof (`--systems`, #interior-systems): the ECLSS bay operates ring A's CO2 model
 var deadship: WfDeadship = null   # Deadship DS-1 "Scrubber" training (`--deadship`, #interior-deadship): owns `equipment` when present
 var deadship_check: WfDeadshipCheck = null
@@ -354,7 +354,7 @@ func _ready() -> void:
 	elif start_mode in ["EVA_AIRLOCK", "TRUNK_STATION"]:
 		_trunk_start(start_mode)
 	_hud()
-	learning = WfLearning.new(by_name, layer, self, manifest)
+	learning = WfMachinePoints.new(by_name, layer, self, manifest)
 	if deadship_requested():
 		deadship = WfDeadship.new(by_name, manifest, self, layer)
 		equipment = deadship.eq
@@ -2161,7 +2161,7 @@ func _walk_target() -> String:
 	if actor.global_position.distance_to(L.p[-1]) < USE_REACH_M:
 		cand["ladder"] = L.p[-1]
 	var mentor_acts := mentor != null and mentor.use_label() != ""
-	if mentor_acts and actor.global_position.distance_to(mentor.use_place()) < MENTOR_REACH_M:
+	if mentor_acts and actor.global_position.distance_to(mentor.use_place()) < MENTOR_REACH_M and not learning.is_looked_at_before(mentor.use_place()):
 		cand["mentor"] = mentor.use_place()
 	if mentor != null and mentor.keeps_use() or mentor_acts and mentor.has_the_word() and cand.has("mentor"):
 		return "mentor"
@@ -3136,8 +3136,8 @@ func _page() -> Control:
 		return shared_air.panel
 	if ship_ops != null and ship_ops.panel.visible:
 		return ship_ops.panel
-	if learning != null and learning.panel.visible:
-		return learning.panel
+	if learning != null and learning.page().visible:
+		return learning.page()
 	if mentor != null and mentor.card.visible:
 		return mentor.card
 	if ending.card.visible:
@@ -3424,7 +3424,7 @@ func use_label() -> String:
 	var w := _walk_target()
 	var ls_i := _learning_in_reach()
 	if ls_i >= 0 and (learning.open == ls_i or w == ""):
-		return "Use · %s" % (learning.next_label() if learning.open == ls_i else "learn")
+		return "Use · %s" % (learning.next_label() if learning.open == ls_i else learning.short_offer(ls_i))
 	if w == "mentor":
 		return "Use · " + mentor.use_label() if mentor.use_label() != "" else ""
 	if w == "ladder":
@@ -3539,7 +3539,7 @@ func _action_lines() -> Array:
 	if deadship != null and deadship.use_label() != "" or shared_air != null and shared_air.use_label() != "" or ship_ops != null and ship_ops.use_label() != "":
 		out.append("%s %s" % [key("exc.use"), use_now])
 	elif ls_i >= 0 and (learning.open == ls_i or target == ""):
-		out.append("%s %s" % [key("exc.use"), learning.next_label() if learning.open == ls_i else "learning point: " + learning.title(ls_i)])
+		out.append("%s %s" % [key("exc.use"), learning.next_label() if learning.open == ls_i else learning.offer(ls_i)])
 	elif target == "mentor":
 		if use_now != "" and not mentor.card.visible:
 			out.append("%s %s" % [key("exc.use"), use_now])

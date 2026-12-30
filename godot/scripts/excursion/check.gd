@@ -279,7 +279,7 @@ func _walk_to(target: Vector3, tol: float, limit_s: float, k: int) -> bool:
 ## UJ-013: at each learning station first reached, Use steps WHAT, WHY, SHOW ME and closes, and the station counts as learned.
 func _learn_here() -> void:
 	var i := h._learning_in_reach()
-	if i < 0 or h.learning.done.has(h.learning.stations[i]["rec"]["id"]) or h._walk_target() != "":
+	if i < 0 or h.learning.is_machine(i) or h.learning.done.has(h.learning.stations[i]["rec"]["id"]) or h._walk_target() != "":
 		return
 	h.walk_override = Vector3.ZERO
 	var got := []
