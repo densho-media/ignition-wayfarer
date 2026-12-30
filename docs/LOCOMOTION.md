@@ -65,7 +65,7 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 - **Undocking and docking** (`way_cameras.gd`). From the request until the change is over, the view is outside: the station leaves or
   returns and both rings start or stop. A step brings the visitor back inside.
 - **On a phone** the goal and the prompt fade 5 s after they last said something new; Map brings them back. The ring map there is 112 px and
-  shows ring and share walked in its middle. The trainings keep their texts and their larger map. The ring map first appears in a ring.
+  shows ring and share walked in its middle, and beside an open bay the bay's name instead of the share. The trainings keep their texts and their larger map. The ring map first appears in a ring.
 - **Training reset (R).** Back to the landing, standing still; labelled and counted. Only on ring A's deck.
 - **Run** (LOCO-003). Run held runs in any direction but straight back. On a touch screen the stick pushed to its rim (90 % of its
   radius) runs, and a Jump button shows while walking: the phone had neither, so a phone player could only walk.
