@@ -113,10 +113,33 @@ class RegistryTests(unittest.TestCase):
             self.assertIn('byte cap', fails(dict(entry, sha256=hashlib.sha256(f.read_bytes()).hexdigest())))
 
 
+class BayAnchorTests(unittest.TestCase):
+    def setUp(self):
+        self.s = load()[0]
+
+    def test_bay_frames_stand_on_the_ring_floor(self):
+        import math
+        import ring_circulation
+        anchors = modules.anchors(self.s)
+        for ring, module in ((1, 'WF-RING-A'), (2, 'WF-RING-B')):
+            for angle_deg in range(0, 360, modules.BAY_PITCH_DEG):
+                m = anchors[f'{module}.BAY.{ring}.{angle_deg:03d}']['matrix']; angle_rad = math.radians(angle_deg)
+                for got, want in zip((m[0][3], m[1][3], m[2][3]), ring_circulation.radial(0.0, ring_circulation.floor_r(self.s), angle_rad)):
+                    self.assertAlmostEqual(got, want, places=9)
+                self.assertAlmostEqual(m[1][1]*m[1][3]+m[2][1]*m[2][3], ring_circulation.floor_r(self.s), places=9)
+
+    def test_only_switched_on_packs_are_linked(self):
+        packs_ = modules.packs(ROOT); name, q = next(iter(packs_.items()))
+        off = dict(packs_, **{name: dict(q, pack=dict(q['pack'], enabled=False))})
+        self.assertEqual(set(modules.linked(packs_))-set(modules.linked(off)), set(q['assembly']))
+
+
 class SelectionTests(unittest.TestCase):
     def test_pack_edit_selects_its_detail_target(self):
         # A committed pack edited in place: only its detail assets, its tests and its declared groups (no full build).
         for name, q in modules.packs(ROOT).items():
+            if not modules.switched_on(q):
+                continue
             plan = checks.plan(ROOT, [q['manifest']])
             hosts = {modules.anchor_host(t['anchor']) for t in q['assembly'].values()}
             self.assertTrue(set(plan['build_target'].split('+')) <= {*(modules.target(a) for a in q['assembly']), *hosts}, (name, plan['build_target']))
