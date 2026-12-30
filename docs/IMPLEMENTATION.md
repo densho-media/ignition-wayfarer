@@ -686,12 +686,28 @@ web package's native checks; it visits every file in the folder.
 machine panels whose page follows a piece of work instead of a lever. With `--with-ring-b-making` the walk puts them at their bays, or at the shut
 fronts while the bays are closed (`WfMakingPoints`). A room is one file in `scripts/making/rooms/` that extends `WfMakingRoom`: `choices()` (what can be
 done now, one of them the next step), `said()`, `pass_seconds()`, `touch_picture()` and `rule()`, the one sentence it teaches with its picture. They
-are practice pieces of their own and change nothing in `WfLiveRing`.
+are practice pieces of their own and change nothing in `WfLiveRing`. Opening one marks its bay as explored in the Atlas.
 
 - Numbers: `data/ring_b_making.toml` (PROTOTYPE). `src/wayfarer/ring_b_making.py` adds the lattice law, the drone's shapes, the ring's weight and the
   thrust load from their owners and writes `data/simulations/wf_ring_b_making.json`; rerun it after one of them changes.
 - Furniture: the detail pack `ring_b_making`, switched off until #403 opens the bays.
 - Check: `scenes/excursion.tscn -- --check-making --with-ring-b-making --tour` (`check_making.gd`, `WF_GODOT_MAKING`).
+
+**Atlas rules.** Each rule of the universe is one file in `scripts/atlas/rules/`; the Atlas finds it there (`WfAtlas`), no other file changes.
+`heat_never_disappears.gd` is an example. The file extends `WfAtlasRule` and gives:
+
+| | What to fill in |
+| --- | --- |
+| Where | `ring`, `bay_deg` (0 to 345 in steps of 15), `room` as it reads in "you will meet it in the ..." |
+| Say | `name` (up to about 22 letters, it stands on a phone beside its icon), `says` in one or two short sentences, `icon` |
+| Try | two or three `add_try(name, icon, what happens)`: ways to break the rule, and why it holds |
+| Show | `draw(on, within, tried, seconds)`: one scene, `tried` is `NO_TRY` or the number of the try (`atlas_look.gd`, `machine_look.gd`) |
+
+A rule lights up once its own bay is explored, and a bay is explored once a visitor has opened anything in it: a machine, a learning point or the
+Atlas itself. So a bay with a machine needs nothing more. A room without one names an exported part in `stands_at`; Use there shows the rule. The
+bays explored are kept in `WfSession.habitat["atlas"]`; there is no score and nothing is locked. The table and the wall map stand in the detail
+pack `ring_a_atlas`; until it is switched on the Atlas shows only with `--with-atlas`, at the shut wall of its bay. Check: `scenes/excursion.tscn
+-- --check-atlas --with-atlas --tour` (WF_GODOT_ATLAS), in the web package's native checks; it picks up every rule in the folder.
 
 A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
 the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).
