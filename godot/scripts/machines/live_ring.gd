@@ -10,6 +10,7 @@ const STEPS_A_FRAME := 2
 const LONGEST_FRAME_S := 0.1
 
 var layout := "today"                   # of wf_ring_provisions.json, chosen before the first load; a kept state keeps its own
+var opening: Array = []                 # how bays leave a new ring, as callables (model, state); they come before the air settles
 var model: WfProvisionedServices = null
 var provisions: WfRingProvisions = null
 var log: WfServiceLog = null
@@ -36,6 +37,8 @@ func load_once() -> bool:
 		log = WfServiceLog.restore(model, kept["log"])
 		return true
 	var state := model.start()
+	for left_by_a_bay in opening:
+		left_by_a_bay.call(model, state)
 	for i in WfLifeLesson.SETTLE_STEPS:
 		model.step(state, WfLifeLesson.SETTLE_STEP_S)
 	log = WfServiceLog.new(model, state)

@@ -1,0 +1,162 @@
+class_name WfFoodBeds
+## What each farm bed of ring A draws, breathes and bears, read from the one live ring (WfLiveRing) with the model's own factors
+## (WfRingProvisions). It adds up what the model already counts; no growth and no yield of its own. PROTOTYPE: how the lamps stand at first.
+
+const RING := "A"
+const CREW := 12
+const LAYOUT := "farms"
+const LAMPS_AT_FIRST := {"A": {"farm_leaf": 3, "farm_fruit": 3, "farm_potato": 2, "farm_wheat": 1}, "B": {}}
+const RESTS_AT_FIRST := "GARDEN"
+const FULL_LEVEL := 3
+
+## The farm bays are in the ring from now on. The ring's cooler cannot carry their lamps and the Garden's together, so the Garden rests.
+static func join(live: WfLiveRing) -> void:
+	live.layout = LAYOUT
+	if live.was_touched() and WfSession.habitat[WfLiveRing.KEPT_AS].get("layout", "") != LAYOUT:
+		WfSession.habitat.erase(WfLiveRing.KEPT_AS)
+	if live.opening.is_empty():
+		live.opening.append(_leave_the_ring)
+
+static func _leave_the_ring(model: WfProvisionedServices, state: Dictionary) -> void:
+	var provisions := model.provisions
+	var pv: Dictionary = state["pv"]
+	model.set_occupants(state, {"A": CREW / 2, "B": CREW / 2})
+	model.set_on(state, RING, RESTS_AT_FIRST, false)
+	for ring in WfRingProvisions.RINGS:
+		for bed in provisions.beds[ring]:
+			if bed["lamp"] == RESTS_AT_FIRST:
+				continue
+			var level := int(LAMPS_AT_FIRST[ring].get(bed["id"], 0))
+			provisions.set_lamps(pv, ring, bed["id"], level)
+			_grown_under(pv["ring"][ring]["beds"][bed["id"]]["plantings"], share_of_level(provisions, level))
+		pv["init"]["ring"][ring] = {"mass": provisions.ring_mass(pv, ring), "carbon": provisions.plant_carbon(pv, ring)}
+
+## Plants that have stood under dimmer lamps so far are that much smaller; without lamps there are none.
+static func _grown_under(plantings: Array, light: float) -> void:
+	for planting in plantings:
+		planting["dry"] *= light
+		planting["water"] *= light
+		if light == 0.0:
+			planting["age_days"] = 0.0
+
+static func share_of_level(provisions: WfRingProvisions, level: int) -> float:
+	var shares: Array = provisions.q["lamp_shares"]
+	return 0.0 if level == 0 else 1.0 if level > shares.size() else float(shares[level - 1])
+
+static func bed(live: WfLiveRing, id: String) -> Dictionary:
+	return live.provisions.beds[RING].filter(func(b): return b["id"] == id)[0]
+
+static func crop(live: WfLiveRing, id: String) -> Dictionary:
+	return live.provisions.crops[bed(live, id)["crop"]]
+
+static func facts(live: WfLiveRing, id: String) -> Dictionary:
+	return live.provisions.doc["facts"].filter(func(f): return f["id"] == bed(live, id)["crop"])[0]
+
+static func plantings(live: WfLiveRing, id: String) -> Array:
+	return live.stocks(RING)["beds"][id]["plantings"]
+
+static func level(live: WfLiveRing, id: String) -> int:
+	return int(live.stocks(RING)["beds"][id]["level"])
+
+static func set_level(live: WfLiveRing, id: String, to: int) -> void:
+	live.provide(["lamps", RING, id, to])
+
+static func is_day(live: WfLiveRing, id: String) -> bool:
+	return live.provisions.in_photoperiod(crop(live, id), bed(live, id), live.log.now_s)
+
+## The bed's lamp groups that burn now, 0 to 1 of its lamps.
+static func lit(live: WfLiveRing, id: String) -> float:
+	var shares: Array = live.provisions.q["lamp_shares"]
+	var sum := 0.0
+	for i in shares.size():
+		if live.has_power(RING, _lamp(live, id, i)):
+			sum += float(shares[i])
+	return sum
+
+static func _lamp(live: WfLiveRing, id: String, group: int) -> String:
+	return "%s.%d" % [bed(live, id)["lamp"], group + 1]
+
+static func lamp_w(live: WfLiveRing, id: String, share := 1.0) -> float:
+	var sum := 0.0
+	for i in live.provisions.q["lamp_shares"].size():
+		sum += float(live.provisions.q["lamp_W"][_lamp(live, id, i)])
+	return sum * share
+
+## Leaf area in the light, m2, as the model counts it: closed canopy at the bed's share of its lamps.
+static func _leaves_m2(live: WfLiveRing, id: String, share: float) -> float:
+	var of := crop(live, id)
+	var area := float(bed(live, id)["area_m2"])
+	var sum := 0.0
+	for planting in plantings(live, id):
+		var age := float(planting["age_days"])
+		if age < float(of["cycle_days"]):
+			sum += live.provisions.canopy(of, age) * area / float(bed(live, id)["plantings"])
+	return sum * share * 24.0 / float(of["photoperiod_h"])
+
+## Oxygen given (or, in the dark, taken back) now.
+static func oxygen_kg_s(live: WfLiveRing, id: String, share: float) -> float:
+	var of := crop(live, id)
+	var breathed_c := 0.0
+	for planting in plantings(live, id):
+		breathed_c += (1.0 - float(of["carbon_use"])) * float(planting["sugar_c"]) / float(live.provisions.q["sugar_s"])
+	var taken_c := float(of["gross_c_kg_m2_s"]) * _leaves_m2(live, id, share) * live.provisions._air_factor(live.co2_share(RING))
+	return (taken_c - breathed_c) * live.provisions.O2_PER_C
+
+static func vapour_kg_s(live: WfLiveRing, id: String, share: float) -> float:
+	var air := live.log.glance(RING)
+	return float(crop(live, id)["transpiration_kg_m2_s"]) * _leaves_m2(live, id, share) * live.provisions._humid_factor(live.model.rh(air[0], air[1]))
+
+static func people_in_oxygen(live: WfLiveRing, kg_s: float) -> float:
+	return kg_s / float(live.provisions.q["o2"])
+
+## For how many people the bed makes oxygen over whole days, its nights counted in, with its lamps as they stand.
+static func people_in_oxygen_a_day(live: WfLiveRing, id: String) -> float:
+	return float(bed(live, id)["area_m2"]) * share_of_level(live.provisions, level(live, id)) / float(facts(live, id)["o2_m2_per_person"])
+
+## The bed's oldest planting, its number.
+static func oldest(live: WfLiveRing, id: String) -> int:
+	var all := plantings(live, id)
+	return range(all.size()).reduce(func(a, b): return a if float(all[a]["age_days"]) >= float(all[b]["age_days"]) else b)
+
+## The fresh food in a planting if it were picked now, by the model's own rule.
+static func food_kg(live: WfLiveRing, id: String, planting: int) -> float:
+	var of := crop(live, id)
+	return float(plantings(live, id)[planting]["dry"]) * float(of["edible"]) / (1.0 - float(of["edible_water"]))
+
+static func person_days(live: WfLiveRing, id: String, kg: float) -> float:
+	return kg * float(crop(live, id)["energy_J_kg"]) / _need_a_day_J(live)
+
+static func _need_a_day_J(live: WfLiveRing) -> float:
+	return float(live.provisions.q["energy_W"]) * WfRingProvisions.DAY_S
+
+static func bay_m2(live: WfLiveRing) -> float:
+	return float(bed(live, "farm_leaf")["area_m2"]) + float(bed(live, "farm_fruit")["area_m2"])
+
+## Whole farm bays of one crop, lamps full, that would give the crew all its food or all its oxygen.
+static func bays_for_the_crew(live: WfLiveRing, id: String, of: String) -> int:
+	return ceili(CREW * float(facts(live, id)[of + "_m2_per_person"]) / bay_m2(live))
+
+static func farm_beds(live: WfLiveRing) -> Array:
+	return live.provisions.beds[RING].filter(func(b): return b["lamp"] != RESTS_AT_FIRST).map(func(b): return b["id"])
+
+## The share of the crew's calories the farm beds bear in the long run with their lamps as they stand.
+static func share_of_calories(live: WfLiveRing) -> float:
+	var borne_J := 0.0
+	for id in farm_beds(live):
+		borne_J += float(facts(live, id)["food_J_m2_d"]) * float(bed(live, id)["area_m2"]) * share_of_level(live.provisions, level(live, id))
+	return borne_J / (CREW * _need_a_day_J(live))
+
+## Stalks and leaves nobody eats, dry, that these beds leave a day.
+static func leftovers_kg_a_day(live: WfLiveRing) -> float:
+	var sum := 0.0
+	for id in farm_beds(live):
+		var of := crop(live, id)
+		sum += float(of["grown_kg_m2"]) * (1.0 - float(of["edible"])) / float(of["cycle_days"]) * float(bed(live, id)["area_m2"]) * share_of_level(live.provisions, level(live, id))
+	return sum
+
+static func stored_kg(live: WfLiveRing) -> float:
+	return float(live.readout()["food_store_kg"])
+
+static func days_left(live: WfLiveRing, with_the_farms: bool) -> float:
+	var eaten_kg_a_day := CREW * float(live.provisions.q["food_kg_d"])
+	return stored_kg(live) / (eaten_kg_a_day * (1.0 - (share_of_calories(live) if with_the_farms else 0.0)))
