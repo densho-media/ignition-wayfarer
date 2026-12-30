@@ -421,6 +421,12 @@ class Traffic:
         ids = list(self.urls)[mark[0]:]
         return ([(self.urls[i], self.status.get(i), self.bytes.get(i, 0), self.failed.get(i)) for i in ids], self.console[mark[1]:])
 
+    def answered_since(self, mark, timeout=20):
+        end = time.monotonic() + timeout
+        while any(status is None and failure is None for _, status, failure in unserved(self.since(mark)[0])) and time.monotonic() < end:
+            time.sleep(0.2)
+        return self.since(mark)
+
     def wait_console(self, prefix, mark, timeout):
         end = time.monotonic() + timeout
         while time.monotonic() < end:
@@ -1777,7 +1783,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 heaps.append((f'start after {name}', heap(settled)))
 
             def after(mark, name):
-                reqs, lines = traffic.since(mark)
+                reqs, lines = traffic.answered_since(mark)
                 viewer = [u for u, *_ in reqs if '/viewer/' in u]
                 record_check(f'play: {name} requested no Explore Ship file', not viewer, viewer_requests=viewer[:3])
                 requests_ok(f'play: {name}: every request served from the project subpath', reqs)
