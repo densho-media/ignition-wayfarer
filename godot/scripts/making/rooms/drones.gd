@@ -81,10 +81,10 @@ func choices() -> Array:
 	if finished_all():
 		return [main("Start again", "again", start_again)]
 	if open:
-		var arms := [main("Take the arm off", "part_out", change_the_arm), main("Put the new arm on", "part_in", change_the_arm)]
 		if arm == Arm.NEW:
 			return [main("Shut the lid", "shut", open_the_lid.bind(false))]
-		return [arms[arm], also("Shut the lid", "shut", open_the_lid.bind(false))]
+		var swap := main("Take the arm off", "part_out", change_the_arm) if arm == Arm.WORN else main("Put the new arm on", "part_in", change_the_arm)
+		return [swap, also("Shut the lid", "shut", open_the_lid.bind(false))]
 	if looked:
 		return [main("Send a person", "walk", send_a_person)]
 	var send := also("Send it out", "drone", send_it)

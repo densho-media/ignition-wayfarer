@@ -33,7 +33,8 @@ func show_state() -> void:
 	if _room() == null:
 		super()
 	elif page == Page.TOUCH:
-		_show_the_room(_room().said(), _drawn, _room().choices() + [[WfMenuPlace.make("The rule", "why"), turn_to.bind(Page.PART)]], not _room().choices().is_empty())
+		var work := _room().choices()
+		_show_the_room(_room().said(), _drawn, work + [[WfMenuPlace.make("The rule", "why"), turn_to.bind(Page.PART)]], not work.is_empty())
 	else:
 		var rule := _room().rule()
 		_show_the_room(rule.name + ". " + rule.why, WfReasonPicture.new(rule), [WfMakingRoom.main("Back", "back", turn_to.bind(Page.TOUCH))], true)

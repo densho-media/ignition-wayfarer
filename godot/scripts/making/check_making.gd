@@ -47,6 +47,7 @@ func run(of: WfExcursion) -> void:
 	_expect(works.is_empty(), "rooms not visited: " + ", ".join(works.keys()))
 	fails.append_array(player.fails)
 	print("WF_GODOT_MAKING " + JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes}))
+	points = null
 	host.get_tree().quit(0 if fails.is_empty() else 1)
 
 func _fabrication(room: WfMakingRoom) -> void:

@@ -88,7 +88,7 @@ def fabrication(s):
     lamps = [room.block((u0+0.02, u0+0.07), (top-0.115, top-0.105), (a-0.36, a+0.36)) for a in (p, m)]
     room.add('Machines', 'lamps', 'making_lamp', *lamps)
     for name, a in (('PRINT', p), ('MILL', m)):
-        room.text(f'label_{name.lower()}', 'placard', name, u0-0.0015, top-0.05, a, 0.055)
+        room.text(f'label_{name.lower()}', 'making_dark', name, u0-0.0015, top-0.05, a, 0.055)
     room.text('label_scan', 'placard', 'SCAN', 0.7985, bench+0.035, c, 0.045)
     return room
 

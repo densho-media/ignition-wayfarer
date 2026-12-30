@@ -91,16 +91,12 @@ func said() -> String:
 	return "It cools, and still holds its field." if ordered > warming(kelvin) + 0.1 else "The field is small. Warm it."
 
 func choices() -> Array:
-	var heater := also("Heat off", "cold", turn_the_heater.bind(false)) if heats else also("Heat on", "flame", turn_the_heater.bind(true))
 	if locked:
-		return [heater] if heats and _as_main(heater) else []
+		return [main("Heat off", "cold", turn_the_heater.bind(false))] if heats else []
+	var heater := also("Heat off", "cold", turn_the_heater.bind(false)) if heats else also("Heat on", "flame", turn_the_heater.bind(true))
 	var magnet := also("Take the magnet away", "part_out", bring_the_magnet.bind(false)) if has_seed else also("Bring the magnet", "part_in", bring_the_magnet.bind(true))
-	_as_main(magnet if _misses_the_magnet() else heater)
+	(magnet if _misses_the_magnet() else heater)[0].tone = WfMenuPlace.Tone.MAIN
 	return [heater, magnet]
-
-func _as_main(choice: Array) -> bool:
-	choice[0].tone = WfMenuPlace.Tone.MAIN
-	return true
 
 func turn_the_heater(on: bool) -> void:
 	heats = on
