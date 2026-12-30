@@ -9,6 +9,7 @@ const WAIT_AT_MOST_S := 90.0
 const EYE_LINE_M := 1.4
 const LOOKS_AT_IT_RAD := 0.2
 const BODY_ABOVE_DECK_M := 0.95
+const EYE_SETTLES_TICKS := 30
 const HALF_STAND_IN := 0.05
 const LANE_U := -0.775                  # the middle of the corridor, where one walks past a shut bay
 const OUT_OF_THE_SHUT_BAY_M := 0.9
@@ -233,6 +234,8 @@ func _press(action: String) -> void:
 
 func _shot(room: WfSenseRoom, name: String) -> void:
 	if player.shots != "":
+		host.view_out = false
+		await player.ticks(EYE_SETTLES_TICKS)
 		RenderingServer.render_loop_enabled = true
 		await player._shot(("%s %s" % [room.name, name]).to_snake_case().replace(" ", "_"))
 		RenderingServer.render_loop_enabled = false

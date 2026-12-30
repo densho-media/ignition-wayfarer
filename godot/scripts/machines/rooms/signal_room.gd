@@ -104,7 +104,7 @@ func stand_at(place: int) -> void:
 	_carry_the_spark_to(SHIP)
 	_spark.visible = true
 	_words.visible = true
-	_words.text = "%s: a blade stops cooling" % places[here]["name"]
+	_words.text = "%s\na blade stops cooling" % places[here]["name"]
 	stage.look_at_place(on_the_way(SHIP_IN_VIEW))
 	go_to("alarm")
 

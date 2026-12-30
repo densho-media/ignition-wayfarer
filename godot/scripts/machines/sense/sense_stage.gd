@@ -75,6 +75,7 @@ func words(place: Vector3, ink: Color) -> Label3D:
 	made.pixel_size = LETTER_M
 	made.modulate = ink
 	made.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	made.no_depth_test = true
 	made.position = place
 	add_child(made)
 	return made
