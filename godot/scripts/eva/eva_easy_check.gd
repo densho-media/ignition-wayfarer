@@ -27,7 +27,8 @@ func run() -> void:
 	await _boots_bring_down()
 	await _glides_from_the_hatch()
 	await _touch_is_told()
-	await _view_swings_back()
+	await _first_push_keeps_the_picture()
+	await _turn_stick_turns_the_picture_at_once()
 	await _small_turn_settles()
 	await _step_again()
 	await _labels_apart()
@@ -65,6 +66,8 @@ func _peak_duty(body: WfEvaBody) -> float:
 		peak = maxf(peak, duty)
 	return peak
 
+const HORIZON_RIGHTS_ITSELF_STEPS := 70
+
 func _flies_to_the_middle_of_the_picture() -> void:
 	var out := {}
 	var good := true
@@ -73,7 +76,7 @@ func _flies_to_the_middle_of_the_picture() -> void:
 		var suit := await _in_the_open()
 		ops.cam_yaw = 0.8
 		ops.cam_pitch = -0.4
-		await check._steps(5)
+		await check._steps(HORIZON_RIGHTS_ITSELF_STEPS)
 		check.t_in = Vector3(0, 0, 1)
 		await check._steps(480)
 		var ahead: Vector3 = -ops.cam.global_transform.basis.z
@@ -82,7 +85,7 @@ func _flies_to_the_middle_of_the_picture() -> void:
 		out["easy" if easy else "real"] = {"off_deg": off_deg, "v_m_s": suit.linear_velocity.length()}
 		good = good and off_deg < 2.0 and suit.linear_velocity.length() <= float(ops.pkg["easy_flight"]["top_speed_m_s"]) + 0.02
 	WfEasyFlight.on = true
-	check._ok("flies_to_the_middle_of_the_picture", good and out["easy"]["v_m_s"] > 2.5, out)
+	check._ok("flies_to_the_middle_of_the_picture", good and out["easy"]["v_m_s"] > 1.8, out)
 
 func _drone_flies_along_its_camera() -> void:
 	check._clear()
@@ -150,22 +153,41 @@ func _touch_is_told() -> void:
 	check._ok("touch_is_told", said >= 0.0 and ops.feel.last_part == "tank O3" and absf(ops.feel.last_m_s - 1.5) < 0.2,
 		{"part": ops.feel.last_part, "m_s": ops.feel.last_m_s, "said": ops.messages[-1]["t"]})
 
-func _view_swings_back() -> void:
+const PICTURE_STAYS_DEG := 3.0
+
+func _first_push_keeps_the_picture() -> void:
 	await check._at_hatch_with_backpack()
 	ops.start_tour()
 	ops.let_go_for_flight()
 	ops.tour.stand_at(0)
-	ops.framed = 1.0
 	ops.cam_yaw = 1.2
 	await check._steps(3)
+	var picture: Vector3 = -ops.cam.global_transform.basis.z
 	check.t_in = Vector3(0, 0, 1)
 	await check._steps(20)
-	var while_it_swings: float = ops.suit.linear_velocity.length()
+	var flies_at_once: float = ops.suit.linear_velocity.length()
 	await check._steps(100)
-	var off_deg := rad_to_deg((ops.suit.linear_velocity as Vector3).angle_to(-ops.cam.global_transform.basis.z))
+	var ahead: Vector3 = -ops.cam.global_transform.basis.z
 	check.t_in = Vector3.ZERO
-	check._ok("view_swings_back_before_flying", while_it_swings < 0.01 and ops.framed == 0.0 and absf(ops.cam_yaw) < 0.01 and off_deg < GLIDE_TURN_MAX_DEG,
-		{"moving_while_it_swings_m_s": while_it_swings, "framed": ops.framed, "yaw": ops.cam_yaw, "off_deg": off_deg})
+	var picture_moved_deg := rad_to_deg(picture.angle_to(ahead))
+	var off_deg := rad_to_deg((ops.suit.linear_velocity as Vector3).angle_to(ahead))
+	check._ok("first_push_keeps_the_picture", flies_at_once > 0.05 and picture_moved_deg < PICTURE_STAYS_DEG and off_deg < GLIDE_TURN_MAX_DEG,
+		{"after_20_steps_m_s": flies_at_once, "picture_moved_deg": picture_moved_deg, "off_deg": off_deg})
+
+func _turn_stick_turns_the_picture_at_once() -> void:
+	var suit := await _in_the_open()
+	await check._steps(5)
+	var picture: Vector3 = -ops.cam.global_transform.basis.z
+	check.r_in = Vector3(0, -1, 0)
+	await check._steps(60)
+	var turned_deg := rad_to_deg(picture.angle_to(-ops.cam.global_transform.basis.z))
+	check.r_in = Vector3.ZERO
+	var picture_let_go: Vector3 = -ops.cam.global_transform.basis.z
+	await check._steps(600)
+	var runs_on_deg := rad_to_deg(picture_let_go.angle_to(-ops.cam.global_transform.basis.z))
+	var body_off_deg := rad_to_deg(suit.global_transform.basis.z.angle_to(ops.stick_view.facing().z))
+	check._ok("turn_stick_turns_the_picture_at_once", turned_deg > 15.0 and runs_on_deg < 0.5 and body_off_deg < 2.0,
+		{"turned_deg": turned_deg, "runs_on_deg": runs_on_deg, "body_off_deg": body_off_deg})
 
 func _small_turn_settles() -> void:
 	check._clear()

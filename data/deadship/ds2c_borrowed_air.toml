@@ -66,43 +66,52 @@ text = "CAUTION · RING A ECLSS: CO2 unit process flow LOW. Cooling: coolant pum
 
 [[stages]]
 id = "recognize"
+opening = "Training, not scored. Keep the crew's air good. Ship time runs {scale} times faster."
 title = "Recognize"
+now = "Two machines have stopped. Walk to the bay in sector 3."
+now_there = "This is the bay. Open its console."
 objective = "Two alarms in ring A at once. Look at the ring readings ({map}) and go to the ECLSS bay in sector 3."
 hint = "CO2 rises when nothing removes it; the cabin warms when the cooling cannot carry the heat. Which is faster?"
 
 [[stages]]
 id = "diagnose"
 title = "Diagnose"
+now = "Look at the red machines at the bay in sector 3."
 objective = "Inspect the machines at the bay ({use}): what has failed, and what still works?"
 hint = "A fan or a pump that has failed shows no flow with its power on. The heat exchanger's fan does two jobs: cooling and drying the air."
 
 [[stages]]
 id = "assess"
 title = "Assess"
+now = "There are no spares here. Ask on the intercom what ring B can give."
 objective = "Check the parts: the shelf at the bay, and ring B's machines by intercom ({ops} away from equipment)."
 hint = "There is no spare. A part can come from another machine of the same family, here or in ring B: that machine then stops."
 
 [[stages]]
 id = "act"
 title = "Decide and act"
+now = "Borrow a fan from ring B, or decide what to give up."
 objective = "Choose what to borrow and what to give up: isolate before you work, move parts, shed loads at the ops console in sector 2, or move the crew."
 hint = "The CO2 unit and the heat exchanger take the same fan. Ring B's machines can be fetched by a pair (a crossing takes 15 minutes each way). The Garden lights are the largest heat load."
 
 [[stages]]
 id = "stabilize"
 title = "Stabilize"
+now = "Repair what you can. When the air holds, start the watch on the intercom."
 objective = "When CO2, temperature and humidity are under control where people are, declare the watch ({ops} at the intercom)."
 hint = "Stable means it holds without you: a falling CO2 trend, a temperature that settles under the limit, humidity in its band."
 
 [[stages]]
 id = "verify"
 title = "Verify"
+now = "The watch runs."
 objective = "The stability watch runs the model for 24 hours, then the 7-day projection."
 hint = "Nothing changes during the watch: what you set is what is tested."
 
 [[stages]]
 id = "debrief"
 title = "Debrief"
+now = "It is over. See how it went."
 objective = "Read what held, what it cost and what you borrowed."
 hint = "Replay ({ops}) to try another way."
 

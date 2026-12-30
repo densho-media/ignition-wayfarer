@@ -904,10 +904,10 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "ui.assignments
 	"evaops.map": "Map", "evaops.go": "Fly there", "evaops.speed": "More > Travel speed", "evaops.fast": "Time", "evaops.guide": "More > Pointer",
 	"evaops.backpack": "More > Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Restart", "evaops.checkpoint": "More > Checkpoint",
 	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "More > Helm", "exc.helm": "Helm",
-	"helm.throttle_up": "Thr +", "helm.throttle_down": "Thr −", "helm.yaw_left": "Left", "helm.yaw_right": "Right", "helm.pitch_up": "More > Course up",
-	"helm.pitch_down": "More > Course down", "helm.warp_up": "Warp +", "helm.warp_down": "Warp −", "helm.guide": "Guide", "helm.go": "Go to", "helm.preview": "More > Look ahead",
-	"helm.pause": "Pause", "helm.practice": "More > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.camera": "Cam", "helm.view": "View", "helm.skip": "Skip",
-	"helm.map": "Map", "helm.clear": "Clear view", "helm.test": "More > Distance test", "helm.reset": "More > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
+	"helm.throttle_up": "Engine +", "helm.throttle_down": "Engine −", "helm.yaw_left": "stick left", "helm.yaw_right": "stick right", "helm.pitch_up": "stick up",
+	"helm.pitch_down": "stick down", "helm.warp_up": "Time +", "helm.warp_down": "Time −", "helm.guide": "Autopilot", "helm.go": "Choose where to go", "helm.preview": "More > Look ahead",
+	"helm.pause": "Pause", "helm.practice": "More > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.camera": "More > Camera", "helm.view": "View", "helm.skip": "Skip",
+	"helm.map": "More > Map and readings", "helm.clear": "More > Clear view", "helm.test": "More > Distance test", "helm.reset": "More > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
 
 static func describe(d: Dictionary) -> String:
 	match str(d.t):

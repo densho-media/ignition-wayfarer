@@ -197,6 +197,9 @@ static func card(ops) -> String:
 			return head + "Drone recovered. Go back along the rail to the hatch: %s." % ops.key("evaops.go")
 	return head
 
+static func sends_the_drone(ops) -> bool:
+	return active() and next_step() == "observe" and not ops.docked and not ops.inspects(target().get("id", ""))
+
 static func drone_was_put_back(ops) -> bool:
 	return active() and next_step() == "recover" and ops.docked and not ops.docked_by_flight
 

@@ -90,13 +90,18 @@ func _set_in_place(screen: Vector2) -> void:
 		_fit(DESKTOP_FONT, WIDE_PX)
 		position = Vector2(screen.x - size.x - EDGE_PX, screen.y - size.y - STATUS_ROW_PX)
 		return
-	var band := WfPagePanel.free_band(screen, self)
+	var band := _band_above_the_stick(screen)
 	var wide := band.size.x if screen.y > screen.x else maxf(band.size.x * LANDSCAPE_SHARE, 300.0)
 	for px in COMPACT_FONTS:
 		_fit(px, wide - 27.0)
 		if size.y <= band.size.y:
 			break
 	position = Vector2(band.position.x, band.end.y - size.y)
+
+func _band_above_the_stick(screen: Vector2) -> Rect2:
+	var band := WfPagePanel.free_band(screen, self)
+	band.end.y = minf(band.end.y, WfInput.touch.stick_top() - WfPagePanel.MARGIN)
+	return band
 
 func _fit(font_px: int, inner_px: float) -> void:
 	for style in ["normal_font_size", "bold_font_size"]:

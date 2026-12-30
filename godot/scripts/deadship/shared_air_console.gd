@@ -22,7 +22,7 @@ func show_state() -> void:
 		"hygiene":
 			show_reading("The leaking store", _store(), WfRingPicture.new(WfRingScene.new(air), "A1"), _store_choices())
 		"bay":
-			show_page("Ring A's air: %s" % _gas(), _said("Press a bulkhead to shut or open its dampers. With its door shut too, it is sealed."), WfRingPicture.new(WfRingScene.new(air)), _choices_of_the_page())
+			show_page("Ring A's air: %s" % _gas(), _said(_bay_advice()), WfRingPicture.new(WfRingScene.new(air)), _choices_of_the_page())
 		"intercom":
 			show_page("Intercom", _said("Press a letter to send that pair. A is your partner."), WfErrandPicture.new(WfRingScene.new(air), _goals()), _choices_of_the_page())
 		"report":
@@ -35,8 +35,13 @@ func show_state() -> void:
 func _gas() -> String:
 	return "ammonia, ppm" if air.layer == "NH3" else "CO2, %"
 
+func _bay_advice() -> String:
+	if air.alerted and str(air.ring.source["state"]) == "LEAKING":
+		return "The store in sector 1 still leaks. Bag it before you set the ring."
+	return "Press a bulkhead to shut or open its dampers. With its door shut too, it is sealed."
+
 func _said(otherwise: String) -> String:
-	return air.said.trim_prefix("ECLSS: ").trim_prefix("Intercom: ") if air.said != "" else otherwise
+	return sentence(air.said.trim_prefix("ECLSS: ").trim_prefix("Intercom: ")) if air.said != "" else otherwise
 
 func _choices_of_the_page() -> Array:
 	var items := air._items()
@@ -82,7 +87,8 @@ func _place_of(item: Array) -> WfMenuPlace:
 		"plan":
 			return WfMenuPlace.make("After the watch: %s" % ("stay as it is" if air.plan == "NONE" else "open up again"), "again", "", "", tones.OFF if air.plan == "NONE" else tones.ON)
 		"watch":
-			return WfMenuPlace.make("Start the watch", "clock", "", "the ring is set", tones.MAIN)
+			var leaks := str(ring.source["state"]) == "LEAKING"
+			return WfMenuPlace.make("Start the watch", "clock", "", "the store still leaks" if leaks else "the ring is set", tones.PLAIN if leaks else tones.MAIN)
 	return WfMenuPlace.make("Close", "close", CLOSE)
 
 static func _unit(name: String, icon: String, at: String, now: String) -> WfMenuPlace:
@@ -102,8 +108,10 @@ func _store() -> String:
 
 func _store_choices() -> Array:
 	var close := [WfMenuPlace.make("Close", "close", CLOSE), air.ops]
-	if str(air.ring.source["state"]) != "LEAKING" or air.phase != "LIVE" or str(air.contain["state"]) == "WORKING":
+	if str(air.ring.source["state"]) != "LEAKING" or air.phase != "LIVE":
 		return [close]
+	if str(air.contain["state"]) == "WORKING":
+		return [[WfMenuPlace.make("Go on bagging, %d min" % ceili((float(air.sc["containment"]["work_s"]) - float(air.contain["progress_s"])) / 60.0), "bag", "", "", WfMenuPlace.Tone.MAIN), air.ops], close]
 	return [[WfMenuPlace.make("Contain the spill", "bag", "", "", WfMenuPlace.Tone.MAIN), air.contain_from_the_page], close]
 
 # the crew -----------------------------------------------------------------------------------------------------------------------------------------
@@ -150,16 +158,13 @@ static func _reusable(d: Dictionary, room: String) -> String:
 func _result(d: Dictionary) -> String:
 	var verdict: Dictionary = d["watch"]["verdict"]
 	var ending := str(verdict["result"])
-	var smac: Dictionary = air.doc["smac"]
 	var ok := ending.begins_with("STABLE") or ending == "TEMPORARY"
 	var clean: Array = air.ids.filter(func(id): return d["clear_h"][id] != null and float(d["clear_h"][id]) == 0.0)
 	var happened := "The store gave off all %.2f g of ammonia. It was never contained." % float(d["released_g"]) if d["contained_at_h"] == null else \
 		"The store gave off %.2f g of ammonia before you had it bagged at %s. %.2f g stayed in the bag." % [float(d["released_g"]), air._hm(float(d["contained_at_h"]) * air.H), float(d["retained_g"])]
-	var did := _decisions(d["decisions"])
 	return "\n\n".join([lead("It %s%s." % [RESULTS[ending] if ok else "does not hold: " + RESULTS[ending], ", with stale air for a time" if verdict.get("degraded", false) else ""]) + "\n" + sentence(air._verdict_text(ending)) + ".",
-		titled("What happened", happened), titled("What you did", "\n".join(did) if not did.is_empty() else "You walked. The next page lists the doors."),
+		titled("What happened", happened),
 		titled("What stayed clean", ", ".join(clean) if not clean.is_empty() else "No compartment. The ducts carried the ammonia everywhere before the ring was set."),
-		titled("What the crew breathed", "Worst hour %.1f ppm of %d, worst day %.1f of %d, week %.2f of %d." % [_worst(d, "max_1h_ppm"), int(smac["1h"]), _worst(d, "max_24h_ppm"), int(smac["24h"]), _worst(d, "mean_7d_ppm"), int(smac["7d"])]),
 		titled("What it cost", "Sector 1 usable again: %s.\nCO2 over %.1f %% for %.1f crew hours, %.2f %% at its highest." % [_reusable(d, "A1"), 100.0 * float(air.p["co2_target"]), float(verdict["co2_above_target_crew_h"]), float(d["co2_peak_pct"])])])
 
 func _decisions(taken: Array) -> Array:
@@ -195,7 +200,8 @@ func _ship_after_a_week(d: Dictionary) -> String:
 	var clear := [["Compartment", "usable again"]]
 	for sector in SECTORS:
 		clear.append(["%s %s" % [sector[0], sector[2]], _reusable(d, sector[0])])
-	return "\n\n".join([titled("How you left the ring", "%s\nDoors open: %s. Dampers shut: %s.\nFans %s, CO2 unit %s, trace gas unit %s." % [sentence(air._family_text(str(d["watch"]["family"]))) + ".",
+	var did := _decisions(d["decisions"])
+	return "\n\n".join([titled("What you did", "\n".join(did) if not did.is_empty() else "You walked."), titled("How you left the ring", "%s\nDoors open: %s. Dampers shut: %s.\nFans %s, CO2 unit %s, trace gas unit %s." % [sentence(air._family_text(str(d["watch"]["family"]))) + ".",
 			", ".join(open_doors) if not open_doors.is_empty() else "none", ", ".join(shut) if not shut.is_empty() else "none", str(set_up["vent"]).to_lower(), str(set_up["removal"]).to_lower(), str(set_up["tcc"]).to_lower()]),
 		table([["Ammonia after 7 days", ""], ["In the bag", "%.2f g" % float(d["retained_g"])], ["Removed", "%.2f g" % float(d["removed_g"])], ["Still in the air", "%.2f g" % float(d["airborne_g"])]]),
 		table(clear), titled("CO2 after 7 days", "%.2f %% on average, %.2f %% at the highest%s." % [float(d["co2_mean_pct"]), float(d["co2_max_pct"]),
@@ -208,7 +214,8 @@ func _crew_after_a_week(d: Dictionary) -> String:
 	for person in d["people"]:
 		rows.append([_who(person["id"]), "%.1f" % float(person["peak_ppm"]), air._f(person["max_1h_ppm"]), air._f(person["max_24h_ppm"]), air._f(person["mean_7d_ppm"], "%.2f"), "%.0f h" % float(person["co2_above_target_h"])])
 	rows.append([quiet("under"), "", quiet(str(int(smac["1h"]))), quiet(str(int(smac["24h"]))), quiet(str(int(smac["7d"]))), ""])
-	return "\n\n".join([table(rows), "Peak, worst hour, worst day and the week's mean, then the hours in stale air (CO2 over %.1f %%)." % (100.0 * float(air.p["co2_target"])), quiet("These are NASA's guidelines for how long people may breathe it, not levels that injure. During the watch the model keeps you where you stood.")])
+	return "\n\n".join([titled("What the crew breathed", "Worst hour %.1f ppm of %d, worst day %.1f of %d, week %.2f of %d." % [_worst(d, "max_1h_ppm"), int(smac["1h"]), _worst(d, "max_24h_ppm"), int(smac["24h"]), _worst(d, "mean_7d_ppm"), int(smac["7d"])]),
+		table(rows), "Peak, worst hour, worst day and the week's mean, then the hours in stale air (CO2 over %.1f %%)." % (100.0 * float(air.p["co2_target"])), quiet("These are NASA's guidelines for how long people may breathe it, not levels that injure. During the watch the model keeps you where you stood.")])
 
 func _other_ways(d: Dictionary) -> String:
 	var out := [_way("Yours", d)]

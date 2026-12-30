@@ -10,7 +10,7 @@ extends CanvasLayer
 ## WfInput.touch_provider ({move: "" | "1d" | "2d", actions: [[id, label, role]], utility: [[id, label]], look: bool}).
 ## MOB-002 (Explore Exterior) adds, all optional: turn: [left, right, up, down] hold ids for a second stick under the right thumb
 ## (the right thumb then turns; "Right thumb" under More switches it to looking), menu: [[id, label]] behind a More button,
-## help: [lines] for the help panel, and the role "hold" for a button held like a key (Up, Down, Brake). whole_screen: a menu of the scene fills
+## help: [lines] for the help panel, help_in_more: the Help button stands under More, waits_for_the_first_move: the buttons stay bright, and the role "hold" for a button held like a key (Up, Down, Brake). whole_screen: a menu of the scene fills
 ## the screen and brings its own buttons, so these step aside.
 ## On a touch-first device (coarse pointer, no fine pointer, or -- --touch) the 2-D interface is scaled to CSS pixels, the 3-D
 ## quality adapts to the frame time (wf_quality.gd, #124), and a touch welcome replaces the keyboard first launch. A desktop browser
@@ -248,7 +248,7 @@ func _classify(p: Vector2) -> String:
 		return "stick"
 	if _turn_on() and p.x >= vs.x * 0.5 and p.y > vs.y * 0.18:
 		return "rstick"
-	if bool(state.get("look", I.look_wanted())) and I.look_wanted() and p.x >= vs.x * ZONE:
+	if bool(state.get("look", I.look_wanted())) and I.look_wanted() and (p.x >= vs.x * ZONE or str(state.get("move", "")) == ""):
 		return "look"
 	return "none"
 
@@ -420,6 +420,9 @@ func _clamp_base(p: Vector2) -> Vector2:
 	var vs := _size()
 	return Vector2(clampf(p.x, safe[0] + STICK_R + 4.0, vs.x * ZONE), clampf(p.y, STICK_R + 4.0, vs.y - safe[3] - STICK_R - 4.0))
 
+func stick_top() -> float:
+	return _fixed_base().y - STICK_R
+
 func _size() -> Vector2:
 	return get_viewport().get_visible_rect().size
 
@@ -481,7 +484,7 @@ func occupied() -> Array:
 	return out
 
 func _covers_something(area: Rect2) -> bool:
-	return (_scene_panels() + state.get("keep_clear", [])).any(func(p): return p.is_visible_in_tree() and p.get_global_rect().intersects(area))
+	return _scene_panels().any(func(p): return p.is_visible_in_tree() and p.get_global_rect().intersects(area))
 
 func _scene_panels() -> Array:
 	return state.get("panels", []).filter(func(p): return is_instance_valid(p) and p is Control)
@@ -533,6 +536,9 @@ func _fire(b: Dictionary) -> void:
 	else:
 		I.trigger(id)
 
+func _help_is_under_more() -> bool:
+	return state.has("menu") and state.get("help_in_more", false)
+
 func _press_look(b: Dictionary, down: bool) -> void:
 	if b.has("node") and is_instance_valid(b.node):
 		(b.node as Button).modulate = Color(1.25, 1.25, 1.25) if down else Color.WHITE
@@ -565,8 +571,8 @@ func _process(dt: float) -> void:
 
 func _refresh(force: bool, for_the_welcome := false) -> void:
 	var want: bool = visible_controls() and not state.is_empty() and not state.get("whole_screen", false) and (for_the_welcome or not welcome_due())
-	var sig := "%s|%s|%s|%s|%s|%s|%s" % [want, state.get("actions", []), state.get("utility", []), _size(), safe, right_look,
-		state.has("menu")]
+	var sig := "%s|%s|%s|%s|%s|%s|%s|%s" % [want, state.get("actions", []), state.get("utility", []), _size(), safe, right_look,
+		state.has("menu"), _help_is_under_more()]
 	if sig == signature and not force:
 		pad.queue_redraw()
 		return
@@ -583,7 +589,8 @@ func _refresh(force: bool, for_the_welcome := false) -> void:
 		var util: Array = state.get("utility", []).duplicate()
 		if state.has("menu"):
 			util.append(["touch.menu", "More"])
-		util.append(["touch.help", "Help", "util"])
+		if not _help_is_under_more():
+			util.append(["touch.help", "Help", "util"])
 		util.reverse()
 		util_without_room.clear()
 		var row_left: float = float(safe[0]) + (EDGE if narrow() else PAGE_ROW.x)
@@ -780,7 +787,7 @@ func _screen_now() -> Array:
 func _stick_words() -> String:
 	if state.has("help"):
 		return _sentence(str(state["help"][0]).trim_prefix("Left thumb: "))
-	return "Walks. Push it to the rim to run." if str(state["move"]) == "2d" else "Up and down, along the line or the rungs."
+	return "Walks. Push farther to go faster." if str(state["move"]) == "2d" else "Up and down, along the line or the rungs."
 
 static func _sentence(words: String) -> String:
 	return words.left(1).to_upper() + words.substr(1)
@@ -896,14 +903,15 @@ func finish_welcome(pref: String) -> void:
 ## [the control it speaks of, icon, name, what it does]
 func _welcome_rows() -> Array:
 	var rest := [["touch.menu", "more", "More", "Everything else."], ["touch.help", "why", "Help", "This help and your settings."]]
+	if _help_is_under_more():
+		rest = [["touch.menu", "more", "More", "Everything else, and help."]]
 	if I.context == "helm":
-		return [["look", "look", "Drag", "Look around the ship."], ["helm.go", "course", "Go to", "Choose a destination. The ship flies there by itself."],
-			["helm.warp_up", "speed", "Warp +", "Speeds up time."]] + rest
+		return [["look", "look", "Drag", "Look around the ship. Two fingers bring it nearer."], ["helm.view", "watch", "View", "Watch from the lookout, a drone or the Yard."]] + rest
 	if I.experience == "exterior":
 		return [["stick", "flight", "Left thumb", "Fly forward, back and sideways. On magnetic boots it walks."], ["rstick", "again", "Right thumb", "Turn."],
 			["evaops.go", "course", "Fly there", "Takes you to the next stop by itself."]] + rest
 	return [["stick", "walk", "Left thumb", "Walk or climb."], ["look", "look", "Right thumb", "Look around."],
-		["exc.view", "hands", "Buttons", "Appear when you can use them."], rest[1]]
+		["exc.jump", "hands", "Buttons", "Appear when you can use them."]] + rest
 
 const HELP_LINES := [["thumbs", "hands", "Your thumbs"], ["senses", "look", "See and hear"], ["learn", "lessons", "Find out more"]]
 const OUTSIDE_LINES := [["you", "outside", "You"], ["drone", "drone", "The drone"], ["ship", "ship", "The ship and the task"]]
@@ -969,14 +977,17 @@ static func show_sound_on(sheet: WfMenuSheet, press: Callable) -> void:
 
 func _show_more() -> void:
 	var items: Array = util_without_room + state.get("menu", [])
+	if _help_is_under_more():
+		items.push_front(["touch.help", "Help and settings"])
 	if state.get("turn", []).size() == 4:
 		items.append(["touch.right", "Right thumb: %s" % ("looks" if right_look else "turns")])
 	var flight := WfSession.flight as WfVoyage
 	var at_the_helm: bool = I.context == "helm" and flight != null
-	panel.begin("More", "", WfCoursePicture.new(flight) if at_the_helm else WfLinesPicture.new(OUTSIDE_LINES))
+	panel.begin("More", "", WfCoursePicture.new(flight) if at_the_helm else WfLinesPicture.new(state.get("menu_lines", OUTSIDE_LINES)))
 	for m in items:
 		var id := str(m[0])
 		var spot: String = WfCoursePicture.SPOT_OF.get(id, "") if at_the_helm else "ship" if id in OUTSIDE_SHIP else "drone" if id in OUTSIDE_DRONE else "you"
+		spot = state.get("menu_spots", {}).get(id, spot)
 		var value := str(m[1]).get_slice(WfMenuPlace.VALUE_AFTER, 1) if str(m[1]).contains(WfMenuPlace.VALUE_AFTER) else ""
 		_panel_button(str(m[1]), _menu_pick.bind(id), WfMenuIcons.of_action(id, str(m[1])), spot, {"on": WfMenuPlace.Tone.ON, "off": WfMenuPlace.Tone.OFF}.get(value, WfMenuPlace.Tone.PLAIN))
 	_close_button()

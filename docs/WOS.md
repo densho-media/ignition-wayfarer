@@ -42,7 +42,7 @@ Every page works without it: the sheets are `<details>`, the back arrow is a lin
 **Controls over a picture that moves** carry `data-wos-fade` (Ship, Ship 3D): once the view has been used they fade after 3.5 s without a
 movement, touch or key, and any of these brings them back; never while the keyboard focus or the pointer is on one, or while a panel is
 open. The game does the same (`godot/scripts/controls/resting_controls.gd`, and Exit in `web/play/shell.html`): its Controls, Sound and
-Set view buttons fade out, its touch buttons to a quarter, so that a thumb still finds them.
+Set view buttons fade out, its touch buttons to a trace after 8 s, so that a thumb still finds them.
 
 ## 2. Destinations
 

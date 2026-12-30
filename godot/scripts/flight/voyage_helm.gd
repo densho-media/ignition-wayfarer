@@ -10,12 +10,13 @@ const TONNE_KG := 1000.0
 const SURE_WITHIN_S := 10.0
 const SHIFT_OVER_SHOWN_S := 45.0
 const FIRST_BUTTON_PX := Vector2(320, 60)
-const PRACTICE_BUTTON_ON_A_PHONE_PX := 264.0
+const FIRST_BUTTON_ON_A_PHONE_SHARE := 0.82
 
 var voyage: WfVoyage
 var desk: WfVoyageDesk
 var yard: WfHelmYard
 var preview: WfVoyagePreview = null
+var thumbs: WfHelmThumbs
 var _helm: Node3D
 var _phase := ""
 var _ship_box := AABB()
@@ -40,6 +41,7 @@ func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 	desk.wait_wanted.connect(_wait_for_the_way)
 	helm.layer.add_child(desk)
 	helm.layer.add_child(shift_over)
+	thumbs = WfHelmThumbs.new(self, helm)
 	_first_button()
 	_offer_practice()
 	var hull := _hull(helm.ship) if helm.ship != null else AABB(Vector3(-190, -45, -45), Vector3(380, 90, 90))
@@ -72,6 +74,10 @@ func _place_first_button() -> void:
 	var picture: Vector2 = _helm.get_viewport().get_visible_rect().size
 	first.size = FIRST_BUTTON_PX
 	WfVoyageDesk._stand_in_the_middle(first)
+	if WfInput.compact():
+		first.position = Vector2((picture.x - first.size.x) * 0.5, picture.y * FIRST_BUTTON_ON_A_PHONE_SHARE - first.size.y * 0.5)
+		practice.visible = false
+		return
 	var upright := picture.y > picture.x
 	var above: float = _helm.note.position.y if _helm.note.visible else _helm.keys.position.y if _helm.keys.visible else picture.y
 	first.position = Vector2((picture.x - first.size.x) * 0.5, minf(picture.y * (0.61 if upright else 0.7), above - first.size.y - practice.size.y - 20.0))
@@ -96,11 +102,14 @@ func _offer_practice() -> void:
 
 func _place_practice_button() -> void:
 	practice.visible = first.visible and WfCoolingExercise.available()
-	practice.text = "Go on with the cooling practice" if WfCoolingExercise.waits() else "Practice: a blade stops cooling"
-	practice.custom_minimum_size.x = PRACTICE_BUTTON_ON_A_PHONE_PX if WfInput.compact() else FIRST_BUTTON_PX.x
+	practice.text = practice_words()
+	practice.custom_minimum_size.x = FIRST_BUTTON_PX.x
 	practice.size = practice.custom_minimum_size
 	WfVoyageDesk._stand_in_the_middle(practice)
 	practice.position = first.position + Vector2((first.size.x - practice.size.x) * 0.5, first.size.y + 8.0)
+
+func practice_words() -> String:
+	return "Go on with the cooling practice" if WfCoolingExercise.waits() else "Practice: a blade stops cooling"
 
 static func _hull(node: Node) -> AABB:
 	var whole := AABB()
@@ -113,6 +122,8 @@ static func _hull(node: Node) -> AABB:
 func welcome() -> String:
 	if WfFirstShift.under_way() and voyage.phase in WfVoyage.STANDING:
 		return "The last part of your first shift: take the ship out. Choose where to go, and tugs pull it clear of its berth."
+	if thumbs != null and thumbs.short():
+		return ""
 	if voyage.phase == "MOORED":
 		return "The ship is moored at the Luna Yard, above the Moon."
 	if voyage.target == "":
@@ -138,6 +149,7 @@ func refresh(dt: float, eye: Vector3) -> void:
 		_helm.solar.names.hull = AABB(_ship_box.position * _watch().ship_scale, _ship_box.size * _watch().ship_scale)
 	_place_yard(eye)
 	_place_first_button()
+	thumbs.refresh()
 	_asked_left_s -= dt
 	if _waited_for != "" and not voyage.waiting():
 		_way_is_open()
@@ -206,20 +218,29 @@ func _phase_changed(before: String) -> void:
 			if voyage.destinations[voyage.port]["region"] == "Kuiper Belt":
 				text = "You have reached %s in the Kuiper Belt. %s The Oort Cloud lies far beyond: press %s and look ahead to it." % [voyage.target_name(),
 					voyage.distance_felt(WfVoyage._length3(voyage.sample()["r"][0], voyage.sample()["r"][1], voyage.sample()["r"][2])), _key("helm.go")]
-			if voyage.port == "LUNA_YARD":
+			if WfInput.compact():
+				text = "%s, %s. %s t of propellant left." % [voyage.target_name(), voyage.date_text(), _tonnes(voyage.propellant_left_kg())]
+				if voyage.destinations[voyage.port]["region"] == "Kuiper Belt":
+					text += " The Oort Cloud lies far beyond."
+			elif voyage.port == "LUNA_YARD":
 				text = "Back at the Moon on %s. Press %s and tugs bring the ship to its berth and fill the tanks." % [voyage.date_text(), _key("helm.berth")]
 		"LOST":
-			text = "The ship hit %s. Press %s to go back to where you last stopped." % [voyage.tracks.catalogue.bodies.get(voyage.hit, {"name": "the Sun"})["name"], _key("helm.back")]
+			text = "The ship hit %s." % voyage.tracks.catalogue.bodies.get(voyage.hit, {"name": "the Sun"})["name"]
+			if not WfInput.compact():
+				text += " Press %s to go back to where you last stopped." % _key("helm.back")
 		"CLEAR":
 			if before == "BRAKE":
 				text = "The ship missed its arrival and tries again."
 			elif before == "TOW":
 				text = "The tugs let go. The ship drifts until the Yard is %s behind; only then may the main engine light." % WfFlightModel.dist_text(float(voyage.yard["standoff_m"]))
+				if thumbs.short():
+					text = "The engine stays locked until the Yard is %s behind." % WfFlightModel.dist_text(float(voyage.yard["standoff_m"]))
 		"BURN":
-			text = "Main engine on: %s in about %s." % [voyage.target_name(), WfVoyage.days_text(voyage.days_left())]
+			text = "" if thumbs.short() else "Main engine on: %s in about %s." % [voyage.target_name(), WfVoyage.days_text(voyage.days_left())]
 		"FLIP":
-			text = "The ship turns round to brake with the same engine."
-	if text != "" and preview == null:
+			text = "" if thumbs.short() else "The ship turns round to brake with the same engine."
+	var done_with_the_last := thumbs.short() and voyage.phase != "TOW"
+	if (text != "" or done_with_the_last) and preview == null:
 		_helm.say(text, ARRIVAL_SHOWN_S if voyage.phase in ["PORT", "LOST"] else _helm.MESSAGE_SHOWN_S)
 
 func _marks() -> Array:
@@ -233,6 +254,8 @@ func _marks() -> Array:
 		if yard_pose()["far_m"] > yard.reach_m and _watch().hidden_by == "":
 			out.append({"id": "SHIP", "text": "Wayfarer  %s" % WfFlightModel.dist_text(yard_pose()["far_m"]), "dir": -(_helm.cam.position as Vector3).normalized(), "radius_px": _ship_radius_px()})
 	elif preview == null and voyage.phase != "MOORED":
+		if thumbs.steering():
+			out.append({"id": "BOW", "text": "Bow", "dir": Vector3.RIGHT, "radius_px": 0.0})
 		var way := voyage.rel_yard(smp)
 		var far := WfVoyage._length3(way[0], way[1], way[2])
 		if far > yard.reach_m and far < YARD_NAMED_WITHIN_M:
@@ -276,24 +299,28 @@ func act(id: String) -> bool:
 				desk.close()
 			else:
 				_end_preview()
+				_stop_waiting()
 				desk.open()
 		"helm.preview":
 			if preview != null:
 				_end_preview()
-				_helm.say("Back at the ship. Nothing moved while you looked ahead.")
+				_helm.say("" if WfInput.compact() else "Back at the ship. Nothing moved while you looked ahead.")
 			else:
 				look_ahead(voyage.target if voyage.target != "" else desk.chosen if desk.chosen != "" else "MARS")
 		"helm.view": _next_view()
 		"helm.skip": _skip()
 		"helm.pause": _command("pause")
 		"helm.practice": _helm.begin_practice()
-		"helm.guide": _command("guide")
+		"helm.guide":
+			_command("guide")
+			if WfInput.compact() and voyage.phase != "HAND":
+				_helm.view.film()
 		"helm.berth": _command("berth")
 		"helm.back":
 			if voyage.phase == "LOST" or _sure(id, "The ship goes back to where it last stopped, and this trip is lost."):
 				_command("back")
-		"helm.throttle_up": _throttle(0.1)
-		"helm.throttle_down": _throttle(-0.1)
+		"helm.throttle_up": _throttle(WfHelmThumbs.ENGINE_STEP if WfInput.compact() else 0.1)
+		"helm.throttle_down": _throttle(-WfHelmThumbs.ENGINE_STEP if WfInput.compact() else -0.1)
 		"helm.yaw_left": _command("yaw", 1.0)
 		"helm.yaw_right": _command("yaw", -1.0)
 		"helm.pitch_up": _command("pitch", 1.0)
@@ -309,6 +336,7 @@ func act(id: String) -> bool:
 				_helm.view.film()
 				_helm.view.cut()
 			_helm.say("New voyage: the ship is back at its berth in the Luna Yard on %s." % voyage.date_text())
+		"helm.map" when WfInput.compact(): thumbs.show_details()
 		"helm.test": _helm.say("The distance test runs only in the project's own flight check.")
 		"helm.camera":
 			if _watch().watching():
@@ -331,6 +359,19 @@ func _next_view() -> void:
 	_helm.view.cut()
 	_helm.say(_watch().welcome())
 
+func watch_from_the_flight() -> void:
+	if _watch().watching():
+		_watch_from(WfDepartureWatch.FOLLOW)
+
+## Where the one button that moves the visit on stands: [x, y, width, height], or [] when none does.
+func next_button() -> Array:
+	var button: Button = desk._go if desk.visible else first
+	var area := button.get_global_rect()
+	return [area.position.x, area.position.y, area.size.x, area.size.y] if button.is_visible_in_tree() and not button.disabled else []
+
+func camera_button() -> String:
+	return _watch().camera_button()
+
 func _watch_from(place: String) -> void:
 	_watch().go_to(place)
 	_helm.view.film()
@@ -350,8 +391,15 @@ func _sure(id: String, what_happens: String) -> bool:
 		return true
 	_asked = id
 	_asked_left_s = SURE_WITHIN_S
-	_helm.say("Are you sure? %s Press %s again to do it." % [what_happens, _key(id)], SURE_WITHIN_S)
+	_helm.say("Are you sure? %s%s" % [what_happens, "" if WfInput.compact() else " Press %s again to do it." % _key(id)], SURE_WITHIN_S)
 	return false
+
+func asked_to_be_sure() -> String:
+	return _asked if _asked_left_s > 0.0 else ""
+
+func keep_the_voyage() -> void:
+	_asked = ""
+	_helm.say("")
 
 func _throttle(change: float) -> void:
 	if voyage.phase == "MOORED":
@@ -364,7 +412,14 @@ func _wait_for_the_way(id: String, days: int) -> void:
 	desk.close()
 	_waited_for = id
 	_still_away = []
-	_helm.say(voyage.command_helm("wait", days))
+	var line := voyage.command_helm("wait", days)
+	_helm.say(thumbs.news_in("wait", line) if thumbs.short() else line)
+
+func _stop_waiting() -> void:
+	if voyage.waiting():
+		_waited_for = ""
+		voyage.command_helm("warp", 0)
+		_helm.solar.override_sample = {}
 
 ## The day was reckoned with today's flight time; when that day comes the way may need a few more.
 func _way_is_open() -> void:
@@ -402,11 +457,15 @@ func _command(what: String, value = null) -> void:
 		_helm.solar.refresh()
 		_helm.aim_at_goal()
 		_helm.view.cut()
+	if thumbs.short():
+		line = thumbs.news_in(what, line)
 	if line != "":
 		_helm.say(line)
 
 func _set_course(id: String) -> void:
 	var line := voyage.command_helm("go", id)
+	if thumbs.short():
+		line = thumbs.news_in("go", line)
 	if WfFirstShift.under_way() and voyage.phase == "TOW":
 		line += " Watch, press %s to let time run faster or %s to skip the tow." % [_key("helm.warp_up"), _key("helm.skip")]
 	desk.close()
@@ -443,6 +502,8 @@ static func _tonnes(mass_kg: float) -> String:
 	return WfFlightModel._num(roundf(mass_kg / TONNE_KG))
 
 func readings(warp_note: String) -> String:
+	if thumbs.short():
+		return thumbs.status()
 	if preview != null:
 		return _preview_text()
 	if _watch().watching():
@@ -477,6 +538,12 @@ func _sky_notes() -> Array:
 	var dots: String = _helm.solar.names.dots_text()
 	return [dots] if dots != "" else []
 
+func preview_name() -> String:
+	return voyage.destinations[preview.id]["name"]
+
+func preview_when() -> String:
+	return "%s away" % WfFlightModel.dist_text(preview.distance_m()) if preview.is_point() else "in %s, from %s away" % [WfVoyage.days_text(preview.days_ahead()), WfFlightModel.dist_text(preview.distance_m())]
+
 func _preview_text() -> String:
 	var d: Dictionary = voyage.destinations[preview.id]
 	var lines := ["LOOK AHEAD · the ship has not moved", "%s in %s, from %s away%s" % [d["name"], WfVoyage.days_text(preview.days_ahead()), WfFlightModel.dist_text(preview.distance_m()), preview.view_name()]]
@@ -487,36 +554,7 @@ func _preview_text() -> String:
 	return "\n".join(lines + _sky_notes())
 
 func touch_state() -> Dictionary:
-	if desk.visible:
-		return {"move": "", "look": false, "actions": [], "utility": [["helm.go", "Close"]], "panels": [desk]}
-	var panels := [_helm.hud, _helm.map, _helm.note, first, practice] + ([shift_over] if shift_over.visible else [])
-	if preview != null:
-		return {"move": "", "look": true, "actions": [["helm.preview", "Back to ship", "primary"], ["helm.go", "Go to", "nav"], ["helm.camera", "Distance", "game"]],
-			"utility": [["helm.map", "Map"], ["helm.clear", "Clear"]], "panels": panels}
-	var actions := []
-	match voyage.phase:
-		"LOST": actions = [["helm.back", "Go back", "primary"]]
-		"MOORED", "PORT": actions = [["helm.go", "Go to", "primary"], ["helm.warp_up", "Warp +", "nav"], ["helm.warp_down", "Warp −", "nav"]]
-		_: actions = [["helm.warp_up", "Warp +", "primary"], ["helm.warp_down", "Warp −", "nav"], ["helm.pause", "Run" if voyage.paused else "Pause", "nav"], ["helm.go", "Go to", "nav"]]
-	if voyage.phase == "PORT" and voyage.port == "LUNA_YARD":
-		actions.append(["helm.berth", "To berth", "nav"])
-	if not voyage.phase in ["LOST", "MOORED", "TOW"]:
-		actions += [["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"], ["helm.yaw_right", "Right", "game"], ["helm.yaw_left", "Left", "game"]]
-	if voyage.phase in WfVoyage.LEAVING:
-		actions.append(["helm.skip", "Skip", "nav"])
-	if voyage.phase == "HAND" and voyage.target != "":
-		actions.append(["helm.guide", "Guide", "game"])
-	var menu := [["helm.map", "Map"], ["helm.preview", "Look ahead"], ["helm.back", "Back to last stop"], ["helm.practice", "Practice: a blade stops cooling"], ["helm.reset", "New voyage"]]
-	if voyage.phase in ["MOORED", "PORT"]:
-		menu.append(["helm.pause", "Run" if voyage.paused else "Pause"])
-	elif voyage.phase != "LOST":
-		menu = [["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"]] + menu
-	var from_the_yard := _watch().from_the_yard()
-	var utility := [["helm.view", "View"], ["helm.clear", "Clear"], ["helm.camera", _watch().camera_button()], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
-	if _helm.held_upright():
-		utility = utility.slice(3 if from_the_yard else 2)
-		actions += [["helm.clear", "Clear", "nav"], ["helm.view", "View", "nav"]] + ([["helm.camera", _watch().camera_button(), "nav"]] if from_the_yard else [])
-	return {"move": "", "look": true, "actions": actions, "utility": utility, "menu": menu, "panels": panels}
+	return thumbs.touch_state()
 
 ## The keys that make sense now, on one line; the codex lists them all.
 func keys_text() -> String:

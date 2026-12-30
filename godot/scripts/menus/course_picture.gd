@@ -14,7 +14,7 @@ const SPOTS := {"yard": Vector2(YARD, -0.55), "last": Vector2(LAST_STOP, 0.42), 
 	"bow_up": Vector2(SHIP + SHIP_SHARE * 0.5 + 0.004, 0.16), "bow_down": Vector2(SHIP + SHIP_SHARE * 0.5, -0.16)}
 const ON_THE_SHIP := {"blade": "blade", "hull": "RADIATORS", "rings": "ring_a", "seen_from": "EYE"}
 const SPOT_OF := {"helm.reset": "yard", "helm.back": "last", "helm.pause": "clock", "helm.practice": "blade", "helm.preview": "goal", "helm.map": "way", "helm.pitch_up": "bow_up",
-	"helm.pitch_down": "bow_down", "helm.outside": "hull", "helm.inside": "rings", "helm.view": "seen_from", "helm.camera": "seen_from", "helm.clear": "seen_from", "helm.go": "goal"}
+	"helm.pitch_down": "bow_down", "helm.outside": "hull", "helm.inside": "rings", "helm.view": "seen_from", "helm.camera": "seen_from", "helm.clear": "seen_from", "helm.go": "goal", "helm.warp_up": "clock", "helm.steer": "bow_up"}
 
 var voyage: WfVoyage
 var _worlds := {}                       # "yard", "last" or "goal" -> WfWorldDisc

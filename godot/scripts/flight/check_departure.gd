@@ -150,7 +150,7 @@ func _steered_from_every_place(helm) -> void:
 	for place in PLACES:
 		voyage.paused = false
 		helm.watch.go_to(place)
-		await _press(helm, "helm.yaw_left", "helm.yaw_left")
+		await _press(helm, "helm.yaw_left", "helm.steer")
 		expect(voyage.phase == "HAND" and helm.watch.place == (place if place != "drone" else WfDepartureWatch.FOLLOW), "steering works from the place %s (%s, %s)" % [place, voyage.phase, helm.watch.place])
 		await _press(helm, "helm.guide")
 		expect(voyage.phase in ["CLEAR", "TURN"], "the autopilot takes over again (%s)" % voyage.phase)
