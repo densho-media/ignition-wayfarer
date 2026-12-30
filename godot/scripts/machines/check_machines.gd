@@ -133,6 +133,7 @@ func _open(points: WfMachinePoints, machine: WfMachine) -> void:
 func _keys(points: WfMachinePoints, machine: WfMachine) -> void:
 	var sheet := points.sheet
 	if not WfInput.uses_touch_labels():
+		await frames(3)
 		var before := sheet.index_in_focus()
 		await _press("player.move_back")
 		expect(sheet.index_in_focus() >= 0 and sheet.index_in_focus() != before, "the keys do not go from place to place")

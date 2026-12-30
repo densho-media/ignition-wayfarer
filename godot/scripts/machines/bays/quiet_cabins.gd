@@ -84,10 +84,10 @@ func check_in_the_room(check: WfMachinesCheck, points: WfMachinePoints, index: i
 	await check.until(func(): return _over_the_opening == 0.0)
 	var stood := _door.transform.origin
 	points.advance(index)
-	pull_the_lever()
+	points.sheet.throw_the_lever()
 	await check.until(func(): return _over_the_opening == 1.0)
 	check.expect(absf(_door.transform.origin.distance_to(stood) - DOOR_TRAVEL_M) < 0.02, "the cabin's door does not slide over its opening")
-	await check.player.shot("quiet_cabin_shut_in_the_room", points.centre(index))
 	points.close()
+	await check.player.shot("quiet_cabin_door_in_the_room", points.centre(index))
 	await check.until(func(): return _over_the_opening == 0.0)
 	check.expect(_door.transform.origin.is_equal_approx(stood), "the cabin's door does not open again")
