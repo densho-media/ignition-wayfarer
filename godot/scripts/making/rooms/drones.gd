@@ -79,18 +79,18 @@ func choices() -> Array:
 	if trip != Trip.DOCKED:
 		return []
 	if finished_all():
-		return [main("Start again", "again", start_again)]
+		return [next_step("Start again", "again", start_again)]
 	if open:
 		if arm == Arm.NEW:
-			return [main("Shut the lid", "shut", open_the_lid.bind(false))]
-		var swap := main("Take the arm off", "part_out", change_the_arm) if arm == Arm.WORN else main("Put the new arm on", "part_in", change_the_arm)
-		return [swap, also("Shut the lid", "shut", open_the_lid.bind(false))]
+			return [next_step("Shut the lid", "shut", open_the_lid.bind(false))]
+		var swap := next_step("Take the arm off", "part_out", change_the_arm) if arm == Arm.WORN else next_step("Put the new arm on", "part_in", change_the_arm)
+		return [swap, other_step("Shut the lid", "shut", open_the_lid.bind(false))]
 	if looked:
-		return [main("Send a person", "walk", send_a_person)]
-	var send := also("Send it out", "drone", send_it)
-	var lid_choice := also("Open the drone", "part_out", open_the_lid.bind(true))
+		return [next_step("Send a person", "walk", send_a_person)]
+	var send := other_step("Send it out", "drone", send_it)
+	var lid_choice := other_step("Open the drone", "part_out", open_the_lid.bind(true))
 	(lid_choice if arm == Arm.WORN else send)[0].tone = WfMenuPlace.Tone.MAIN
-	return [lid_choice, send, also("Send a person first", "walk", send_a_person)]
+	return [lid_choice, send, other_step("Send a person first", "walk", send_a_person)]
 
 func open_the_lid(to_open: bool) -> void:
 	if not to_open and arm == Arm.OFF:

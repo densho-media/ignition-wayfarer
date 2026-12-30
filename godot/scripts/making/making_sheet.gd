@@ -33,11 +33,12 @@ func show_state() -> void:
 	if _room() == null:
 		super()
 	elif page == Page.TOUCH:
+		_drawn_as = machine.state_now()
 		var work := _room().choices()
 		_show_the_room(_room().said(), _drawn, work + [[WfMenuPlace.make("The rule", "why"), turn_to.bind(Page.PART)]], not work.is_empty())
 	else:
 		var rule := _room().rule()
-		_show_the_room(rule.name + ". " + rule.why, WfReasonPicture.new(rule), [WfMakingRoom.main("Back", "back", turn_to.bind(Page.TOUCH))], true)
+		_show_the_room(rule.name + ". " + rule.why, WfReasonPicture.new(rule), [WfMakingRoom.next_step("Back", "back", turn_to.bind(Page.TOUCH))], true)
 
 func _show_the_room(said_now: String, picture: WfMenuPicture, places: Array, has_a_next_step: bool) -> void:
 	var marked := maxi(places.find_custom(func(choice): return choice[0].tone == WfMenuPlace.Tone.MAIN), 0)
@@ -51,3 +52,9 @@ func _process(dt: float) -> void:
 	if visible and _room() != null and page == Page.TOUCH:
 		_room().pass_seconds(dt)
 	super(dt)
+
+func _let_time_pass(dt: float) -> void:
+	if not visible or _room() == null:
+		super(dt)
+	elif live.waits() == WfLiveRing.Waits.FOR_NOTHING:
+		live.pass_time(dt, 1.0)

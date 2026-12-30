@@ -84,13 +84,13 @@ func choices() -> Array:
 		return []
 	if cut == NO_PART:
 		if refused:
-			return [main("Put the worn part in", "part_in", load_the_worn_part)]
-		return [main("Print a sleeve", "workshop", print_it)]
+			return [next_step("Put the worn part in", "part_in", load_the_worn_part)]
+		return [next_step("Print a sleeve", "workshop", print_it)]
 	if tried == Known.SNUG:
-		return [main("Start again", "again", start_again)]
+		return [next_step("Start again", "again", start_again)]
 	if tried == Known.LOOSE or known == Known.LOOSE:
-		return [main("Make it stock again", "return", melt_it), also("Try the shaft", "part_in", fit_it)]
-	var steps := [also("Scan the hole", "inspect", scan_it), also("Mill the hole", "machines", mill_it), also("Try the shaft", "part_in", fit_it)]
+		return [next_step("Make it stock again", "return", melt_it), other_step("Try the shaft", "part_in", fit_it)]
+	var steps := [other_step("Scan the hole", "inspect", scan_it), other_step("Mill the hole", "machines", mill_it), other_step("Try the shaft", "part_in", fit_it)]
 	var next := 2 if known == Known.SNUG else 1 if known == Known.TIGHT or tried == Known.TIGHT else 0
 	steps[next][0].tone = WfMenuPlace.Tone.MAIN
 	return steps

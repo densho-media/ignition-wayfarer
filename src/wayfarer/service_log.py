@@ -62,6 +62,7 @@ OPERATIONS = {
     'restart': _restart,
     'tie': lambda p, st, closed: rs.set_tie(st, closed),
     'reset': lambda p, st, bus: rs.reset_breaker(st, bus),
+    'open': lambda p, st, bus: rs.open_breaker(st, bus),
     'converter': lambda p, st, bus, on: rs.set_converter(st, bus, on),
 }
 
@@ -373,8 +374,14 @@ def slow_overload():
             (14781.0, 'reset', 'A'), (14781.0, 'reset', 'B')]
 
 
+def lines_cut():
+    """Line A is cut by hand and the tie joins it to line B; then both are cut, and the breakers of the ring decide how long its pack lasts."""
+    return [(0.0, 'open', 'A'), (1800.0, 'tie', True), (5400.0, 'open', 'B'), (5400.0, 'switch', 'A', 'TCC', False), (9000.0, 'reset', 'B'),
+            (12600.0, 'reset', 'A'), (12600.0, 'tie', False)]
+
+
 def cases(p):
-    scripts = {'slow_overload': slow_overload(), 'proof': rs.PROOF_EVENTS, **{f'busy_{seed}': busy_day(seed) for seed in range(12)}}
+    scripts = {'slow_overload': slow_overload(), 'lines_cut': lines_cut(), 'proof': rs.PROOF_EVENTS, **{f'busy_{seed}': busy_day(seed) for seed in range(12)}}
     out = []
     for name, script in scripts.items():
         log = ServiceLog(p)

@@ -73,6 +73,7 @@ FIRST_SHIFT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--',
 RING_EXIT_CHECK = ['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--quit-after', '60000', '--', '--check-ring-exit']
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
 SUIT_ROOM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-suit-room', '--with-suit-room', '--tour']
+MAKING_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-making', '--with-ring-b-making', '--tour']
 SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
@@ -83,7 +84,6 @@ FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
 MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-machines', '--tour']
-MAKING_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-making', '--with-ring-b-making', '--tour']
 ATLAS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-atlas', '--with-atlas', '--tour']
 CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
@@ -385,10 +385,6 @@ def machines_result(log):
     return marked_result(log, 'WF_GODOT_MACHINES')
 
 
-def making_result(log):
-    return marked_result(log, 'WF_GODOT_MAKING')
-
-
 def atlas_result(log):
     return marked_result(log, 'WF_GODOT_ATLAS')
 
@@ -452,6 +448,10 @@ def suit_room_result(log):
 
 def sound_result(log):
     return marked_result(log, 'WF_GODOT_SOUND')
+
+
+def making_result(log):
+    return marked_result(log, 'WF_GODOT_MAKING')
 
 
 def flight_result(log):
@@ -531,10 +531,10 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
     NativeCheck('return', [], RETURN_CHECK, return_result, False),
+    NativeCheck('making', [], MAKING_CHECK, making_result, False),
     NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
     NativeCheck('machines', [], MACHINES_CHECK, machines_result, False),
-    NativeCheck('making', [], MAKING_CHECK, making_result, False),
     NativeCheck('atlas', [], ATLAS_CHECK, atlas_result, False),
     NativeCheck('crew_a', [], [*CREW_CHECK, '--ring=A'], crew_result, True),
     NativeCheck('crew_b', [], [*CREW_CHECK, '--ring=B'], crew_result, True),

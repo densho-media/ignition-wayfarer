@@ -60,16 +60,16 @@ func said() -> String:
 
 func choices() -> Array:
 	match step:
-		Step.READY: return [main("Strap in", "hands", go_to.bind(Step.STRAPPED))]
-		Step.STRAPPED: return [main("Stop the ring", "pause", go_to.bind(Step.STOPPING))]
+		Step.READY: return [next_step("Strap in", "hands", go_to.bind(Step.STRAPPED))]
+		Step.STRAPPED: return [next_step("Stop the ring", "pause", go_to.bind(Step.STOPPING))]
 		Step.FLOATS:
 			if guess >= 0:
-				return [main("Fire the engine", "flame", go_to.bind(Step.FIRES))]
-			return [also("Ceiling", "up", say_down_is.bind(Side.CEILING), "ceiling"), also("Front wall", "next", say_down_is.bind(Side.FRONT), "front"),
-				also("Floor", "down", say_down_is.bind(Side.FLOOR), "floor"), also("Aft wall", "previous", say_down_is.bind(Side.AFT), "aft")]
-		Step.BURNS: return [main("Stop the engine", "shut", go_to.bind(Step.ENDS))]
-		Step.FLOATS_AGAIN: return [main("Turn the ring", "again", go_to.bind(Step.SPINS_UP))]
-		Step.DONE: return [main("Once more", "again", start_again)]
+				return [next_step("Fire the engine", "flame", go_to.bind(Step.FIRES))]
+			return [other_step("Ceiling", "up", say_down_is.bind(Side.CEILING), "ceiling"), other_step("Front wall", "next", say_down_is.bind(Side.FRONT), "front"),
+				other_step("Floor", "down", say_down_is.bind(Side.FLOOR), "floor"), other_step("Aft wall", "previous", say_down_is.bind(Side.AFT), "aft")]
+		Step.BURNS: return [next_step("Stop the engine", "shut", go_to.bind(Step.ENDS))]
+		Step.FLOATS_AGAIN: return [next_step("Turn the ring", "again", go_to.bind(Step.SPINS_UP))]
+		Step.DONE: return [next_step("Once more", "again", start_again)]
 	return []
 
 func say_down_is(side: Side) -> void:

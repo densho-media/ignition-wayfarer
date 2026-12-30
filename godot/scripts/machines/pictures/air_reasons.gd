@@ -10,13 +10,13 @@ const HEAD_SHARE := 0.15
 static func _head_px(within: Rect2) -> float:
 	return minf(within.size.y * HEAD_SHARE, within.size.x * 0.085)
 
-static func _person(on: CanvasItem, within: Rect2, across: float, feels: float) -> Vector2:
+static func person_in(on: CanvasItem, within: Rect2, across: float, feels: float) -> Vector2:
 	var px := _head_px(within)
 	var head := within.position + Vector2(within.size.x * across, within.size.y * 0.52)
 	WfMachineLook.person(on, head, px, feels)
 	return WfMachineLook.mouth_of(head, px)
 
-static func _box(on: CanvasItem, within: Rect2, across: float, wide: float, works: bool) -> Rect2:
+static func box_in(on: CanvasItem, within: Rect2, across: float, wide: float, works: bool) -> Rect2:
 	var box := Rect2(within.position + Vector2(within.size.x * (across - wide * 0.5), within.size.y * 0.24), Vector2(within.size.x * wide, within.size.y * 0.56))
 	if works:
 		on.draw_style_box(WfMenuLook.box(WfMenuLook.RAISED, WfMenuLook.EDGE, 8, 2), box)
@@ -40,7 +40,7 @@ static func _stream(on: CanvasItem, from: Vector2, to: Vector2, count: int, now_
 		thing.call(on, from.lerp(to, WfMachineLook.under_way(i, count, now_s, TRIP_S)), px)
 
 static func fan(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
-	var mouth := _person(on, within, 0.24, 0.0 if with_it else 1.0)
+	var mouth := person_in(on, within, 0.24, 0.0 if with_it else 1.0)
 	var blades := within.position + within.size * Vector2(0.82, 0.5)
 	WfMachineLook.fan(on, blades, minf(within.size.y * 0.32, within.size.x * 0.15), now_s if with_it else 0.0, WfMenuLook.INK if with_it else WfMenuLook.SHUT)
 	var px := _molecule_px(within)
@@ -53,7 +53,7 @@ static func fan(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> v
 
 static func co2_trap(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
 	var px := _molecule_px(within)
-	var bed := _box(on, within, 0.42, 0.22, with_it)
+	var bed := box_in(on, within, 0.42, 0.22, with_it)
 	var beads := 5
 	var bead := bed.size.x / (beads * 2.0 + 1.0)
 	if with_it:
@@ -61,7 +61,7 @@ static func co2_trap(on: CanvasItem, within: Rect2, with_it: bool, now_s: float)
 			for row in int(bed.size.y / (bead * 2.4)):
 				on.draw_circle(bed.position + Vector2(bead * (2.0 * column + 1.5), bead * (2.4 * row + 1.6)), bead * 0.92, Color(WfMenuLook.CHOSEN, 0.35), true, -1.0, true)
 	var enters := within.position + within.size * Vector2(0.02, 0.5)
-	var person := _person(on, within, 0.86, 0.0 if with_it else 1.0)
+	var person := person_in(on, within, 0.86, 0.0 if with_it else 1.0)
 	for i in 9:
 		var spread := WfMachineLook.scattered(i)
 		var from := enters + Vector2(0, (spread.y - 0.5) * within.size.y * 0.5)
@@ -76,8 +76,8 @@ static func co2_trap(on: CanvasItem, within: Rect2, with_it: bool, now_s: float)
 
 static func oxygen_maker(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
 	var px := _molecule_px(within) * 1.15
-	var box := _box(on, within, 0.42, 0.18, with_it)
-	var mouth := _person(on, within, 0.86, 0.0 if with_it else 1.0)
+	var box := box_in(on, within, 0.42, 0.18, with_it)
+	var mouth := person_in(on, within, 0.86, 0.0 if with_it else 1.0)
 	var middle := within.get_center().y
 	if not with_it:
 		for i in 2:
@@ -90,7 +90,7 @@ static func oxygen_maker(on: CanvasItem, within: Rect2, with_it: bool, now_s: fl
 
 static func water_maker(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
 	var px := _molecule_px(within) * 1.15
-	var box := _box(on, within, 0.42, 0.18, with_it)
+	var box := box_in(on, within, 0.42, 0.18, with_it)
 	var tank := Rect2(within.position + within.size * Vector2(0.78, 0.24), within.size * Vector2(0.16, 0.56))
 	WfMachineLook.tank(on, tank, 0.8 if with_it else 0.12, WfMenuLook.EDGE if with_it else WfMenuLook.WARNING)
 	var left := within.position.x + px * 3.0
@@ -107,13 +107,13 @@ static func water_maker(on: CanvasItem, within: Rect2, with_it: bool, now_s: flo
 
 static func trace_filter(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
 	var px := _molecule_px(within) * 0.75
-	var box := _box(on, within, 0.42, 0.22, with_it)
+	var box := box_in(on, within, 0.42, 0.22, with_it)
 	if with_it:
 		for i in 26:
 			var at := box.position + box.size * (Vector2(0.12, 0.09) + WfMachineLook.scattered(i) * Vector2(0.76, 0.82))
 			on.draw_circle(at, box.size.x * 0.10, WfMenuLook.SPACE, true, -1.0, true)
 			on.draw_arc(at, box.size.x * 0.10, 0.0, TAU, 7, WfMenuLook.EDGE, 1.2, true)
-	var mouth := _person(on, within, 0.86, 0.0 if with_it else 1.0)
+	var mouth := person_in(on, within, 0.86, 0.0 if with_it else 1.0)
 	for i in 14:
 		var spread := WfMachineLook.scattered(i + 3)
 		var from := within.position + Vector2(px, within.size.y * (0.25 + 0.5 * spread.y))

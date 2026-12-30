@@ -290,8 +290,8 @@ The first rooms are ready and switched off until the opened bays are in the ship
 | --- | --- | --- |
 | `ring_a_air_bay` | air unit at 150°, in the order of the air: fan, trace filter, CO₂ trap, water maker, oxygen maker | one object per part, `Prod_RA_AIR_Fan`, `_Fan_Wheel` (turns about u), `_Trace_Filter`, `_CO2_Trap`, `_Water_Maker`, `_Oxygen_Maker`, `_Flows` |
 | `ring_a_exit` | stores and control post at 60°, two suit stands at 75° | stand places in `[params.exit]`; suits are hung by the walk; `Prod_RA_EXIT_POST_Screens` are bare, `_Drawings` hold their pictures |
-| `ring_b_navigation` | chart table at 90°, watch seats and view ahead at 105° | `Prod_RB_NAV_CHART_Chart_Surface` and `Prod_RB_NAV_WATCH_View_Ahead` are the faces for the live chart and sky |
 | `ring_b_making` | fabrication bay at 135°, lattice lab at 150°, drone dock at 165°, burn deck at 315° | the panels are in `godot/scripts/making/` and hang at the bays' anchors, not on named parts |
+| `ring_b_navigation` | chart table at 90°, watch seats and view ahead at 105° | `Prod_RB_NAV_CHART_Chart_Surface` and `Prod_RB_NAV_WATCH_View_Ahead` are the faces for the live chart and sky |
 
 ## Session handoff template
 

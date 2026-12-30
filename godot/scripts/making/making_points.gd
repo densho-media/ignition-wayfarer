@@ -18,6 +18,7 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 	super(by_name, layer, owner, manifest)
 	if sheet == null:
 		return
+	_stand_the_making_sheet_up(layer)
 	_circuit = host.stages["circuit"]["RING_B"]
 	var numbers: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NUMBERS))
 	for room in all_rooms():
@@ -26,8 +27,11 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 		_making_check = WfMakingCheck.new()
 		_making_check.run(owner)
 
-func _new_sheet() -> WfMachineSheet:
-	return WfMakingSheet.new(live)
+func _stand_the_making_sheet_up(layer: CanvasLayer) -> void:
+	sheet.get_parent().queue_free()
+	sheet = WfMakingSheet.new(live)
+	sheet.stand_over(layer)
+	sheet.left.connect(close)
 
 static func all_rooms() -> Array:
 	return Array(ResourceLoader.list_directory(ROOMS)).filter(func(file): return file.ends_with(".gd")).map(func(file): return load(ROOMS.path_join(file)).new())

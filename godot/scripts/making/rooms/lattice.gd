@@ -92,9 +92,9 @@ func said() -> String:
 
 func choices() -> Array:
 	if locked:
-		return [main("Heat off", "cold", turn_the_heater.bind(false))] if heats else []
-	var heater := also("Heat off", "cold", turn_the_heater.bind(false)) if heats else also("Heat on", "flame", turn_the_heater.bind(true))
-	var magnet := also("Take the magnet away", "part_out", bring_the_magnet.bind(false)) if has_seed else also("Bring the magnet", "part_in", bring_the_magnet.bind(true))
+		return [next_step("Heat off", "cold", turn_the_heater.bind(false))] if heats else []
+	var heater := other_step("Heat off", "cold", turn_the_heater.bind(false)) if heats else other_step("Heat on", "flame", turn_the_heater.bind(true))
+	var magnet := other_step("Take the magnet away", "part_out", bring_the_magnet.bind(false)) if has_seed else other_step("Bring the magnet", "part_in", bring_the_magnet.bind(true))
 	(magnet if _misses_the_magnet() else heater)[0].tone = WfMenuPlace.Tone.MAIN
 	return [heater, magnet]
 
