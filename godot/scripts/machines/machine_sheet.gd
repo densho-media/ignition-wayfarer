@@ -71,7 +71,7 @@ func _show_the_levers(in_focus: int) -> void:
 		in_focus = stays
 	_pulled = stays
 	var choices := range(_levers.size()).map(func(i): return [_levers[i][0], pull.bind(i)])
-	_show_choices(machine.name, machine.said(), machine.touch_picture(), choices + [[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]])
+	_show_choices(machine.name, machine.said(), machine.touch_picture(), choices + [[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]] + machine.more_to_touch(leave))
 	_main = choices[_pulled]
 	choose(in_focus)
 
@@ -85,7 +85,7 @@ func _show_the_parts() -> void:
 		back[0].tone = WfMenuPlace.Tone.MAIN
 	else:
 		choices[_next_unseen()][0].tone = WfMenuPlace.Tone.ON
-	_show_choices(machine.name, machine.opened_says(), WfMachineOpened.new(machine, not _seen.is_empty()), choices + [back])
+	_show_choices(machine.name, machine.opened_says(), machine.opened_picture(not _seen.is_empty()), choices + [back])
 
 func _show_choices(head: String, said_now: String, picture: WfMenuPicture, choices: Array) -> void:
 	var marked := choices.find_custom(func(choice): return choice[0].tone in [WfMenuPlace.Tone.MAIN, WfMenuPlace.Tone.ON])
