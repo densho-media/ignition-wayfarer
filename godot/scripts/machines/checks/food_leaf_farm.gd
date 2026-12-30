@@ -6,6 +6,7 @@ const SAME_SHARE := 0.05
 func touch(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMachine) -> void:
 	var live := points.live
 	await check.until(func(): return machine.BEDS.all(func(bed): return WfFoodBeds.lit(live, bed) > 0.0))
+	await check.until(func(): return live.giving("A")["co2"] != 0.0)
 	_compare_with_the_model(check, live)
 	var full_w: float = machine.power_w()
 	var full_people: float = machine.oxygen_people()
