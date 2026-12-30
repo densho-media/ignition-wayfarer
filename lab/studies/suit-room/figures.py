@@ -145,10 +145,10 @@ def collar_side(ship_path, result):
 
 def ring_plan(result):
     chosen, hatch = result['chosen'], result['recommended_hatch']
-    figure, axes = drawing(5.4, 6.0)
-    half, end = chosen['width_at_floor_m']/2, result['room']['depth_m']/2
-    axes.set_xlim(-1.1, 1.1)
-    axes.set_ylim(-1.25, 1.2)
+    figure, axes = drawing(6.4, 5.4)
+    half, end = chosen['width_at_floor_m']/2, chosen['depth_m']/2
+    axes.set_xlim(-1.4, 1.4)
+    axes.set_ylim(-1.1, 1.1)
     axes.add_patch(Rectangle((-half - 0.05, -end - 0.05), 2*half + 0.1, 2*end + 0.1, fc=INK))
     axes.add_patch(Rectangle((-half, -end), 2*half, 2*end, fc='white'))
     hull = ring_exit.either_suit()
@@ -157,8 +157,8 @@ def ring_plan(result):
     first = chosen['stands'][0]
     donning_outlines(axes, first['yaw_deg'], np.array([first['x_m'], first['y_m'], 0.0]), first['module_angle_deg'])
     axes.add_patch(Circle(hatch['centre_xy_m'], hatch['clear_m']/2, fc='none', ec=PASSAGE, ls='--', lw=1.6, zorder=4))
-    axes.set_title(f"Ring exit at 60°: {chosen['width_at_floor_m']:.2f} × {result['room']['depth_m']:.2f} m, seen from the roof", fontsize=10)
-    axes.set_xlabel('m along the ring, towards the spoke · green: roof hatch', fontsize=8)
+    axes.set_title(f"Ring exit, next to the spoke's bay: {chosen['width_at_floor_m']:.2f} × {chosen['depth_m']:.2f} m, seen from the roof", fontsize=10)
+    axes.set_xlabel('m along the ring, away from the spoke · green: roof hatch', fontsize=8)
     axes.set_ylabel('m along the ship, towards the bow', fontsize=8)
     save(figure, 'ring_exit_plan')
 

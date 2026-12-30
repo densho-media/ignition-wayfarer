@@ -1,20 +1,14 @@
 {
- "room": {
-  "height_m": 3.1,
-  "depth_m": 1.875,
-  "available_width_floor_roof_m": [
-   1.47,
-   1.28
-  ]
- },
+ "room_height_m": 3.1,
  "separate_store_and_lock": {
   "suited_passage_needs_m": 0.957,
   "bulkhead_door_m": 0.75,
   "corridor_m": 0.9
  },
- "widths": [
+ "rooms": [
   {
-   "extra_width_m": 0.0,
+   "room": "beside the spoke, planned depth",
+   "depth_m": 1.875,
    "width_at_floor_m": 1.47,
    "width_at_roof_m": 1.28,
    "places_for_one_donning": 210,
@@ -35,197 +29,295 @@
    ]
   },
   {
-   "extra_width_m": 0.05,
-   "width_at_floor_m": 1.52,
-   "width_at_roof_m": 1.33,
-   "places_for_one_donning": 356,
-   "two_suits_lowest_m": 0.04,
+   "room": "beside the spoke",
+   "depth_m": 1.685,
+   "width_at_floor_m": 1.47,
+   "width_at_roof_m": 1.28,
+   "places_for_one_donning": 150,
+   "two_suits_lowest_m": -0.11,
    "stands": [
     {
-     "yaw_deg": 120.0,
-     "module_angle_deg": 115,
-     "x_m": 0.413,
-     "y_m": -0.173
+     "yaw_deg": 10.4,
+     "module_angle_deg": 110,
+     "x_m": 0.303,
+     "y_m": -0.525
     },
     {
-     "yaw_deg": 300.0,
-     "module_angle_deg": 115,
-     "x_m": -0.413,
-     "y_m": 0.173
+     "yaw_deg": 183.0,
+     "module_angle_deg": 100,
+     "x_m": -0.296,
+     "y_m": 0.392
     }
    ]
   },
   {
-   "extra_width_m": 0.1,
+   "room": "beside the spoke, 10 cm wider",
+   "depth_m": 1.685,
    "width_at_floor_m": 1.57,
-   "width_at_roof_m": 1.38,
-   "places_for_one_donning": 444,
-   "two_suits_lowest_m": 0.147,
+   "width_at_roof_m": 1.37,
+   "places_for_one_donning": 330,
+   "two_suits_lowest_m": 0.08,
    "stands": [
     {
      "yaw_deg": 90.0,
-     "module_angle_deg": 150,
-     "x_m": 0.454,
-     "y_m": -0.223
+     "module_angle_deg": 115,
+     "x_m": 0.451,
+     "y_m": -0.255
     },
     {
      "yaw_deg": 180.0,
      "module_angle_deg": 150,
-     "x_m": -0.354,
-     "y_m": 0.652
+     "x_m": -0.351,
+     "y_m": 0.557
     }
    ]
   },
   {
-   "extra_width_m": 0.2,
-   "width_at_floor_m": 1.67,
-   "width_at_roof_m": 1.48,
-   "places_for_one_donning": 552,
-   "two_suits_lowest_m": 0.214,
+   "room": "next bay",
+   "depth_m": 1.685,
+   "width_at_floor_m": 1.7,
+   "width_at_roof_m": 1.49,
+   "places_for_one_donning": 446,
+   "two_suits_lowest_m": 0.169,
    "stands": [
     {
-     "yaw_deg": 98.9,
-     "module_angle_deg": 113,
-     "x_m": 0.496,
-     "y_m": -0.229
+     "yaw_deg": 90.0,
+     "module_angle_deg": 115,
+     "x_m": 0.379,
+     "y_m": 0.443
     },
     {
-     "yaw_deg": 180.5,
-     "module_angle_deg": 150,
+     "yaw_deg": 270.0,
+     "module_angle_deg": 115,
+     "x_m": -0.513,
+     "y_m": -0.443
+    }
+   ]
+  },
+  {
+   "room": "next bay",
+   "depth_m": 1.685,
+   "width_at_floor_m": 1.9,
+   "width_at_roof_m": 1.66,
+   "places_for_one_donning": 640,
+   "two_suits_lowest_m": 0.167,
+   "stands": [
+    {
+     "yaw_deg": 0.0,
+     "module_angle_deg": 115,
+     "x_m": 0.392,
+     "y_m": -0.557
+    },
+    {
+     "yaw_deg": 180.0,
+     "module_angle_deg": 115,
+     "x_m": -0.508,
+     "y_m": 0.331
+    }
+   ]
+  },
+  {
+   "room": "next bay",
+   "depth_m": 1.685,
+   "width_at_floor_m": 2.1,
+   "width_at_roof_m": 1.84,
+   "places_for_one_donning": 818,
+   "two_suits_lowest_m": 0.188,
+   "stands": [
+    {
+     "yaw_deg": 0.0,
+     "module_angle_deg": 115,
      "x_m": -0.397,
-     "y_m": 0.649
+     "y_m": -0.557
+    },
+    {
+     "yaw_deg": 90.0,
+     "module_angle_deg": 115,
+     "x_m": 0.6,
+     "y_m": 0.327
+    }
+   ]
+  },
+  {
+   "room": "next bay",
+   "depth_m": 1.685,
+   "width_at_floor_m": 2.3,
+   "width_at_roof_m": 2.02,
+   "places_for_one_donning": 988,
+   "two_suits_lowest_m": 0.184,
+   "stands": [
+    {
+     "yaw_deg": 0.0,
+     "module_angle_deg": 115,
+     "x_m": -0.492,
+     "y_m": -0.557
+    },
+    {
+     "yaw_deg": 90.0,
+     "module_angle_deg": 115,
+     "x_m": 0.446,
+     "y_m": 0.443
     }
    ]
   }
  ],
- "chosen": {
-  "extra_width_m": 0.1,
-  "width_at_floor_m": 1.57,
-  "width_at_roof_m": 1.38,
-  "places_for_one_donning": 444,
-  "two_suits_lowest_m": 0.147,
+ "smallest_next_bay_room": {
+  "room": "next bay",
+  "depth_m": 1.685,
+  "width_at_floor_m": 1.7,
+  "width_at_roof_m": 1.49,
+  "places_for_one_donning": 446,
+  "two_suits_lowest_m": 0.169,
   "stands": [
    {
     "yaw_deg": 90.0,
-    "module_angle_deg": 150,
-    "x_m": 0.454,
-    "y_m": -0.223
+    "module_angle_deg": 115,
+    "x_m": 0.379,
+    "y_m": 0.443
    },
    {
-    "yaw_deg": 180.0,
-    "module_angle_deg": 150,
-    "x_m": -0.354,
-    "y_m": 0.652
+    "yaw_deg": 270.0,
+    "module_angle_deg": 115,
+    "x_m": -0.513,
+    "y_m": -0.443
+   }
+  ]
+ },
+ "chosen": {
+  "room": "next bay",
+  "depth_m": 1.685,
+  "width_at_floor_m": 2.3,
+  "width_at_roof_m": 2.02,
+  "places_for_one_donning": 988,
+  "two_suits_lowest_m": 0.184,
+  "stands": [
+   {
+    "yaw_deg": 0.0,
+    "module_angle_deg": 115,
+    "x_m": -0.492,
+    "y_m": -0.557
+   },
+   {
+    "yaw_deg": 90.0,
+    "module_angle_deg": 115,
+    "x_m": 0.446,
+    "y_m": 0.443
    }
   ],
-  "clear_volume_m3": 8.6
+  "clear_volume_m3": 11.3
  },
  "verified": {
   "donning": [
    {
     "suit_to_wall_m": 0.05,
-    "wearer_to_wall_m": 0.067,
-    "wearer_to_other_suit_m": 0.295,
+    "wearer_to_wall_m": 0.255,
+    "wearer_to_other_suit_m": 0.39,
     "module_to_wall_m": 0.05,
-    "module_to_other_suit_m": 0.912
+    "module_to_other_suit_m": 1.047
    },
    {
     "suit_to_wall_m": 0.05,
-    "wearer_to_wall_m": 0.05,
-    "wearer_to_other_suit_m": 0.191,
-    "module_to_wall_m": 0.311,
-    "module_to_other_suit_m": 0.168
+    "wearer_to_wall_m": 0.065,
+    "wearer_to_other_suit_m": 0.376,
+    "module_to_wall_m": 0.614,
+    "module_to_other_suit_m": 0.183
    }
   ],
-  "between_suits_m": 0.372,
-  "beside_door_m": 0.147
+  "between_suits_m": 0.556,
+  "beside_door_m": 0.452
  },
  "hatches": [
   {
    "clear_m": 0.96,
-   "frame_between_walls_m": 0.22,
+   "frame_between_walls_m": 0.525,
    "suited_body_m": 0.103,
    "hands_ahead_m": -0.114,
-   "rising_past_the_other_m": 0.329,
+   "limp_body_m": -0.339,
+   "rising_past_the_other_m": 0.341,
    "centre_xy_m": [
-    0.11,
-    -0.36
+    -0.43,
+    -0.26
    ],
    "inward_leaf_above_heads_m": 0.137
   },
   {
    "clear_m": 1.0,
-   "frame_between_walls_m": 0.18,
+   "frame_between_walls_m": 0.485,
    "suited_body_m": 0.143,
    "hands_ahead_m": -0.074,
-   "rising_past_the_other_m": 0.304,
+   "limp_body_m": -0.299,
+   "rising_past_the_other_m": 0.313,
    "centre_xy_m": [
-    0.09,
-    -0.34
+    -0.41,
+    -0.24
    ],
    "inward_leaf_above_heads_m": 0.097
   },
   {
    "clear_m": 1.1,
-   "frame_between_walls_m": 0.08,
+   "frame_between_walls_m": 0.385,
    "suited_body_m": 0.243,
    "hands_ahead_m": 0.026,
-   "rising_past_the_other_m": 0.243,
+   "limp_body_m": -0.199,
+   "rising_past_the_other_m": 0.245,
    "centre_xy_m": [
-    0.04,
-    -0.29
+    -0.36,
+    -0.19
    ],
    "inward_leaf_above_heads_m": -0.003
   },
   {
    "clear_m": 1.2,
-   "frame_between_walls_m": -0.02,
+   "frame_between_walls_m": 0.285,
    "suited_body_m": 0.343,
    "hands_ahead_m": 0.126,
-   "rising_past_the_other_m": 0.181,
+   "limp_body_m": -0.099,
+   "rising_past_the_other_m": 0.174,
    "centre_xy_m": [
-    0.0,
-    -0.24
+    -0.31,
+    -0.14
    ],
    "inward_leaf_above_heads_m": -0.103
   },
   {
    "clear_m": 1.35,
-   "frame_between_walls_m": -0.17,
+   "frame_between_walls_m": 0.135,
    "suited_body_m": 0.493,
    "hands_ahead_m": 0.276,
-   "rising_past_the_other_m": 0.113,
+   "limp_body_m": 0.051,
+   "rising_past_the_other_m": 0.073,
    "centre_xy_m": [
-    0.0,
-    -0.16
+    0.23,
+    0.07
    ],
    "inward_leaf_above_heads_m": -0.253
   }
  ],
  "recommended_hatch": {
-  "clear_m": 1.1,
-  "frame_between_walls_m": 0.08,
-  "suited_body_m": 0.243,
-  "hands_ahead_m": 0.026,
-  "rising_past_the_other_m": 0.243,
+  "clear_m": 1.35,
+  "frame_between_walls_m": 0.135,
+  "suited_body_m": 0.493,
+  "hands_ahead_m": 0.276,
+  "limp_body_m": 0.051,
+  "rising_past_the_other_m": 0.073,
   "centre_xy_m": [
-   0.04,
-   -0.29
+   0.23,
+   0.07
   ],
-  "inward_leaf_above_heads_m": -0.003
+  "inward_leaf_above_heads_m": -0.253
  },
  "outside": {
-  "hatch_angle_deg": 54.64,
-  "rim_to_spoke_rail_m": 1.62,
-  "free_way_out_3_m_m": 1.059,
-  "nearest_part": "Ring_1_Circ_Corridor_3",
-  "hoop_width_cut_m": 1.3,
+  "hatch_angle_deg": 70.87,
+  "rim_to_spoke_rail_m": 3.84,
+  "free_way_out_3_m_m": 0.843,
+  "nearest_part": "Prod_RA_EXT_FWD_cassettes",
+  "hoop_width_cut_m": 1.55,
   "hoop_width_m": 4.0,
   "hoop_depth_cut_m": 0.5
  },
  "thrust_aft_down": {
-  "room_height_then_m": 1.875,
+  "room_height_then_m": 1.685,
   "suited_person_m": 1.854,
-  "headroom_m": 0.021
+  "headroom_m": -0.169
  }
 }
