@@ -295,7 +295,7 @@ The first rooms are ready and switched off until the opened bays are in the ship
 | `ring_a_leaf_farm` | five tiers of salad and tomatoes under lamps at 255° | `Prod_RA_LEAF_Control_Board` carries the panel; lamps and plants are objects of their own |
 | `ring_a_staple_farm` | five tiers of potatoes and wheat under lamps at 270° | `Prod_RA_STAPLE_Control_Board` carries the panel |
 | `ring_a_mushroom_bay` | leaf bin, steam drum, dark shelves and fan at 285° | `Prod_RA_MUSH_Steam_Drum` carries the panel |
-| `ring_a_pantry` | two rooms of sealed boxes beside the spoke at 300° | `Prod_RA_PANTRY_A_Rack` carries the panel |
+| `ring_a_pantry` | two rooms of sealed boxes beside the spoke at 300° | `Prod_RA_PANTRY_A_Latches` carries the panel |
 
 `farm_racks.py` builds the racks of both farms and screens that their trays hold at least the bed areas of `data/ring_provisions.toml`; `machine_racks.py`
 holds the frame and name plate the cultures and mushrooms share. The farms take 8,800 to 9,000 triangles, more than the 7,000 a bay planned for Ship 3D.

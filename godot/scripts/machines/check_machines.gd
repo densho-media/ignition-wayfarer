@@ -5,6 +5,7 @@ extends RefCounted
 ## checks/, whose touch(check, points, machine) uses it. With --with-coming-bays the machines whose bays are still to be built are there too.
 ## Prints one WF_GODOT_MACHINES line and quits.
 
+const SEES_PAST_THE_WALL_M := 0.45     # the way in counts as clear only up to here within its reach, so a neighbour's wall is not taken for the machine
 const OWN_CHECKS := "res://scripts/machines/checks"
 const LEARNING_NEAR_M := 3.5
 const WAIT_AT_MOST_S := 60.0
@@ -44,7 +45,7 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 		var now := host._learning_in_reach()
 		if first_offer[0] < 0 and now >= 0 and host.actor.global_position.distance_to(points.centre(i)) < 3.0:
 			first_offer[0] = now
-		return now == i, func(): return points.centre(i), machine.reach_m)
+		return now == i, func(): return points.centre(i), machine.reach_m - SEES_PAST_THE_WALL_M, machine.ring, machine.reach_m - 0.5)
 	host.walk_override = Vector3.ZERO
 	if not reached:
 		fails.append("%s was not reached" % machine.name)

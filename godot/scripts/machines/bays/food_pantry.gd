@@ -10,8 +10,9 @@ var with_the_farms := true
 func _init() -> void:
 	name = "Pantry"
 	icon = "shelf"
-	bay = "Prod_RA_PANTRY_A_Rack"
+	bay = "Prod_RA_PANTRY_A_Latches"
 	coming_at_deg = 294.4
+	reach_m = 1.35                       # not through the wall of the mushroom bay
 	hours_a_second = 0.25
 
 func prepare() -> bool:

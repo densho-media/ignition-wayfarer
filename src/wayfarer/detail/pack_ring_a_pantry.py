@@ -72,7 +72,7 @@ def shut_boxes(room, boxes, but):
         bands = [boxes.limits(*place) for place in places if colour(place) == material]
         room.add('Boxes', f'bands_{material[3:]}', material, *[room.block((front-0.006, front), (h[1]-0.13, h[1]-0.05), a) for _, h, a in bands])
     grips = [boxes.limits(*place) for place in places]
-    room.add('Boxes', 'latches', 'safety_orange', *[room.block((front-0.022, front), (h[0]+0.05, h[0]+0.09), (sum(a)/2-0.08, sum(a)/2+0.08)) for _, h, a in grips])
+    room.add('Latches', 'latches', 'safety_orange', *[room.block((front-0.022, front), (h[0]+0.05, h[0]+0.09), (sum(a)/2-0.08, sum(a)/2+0.08)) for _, h, a in grips])
 
 
 def furnished(s, assembly):
