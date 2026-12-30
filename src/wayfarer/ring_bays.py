@@ -66,7 +66,7 @@ def places(s, ring):
     for row in table(s)['ring_'+'ab'[ring-1]] if 'ring_bays' in s else []:
         part = row.get('part', '')
         t0, t1 = _part_span(s, math.radians(row['at_deg']), part)
-        out.append(dict(row, ring=ring, part=part, code=f"{row['at_deg']:03}{part}", id=f"{'AB'[ring-1]}{row['at_deg']:03}{part}", t0=t0, t1=t1,
+        out.append(dict({'map': row['name'], **row}, ring=ring, part=part, code=f"{row['at_deg']:03}{part}", id=f"{'AB'[ring-1]}{row['at_deg']:03}{part}", t0=t0, t1=t1,
                         middle=(t0+t1)/2, length_m=(t1-t0)*rc.floor_r(s), object=f"Ring_{ring}_Bay_{row['at_deg']:03}{part}"))
     return out
 
@@ -299,7 +299,7 @@ def stage(s, ring):
             u = (leaves[0]['u'][0], leaves[-1]['u'][1])
             ts = rc._arc(p['t0'], p['t1'])
             boxes = [_tangent_box(u, (rc.section(s)['ceiling_r'], rc.floor_r(s)), t) for t in zip(ts, ts[1:])]
-            row |= {'kind': p['kind'], 'map_name': p.get('map', p['name']), 'u_m': [corridor_wall_u(s), table(s)['forward_u_m']],
+            row |= {'kind': p['kind'], 'map_name': p['map'], 'u_m': [corridor_wall_u(s), table(s)['forward_u_m']],
                     'front': {'leaves': [{'name': f['object'], 'parked_scale': f['parked_scale']} for f in front_parts(s, p)],
                               'boxes': [{'centre_m': list(rc.at_index(s, ring, c)), 'axes': [list(rc.at_index(s, ring, a, False)) for a in axes], 'half_m': list(half)}
                                         for c, axes, half in boxes]}}
