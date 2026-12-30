@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src/wayfarer'))
 import eva_ops
+import ring_crossing
 
 PKG = json.loads((ROOT/'data/simulations/wf_eva_ops.json').read_text())
 
@@ -179,6 +180,37 @@ class WholeShip(unittest.TestCase):
                     seen.add(j)
                     todo.append(j)
         self.assertTrue(all(q['node'] in seen for q in t['stops']))
+
+
+class RingExit(unittest.TestCase):
+    """#382: the way out of a turning ring and the flights of somebody who lets go, against the ring exit numbers of #376."""
+    WAY = PKG['ring_exit']
+
+    def test_nothing_on_the_way_reaches_the_suit(self):
+        s = eva_ops.spec.load(ROOT)[0]; c = ring_crossing.settings()
+        anchor = next(a for a in PKG['ship']['route']['anchors'] if a['id'] == self.WAY['ends_at'])
+        plan = ring_crossing.plan(s, c, eva_ops.ship_axes(anchor['p']))
+        for kind, (gap_m, name) in ring_crossing.still_clearances(s, c, plan['still']).items():
+            self.assertGreater(gap_m, c['body_half_depth_m'], f'{kind}: {name}')
+
+    def test_speed_and_weight_come_from_the_turn_alone(self):
+        w = self.WAY['rate_rad_s']; g = PKG['standard_gravity_m_s2']
+        for place in self.WAY['let_go']['places']:
+            self.assertAlmostEqual(place['speed_m_s'], abs(w)*place['r_m'], places=2)
+            self.assertAlmostEqual(place['weight_g'], w*w*place['r_m']/g, places=3)
+            self.assertAlmostEqual(place['stay_m_s2'], w*w*place['r_m'], places=2)
+
+    def test_the_free_flights_meet_the_roof_or_leave_the_shadow_as_stated(self):
+        by_id = {p['id']: p for p in self.WAY['let_go']['places']}
+        self.assertAlmostEqual(by_id['RIM']['after_s'], 2.7, delta=.05)
+        self.assertAlmostEqual(by_id['SPOKE']['after_s'], 4.2, delta=.05)
+        self.assertAlmostEqual(by_id['SPOKE']['onto_the_ring_m_s'], 8.9, delta=.05)
+
+    def test_nobody_can_hold_beside_the_rim_or_the_roof(self):
+        strongest = max(aid['push_m_s2'] for aid in self.WAY['aids'])
+        for place in self.WAY['let_go']['places']:
+            if place['id'] in ('RIM', 'ROOF_EDGE'):
+                self.assertGreater(place['stay_m_s2'], 10*strongest)
 
 
 if __name__ == '__main__':

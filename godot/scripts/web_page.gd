@@ -53,6 +53,8 @@ static func start_variant() -> String:
 		return "systems"
 	if s.contains("excursion") or s.contains("station"):
 		return "excursion"
+	if s.contains("ring-exit"):                  # #exterior-ring-exit: out of a turning ring, not linked yet (#382)
+		return "ring-exit"
 	if s.contains("first"):
 		return "first_flight"
 	if s.contains("hatch") or s == "#eva":
