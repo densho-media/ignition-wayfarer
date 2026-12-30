@@ -1,11 +1,12 @@
 class_name WfMachinePoints
 extends WfLearning
 ## The machines of the rings beside the learning points: every file in machines/bays is one (WfMachine). Close to a machine Use opens its panel; from
-## farther off the bay's learning point keeps its place. Trainings and their own consoles have no machine panels.
+## farther off the bay's learning point keeps its place. The rooms with something to do (WfSenseRoom) stand in the same list, each once its bay is
+## in the ship, and bring a panel of their own. Trainings and their own consoles have no machine panels.
 
 const FOLDER := "res://scripts/machines/bays"
 
-var machines: Array = []                # of {"machine": WfMachine, "mesh": MeshInstance3D, "sign": WfMachineSign}
+var machines: Array = []                # of {"machine": WfMachine, "mesh": MeshInstance3D, "sign": WfMachineSign}; a WfSenseRoom has a "sheet" instead of a sign
 var live := WfLiveRing.new()
 var sheet: WfMachineSheet = null
 var tells: WfRingTells = null
@@ -23,14 +24,19 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 	sheet = WfMachineSheet.new(live)
 	sheet.stand_over(layer)
 	sheet.left.connect(close)
+	open_the_rooms(part, layer)
 	if live.was_touched():
 		live.load_once()
 	WfSession.keeping.connect(live.keep_in_session)
 	if WfMachinesCheck.asked():
 		_check = WfMachinesCheck.new()
 		_check.run(owner)
+	elif WfSenseCheck.asked():
+		_check = WfSenseCheck.new()
+		_check.run(owner, layer)
 
-var _check: WfMachinesCheck = null
+var _check: RefCounted = null
+var _sheet_of_the_machines: WfMachineSheet = null      # set aside while a room shows its own
 var _by_name := {}
 var _by_source := {}
 
@@ -41,6 +47,22 @@ func part(source_name: String) -> MeshInstance3D:
 func sounds(heard: WfWalkSounds) -> void:
 	if is_machine(open):
 		machine_at(open).sounds(heard)
+
+func open_the_rooms(part_called: Callable, layer: CanvasLayer) -> void:
+	for file in WfSenseRoom.files():
+		_furnish_the_room(load(file).new(), part_called, layer)
+
+func _furnish_the_room(room: WfSenseRoom, part_called: Callable, layer: CanvasLayer) -> void:
+	var mesh: MeshInstance3D = part_called.call(room.part_name(room.stands_at))
+	if mesh == null:
+		return
+	room.live = live
+	room.stage = WfSenseStage.new(host, mesh, func(family: String) -> MeshInstance3D: return part_called.call(room.part_name(family)))
+	room.furnish()
+	var own := WfSenseSheet.new(live)
+	own.stand_over(layer)
+	own.left.connect(close)
+	machines.append({"machine": room, "mesh": mesh, "sheet": own})
 
 static func files() -> Array:
 	return Array(ResourceLoader.list_directory(FOLDER)).filter(func(file): return file.ends_with(".gd"))
@@ -82,6 +104,9 @@ func page() -> Control:
 
 func machine_at(i: int) -> WfMachine:
 	return machines[i - stations.size()]["machine"] if is_machine(i) else null
+
+func rooms() -> Array:
+	return range(stations.size(), stations.size() + machines.size()).filter(func(i): return machine_at(i) is WfSenseRoom)
 
 func is_machine(i: int) -> bool:
 	return i >= stations.size()
@@ -144,6 +169,9 @@ func advance(i: int) -> String:
 		push_error("MACHINES: the ring services' model does not reproduce its reference")
 		return ""
 	open = i
+	if machine_at(i) is WfSenseRoom:
+		_sheet_of_the_machines = sheet
+		sheet = machines[i - stations.size()]["sheet"]
 	sheet.open_at(machine_at(i))
 	return title(i)
 
@@ -157,6 +185,9 @@ func close() -> void:
 	machine_at(open).let_go()
 	open = -1
 	sheet.close()
+	if _sheet_of_the_machines != null:
+		sheet = _sheet_of_the_machines
+		_sheet_of_the_machines = null
 
 func remote_camera() -> Dictionary:
 	return {} if is_machine(open) else super()
