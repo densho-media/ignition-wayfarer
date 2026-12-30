@@ -718,6 +718,16 @@ counts for itself and is compared with that run in the check. A machine with a m
 
 Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md), switched off until the bays are open.
 
+**Food (#387).** `bays/food_*.gd` are the culture bay (A 225°), leaf and fruit farm (255°), staple farm (270°), mushroom bay (285°) and pantry (300°).
+They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. `WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
+its own. Its `join()` turns the live ring to the layout "farms" as soon as one of these bays stands in the ship: ring A's Garden lamps rest, salad and
+tomatoes start in full light, potatoes at two thirds and wheat at one third, because the ring's cooler does not carry the Garden and the farms together
+(31 °C). `WfLiveRing.opening` is where a machine sets such a first state. In a ring too warm for
+people (over 27 °C) the farm lamps rest by themselves until it is 1 K cooler (`WfProvisionedServices`), otherwise the ring would not cool down again after its loops stood still. When a food panel skips days, `let_days_go_by()` has the crew change the water bay's
+membranes meanwhile. Counted: one farm bay each of leaf and staple gives about 6 % of the crew's calories;
+all calories take about 15 bays of potatoes, all oxygen about 10. The Garden gets no food credit in the pantry's days. OPEN, and shown without a
+number: what mushrooms and cultures yield.
+
 **Rooms with something to do.** The Robocrat dock, signal room, ship brain and spin lab of ring B (`scripts/machines/rooms/`, one file each) extend
 `WfSenseRoom`, a `WfMachine` that goes from beat to beat. `shown()` gives a beat either as a page (`head`, `said`, `picture`, `choices`) or as something
 that happens in the room (`use`, `does`): then the panel makes way and Use stays in charge. `pack` and `stands_at` name the exported part the visitor

@@ -5,6 +5,7 @@ extends WfRingServices
 ## to the air and take from it. No equation of its own.
 
 const AHEAD_STEP_S := 3600.0
+const LAMPS_BACK_BELOW_K := 1.0         # PROTOTYPE
 
 var provisions: WfRingProvisions
 
@@ -23,7 +24,20 @@ func step(st: Dictionary, dt: float) -> void:
 	provisions.step(st, st["pv"], dt)
 
 func before_step(st: Dictionary) -> void:
-	provisions.switch_lamps(st["pv"], st)
+	_switch_lamps(st["pv"], st)
+
+## The farm lamps as their beds want them. In a ring too warm for people they rest until it is well below that, because its cooler cannot carry
+## both; without the gap they would flicker at the limit.
+func _switch_lamps(pv: Dictionary, st: Dictionary) -> void:
+	provisions.switch_lamps(pv, st)
+	var rest: Dictionary = pv.get_or_add("lamps_rest", {})
+	for ring in RINGS:
+		var rests_above_K := float(p["T_max"]) - (LAMPS_BACK_BELOW_K if rest.get(ring, false) else 0.0)
+		rest[ring] = float(st["ring"][ring]["T"]) > rests_above_K
+		if rest[ring]:
+			for lamp in provisions.q["lamp_W"]:
+				if bool(st["ring"][ring]["on"][lamp]):
+					set_on(st, ring, lamp, false)
 
 func flows_over(st: Dictionary, plan: Dictionary, dt: float) -> Dictionary:
 	var pv: Dictionary = st["pv"].duplicate(true)
@@ -53,7 +67,7 @@ func _go_ahead(st: Dictionary, days: float) -> void:
 	var pv: Dictionary = st["pv"]
 	var look := WfServiceLog.copy_state(st)
 	for _i in int(round(days * WfRingProvisions.DAY_S / AHEAD_STEP_S)):
-		provisions.switch_lamps(pv, look)
+		_switch_lamps(pv, look)
 		var run: Dictionary = settle(look)["run"]
 		for r in RINGS:
 			var rr: Dictionary = st["ring"][r]

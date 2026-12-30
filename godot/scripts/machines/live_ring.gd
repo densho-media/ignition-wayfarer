@@ -14,6 +14,7 @@ const KELVIN_AT_0_C := 273.15
 const PACES_H_S := [1.0, 0.5, 0.2, 0.1]
 const WARMS_AT_MOST_K_S := 3.0
 const TEMPERATURE := 0
+const VAPOUR := 1
 const CO2 := 2
 const HEAT_PUMP_DRAWS := 11
 const REJECTED := 12
@@ -21,6 +22,7 @@ const REJECTED := 12
 enum Waits {FOR_NOTHING, FOR_AIR, FOR_COOLING}
 
 var layout := "today"                   # of wf_ring_provisions.json, chosen before the first load; a kept state keeps its own
+var opening: Array = []                 # how bays leave a new ring, as callables (model, state); they come before the air settles
 var model: WfProvisionedServices = null
 var provisions: WfRingProvisions = null
 var log: WfServiceLog = null
@@ -47,6 +49,8 @@ func load_once() -> bool:
 		log = WfServiceLog.restore(model, kept["log"])
 		return true
 	var state := model.start()
+	for left_by_a_bay in opening:
+		left_by_a_bay.call(model, state)
 	for i in WfLifeLesson.SETTLE_STEPS:
 		model.step(state, WfLifeLesson.SETTLE_STEP_S)
 	log = WfServiceLog.new(model, state)
@@ -144,12 +148,16 @@ func pack_lasts_h(ring: String) -> float:
 func _rings_with_people() -> Array:
 	return WfRingServices.RINGS.filter(func(ring): return int(log.play.st["occ"][ring]) > 0)
 
+## Heat the ring's air gains, its vapour counted in: a cooler that starts again dries hot air first, and its temperature falls later.
+func gathers_heat_W(ring: String) -> float:
+	return rate(ring, TEMPERATURE) * float(model.p["C"]) + rate(ring, VAPOUR) * model.H_FG
+
 ## Ship time waits when people would come to harm, until a visitor has turned it for the better.
 func waits() -> Waits:
 	for ring in _rings_with_people():
 		if co2_share(ring) >= headache_share() and rate(ring, CO2) > 0.0:
 			return Waits.FOR_AIR
-		if celsius(ring) >= hottest_borne_c() and rate(ring, TEMPERATURE) > 0.0:
+		if celsius(ring) >= hottest_borne_c() and gathers_heat_W(ring) > 0.0:
 			return Waits.FOR_COOLING
 	return Waits.FOR_NOTHING
 

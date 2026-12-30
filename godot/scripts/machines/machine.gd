@@ -60,6 +60,10 @@ func levers() -> Array:
 func throw_the_lever() -> void:
 	pass
 
+## The lever Use goes on with after a pull.
+func lever_after(pulled: int) -> int:
+	return pulled
+
 ## The visitor closed its panel.
 func let_go() -> void:
 	pass

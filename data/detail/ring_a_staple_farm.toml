@@ -1,0 +1,63 @@
+# Detail pack ring_a_staple_farm (docs/MODULES.md): the staple farm in the bay at 270 degrees of ring A.
+# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice; place of a part = metres along the ring from the bay's middle.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Staple farm of ring A: four tiers of potatoes, one of wheat, a tray with a view of the tubers and the harvest scale."
+
+[assembly."RA.STAPLE"]
+anchor = "WF-RING-A.BAY.1.270"
+zone = "ring-A bay 270 deg, staple farm (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.5]
+envelope_max = [1.411, 0.01, 3.5]
+
+[params]
+place = "A270"
+along_m = [-3.475, 3.475]
+equipment_kg = 1900.0          # design value of the finished bay (lab/studies/habitat-bays)
+potato_m2 = 25.0               # farm_potato and farm_wheat of data/ring_provisions.toml
+wheat_m2 = 6.0
+rack_u_m = [0.225, 1.245]
+rack_a_m = [-3.42, 3.42]
+sections = 6
+tiers = 5
+first_tray_h_m = 0.11
+tier_pitch_m = 0.445
+wheat_tier = 4
+window = [2, 3]                # tier and section of the tray with an open front
+[params.scale]
+a_m = -1.10
+u_m = 0.02
+h_m = 1.02
+[params.board]
+a_m = 0.0
+u_m = 0.10
+h_m = 1.42
+high_m = 0.34
+wide_m = 0.72
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+staple_tray = [0.62, 0.64, 0.64, 0.55, 0.0]
+staple_lid = [0.88, 0.89, 0.87, 0.60, 0.0]
+staple_lamp = [0.95, 0.90, 0.82, 0.30, 0.0]
+staple_water = [0.06, 0.28, 0.72, 0.30, 0.0]
+staple_leaf = [0.09, 0.27, 0.06, 0.65, 0.0]
+staple_flower = [0.72, 0.62, 0.86, 0.60, 0.0]
+staple_stalk = [0.55, 0.50, 0.16, 0.70, 0.0]
+staple_ear = [0.72, 0.52, 0.18, 0.75, 0.0]
+staple_potato = [0.52, 0.35, 0.17, 0.85, 0.0]
+staple_steel = [0.62, 0.64, 0.66, 0.30, 0.85]
+staple_basket = [0.16, 0.17, 0.19, 0.60, 0.2]

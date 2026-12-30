@@ -1,0 +1,56 @@
+# Detail pack ring_a_leaf_farm (docs/MODULES.md): the leaf and fruit farm in the bay at 255 degrees of ring A.
+# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice; place of a part = metres along the ring from the bay's middle.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Leaf and fruit farm of ring A: five tiers of salad and dwarf tomatoes under lamps that can be dimmed."
+
+[assembly."RA.LEAF"]
+anchor = "WF-RING-A.BAY.1.255"
+zone = "ring-A bay 255 deg, leaf and fruit farm (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.5]
+envelope_max = [1.411, 0.01, 3.5]
+
+[params]
+place = "A255"
+along_m = [-3.475, 3.475]
+equipment_kg = 1900.0          # design value of the finished bay (lab/studies/habitat-bays)
+leaf_m2 = 16.0                 # farm_leaf and farm_fruit of data/ring_provisions.toml
+fruit_m2 = 15.0
+rack_u_m = [0.225, 1.245]
+rack_a_m = [-3.42, 3.42]
+sections = 6
+tiers = 5
+first_tray_h_m = 0.11
+tier_pitch_m = 0.445
+[params.board]
+a_m = 0.0
+u_m = 0.10
+h_m = 1.42
+high_m = 0.34
+wide_m = 0.62
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+rl_tray = [0.62, 0.64, 0.64, 0.55, 0.0]
+rl_lid = [0.88, 0.89, 0.87, 0.60, 0.0]
+rl_lamp = [0.95, 0.90, 0.82, 0.30, 0.0]
+rl_water = [0.06, 0.28, 0.72, 0.30, 0.0]
+rl_leaf = [0.13, 0.36, 0.06, 0.60, 0.0]
+rl_leaf_red = [0.28, 0.05, 0.07, 0.60, 0.0]
+rl_heart = [0.36, 0.55, 0.13, 0.60, 0.0]
+rl_vine = [0.06, 0.21, 0.04, 0.65, 0.0]
+rl_fruit = [0.62, 0.05, 0.02, 0.30, 0.0]
+rl_unripe = [0.52, 0.46, 0.08, 0.35, 0.0]
