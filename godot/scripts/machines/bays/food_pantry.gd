@@ -1,4 +1,4 @@
-extends WfMachine
+extends WfFoodMachine
 ## The pantry of ring A: open the stores and count the days they last for twelve, with the farm bays and without them.
 
 const A_ROOM_KG := 1250.0               # as the bay plan has it (lab/studies/habitat-bays)
@@ -11,9 +11,8 @@ func _init() -> void:
 	name = "Pantry"
 	icon = "shelf"
 	bay = "Prod_RA_PANTRY_A_Latches"
-	coming_at_deg = 294.4
+	stands_in = "Ring_1_Circ_Light_3_08"
 	reach_m = 1.35                       # not through the wall of the mushroom bay
-	hours_a_second = 0.25
 
 func prepare() -> bool:
 	WfFoodBeds.join(live)
@@ -22,8 +21,8 @@ func prepare() -> bool:
 func runs() -> bool:
 	return with_the_farms
 
-func set_running(on: bool) -> void:
-	with_the_farms = on
+func throw_the_lever() -> void:
+	with_the_farms = not with_the_farms
 
 func days() -> float:
 	return WfFoodBeds.days_left(live, with_the_farms)
@@ -40,7 +39,7 @@ func lever_name() -> String:
 func lever_icon() -> String:
 	return "leaf"
 
-func said() -> String:
+func tells() -> String:
 	if not with_the_farms:
 		return "From boxes alone, twelve people eat for %d days." % int(days())
 	return "The farms give %.0f %% of the calories. That adds %d days, no more." % [100.0 * WfFoodBeds.share_of_calories(live), roundi(days() - WfFoodBeds.days_left(live, false))]

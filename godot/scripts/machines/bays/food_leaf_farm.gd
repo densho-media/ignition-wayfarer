@@ -1,4 +1,4 @@
-extends WfMachine
+extends WfFoodMachine
 ## The leaf and fruit farm of ring A: one lever dims the lamps over salad and tomatoes, and power, water in the air and oxygen follow.
 
 const BEDS := ["farm_leaf", "farm_fruit"]
@@ -7,8 +7,7 @@ func _init() -> void:
 	name = "Leaf and fruit farm"
 	icon = "leaf"
 	bay = "Prod_RA_LEAF_Control_Board"
-	coming_at_deg = 255.0
-	hours_a_second = 0.5
+	stands_in = "Ring_1_Circ_Light_3_02"
 
 func prepare() -> bool:
 	WfFoodBeds.join(live)
@@ -17,7 +16,7 @@ func prepare() -> bool:
 func level() -> int:
 	return WfFoodBeds.level(live, BEDS[0]) if live.ready() else WfFoodBeds.FULL_LEVEL
 
-func set_running(_on: bool) -> void:
+func throw_the_lever() -> void:
 	var next := level() - 1 if level() > 0 else WfFoodBeds.FULL_LEVEL
 	for bed in BEDS:
 		WfFoodBeds.set_level(live, bed, next)
@@ -46,9 +45,11 @@ func oxygen_people(full := false) -> float:
 func oxygen_people_a_day() -> float:
 	return BEDS.reduce(func(sum, bed): return sum + WfFoodBeds.people_in_oxygen_a_day(live, bed), 0.0)
 
-func said() -> String:
+func tells() -> String:
 	if not runs():
 		return "In the dark plants stand still. They breathe oxygen in, like you."
+	if live.is_too_warm(letter()):
+		return "The ring is too warm. The lamps rest until it cools."
 	var asleep := BEDS.filter(func(bed): return not WfFoodBeds.is_day(live, bed))
 	if asleep.size() == BEDS.size():
 		return "Night in the farm. The lamps rest, the plants breathe."

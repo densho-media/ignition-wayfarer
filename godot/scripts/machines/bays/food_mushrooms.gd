@@ -1,4 +1,4 @@
-extends WfMachine
+extends WfFoodMachine
 ## The mushroom bay of ring A: a bag of dead leaves goes from the bin to dinner, or to waste when the steam is left out. How much the bay bears is
 ## open, so the panel shows the way and names no yield.
 
@@ -19,14 +19,13 @@ func _init() -> void:
 	name = "Mushroom bay"
 	icon = "mushroom"
 	bay = "Prod_RA_MUSH_Steam_Drum"
-	coming_at_deg = 285.0
-	hours_a_second = 0.25
+	stands_in = "Ring_1_Circ_Light_3_07"
 
 func prepare() -> bool:
 	WfFoodBeds.join(live)
 	return true
 
-func set_running(_on: bool) -> void:
+func throw_the_lever() -> void:
 	stage = NEXT_STEP[stage][2]
 
 func skip_the_steam() -> void:
@@ -41,7 +40,7 @@ func lever_name() -> String:
 func lever_icon() -> String:
 	return NEXT_STEP[stage][1]
 
-func said() -> String:
+func tells() -> String:
 	if stage == Stage.LEAVES:
 		return "The farms leave about %.1f kg of dry stalks and leaves a day." % WfFoodBeds.leftovers_kg_a_day(live)
 	return SAYS[stage]
@@ -62,3 +61,6 @@ func parts() -> Array:
 		WfMachinePart.make("Dark shelf", "shelf", "Threads need no lamps. This food costs little power.", WfFoodLook.THREAD, WfFoodReasons.dark_shelf),
 		WfMachinePart.make("Fresh air", "fan", "Mushrooms breathe out CO₂. In stale air they grow thin.", WfFoodLook.CAP, WfFoodReasons.fresh_air),
 	]
+
+func opened_says() -> String:
+	return "Press a part to see why it is there. How much this bay yields is open."

@@ -1,4 +1,4 @@
-extends WfMachine
+extends WfFoodMachine
 ## The staple farm of ring A: harvest a planting, weigh it and lay it on twelve plates, one day of food for the crew.
 
 const CROPS := [["farm_potato", "Potatoes", "bed"], ["farm_wheat", "Wheat", "grain"], ["farm_leaf", "Salad", "leaf"]]
@@ -11,8 +11,7 @@ func _init() -> void:
 	name = "Staple farm"
 	icon = "grain"
 	bay = "Prod_RA_STAPLE_Control_Board"
-	coming_at_deg = 270.0
-	hours_a_second = 0.25
+	stands_in = "Ring_1_Circ_Light_3_04"
 
 func prepare() -> bool:
 	WfFoodBeds.join(live)
@@ -36,7 +35,7 @@ func more_places() -> Array:
 	return range(CROPS.size()).map(func(i):
 		return [WfMenuPlace.make(CROPS[i][1], CROPS[i][2], WfFoodHarvestPicture.CROP + str(i), "", WfMenuPlace.Tone.ON if i == chosen else WfMenuPlace.Tone.PLAIN), choose.bind(i)])
 
-func set_running(_on: bool) -> void:
+func throw_the_lever() -> void:
 	if weighed.is_empty():
 		var planting := WfFoodBeds.oldest(live, bed())
 		var kg := WfFoodBeds.food_kg(live, bed(), planting)
@@ -52,7 +51,7 @@ func lever_name() -> String:
 func lever_icon() -> String:
 	return "hands" if weighed.is_empty() else "clock"
 
-func said() -> String:
+func tells() -> String:
 	if weighed.is_empty():
 		var age := float(WfFoodBeds.plantings(live, bed())[WfFoodBeds.oldest(live, bed())]["age_days"])
 		return "%s in four sowings. The oldest is %d of %d days old." % [crop_name(), int(age), ceili(float(WfFoodBeds.crop(live, bed())["cycle_days"]))]

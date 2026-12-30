@@ -1,4 +1,4 @@
-extends WfMachine
+extends WfFoodMachine
 ## The culture bay of ring A: algae, yeast and cell protein. The visitor lays one of them on a plate, with a meal or alone, and sees what the jar
 ## brings and what it does not. How much the tanks bear is open.
 
@@ -14,14 +14,13 @@ func _init() -> void:
 	name = "Culture bay"
 	icon = "science"
 	bay = "Prod_RA_CULT_Yeast"
-	coming_at_deg = 225.0
-	hours_a_second = 0.25
+	stands_in = "Ring_1_Circ_Light_2_16"
 
 func runs() -> bool:
 	return with_a_meal
 
-func set_running(on: bool) -> void:
-	with_a_meal = on
+func throw_the_lever() -> void:
+	with_a_meal = not with_a_meal
 
 func choose(i: int) -> void:
 	chosen = i
@@ -36,7 +35,7 @@ func lever_name() -> String:
 func lever_icon() -> String:
 	return "jar" if with_a_meal else "plate"
 
-func said() -> String:
+func tells() -> String:
 	return TANKS[chosen][2] if with_a_meal else "A spoonful from a jar fills nobody. People stay hungry."
 
 func touch_picture() -> WfMenuPicture:
@@ -55,3 +54,6 @@ func parts() -> Array:
 		WfMachinePart.make("Stirrer", "fan", "Cells sink and starve. The stirrer keeps them fed.", WfFoodLook.PROTEIN, WfFoodReasons.stirrer),
 		WfMachinePart.make("Jars", "jar", "Dried, it keeps. Vitamins still fade, so fresh ones follow.", WfFoodLook.GRAIN, WfFoodReasons.jars),
 	]
+
+func opened_says() -> String:
+	return "Press a part to see why it is there. How much this bay yields is open."

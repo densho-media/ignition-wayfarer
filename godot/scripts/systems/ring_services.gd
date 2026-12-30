@@ -246,6 +246,10 @@ func reset_breaker(st: Dictionary, bus: String) -> void:
 	st["breaker"][bus] = true
 	st["log"].append([st["t_s"], "breaker", bus, true])
 
+func open_breaker(st: Dictionary, bus: String) -> void:
+	st["breaker"][bus] = false
+	st["log"].append([st["t_s"], "breaker", bus, false])
+
 func set_converter(st: Dictionary, bus: String, on: bool) -> void:
 	st["conv_on"][bus] = on
 	st["log"].append([st["t_s"], "converter", bus, on])

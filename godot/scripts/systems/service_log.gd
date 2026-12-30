@@ -17,7 +17,7 @@ const RANGE_K := 8.0
 const OVERLOAD := 16
 const GUARDS := 20
 const OPERATIONS := {"fail": 1, "repair": 1, "move": 2, "switch": 3, "isolate": 3, "shed": 1, "economy": 2, "occupants": 2, "fusion": 1, "restart": 0,
-	"tie": 1, "reset": 1, "converter": 2, "provide": 1}          # operation -> number of arguments
+	"tie": 1, "reset": 1, "open": 1, "converter": 2, "provide": 1}          # operation -> number of arguments
 
 var rs: WfRingServices
 var step_s := STEP_S
@@ -224,6 +224,7 @@ class Play:
 				rs.set_fusion(st, true)
 			"tie": rs.set_tie(st, a[0])
 			"reset": rs.reset_breaker(st, a[0])
+			"open": rs.open_breaker(st, a[0])
 			"converter": rs.set_converter(st, a[0], a[1])
 			"provide": return rs.provide(st, a[0])
 		return ""

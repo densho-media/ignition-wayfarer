@@ -61,7 +61,7 @@ static func dark_tray(on: CanvasItem, within: Rect2, with_it: bool, _now_s: floa
 
 static func wheat_lamps(on: CanvasItem, within: Rect2, with_it: bool, _now_s: float) -> void:
 	WfFoodLook.bed(on, _part(within, 0.08, 0.1, 0.5, 0.76), WfFoodLook.wheat, 5, 0.33 if with_it else 1.0, 1.0, 0.8 if with_it else 1.0)
-	_person(on, within, 0.8, 0.0 if with_it else 0.9)
+	person_in(on, within, 0.8, 0.0 if with_it else 0.9)
 	if not with_it:
 		for i in 3:
 			WfMachineLook.drop(on, _at(within, 0.72 + 0.08 * i, 0.26 + 0.05 * (i % 2)), 3.0)
@@ -91,7 +91,7 @@ static func leaf_bin(on: CanvasItem, within: Rect2, with_it: bool, now_s: float)
 		for i in 3:
 			WfFoodLook.mushroom(on, _at(within, 0.7 + 0.1 * i, 0.72), within.size.y * (0.28 + 0.06 * (i % 2)))
 	else:
-		_person(on, within, 0.8, 0.8)
+		person_in(on, within, 0.8, 0.8)
 
 static func steam(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
 	var bag := _part(within, 0.36, 0.18, 0.28, 0.68)
