@@ -35,7 +35,8 @@ func _run() -> void:
 	await _choose(helm, "MARS")
 	expect(not helm.voyage_helm.first.visible and helm.view.filming, "under way the button is gone and the camera follows the flight")
 	expect(voyage.phase == "TOW" and voyage.target == "MARS", "choosing Mars calls the tugs (%s)" % voyage.phase)
-	await _press(helm, "helm.outside")
+	await _press(helm, "helm.outside", false)
+	expect(not "helm.outside" in _offered(helm), "no button offers to go outside under tow")
 	expect(WfSession.perspective == "helm" and helm.message.contains("held"), "nobody goes outside under tow")
 	await _press(helm, "helm.throttle_up", false)
 	expect(voyage.phase == "TOW" and not voyage.thrusting(), "the main engine stays locked at the Yard")
@@ -48,9 +49,10 @@ func _run() -> void:
 	await _ticks(20)
 	expect(voyage.met == held_at, "pause stops the mission clock")
 	await _press(helm, "helm.pause")
-	await _press(helm, "helm.yaw_left")
+	await _press(helm, "helm.yaw_left", false)
 	await _press(helm, "helm.throttle_down")
 	expect(voyage.phase == "HAND" and voyage.warp() == 1.0, "steering gives the visitor the controls at normal time")
+	await _steer_with_the_thumb(helm)
 	await _press(helm, "helm.guide")
 	expect(voyage.phase in ["CLEAR", "TURN", "BURN"] and voyage.target == "MARS", "guidance takes over again (%s)" % voyage.phase)
 	var hash_store := voyage.save()
@@ -146,11 +148,34 @@ func _choose(helm, id: String) -> void:
 	await _ticks(3)
 	expect(voyage.target == id, "%s is the course (%s)" % [id, helm.message])
 
+func _steer_with_the_thumb(helm) -> void:
+	await _press(helm, "helm.guide")
+	(helm.touch_state()["local"]["helm.steer"] as Callable).call()
+	await _ticks(3)
+	var bow := _bow()
+	expect(voyage.phase == "HAND" and helm.touch_state()["move"] == "2d", "Steer puts the bow under the left thumb")
+	expect(not helm.touch_state()["actions"].any(func(entry): return entry[0].begins_with("helm.yaw")), "no buttons stand for what the thumb does")
+	WfInput.touch.stick = Vector2.RIGHT
+	await _ticks(120)
+	var to_the_right := bow.cross(_bow()).z < 0.0
+	var turned_deg := rad_to_deg(bow.angle_to(_bow()))
+	expect(turned_deg > 5.0 and to_the_right, "the stick to the right turns the bow to the right (%.1f degrees)" % turned_deg)
+	WfInput.touch.stick = Vector2.ZERO
+	await _ticks(180)
+	bow = _bow()
+	await _ticks(60)
+	expect(rad_to_deg(bow.angle_to(_bow())) < 0.05 and voyage.warp() == 1.0, "letting go holds the course at normal time")
+
+func _bow() -> Vector3:
+	return WfHelmCamera._vector(voyage.bow())
+
+func _offered(helm) -> Array:
+	var state: Dictionary = helm.touch_state()
+	return (state.get("actions", []) + state.get("utility", []) + state.get("menu", [])).map(func(entry): return entry[0])
+
 func _press(helm, id: String, must_have_button := true) -> void:
 	if must_have_button:
-		var state: Dictionary = helm.touch_state()
-		var offered: Array = (state.get("actions", []) + state.get("utility", []) + state.get("menu", [])).map(func(entry): return entry[0])
-		expect(id in offered, "a touch button offers %s (%s)" % [id, voyage.phase if voyage != null else ""])
+		expect(id in _offered(helm), "a touch button offers %s (%s)" % [id, voyage.phase if voyage != null else ""])
 	WfInput.trigger(id)
 	await _ticks(3)
 

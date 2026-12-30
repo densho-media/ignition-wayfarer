@@ -21,8 +21,9 @@ func top_speed_m_s(body: WfEvaBody) -> float:
 	var wanted := float(spec["top_speed_m_s" if body == ops.suit else "drone_top_speed_m_s"])
 	return minf(wanted, (body.dv_left() + body.linear_velocity.length()) * float(spec["top_speed_share_of_dv"]))
 
-## One step: `push` is the wished direction (world, length up to 1).
-func step(ctl: WfEvaControl, push: Vector3, r_in: Vector3) -> void:
+## One step: `push` is the wished direction (world, length up to 1). While the view turns the flight follows it gently: chasing every
+## direction the picture sweeps through would burn the tank.
+func step(ctl: WfEvaControl, push: Vector3, r_in: Vector3, view_turns := false) -> void:
 	var body := ctl.body
 	body.alloc.strength = float(spec["thruster_strength"]) if body == ops.suit else 1.0
 	if push != Vector3.ZERO or ctl.brake:
@@ -36,7 +37,10 @@ func step(ctl: WfEvaControl, push: Vector3, r_in: Vector3) -> void:
 	if body == ops.suit and push == Vector3.ZERO and r_in == Vector3.ZERO and comes_down():
 		wished = _landing_velocity(ctl)
 	var braking_from := maxf(body.linear_velocity.length(), top_speed_m_s(body))
-	ctl.step_velocity(wished, braking_from / float(spec["stop_s"]), float(spec["settle_s"]), r_in)
+	var accel_m_s2 := braking_from / float(spec["stop_s"])
+	if push != Vector3.ZERO and view_turns:
+		accel_m_s2 *= float(spec["thrust_share_while_turning"])
+	ctl.step_velocity(wished, accel_m_s2, float(spec["settle_s"]), r_in)
 
 # ---- near the ship ----------------------------------------------------------------------------------------------------------------------------
 
@@ -118,6 +122,9 @@ func comes_down() -> bool:
 	var boots: WfMagBoots = ops.suit.boots
 	if not on or ops.suit.held or boots == null or not boots.armed or boots.count() > 0:
 		return false
+	return over_the_walkway()
+
+func over_the_walkway() -> bool:
 	var plate := _plate()
 	return plate["on"] and plate["gap"] < float(spec["landing_from_m"])
 

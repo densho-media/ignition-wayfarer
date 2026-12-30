@@ -13,7 +13,8 @@ const TURN_DRIFT_M := 0.6
 const TRACK_TIME_S := 12.0
 const TRACK_SPEED_MAX_M_S := 0.1
 const TURN_RATE_RAD_S := 0.08
-const START_FACING_COS := 0.985
+const FACING_COS := 0.985
+const SPEED_WHILE_TURNING_M_S := 0.12
 const CORNER_GAS_FACTOR := 1.8
 const HATCH_SLOW_RADIUS_M := 12.0
 const ARRIVE_M := 0.5
@@ -52,8 +53,8 @@ var _costs := {}
 var _last_pos := Vector3.INF
 var _up := Vector3.UP
 var _replan_s := 0.0
-var _turning_to_start := false
-var _turn_begin_rad := 0.0
+var _setting_off := false
+var _stick_let_go_here := false
 var _fast_again_s := 0.0
 var _home_check_s := 0.0
 var _revisiting := false
@@ -161,6 +162,7 @@ func _refresh() -> void:
 		((root.get_child(0) as MeshInstance3D).material_override as StandardMaterial3D).albedo_color = c
 		var label := root.get_child(1) as Label3D
 		label.modulate = c
+		label.visible = not WfInput.compact()
 		label.text = ("%s · done" % cp["title"]) if is_done(cp) else str(cp["title"])
 		root.visible = touring and guide_on and viewing < 0 and (cp["kind"] != "home" or i == suggested)
 
@@ -282,7 +284,7 @@ func path_to(cp: Dictionary) -> Array:
 	while to_goal["next"].has(node):
 		node = to_goal["next"][node]
 		pts.append(_nodes[node])
-	return _pull_tight(pts)
+	return _leave_early(_pull_tight(pts))
 
 func _pull_tight(pts: Array) -> Array:
 	var out := [pts[0]]
@@ -294,6 +296,19 @@ func _pull_tight(pts: Array) -> Array:
 		out.append(pts[j])
 		i = j
 	return out
+
+const LEAVES_EARLY_AT := [0.15, 0.2, 0.3, 0.45, 0.65]
+
+## On the first way of the tour, turns off the first stretch as early as the next bend stands clear from it: the visitor sees where it goes.
+func _leave_early(pts: Array) -> Array:
+	if pts.size() < 3 or done_count() > 0:
+		return pts
+	for share in LEAVES_EARLY_AT:
+		var early: Vector3 = (pts[0] as Vector3).lerp(pts[1], share)
+		if _clear(early, pts[2], FLIGHT_SPHERE_M):
+			pts[1] = early
+			break
+	return pts
 
 func _plan() -> void:
 	way = path_to(checkpoints[suggested])
@@ -363,7 +378,7 @@ func _planned_speed(distance_to_leg: float) -> float:
 func toggle_travel() -> bool:
 	if travelling:
 		stop_travel()
-		host.say("Travel assist off: braking. You have the controls.")
+		host.say("Stopping. You have the controls.")
 		host.suit_ctl.hold_pos = not host.easy.flies(host.suit_ctl)
 		host.suit_ctl.hold_point = host.suit.global_position
 		return true
@@ -379,19 +394,16 @@ func toggle_travel() -> bool:
 	if cost()["kg"] > host.backpack.tank.usable():
 		host.say("Not enough nitrogen for this way at %.1f m/s: choose a slower speed (%s)." % [speed_m_s(), host.key("evaops.speed")], false)
 		return false
-	if host.suit.held:
-		host.cam_yaw = host.VIEW_BEHIND["yaw"]
-		host.cam_pitch = host.VIEW_BEHIND["pitch"]
+	host.view_is_chosen = false
 	host.let_go_for_flight()
 	viewing = -1
 	travelling = true
-	_turning_to_start = true
-	_turn_begin_rad = maxf(_off_course_rad(), acos(START_FACING_COS))
+	_setting_off = true
 	_fast_again_s = 0.0
 	_refresh()
 	host.suit_ctl.hold_pos = false
 	host.suit_ctl.mode = WfEvaControl.Mode.ASSIST
-	host.say("Flying to %s at up to %.1f m/s. Your %s take over at any time." % [checkpoints[suggested]["title"], speed_m_s(), WfInput.movers()])
+	host.say("Flying to %s. Your %s take over at any time." % [checkpoints[suggested]["title"], WfInput.movers()])
 	return true
 
 func stop_travel() -> void:
@@ -436,15 +448,19 @@ func release_time() -> void:
 func takes_stick(t_in: Vector3, r_in: Vector3) -> bool:
 	return maxf(t_in.length(), r_in.length()) > STICK_TAKES_OVER
 
-func turning() -> bool:
-	return travelling and _turning_to_start
+## The frame of the present stretch: ahead along it, up away from the ship.
+func course() -> Basis:
+	return _facing(((way[leg] as Vector3) - (way[leg - 1] as Vector3)).normalized())
 
-func turned_fraction() -> float:
-	return clampf(1.0 - _off_course_rad() / _turn_begin_rad, 0.0, 1.0)
-
-func _off_course_rad() -> float:
-	var along := ((way[leg] as Vector3) - (way[leg - 1] as Vector3)).normalized()
-	return host.suit.global_transform.basis.z.angle_to(along)
+## A stop's words leave when the visitor flies on by hand after having let the stick go there.
+func leave_the_stop(t_in: Vector3) -> void:
+	if viewing < 0 or complete():
+		_stick_let_go_here = false
+	elif t_in == Vector3.ZERO:
+		_stick_let_go_here = true
+	elif _stick_let_go_here and t_in.length() > STICK_TAKES_OVER:
+		viewing = -1
+		_refresh()
 
 func fly(dt: float) -> void:
 	var body: WfEvaBody = host.suit
@@ -467,13 +483,12 @@ func fly(dt: float) -> void:
 	var correction := (off_line / TRACK_TIME_S).limit_length(TRACK_SPEED_MAX_M_S)
 	var speed := _planned_speed(to_go) if to_go > 0.0 else -minf(TRACK_SPEED_MAX_M_S, -to_go / TRACK_TIME_S)
 	var facing := _facing(along)
-	if _turning_to_start:
-		_turning_to_start = body.global_transform.basis.z.dot(along) < START_FACING_COS
-		speed = 0.0
-		correction = Vector3.ZERO
+	_setting_off = _setting_off and body.global_transform.basis.z.dot(along) < FACING_COS
+	if _setting_off:
+		speed = minf(speed, SPEED_WHILE_TURNING_M_S)
 	body.cmd_f = ctl.velocity_force(along * speed + correction)
 	body.cmd_t = ctl.attitude_torque(facing, TURN_RATE_RAD_S)
-	pace(dt, body, _turning_to_start or remaining_m() > FAST_STOP_SHORT_M)
+	pace(dt, body, _setting_off or remaining_m() > FAST_STOP_SHORT_M)
 
 func _facing(forward: Vector3) -> Basis:
 	var out := Vector3(0, host.suit.global_position.y, host.suit.global_position.z)
@@ -550,12 +565,14 @@ func waypoint() -> Dictionary:
 	if WfAssignments.running("drone"):
 		return WfDroneRecovery.waypoint(host)
 	if not touring:
-		return WfInspection.waypoint(host) if WfInspection.active() else host.scenario.waypoint()
+		if WfInspection.active():
+			return WfInspection.waypoint(host)
+		return host.scenario.waypoint_of_the_drone() if host.active == "drone" and not host.scenario.running else host.scenario.waypoint()
 	if resting() or viewing >= 0 or way.size() < 2:
 		return {}
 	var c := cost()
 	return {"p": way[leg], "label": str(checkpoints[suggested]["title"]), "distance_m": remaining_m(),
-		"note": " · %s · %.2f kg" % [_minutes(c["s"]), c["kg"]]}
+		"note": "" if WfInput.compact() else " · %s · %.2f kg" % [_minutes(c["s"]), c["kg"]]}
 
 func waypoint_world(w: Dictionary) -> Vector3:
 	return w["p"]
@@ -573,11 +590,9 @@ func card() -> String:
 		return _stop_card()
 	if resting():
 		return summary()
-	if WfInput.compact():
-		return "%s%s" % [header(), " · turning toward it" if turning() else (" · time ×%d" % int(spec["fast_forward"])) if fast else ""]
 	var k = func(id): return host.key(id)
 	if travelling:
-		var doing := "Turning toward the next stop" if turning() else "Flying there at up to %.1f m/s" % speed_m_s()
+		var doing := "Flying there at up to %.1f m/s" % speed_m_s()
 		return "%s\n%s · time ×%d · %s stops · %s speed · %s %s" % [header(), doing, int(spec["fast_forward"]) if fast else 1, k.call("evaops.go"),
 			k.call("evaops.speed"), k.call("evaops.fast"), "normal time" if time_runs_fast else "fast time"]
 	return "%s\n%s fly there · %s another stop · %s map · or fly yourself with the %s" % [header(), k.call("evaops.go"),
@@ -588,6 +603,8 @@ func _stop_card() -> String:
 	var out := "%s\n%s" % [str(cp["title"]).to_upper(), cp["caption"]]
 	if complete():
 		return out + "\n" + summary()
+	if WfInput.compact():
+		return out
 	return out + "\nStop %d of %d · %s next stop: %s" % [viewing + 1, checkpoints.size(), host.key("evaops.next"), checkpoints[suggested]["title"]]
 
 func summary() -> String:
@@ -596,4 +613,4 @@ func summary() -> String:
 
 func record() -> Dictionary:
 	return {"touring": touring, "done": done_count(), "of": checkpoints.size(), "suggested": checkpoints[suggested]["id"], "travelling": travelling,
-		"turning": turning(), "viewing": checkpoints[viewing]["id"] if viewing >= 0 else "", "fast": fast, "left_m": snappedf(remaining_m(), 0.1), "flown_m": snappedf(flown_m, 0.1), "guide": guide_on, "complete": complete()}
+		"viewing": checkpoints[viewing]["id"] if viewing >= 0 else "", "fast": fast, "left_m": snappedf(remaining_m(), 0.1), "flown_m": snappedf(flown_m, 0.1), "guide": guide_on, "complete": complete()}

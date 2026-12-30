@@ -1,0 +1,263 @@
+class_name WfHelmThumbs
+extends RefCounted
+## The helm under two thumbs: the buttons that do something in this phase of the flight, the bow under the left thumb, two fingers for the
+## distance of the view, and the flight in a few words. Presentation and commands only; every command goes through the voyage as a key's does.
+
+const FULL_DEFLECTION := 0.6
+const PRECISE_WARP_I := 1
+const SWIFT_WARP_I := 2
+const BOW_STEP_DEG := 1.19               # just under two seconds of the ship's own turn rate, so its clock counts two
+const NEXT_STEP_BEFORE_THE_END_S := 1.0
+const DEAD_AHEAD_DEG := 3.0
+const BEHIND_THE_SHIP := Vector2(PI, 0.3)
+const BEHIND_THE_SHIP_UPRIGHT := Vector2(PI, 0.2)     # the bow mark stays below the words
+const NEAREST_VIEW_M := 300.0
+const FARTHEST_VIEW_M := 3200.0
+const ENGINE_STEP := 0.25
+const STATUS_WIDEST_SHARE := 0.42
+const STATUS_LEAST_PX := 44.0
+const CHEVRON_PX := 16.0
+const CHEVRON_ROOM_PX := 24.0
+
+var details := false
+var readings_button := Button.new()
+var _of: WfVoyageHelm
+var _helm: Node3D
+var _turning := false
+var _fingers_apart_px := 0.0
+
+func _init(voyage_helm: WfVoyageHelm, helm: Node3D) -> void:
+	_of = voyage_helm
+	_helm = helm
+	readings_button.focus_mode = Control.FOCUS_NONE
+	readings_button.accessibility_name = "All readings"
+	for look in ["normal", "hover", "pressed", "focus"]:
+		readings_button.add_theme_stylebox_override(look, StyleBoxEmpty.new())
+	readings_button.draw.connect(_draw_the_chevron)
+	readings_button.pressed.connect(show_details)
+	helm.texts.add_child(readings_button)
+
+func _voyage() -> WfVoyage:
+	return _of.voyage
+
+func _phase() -> String:
+	return _voyage().phase
+
+func _own_flight_shown() -> bool:
+	return _helm.practice == null and _of.preview == null and not _of.desk.visible
+
+func steering() -> bool:
+	return _phase() == "HAND" and _own_flight_shown() and not _helm.view_clear
+
+# ------------------------------------------------------------------------------------------------------------------------------ each frame
+
+func refresh() -> void:
+	_turn_the_bow()
+
+func take_the_controls() -> void:
+	var voyage := _voyage()
+	voyage.paused = false
+	voyage.command_helm("steer", Vector2.ZERO)
+	voyage.warp_i = 0
+	_of.watch_from_the_flight()
+	_helm.view.keep_with_visitor()
+	_helm.view.ease_by_hand()
+	var behind := BEHIND_THE_SHIP_UPRIGHT if _helm.held_upright() else BEHIND_THE_SHIP
+	_helm.yaw = behind.x
+	_helm.pitch = behind.y
+	_helm._stand(1 if _helm.held_upright() else 0)
+
+## The ship keeps its own slow turn rate; its clock runs faster while the thumb pushes, and at normal speed once it lets go.
+func _turn_the_bow() -> void:
+	var stick: Vector2 = WfInput.touch.stick if steering() else Vector2.ZERO
+	var voyage := _voyage()
+	if stick == Vector2.ZERO:
+		if _turning:
+			_turning = false
+			voyage.warp_i = 0
+		return
+	_turning = true
+	voyage.paused = false
+	voyage.warp_i = SWIFT_WARP_I if stick.length() > FULL_DEFLECTION else PRECISE_WARP_I
+	if voyage.turn_t1 - voyage.met < NEXT_STEP_BEFORE_THE_END_S:
+		voyage.command_helm("steer", -stick.normalized() * BOW_STEP_DEG)
+
+## True while two fingers lie on the view: they set its distance and do not turn it.
+func two_fingers_set_the_distance() -> bool:
+	var fingers: Array = WfInput.touch.claims.values().filter(func(claim): return claim["kind"] == "look")
+	if fingers.size() != 2 or _helm.watch.watching() or not _own_flight_shown():
+		_fingers_apart_px = 0.0
+		return false
+	var apart_px := maxf((fingers[0]["at"] as Vector2).distance_to(fingers[1]["at"]), 1.0)
+	if _fingers_apart_px > 0.0 and apart_px != _fingers_apart_px:
+		_helm.take_the_view()
+		_helm.stand_at(clampf(_helm.wanted_distance_m() * _fingers_apart_px / apart_px, NEAREST_VIEW_M, FARTHEST_VIEW_M))
+	_fingers_apart_px = apart_px
+	return true
+
+# --------------------------------------------------------------------------------------------------------------------------------- buttons
+
+func touch_state() -> Dictionary:
+	if _of.desk.visible:
+		return {"move": "", "look": false, "actions": [], "utility": [["helm.go", "Close"]], "panels": [_of.desk]}
+	var panels := [_helm.hud, _helm.map, _helm.note, _of.first, _of.practice, readings_button] + ([_of.shift_over] if _of.shift_over.visible else [])
+	var state := {"move": "", "look": true, "actions": [], "utility": [], "panels": panels, "local": {"helm.steer": take_the_controls, "helm.keep": _of.keep_the_voyage}}
+	if _of.preview != null:
+		state["actions"] = [["helm.preview", "Back to ship", "primary"], ["helm.go", "Go to", "nav"], ["helm.camera", "Distance", "game"]]
+		return state
+	if _of.asked_to_be_sure() != "":
+		state["actions"] = [[_of.asked_to_be_sure(), "Yes, do it", "primary"], ["helm.keep", "No, stay", "nav"]]
+		return state
+	state["actions"] = _actions()
+	state["utility"] = [["helm.view", "View"]] + ([["helm.outside", "Outside"]] if WfSession.eva_hold() == "" and not _turning else []) + [["helm.inside", "Inside"]]
+	state["menu"] = _menu()
+	if steering():
+		state.merge({"move": "2d", "stick_hint": "turn the bow", "help": ["Left thumb: turns the ship's bow. Let go and it holds its course."]}, true)
+	return state
+
+func _actions() -> Array:
+	var voyage := _voyage()
+	var slower := [["helm.warp_down", "Time −", "nav"]] if voyage.warp_i > 0 and not _turning else []
+	if voyage.phase == "LOST":
+		return [["helm.back", "Go back", "primary"]]
+	if voyage.waiting():
+		return [["helm.go", "Stop waiting", "primary"]]
+	if voyage.paused:
+		return [["helm.pause", "Run", "primary"]] + ([["helm.skip", "Skip", "nav"]] if voyage.phase in WfVoyage.LEAVING else [])
+	var zoom := [["helm.camera", _of.camera_button(), "nav"]] if _helm.watch.from_the_yard() else []
+	if voyage.phase in WfVoyage.STANDING:
+		return ([["helm.berth", "To berth", "nav"]] if voyage.phase == "PORT" and voyage.port == "LUNA_YARD" else []) + slower + zoom
+	if voyage.phase == "HAND":
+		return _actions_by_hand(slower) + zoom
+	var faster := [["helm.warp_up", "Time +", "nav" if voyage.phase in WfVoyage.LEAVING else "primary"]] if voyage.warp_i < voyage.warps().size() - 1 else []
+	if voyage.phase in WfVoyage.LEAVING:
+		return [["helm.skip", "Skip", "primary"]] + faster + slower + zoom
+	return faster + slower + [["helm.pause", "Pause", "nav"], ["helm.steer", "Steer", "nav"]] + zoom
+
+func _actions_by_hand(slower: Array) -> Array:
+	var voyage := _voyage()
+	var engine := []
+	if voyage.throttle < 1.0:
+		engine.append(["helm.throttle_up", "Engine +", "game"])
+	if voyage.throttle > 0.0:
+		engine.append(["helm.throttle_down", "Engine −", "game"])
+	var faster := [["helm.warp_up", "Time +", "nav"]] if voyage.warp_i < voyage.warps().size() - 1 or _turning else []
+	return ([["helm.guide", "Autopilot", "primary"]] if voyage.target != "" else [["helm.go", "Go to", "primary"]]) + engine + faster + slower
+
+func _menu() -> Array:
+	var voyage := _voyage()
+	var standing: bool = voyage.phase in WfVoyage.STANDING
+	var menu := [["helm.go", "Where to go" if standing else "New course"], ["helm.preview", "Look ahead"], ["helm.map", "Map and readings: %s" % ("on" if map_shown() else "off")],
+		["helm.camera", "Camera"], ["helm.clear", "Clear view"]]
+	if WfCoolingExercise.available():
+		menu.append(["helm.practice", _of.practice_words()])
+	if standing or voyage.phase in WfVoyage.LEAVING and not voyage.paused:
+		menu.append(["helm.pause", "Run" if voyage.paused else "Pause"])
+	if standing:
+		menu.append(["helm.warp_up", "Time +"])
+	if voyage.phase == "CLEAR":
+		menu.append(["helm.steer", "Steer"])
+	if voyage.phase != "LOST" and not voyage.last_port.is_empty() and not standing:
+		menu.append(["helm.back", "Back to last stop"])
+	if voyage.phase != "MOORED":
+		menu.append(["helm.reset", "New voyage"])
+	return menu
+
+func map_shown() -> bool:
+	return details if WfInput.compact() else _helm.map.visible
+
+func show_details() -> void:
+	details = not details
+	_helm.map.visible = details
+	_helm._layout()
+
+# ----------------------------------------------------------------------------------------------------------------------- the flight in few words
+
+func short() -> bool:
+	return WfInput.compact() and not details and _helm.practice == null
+
+func status() -> String:
+	if _of.preview != null:
+		return "Looking ahead to %s\n%s" % [_of.preview_name(), _of.preview_when()]
+	if _helm.watch.watching():
+		return "%s\n%s" % [_place_words(), _phase_words()]
+	return "\n".join([_phase_words(), _second_line()].filter(func(line): return line != ""))
+
+## What a command's answer says that the words at the top do not say already.
+func news_in(what: String, answer: String) -> String:
+	if what == "warp" and answer.begins_with("Time warp"):
+		return answer.substr(answer.find(". ") + 2) if ". " in answer else ""
+	if what in ["go", "guide"] and answer.begins_with("Course set"):
+		return answer.get_slice(". ", 0).trim_suffix(".") + "." if _phase() == "TOW" else ""
+	if ["You have the controls", "On to the next part", "Waiting "].any(func(start): return answer.begins_with(start)):
+		return ""
+	return answer
+
+func _place_words() -> String:
+	var name: String = WfDepartureWatch.NAMES[_helm.watch.place].to_lower().replace("luna yard", "Luna Yard")
+	return name.left(1).to_upper() + name.substr(1)
+
+func _phase_words() -> String:
+	var there := _voyage().target_name()
+	match _phase():
+		"MOORED": return "At the Luna Yard" if not _voyage().waiting() else "Waiting for the way to open"
+		"TOW": return "Tugs pull the ship out"
+		"CLEAR": return "Drifting clear of the Yard" if _voyage().last_port.get("texts", {}).get("phase", "") == "MOORED" else "Waiting for a clear course"
+		"TURN": return "Turning toward %s" % there
+		"BURN": return "Engine on, to %s" % there
+		"COAST": return "Coasting to %s" % there
+		"FLIP": return "Turning round to brake"
+		"BRAKE": return "Braking for %s" % there
+		"PORT": return "You are at %s" % there if not _voyage().waiting() else "Waiting for the way to open"
+		"HAND": return "You steer, engine %s" % ("%d %%" % roundi(_voyage().throttle * 100.0) if _voyage().throttle > 0.0 else "off")
+	return "The ship is lost"
+
+func _second_line() -> String:
+	var voyage := _voyage()
+	if voyage.paused:
+		return "Time stands still"
+	if voyage.waiting():
+		return "%s left" % WfVoyage.days_text((voyage.wait_until_t - voyage.met) / WfVoyage.DAY_S)
+	if voyage.phase == "HAND":
+		return _where_the_goal_is() if voyage.target != "" else ""
+	var days := voyage.days_left()
+	var parts := []
+	if days == days:
+		parts.append("%s to go" % WfVoyageHelm._time_left(days))
+	if voyage.warp() > 1.0:
+		parts.append("time %s×" % WfFlightModel._num(WfVoyage.one_digit(voyage.warp())))
+	return " · ".join(parts)
+
+func _where_the_goal_is() -> String:
+	return "%s: %s" % [_voyage().target_name(), beside_the_bow(_of.goal_direction())]
+
+## Scene axes: bow +X, dorsal +Y, so the right hand of somebody looking along the bow is +Z.
+static func beside_the_bow(toward: Vector3) -> String:
+	if rad_to_deg(toward.angle_to(Vector3.RIGHT)) < DEAD_AHEAD_DEG:
+		return "dead ahead"
+	var right_deg := rad_to_deg(atan2(toward.z, toward.x))
+	var up_deg := rad_to_deg(asin(clampf(toward.normalized().y, -1.0, 1.0)))
+	var parts := []
+	if absf(right_deg) >= 1.0:
+		parts.append("%d° %s" % [roundi(absf(right_deg)), "right" if right_deg > 0.0 else "left"])
+	if absf(up_deg) >= 1.0:
+		parts.append("%d° %s" % [roundi(absf(up_deg)), "up" if up_deg > 0.0 else "down"])
+	return ", ".join(parts)
+
+## The words take the room they need, and the whole field is the button that opens the readings and the map.
+func fit_the_status() -> void:
+	var hud: Label = _helm.hud
+	readings_button.visible = hud.visible and WfInput.compact() and _helm.practice == null and _of.preview == null
+	if short():
+		var style := hud.get_theme_stylebox("normal")
+		var most: float = _helm.status_width()
+		var words := hud.get_theme_font("font").get_multiline_string_size(hud.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hud.get_theme_font_size("font_size"))
+		hud.custom_minimum_size = Vector2(minf(ceilf(words.x) + style.get_minimum_size().x + CHEVRON_ROOM_PX, most), STATUS_LEAST_PX)
+		hud.size = hud.custom_minimum_size
+	else:
+		hud.custom_minimum_size.y = 0.0
+	readings_button.position = hud.position
+	readings_button.size = hud.size
+
+func _draw_the_chevron() -> void:
+	WfMenuIcons.put(readings_button, "close" if details else "readings", Vector2(readings_button.size.x - CHEVRON_ROOM_PX * 0.5 - 4.0, CHEVRON_ROOM_PX * 0.5 + 4.0), CHEVRON_PX, WfMenuLook.QUIET)

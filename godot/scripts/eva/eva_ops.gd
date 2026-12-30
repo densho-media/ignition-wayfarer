@@ -80,6 +80,9 @@ var airlock: WfAirlockPassage
 var arrival := WfViewCarry.new()
 var drone_station: WfDroneStation
 var easy: WfEasyFlight
+var stick_view: WfStickView
+var eye: WfEvaEye
+var coach := WfFlightCoach.new()
 var suit_solid: CollisionShape3D
 var feel: WfContactFeel
 var hand_reach: WfHandReach = null
@@ -122,6 +125,8 @@ func _ready() -> void:
 	airlock = WfAirlockPassage.new(self)
 	drone_station = WfDroneStation.new(self)
 	easy = WfEasyFlight.new(self)
+	stick_view = WfStickView.new(easy.spec)
+	eye = WfEvaEye.new(self)
 	feel = WfContactFeel.new(self)
 	cam = Camera3D.new()
 	cam.near = 0.05
@@ -929,16 +934,16 @@ func _physics_process(dt: float) -> void:
 	drone.alloc.strength = 1.0
 	if t_in != Vector3.ZERO or r_in != Vector3.ZERO or braking:
 		hud.begin()
-	if _view_swings_back(t_in, r_in):
-		t_in = Vector3.ZERO
-		r_in = Vector3.ZERO
 	airlock.step(dt)
 	drone_station.step(dt)
 	_let_go_to_fly(t_in, dt)
+	_look_around_from_a_hold(r_in, dt)
+	coach.watch(t_in, r_in, suit.linear_velocity.length(), active == "suit" and not suit.held and not tour.travelling, dt)
+	tour.leave_the_stop(t_in)
 	rail.step(t_in.z if active == "suit" else 0.0, dt)
 	if active == "drone" and not docked and dops.mode != WfDroneOps.Mode.MANUAL and tour.takes_stick(t_in, r_in):
 		dops.set_mode(WfDroneOps.Mode.MANUAL)
-		say("You have the drone's controls. %s stops it." % key("evaops.brake"))
+		say("You have the drone's controls.")
 	_tell_the_edge(dt)
 	# player stick to the active body; the other keeps its explicit control
 	var scripted_suit: bool = check != null and check.suit_goal != null
@@ -978,6 +983,8 @@ func _physics_process(dt: float) -> void:
 			dops.step(dt)
 		else:
 			_drone_auto(dt)
+	if not (_the_stick_can_lead_the_view() or _looks_around_from_a_hold()):
+		stick_view.leads = false
 	if drone_parked:
 		pass
 	elif not docked:
@@ -1026,12 +1033,31 @@ func _let_go_to_fly(t_in: Vector3, dt: float) -> void:
 		return
 	if tour.touring and backpack.worn:
 		let_go_for_flight()
-		say("You let go of the rail and fly. %s stops you, %s takes hold again near a rail." % [key("evaops.brake"), key("evaops.grab")])
 	elif absf(t_in.z) >= LET_GO_INPUT and (rail.on() or rail.take()):
 		return
 	elif rail_reminder_s <= 0.0:
 		rail_reminder_s = RAIL_REMINDER_EVERY_S
 		say("You are holding the rail: press %s to let go, or %s to push off." % [key("evaops.grab"), key("evaops.push")], false)
+
+const LOOKS_AROUND_RAD_S := 1.5
+
+## With both hands on a hold, or both boots on the hull, the turn stick moves the head.
+func _looks_around_from_a_hold() -> bool:
+	return active == "suit" and suit.held and cam_mode["suit"] == 0 and not rail.on() and not tour.travelling
+
+func _look_around_from_a_hold(r_in: Vector3, dt: float) -> void:
+	if active != "suit" or r_in == Vector3.ZERO or _check_moves_the_body_itself():
+		return
+	if _looks_around_from_a_hold():
+		if not stick_view.leads:
+			_hand_the_view_to_the_stick()
+		stick_view.turn(r_in, dt, _picture_width_rad())
+		return
+	if suit.held:
+		view_is_chosen = true
+		cam_yaw += r_in.y * LOOKS_AROUND_RAD_S * dt
+	if suit.held or suit.standing:
+		cam_pitch = clampf(cam_pitch - r_in.x * LOOKS_AROUND_RAD_S * dt, -1.4, 1.4)
 
 const EDGE_REMINDER_EVERY_S := 8.0
 var edge_reminder_s := 0.0
@@ -1075,9 +1101,56 @@ func _fly(ctl: WfEvaControl, t_in: Vector3, r_in: Vector3) -> void:
 	var view := cam.global_transform.basis.orthonormalized()
 	var push := (view.y * t_in.y - view.x * t_in.x - view.z * t_in.z).limit_length(1.0)
 	if easy.flies(ctl):
-		easy.step(ctl, push, r_in)
+		easy.step(ctl, push, _turn_by_the_view(ctl, push, r_in) if ctl == (suit_ctl if active == "suit" else drone_ctl) else r_in, r_in != Vector3.ZERO)
 	else:
+		if ctl == (suit_ctl if active == "suit" else drone_ctl):
+			stick_view.leads = false
 		ctl.step_player(ctl.stick_along(push), r_in)
+
+## The picture turns with the thumb and the body follows it. Through the helmet or the drone's camera the body itself turns.
+func _turn_by_the_view(ctl: WfEvaControl, push: Vector3, r_in: Vector3) -> Vector3:
+	if cam_mode[active] != 0:
+		stick_view.leads = false
+		return (r_in * stick_view.body_turn_rad_s() / ctl.rate_max).limit_length(MOST_TURN_STICK)
+	if not _the_stick_can_lead_the_view():
+		return r_in
+	if not stick_view.leads:
+		if push == Vector3.ZERO and r_in == Vector3.ZERO:
+			return Vector3.ZERO
+		_hand_the_view_to_the_stick()
+	stick_view.turn(r_in, get_physics_process_delta_time(), _picture_width_rad())
+	var leans_on_the_ship := ctl.body.contacts > 0
+	ctl.face(ctl.body.global_transform.basis if leans_on_the_ship else _nose_along(stick_view.facing()), stick_view.body_turn_rad_s())
+	return Vector3.ZERO
+
+const MOST_TURN_STICK := 4.0
+
+func _picture_width_rad() -> float:
+	var size := get_viewport().get_visible_rect().size
+	return 2.0 * atan(tan(deg_to_rad(cam.fov) * 0.5) * size.x / maxf(size.y, 1.0))
+
+const STEEP_VIEW_SIN := 0.7           # from here on left and right are the picture's own, or the stick would only roll it
+
+func _hand_the_view_to_the_stick() -> void:
+	var picture := cam.global_transform.basis.orthonormalized()
+	var is_steep := absf(picture.z.dot(eye.axes.y)) > STEEP_VIEW_SIN
+	stick_view.take_over(-picture.z, picture.y if is_steep else eye.axes.y, WfEvaEye.BEHIND_PITCH_RAD)
+	cam_yaw = 0.0
+	cam_pitch = WfEvaEye.BEHIND_PITCH_RAD
+	camera_turn = Vector2.ZERO
+	camera_turn_wanted = Vector2.ZERO
+	view_is_chosen = true
+	framing = false
+	framed = 0.0
+
+func _the_stick_can_lead_the_view() -> bool:
+	if active == "suit":
+		return not (suit.held or suit.standing or tour.travelling)
+	return not docked and dops.mode == WfDroneOps.Mode.MANUAL
+
+## The suit looks along its +Z, the drone along its -Z.
+func _nose_along(frame: Basis) -> Basis:
+	return frame if active == "suit" else frame.rotated(frame.y, PI)
 
 ## The astronaut while the player flies the drone: assisted holds continue (they fire thrusters), manual means nothing fires.
 func _suit_auto_only() -> void:
@@ -1136,32 +1209,42 @@ func _place_the_camera() -> void:
 	var lk := WfInput.take_look()
 	if lk != Vector2.ZERO:
 		framing = false
+		view_is_chosen = true
 		hud.begin()
-	_swing_the_view_back()
 	cam_yaw -= lk.x
 	cam_pitch = clampf(cam_pitch - lk.y, -1.4, 1.4)
 	cam.fov = ASTRONAUT_FOV_DEG
+	var dt := get_process_delta_time() / maxf(Engine.time_scale, 1.0)
 	var mode: String = CAMS[active][cam_mode[active]]
 	if active == "suit":
 		var f := suit_frame()
 		var b := rail.basis() if rail.on() else f.basis.orthonormalized()
 		if mode == "HELMET":
+			eye.start_afresh()
+			_show_the_figure(true)
 			cam.global_transform = Transform3D(b.rotated(b.y, PI) * Basis(Vector3.UP, cam_yaw * 0.5) * Basis(Vector3.RIGHT, cam_pitch * 0.5), rail.eye_point(f * EYE_IN_THE_SUIT))
 		elif airlock.inside():
+			eye.start_afresh()
+			_show_the_figure(true)
 			airlock.look(cam, f * Vector3(0, 1.1, 0), b, cam_yaw, cam_pitch, cam_dist)
 		else:
-			_orbit(f * Vector3(0, 1.1, 0), _view_axes(b), cam_dist, OVER_THE_SHOULDER)
+			var what := "stick" if stick_view.leads else "way" if tour.travelling else "rail" if rail.on() else "body"
+			var frame := stick_view.facing() if what == "stick" else tour.course() if what == "way" else b
+			_orbit(f * Vector3(0, 1.1, 0), _view_axes(eye.follow(what, frame, dt), dt), cam_dist, OVER_THE_SHOULDER)
 	else:
 		var f := drone_frame() if not docked else dock_world()
 		var b := f.basis.orthonormalized()
+		_show_the_figure(true)
 		match mode:
 			"SENSOR":
+				eye.start_afresh()
 				_through_the_drone(b, f * Vector3(0, 0.06, -0.3))
 			"STABILIZED INSPECTION":
+				eye.start_afresh()
 				var p := f.origin
 				cam.global_transform = Transform3D(Basis.IDENTITY, p + Vector3(-1.2, 0.8, 1.6)).looking_at(p, Vector3.UP)
 			_:
-				_orbit(f.origin, b, 2.0)
+				_orbit(f.origin, eye.follow("stick" if stick_view.leads else "drone", stick_view.facing() if stick_view.leads else _nose_along(b), dt), 2.0)
 
 func look_through_the_drone() -> void:
 	cam_mode["drone"] = CAMS["drone"].find("SENSOR")
@@ -1176,31 +1259,40 @@ func _through_the_drone(b: Basis, nose: Vector3) -> void:
 ## Third person: an orbit about the body in its own frame (horizon independent: up is the body's up).
 ## `beside` moves the camera right and up by that share of the distance, so the body stands lower left and the view past it is free.
 func _orbit(body: Vector3, b: Basis, dist: float, beside := Vector2.ZERO) -> void:
-	var d := dist
+	var d := eye.stand_off(dist, get_process_delta_time())
 	if WfInput.compact() and WfInput.touch.narrow():
 		d *= UPRIGHT_CAMERA_PULL_BACK
 		beside.x *= UPRIGHT_SHOULDER
-	var turn := _turn_past_obstacles(body, b, d)
+	var turn := Vector2.ZERO if view_is_chosen else _turn_past_obstacles(body, b, d)
 	var back := _camera_offset(b, turn, d)
 	var right := (-back).cross(b.y).normalized()
 	var target := body + (right * beside.x + b.y * beside.y) * d
 	if not ray(body, target).is_empty():
 		target = body
-	var p := _in_front_of_obstacles(target, target + back)
+	var free_m := target.distance_to(_in_front_of_obstacles(target, target + back))
+	var p := target + back.normalized() * eye.reach(free_m, get_process_delta_time())
 	p += feel.camera_push()
 	cam.global_transform = Transform3D(Basis.IDENTITY, p).looking_at(p - back, b.y)
+	if active == "suit":
+		_show_the_figure(p.distance_to(body) > (FIGURE_SHOWN_FROM_M if suit_vis.visible else FIGURE_BACK_FROM_M))
+
+const FIGURE_SHOWN_FROM_M := 2.5
+const FIGURE_BACK_FROM_M := 3.0
+
+## With the hull close behind, the astronaut would fill the picture: the visitor then sees past them until the camera has room.
+func _show_the_figure(shown: bool) -> void:
+	suit_vis.visible = shown
 
 ## At a stop the view settles on the part the stop shows, seen past the astronaut, until the visitor looks around or flies on.
 func frame_view() -> void:
 	framing = true
 	cam_yaw = wrapf(cam_yaw, -PI, PI)
 
-func _view_axes(b: Basis) -> Basis:
-	var dt := get_process_delta_time() / maxf(Engine.time_scale, 1.0)
+func _view_axes(b: Basis, dt: float) -> Basis:
+	if stick_view.leads:
+		return b
 	if tour.viewing < 0:
 		framing = false
-	if not view_leaves.is_empty():
-		return b.slerp(tour.view_facing, framed)
 	framed = move_toward(framed, 1.0 if tour.viewing >= 0 and (framing or framed > 0.0) else 0.0, dt / FRAMING_S)
 	if framing:
 		var k := minf(1.0, dt * 2.5)
@@ -1210,39 +1302,15 @@ func _view_axes(b: Basis) -> Basis:
 	return b.slerp(tour.view_facing, smoothstep(0.0, 1.0, framed)) if framed > 0.0 else b
 
 const OVER_THE_SHOULDER := Vector2(0.5, 0.2)
-const UPRIGHT_SHOULDER := 0.4
+const UPRIGHT_SHOULDER := 0.0
+const FLYING_VIEW_M := 5.5
 const FRAMING_S := 2.0
 const FRAMING_DISTANCE_M := 5.0
 
 var framing := false
 var framed := 0.0
 
-const VIEW_BEHIND := {"yaw": 0.0, "pitch": -0.2}
-const VIEW_SWINGS_BACK_S := 0.7
-var view_leaves := {}                # the view at a stop as the visitor left it, while it swings back behind the astronaut
-var view_left_s := 0.0
-
-## At a stop the view stands beside the astronaut: the first move swings it back behind them, and only then the stick flies.
-func _view_swings_back(t_in: Vector3, r_in: Vector3) -> bool:
-	if _check_moves_the_body_itself():
-		return false
-	if view_leaves.is_empty() and active == "suit" and framed > 0.0 and tour.takes_stick(t_in, r_in):
-		framing = false
-		suit_ctl.hold_pos = false
-		view_left_s = 0.0
-		view_leaves = {"yaw": wrapf(cam_yaw, -PI, PI), "pitch": cam_pitch, "framed": smoothstep(0.0, 1.0, framed)}
-	return not view_leaves.is_empty()
-
-func _swing_the_view_back() -> void:
-	if view_leaves.is_empty():
-		return
-	view_left_s += get_process_delta_time() / maxf(Engine.time_scale, 1.0)
-	var k := smoothstep(0.0, 1.0, view_left_s / VIEW_SWINGS_BACK_S)
-	cam_yaw = lerpf(view_leaves["yaw"], VIEW_BEHIND["yaw"], k)
-	cam_pitch = lerpf(view_leaves["pitch"], VIEW_BEHIND["pitch"], k)
-	framed = lerpf(view_leaves["framed"], 0.0, k)
-	if view_left_s >= VIEW_SWINGS_BACK_S:
-		view_leaves = {}
+var view_is_chosen := false           # by a thumb or for the first waypoint: then nothing but the visitor turns it
 
 const UPRIGHT_CAMERA_PULL_BACK := 1.6
 const CAMERA_CLEARANCE_M := 0.3
@@ -1286,6 +1354,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		framing = false
+		view_is_chosen = true
 		cam_yaw -= e.relative.x * 0.005
 		cam_pitch = clampf(cam_pitch - e.relative.y * 0.005, -1.4, 1.4)
 	if e is InputEventMouseButton and e.pressed:
@@ -1343,13 +1412,11 @@ func do_action(id: String) -> void:
 		"evaops.details":
 			hud.shows_details = not hud.shows_details
 		"evaops.astronaut":
-			active = "suit"
-			say("Control: astronaut. The drone keeps its mode (%s)." % dops.name().to_lower())
+			_steer_the("suit")
+			say("You steer the astronaut.")
 		"evaops.drone":
-			active = "drone"
-			var astronaut := "keeps hold of the rail" if suit.held else "keeps drifting under physics" \
-				+ (" with assisted holds" if suit_ctl.mode == WfEvaControl.Mode.ASSIST else ", nothing firing")
-			say("Control: drone%s. The astronaut %s." % [" (docked: flies the pair)" if docked else "", astronaut])
+			_steer_the("drone")
+			say("You steer the drone. The astronaut %s." % ("holds the rail" if suit.held else "floats"))
 			if not docked and dops.flies_by_itself():
 				say("Drone: %s. Your stick takes over." % dops.name().to_lower())
 		"evaops.camera":
@@ -1378,12 +1445,12 @@ func do_action(id: String) -> void:
 		"evaops.dock":
 			if docked:
 				undock()
-				say("Drone released: it backed off the channel at %.2f m/s. Suit reserve armed." % float(pkg["drone"]["near_suit"]["retreat_speed_m_s"]))
+				say("Drone released. You fly on the suit's own small reserve now.")
 			elif frame_mode != "DRIFT":
 				say("No docking approach under thrust: the drone cannot hold position against the ship's acceleration.", false)
 			else:
 				dops.set_mode(WfDroneOps.Mode.RETURN_ASTRONAUT)
-				say("Drone: docking approach to the gate %.2f m behind the suit, then straight in." % float(pkg["assist"]["approach_gate_m"]))
+				say("The drone comes back and docks by itself.")
 		"evaops.autopilot":
 			if docked:
 				say("The drone is docked.", false)
@@ -1450,60 +1517,122 @@ func touch_state() -> Dictionary:
 		return {"move": "", "look": false, "actions": [], "utility": [["evaops.map", "Close map"]], "probe": touch_probe}
 	if airlock.inside():
 		return airlock.touch_state()
-	var acts := []
-	var menu := []
 	var c := _ctl()
-	var assisted := c.mode == WfEvaControl.Mode.ASSIST
-	var reach := float(pkg["rules"]["reach_m"])
-	var surface := suit.standing and not suit.held
-	var flying_the_tour := tour.touring and backpack.worn
-	var occasional := menu if flying_the_tour else acts
-	if active == "suit":
-		if flying_the_tour:
-			if tour.viewing >= 0 and not tour.complete():
-				acts.append(["evaops.next", "Next", "primary_game"])
-			else:
-				acts.append(["evaops.go", _go_label(), "primary_game"])
-				acts.append(["evaops.fast", "Normal time" if tour.time_runs_fast else "Fast time", "game"] if tour.travelling
-					else ["evaops.next", "Other stop", "game"])
-		var h := world.hold_near(suit.global_position, reach + 0.6)
-		if not flying_the_tour and suit.held and not _rail_goal().is_empty():
-			acts.append(["evaops.go", _go_label(), "primary_game"])
-		if suit.held or not h.is_empty():
-			acts.append(["evaops.grab", "Release" if suit.held else "Grab", "game" if flying_the_tour else "primary_game"])
-		if suit.held or (suit.boots != null and suit.boots.count() > 0):
-			occasional.append(["evaops.push", "Push off", "game"])
-		if suit.boots != null and (suit.boots.armed or not backpack.worn):
-			occasional.append(["evaops.boots", "Boots off" if suit.boots.armed else "Boots on", "game"])
-		var a := world.hold_by_id(hold_id) if suit.held else world.hold_near(suit.global_position, reach)
-		if suit.tether_on or (not a.is_empty() and a["kind"] != "station"):
-			occasional.append(["evaops.tether", "Unclip" if suit.tether_on else "Tether", "game"])
-		if scenario.running or cartridge_seated != null or (suit.held and _holds_fixture()):
-			acts.append(["evaops.interact", "Use", "game"])
-	else:
-		if not docked:
-			acts.append(["evaops.interact", "Use", "primary_game"])
-			acts.append(["evaops.go", _go_label(), "game"])
-			if dops.way.flying():
-				acts.append(["evaops.fast", "Normal time" if tour.time_runs_fast else "Fast time", "game"])
-			acts.append(["evaops.arms", "Arms", "game"])
-			acts.append(["evaops.gripper", "Gripper", "game"])
-			acts.append(["evaops.autopilot", "Drone mode", "game"])
+	var acts := _buttons_now()
+	var util := _switches_now()
+	var shown := (acts + util).map(func(b): return b[0])
+	var menu := _more_buttons(c).filter(func(b): return b[0] not in shown)
+	var help := [
+		"Left thumb: fly forward, back and sideways; on magnetic boots it walks.",
+		"Right thumb: turn; on the boots it turns your feet. More switches it to looking around.",
+		"Lift your thumb and you stop by yourself. Real flight, without that help, is under More.",
+		"Buttons appear only when they can act: Grab near a hold, Release while holding on."]
+	return {"move": "2d", "look": true, "turn": ["evaops.yaw_left", "evaops.yaw_right", "evaops.pitch_up", "evaops.pitch_down"],
+		"actions": acts, "utility": util, "menu": menu, "help": help, "help_in_more": true, "waits_for_the_first_move": not hud.begun, "probe": touch_probe, "panels": hud.panels(),
+		"local": {"evaops.vertical": func(): shows_vertical_buttons = not shows_vertical_buttons}}
+
+func _buttons_now() -> Array:
+	var c := _ctl()
+	var acts := _astronaut_buttons() if active == "suit" else _drone_buttons()
 	if drone_station.use_label() != "" and drone_station.in_reach():
 		acts.append(["evaops.dock", drone_station.use_label(), "game"])
-	elif not drone_parked and (active == "drone" or scenario.running or not docked or WfInspection.drone_was_put_back(self)):
+	elif not drone_parked and (active == "drone" or _wants_the_dock_button()):
 		acts.append(["evaops.dock", _dock_label(), "game"])
-	var free_to_thrust := not (active == "suit" and (surface or suit.held))
-	if free_to_thrust and assisted:
+	var free_to_thrust := not (active == "suit" and (suit.held or suit.standing))
+	if free_to_thrust and c.mode == WfEvaControl.Mode.ASSIST and not _stops_by_itself(c):
 		acts.append(["evaops.brake", "Brake", "hold"])
 	if free_to_thrust and shows_vertical_buttons:
 		acts.append(["evaops.down", "Down", "hold"])          # the columns fill bottom up: Up stands above Down
 		acts.append(["evaops.up", "Up", "hold"])
-	var util := [["evaops.map", "Map"]]
+	return acts
+
+func _switches_now() -> Array:
+	var util := []
 	if not drone_parked:
 		util.append(["evaops.astronaut", "Astronaut"] if active == "drone" else ["evaops.drone", "Drone"])
-	util.append(["evaops.exit", "Inside"])   # WF-5: back to the walk in the same session, one tap
-	menu.append_array([
+	if _is_at_the_hatch():
+		util.append(["evaops.exit", "Inside"])   # WF-5: back to the walk in the same session, one tap
+	return util
+
+const SEES_THE_RACK_WITHIN_M := 5.0
+
+## What the astronaut can do at this place now, the next thing first. Everything else stands under More.
+func _astronaut_buttons() -> Array:
+	var acts := []
+	var flying_the_tour := tour.touring and backpack.worn
+	var hold := world.hold_near(suit.global_position, float(pkg["rules"]["reach_m"]) + (0.0 if suit.held else 0.6))
+	if flying_the_tour:
+		if tour.viewing >= 0 and not tour.complete():
+			acts.append(["evaops.next", "Next stop", "primary_game"])
+		elif not tour.resting():
+			acts.append(["evaops.go", _go_label(), "primary_game"])
+		if not suit.held and not hold.is_empty() and not tour.travelling and suit.linear_velocity.length() < SLOW_ENOUGH_TO_GRAB_M_S:
+			acts.append(["evaops.grab", "Grab", "game"])
+		return acts
+	if suit.held and not _rail_goal().is_empty():
+		acts.append(["evaops.go", _go_label(), "primary_game"])
+	if suit.held and not scenario.stays_on_the_rail() or not suit.held and not hold.is_empty():
+		acts.append(["evaops.grab", "Release" if suit.held else "Grab", "primary_game"])
+	if suit.boots != null and suit.boots.count() > 0 or scenario.asks_for("evaops.push") and suit.held:
+		acts.append(["evaops.push", "Push off", "game"])
+	if suit.boots != null and (suit.boots.armed or not suit.held and easy.over_the_walkway()):
+		acts.append(["evaops.boots", "Boots off" if suit.boots.armed else "Boots on", "game"])
+	if scenario.asks_for("evaops.tether") and not suit.tether_on:
+		acts.append(["evaops.tether", "Tether", "primary_game"])
+	if _use_label() != "":
+		acts.append(["evaops.interact", _use_label(), "primary_game" if acts.is_empty() else "game"])
+	if scenario.asks_for("evaops.help") and not docked and not dops.flies_by_itself():
+		acts.append(["evaops.help", "Call drone", "primary_game"])
+	return acts
+
+const SLOW_ENOUGH_TO_GRAB_M_S := 1.0
+
+func _drone_buttons() -> Array:
+	if docked:
+		return []
+	var acts := []
+	if _use_label() != "":
+		acts.append(["evaops.interact", _use_label(), "primary_game"])
+	if dops.mode == WfDroneOps.Mode.TO_SITE or WfInspection.sends_the_drone(self):
+		acts.append(["evaops.go", _go_label(), "primary_game" if acts.is_empty() else "game"])
+	if dops.arms_deployed or scenario.asks_for("evaops.arms") or drone.global_position.distance_to(world.station["rack"]) < SEES_THE_RACK_WITHIN_M:
+		acts.append(["evaops.arms", "Arms in" if dops.arms_deployed else "Arms out", "game"])
+	if dops.arms_ready():
+		acts.append(["evaops.gripper", "Let go" if dops.holding != null else "Grip", "game"])
+	return acts
+
+func _wants_the_dock_button() -> bool:
+	return not docked or scenario.asks_for("evaops.dock") or WfInspection.active() or WfInspection.drone_was_put_back(self)
+
+func _stops_by_itself(c: WfEvaControl) -> bool:
+	return easy.flies(c) and not easy.coasting[c.body.kind]
+
+func _is_at_the_hatch() -> bool:
+	return active == "suit" and suit.held and suit.global_position.distance_to(world.exit_hold["p"]) < WfEvaBackpack.STATION_REACH_M
+
+func _use_label() -> String:
+	if active == "drone" and not docked:
+		if dops.holding != null:
+			return "Seat it"
+		return "" if _inspect_target().is_empty() else "Inspect"
+	if scenario.asks_for("evaops.interact"):
+		return "Go on"
+	if cartridge_seated != null and suit.global_position.distance_to(world.station["rack"]) < WfEvaBackpack.STATION_REACH_M:
+		return "Stow"
+	return "Check" if suit.held and _holds_fixture() else ""
+
+func _more_buttons(c: WfEvaControl) -> Array:
+	var menu := [["evaops.map", "Map"], ["evaops.exit", "Go inside"]]
+	if tour.touring and backpack.worn:
+		menu.append_array([["evaops.go", "Fly there"], ["evaops.next", "Another stop"],
+			["evaops.fast", "Long stretches: %s" % ("fast" if tour.time_runs_fast else "normal time")]])
+	elif active == "drone" and pkg.has("brow_inspection"):
+		menu.append(["evaops.go", "Fly the drone to the shield fixture"])
+	if suit.held:
+		menu.append_array([["evaops.grab", "Let go of the rail"], ["evaops.push", "Push off"]])
+	if suit.boots != null and not backpack.worn:
+		menu.append(["evaops.boots", "Boots: %s" % ("on" if suit.boots.armed else "off")])
+	menu.append_array([["evaops.tether", "Tether: %s" % ("on" if suit.tether_on else "off")],
 		["evaops.details", "All readings: %s" % ("on" if hud.shows_details else "off")],
 		["evaops.camera", "Camera: next view"],
 		["evaops.vertical", "Up and Down buttons: %s" % ("on" if shows_vertical_buttons else "off")],
@@ -1516,20 +1645,16 @@ func touch_state() -> Dictionary:
 		["evaops.att_hold", "Attitude hold: %s" % ("on" if c.attitude_hold else "off")],
 		["evaops.pos_hold", "Position hold: %s" % ("on" if c.hold_pos else "off")]])
 	if not drone_parked:
+		menu.append(["evaops.dock", "Drone: undock" if docked else "Drone: dock by itself"])
+		if not docked:
+			menu.append_array([["evaops.autopilot", "Drone mode: %s" % dops.name().to_lower()], ["evaops.arms", "Drone arms"], ["evaops.gripper", "Drone gripper"]])
 		menu.append_array([["evaops.help", "Call drone (nitrogen resupply)"], ["evaops.fault", "Inject valve fault"]])
 	menu.append_array([
 		["evaops.frame", "Ship: next drift / burn preset"],
 		["evaops.training", "Strict rules" if training else "Training rules"],
 		["evaops.reset", "Restart this step" if scenario.running else "Refill and start again"],
 		["evaops.checkpoint", "Back to checkpoint"]])
-	var help := [
-		"Left thumb: fly forward, back and sideways; on magnetic boots it walks.",
-		"Right thumb: turn; on the boots it turns your feet. More switches it to looking around.",
-		"Lift your thumb and you brake by yourself. Real flight, without that help, is under More.",
-		"Buttons appear only when they can act: Grab near a hold, Release while holding on."]
-	return {"move": "2d", "look": true, "turn": ["evaops.yaw_left", "evaops.yaw_right", "evaops.pitch_up", "evaops.pitch_down"],
-		"actions": acts, "utility": util, "menu": menu, "help": help, "probe": touch_probe, "panels": hud.panels(),
-		"local": {"evaops.vertical": func(): shows_vertical_buttons = not shows_vertical_buttons}}
+	return menu
 
 ## The EVA state a browser check reads (-- --touch-probe).
 func touch_probe() -> Dictionary:
@@ -1557,14 +1682,32 @@ func _next_way_to_fly() -> void:
 			drone_ctl.mode = WfEvaControl.Mode.ASSIST
 			say("Easy flight: you fly where you look and brake by yourself when you let go of the stick.")
 
+func _steer_the(body: String) -> void:
+	active = body
+	stick_view.leads = false
+	eye.start_afresh()
+	cam_yaw = 0.0
+	cam_pitch = WfEvaEye.BEHIND_PITCH_RAD
+
 func _ctl() -> WfEvaControl:
 	return suit_ctl if active == "suit" or docked or drone_parked else drone_ctl
 
+## The words a touch screen shows for an action at this moment: its button, or its line under More.
+func _name_on_the_screen(id: String) -> String:
+	if id == "evaops.interact" and airlock.use_label() != "":
+		return airlock.use_label()
+	for button in _buttons_now() + _switches_now():
+		if button[0] == id:
+			return button[1]
+	for line in _more_buttons(_ctl()):
+		if line[0] == id:
+			return "More > " + str(line[1]).get_slice(":", 0)
+	return ""
+
 func key(id: String) -> String:
-	var on_screen := {"evaops.go": _go_label(), "evaops.dock": _dock_label()}
-	if airlock.use_label() != "":
-		on_screen["evaops.interact"] = airlock.use_label()
-	var name: String = on_screen[id] if WfInput.uses_touch_labels() and on_screen.has(id) else WfInput.label(id)
+	var name := _name_on_the_screen(id) if WfInput.uses_touch_labels() else ""
+	if name == "":
+		name = WfInput.label(id)
 	return "[" + name.replace(" ", NO_BREAK_SPACE) + "]"
 
 const NO_BREAK_SPACE := "\u00a0"
@@ -1615,7 +1758,7 @@ func let_go_for_flight() -> void:
 	if suit.boots != null and suit.boots.armed:
 		suit.boots.arm(false)
 	if suit.held:
-		cam_dist = 5.5
+		cam_dist = FLYING_VIEW_M
 	suit.held = false
 	hold_id = ""
 	rail.drop()
@@ -1624,8 +1767,8 @@ func let_go_for_flight() -> void:
 func greet() -> void:
 	for m in messages:
 		m["at"] = t_sim
-	if active == "suit" and easy.flies(suit_ctl) and not scenario.running and not airlock.inside():
-		say("Easy flight: you brake by yourself when you let go of the keys. %s changes to real flight." % key("evaops.assist"))
+	if active == "suit" and easy.flies(suit_ctl) and not scenario.running and not airlock.inside() and not WfInput.compact():
+		say("Easy flight: you brake by yourself when you let go of the %s. %s changes to real flight." % [WfInput.movers(), key("evaops.assist")])
 
 func map_is_open() -> bool:
 	return ship_map != null and ship_map.visible
@@ -1973,7 +2116,9 @@ func start_free(announce: bool) -> void:
 	suit_ctl.hold_pos = false
 	suit_ctl.mode = WfEvaControl.Mode.ASSIST
 	easy.coasting = {"suit": false, "drone": false}
-	view_leaves = {}
+	stick_view.leads = false
+	eye.start_afresh()
+	view_is_chosen = false
 	active = "suit"
 	_checkpoint()
 	if scenario != null:
@@ -2000,11 +2145,17 @@ func start_tour() -> void:
 	tour.start()
 	tour.take_up(WfSession.spacewalk)
 	_view_from_outside_the_hatch()
+	_look_toward_the_first_waypoint()
 	_checkpoint()
 
+func _look_toward_the_first_waypoint() -> void:
+	cam_dist = FLYING_VIEW_M
+	eye.look_toward((tour.way[tour.leg] as Vector3) - suit.global_position, suit_frame().basis)
+	view_is_chosen = true
+
 func _view_from_outside_the_hatch() -> void:
-	cam_yaw = VIEW_BEHIND["yaw"]
-	cam_pitch = VIEW_BEHIND["pitch"]
+	cam_yaw = 0.0
+	cam_pitch = WfEvaEye.BEHIND_PITCH_RAD
 	cam_dist = 3.0
 
 ## The walkway start (LOCO-002): Wayfarer in DRIFT (no field at all), the astronaut standing on the magnetic walkway beside the rail with

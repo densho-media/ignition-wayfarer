@@ -111,7 +111,7 @@ func attitude_torque(target: Basis, turn_rate := INF) -> Vector3:
 	var ang := 2.0 * atan2(s, q.w)
 	var w_des := Vector3.ZERO
 	if s > 1e-9 and ang > 0.004:
-		w_des = axis / s * minf(ang / float(g["attitude_hold_s"]), minf(rate_max, turn_rate))
+		w_des = axis / s * minf(ang / float(g["attitude_hold_s"]), rate_max if turn_rate == INF else turn_rate)
 	return rate_torque(w_des)
 
 ## Force (body frame) that brings the velocity to v_ref (world) within the brake time.
@@ -136,7 +136,7 @@ func clamp_f(f_b: Vector3) -> Vector3:
 	return Vector3(clampf(f_b.x, -l.x, l.x), clampf(f_b.y, -l.y, l.y), clampf(f_b.z, -l.z, l.z))
 
 func clamp_t(t_b: Vector3) -> Vector3:
-	var l := body.alloc.torque_limit(t_b)
+	var l := body.alloc.torque_limit(t_b) * body.alloc.strength
 	return Vector3(clampf(t_b.x, -l.x, l.x), clampf(t_b.y, -l.y, l.y), clampf(t_b.z, -l.z, l.z))
 
 ## Smallest pure force authority of the configuration (N): what braking can count on along any axis.
