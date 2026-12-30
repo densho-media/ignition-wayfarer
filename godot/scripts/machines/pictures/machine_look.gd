@@ -5,6 +5,11 @@ class_name WfMachineLook
 const FAN_TURNS_S := 0.8
 const BLADES := 3
 const TANK_FOOT_PX := 6.0
+const RAY_STEPS := 24
+const RAY_WAVE_PX := 3.0
+const PILL_TALL_PX := 22.0
+const PILL_PAD_PX := 10.0
+const PILL_GAP_PX := 8.0
 const CARBON := Color("8b95a3")
 const OXYGEN := Color("ff8a78")
 const HYDROGEN := Color("e6edf5")
@@ -36,6 +41,17 @@ static func ink_of(dial: Dictionary) -> Color:
 ## 0 well, 1 unwell.
 static func unwell(dial: Dictionary) -> float:
 	return clampf((float(dial["now"]) - float(dial["good_to"])) / (float(dial["bad_from"]) - float(dial["good_to"])), 0.0, 1.0) if not dial.is_empty() else 0.0
+
+## Other dials in a row, each only its number in its colour.
+static func pills(on: CanvasItem, dials: Array, middle: Vector2) -> void:
+	var wide := dials.map(func(reads): return WfMenuLook.size_of(reads["says"], WfMenuLook.NOTE_PX).x + PILL_PAD_PX * 2.0)
+	var left: float = middle.x - (wide.reduce(func(sum, one): return sum + one, 0.0) + PILL_GAP_PX * (dials.size() - 1)) * 0.5
+	for i in dials.size():
+		var ink := ink_of(dials[i])
+		var pill := Rect2(left, middle.y - PILL_TALL_PX * 0.5, wide[i], PILL_TALL_PX)
+		on.draw_style_box(WfMenuLook.box(WfMenuLook.SPACE, ink, 11, 1), pill)
+		WfMenuLook.write(on, dials[i]["says"], pill.get_center(), WfMenuLook.NOTE_PX, ink, 0)
+		left += wide[i] + PILL_GAP_PX
 
 static func fan(on: CanvasItem, middle: Vector2, radius: float, turned_s: float, ink: Color) -> void:
 	on.draw_circle(middle, radius, WfMenuLook.SPACE, true, -1.0, true)
@@ -113,6 +129,22 @@ static func drop(on: CanvasItem, at: Vector2, px: float, ink := WATER) -> void:
 	for i in 13:
 		shape.append(at + Vector2.from_angle(lerpf(-0.35, PI + 0.35, i / 12.0)) * px)
 	on.draw_colored_polygon(shape, ink)
+
+## A bit of heat, 0 cool to 1 hot.
+static func warmth(on: CanvasItem, at: Vector2, px: float, hot: float) -> void:
+	on.draw_circle(at, px, ink_of_heat(hot), true, -1.0, true)
+
+static func ink_of_heat(hot: float) -> Color:
+	return WfMenuLook.COOLANT.lerp(WfMenuLook.CHOSEN, minf(hot * 2.0, 1.0)).lerp(WfMenuLook.WARNING, maxf(hot * 2.0 - 1.0, 0.0))
+
+## Light on its way out, as short waves behind each other.
+static func ray(on: CanvasItem, from: Vector2, to: Vector2, now_s: float, ink: Color) -> void:
+	var ahead := (to - from).normalized()
+	var wave := PackedVector2Array()
+	for i in RAY_STEPS + 1:
+		var walked := from.distance_to(to) * i / RAY_STEPS
+		wave.append(from + ahead * walked + ahead.orthogonal() * RAY_WAVE_PX * sin(walked * 0.6 - now_s * 6.0))
+	on.draw_polyline(wave, ink, 2.0, true)
 
 static func tank(on: CanvasItem, within: Rect2, filled: float, ink: Color, holds := WATER) -> void:
 	var level := within.size.y * filled

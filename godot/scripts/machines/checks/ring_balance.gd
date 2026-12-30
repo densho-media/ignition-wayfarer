@@ -8,14 +8,14 @@ const LOOK_AHEAD_S := 30.0
 func touch(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMachine) -> void:
 	var trim: WfRingTrim = machine.trim
 	var water_kg := _all_water_kg(trim)
-	check.expect(trim.is_smooth(), "the ring is not balanced at the start")
+	check._expect(trim.is_smooth(), "the ring is not balanced at the start")
 	check.host.use()
-	check.expect(not machine.runs() and trim.off_kg_m() > float(trim.p["limit_kg_m"]), "the crowd does not push the ring off balance")
+	check._expect(not machine.runs() and trim.off_kg_m() > float(trim.p["limit_kg_m"]), "the crowd does not push the ring off balance")
 	await check.player.shot("crowd", points.centre(points.open))
 	var before := trim.off_kg_m()
 	_press(points, _best_store(trim, -1.0))
-	await check.frames(60)
-	check.expect(trim.off_kg_m() > before, "water on the heavy side does not make it worse")
+	await check._frames(60)
+	check._expect(trim.off_kg_m() > before, "water on the heavy side does not make it worse")
 	points.sheet.show_state()
 	await check.player.shot("pumping", points.centre(points.open))
 	for i in TRIES:
@@ -23,24 +23,24 @@ func touch(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMachine) 
 			break
 		_press(points, _best_store(trim, 1.0))
 		var least := [trim.off_kg_m()]
-		await check.until(func():
+		await check._until(func():
 			var now := trim.off_kg_m()
 			var past: bool = now > least[0] + 1.0
 			least[0] = minf(least[0], now)
 			return past or trim.is_smooth())
-	check.expect(trim.is_smooth(), "the ring cannot be balanced by hand")
-	check.expect(is_equal_approx(_all_water_kg(trim), water_kg), "water appears or vanishes")
+	check._expect(trim.is_smooth(), "the ring cannot be balanced by hand")
+	check._expect(is_equal_approx(_all_water_kg(trim), water_kg), "water appears or vanishes")
 	points.sheet.leave()
-	check.expect(trim.into == WfRingTrim.NOWHERE, "the pump runs on after the visitor has left")
-	await check.frames(3)
+	check._expect(trim.into == WfRingTrim.NOWHERE, "the pump runs on after the visitor has left")
+	await check._frames(3)
 	check.host.use()
 	WfSession.habitat = JSON.parse_string(JSON.stringify(WfSession.habitat))
 	var again := WfRingTrim.load_package()
-	check.expect(not again.state["by_itself"] and is_equal_approx(again.off_kg_m(), trim.off_kg_m()), "the session does not keep the water")
+	check._expect(not again.state["by_itself"] and is_equal_approx(again.off_kg_m(), trim.off_kg_m()), "the session does not keep the water")
 	WfSession.habitat[WfRingTrim.KEPT_AS] = trim.state
-	points.sheet.throw_the_lever()
-	check.expect(machine.runs(), "the pumps do not take over again")
-	await check.until(func(): return trim.off_kg_m() < 1.0)
+	points.sheet.pull(0)
+	check._expect(machine.runs(), "the pumps do not take over again")
+	await check._until(func(): return trim.off_kg_m() < 1.0)
 
 func _all_water_kg(trim: WfRingTrim) -> float:
 	return trim.state["kg"].reduce(func(sum, kg): return sum + float(kg), 0.0)
@@ -60,4 +60,4 @@ func _best_store(trim: WfRingTrim, way: float) -> int:
 
 func _press(points: WfMachinePoints, store: int) -> void:
 	if points.machine_at(points.open).trim.into != store:
-		points.sheet._choices[store].pressed.emit()
+		points.sheet._choices[store + 1].pressed.emit()

@@ -46,7 +46,7 @@ func draw(on: CanvasItem) -> void:
 	_draw_the_press(on, works, now_s)
 	_draw_the_bricks(on, floori(float(since["pressed"])))
 	_say(on, Station.BIN, "%.0f kg wet" % machine.wet_kg(), WfMachineLook.ink_of(reads))
-	_say(on, Station.DRYER, "time waits" if machine.time_waits() else machine.pace_says(), WfMenuLook.QUIET)
+	_say(on, Station.DRYER, machine.pace_in_words(), WfMenuLook.QUIET)
 	_say(on, Station.COLD, "Cold plate", WfMenuLook.QUIET)
 	_say(on, Station.TANK, "%.1f kg water back" % float(since["won_back"]), WfMachineLook.WATER)
 	_say(on, Station.PRESS, "Press", WfMenuLook.QUIET)

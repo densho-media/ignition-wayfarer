@@ -2,7 +2,6 @@ extends WfMachine
 ## The waste bay of ring A: waste is dried, its water comes back and the rest is pressed. With the dryer off the wet waste waits and its water
 ## is missing.
 
-const RING_NAME := "A"
 const EQUIPMENT := "DRYER"
 const WET := ["brine_w", "brine_s", "trash_w", "trash_s"]
 const TIDY_KG := 10.0                   # about a day of six people; PROTOTYPE marks
@@ -16,29 +15,34 @@ func _init() -> void:
 	name = "Waste"
 	icon = "press"
 	bay = "Prod_RA_WASTE_Press"
-	coming_at_deg = 210.0
+	stands_in = "Ring_1_Circ_Light_2_14"
+	reach_m = 2.4
+	sign_above_deck_m = 2.09
 
 func runs() -> bool:
-	return not live.ready() or live.is_on(RING_NAME, EQUIPMENT)
+	return not live.ready() or live.is_on(letter(), EQUIPMENT)
 
 func has_power() -> bool:
-	return live.has_power(RING_NAME, EQUIPMENT)
+	return live.has_power(letter(), EQUIPMENT)
 
-func set_running(on: bool) -> void:
-	live.switch(RING_NAME, EQUIPMENT, on)
+func throw_the_lever() -> void:
+	live.switch(letter(), EQUIPMENT, not runs())
+
+func state_now() -> String:
+	return str([runs(), has_power()])
 
 func let_go() -> void:
 	_at_first = {}
 
 func wet_kg() -> float:
-	var held := live.stocks(RING_NAME)
+	var held := live.stocks(letter())
 	return WET.reduce(func(sum, stock): return sum + float(held[stock]), 0.0)
 
 func pressed_kg() -> float:
-	return float(live.stocks(RING_NAME)["brick_w"]) + float(live.stocks(RING_NAME)["brick_s"])
+	return float(live.stocks(letter())["brick_w"]) + float(live.stocks(letter())["brick_s"])
 
 func won_back_kg() -> float:
-	return float(live.counted(RING_NAME)["won_back"])
+	return float(live.counted(letter())["won_back"])
 
 ## Pressed and won back since the panel was opened.
 func since_opened() -> Dictionary:
@@ -47,7 +51,10 @@ func since_opened() -> Dictionary:
 		_at_first = now
 	return {"pressed": now["pressed"] - _at_first["pressed"], "won_back": now["won_back"] - _at_first["won_back"]}
 
-func time_waits() -> bool:
+func people_feel() -> float:
+	return WfRingDials.felt(live, letter())
+
+func waits() -> bool:
 	return not (runs() and has_power()) and wet_kg() >= TOO_MUCH_KG
 
 func goes_its_own_pace(frame_s: float) -> bool:
@@ -55,19 +62,21 @@ func goes_its_own_pace(frame_s: float) -> bool:
 	ahead.go(live, frame_s)
 	return true
 
-func pace_says() -> String:
-	return ahead.in_words()
+func pace_in_words() -> String:
+	return "waits" if live.waits() != WfLiveRing.Waits.FOR_NOTHING or waits() else ahead.in_words()
 
 func dial() -> Dictionary:
 	return {"now": wet_kg(), "good_to": TIDY_KG, "bad_from": TOO_MUCH_KG, "ends_at": SHOWN_TO_KG, "says": "%.0f kg wet" % wet_kg()} if live.ready() else {}
 
 func said() -> String:
+	if live.waits() != WfLiveRing.Waits.FOR_NOTHING:
+		return "Time waits until the ring has good air and cooling again."
 	var tidy := wet_kg() <= TIDY_KG
 	if runs() and not has_power():
 		return "No power, no heat. The wet waste waits."
 	if runs():
 		return "Dry it, press it, get the water back." if tidy else "The dryer works off the pile."
-	if time_waits():
+	if waits():
 		return "Full, and it smells. Time waits until the dryer runs."
 	return "The dryer is cold. Wet waste waits." if tidy else "It piles up, and its water is missing."
 

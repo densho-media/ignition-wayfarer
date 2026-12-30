@@ -75,11 +75,13 @@ def ways(room, q):
 
 
 def ring_plan(room, q):
-    a, h, u = q['pumps_at_m'], 1.93, 0.50
-    room.add('Ring_Plan', 'plate', 'panel_machinery', room.slab(a, (u+0.02, h, 0.0), (0.02, 0.62, 0.78)), room.block((u+0.03, 1.24), (h-0.03, h+0.03), (a-0.03, a+0.03)), bevel=0.008)
-    room.add('Ring_Plan', 'ring', 'placard', room.hoop(a, (u, h, 0.0), 'u', 0.25, 0.012, 36, 6), room.hoop(a, (u, h, 0.0), 'u', 0.05, 0.010, 18, 6))
+    a, h, u = q['pumps_at_m'], 1.78, 0.50
+    room.add('Ring_Plan', 'plate', 'panel_machinery', room.slab(a, (u+0.02, h, 0.0), (0.02, 0.50, 0.66)), room.block((u+0.03, 1.24), (h-0.03, h+0.03), (a-0.03, a+0.03)), bevel=0.008)
+    room.add('Ring_Plan', 'ring', 'placard', room.hoop(a, (u, h, 0.0), 'u', 0.20, 0.012, 36, 6), room.hoop(a, (u, h, 0.0), 'u', 0.05, 0.010, 18, 6))
+    room.add('Ring_Plan', 'sign_arms', 'bracket', *[room.block((0.36, 1.26), (2.10, 2.13), (a+side-0.015, a+side+0.015)) for side in (-0.30, 0.30)],
+             *[room.block((1.24, 1.26), (1.94, 2.13), (a+side-0.015, a+side+0.015)) for side in (-0.30, 0.30)])
     around = [(math.cos(math.tau*k/3), math.sin(math.tau*k/3)) for k in range(3)]
-    room.add('Ring_Plan', 'stores', 'rb_water', *[room.turned(a, (u, h+0.21*up, 0.21*along), 'u', [(0.045, -0.02), (0.045, 0.008)], 16) for up, along in around])
+    room.add('Ring_Plan', 'stores', 'rb_water', *[room.turned(a, (u, h+0.165*up, 0.165*along), 'u', [(0.045, -0.02), (0.045, 0.008)], 16) for up, along in around])
 
 
 def hub(room, q):

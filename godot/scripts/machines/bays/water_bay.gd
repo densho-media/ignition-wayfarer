@@ -2,7 +2,6 @@ extends WfMachine
 ## The water bay of ring A: one drop on its way from the shower to the cup, slime that clogs the membranes, and fresh membranes. The visitor lets
 ## weeks pass; time waits before the cups run dry.
 
-const RING_NAME := "A"
 const EQUIPMENT := "WATER"
 const CLEAN_AT_LEAST_DAYS := 3.0
 const UNWELL_AT := 0.5                  # of the flow the people need
@@ -15,16 +14,18 @@ func _init() -> void:
 	name = "Water"
 	icon = "shower"
 	bay = "Prod_RA_WATER_Membranes"
-	coming_at_deg = 195.0
+	stands_in = "Ring_1_Circ_Light_2_12"
+	reach_m = 2.4
+	sign_above_deck_m = 2.09
 
 func stocks() -> Dictionary:
-	return live.stocks(RING_NAME)
+	return live.stocks(letter())
 
 func flow_share() -> float:
 	return live.provisions.membrane_flow(stocks()) / float(live.provisions.q["membrane_kg_s"]) if has_power() else 0.0
 
 func has_power() -> bool:
-	return live.has_power(RING_NAME, EQUIPMENT)
+	return live.has_power(letter(), EQUIPMENT)
 
 func recovery() -> float:
 	return float(live.provisions.q["recovery"])
@@ -32,11 +33,11 @@ func recovery() -> float:
 ## The share of the fresh membranes' flow that keeps up with what the people use.
 func needed_share() -> float:
 	var q := live.provisions.q
-	return live.people(RING_NAME) * (float(q["wash"]) + float(q["urine_w"]) + float(q["vapour"])) / float(q["membrane_kg_s"])
+	return live.people(letter()) * (float(q["wash"]) + float(q["urine_w"]) + float(q["vapour"])) / float(q["membrane_kg_s"])
 
 func used_a_day_kg() -> float:
 	var q := live.provisions.q
-	return live.people(RING_NAME) * (float(q["wash"]) + float(q["drink_nominal"])) * WfRingProvisions.DAY_S
+	return live.people(letter()) * (float(q["wash"]) + float(q["drink_nominal"])) * WfRingProvisions.DAY_S
 
 func clean_days() -> float:
 	return float(stocks()["potable"]) / used_a_day_kg()
@@ -47,17 +48,25 @@ func is_clogged() -> bool:
 func runs() -> bool:
 	return not live.ready() or not (_slime_may_grow or is_clogged())
 
-func set_running(on: bool) -> void:
-	if on:
-		live.provide(["swap", RING_NAME])
-		_tank_fills_again = true
-	_slime_may_grow = not on
+func throw_the_lever() -> void:
+	if runs():
+		_slime_may_grow = true
+		return
+	live.provide(["swap", letter()])
+	_tank_fills_again = true
+	_slime_may_grow = false
+
+func state_now() -> String:
+	return str([runs(), _tank_fills_again])
 
 func let_go() -> void:
 	_slime_may_grow = false
 	_tank_fills_again = false
 
-func time_waits() -> bool:
+func people_feel() -> float:
+	return WfRingDials.felt(live, letter())
+
+func waits() -> bool:
 	return _slime_may_grow and clean_days() < CLEAN_AT_LEAST_DAYS
 
 func goes_its_own_pace(frame_s: float) -> bool:
@@ -68,7 +77,9 @@ func goes_its_own_pace(frame_s: float) -> bool:
 	ahead.go(live, frame_s)
 	return true
 
-func pace_says() -> String:
+func pace_in_words() -> String:
+	if live.waits() != WfLiveRing.Waits.FOR_NOTHING or waits():
+		return "waits"
 	return ahead.in_words() if _slime_may_grow or _tank_fills_again else super()
 
 func dial() -> Dictionary:
@@ -78,9 +89,11 @@ func dial() -> Dictionary:
 	return {"now": 1.0 - flow_share(), "good_to": 1.0 - needed, "bad_from": 1.0 - UNWELL_AT * needed, "ends_at": 1.0, "says": "%d %% flow" % roundi(100.0 * flow_share())}
 
 func said() -> String:
+	if live.waits() != WfLiveRing.Waits.FOR_NOTHING:
+		return "Time waits until the ring has good air and cooling again."
 	if not has_power():
 		return "No power, no flow. The clean tank still holds %d days." % floori(clean_days())
-	if time_waits():
+	if waits():
 		return "Clean water for %d more days. Time waits until you swap." % roundi(clean_days())
 	if _tank_fills_again:
 		return "Fresh membranes. The clean tank fills again."

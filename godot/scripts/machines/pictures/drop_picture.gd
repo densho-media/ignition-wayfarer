@@ -112,7 +112,7 @@ func _draw_the_words(on: CanvasItem, flow: float, held: Dictionary) -> void:
 	_say(on, Station.MEMBRANES, [["%d %% flow" % roundi(100.0 * flow), ink], ["%d %% needed" % roundi(100.0 * machine.needed_share()), WfMenuLook.QUIET]])
 	_say(on, Station.CLEAN, [[NAMES[3], WfMenuLook.INK], ["%.0f kg, %d days" % [float(held["potable"]), roundi(machine.clean_days())], WfMenuLook.QUIET]])
 	_say(on, Station.CUP, [[NAMES[4], WfMenuLook.INK]])
-	WfMenuLook.write(on, "time waits" if machine.time_waits() else machine.pace_says(), _pace_at, WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
+	WfMenuLook.write(on, machine.pace_in_words(), _pace_at, WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
 	var study := "%d %% comes back: study value. The ship's own share: OPEN" % roundi(100.0 * machine.recovery())
 	if not upright:
 		WfMenuLook.write(on, study, Vector2(area.get_center().x, area.position.y + 8.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
