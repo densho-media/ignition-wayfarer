@@ -1,0 +1,47 @@
+# Detail pack ring_b_robocrat_dock (docs/MODULES.md): the place where a Robocrat docks, ring B at 15 degrees.
+# Switched off until the opened bay is in the ship (#397). Every value is a PROTOTYPE choice.
+[pack]
+module = "WF-RING-B"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Robocrat dock: a Robocrat standing awake in its dock with power in and heat out, its own shelf, a seat for visitors and the bench where it services itself."
+
+[assembly."RB.DOCK.ROOM"]
+anchor = "WF-RING-B.BAY.2.015"
+zone = "ring-B bay 15 deg, Robocrat dock (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[params.room]
+place = "B015"
+along_m = [-3.477, 3.477]
+equipment_kg = 1000.0          # design value of the finished bay (lab/studies/habitat-bays)
+robocrat_at_m = 0.0
+robocrat_u_m = 0.84
+shelf_m = [-3.10, -1.40]
+bench_m = [1.45, 3.15]
+
+[materials]
+dock_shell = [0.80, 0.74, 0.64, 0.42, 0.0]
+dock_joint = [0.055, 0.060, 0.070, 0.45, 0.30]
+dock_eye = [0.62, 0.95, 0.88, 0.25, 0.0]
+dock_weave = [0.46, 0.13, 0.075, 0.90, 0.0]
+dock_wood = [0.36, 0.21, 0.11, 0.50, 0.0]
+dock_copper = [0.72, 0.40, 0.22, 0.32, 0.85]
+dock_cold = [0.10, 0.26, 0.46, 0.50, 0.0]
+dock_warm = [0.80, 0.34, 0.10, 0.45, 0.0]
+dock_leaf = [0.10, 0.28, 0.09, 0.70, 0.0]
+dock_lamp = [0.97, 0.92, 0.80, 0.30, 0.0]

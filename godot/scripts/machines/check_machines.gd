@@ -26,9 +26,10 @@ func run(of: WfExcursion) -> void:
 	await _frames(30)
 	player = WfCheckPlayer.new(host)
 	var points := host.learning
-	_expect(points.machines.size() == WfMachinePoints.files().size() and not points.machines.is_empty(), "%d of %d machine files stand in the ship" % [points.machines.size(), WfMachinePoints.files().size()])
+	var bays := range(points.stations.size(), points.stations.size() + points.machines.size()).filter(func(i): return not points.rooms().has(i))
+	_expect(bays.size() == WfMachinePoints.files().size() and not bays.is_empty(), "%d of %d machine files stand in the ship" % [bays.size(), WfMachinePoints.files().size()])
 	_expect(points.stations.size() == points.doc["stations"].size(), "the learning points are not all there")
-	for i in range(points.stations.size(), points.stations.size() + points.machines.size()):
+	for i in bays:
 		await _visit(points, i)
 	fails.append_array(player.fails)
 	print("WF_GODOT_MACHINES " + JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes}))
@@ -95,7 +96,7 @@ func _touch(points: WfMachinePoints, machine: WfMachine) -> void:
 		return live.waits() != WfLiveRing.Waits.FOR_NOTHING)
 	_expect(crossed_h[0] > 0.0 and float(machine.dial()["now"]) > float(start["now"]), "nothing gathers while %s stands still" % machine.name)
 	_hours_to_the_limit = snappedf(crossed_h[0], 0.01)
-	for other in points.machines:
+	for other in points.machines.filter(func(taken): return not taken["machine"] is WfSenseRoom):
 		_expect(is_equal_approx(other["machine"].people_feel(), machine.people_feel()), "%s and %s do not show the same ring" % [other["machine"].name, machine.name])
 	await player.shot("stopped " + machine.name, points.centre(points.open))
 	var waits_at := live.log.now_s
