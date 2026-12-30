@@ -15,6 +15,7 @@ var spec: Dictionary
 var cycle: WfAirlockCycle
 var chamber: WfAirlockChamber = null
 var suiting := false
+var suit_view: WfSuitView = null
 
 static func package() -> Dictionary:
 	return WfEvaPkg.load_package().get("passage", {})
@@ -112,6 +113,9 @@ func in_reach() -> bool:
 		and absf(host.lv) < 1e-6 and not host._training() and absf(host.ls - float(host.line.marks[LINE_ID])) < REACH_S
 
 func use() -> String:
+	if suit_view != null:
+		suit_view.use()
+		return "suit view"
 	match use_label():
 		"Use · into the airlock":
 			cycle.open_inner()
@@ -126,6 +130,20 @@ func use_label() -> String:
 	if in_reach():
 		return "Use · into the airlock"
 	return "Use · suit up" if at_the_suit() and not suiting else ""
+
+func ops() -> String:
+	if suit_view != null:
+		suit_view.ops()
+		return "suit view"
+	if ops_label() == "":
+		return ""
+	suit_view = WfSuitView.open_over(host.layer, _suit_up)
+	suit_view.closed.connect(func(): suit_view = null)
+	return "take the suit apart"
+
+func ops_label() -> String:
+	var engineer_asks := host.mentor != null and host.mentor.ops_label() != ""
+	return "Ops · take the suit apart" if use_label() == "Use · suit up" and not engineer_asks and not host._training() else ""
 
 func _suit_up() -> String:
 	if WfSession.eva_hold() != "":
@@ -147,7 +165,8 @@ func step_text() -> String:
 	if suiting:
 		return "The suit is sealed and checked. The inner hatch shuts."
 	if at_the_suit():
-		return "The EVA airlock. Press %s to suit up, hold %s to float back into the trunk." % [host.key("exc.use"), host.key("player.move_back")]
+		var look_first := ", %s to take the suit apart" % host.key("exc.ops") if ops_label() != "" and not WfInput.uses_touch_labels() else ""
+		return "The EVA airlock. Press %s to suit up%s, hold %s to float back into the trunk." % [host.key("exc.use"), look_first, host.key("player.move_back")]
 	if not hatch_open():
 		return "The inner hatch of the airlock is opening."
 	return "Hold %s: float through the inner hatch into the airlock." % host.key("player.move_forward")

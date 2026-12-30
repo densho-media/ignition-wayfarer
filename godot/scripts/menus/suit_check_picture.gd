@@ -1,4 +1,4 @@
-class_name WfSuitPicture
+class_name WfSuitCheckPicture
 extends WfMenuPicture
 ## A suit from the side with its back module on the hinge, and a line from each check to the part it is about. What has passed is green, what
 ## is being tested moves, and nothing here stands for a measured value.

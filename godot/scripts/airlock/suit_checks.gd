@@ -7,9 +7,9 @@ signal released
 signal climbs_out
 
 const CHECKS := [
-	{"spot": WfSuitPicture.BACK, "icon": "shut", "name": "Back shut", "what": "The back you climbed in through is shut and its latch holds.", "why": "It is the only way in, and the largest opening of the suit."},
-	{"spot": WfSuitPicture.OXYGEN, "icon": "tank", "name": "Oxygen flows", "what": "Oxygen from your own pack reaches the helmet.", "why": "From here the hose of the stand comes off, and you breathe what you carry."},
-	{"spot": WfSuitPicture.LEAK, "icon": "readings", "name": "Suit stays tight", "what": "The suit swells a little, and nothing gets out.", "why": "A leak found here costs a minute. Outside it costs the oxygen for the way back."}]
+	{"spot": WfSuitCheckPicture.BACK, "icon": "shut", "name": "Back shut", "what": "The back you climbed in through is shut and its latch holds.", "why": "It is the only way in, and the largest opening of the suit."},
+	{"spot": WfSuitCheckPicture.OXYGEN, "icon": "tank", "name": "Oxygen flows", "what": "Oxygen from your own pack reaches the helmet.", "why": "From here the hose of the stand comes off, and you breathe what you carry."},
+	{"spot": WfSuitCheckPicture.LEAK, "icon": "readings", "name": "Suit stays tight", "what": "The suit swells a little, and nothing gets out.", "why": "A leak found here costs a minute. Outside it costs the oxygen for the way back."}]
 const OPEN_VALUES := "How much oxygen, pressure and leak this suit really has is still open, so no figures are shown."
 
 var suit := 0
@@ -18,7 +18,7 @@ var passed := []
 var _testing := -1
 var _tested_s := 0.0
 var _check_s := 1.0
-var _drawn := WfSuitPicture.new()
+var _drawn := WfSuitCheckPicture.new()
 var _shown := -1
 
 func begin_for(p_suit: int, check_s: float) -> void:
@@ -65,7 +65,7 @@ func explain(check: int) -> void:
 	_lay_out()
 
 func _lay_out() -> void:
-	_drawn = WfSuitPicture.new()
+	_drawn = WfSuitCheckPicture.new()
 	_drawn.back_open = back_open
 	_drawn.passed = passed
 	_drawn.testing = CHECKS[_testing]["spot"] if testing() else ""
