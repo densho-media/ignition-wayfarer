@@ -10,7 +10,6 @@ const SPOTS := {BACK: Vector2(-0.14, 1.27), OXYGEN: Vector2(-0.26, 1.36), LEAK: 
 const TALL_M := 2.0
 const BODY_WIDE_M := 1.3
 const SHARE_OF_THE_WIDTH := 0.46
-const SHARE_OF_THE_HEIGHT := 0.5
 const PLACE_TALL_PX := 58.0
 const MODULE := [Vector2(-0.14, 1.56), Vector2(-0.31, 1.52), Vector2(-0.31, 0.98), Vector2(-0.14, 0.95)]
 const HINGE := Vector2(-0.14, 0.95)
@@ -28,13 +27,11 @@ var _px_per_m := 100.0
 
 func arrange(places: Array, within: Rect2) -> void:
 	area = within
-	upright = within.size.y > within.size.x
 	_places = places
-	var drawn := Rect2(within.position, Vector2(within.size.x, within.size.y * SHARE_OF_THE_HEIGHT) if upright else Vector2(within.size.x * SHARE_OF_THE_WIDTH, within.size.y))
+	var drawn := Rect2(within.position, Vector2(within.size.x * SHARE_OF_THE_WIDTH, within.size.y))
 	_px_per_m = minf(drawn.size.y / TALL_M, drawn.size.x / BODY_WIDE_M)
 	_origin = drawn.get_center() + Vector2(0.0, 0.92 * _px_per_m)
-	var column := Rect2(within.position + Vector2(0.0, drawn.size.y), within.size - Vector2(0.0, drawn.size.y)) if upright \
-		else Rect2(within.position + Vector2(drawn.size.x, 0.0), within.size - Vector2(drawn.size.x, 0.0))
+	var column := Rect2(within.position + Vector2(drawn.size.x, 0.0), within.size - Vector2(drawn.size.x, 0.0))
 	var row := minf(column.size.y / maxi(places.size(), 1), PLACE_TALL_PX * 1.4)
 	var top := column.position.y + (column.size.y - row * places.size()) * 0.5
 	for i in places.size():
@@ -44,7 +41,7 @@ func arrange(places: Array, within: Rect2) -> void:
 func draw(on: CanvasItem) -> void:
 	for place in _places:
 		if SPOTS.has(place.spot):
-			WfMenuLook.join(on, _at(SPOTS[place.spot]), place.disc_middle(), _ink(place.spot), not upright)
+			WfMenuLook.join(on, _at(SPOTS[place.spot]), place.disc_middle(), _ink(place.spot), true)
 	var body := PackedVector2Array(OUTLINE.map(_at))
 	on.draw_colored_polygon(body, WfMenuLook.RAISED)
 	body.append(body[0])
