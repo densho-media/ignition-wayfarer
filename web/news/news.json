@@ -1,4 +1,5 @@
 [
+ {"date": "2026-12-30", "title": "Start the engines", "text": "Press Ignite on the start page and watch the dark panels glow as they shed the engines' heat.", "href": "./", "link": "Open the start page"},
  {"date": "2026-12-27", "title": "A quieter site", "text": "The ship comes first on every page. Numbers, sources and tools open when you ask for them.", "href": "./", "link": "See the start page"},
  {"date": "2026-12-25", "title": "Simulations you see at once", "text": "Every simulation now starts on the first screen, and High-g flight shows the ship from outside as the debris cloud passes.", "href": "simulations/", "link": "Open the simulations"},
  {"date": "2026-12-25", "title": "Visit Luna Yard", "text": "Ride the lift up from the Moon, cross the harbour and see the ship at its berth in 3D.", "href": "engineering/build/#visit-surface", "link": "Visit Luna Yard"},

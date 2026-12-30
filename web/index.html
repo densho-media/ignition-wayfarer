@@ -20,6 +20,7 @@
       <img class="scene-pic" src="thumbs/home-960.webp" srcset="thumbs/home-960.webp 960w, thumbs/home-1920.webp 1920w" sizes="max(100vw, 178vh)" width="1920" height="1080"
         alt="The whole ship in space: the round shield in front, the tanks and two rings behind it, long dark radiators, and four engines at the far end" fetchpriority="high" decoding="async">
     </picture>
+    <video class="scene-pic" id="ignition-film" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
     <div class="scene-t">
       <h1 id="ship-name">G.U. Wayfarer 001</h1>
       <p>A crewed fusion ship, designed as if it had to fly.</p>
@@ -30,6 +31,10 @@
       </nav>
       <p><a class="quiet" href="about/" id="go-about">About</a></p>
     </div>
+    <div class="ignite">
+      <p id="ignite-says" role="status"></p>
+      <button class="secondary" id="ignite" type="button">Ignite</button>
+    </div>
   </section>
 </main>
 <script>
@@ -38,6 +43,35 @@ const MOVED_TO = { aboard: 'about/', about: 'about/#about', ignition: 'about/#ig
 const moved = MOVED_TO[location.hash.slice(1)];
 if (moved) location.replace(moved);
 fetch('release.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(rel => { if (rel) document.documentElement.dataset.release = rel.release; }).catch(() => {});
+const film = document.getElementById('ignition-film'), ignite = document.getElementById('ignite'), says = document.getElementById('ignite-says');
+const HOLD_S = 11, GLOW_LINE_S = 5;
+const still = matchMedia('(prefers-reduced-motion: reduce)'), upright = matchMedia('(max-aspect-ratio: 4/5)');
+let wanted = 'off';
+const show = (label, line) => { ignite.textContent = label; says.textContent = line; };
+function engineOff() { wanted = 'off'; film.pause(); film.classList.remove('on'); show('Ignite', ''); }
+function engineOn() {
+  wanted = 'on'; show('Shut down', '');
+  const source = `ignition/${upright.matches ? 'upright' : 'wide'}.mp4`;
+  if (film.getAttribute('src') !== source) film.src = source;
+  film.preload = 'auto'; film.currentTime = still.matches ? HOLD_S : 0;
+  if (still.matches) film.load(); else film.play().catch(() => {});
+}
+function coolDown() {
+  if (still.matches || film.readyState < 2) return engineOff();
+  wanted = 'cooling'; show('Ignite', 'The engines are off. The panels cool down.');
+  film.currentTime = Math.max(film.currentTime, HOLD_S); film.play().catch(engineOff);
+}
+ignite.addEventListener('click', () => wanted === 'on' ? coolDown() : engineOn());
+film.addEventListener('loadedmetadata', () => { if (still.matches) film.currentTime = HOLD_S; });
+film.addEventListener('timeupdate', () => {
+  if (wanted !== 'on') return;
+  if (film.currentTime >= HOLD_S) film.pause();
+  if (film.currentTime >= GLOW_LINE_S) says.textContent = 'These panels shed the engine\u2019s heat.';
+});
+for (const ready of ['playing', 'seeked']) film.addEventListener(ready, () => { if (wanted !== 'off') film.classList.add('on'); });
+film.addEventListener('ended', engineOff);
+film.addEventListener('error', () => { engineOff(); show('Ignite', 'The film did not load. Try again.'); film.removeAttribute('src'); });
+upright.addEventListener('change', engineOff);
 </script>
 <script src="wos.js" defer></script>
 </body>
