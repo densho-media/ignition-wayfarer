@@ -817,15 +817,20 @@ func _event(what: String) -> void:
 	if host != null and host.has_method("_log"):
 		host.call("_log", "ship_ops", {"what": what, "ship_s": snappedf(t(), 0.01), "phase": phase, "scenario": sc["scenario"]["id"]})
 
-func _say(s: String) -> void:
-	said = s
+func _say(s: String, on_a_phone = null) -> void:
+	said = on_a_phone if on_a_phone != null and WfInput.compact() else s
 	if host != null:
-		host.call("say", s)
+		host.call("say", said)
+
+func opening() -> String:
+	return fill(str(sc["stages"][0]["opening"])).format({"scale": int(scale())}) if WfInput.compact() else "GU instructor: %s, a training run on both rings' services. You are pair A's crew with your partner; pairs B and C are with you in ring A. Ship time runs x%d. The ECLSS bay is in sector 3, the ops console in sector 2; %s anywhere else is the intercom." % [
+		sc["scenario"]["name"], int(scale()), host.call("key", "exc.ops")]
 
 func _on_alert() -> void:
 	if host == null:
 		return
-	_say(str(sc["alert"]["text"]))
+	if not WfInput.compact():
+		_say(str(sc["alert"]["text"]))
 	_event("alert")
 
 func on_ring_a() -> bool:
@@ -917,13 +922,15 @@ func _crew_news(log_n: int) -> void:
 				if who in ["A-1", "B-1", "C-1"] or (who == "A-2" and people[0]["task"] == null):
 					_say("Intercom: %s %s in ring %s." % [_who(who), "are" if who == "A-1" else "arrived", e[2][1]])
 			"removed", "installed":
-				_say("Bay: %s %s %s." % [_part_name(str(e[2][1])), "removed from" if str(e[1]) == "removed" else "installed in", str(e[2][0]).trim_prefix("A.")])
+				_say("Bay: %s %s %s." % [_part_name(str(e[2][1])), "removed from" if str(e[1]) == "removed" else "installed in", str(e[2][0]).trim_prefix("A.")],
+					"The %s is %s." % [plain_part(str(e[2][1])), "out" if str(e[1]) == "removed" else "in"])
 			"restart":
 				_say("Plant restart window: %s (battery %.0f kWh)." % ["restart fired from the pulse bank" if e[2][0] else "the battery holds less than the pulse bank needs: NO RESTART", float(e[2][1])])
 	for tr in st["trips"]:
 		if not flags.has("trip_%s_%s" % [tr[0], tr[1]]):
 			flags["trip_%s_%s" % [tr[0], tr[1]]] = true
-			_say("ELECTRICAL: bus %s breaker TRIPPED: demand %.1f kW over %.1f kW of supply." % [tr[1], float(tr[2]) / 1000.0, float(tr[3]) / 1000.0])
+			_say("ELECTRICAL: bus %s breaker TRIPPED: demand %.1f kW over %.1f kW of supply." % [tr[1], float(tr[2]) / 1000.0, float(tr[3]) / 1000.0],
+				"The loads asked for %.0f kW, %.0f is there." % [float(tr[2]) / 1000.0, float(tr[3]) / 1000.0])
 
 func _who(id: String) -> String:
 	if id == "A-1":
@@ -939,6 +946,9 @@ func _part_name(part: String) -> String:
 	var short: String = {"FAN_ECLSS": "fan", "PUMP_ITCS": "pump", "CONVERTER": "converter"}.get(fam, fam)
 	return "%s %s (from %s)" % [part.get_slice(".", 0) if part.begins_with("A.") or part.begins_with("B.") else "", short, part]
 
+func plain_part(part: String) -> String:
+	return {"FAN_ECLSS": "fan", "PUMP_ITCS": "pump", "CONVERTER": "converter"}[str(st["parts"][part]["lru"])]
+
 func _start_watch_now() -> String:
 	var r := act("watch")
 	if r != "":
@@ -947,18 +957,18 @@ func _start_watch_now() -> String:
 	_close_page()
 	_event("watch start")
 	_say("STABILITY WATCH: the model runs on from the ship exactly as it is now to %d h (x%d), then the 7-day projection. Nothing changes on its own." % [
-		int(watch_end_s() / H), int(sc["time"]["watch_scale"])])
+		int(watch_end_s() / H), int(sc["time"]["watch_scale"])], "")
 	return ""
 
 func _end_watch() -> void:
 	begin_projection()
 	_event("watch end " + str(watch["verdict24"]["result"]))
-	_say("Watch complete at %d h: %s. The 7-day projection runs now." % [int(t() / H), _verdict_text(str(watch["verdict24"]["result"]))])
+	_say("Watch complete at %d h: %s. The 7-day projection runs now." % [int(t() / H), _verdict_text(str(watch["verdict24"]["result"]))], "")
 
 func _finish() -> void:
 	debrief_cache = debrief()
 	_event("debrief")
-	_say("7-day projection complete: %s. The debrief shows what held and what it cost." % _verdict_text(str(watch["verdict"]["result"])))
+	_say("7-day projection complete: %s. The debrief shows what held and what it cost." % _verdict_text(str(watch["verdict"]["result"])), "")
 	page = "debrief"
 	deb_page = 0
 	_render()
@@ -1055,7 +1065,7 @@ func replay() -> void:
 	begin()
 	if host.has_method("training_reset"):
 		host.call("training_reset")
-	_say("%s restarted from the same start: %s" % [sc["scenario"]["name"], fill(str(sc["stages"][0]["objective"]))])
+	_say("%s restarted from the same start: %s" % [sc["scenario"]["name"], fill(str(sc["stages"][0]["objective"]))], opening())
 
 func _open(pg: String) -> void:
 	page = pg
@@ -1067,7 +1077,7 @@ func _open(pg: String) -> void:
 		for it in ["BUS.A", "BUS.B", "BATTERY", "PACKS"]:
 			act("inspect", [it])
 		if alerted:
-			flags["assessed"] = flags.has("inspected")
+			flags["assessed"] = flags.has("inspected") or key == "ds3"
 	if pg == "intercom" and flags.has("inspected"):
 		flags["assessed"] = true
 	_render()
@@ -1156,6 +1166,7 @@ func _slot_title(sl: String) -> String:
 	return {"CO2.FAN": "CO2-unit fan", "CHX.FAN": "heat exchanger fan", "P1.PUMP": "coolant pump 1", "P2.PUMP": "coolant pump 2"}.get(sl, sl)
 
 func _activate(it: Array) -> String:
+	said = ""
 	var kind := str(it[0])
 	var r := ""
 	match kind:
@@ -1188,18 +1199,18 @@ func _activate(it: Array) -> String:
 				var who: String = "your partner" if str(it[2]) == "A" else "pair " + str(it[2])
 				if str(it[3]) == "fetch":
 					_say("Intercom: %s crosses to ring B (%d min), isolates the machine there, removes the part (%d min) and brings it to the shelf here." % [
-						who, int(float(sc["crew"]["transfer_s"]) / 60.0), int(float(sc["crew"]["fetch_work_s"]) / 60.0)])
+						who, int(float(sc["crew"]["transfer_s"]) / 60.0), int(float(sc["crew"]["fetch_work_s"]) / 60.0)], "Intercom: %s fetches it, %d ship minutes." % [who, ceili(_minutes_left(str(it[2])))])
 				else:
 					_say("Intercom: %s crosses to ring %s (%d min)." % [who, it[4], int(float(sc["crew"]["transfer_s"]) / 60.0)])
 		"inspect":
 			r = act("inspect", [it[2]])
 			if r == "":
 				flags["inspected"] = true
-				_say("Bay: " + _inspect_text(str(it[2])))
+				_say("Bay: " + _inspect_text(str(it[2])), _what_it_shows(str(it[2])))
 		_:
 			r = act(kind, it.slice(2))
 			if r == "" and kind in ["remove", "install"]:
-				_say("Bay: %s takes %d min at the bay. The clock runs once you leave this console." % ["Taking the part out" if kind == "remove" else "Fitting the part", int(float(sc["work"][kind + "_s"]) / 60.0)])
+				_say("Bay: %s takes %d min at the bay. The clock runs once you leave this console." % ["Taking the part out" if kind == "remove" else "Fitting the part", int(float(sc["work"][kind + "_s"]) / 60.0)], "")
 	if r != "":
 		_say("Refused: %s." % r)
 		_event("refused " + kind)
@@ -1212,6 +1223,13 @@ func _activate(it: Array) -> String:
 	if page != "":
 		_render()
 	return kind if r == "" else "refused " + kind
+
+func _what_it_shows(e: String) -> String:
+	for sl in rs.eq(e)["slots"]:
+		var here = _part_at("A." + sl)
+		if here != null and not st["parts"][here]["ok"]:
+			return "The %s has no flow: its %s has failed." % [TITLES[e], plain_part(here)]
+	return "The %s %s." % [TITLES[e], "runs" if _state_of("A", e).begins_with("RUN") else "stands still, its parts are whole"]
 
 func _inspect_text(e: String) -> String:
 	var s := _state_of("A", e)
@@ -1260,6 +1278,8 @@ func _clock() -> String:
 func goal_text() -> String:
 	if not verified:
 		return "DEADSHIP TRAINING unavailable: " + (str(errors[0]) if not errors.is_empty() else "")
+	if WfInput.compact():
+		return _now()
 	var head := "DEADSHIP TRAINING · %s %s (simulation, unscored)" % [sc["scenario"]["id"], sc["scenario"]["name"]]
 	var sg: Dictionary = sc["stages"][stage()]
 	if phase == "WATCH":
@@ -1276,6 +1296,42 @@ func goal_text() -> String:
 	if str(trainee()["ring"]) != "A":
 		work += " · you are %s" % ("crossing to ring B" if str(trainee()["ring"]) == "X" else "in ring B (intercom only)")
 	return "%s · Stage %d of 7 · %s: %s%s · %s" % [head, stage() + 1, sg["title"], fill(str(sg["objective"])), work, _clock()]
+
+func _now() -> String:
+	match phase:
+		"WATCH":
+			return "The watch runs: %d of %d hours." % [int(t() / H), int(watch_end_s() / H)]
+		"PROJECTION":
+			return "The week after is being worked out."
+		"DONE":
+			return str(sc["stages"][6]["now"])
+	var doing := _work_in_hand()
+	var there := _at() == ("bay" if key == "ds2c" else "console")
+	var asked: Dictionary = sc["stages"][stage()]
+	return doing if doing != "" else "Step %d of 7 · %s" % [stage() + 1, fill(str(asked["now_there"] if there and asked.has("now_there") else asked["now"]))]
+
+## What waits for the visitor or keeps a pair busy, before the step's own words.
+func _work_in_hand() -> String:
+	if str(trainee()["ring"]) != "A":
+		return "You are on your way to ring B." if str(trainee()["ring"]) == "X" else "You are in ring B. When both rings hold, start the watch on the intercom."
+	if job != null:
+		return "%s the %s: %d of %d minutes. Stay at the bay." % ["Taking out" if job["kind"] == "remove" else "Fitting", plain_part(str(job["part"])), int(float(job["done_s"]) / 60.0), int(float(job["need_s"]) / 60.0)]
+	if hands != null:
+		return "You hold the %s %s. Go on at the bay in sector 3." % ["borrowed" if st["parts"][hands]["ok"] else "failed", plain_part(str(hands))]
+	var tripped := rs.BUSES.filter(func(b): return not bool(st["breaker"][b]))
+	if not tripped.is_empty():
+		return "%s tripped. Switch more off at the power console in sector 2, then reset." % ("Line " + tripped[0] if tripped.size() == 1 else "Both lines")
+	for k in st["parts"]:
+		if str(st["parts"][k]["at"]) == "A.SHELF" and st["parts"][k]["ok"]:
+			return "The %s from ring %s has arrived. Fit it at the bay in sector 3." % [plain_part(k), str(k).left(1)]
+	var away := ["A", "B", "C"].filter(func(pr): return not idle(pr))
+	if not away.is_empty():
+		return "On the way: %s. %d ship minutes to go." % [" and ".join(away.map(func(pr): return "your partner" if pr == "A" else "pair %s" % pr)), ceili(away.map(_minutes_left).max())]
+	return ""
+
+func _minutes_left(pair: String) -> float:
+	var task: Dictionary = pair_members(pair).filter(func(q): return q["task"] != null)[0]["task"]
+	return (float(task["left"]) + task["plan"].slice(int(task["k"]) + 1).reduce(func(sum, part): return sum + float(part[1]), 0.0)) / 60.0
 
 func lines() -> Array:
 	var out := []

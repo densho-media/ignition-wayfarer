@@ -545,7 +545,7 @@ clock (ship time since boarding; it survives a perspective change and, in the br
 visitor's place as the manifest `component_id` (and `WF_` node) of the nearest exported part, and the ship scene and manifest, loaded
 once by the first perspective (`WfSession.ship_scene()`, `manifest()`) and reused by the other. A scene calls
 `WfSession.enter(name, ship, locator)` in `_ready` and changes perspective only with `WfSession.switch("interior" | "exterior")`
-(the walk's Outside touch button or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
+(the walk's Outside behind More on touch or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
 perspective, place, the place left from, switch times, loads); the `walk` part of `web_check.py` checks the round trip on a phone.
 
 **Streaming (#122, #204).** `web/play/shell.html` downloads the resource packs and `WfPacks` (`scripts/packs.gd`) mounts them. Ten seconds after the
@@ -627,6 +627,8 @@ ship in float64 (the floating origin); `save()`/`restore()` keep it in the sessi
 `WfSession.eva_hold()` refuses the spacewalk while the engine thrusts. `solar_view.gd` draws the bodies (Earth and Mars from `godot/textures/planets/`,
 `tools/planet_textures.py`, with `planet.gdshader` and `planet_air.gdshader`), `engine_glow.gd` the four plumes and the hot engine armour with the
 model's thrust (`plume.gdshader`; places from `wf_eva_ops.json` `engines`), `key_symbols.gd` the key signs, `flight_map.gd` the map,
+`helm_thumbs.gd` the helm on a phone: the buttons of the phase, the bow under the left thumb (the ship's own turn rate, its clock at 10x or 30x while
+pushed), two fingers for the distance, the flight in two short lines whose tap opens the readings and the map,
 `distance_test.gd` the far-coordinate test. Check `flight` (`scripts/flight/check_flight.gd`, `res://scenes/helm.tscn -- --training --check-flight`,
 WF_GODOT_FLIGHT) in `runtime-export` and the web package; the `walk` part of `web_check.py` flies the helm leg on a phone.
 
@@ -656,6 +658,9 @@ choices (`_items()`, Use for the next one, Ops to do it), so keys, fingers and c
 itself; arrows or the walking keys go from switch to switch, Enter does it, Esc leaves. While one is open the walk's own buttons and texts step
 aside (`whole_screen` in the touch state) and the body stands still. The touch probe lists the switches as `places`, which
 `web_check.py --part training` presses on an emulated phone.
+
+A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
+the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).
 
 `menu_icons.gd` is the one icon family (vectors on a 24-unit grid, as `wos.ICONS` on the site) and says which icon an action wears
 (`OF_ACTION`), on the touch buttons, the small screen, the keyboard and the menus alike. `menu_look.gd` holds the colours: amber is chosen or

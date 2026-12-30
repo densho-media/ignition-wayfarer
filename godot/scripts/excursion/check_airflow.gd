@@ -45,7 +45,7 @@ func _ui_says(label: String) -> void:
 	if not acts.any(func(a): return a[0] == "exc.ops" and a[1] == label):
 		fail("touch: no '%s' button for exc.ops (%s)" % [label, str(acts)])
 	var pr := h._prompt_text()
-	if not pr.contains(h.key("exc.ops")) or not pr.contains(label.trim_prefix("Ops · ")):
+	if not WfInput.uses_touch_labels() and (not pr.contains(h.key("exc.ops")) or not pr.contains(label.trim_prefix("Ops · "))):
 		fail("prompt does not offer '%s' with the player's key: %s" % [label, pr])
 
 func _shot(name: String) -> void:

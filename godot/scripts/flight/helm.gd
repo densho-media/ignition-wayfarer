@@ -92,6 +92,7 @@ func _ready() -> void:
 		voyage_helm = WfVoyageHelm.new().setup(self, model)
 		add_child(voyage_helm)
 		view.film()
+		map.visible = _map_has_a_place()
 		_layout()
 	arrived = _in_mars_orbit()
 	solar.refresh()
@@ -221,7 +222,7 @@ func _layout() -> void:
 	var ending_told := voyage_helm != null and voyage_helm.shift_over.visible
 	hud.visible = not view_clear and not (compact and ending_told)
 	hud.position = Vector2(left, WfInput.touch.text_top() if compact else EDGE_PX)
-	hud.custom_minimum_size.x = minf(wide, 420.0 if not compact else wide if WfInput.touch.narrow() else vs.x * 0.42)
+	hud.custom_minimum_size.x = minf(wide, 420.0) if not compact else status_width()
 	hud.size = Vector2(hud.custom_minimum_size.x, 0)
 	var side := clampf(minf(vs.x, vs.y) * 0.34, 120.0, 300.0) if vs.y >= 500.0 else 120.0
 	map.size = Vector2(side, side)
@@ -235,17 +236,29 @@ func _layout() -> void:
 	if voyage_helm != null:
 		voyage_helm.desk.layout()
 
+func status_width() -> float:
+	var vs := get_viewport().get_visible_rect().size
+	return minf(vs.x - hud.position.x - EDGE_PX, INF if WfInput.touch.narrow() else vs.x * WfHelmThumbs.STATUS_WIDEST_SHARE)
+
 func _place_bottom_texts() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	keys.size.y = 0.0
 	keys.position = Vector2(map.position.x + map.size.x + EDGE_PX, vs.y - PAGE_BUTTONS_PX - keys.get_combined_minimum_size().y)
 	note.visible = note.text != "" and not view_clear
+	if voyage_helm != null and voyage_helm.thumbs.short():
+		_place_note_under_the_status()
+		return
 	var beside_map: bool = not WfInput.compact() or not WfInput.touch.narrow()
 	note.position.x = map.position.x + (map.size.x + EDGE_PX if beside_map else 0.0)
 	note.custom_minimum_size.x = clampf(_free_right_edge(vs) - note.position.x, 160.0, 620.0)
 	note.size = Vector2(note.custom_minimum_size.x, 0)
 	var bottom := keys.position.y - 8.0 if keys.visible else vs.y - EDGE_PX if beside_map else map.position.y - 8.0
 	note.position.y = bottom - note.get_combined_minimum_size().y
+
+func _place_note_under_the_status() -> void:
+	note.custom_minimum_size.x = status_width()
+	note.size = Vector2(note.custom_minimum_size.x, 0)
+	note.position = Vector2(hud.position.x, hud.position.y + (hud.size.y + 8.0 if hud.visible else 0.0))
 
 ## Where the touch buttons of the lower half begin (the window's edge without them).
 func _free_right_edge(vs: Vector2) -> float:
@@ -287,6 +300,8 @@ func _process(dt: float) -> void:
 		fps_frames = 0
 		fps_time = 0.0
 	var lk := WfInput.take_look()
+	if voyage_helm != null and voyage_helm.thumbs.two_fingers_set_the_distance():
+		lk = Vector2.ZERO
 	var drone_looks := practice != null and practice.has_the_camera()
 	if watch.watching():
 		watch.look(-lk)
@@ -326,6 +341,8 @@ func _process(dt: float) -> void:
 		practice.refresh()
 	hud.text = hud_text()
 	hud.size.y = 0.0
+	if voyage_helm != null:
+		voyage_helm.thumbs.fit_the_status()
 	texts.visible = not (voyage_helm != null and voyage_helm.desk.visible)
 	if keys.visible and _keys_text() != _keys_shown:
 		_layout()
@@ -369,7 +386,9 @@ func end_practice() -> void:
 	say("Practice over. Your own flight is as you left it.")
 
 func _map_has_a_place() -> bool:
-	return practice == null or practice.shows_the_map() and not WfInput.compact()
+	if WfInput.compact() and voyage_helm != null:
+		return practice == null and voyage_helm.thumbs.details
+	return practice == null or practice.shows_the_map()
 
 func practice_flight_changed() -> void:
 	_show_flight(practice.flown())
@@ -496,6 +515,12 @@ func _stand(i: int) -> void:
 	cam_i = i
 	_wanted_distance_m = CAM_DIST[i]
 
+func wanted_distance_m() -> float:
+	return _wanted_distance_m
+
+func stand_at(distance_m: float) -> void:
+	_wanted_distance_m = distance_m
+
 ## The visitor's hand on the view: it goes on from where the film stands.
 func take_the_view() -> void:
 	if view.filming:
@@ -608,7 +633,7 @@ func touch_state() -> Dictionary:
 	return {"move": "", "look": true, "actions": acts, "utility": util, "menu": menu, "probe": touch_probe, "panels": [hud, map, note]}
 
 func touch_probe() -> Dictionary:
-	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear, "practice": practice.beat if practice != null else "",
+	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear, "practice": practice.beat if practice != null else "", "chart": voyage_helm != null and voyage_helm.desk.visible, "next": voyage_helm.next_button() if voyage_helm != null else [],
 		"fps": snappedf(fps, 0.1)}
 
 ## Review stills (-- --shots=<dir>, needs a rendering display): the parking orbit, burn 1, the coast with the map, the Mars orbit and

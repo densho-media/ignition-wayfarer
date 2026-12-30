@@ -43,15 +43,18 @@ physics while the other is controlled, and switching control resets nothing. It 
   into net force, and delta-v planning uses that figure.
 - **Easy and real flight** (`eva_easy_flight.gd`, `data/eva_ops.toml [easy_flight]`, PROTOTYPE). M goes round three ways to fly. Forward is
   the middle of the picture in all of them, for the astronaut and for the drone in each of its cameras.
-  - **Easy**, on at the start: the stick asks for a speed, up to 3 m/s for the astronaut and 1 m/s for the drone. Without the stick the
-    thrusters brake; from 2.2 m/s that takes about 4 s. After a push-off you coast until you steer. The top speed is at most 13 % of the
+  - **Easy**, on at the start: the stick asks for a speed, up to 2 m/s for the astronaut and 1 m/s for the drone. Without the stick the
+    thrusters brake; from 2 m/s that takes about 2.5 s and 2 m. After a push-off you coast until you steer. The top speed is at most 12 % of the
     speed change left in the tanks, so it falls as they empty. Near a surface the
     astronaut slows down in time and glides along it (`nearing_m_s2`, `nearing_s`); at 0.1 m/s rails and surfaces stay in reach.
+    The turn stick turns the picture at once, up to 70°/s and slower on a narrow upright screen (`WfStickView`); body and drone follow it on
+    their thrusters at up to 40°/s, and stand still against a part of the ship. While the picture turns, the flight follows it with less
+    thrust (`thrust_share_while_turning`): turning at full speed costs as much nitrogen as stopping. Nothing but the visitor turns the picture.
   - **Real** (ASSISTED): the thrusters as published. Nothing brakes by itself; held, B stops 2.2 m/s in about 25 s. The flight software adds
     rate damping, attitude hold, brake and position hold.
   - **By hand** (MANUAL): the keys are direct thrust and torque.
 
-  Science Baseline: the backpack's thrusters give this suit about 0.09 m/s². Assumed for easy flight only: thrusters up to eight times as
+  Science Baseline: the backpack's thrusters give this suit about 0.09 m/s². Assumed for easy flight only: thrusters up to twelve times as
   strong (`thruster_strength`). The gas for a given speed change is the same, so easy flight is not cheaper. All ways fire the same valves;
   nothing is damped unless gas is spent to damp it.
 - **Contact.** The colliders come from the package, never from the visual mesh:
@@ -143,9 +146,8 @@ within 9 m, and the player may fly anywhere.
 - **Ways.** `eva_tour.py` builds flight lanes round the ship that keep 2.5 m from every solid, 4 m from the radiators and 6 m from the
   turning rings, and the package carries them as a graph. The runtime takes the shortest way through it and straightens it with one
   tube test per stretch (`eva_flight_tube.gd`, #354): the room a sphere needs along the way, against the same solids as the body's contacts.
-- **Travel assist** (`fly()`) turns the astronaut to the way, then flies it on the backpack's own thrusters at 0.3, 0.5 or 1.0 m/s, brakes
-  into corners and stops at the hoop. It refuses a way the gas cannot cover. Any stick input hands the controls back. The way there says
-  "Turning toward the next stop…" with a ring that fills. Time ×8 is on by itself on long stretches and speeds up a steady coast only; the flight is the same physics at 1/30 s steps and returns to ×1 before the stop.
+- **Travel assist** (`fly()`) sets off at once on the backpack's own thrusters at 0.3, 0.5 or 1.0 m/s, turning to the way as it goes, brakes
+  into corners and stops at the hoop. It refuses a way the gas cannot cover. Any stick input hands the controls back. Time ×8 is on by itself on long stretches and speeds up a steady coast only; the flight is the same physics at 1/30 s steps and returns to ×1 before the stop.
 - **Pointer and map.** A marker at the next waypoint shows name, distance, time and nitrogen, and a second marker shows where you drift.
   The map (`eva_ship_map.gd`, the same map class as the Habitat Tour) draws the ship from the package's solids with you, the stops and the
   way to a picked stop; it opens and closes with one key or button and the simulation runs on. Names that would lie on each other move
@@ -191,10 +193,16 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
 - **Names on the ship.** The rail anchors carry the numbers 1 to 44 from the stern ("yellow anchor 4") and every tank its number and what is
   in it (the package's `tank_names`), drawn by the runtime.
 - **The start** shows one card with the keys to begin with; the readings and the key bar appear with the first key, stick or look.
-- **Cameras.** Astronaut: over the shoulder, with the astronaut in the left third, or helmet. At a stop the first move swings the view back
-  behind the astronaut (0.7 s) before the stick flies. Drone: chase, its own camera (inspection camera, wrist camera with the arms
+- **Cameras.** Astronaut: over the shoulder, with the astronaut in the left third, or helmet. `WfEvaEye` follows the body, the
+  rail, the way of a flight or the turn stick and passes from one to the next without turning the picture; the first move flies where it
+  looks. With the hull close behind the camera the astronaut is not drawn, so the way ahead stays in sight. Drone: chase from behind its nose, its own camera (inspection camera, wrist camera with the arms
   out, dock camera on the last metres) or stabilized inspection. C cycles them. Right mouse
   looks around.
+- **Small touch screens** show one thing at a time (`eva_hud.gd` `_refresh_compact`): the next step in one line, a message or warning for as
+  long as it takes to read, and the nitrogen from 40 % down. The buttons are those that can act now (`eva_ops.gd` `_astronaut_buttons`,
+  `_drone_buttons`); everything else, Help too, is under More, and `key()` names an action by the words the screen shows for it.
+  `WfFlightCoach` gives a first visitor three lines: fly, turn, let go. The flight round the ship starts with the picture on the first stop's
+  way.
 - **Hazards.** Each hazard warns at 2 m and again inside it, by name:
   - radiator keep-outs and the ring sweep annulus;
   - the EYE facets and the Dust Lance;
@@ -252,7 +260,7 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
   - finite resupply and the regulator order;
   - burn presets that cold gas cannot fly off.
 - `godot --headless --fixed-fps 60 --path godot res://scenes/eva_ops.tscn -- --check-eva-ops` (`eva_check.gd`; runtime-export check
-  `eva-ops`; the web build's native reference and the browser equivalence session) runs 66 checks in the real scene (10 of them
+  `eva-ops`; the web build's native reference and the browser equivalence session) runs 67 checks in the real scene (10 of them
   for the magnetic boots: [LOCOMOTION.md](LOCOMOTION.md)). It prints one
   `WF_GODOT_EVA_OPS` line:
   - **Physics:** momentum and angular momentum conserved, F = m a with the rocket equation at the allocation efficiency, Euler

@@ -854,9 +854,10 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   ship-side decision before they are refreshed.
   **Done when:** the owner adopts or changes the numbers and the review items have owner-accepted analyses.
 
-- [ ] **EVA-OPS — EVA Operations (PROTOTYPE, docs/EVA_OPERATIONS.md).** Built and checked headless (44 checks incl. a scripted First
+- [ ] **EVA-OPS — EVA Operations (PROTOTYPE, docs/EVA_OPERATIONS.md).** Built and checked headless (67 checks incl. a scripted First
   Flight and the magnetic boots). Open: owner review of the playable scene and of the RC-1 dock-channel cartridge and station rack (PROTOTYPE accessories);
-  hand-over-hand rail translation without thrust; Brow Games rules on the same bodies.
+  hand-over-hand rail translation without thrust; Brow Games rules on the same bodies; nitrogen for more than one or two stops flown by hand
+  (a refill at the stops would need a source on the ship).
   **Done when:** the owner has flown it and accepted or changed the accessories, and the web build's EVA check passes.
 
 - [ ] **K04 — Finish accepted exterior and interior art (FUT-003). AFTER C01/K01; D06/G for affected rooms; F/H/I for affected hardware.**

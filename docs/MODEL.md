@@ -2275,8 +2275,8 @@ package and the rig (contract 43: `dynamics.stages.boarding`, `trunk`, `access` 
 computes no spacecraft geometry. It is SIMULATION_ONLY. It is Explore Interior's other start (`#interior-excursion`,
 `-- --excursion`); the default start is the Habitat Tour from ring A's deck: both rings with checkpoints and the 3-D ship map; the first shift's part aboard is `#interior-shift` ([LOCOMOTION.md](LOCOMOTION.md)). On a touch device (MOB-001) the left thumb's stick moves along the body line (1-D) or
 on the deck (2-D), the right thumb drags to look, and Use (labelled with what it works, e.g. "Use · open outer hatch"), Ops at a
-trunk panel, View and Map appear when they apply; a phone layout keeps the goal and prompt top left and the ring map under the
-utility row.
+trunk panel and Map appear when they apply, everything else is behind More; a phone layout keeps one text at a time top left and the ring map
+under the utility row.
 
 - **The station (STN-001, `station.py`, `[station]`, PROTOTYPE, not part of Wayfarer).** A docking adapter mated to Dock_Primary through
   the common soft-capture standard (Q33, 1.6 m passage) with the station's own hatch, a 3 m boarding tunnel and a 4 m boarding node
@@ -2680,9 +2680,9 @@ change which input triggers an action, never forces, speeds, propellant or permi
   desktop window larger than 1280 x 800; HUD text is 15 px or more (14 on a phone) on dark panels (`WfKeyText.dark_panel`). The
   spacewalk shows speed, nitrogen, contact, next stop and the main keys; `evaops.details` (0, or More) shows every reading and key. On a
   phone the text, the two sticks and the buttons have separate areas, world markers stay between them (`marker_area`), a utility button
-  without room moves into More, and one start screen explains the touch controls. While the flight round the ship runs, only its own
-  buttons stay on screen; the rest are under More.
-- **Cameras.** The walk's camera widens its field of view on an upright phone. The spacewalk camera swings past a part of the ship that comes between it and the astronaut. The helm's camera puts Mars to the right of the ship.
+  without room moves into More, and one start screen explains the touch controls. In the spacewalk only the
+  next step's line and the buttons that can act now stand on a phone; the rest, Help too, is under More.
+- **Cameras.** The walk's camera widens its field of view on an upright phone. The spacewalk camera swings past a part of the ship that comes between it and the astronaut until the visitor turns it; from then on only the visitor does. The helm's camera puts Mars to the right of the ship.
 - **Keyboard layouts.** Movement binds the key position (physical keycode), so a chosen key stays put on QWERTY, QWERTZ or AZERTY, and
   keeps the printed character the player pressed for its label (AZERTY's Z, not "W"); every other action binds the printed character.
 - **Profile and persistence.** `user://wayfarer_controls.cfg` (ConfigFile, schema 4): bindings, `[setup] confirmed`, lesson

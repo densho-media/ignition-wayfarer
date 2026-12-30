@@ -68,6 +68,7 @@ var turn_t0 := 0.0
 var turn_t1 := 0.0
 var turn_from := PackedFloat64Array([1.0, 0.0, 0.0])
 var turn_to := PackedFloat64Array([1.0, 0.0, 0.0])
+var _turn_until_now := {}               # a turn that a new command cut short, shown until the command acts
 var dir_before := PackedFloat64Array([1.0, 0.0, 0.0])
 var arrive_at := PackedFloat64Array()    # arrival point from the body's centre, unit vector
 var arrive_along := PackedFloat64Array() # direction of the arrival orbit's motion, unit vector
@@ -1025,17 +1026,25 @@ func command_helm(what: String, value = null) -> String:
 			line = _skip_ahead()
 		"throttle", "yaw", "pitch":
 			line = _take_the_controls(what, float(value))
+		"steer":
+			return _turn_the_bow_by(value)
 	log.append([t, what, value])
 	log = log.slice(-200)
 	return line
 
-func _take_the_controls(what: String, value: float) -> String:
+func _why_nobody_steers() -> String:
 	if phase == "LOST":
 		return "The ship is lost."
 	if phase == "MOORED" and target == "":
 		return "Choose where to go first. Then the tugs take the ship out and the engine may light."
 	if phase in ["MOORED", "TOW"]:
 		return "The tugs have the ship. You can steer once it drifts clear of the Yard."
+	return ""
+
+func _take_the_controls(what: String, value: float) -> String:
+	var held := _why_nobody_steers()
+	if held != "":
+		return held
 	_cut_step_for_command()
 	if what == "throttle" and value > 0.0:
 		var y := yard_state(t)
@@ -1044,26 +1053,44 @@ func _take_the_controls(what: String, value: float) -> String:
 			return "The main engine stays locked until the Yard is %s behind (now %s)." % [
 				dist_text(float(yard["standoff_m"])), dist_text(yard_m)]
 	if phase != "HAND":
-		throttle = last_thrust
-		mode = "HAND"
-		turn_to = bow(t)
-		turn_t1 = t
-		_hold_bow(turn_to)
-		phase = "HAND"
+		_hand_over()
 	if what == "throttle":
 		throttle = clampf(snappedf(value, 0.05), 0.0, 1.0)
 		return "You have the controls. Throttle %d %%." % roundi(throttle * 100.0)
+	_begin_a_turn_of(COURSE_STEP_DEG * value if what == "yaw" else 0.0, COURSE_STEP_DEG * value if what == "pitch" else 0.0)
+	return "You have the controls. Turning %d° %s." % [int(COURSE_STEP_DEG), {"yaw": "left" if value > 0.0 else "right", "pitch": "up" if value > 0.0 else "down"}[what]]
+
+func _hand_over() -> void:
+	throttle = last_thrust
+	mode = "HAND"
+	turn_to = bow(t)
+	turn_t1 = t
+	_hold_bow(turn_to)
+	phase = "HAND"
+
+## A stick turns the bow a little (degrees to the left and up) at the ship's own turn rate, and again for as long as it is held.
+func _turn_the_bow_by(left_up_deg: Vector2) -> String:
+	var held := _why_nobody_steers()
+	if held != "":
+		return held
+	_cut_step_for_command()
+	if phase != "HAND":
+		_hand_over()
+	_begin_a_turn_of(left_up_deg.x, left_up_deg.y)
+	return ""
+
+func _begin_a_turn_of(left_deg: float, up_deg: float) -> void:
 	var from := bow(t)
-	yaw_deg = COURSE_STEP_DEG * value if what == "yaw" else 0.0
-	pitch_deg = COURSE_STEP_DEG * value if what == "pitch" else 0.0
+	yaw_deg = left_deg
+	pitch_deg = up_deg
 	var to := _offset(from)
 	yaw_deg = 0.0
 	pitch_deg = 0.0
+	_turn_until_now = {"from": turn_from, "to": turn_to, "t0": turn_t0, "t1": turn_t1, "until": t}
 	turn_from = from
 	turn_to = to
 	turn_t0 = t
 	turn_t1 = t + ceilf(rad_to_deg(_angle(from, to)) / float(guidance["turn_rate_deg_s"]))
-	return "You have the controls. Turning %d° %s." % [int(COURSE_STEP_DEG), {"yaw": "left" if value > 0.0 else "right", "pitch": "up" if value > 0.0 else "down"}[what]]
 
 func _berth() -> String:
 	if phase != "PORT" or port != "LUNA_YARD":
@@ -1196,7 +1223,7 @@ func pace_limit() -> float:
 	return _sweep_pace() if scene_hurried else minf(_sweep_pace(), _scene_pace())
 
 func _scene_pace() -> float:
-	if met >= turn_t0 and met < turn_t1:
+	if met < turn_t1 and (met >= turn_t0 or _still_in_the_turn_before(met)):
 		return SWEEP_SHOWN_DEG_S / float(guidance["turn_rate_deg_s"])
 	if phase in ["BURN", "BRAKE"] and met - clear_since < IGNITION_WARP * IGNITION_SHOWN_S:
 		return IGNITION_WARP
@@ -1249,9 +1276,14 @@ func bow(tt := -1.0) -> PackedFloat64Array:
 	var at := met if tt < 0.0 else tt
 	if turn_t1 > turn_t0 and at <= turn_t1 and at >= turn_t0:
 		return _turned(turn_from, turn_to, (at - turn_t0) / (turn_t1 - turn_t0))
+	if _still_in_the_turn_before(at):
+		return _turned(_turn_until_now["from"], _turn_until_now["to"], clampf((at - _turn_until_now["t0"]) / (_turn_until_now["t1"] - _turn_until_now["t0"]), 0.0, 1.0))
 	if phase in ["MOORED", "TOW", "CLEAR", "LOST"] or t <= prev_t:
 		return last_dir
 	return _turned(dir_before, last_dir, clampf((at - prev_t) / (t - prev_t), 0.0, 1.0))
+
+func _still_in_the_turn_before(at: float) -> bool:
+	return at < turn_t0 and _turn_until_now.get("until", NAN) == turn_t0 and _turn_until_now["t1"] > _turn_until_now["t0"]
 
 ## Part of the way from a to b on the shortest turn; a turn about face goes round by the ecliptic pole.
 static func _turned(a: PackedFloat64Array, b: PackedFloat64Array, share: float) -> PackedFloat64Array:
