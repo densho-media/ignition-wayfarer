@@ -291,6 +291,8 @@ The first rooms are ready and switched off until the opened bays are in the ship
 | `ring_a_air_bay` | air unit at 150°, in the order of the air: fan, trace filter, CO₂ trap, water maker, oxygen maker | one object per part, `Prod_RA_AIR_Fan`, `_Fan_Wheel` (turns about u), `_Trace_Filter`, `_CO2_Trap`, `_Water_Maker`, `_Oxygen_Maker`, `_Flows` |
 | `ring_a_exit` | stores and control post at 60°, two suit stands at 75° | stand places in `[params.exit]`; suits are hung by the walk; `Prod_RA_EXIT_POST_Screens` are bare, `_Drawings` hold their pictures |
 | `ring_b_navigation` | chart table at 90°, watch seats and view ahead at 105° | `Prod_RB_NAV_CHART_Chart_Surface` and `Prod_RB_NAV_WATCH_View_Ahead` are the faces for the live chart and sky |
+| `ring_a_balance` | water store, pumps with a way to each of the three stores, and the opened hub at 135° | the panel hangs on `Prod_RA_BAL_Pumps`; `_Magnet_Bearing`, `_Catch_Bearing`, `_Power_Gap` and `_Turning_Pipe` are one object each |
+| `ring_a_safety` | the same leak kit in both rooms at 180°, 0.75 m or more free in front of it | the panels hang on `Prod_RA_SAFE_A_Board` and `Prod_RA_SAFE_B_Board` |
 
 ## Session handoff template
 

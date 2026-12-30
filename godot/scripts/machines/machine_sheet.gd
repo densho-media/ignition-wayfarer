@@ -66,6 +66,10 @@ func show_state() -> void:
 func _show_the_levers(in_focus: int) -> void:
 	_drawn_as = machine.state_now()
 	_levers = machine.levers()
+	var stays := mini(_pulled, _levers.size() - 1)
+	if in_focus == _pulled:
+		in_focus = stays
+	_pulled = stays
 	var choices := range(_levers.size()).map(func(i): return [_levers[i][0], pull.bind(i)])
 	_show_choices(machine.name, machine.said(), machine.touch_picture(), choices + [[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]])
 	_main = choices[_pulled]
@@ -132,8 +136,8 @@ func _process(dt: float) -> void:
 	keep_layout()
 
 func _let_time_pass(dt: float) -> void:
-	if live.waits() == WfLiveRing.Waits.FOR_NOTHING:
-		live.pass_time(dt, live.pace_h_s() * WfLiveRing.HOUR_S if visible and page == Page.TOUCH else 1.0)
+	if live.waits() == WfLiveRing.Waits.FOR_NOTHING and not (visible and machine.waits()):
+		live.pass_time(dt, machine.pace_h_s() * WfLiveRing.HOUR_S if visible and page == Page.TOUCH else 1.0)
 
 func _unhandled_input(e: InputEvent) -> void:
 	super(e)

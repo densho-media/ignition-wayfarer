@@ -20,3 +20,7 @@ static func heat(live: WfLiveRing, ring: String) -> Dictionary:
 	var hottest := live.hottest_borne_c()
 	var now := live.celsius(ring)
 	return {"now": maxf(now - coolest, 0.0), "good_to": warmest - coolest, "bad_from": hottest - coolest, "ends_at": hottest + HEAT_ENDS_K - coolest, "says": "%.1f °C" % now}
+
+## How unwell the ring's air and warmth make its people.
+static func felt(live: WfLiveRing, ring: String) -> float:
+	return maxf(WfMachineLook.unwell(air(live, ring)), WfMachineLook.unwell(heat(live, ring)))

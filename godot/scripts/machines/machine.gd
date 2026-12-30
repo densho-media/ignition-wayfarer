@@ -17,6 +17,10 @@ var live: WfLiveRing
 func letter() -> String:
 	return ring.right(1)
 
+## Loads what is its own, once its place is found; false when it cannot work.
+func prepare() -> bool:
+	return true
+
 func runs() -> bool:
 	return true
 
@@ -40,6 +44,31 @@ func levers() -> Array:
 
 func throw_the_lever() -> void:
 	pass
+
+## The visitor closed its panel.
+func let_go() -> void:
+	pass
+
+## Ship time waits while its panel is open, for a reason of its own.
+func waits() -> bool:
+	return false
+
+## Ship hours in a second of its open panel.
+func pace_h_s() -> float:
+	return live.pace_h_s()
+
+func pace_in_words() -> String:
+	return live.pace_in_words()
+
+## The ring's doors it keeps shut now, and what it says to somebody who wants to open one.
+func holds_the_door(_id: String) -> bool:
+	return false
+
+func is_behind_the_doors(_turned_rad: float) -> bool:
+	return false
+
+func why_shut() -> String:
+	return ""
 
 ## Whatever changes the levers or the picture without a pull; the panel is drawn anew when it reads otherwise.
 func state_now() -> String:

@@ -2,8 +2,9 @@ class_name WfMachinesCheck
 extends RefCounted
 ## The machine panels as a visitor uses them (-- --check-machines --tour [--shots=DIR]): walk to each machine, stop it, watch the ring until time
 ## waits, start it again, take it apart part by part, and leave by the keys. A machine whose bay is not built yet is visited at its stand-in
-## (WfMachine.stands_in). Prints one WF_GODOT_MACHINES line and quits.
+## (WfMachine.stands_in). A machine that works another way has a file of its own name in checks/, whose touch(check, points, machine) uses it. Prints one WF_GODOT_MACHINES line and quits.
 
+const OWN_CHECKS := "res://scripts/machines/checks"
 const WAIT_AT_MOST_S := 60.0
 const HEADLESS_WINDOW := Vector2i(1280, 720)      # its own is too small to lay a panel out
 const LEARNING_POINT_WITHIN_M := 3.0
@@ -58,7 +59,11 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 	var opened_ms := (Time.get_ticks_usec() - began) / 1000
 	await _frames(3)
 	_expect(points.sheet.visible and host._at_a_console(), "Use does not open the panel of %s" % machine.name)
-	await _touch(points, machine)
+	var own_check := OWN_CHECKS.path_join(machine.get_script().resource_path.get_file())
+	if ResourceLoader.exists(own_check):
+		await load(own_check).new().touch(self, points, machine)
+	else:
+		await _touch(points, machine)
 	await _open(points, machine)
 	await _keys(points, machine)
 	notes[machine.name] = {"distance_m": snappedf(host.actor.global_position.distance_to(points.centre(i)), 0.01), "opened_ms": opened_ms, "hours_to_the_limit": _hours_to_the_limit}
