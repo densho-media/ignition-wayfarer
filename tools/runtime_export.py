@@ -68,6 +68,8 @@ CHECKS = [
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     dict(name='first_shift_skipped', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-first-shift', '--shift', '--straight-through'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='ring-exit', args=['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--quit-after', '60000', '--', '--check-ring-exit'],
+         scene='scenes/eva_ops.tscn', marker='"result":"PASS"'),
     dict(name='airlock', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-airlock', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # WF-9 (#93): fly while exploring: the runtime flight replays #88, warp leaves it unchanged, the helm's touch buttons fly it, the

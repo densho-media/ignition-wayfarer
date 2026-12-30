@@ -188,6 +188,31 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
   chamber is drawn by the runtime, not built in the vehicle.
 - Check: `scenes/excursion.tscn -- --check-airlock --tour` (`check_airlock.gd`, `WF_GODOT_AIRLOCK`).
 
+**Out of a turning ring (#382).** From the hatch in ring A's roof (70.9°) to the main airlock and back while the ring turns, and what happens
+to somebody who lets go. Emergency and practice only, SIMULATION_ONLY: in a real rescue the ring stops first. No page links to it yet; it opens
+with `#exterior-ring-exit` or `--ring-exit` (start kind `RING_EXIT`, `eva/ring_exit/`). `src/wayfarer/ring_crossing.py` works out the way, its
+clearances and the flights from the ship's own solids (`[ring_exit]` in `data/eva_ops.toml`, package `ring_exit`).
+
+- The way: 3.6 m over the roof, 21 m up the forward side of the 60° spoke, one step onto a still hoop round the fluid coupling, 102 m of still
+  handrail out through the 1.7 m slot between the two rings, forward outside the frame and down between the tanks to ANC_AFT_03. The body's
+  middle keeps 0.80 m from everything that turns and 0.77 m from everything still; the suit is 0.43 m deep there.
+- No still structure of the ship leads from the hub to the airlock: the spine lies bare only between the counter-turning rings. The hatch, both
+  handrails and the hoop are therefore PROTOTYPE gear that only the runtime draws. The engineering model is unchanged.
+- The step: the arms take 1.0 m/s off in 1.2 s (125 N), when the spoke comes round to the handrail's foot, at most 15 s of waiting.
+- What the body feels is worked out in the ring's own frame (`WfFrames`): 0.44 g at the hatch's radius, 0.04 g at the hoop, and at 0.3 m/s along
+  the spoke a push to the side that leans the pull from 4° at the roof to over 20° at the hub.
+- Letting go is a straight flight in the ship's frame, seen from outside or from the ring, and each aid only takes speed off along it:
+
+| Let go | Speed | Then | Suit jets 2.67 m/s | Drone 5.12 m/s | Backpack 23.2 m/s |
+| --- | --- | --- | --- | --- | --- |
+| at the hub, r 2.4 m | 1.0 m/s | the roof after 24 s | stop after 5 m | stops after 7 m | stops after 5 m |
+| halfway, r 12 m | 5.0 m/s | the roof after 4.2 s at 8.9 m/s | empty | needs 71 s | needs 52 s |
+| off the roof, r 24.5 m | 10.3 m/s | out of the Bow Shield's shadow after 3.7 s, or into the still keel | empty | empty | needs 106 s |
+| at the rim, r 30 m | 12.6 m/s | out of the shadow after 2.7 s | empty | empty | needs 129 s |
+
+  Staying beside the rim would take 5.3 m/s² all the time; the strongest aid gives 0.1. That is why nobody gets in through the rim.
+- Check: `scenes/eva_ops.tscn -- --check-ring-exit` (`WF_GODOT_RING_EXIT`), and `RingExit` in `tests/test_eva_ops.py`.
+
 ## Experience
 
 - **Names on the ship.** The rail anchors carry the numbers 1 to 44 from the stern ("yellow anchor 4") and every tank its number and what is
