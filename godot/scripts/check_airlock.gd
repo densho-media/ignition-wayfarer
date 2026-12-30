@@ -1,9 +1,10 @@
 class_name WfAirlockCheck
 extends WfInspectionCheck
 ## Headless check of the EVA airlock passage (-- --check-airlock --tour): a visitor goes by the touch buttons from the trunk through the
-## inner hatch, the pressure cycle and the outer hatch along the rail to the equipment station, takes the drone and stows it, and comes back
-## the same way. On the way: cancelled cycles, a checkpoint, a reload from the page store's text, a tow and a coming burn that hold the
-## hatch, and afterwards the direct spacewalk as it was. Prints one WF_GODOT_AIRLOCK line and quits.
+## inner hatch, takes the suit apart, puts it together and climbs in (WfSuitView), then goes through the pressure cycle and the outer hatch
+## along the rail to the equipment station, takes the drone and stows it, and comes back the same way. On the way: cancelled cycles,
+## a checkpoint, a reload from the page store's text, a tow and a coming burn that hold the hatch, and afterwards
+## the direct spacewalk as it was. Prints one WF_GODOT_AIRLOCK line and quits.
 
 const NEAR_THE_WAY_M := 0.12
 const SUIT_THICKNESS_M := {"foot_l": 0.1, "foot_r": 0.1, "ball_l": 0.07, "ball_r": 0.07, "calf_l": 0.1, "calf_r": 0.1, "pelvis": 0.2, "spine_03": 0.32, "head": 0.18}
@@ -95,6 +96,7 @@ func _run() -> void:
 		return _end()
 	await _ticks(30)
 	await _into_the_chamber(walk)
+	await _take_the_suit_apart(walk)
 	var ops = await _held_back_by_tugs(walk)
 	if ops == null:
 		return _end()
@@ -137,6 +139,50 @@ func _into_the_chamber(walk) -> void:
 	notes["trunk_to_chamber_s"] = snappedf(in_s, 0.1)
 	_expect(walk.airlock_visit.at_the_suit() and walk.airlock_visit.hatch_open(), "the visitor floats into the chamber (%s, %.2f)" % [walk.line.id, walk.ls])
 
+func _take_the_suit_apart(walk) -> void:
+	_expect("exc.ops" in walk.touch_state()["actions"].map(func(a): return a[0]), "a touch button takes the suit apart")
+	WfInput.trigger("exc.ops")
+	await _ticks(5)
+	var view: WfSuitView = walk.airlock_visit.suit_view
+	if view == null:
+		return fail("the suit view did not open")
+	await _until(func(): return view.stage.is_node_ready(), 60.0)
+	_expect(view.stage.ok and walk.touch_state()["panels"] == [view], "the suit stands in the view and takes touches")
+	var place: float = walk.ls
+	Input.action_press("player.move_back")
+	await _ticks(20)
+	Input.action_release("player.move_back")
+	_expect(absf(walk.ls - place) < 0.02, "the visitor stays at the suit while the view is open (%.3f to %.3f m)" % [place, walk.ls])
+	var pictures := {}
+	for row in WfSuitLayers.ALL:
+		view.use()
+		await _suit_settles(view)
+		_expect(view.stage.shows(row["id"]) and view.map.picture.chosen == row["id"], "%s is shown on the suit" % row["name"])
+		pictures[view.words.text] = true
+		view.use()
+		await _suit_settles(view)
+		pictures[view.words.text] = true
+	_expect(pictures.size() == 2 * WfSuitLayers.count(), "every layer says what it does and what happens without it")
+	_expect(view.at_the_end() and WfSuitLayers.ALL.slice(0, -1).all(func(row): return not view.stage.shows(row["id"])), "all layers are off")
+	view.ops()
+	_expect(not view.off, "a layer goes back on")
+	view.put_together()
+	await _suit_settles(view)
+	_expect(WfSuitLayers.ALL.all(func(row): return view.stage.shows(row["id"]) or row["id"] == WfSuitLayers.BODY), "the suit is together and empty")
+	view.leave()
+	await _ticks(3)
+	_expect(walk.airlock_visit.suit_view == null and walk.use_label() == "Use · suit up", "the view closes and the suit waits")
+
+func _suit_settles(view: WfSuitView) -> void:
+	await _until(func(): return view.stage.settled(), 5.0)
+
+func _climb_in_from_the_view(walk) -> void:
+	WfInput.trigger("exc.ops")
+	await _ticks(5)
+	walk.airlock_visit.suit_view.put_together()
+	await _ticks(3)
+	WfInput.trigger("exc.use")
+
 func _pull(walk, action: String, arrived: Callable) -> float:
 	Input.action_press(action)
 	var s := await _until(arrived, 60.0)
@@ -152,7 +198,7 @@ func _held_back_by_tugs(walk):
 	await _ticks(30)
 	_expect(WfSession.perspective == "interior" and WfSession.eva_hold() != "", "nobody suits up while tugs pull")
 	_fly_until(voyage, "CLEAR")
-	await press_walk(walk, "Use · suit up")
+	await _climb_in_from_the_view(walk)
 	var ops = await _scene("exterior", walk)
 	if ops == null:
 		return null

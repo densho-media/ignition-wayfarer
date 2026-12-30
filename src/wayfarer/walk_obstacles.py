@@ -8,6 +8,7 @@ import habitat_interior
 import habitat_ring
 import human_entry
 import lookout
+import modules
 import production_detail
 import ring_bays
 import ring_circulation
@@ -36,9 +37,9 @@ def span(box, axis):
     return centre[axis]-reach, centre[axis]+reach
 
 
-def detail_boxes(s, ring, sector):
+def detail_boxes(s, anchor_suffix):
     for name, manifest in production_detail.pack_assemblies(s).items():
-        if manifest['anchor'].endswith(f'.SECTOR.{ring}.{sector}') and production_detail.enabled(s, name):
+        if manifest['anchor'].endswith(anchor_suffix) and production_detail.enabled(s, name):
             for q in production_detail.elements(s, name):
                 if q['vs']:
                     yield q['name'], bounding_box(q['vs'])
@@ -80,10 +81,21 @@ def sector_boxes(s, ring, sector, function):
     envelopes = habitat_interior.zones(s, function)
     chase = next(b for n, b in landing_boxes(s) if n == 'Sector_Landing_Chase')
     envelopes = envelopes+[dict(min=[span(chase, i)[0] for i in range(3)], max=[span(chase, i)[1] for i in range(3)])]
-    for source in (detail_boxes(s, ring, sector), fitout_boxes(s, function), landing_boxes(s)):
+    for source in (detail_boxes(s, f'.SECTOR.{ring}.{sector}'), fitout_boxes(s, function), landing_boxes(s)):
         for name, box in source:
             if in_the_walkers_height(box) and reaches_out(box, envelopes):
                 yield name, box
+
+
+def bay_boxes(s, ring, angle_deg):
+    for name, box in detail_boxes(s, f'.BAY.{ring}.{angle_deg:03d}'):
+        if in_the_walkers_height(box):
+            yield name, box
+
+
+def bay_to_ring(s, angle_rad, point):
+    x, down, along = point; radius_m = ring_circulation.floor_r(s)+down
+    return (x, radius_m*math.cos(angle_rad)-along*math.sin(angle_rad), radius_m*math.sin(angle_rad)+along*math.cos(angle_rad))
 
 
 def handrail_boxes(s, j):
@@ -106,6 +118,10 @@ def ring_obstacles(s, j):
             for name, (centre, axes, half) in sector_boxes(s, j, q['index'], q['function']):
                 add(name, q['index'], ring_circulation.sector_to_ring(s, q['angle'], centre),
                     [ring_circulation.sector_dir(q['angle'], a) for a in axes], half)
+    for angle_deg in range(0, 360, modules.BAY_PITCH_DEG):
+        angle_rad = math.radians(angle_deg)
+        for name, (centre, axes, half) in bay_boxes(s, j, angle_deg):
+            add(name, None, bay_to_ring(s, angle_rad, centre), [ring_circulation.sector_dir(angle_rad, a) for a in axes], half)
     for name, (centre, axes, half) in handrail_boxes(s, j):
         add(name, None, centre, axes, half)
     if lookout.here(s, j):

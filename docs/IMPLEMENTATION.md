@@ -498,6 +498,8 @@ timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/e
 timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/excursion.tscn --quit-after 400000 -- --borrowed-air --check-ship-ops [--strategy=borrow_fan_shed|borrow_fan_pump|relocate|cannibalize]   # WF_GODOT_SHIP_OPS (DS-2C on SYS-003: 11-case parity, a strategy by Use and Ops, watch, debrief, replay)
 timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/excursion.tscn --quit-after 400000 -- --dark-bus --check-ship-ops [--strategy=shed_garden|shed_dark_b|shed_economy|keep_garden|short_reserve]   # WF_GODOT_SHIP_OPS (DS-3 on SYS-003: 9-case parity)
 python3 src/wayfarer/ring_services.py; python3 src/wayfarer/ship_ops.py [ds2c|ds3]   # SYS-003's normal state and proof; every reference case's outcome
+python3 src/wayfarer/ring_provisions.py [<out.json>]   # SYS-004: water, waste and food for twelve, area per person, what the cooler carries; or the package
+timeout -s KILL 120 godot --headless --path godot --script res://scripts/systems/verify_ring_provisions.gd [-- <folder>]   # WF_GODOT_RING_PROVISIONS (both proofs)
 python3 lab/studies/deadship/ds3_sensitivity.py   # lab study (not the build): PROTOTYPE power values and a what-if hull path, one at a time (about 5 min)
 python3 tools/web_check.py <site> --out <dir> --part training [--training systems|deadship|airflow|shared-air[-purge|-separate|-separate-late|-nocontain]|borrowed-air[-pump|-relocate|-cannibalize]|dark-bus[-dark-b|-economy|-keep-garden|-short]] [--no-touch] [--rotate] [--desktop WxH]   # in Chrome, every action by the player's key or touch button; --rotate turns the phone upright mid-run
 timeout -s KILL 120 godot --headless --path godot --script res://scripts/check_route.gd    # WF_GODOT_ROUTE (route playback against all rows)
@@ -510,7 +512,7 @@ hangs it otherwise. Godot's version comes from `WAYFARER_GODOT` (default `/snap/
 
 **Package.** `runtime-export` exports `wayfarer.glb` + `manifest.json` (COAST) and `wayfarer_docked.glb` + `manifest_docked.json`
 (DOCKED, with the characters asset appended in memory: the `Characters` group, records with `layer` and `scene`), the rig
-`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
+`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the rings' water, waste and food `wf_ring_provisions.json` and its cases `wf_ring_provisions_cases.json` (`ring_provisions.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
 revision/dirty state, Blender version, node provenance, exclusions, triangle count, measured bounds, package checksums, `look` (changed
 materials, light count) and per emitter `light` (class, colour, energy, range, emitter centre). Geometry uses metres and Blender's glTF
 basis `(x,y,z) -> (x,z,-y)`: bow +X, dorsal +Y. The rig keeps its canonical Blender coordinates and declares them; unknown physics stays
@@ -649,12 +651,14 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Short assignments, Distance and speed | where on the ship, how far out | `ship_picture.gd`, `distance_picture.gd` |
 | Controls (F10) | where the key is | `keyboard_picture.gd`; "every context" and small windows keep the list |
 | Stops on the walk's map | the order of the walk and the ring | `stop_line.gd` |
+| A space suit taken apart (suit-up point; any suit stand) | what each layer lies on, and what it keeps out or in | `scripts/suit/suit_picture.gd` round the suit itself (`suit_stage.gd`), with a moving cut through the layer (`suit_section.gd`) |
 | Out of a turning ring | how far out on the ring, and the weight there | `eva/ring_exit/ring_exit_picture.gd`: rim, roof, spoke, still hub, main airlock |
 | Trainings: the air unit, the ECLSS bay | the air and the coolant that pass through the machines | `machines_picture.gd`: the pipes' strokes travel while something flows |
+| The making rooms of ring B | all the metal as one bar; warmth against field; the drone, its way and its job; the room and the way down | `scripts/making/pictures/`, one file a room |
 | Trainings: ring A's air | the bulkhead, the fans or the sector a switch acts on | `ring_picture.gd` with `ring_scene.gd`: nine compartments evenly round the ring, in the colour of the gas |
 | Trainings: the ops console | the line that feeds a load, the tie between the two | `power_picture.gd` |
 | Trainings: the intercom | who goes where | `errand_picture.gd`: a row for every goal, a letter for every pair that can be sent |
-| A machine of the rings: Touch, Open, a part's reason | the loop between the people and the machine, the way through its parts, the same scene with and without the part | `scripts/machines/pictures/`: `machine_loop.gd`, `machine_opened.gd`, `reason_picture.gd` |
+| A machine of the rings: Touch, Open, a part's reason | the loop between the people and the machine, the way through its parts, the same scene with and without the part | `scripts/machines/pictures/`: `machine_loop.gd` (cooling: `heat_loops.gd`, power: `ring_lines.gd`), `machine_opened.gd`, `reason_picture.gd` |
 
 The trainings' consoles (`WfTrainingConsole`, one subclass beside each training in `scripts/deadship/`) read the training and press its own
 choices (`_items()`, Use for the next one, Ops to do it), so keys, fingers and checks take the same path. A finger or the mouse presses a switch
@@ -663,21 +667,65 @@ aside (`whole_screen` in the touch state) and the body stands still. The touch p
 `web_check.py --part training` presses on an emulated phone.
 
 **Machine panels.** A machine a visitor can see, touch and open is one file in `scripts/machines/bays/`; the walk finds it there
-(`WfMachinePoints`), no other file changes. `air_unit.gd` is the example. The file extends `WfMachine` and gives:
+(`WfMachinePoints`), no other file changes. `air_unit.gd` is the example, `heat_pump.gd` and `power_lines.gd` have more than one lever. The file
+extends `WfMachine` and gives:
 
 | | What to fill in |
 | --- | --- |
-| Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon` |
+| Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon`; `stands_in` while the bay is not built |
 | See | `runs()`, `in_ink()`, `out_ink()`: the lit sign over the bay (`WfMachineSign`) turns and carries both colours, or stands still and red |
-| Touch | `set_running()`, `lever_name()`, `dial()` (where the needle stands, good up to, bad from), `said()` (one short sentence a state), `time_waits()` (ship time stops before anybody comes to harm) |
-| Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
+| Touch | `throw_the_lever()` and `lever_name()`, or `levers()` for several; `dial()` (where the needle stands, good up to, bad from) and `also()` (other dials of the ring), from `WfRingDials` where they are shared; `said()` (one short sentence a state); `state_now()` when more than `runs()` changes the levers |
+| Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it, and `opened_says()`: what is study value and what is OPEN (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
 
-Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, water and power for all panels, on `WfRingServices` and its log,
-kept in `WfSession.habitat`; never start a second model. The engineer's lesson and the trainings have their own copies, and trainings show no
+Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, power, water, waste and food for all panels, on `WfRingServices`
+with `WfRingProvisions` (joined in `WfProvisionedServices`) and one log, kept in `WfSession.habitat`; never start a second model. What people do
+with water, waste and food goes through `live.provide(["swap", "A"])` (the events of `WfRingProvisions.apply`, and `["ahead", days]`). It sets the
+clock for every panel: `waits()` stops ship time before anybody comes to harm, `pace_h_s()` slows it while the ring warms fast. A story of days
+moves only water, waste and food, in whole hours, while air and heat wait: `goes_its_own_pace()` with `WfDaysAhead`. The engineer's lesson and the trainings have their own copies, and trainings show no
 machine panels. An unknown value stays out of the dial and is named open in words. `touch_picture()` and `draw_heart()` can be replaced when the
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
 web package's native checks; it visits every file in the folder.
+
+A machine whose bay is still closed names a corridor lamp beside it in `stands_in`: visitors see nothing of it, the check and
+`scenes/excursion.tscn -- --tour --closed-bays` find its panel there, and with the bay in the package it moves into it by itself. Cooling
+(A 165°, pack `ring_a_heat_bay`) and power (A 105°, pack `ring_a_power_bay`) wait that way. `WfRingTells` is what the walk itself notices of the
+live ring: lamps go dark with their load, and a sentence says once when it gets warm or stale. The power panel cuts a line with the service log's
+`open` and `reset`; its load switches act in both rings, because both hang on the same two lines.
+
+**Water and waste (#385).** Both panels show SYS-004 as it runs in ring A. At the water bay (A 195°, pack `ring_a_water`) slime grows by days until the
+membranes pass less than people use and used water piles up; time waits with three days of clean water left, and fresh membranes fill the tank again.
+At the waste bay (A 210°, pack `ring_a_waste`) the dryer works off the wet waste by hours, water comes back and bricks are pressed; with the dryer off
+the bin fills. The marks on the waste dial are PROTOTYPE. The share of water won back is the study's value and shown as such; the ship's own share, the growth of slime
+on board and the use of the bricks are OPEN.
+
+**Safety and balance (#386).** Both keep the ship's numbers in a pure module, which writes them with a rehearsed run as JSON for the game; the game's copy
+counts for itself and is compared with that run in the check. A machine with a model of its own loads it in `prepare()`, sets its own time with
+`pace_h_s()` and `waits()`, and ends what the visitor holds in `let_go()`; what only this machine does is tried by the file of the same name in
+`machines/checks/`.
+
+| Model | What it holds |
+| --- | --- |
+| `ring_leak.py`, `systems/ring_leak.gd` (`WfRingLeak`), `data/ring_leak.toml` | a 6 mm hole in the section behind the door beside the kit: air lost through it, the pull on the doors, foam that sets, new air from bottles, a plate for good. The machine's `holds_the_door()` keeps the real doors of that section shut from outside for the visitor, the automatic doors and the crew; from inside they open, and time waits before the air is too thin |
+| `ring_trim.py`, `systems/ring_trim.gd` (`WfRingTrim`), `data/ring_trim.toml` | twelve people on one side of the ring, water in three stores, and the wobble that is left. The wobble is taken as linear in the unbalance |
+
+Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md), switched off until the bays are open.
+
+**Atlas rules.** Each rule of the universe is one file in `scripts/atlas/rules/`; the Atlas finds it there (`WfAtlas`), no other file changes.
+`heat_never_disappears.gd` is an example. The file extends `WfAtlasRule` and gives:
+
+| | What to fill in |
+| --- | --- |
+| Where | `ring`, `bay_deg` (0 to 345 in steps of 15), `room` as it reads in "you will meet it in the ..." |
+| Say | `name` (up to about 22 letters, it stands on a phone beside its icon), `says` in one or two short sentences, `icon` |
+| Try | two or three `add_try(name, icon, what happens)`: ways to break the rule, and why it holds |
+| Show | `draw(on, within, tried, seconds)`: one scene, `tried` is `NO_TRY` or the number of the try (`atlas_look.gd`, `machine_look.gd`) |
+
+A rule lights up once its own bay is explored, and a bay is explored once a visitor has opened anything in it: a machine, a learning point or the
+Atlas itself. So a bay with a machine needs nothing more. A room without one names an exported part in `stands_at`; Use there shows the rule. The
+bays explored are kept in `WfSession.habitat["atlas"]`; there is no score and nothing is locked. The table and the wall map stand in the detail
+pack `ring_a_atlas`; until it is switched on the Atlas shows only with `--with-atlas`, at the shut wall of its bay. Check: `scenes/excursion.tscn
+-- --check-atlas --with-atlas --tour` (WF_GODOT_ATLAS), in the web package's native checks; it picks up every rule in the folder.
 
 A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
 the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).
@@ -685,6 +733,17 @@ the buttons bright until the visitor has moved (`resting_controls.gd` otherwise 
 `menu_icons.gd` is the one icon family (vectors on a 24-unit grid, as `wos.ICONS` on the site) and says which icon an action wears
 (`OF_ACTION`), on the touch buttons, the small screen, the keyboard and the menus alike. `menu_look.gd` holds the colours: amber is chosen or
 next, green is where you are, grey is shut. One-question dialogs (setup, a key already in use) stay dialogs.
+
+**Making rooms (#402, trial, off by default).** Fabrication bay (135°), lattice lab (150°), drone dock (165°) and burn deck (315°) of ring B are
+machine panels whose page follows a piece of work instead of a lever. With `--with-ring-b-making` the walk puts them at their bays, or at the shut
+fronts while the bays are closed (`WfMakingPoints`). A room is one file in `scripts/making/rooms/` that extends `WfMakingRoom`: `choices()` (what can be
+done now, one of them the next step), `said()`, `pass_seconds()`, `touch_picture()` and `rule()`, the one sentence it teaches with its picture. They
+are practice pieces of their own and change nothing in `WfLiveRing`. Opening one marks its bay as explored in the Atlas.
+
+- Numbers: `data/ring_b_making.toml` (PROTOTYPE). `src/wayfarer/ring_b_making.py` adds the lattice law, the drone's shapes, the ring's weight and the
+  thrust load from their owners and writes `data/simulations/wf_ring_b_making.json`; rerun it after one of them changes.
+- Furniture: the detail pack `ring_b_making`, switched off until #403 opens the bays.
+- Check: `scenes/excursion.tscn -- --check-making --with-ring-b-making --tour` (`check_making.gd`, `WF_GODOT_MAKING`).
 
 **Voyage (#202).** `WfSession.fly("voyage")` starts the flight (`"training"`, the #88 scenario, only with `--training` for check `flight`); `WfVoyage` (`scripts/flight/voyage.gd`) extends `WfFlightModel` with the
 phases MOORED, TOW, CLEAR, TURN, BURN, COAST, FLIP, BRAKE, PORT and LOST and reads `generated/wf_voyage_v1.json` (copied like the training

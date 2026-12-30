@@ -246,6 +246,10 @@ func reset_breaker(st: Dictionary, bus: String) -> void:
 	st["breaker"][bus] = true
 	st["log"].append([st["t_s"], "breaker", bus, true])
 
+func open_breaker(st: Dictionary, bus: String) -> void:
+	st["breaker"][bus] = false
+	st["log"].append([st["t_s"], "breaker", bus, false])
+
 func set_converter(st: Dictionary, bus: String, on: bool) -> void:
 	st["conv_on"][bus] = on
 	st["log"].append([st["t_s"], "converter", bus, on])
@@ -521,6 +525,23 @@ func step(st: Dictionary, dt: float) -> void:
 	unpack_y(st, out)
 	st["t_s"] = float(st["t_s"]) + dt
 	st["plan"] = plan
+
+# ---- what a model that carries more than air, heat and power adds to a step of the log (WfProvisionedServices) -------------------------
+
+func before_step(_st: Dictionary) -> void:
+	pass
+
+func flows_over(_st: Dictionary, _plan: Dictionary, _dt: float) -> Dictionary:
+	return {}
+
+func add_flows(_dy: PackedFloat64Array, _flows: Dictionary) -> PackedFloat64Array:
+	return _dy
+
+func take_in(_st: Dictionary, _flows: Dictionary, _from: PackedFloat64Array, _dt: float) -> void:
+	pass
+
+func provide(_st: Dictionary, _event: Array) -> String:
+	return "this model carries no provisions"
 
 # ---- ledgers and readouts ------------------------------------------------------------------------------------------------------------
 

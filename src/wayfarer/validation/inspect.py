@@ -60,7 +60,7 @@ def detail_checks(s,root,path,objects,detail_assets):
     """Modular detail (docs/MODULES.md). In a detail asset: only production detail, its contract stamps current (anchor frame, pack inputs).
     In any host: exactly one detail instance per pack assembly anchored there, the registered asset, parented to its anchor object with an
     identity local transform, and the anchor object at its pure frame. Returns a short report."""
-    reg=modules.registry(root);anchors=modules.anchors(s,reg);asm=modules.assemblies(s['detail_packs']);out={}
+    reg=modules.registry(root);anchors=modules.anchors(s,reg);asm=modules.linked(s['detail_packs']);out={}
     stem=path.stem
     if stem in detail_assets:
         a=detail_assets[stem];t=asm[a];coll=bpy.data.collections[stem]
@@ -808,8 +808,8 @@ def inspect(root=ROOT, output=None, scope=None):
     parts=lambda p:set(p.relative_to(assets).parts)
     files=sorted(p for p in assets.rglob('*.blend') if not {'milestones','studies'}&parts(p))
     # FGR-002: exactly the components, the subsystems and the one vehicle. Retired files (build.RETIRED) are moved to milestones/ by a full build.
-    # Modular detail (docs/MODULES.md): plus one detail asset per registered pack assembly, under detail/.
-    detail_assets={modules.asset_name(a):a for a in modules.assemblies(s['detail_packs'])}
+    # Modular detail (docs/MODULES.md): plus one detail asset per assembly of a switched-on pack, under detail/.
+    detail_assets={modules.asset_name(a):a for a in modules.linked(s['detail_packs'])}
     expected={*(f'components/WF_{n}.blend' for n in COMPONENTS),*(f'subsystems/WF_{n}.blend' for n in SUBSYSTEMS),s['vehicle']['asset']+'.blend',
               *(f'{modules.ASSET_DIR}/{n}.blend' for n in detail_assets)}
     found={str(p.relative_to(assets)) for p in files}

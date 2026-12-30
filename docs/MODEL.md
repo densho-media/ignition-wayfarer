@@ -1983,6 +1983,23 @@ renders `presentation/circulation_preview.py` (whole ring with the fill cut away
   an internal liner shielded by the fill. Trade-off and conditions: `references/evidence/circ001_tradeoff_2026-10-31.md`. The owner rows
   above still report the conflict until the owner canonizes or rejects it.
 
+## Galley, long table and wash room (LIVING-BAYS, switched off)
+
+Three detail packs furnish ring A's places at 315, 330 and 345 degrees (`ra_galley`, `ra_long_table`, `ra_wash`). All are PROTOTYPE and
+off until those bays open in the ship; until then the ship, its export and the walk are the same as without them.
+`src/wayfarer/living_bays.py` holds their common frame, the fall in the spinning ring, places for the crew's routines and
+`wf_living_rooms.json`, which the walk reads and which is written only when a pack is on. The packs' numbers stay in their own files.
+
+- **Galley.** Soup poured from 0.52 m above the bowl lands 7 cm beside the plumb line. Pots, boards and all twelve bowls are clamped or latched.
+- **Long table.** Twelve seats on six cradles. In spin each cradle stands square to its own floor, so the table bends with the ring; a
+  quarter turn about each cradle's own pivot lines the tops up flat for thrust. The bowls go back to the galley before the turn.
+- **Wash and laundry.** Shower water let go 2.04 m up lands 0.54 m beside the point under the head, inside the tray. The washers' axes
+  lie along the ship, like the ring's own, so the turning ring does not twist them. They stand at the end away from the berths and do
+  not spin while the door `CIRC.A1N` is open.
+
+Open: the strength of a bay's shut front as the floor under thrust, the loads of the cradles' pins against a chosen section, and the
+mass of the three rooms in the ship's mass model.
+
 ## Ring B route in the M7 grammar (Phase 4 S8a)
 
 The detail pack `ring_b_transfer` (WF-RING-B) gives ring B's route the accepted M7 standard (owner P4-INT zone Z4: ring B transfer and
@@ -2553,6 +2570,23 @@ restart) and the line-replaceable parts (ECLSS fan, coolant pump, converter fami
 capacities and the loads are PROTOTYPE (the whole-ship load `power.rating` and the survival reserve's capacity are OPEN). The
 package `wf_ring_services.json` carries a model proof; `godot/scripts/systems/ring_services.gd` (`WfRingServices`) must reproduce it
 at relative 10⁻⁹ before a scenario starts. Tests: `tests/test_ring_services.py` (11).
+
+**Ring provisions (SYS-004).** `src/wayfarer/ring_provisions.py` gives the water, waste and food of both rings, coupled to SYS-003 without a
+second model of the air: it adds machines (membranes 1 kW, dryer 0.5 kW, farm lamps) to a copy of SYS-003's equipment list and passes it each
+ring's vapour, the CO₂ plants take, and the power that leaves as vapour or plant matter. Water: drinking, washing and urine go through membranes
+at the owner's 90 % scenario; slime doubles about every 6 days (LITERATURE range 2.3–15.4 days) and leaves a quarter of the flow at full
+cover (PROTOTYPE) until a swap. Waste: brine, trash and plant waste are dried, the vapour returns through the cooling coil, bricks remain.
+Food: plantings of staggered age grow by light, CO₂, humidity and water at NASA BVAD 2022 rates (leaf, fruit, potato, wheat); the crew eat fresh
+food first, the owner's 10,000 kg store covers the rest. Rates, sources and the OPEN list: `data/ring_provisions.toml`. Mass, plant carbon and food
+ledgers close. Two layouts: `today` (4 m² of Garden trays per ring) and `farms` (three bays of 31 m² more, PROTOTYPE).
+What it says for twelve people, membranes swapped monthly: today's Garden gives 0.5 % of the calories and 1 % of the oxygen, and the store lasts
+458 days; with the farm bays 10.6 %, 23 % and 509 days. Of potatoes alone, twelve need about 10 bays for oxygen and 14 for calories, at 135 W of lamps
+per m² averaged over the day. The water loop needs no makeup while the dryer runs, because packaged food and breathing bring water in; the gain is about what making
+the missing oxygen would take, which is OPEN and not drawn. The farm lamps pass what a ring's one 16 kW heat pump can carry: with the Garden and Lab
+lights off, ring B holds its bay, ring A only with the wheat dark. In an empty ring the plants use up the CO₂ and stop.
+Beside the package `wf_ring_provisions.json` stand a 36 h coupled proof and a 60-day one (`wf_ring_provisions_cases.json`); `godot/scripts/systems/ring_provisions.gd` (`WfRingProvisions`) must
+reproduce both at relative 10⁻⁹ (native check `ring_provisions`). The machine panels' one live ring carries it in the service log (`WfProvisionedServices`).
+Tests: `tests/test_ring_provisions.py` (14).
 
 **Deadship DS-2C "Borrowed Air" and DS-3 "Dark Bus" (training challenges, unscored).** Both run on SYS-003 through one scenario machine,
 `src/wayfarer/ship_ops.py` (`Run`), mirrored by `godot/scripts/deadship/ship_ops.gd` (`WfShipOps`). The scenarios

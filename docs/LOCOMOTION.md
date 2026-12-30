@@ -82,6 +82,10 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   doorway's collider is solid until it is fully open. The leaves are found through the manifest's `source_name` (the package names
   nodes by export id): looked up by source name directly they were never found, so Use only dropped an invisible wall and the shut
   leaf stayed where it was, which read as walking through a closed door.
+- **Living rooms** (`godot/scripts/rooms/`, only when the package holds `wf_living_rooms.json`). Use pours the soup, runs the shower, turns
+  the long table between spin and thrust, and starts the washers. Drops fly the same straight way as the weight lesson's
+  (`WfSpinFall`). The table waits while a person stands in its swing; the washers stop when the berths door opens.
+  `--check-living-rooms` walks to all four.
 - **Forward on the rails.** Forward leads to the tour's next checkpoint and Back away from it; on a ladder Forward goes on the way the
   climb began. The way is decided when the key goes down and kept until it is released (`forward_sign`, `_line_cmd`), so a bend or the
   drum cannot turn the body round. While the body moves, the view turns along the path unless the visitor has just turned it. Without a

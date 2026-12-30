@@ -17,7 +17,7 @@ const RANGE_K := 8.0
 const OVERLOAD := 16
 const GUARDS := 20
 const OPERATIONS := {"fail": 1, "repair": 1, "move": 2, "switch": 3, "isolate": 3, "shed": 1, "economy": 2, "occupants": 2, "fusion": 1, "restart": 0,
-	"tie": 1, "reset": 1, "converter": 2}          # operation -> number of arguments
+	"tie": 1, "reset": 1, "open": 1, "converter": 2, "provide": 1}          # operation -> number of arguments
 
 var rs: WfRingServices
 var step_s := STEP_S
@@ -224,7 +224,9 @@ class Play:
 				rs.set_fusion(st, true)
 			"tie": rs.set_tie(st, a[0])
 			"reset": rs.reset_breaker(st, a[0])
+			"open": rs.open_breaker(st, a[0])
 			"converter": rs.set_converter(st, a[0], a[1])
+			"provide": return rs.provide(st, a[0])
 		return ""
 
 
@@ -242,6 +244,7 @@ class Attempt:
 	var k1: PackedFloat64Array
 	var guards0: PackedFloat64Array
 	var ends_in_crossing := false
+	var flows := {}                # what WfRingServices.flows_over() adds over exactly this step
 	var _coil_inputs := []
 	var _can_overload := false
 	var _spare_W := 0.0
@@ -255,6 +258,7 @@ class Attempt:
 		st["breaker"] = from["breaker"].duplicate()
 		st["trips"] = []
 		st["log"] = []
+		rs.before_step(st)
 		plan = rs.settle(st)
 		y0 = rs.pack_y(st)
 		k0 = rs.derivs(st, plan, y0)
@@ -299,6 +303,8 @@ class Attempt:
 				y[STORES + 7] -= short
 				y[STORES + 8] += short
 		rs.unpack_y(to, y)
+		if not flows.is_empty():
+			rs.take_in(to, flows, y0, h)
 		to["breaker"] = st["breaker"].duplicate()
 		to["t_s"] = end_s
 		var crossed := []
@@ -314,14 +320,21 @@ class Attempt:
 
 	func _integrate(over_s: float) -> void:
 		h = over_s
-		var k2 := rs.derivs(st, plan, WfRingServices._axpy(y0, 0.5 * h, k0))
-		var k3 := rs.derivs(st, plan, WfRingServices._axpy(y0, 0.5 * h, k2))
-		var k4 := rs.derivs(st, plan, WfRingServices._axpy(y0, h, k3))
+		flows = rs.flows_over(st, plan, h)
+		if not flows.is_empty():
+			k0 = _slope(y0)
+		var k2 := _slope(WfRingServices._axpy(y0, 0.5 * h, k0))
+		var k3 := _slope(WfRingServices._axpy(y0, 0.5 * h, k2))
+		var k4 := _slope(WfRingServices._axpy(y0, h, k3))
 		y1 = PackedFloat64Array()
 		y1.resize(y0.size())
 		for i in y0.size():
 			y1[i] = y0[i] + h / 6.0 * (k0[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i])
-		k1 = rs.derivs(st, plan, y1)
+		k1 = _slope(y1)
+
+	func _slope(y: PackedFloat64Array) -> PackedFloat64Array:
+		var dy := rs.derivs(st, plan, y)
+		return dy if flows.is_empty() else rs.add_flows(dy, flows)
 
 	func _cubic(u: float, row: int) -> float:
 		return y0[row] + u * u * (3.0 - 2.0 * u) * (y1[row] - y0[row]) + h * u * (1.0 - u) * ((1.0 - u) * k0[row] - u * k1[row])

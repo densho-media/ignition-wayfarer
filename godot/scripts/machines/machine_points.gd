@@ -8,6 +8,7 @@ const FOLDER := "res://scripts/machines/bays"
 var machines: Array = []                # of {"machine": WfMachine, "mesh": MeshInstance3D, "sign": WfMachineSign}
 var live := WfLiveRing.new()
 var sheet: WfMachineSheet = null
+var tells: WfRingTells = null
 
 func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dictionary) -> void:
 	super(by_name, layer, owner, manifest)
@@ -18,6 +19,7 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 		by_source[str(record.get("source_name", ""))] = str(record.get("node", ""))
 	for file in files():
 		_take_in(load(FOLDER.path_join(file)).new(), by_name, by_source)
+	tells = WfRingTells.new(live, owner, manifest)
 	sheet = WfMachineSheet.new(live)
 	sheet.stand_over(layer)
 	sheet.left.connect(close)
@@ -35,13 +37,23 @@ static func files() -> Array:
 
 func _take_in(machine: WfMachine, by_name: Dictionary, by_source: Dictionary) -> void:
 	var mesh := _mesh(by_name.get(by_source.get(machine.bay, machine.bay)))
+	if mesh == null and machine.stands_in != "":
+		if not shows_closed_bays():
+			return
+		mesh = _mesh(by_name.get(by_source.get(machine.stands_in, machine.stands_in)))
+		machine.sign_above_deck_m = 0.0
 	if mesh == null:
 		push_warning("machine %s: its bay %s is not in the package" % [machine.name, machine.bay])
 		return
 	machine.live = live
+	if not machine.prepare():
+		return
 	var sign := WfMachineSign.new(machine)
 	sign.hang_on(mesh, _up_in(mesh))
 	machines.append({"machine": machine, "mesh": mesh, "sign": sign})
+
+static func shows_closed_bays() -> bool:
+	return WfMachinesCheck.asked() or "--closed-bays" in OS.get_cmdline_user_args()
 
 ## Towards the axis of the mesh's ring, in the mesh's own frame.
 func _up_in(mesh: MeshInstance3D) -> Vector3:
@@ -78,6 +90,19 @@ func in_reach(p: Vector3, zone: String) -> int:
 		if nearest >= 0:
 			return nearest
 	return super(p, zone)
+
+## Why the ring's door stays shut, or "" while nothing holds it. Nobody is kept in: from inside the closed section every door opens.
+func holds_shut(door_id: String) -> String:
+	for q in machines:
+		var machine: WfMachine = q["machine"]
+		if machine.holds_the_door(door_id) and not machine.is_behind_the_doors(_turned_rad()):
+			return machine.why_shut()
+	return ""
+
+## How far round the ring the visitor stands, from the middle of its first sector.
+func _turned_rad() -> float:
+	var p: Vector3 = host.actor.global_position
+	return atan2(p.y, -p.z) - float(host.stages["circuit"][host.walk_zone]["phase_rad"])
 
 ## A machine and the engineer's lever or the engineer may stand side by side: Use goes to the one the visitor looks at.
 func is_looked_at_before(other: Vector3) -> bool:
@@ -118,6 +143,7 @@ func close() -> void:
 	if not is_machine(open):
 		super()
 		return
+	machine_at(open).let_go()
 	open = -1
 	sheet.close()
 
@@ -132,3 +158,9 @@ func update(p: Vector3, zone: String, size: Vector2) -> void:
 		super(p, zone, size)
 	elif in_reach(p, zone) != open:
 		close()
+	if tells != null:
+		tells.update(zone, not is_machine(open))
+
+func count_line() -> String:
+	var fares := tells.line(host.walk_zone) if tells != null else ""
+	return super() if fares == "" else super() + "\n" + fares

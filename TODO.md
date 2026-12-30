@@ -674,7 +674,7 @@ physical item once, reuse existing envelopes and do not fund components twice. N
   contamination/pressure separation and SP-45's general-storeroom role; verify its aft-down entrance.
   **Done when:** selected equipment, stock, access and utilities fit and their source allocations close. S&E 42 fabrication/mining
   candidates remain studies until actually selected; no full industrial plant implied by the workshop proxy.
-  G01 allocation (2026-10-31): the SP-46 sealed waste point exists; a waste bay with compactor/dryer, quarantine and exhaust is not placed;
+  G01 allocation (2026-10-31): the SP-46 sealed waste point exists; a waste bay with dryer and press is ready but switched off (A 210°, #385), its quarantine and exhaust are not placed;
   spares stock and machine bays, shield repair stock (S29, with I/F12) and SP-49 suit support (after D04) wait here.
 
 - [ ] **G04 — Validate survival/failure coverage. AFTER G02/G03 and relevant F/H/I.** Reconcile S&E 38 requirements, 39 failure scenarios
@@ -759,7 +759,8 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   POL-015 selection pending), the out-of-date 55/47 SPACE statuses and the thermal owner conflicts in the plan to report; the drive
   waste heat, loop heat capacity and sunlight inputs for a real thermal clock (40!B11/B13/B15, OPEN); life support waits on the O₂ and water stores, O₂ recovery, Garden yield and ECLSS power (38 S02/S03/
   S05/S10, OPEN); D one fault chain from 39; F light time and detection uncertainty from the
-  Eye workbook. No library is imported; the first import needs `references/THIRD_PARTY.md` (POL-010/011).
+  Eye workbook. Water, waste and food run as a PROTOTYPE model since #395 (SYS-004); its OPEN list is in `data/ring_provisions.toml` (water recovery of the ship's own membranes first), the water and waste bays wait switched off in the packs `ring_a_water` and `ring_a_waste` (#385) until step 2 opens them (#399), and the farm
+  bays need cooling of their own before all their lamps can burn. No library is imported; the first import needs `references/THIRD_PARTY.md` (POL-010/011).
   **Done when:** each milestone has its owner rows, a playable view, checks against the owner values and its OPEN list.
 
 - [ ] **UJ — Learning journey in the walk (Tale 30_UNIFIED_JOURNEY UJ-001..014; owner brief 2026-10-29). STATIONS BUILT 2026-10-30.**

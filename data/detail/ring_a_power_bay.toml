@@ -1,0 +1,61 @@
+# Detail pack ring_a_power_bay (docs/MODULES.md): the two power lines of ring A and their breakers, in the bay at 105 degrees, open to view behind the bay's clear front.
+# Switched off until the bay is opened (#399). Every value is a PROTOTYPE choice; place of a part = metres along the ring from 105 degrees.
+# Which load hangs on which line is the ring services' own table (src/wayfarer/ring_services.py); here are only the names on the breakers.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Two power lines that mirror each other: each with its own feed and six breakers, a fire wall on both sides of the tie that joins them, and the survival pack under the tie."
+
+[assembly."RA.POWER"]
+anchor = "WF-RING-A.BAY.1.105"
+zone = "ring-A bay 105 deg, power bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params]
+place = "A105"
+along_m = [-3.475, 3.475]
+equipment_kg = 3300.0          # design value of the finished bay (lab/studies/habitat-bays)
+frame_at_m = [-3.38, -2.06, -0.64, 0.64, 2.06, 3.38]
+feed_at_m = { A = 2.72, B = -2.72 }
+breakers_at_m = { A = 1.35, B = -1.35 }
+tie_at_m = 0.0
+name_height_m = 0.075
+breaker_name_height_m = 0.048
+[params.breaker_names]
+CO2 = "AIR UNIT"
+P1 = "PUMP 1"
+HP = "HEAT PUMP"
+VENT = "FANS"
+LIGHT = "LIGHTS"
+LAB = "LAB"
+CHX = "COOLER"
+P2 = "PUMP 2"
+TCC = "TRACE GAS"
+AV = "AVIONICS"
+GALLEY = "GALLEY"
+GARDEN = "GARDEN"
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+ra7_shell = [0.30, 0.33, 0.36, 0.45, 0.35]
+ra7_drawer = [0.58, 0.60, 0.62, 0.45, 0.10]
+ra7_copper = [0.62, 0.32, 0.17, 0.35, 0.85]
+ra7_line_a = [0.80, 0.42, 0.06, 0.40, 0.0]
+ra7_line_b = [0.06, 0.28, 0.72, 0.30, 0.0]
+ra7_wall = [0.72, 0.70, 0.64, 0.85, 0.0]
+ra7_insulator = [0.42, 0.14, 0.09, 0.25, 0.0]
+ra7_pack = [0.12, 0.42, 0.22, 0.45, 0.0]
+ra7_dark = [0.035, 0.04, 0.045, 0.80, 0.0]

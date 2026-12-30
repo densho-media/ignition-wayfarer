@@ -48,26 +48,29 @@ static func _quad(size: Vector2, ink: Color) -> MeshInstance3D:
 	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return quad
 
-## On the bay's face towards the room; up is the way to the ring's axis, in the bay mesh's own frame.
 func hang_on(bay: MeshInstance3D, up: Vector3) -> void:
 	bay.add_child(self)
+	var face := on_the_face(bay, up)
 	var box := bay.get_aabb()
+	var deck := minf(box.position.dot(up), box.end.dot(up))
+	transform = Transform3D(face.basis, face.origin + face.basis.z * PROUD_M + up * (deck + machine.sign_above_deck_m - box.get_center().dot(up)))
+
+## The middle of the part's face towards the room, looking out of it; up is the way to the ring's axis, in the part's own frame.
+static func on_the_face(part: MeshInstance3D, up: Vector3) -> Transform3D:
+	var box := part.get_aabb()
 	var thin := 0
 	for i in 3:
 		if absf(up[i]) < 0.5 and (absf(up[thin]) >= 0.5 or box.size[i] < box.size[thin]):
 			thin = i
 	var out := Vector3.ZERO
 	out[thin] = -signf(box.get_center()[thin])
-	var deck := minf(box.position.dot(up), box.end.dot(up))
-	var centre := box.get_center()
-	transform = Transform3D(Basis(up.cross(out).normalized(), up, out),
-		centre + out * (0.5 * box.size[thin] + PROUD_M) + up * (deck + machine.sign_above_deck_m - centre.dot(up)))
+	return Transform3D(Basis(up.cross(out).normalized(), up, out), box.get_center() + out * 0.5 * box.size[thin])
 
 func _process(dt: float) -> void:
 	var runs := machine.runs()
 	if runs and not WfMachineLook.is_calm():
 		_seconds += dt
-	_icon.rotation.z = -TAU * TURNS_S * _seconds
+	_icon.rotation.z = -TAU * TURNS_S * _seconds if machine.sign_turns else 0.0
 	_icon.modulate = machine.out_ink() if runs else WfMenuLook.WARNING
 	var room := (WIDE_M - ICON_M) * 0.5
 	for way in _ways:
