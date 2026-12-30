@@ -136,8 +136,11 @@ func _process(dt: float) -> void:
 	keep_layout()
 
 func _let_time_pass(dt: float) -> void:
-	if live.waits() == WfLiveRing.Waits.FOR_NOTHING and not (visible and machine.waits()):
-		live.pass_time(dt, machine.pace_h_s() * WfLiveRing.HOUR_S if visible and page == Page.TOUCH else 1.0)
+	if live.waits() != WfLiveRing.Waits.FOR_NOTHING or visible and machine.waits():
+		return
+	var is_watched := visible and page == Page.TOUCH
+	if not is_watched or not machine.goes_its_own_pace(dt):
+		live.pass_time(dt, machine.pace_h_s() * WfLiveRing.HOUR_S if is_watched else 1.0)
 
 func _unhandled_input(e: InputEvent) -> void:
 	super(e)

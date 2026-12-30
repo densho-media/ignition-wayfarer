@@ -8,6 +8,7 @@ package the walk reads, all from the saved assets and tracked inputs:
   wf_eva_ops.json                                              data/simulations/ (EVA-OPS-001, src/wayfarer/eva_ops.py)
   wf_flight_v1.json                                            data/simulations/ (WF-9 #93: the #88 flight, imported for the helm)
   wf_voyage_v1.json                                            data/simulations/ (#202: src/wayfarer/voyage_scenario.py)
+  wf_ring_b_making.json                                        data/simulations/ (#402: src/wayfarer/ring_b_making.py)
   wf_cooling_exercise_v1.json                                  data/simulations/ (#249: src/wayfarer/cooling_exercise.py)
   wf_flight_exercises_v1.json                                  data/simulations/ (#253: src/wayfarer/flight_exercises.py)
   characters/                                                  `workflow.py play-characters` (LOCO-001/002): the player and the Y155
@@ -72,6 +73,7 @@ FIRST_SHIFT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--',
 RING_EXIT_CHECK = ['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--quit-after', '60000', '--', '--check-ring-exit']
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
 SUIT_ROOM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-suit-room', '--with-suit-room', '--tour']
+MAKING_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-making', '--with-ring-b-making', '--tour']
 SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
@@ -138,7 +140,7 @@ DATA_FILES = 'generated/*.json, generated/characters/*.json, solar/*.json'
 COMPACT_DATA_FILES = f'generated/*{shared_json.SUFFIX}'
 COMPACT_READER = 'scripts/shared_json.gd'
 SERVICE_LOG_CASES = 'wf_service_log_cases.json'      # read by the native check only
-RING_PROVISIONS = 'wf_ring_provisions.json'      # read by the native check only until a bay shows it (#385, #387)
+RING_PROVISIONS_CASES = 'wf_ring_provisions_cases.json'      # read by the native check only
 CORRIDOR_READER = 'scripts/excursion/corridor_fittings.gd'
 SHARED_SHIP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-shared-ship', '--tour']   # #352: six round trips on one ship
 KEPT_VIEWS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-kept-views', '--tour']   # #317: lists that do not fit, room for views
@@ -177,7 +179,7 @@ def left_out_of_the_browser(project):
     """The browser gets one form of each large data package (#352): the compact one when the staged game can read it, else the JSON; and
     nothing that only a native check reads."""
     unread = shared_json.PACKAGES if (project / COMPACT_READER).exists() else [Path(name).stem + shared_json.SUFFIX for name in shared_json.PACKAGES]
-    return ', '.join(f'generated/{name}' for name in [*unread, SERVICE_LOG_CASES, RING_PROVISIONS])
+    return ', '.join(f'generated/{name}' for name in [*unread, SERVICE_LOG_CASES, RING_PROVISIONS_CASES])
 
 
 def export_presets(tools, shell, packs=None, left_out=''):
@@ -448,6 +450,10 @@ def sound_result(log):
     return marked_result(log, 'WF_GODOT_SOUND')
 
 
+def making_result(log):
+    return marked_result(log, 'WF_GODOT_MAKING')
+
+
 def flight_result(log):
     """The flight check (flight/check_flight.gd, WF-9) from its log: result, failures and its measured notes."""
     text = Path(log).read_text(errors='replace')
@@ -525,6 +531,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
     NativeCheck('return', [], RETURN_CHECK, return_result, False),
+    NativeCheck('making', [], MAKING_CHECK, making_result, False),
     NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
     NativeCheck('machines', [], MACHINES_CHECK, machines_result, False),
@@ -651,6 +658,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_suit_room.json', generated / 'wf_suit_room.json')
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
+    shutil.copy2(root / 'data/simulations/wf_ring_b_making.json', generated / 'wf_ring_b_making.json')
     shutil.copy2(root / 'data/simulations/wf_cooling_exercise_v1.json', generated / 'wf_cooling_exercise_v1.json')
     shutil.copy2(root / 'data/simulations/wf_flight_exercises_v1.json', generated / 'wf_flight_exercises_v1.json')
     if (project / CORRIDOR_READER).exists():

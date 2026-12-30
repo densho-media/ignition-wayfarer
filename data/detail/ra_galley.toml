@@ -1,0 +1,56 @@
+# Detail pack ra_galley (docs/MODULES.md, issue #388): the galley at ring A's 315 degree place. Off until the bay opens in the ship.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation"]
+views = ["threequarter"]
+summary = "Galley of ring A: stores, sink, cutting board, soup station, hob and oven along the bay's forward wall."
+
+[assembly."RA.GAL"]
+anchor = "WF-RING-A.BAY.1.315"
+zone = "ring A, 315 degree place, galley (bay frame: +X to the bow, +Y down in spin, +Z along the ring; floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.20, -2.41, -3.50]
+envelope_max = [1.34, 0.23, 3.50]
+
+[params]
+clear_u_m = [-0.18, 1.335]
+clear_height_m = 2.40
+clear_length_m = 6.92
+front_u_m = 0.72
+back_u_m = 1.325
+counter_height_m = 0.90
+top_m = 0.03
+unit_m = 0.75
+pitch_m = 0.762
+plinth_m = 0.09
+wall_unit_u_m = 0.99
+wall_unit_height_m = [1.42, 2.08]
+pour_along_m = 0.0
+pour_u_m = 0.93
+spout_height_m = 1.47
+bowl_soup_height_m = 0.955
+bowl_radius_m = 0.075
+bowls = 12
+pots_along_m = [-0.17, 0.17]
+pot_radius_m = 0.115
+pot_height_m = 0.16
+bevel_m = 0.004
+
+[materials]
+gal_front = [0.52, 0.20, 0.10, 0.55, 0.0]
+gal_case = [0.70, 0.67, 0.60, 0.55, 0.0]
+gal_top = [0.10, 0.11, 0.12, 0.35, 0.0]
+gal_steel = [0.50, 0.51, 0.52, 0.30, 0.55]
+gal_board = [0.46, 0.29, 0.15, 0.60, 0.0]
+gal_bowl = [0.80, 0.77, 0.69, 0.40, 0.0]
+gal_soup = [0.78, 0.27, 0.04, 0.30, 0.0]
+gal_greens = [0.14, 0.34, 0.06, 0.60, 0.0]
+gal_glass = [0.03, 0.035, 0.04, 0.12, 0.0]
+gal_lamp = [1.0, 0.86, 0.66, 0.30, 0.0, 2.0]
