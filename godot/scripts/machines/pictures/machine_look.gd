@@ -4,11 +4,16 @@ class_name WfMachineLook
 
 const FAN_TURNS_S := 0.8
 const BLADES := 3
+const TANK_FOOT_PX := 6.0
 const CARBON := Color("8b95a3")
 const OXYGEN := Color("ff8a78")
 const HYDROGEN := Color("e6edf5")
 const WATER := Color("6f9df0")
 const VAPOUR := Color("c79bf2")
+const USED_WATER := Color("a9925f")
+const SLIME := Color("86a84f")
+const WET_WASTE := Color("b27a4a")
+const PRESSED := Color("c9b48c")
 const GOOD := Color(0.6, 1.0, 0.85)
 
 static var _calm := WfWebPage.reduced_motion()
@@ -103,15 +108,16 @@ static func methane(on: CanvasItem, at: Vector2, px: float) -> void:
 		_atom(on, at + corner * px, px * 0.72, HYDROGEN, "H")
 	_atom(on, at, px, CARBON, "C")
 
-static func drop(on: CanvasItem, at: Vector2, px: float) -> void:
+static func drop(on: CanvasItem, at: Vector2, px: float, ink := WATER) -> void:
 	var shape := PackedVector2Array([at + Vector2(0, -1.5) * px])
 	for i in 13:
 		shape.append(at + Vector2.from_angle(lerpf(-0.35, PI + 0.35, i / 12.0)) * px)
-	on.draw_colored_polygon(shape, WATER)
+	on.draw_colored_polygon(shape, ink)
 
-static func tank(on: CanvasItem, within: Rect2, filled: float, ink: Color) -> void:
+static func tank(on: CanvasItem, within: Rect2, filled: float, ink: Color, holds := WATER) -> void:
 	var level := within.size.y * filled
-	on.draw_style_box(WfMenuLook.box(Color(WATER, 0.75), Color.TRANSPARENT, 5, 0), Rect2(within.position + Vector2(0, within.size.y - level), Vector2(within.size.x, level)))
+	if level >= TANK_FOOT_PX:
+		on.draw_style_box(WfMenuLook.box(Color(holds, 0.75), Color.TRANSPARENT, 5, 0), Rect2(within.position + Vector2(0, within.size.y - level), Vector2(within.size.x, level)))
 	on.draw_style_box(WfMenuLook.box(Color.TRANSPARENT, ink, 7, 2), within)
 
 ## Where the i-th of `count` travellers is on its way, 0 to 1.

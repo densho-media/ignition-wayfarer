@@ -65,6 +65,10 @@ func why_shut() -> String:
 func time_waits() -> bool:
 	return false
 
+## Moves the ring's time itself, for a story of days; false leaves it to hours_a_second.
+func goes_its_own_pace(_frame_s: float) -> bool:
+	return false
+
 ## What goes in and what comes out, as colours.
 func in_ink() -> Color:
 	return WfMenuLook.CHOSEN.lerp(WfMenuLook.WARNING, WfMachineLook.unwell(dial()))
@@ -82,3 +86,7 @@ func draw_heart(on: CanvasItem, middle: Vector2, radius: float, seconds: float) 
 ## The parts in the order in which things pass through them (WfMachinePart).
 func parts() -> Array:
 	return []
+
+## What the opened machine's page says, with what is study value and what is OPEN.
+func opened_says() -> String:
+	return "Press a part to see why it is there. Simulation: the ship's own unit is not chosen yet."
