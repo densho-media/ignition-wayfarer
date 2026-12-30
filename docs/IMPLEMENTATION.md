@@ -678,6 +678,16 @@ loop or the fan does not fit. Where a bay is also a learning point the machine a
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
 web package's native checks; it visits every file in the folder.
 
+**Rooms with something to do.** The Robocrat dock, signal room, ship brain and spin lab of ring B (`scripts/machines/rooms/`, one file each) extend
+`WfSenseRoom`, a `WfMachine` that goes from beat to beat. `shown()` gives a beat either as a page (`head`, `said`, `picture`, `choices`) or as something
+that happens in the room (`use`, `does`): then the panel makes way and Use stays in charge. `pack` and `stands_at` name the exported part the visitor
+steps up to (`Prod_<pack>_<family>`); a room whose part is not in the package stays away without a word, so a switched-off pack needs no change
+here. `furnish()` hangs up what the walk adds itself through `stage` (`WfSenseStage`: x to the bow, y up from the curved deck, z to the right looking to the
+bow; it rides the ring). The ball falls by `WfSpinFall` with the ring's own rate and deck; the light takes what `WfCoursePlan.light_time_s` gives; the
+blade's time comes from the helm's exercises. The ship brain's crack and the Robocrat are practice and placeholder. Check:
+`scenes/excursion.tscn -- --check-sense-rooms --tour` (WF_GODOT_SENSE), in the web package's native checks; a ship without the rooms gets boxes in their
+places.
+
 A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
 the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).
 

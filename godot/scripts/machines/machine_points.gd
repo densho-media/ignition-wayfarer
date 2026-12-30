@@ -1,13 +1,14 @@
 class_name WfMachinePoints
 extends WfLearning
 ## The machines of the rings beside the learning points: every file in machines/bays is one (WfMachine). Close to a machine Use opens its panel; from
-## farther off the bay's learning point keeps its place. Trainings and their own consoles have no machine panels.
+## farther off the bay's learning point keeps its place. The rooms with something to do (WfSenseRoom) stand in the same list, each once its bay is
+## in the ship. Trainings and their own consoles have no machine panels.
 
 const FOLDER := "res://scripts/machines/bays"
 
-var machines: Array = []                # of {"machine": WfMachine, "mesh": MeshInstance3D, "sign": WfMachineSign}
+var machines: Array = []                # of {"machine": WfMachine, "mesh": MeshInstance3D, "sheet": WfMachineSheet}
 var live := WfLiveRing.new()
-var sheet: WfMachineSheet = null
+var sheet: WfMachineSheet = null        # the one that is open, or was last
 
 func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dictionary) -> void:
 	super(by_name, layer, owner, manifest)
@@ -16,19 +17,39 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 	var by_source := {}
 	for record in manifest.get("nodes", []):
 		by_source[str(record.get("source_name", ""))] = str(record.get("node", ""))
+	sheet = _stand_up(WfMachineSheet.new(live), layer)
 	for file in files():
 		_take_in(load(FOLDER.path_join(file)).new(), by_name, by_source)
-	sheet = WfMachineSheet.new(live)
-	sheet.stand_over(layer)
-	sheet.left.connect(close)
+	open_the_rooms(func(name: String) -> MeshInstance3D: return _mesh(by_name.get(by_source.get(name, name))), layer)
 	if live.was_touched():
 		live.load_once()
 	WfSession.keeping.connect(live.keep_in_session)
 	if WfMachinesCheck.asked():
 		_check = WfMachinesCheck.new()
 		_check.run(owner)
+	elif WfSenseCheck.asked():
+		_check = WfSenseCheck.new()
+		_check.run(owner, layer)
 
-var _check: WfMachinesCheck = null
+var _check: RefCounted = null
+
+func _stand_up(made: WfMachineSheet, layer: CanvasLayer) -> WfMachineSheet:
+	made.stand_over(layer)
+	made.left.connect(close)
+	return made
+
+func open_the_rooms(part_called: Callable, layer: CanvasLayer) -> void:
+	for file in WfSenseRoom.files():
+		_open_the_room(load(file).new(), part_called, layer)
+
+func _open_the_room(room: WfSenseRoom, part_called: Callable, layer: CanvasLayer) -> void:
+	var mesh: MeshInstance3D = part_called.call(room.part_name(room.stands_at))
+	if mesh == null:
+		return
+	room.live = live
+	room.stage = WfSenseStage.new(host, mesh, func(family: String) -> MeshInstance3D: return part_called.call(room.part_name(family)))
+	room.furnish()
+	machines.append({"machine": room, "mesh": mesh, "sheet": _stand_up(WfSenseSheet.new(live), layer)})
 
 static func files() -> Array:
 	return Array(ResourceLoader.list_directory(FOLDER)).filter(func(file): return file.ends_with(".gd"))
@@ -39,9 +60,8 @@ func _take_in(machine: WfMachine, by_name: Dictionary, by_source: Dictionary) ->
 		push_warning("machine %s: its bay %s is not in the package" % [machine.name, machine.bay])
 		return
 	machine.live = live
-	var sign := WfMachineSign.new(machine)
-	sign.hang_on(mesh, _up_in(mesh))
-	machines.append({"machine": machine, "mesh": mesh, "sign": sign})
+	WfMachineSign.new(machine).hang_on(mesh, _up_in(mesh))
+	machines.append({"machine": machine, "mesh": mesh, "sheet": sheet})
 
 ## Towards the axis of the mesh's ring, in the mesh's own frame.
 func _up_in(mesh: MeshInstance3D) -> Vector3:
@@ -59,6 +79,9 @@ func page() -> Control:
 
 func machine_at(i: int) -> WfMachine:
 	return machines[i - stations.size()]["machine"] if is_machine(i) else null
+
+func rooms() -> Array:
+	return range(stations.size(), stations.size() + machines.size()).filter(func(i): return machine_at(i) is WfSenseRoom)
 
 func is_machine(i: int) -> bool:
 	return i >= stations.size()
@@ -108,6 +131,7 @@ func advance(i: int) -> String:
 		push_error("MACHINES: the ring services' model does not reproduce its reference")
 		return ""
 	open = i
+	sheet = machines[i - stations.size()]["sheet"]
 	sheet.open_at(machine_at(i))
 	return title(i)
 

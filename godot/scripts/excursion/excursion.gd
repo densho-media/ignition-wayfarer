@@ -3624,7 +3624,7 @@ func _tell_about_the_spin(g: float) -> void:
 		say("You feel %s: running with the ring's spin makes you heavier, against it lighter." % ("heavier" if g > _g_standing else "lighter"))
 
 func _tell_about_learning_points() -> void:
-	if _learning_told or _training() or _learning_in_reach() < 0:
+	if _learning_told or _training() or _learning_in_reach() < 0 or learning.is_machine(_learning_in_reach()):
 		return
 	_learning_told = true
 	say("This is a learning point: a console that explains itself. Ring A has %d, the blue dots on the map." % learning.stations.size())

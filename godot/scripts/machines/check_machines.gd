@@ -22,9 +22,10 @@ func run(of: WfExcursion) -> void:
 	await _frames(30)
 	player = WfCheckPlayer.new(host)
 	var points := host.learning
-	_expect(points.machines.size() == WfMachinePoints.files().size() and not points.machines.is_empty(), "%d of %d machine files stand in the ship" % [points.machines.size(), WfMachinePoints.files().size()])
+	var bays := range(points.stations.size(), points.stations.size() + points.machines.size()).filter(func(i): return not points.rooms().has(i))
+	_expect(bays.size() == WfMachinePoints.files().size() and not bays.is_empty(), "%d of %d machine files stand in the ship" % [bays.size(), WfMachinePoints.files().size()])
 	_expect(points.stations.size() == points.doc["stations"].size(), "the learning points are not all there")
-	for i in range(points.stations.size(), points.stations.size() + points.machines.size()):
+	for i in bays:
 		await _visit(points, i)
 	fails.append_array(player.fails)
 	print("WF_GODOT_MACHINES " + JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes}))
