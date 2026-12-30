@@ -235,6 +235,7 @@ func _place_of_the_active_body():
 
 func _begin() -> void:
 	start_kind = requested_start()
+	airlock.stand_the_suit_room_outside()
 	start_free(false)
 	if start_kind == "WALKWAY":
 		start_walkway(false)
@@ -1499,7 +1500,7 @@ func do_action(id: String) -> void:
 			say("TRAINING FAULT: drone valve %s failed closed (%d failed). Its share of every manoeuvre is lost." % [a.names[n % a.count()], faults], false)
 		"evaops.exit":
 			WfInspection.on_exterior_exit(self)     # WF-7: back in from the inspection at the hatch, the drone recovered
-			airlock.leave_the_record_behind()
+			airlock.leave_for_inside()
 			WfSession.switch("interior")           # WF-5: one session; the page follows (title, Exit, hash), so a reload keeps the walk
 		"evaops.helm":
 			WfInspection.on_exterior_exit(self)

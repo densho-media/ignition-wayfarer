@@ -70,6 +70,8 @@ CHECKS = [
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     dict(name='airlock', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-airlock', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='suit-room', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-suit-room', '--with-suit-room', '--tour'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # WF-9 (#93): fly while exploring: the runtime flight replays #88, warp leaves it unchanged, the helm's touch buttons fly it, the
     # visitor walks away and goes outside and comes back to the same time and trajectory, reload, the distance test; WF_GODOT_FLIGHT.
     dict(name='flight', args=['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight'],
@@ -145,7 +147,7 @@ def package_inputs(root):
     paths = [*sorted(p for p in src.rglob('*.py') if '__pycache__' not in p.parts),
              root/'tools/runtime_export.py', *sorted((root/'data').glob('*.toml')), *sorted((root/'data/materials').glob('*.toml')), *sorted(p for p in (root/'data/detail').rglob('*') if p.is_file()),
              root/'godot/project.godot',
-             *(p for p in (root/'data/simulations/wf_route_v1.json', root/'data/simulations/wf_eva_ops.json', root/'data/simulations/wf_flight_v1.json', root/'data/simulations/wf_cooling_exercise_v1.json', root/'data/simulations/wf_flight_exercises_v1.json', root/'data/simulations/wf_voyage_v1.json') if p.exists()),
+             *(p for p in (root/'data/simulations/wf_route_v1.json', root/'data/simulations/wf_eva_ops.json', root/'data/simulations/wf_suit_room.json', root/'data/simulations/wf_flight_v1.json', root/'data/simulations/wf_cooling_exercise_v1.json', root/'data/simulations/wf_flight_exercises_v1.json', root/'data/simulations/wf_voyage_v1.json') if p.exists()),
              *sorted((root/'assets/characters').glob('WF_CHAR_HUMAN_*.blend')), *sorted((root/'assets/characters').glob('WF_EVA_*.blend'))]
     return {str(p.relative_to(root)): pipeline.sha256(p) for p in paths}
 
@@ -223,6 +225,7 @@ def run(root, eye_layout=None):
             if name == 'import':
                 # EVA-OPS-001: the operations package (src/wayfarer/eva_ops.py output) travels with the walk's package
                 shutil.copy2(root / 'data/simulations/wf_eva_ops.json', work / 'godot/generated/wf_eva_ops.json')
+                shutil.copy2(root / 'data/simulations/wf_suit_room.json', work / 'godot/generated/wf_suit_room.json')
                 # WF-9 (#93): the flight scenario (imported from the #88 study) the helm and the session fly
                 shutil.copy2(root / 'data/simulations/wf_flight_v1.json', work / 'godot/generated/wf_flight_v1.json')
                 shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', work / 'godot/generated/wf_voyage_v1.json')
