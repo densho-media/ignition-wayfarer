@@ -1,0 +1,385 @@
+{
+ "assemblies": {
+  "RA3.GDN": {
+   "anchor": "WF-RING-A.SECTOR.1.3",
+   "anchor_hash": "c276480682858b21",
+   "asset": "WF_DETAIL_RA3_GDN",
+   "detail_class": "PRODUCTION",
+   "enabled": true,
+   "maturity": "L4_VISUAL_CANDIDATE"
+  }
+ },
+ "contract": "WF_MODULE_PUBLICATION",
+ "contract_hash": "562e55b899a3abb5",
+ "contract_terms": {
+  "RA3.GDN": {
+   "anchor": "WF-RING-A.SECTOR.1.3",
+   "asset": "WF_DETAIL_RA3_GDN",
+   "envelope": [
+    [
+     -0.4,
+     -2.9,
+     -2.56
+    ],
+    [
+     1.6,
+     0.0,
+     2.8
+    ]
+   ],
+   "frame": {
+    "family": "ring_sector",
+    "function": "LIFE_SUPPORT_GARDEN_COMMON",
+    "host": "HABITAT_A",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.5,
+      0.866025403784,
+      -14.0
+     ],
+     [
+      0.0,
+      -0.866025403784,
+      -0.5,
+      -24.248711305964
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "module": "WF-RING-A",
+    "object": "Sector_1_3",
+    "parent": "Rotor_1"
+   },
+   "host": "HABITAT_A",
+   "scope": "pack"
+  }
+ },
+ "fingerprint": {
+  "detail/WF_DETAIL_RA3_GDN.blend": {
+   "direct_links": [],
+   "objects": {
+    "Prod_RA3_GDN_Crop": {
+     "centroid": [
+      0.6000939908264963,
+      -1.031716748158827,
+      0.7002342040588712
+     ],
+     "component_id": "RA3.GDN.CROP",
+     "faces": 4526,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      1.5199999809265137,
+      -0.22752699255943298,
+      0.8700000047683716
+     ],
+     "min": [
+      -0.3199999928474426,
+      -1.8909497261047363,
+      0.5299999713897705
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 3916
+    },
+    "Prod_RA3_GDN_ECLSS": {
+     "centroid": [
+      1.1463518730655515,
+      -1.4468222468762217,
+      -1.749485966941604
+     ],
+     "component_id": "RA3.GDN.ECLSS",
+     "faces": 6022,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      1.159999966621399,
+      -0.05000000074505806,
+      -0.5199999809265137
+     ],
+     "min": [
+      1.1080114841461182,
+      -1.9617300033569336,
+      -2.5
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 7514
+    },
+    "Prod_RA3_GDN_Growlights_Lower": {
+     "centroid": [
+      0.5999999940395355,
+      -0.8289999812841415,
+      0.7000000029802322
+     ],
+     "component_id": "RA3.GDN.GROWLIGHTS_LOWER",
+     "faces": 24,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      1.5,
+      -0.5979999899864197,
+      0.8033333420753479
+     ],
+     "min": [
+      -0.30000001192092896,
+      -1.059999942779541,
+      0.596666693687439
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 32
+    },
+    "Prod_RA3_GDN_Growlights_Upper": {
+     "centroid": [
+      0.5999999940395355,
+      -1.7240000069141388,
+      0.7000000029802322
+     ],
+     "component_id": "RA3.GDN.GROWLIGHTS_UPPER",
+     "faces": 24,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      1.5,
+      -1.4980000257492065,
+      0.8033333420753479
+     ],
+     "min": [
+      -0.30000001192092896,
+      -1.9500000476837158,
+      0.596666693687439
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 32
+    },
+    "Prod_RA3_GDN_Lights": {
+     "centroid": [
+      0.049999999503294625,
+      -2.8609999418258667,
+      1.8000000715255737
+     ],
+     "component_id": "RA3.GDN.LIGHTS",
+     "faces": 52,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      0.550000011920929,
+      -2.8519999980926514,
+      2.1500000953674316
+     ],
+     "min": [
+      -0.3499999940395355,
+      -2.869999885559082,
+      1.4500000476837158
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 48
+    },
+    "Prod_RA3_GDN_Mess": {
+     "centroid": [
+      0.37879310498961066,
+      -1.3325715280384167,
+      2.1471741079599007
+     ],
+     "component_id": "RA3.GDN.MESS",
+     "faces": 4110,
+     "instance": null,
+     "kind": "production_detail",
+     "matrix_world": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "max": [
+      1.3459999561309814,
+      -0.44999998807907104,
+      2.707061529159546
+     ],
+     "min": [
+      -0.3959999978542328,
+      -2.4200000762939453,
+      1.0099999904632568
+     ],
+     "parent": null,
+     "type": "MESH",
+     "vertices": 4176
+    }
+   }
+  }
+ },
+ "git_dirty": false,
+ "git_revision": "3528ecca41d7aead0a9546fa252b5565d41b6f64",
+ "inputs_hash": "c43ca79383227a09",
+ "module": "WF-RING-A",
+ "note": "A publication makes the pack eligible for integration; it is not an owner acceptance and changes no maturity or canon.",
+ "pack": "ra3_garden",
+ "pack_version": 1,
+ "published_utc": "2026-12-30T14:50:39Z",
+ "spec_sha256": "d4ecd920d7c44ae7df94f782321fd1beae20033e82a8a4b14bda8cea8c1d91a7",
+ "version": 2
+}
