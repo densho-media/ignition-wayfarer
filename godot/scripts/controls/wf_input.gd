@@ -173,6 +173,7 @@ const SCENE_ACTIONS := [
 		["exc.helm", "Helm", [KEY_H], "WF-9: go to the helm and fly the ship (the flight keeps going while you walk)."]]],
 	# WF-9 (#93): the helm. The flight runs on in every perspective; these keys act only at the helm.
 	[["helm"], [["helm.go", "Where to go", [KEY_N], "Helm: the destinations, with the time and propellant each takes from here."],
+		["helm.table", "Chart table", [KEY_H], "Helm: the chart table, where a course is decided by its time, fuel and heat. It then waits at the helm."],
 		["helm.preview", "Look ahead", [KEY_V], "Helm: only the camera travels to the destination on arrival day; the ship and its clock wait."],
 		["helm.pause", "Pause", [KEY_P], "Helm: stop the mission clock, or let it run again."],
 		["helm.back", "Back to last stop", [KEY_F7], "Helm: back to the last place the ship stopped, as it was then (asks first)."],
@@ -905,7 +906,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "ui.assignments
 	"evaops.backpack": "More > Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Restart", "evaops.checkpoint": "More > Checkpoint",
 	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "More > Helm", "exc.helm": "Helm",
 	"helm.throttle_up": "Engine +", "helm.throttle_down": "Engine −", "helm.yaw_left": "stick left", "helm.yaw_right": "stick right", "helm.pitch_up": "stick up",
-	"helm.pitch_down": "stick down", "helm.warp_up": "Time +", "helm.warp_down": "Time −", "helm.guide": "Autopilot", "helm.go": "Choose where to go", "helm.preview": "More > Look ahead",
+	"helm.pitch_down": "stick down", "helm.warp_up": "Time +", "helm.warp_down": "Time −", "helm.guide": "Autopilot", "helm.go": "Choose where to go", "helm.table": "More > Chart table", "helm.preview": "More > Look ahead",
 	"helm.pause": "Pause", "helm.practice": "More > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.camera": "More > Camera", "helm.view": "View", "helm.skip": "Skip",
 	"helm.map": "More > Map and readings", "helm.clear": "More > Clear view", "helm.test": "More > Distance test", "helm.reset": "More > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
 
