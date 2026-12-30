@@ -679,8 +679,23 @@ with `WfRingProvisions` (joined in `WfProvisionedServices`) and one log, kept in
 water, waste and food goes through `live.provide(["swap", "A"])` (the events of `WfRingProvisions.apply`, and `["ahead", days]`). The engineer's lesson and the trainings have their own copies, and trainings show no
 machine panels. An unknown value stays out of the dial and is named open in words. `touch_picture()` and `draw_heart()` can be replaced when the
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
-beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
-web package's native checks; it visits every file in the folder.
+beside the engineer or a lever of the lesson Use goes to what the visitor looks at. `more_places()` adds buttons beside the lever (the three stores of the
+balance bay), `prepare()` loads what is the machine's own and `let_go()` ends what the visitor holds when the panel closes. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
+web package's native checks; it visits every file in the folder. What only one machine does is tried by the file of the same name in `machines/checks/`.
+
+A machine whose bay is still to come gives `coming_at_deg`, its place round ring A. Without its bay it is not in the walk; with `--with-coming-bays`
+a plain front stands there (`WfComingBay`) and the panel opens at it. Once the exported ship holds the part named in `bay`, the machine stands
+at it by itself. `coming_bays` runs the same check that way.
+
+**Safety and balance (#386).** Both keep the ship's numbers in a pure module, which writes them with a rehearsed run as JSON for the game; the game's copy
+counts for itself and is compared with that run in the check.
+
+| Model | What it holds |
+| --- | --- |
+| `ring_leak.py`, `systems/ring_leak.gd` (`WfRingLeak`), `data/ring_leak.toml` | a 6 mm hole in the section behind the door beside the kit: air lost through it, the pull on the doors, foam that sets, new air from bottles, a plate for good. The machine's `holds_the_door()` keeps the real doors of that section shut from outside for the visitor, the automatic doors and the crew; from inside they open, and time waits before the air is too thin |
+| `ring_trim.py`, `systems/ring_trim.gd` (`WfRingTrim`), `data/ring_trim.toml` | twelve people on one side of the ring, water in three stores, and the wobble that is left. The wobble is taken as linear in the unbalance |
+
+Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md), switched off until the bays are open.
 
 A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
 the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).

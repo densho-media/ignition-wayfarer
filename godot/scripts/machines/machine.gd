@@ -6,11 +6,16 @@ extends RefCounted
 var name := ""
 var icon := "machines"
 var bay := ""                           # the exported part it stands in, by its Blender name
+var coming_at_deg := NAN                # where round ring A its bay is to be, for --with-coming-bays while the ship is still without it
 var ring := "RING_A"
 var reach_m := 1.75                     # from the middle of the bay, at the deck's height or above
 var sign_above_deck_m := 1.95
 var hours_a_second := 1.0               # ship time while its panel is open
 var live: WfLiveRing
+
+## Loads what is its own, once its bay is found; false when it cannot work.
+func prepare() -> bool:
+	return true
 
 func runs() -> bool:
 	return true
@@ -31,6 +36,30 @@ func lever_name() -> String:
 
 func lever_icon() -> String:
 	return "shut" if runs() else "run"
+
+func lever_tone() -> WfMenuPlace.Tone:
+	return WfMenuPlace.Tone.MAIN
+
+## More to press on its picture: [WfMenuPlace, what it does]. The panel shows the machine anew after each press.
+func more_places() -> Array:
+	return []
+
+func pace_says() -> String:
+	return "1 s = %d h" % roundi(hours_a_second) if hours_a_second >= 1.0 else "1 s = %d min" % roundi(60.0 * hours_a_second)
+
+## The visitor closed its panel.
+func let_go() -> void:
+	pass
+
+## The ring's doors it keeps shut now, and what it says to somebody who wants to open one.
+func holds_the_door(_id: String) -> bool:
+	return false
+
+func is_behind_the_doors(_turned_rad: float) -> bool:
+	return false
+
+func why_shut() -> String:
+	return ""
 
 ## Ship time waits here, so nobody comes to harm while a visitor looks.
 func time_waits() -> bool:

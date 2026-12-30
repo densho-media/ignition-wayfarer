@@ -109,6 +109,7 @@ It builds no assembly itself any more: the legacy `ASSEMBLIES` table and the `[p
 | Family | ID | Host object | Frame |
 | --- | --- | --- | --- |
 | `ring_sector` | `WF-RING-<A\|B>.SECTOR.<ring>.<sector>` | `Sector_<ring>_<sector>` in the ring's asset `WF_HABITAT_<A\|B>`, under `Rotor_<ring>` | the sector frame: origin on the centreline at the deck, +X axial, +Y radially outward (down in spin), +Z tangential; turns with the ring |
+| `ring_bay` | `WF-RING-<A\|B>.BAY.<ring>.<ddd>`, ring angle 000 to 345 in steps of 15 | `Bay_<ring>_<ddd>` in the ring's asset, under `Rotor_<ring>`, made when a switched-on pack uses it | origin on the corridor floor (`ring_circulation.floor_r`) at the bay's ring angle, +X to the bow, +Y down in spin, +Z along the ring with growing angle; turns with the ring. The walk takes collision boxes from it (`walk_obstacles.bay_boxes`) |
 | `rotor_frame` | `WF-RING-<A\|B>.ROTOR.<ring>` | `Rotor_<ring>` in `WF_HABITAT_<A\|B>` | the ring centre (`rotor_interface.rotors` x), rest angle the index phase; motion `ROTOR_SPIN_X`: the driver turns it about +X, so detail on it spins, spins down and stops with the ring |
 | `drum_frame` | `WF-RING-<A\|B>.DRUM.<ring>` | `Drum_<ring>` in `WF_HABITAT_<A\|B>`, the despun transfer drum (human-entry rotors only) | same centre and rest angle; motion `DRUM_DESPUN_X`: it stays at the index angle while `drum_sync` is 0 and turns with its ring while it is 1 |
 | `asset_origin` | `<module>.<TARGET>.ORIGIN` | none (the collection origin) | identity. A component linked several times (the radiator blade) carries its detail on every copy |
@@ -134,7 +135,10 @@ centre and turning about +X only; the instance inherits the motion, and the runt
 
 **Attachment and build order.** `build.py` builds detail assets first, then components, subsystems and the vehicle:
 - **Linking.** Before each host is saved, `components/detail.attach()` links every pack assembly anchored on that host. The link is a collection instance, `Detail_<assembly>`, of kind `detail_instance`, parented to the anchor object with an identity local transform and parent inverse.
-- **Disabled packs.** A disabled pack is still built (empty) and linked, so switching it never rewrites the host.
+- **Disabled packs.** A pack with its own `enabled = false` is in no ship: it is neither built nor linked, and `checks` selects no build for it. Its
+  manifest, envelope and clearance screens still run (`module validate <pack>`, the unit tests). Switching it rebuilds its host
+  (`module build <pack> --integrate`); delete a leftover `assets/wayfarer/detail/WF_DETAIL_<assembly>.blend` after switching one off. A scope
+  switch (`[production].enabled`, `[production.m8].enabled`) still leaves its packs linked and empty.
 - **`DETAIL_<assembly>` targets.** Such a target rewrites only its own file and returns. The host and the vehicle pick the change up through the nested link.
 - **Host targets.** A host target also rebuilds the details anchored on it.
 - **Joined targets.** Several `DETAIL_*` targets, or several component and subsystem targets, may be joined with `+` (`DETAIL_M7_SPK+DETAIL_M7_XFR`, `CREW_TRANSFER+SERVICE`). `build.py` builds exactly those; `checks` selects that instead of a full build, so an edit to a pack with several assemblies rebuilds only its detail assets.
@@ -268,9 +272,27 @@ asset split) follows the same proof, recorded before the change. An engineering 
 6. `accept` the run.
 
 **Roll back.**
-- `git revert` the pack's commit, or set `enabled = false` in its manifest. A disabled pack builds empty, so the geometry diff shows the layer gone.
+- `git revert` the pack's commit, or set `enabled = false` in its manifest. A disabled pack is not linked, so the geometry diff shows the layer gone.
 - Retired generated files are moved to `milestones/` by a full build. Detail assets are backed up there like every asset (newest three).
 - A failed integration is undone by resetting the integration branch to the last accepted commit and rebuilding (`all`).
+
+## Rooms in the rings' bays
+
+`src/wayfarer/ring_rooms.py` is the shared kit for packs that furnish a bay of a habitat ring. `Room` works in the bay's own coordinates (u to the bow, h above
+the floor, a along the floor from the bay's ring angle) and returns elements in the `ring_bay` frame. `failures` screens the result: inside the room, out of the
+way of the front and the grab rail, and few enough newtons on each fixing when the engine thrusts at 1.5 g with the bay's design equipment. Once
+`[ring_bays]` is in the ship values it also compares the pack's room sizes with them. Under thrust the aft wall is down, so everything is held on the tracks in
+the deck and the forward wall, and stands or seats take their load from the corridor side.
+
+The first rooms are ready and switched off until the opened bays are in the ship:
+
+| Pack | Rooms | For the walk |
+| --- | --- | --- |
+| `ring_a_air_bay` | air unit at 150°, in the order of the air: fan, trace filter, CO₂ trap, water maker, oxygen maker | one object per part, `Prod_RA_AIR_Fan`, `_Fan_Wheel` (turns about u), `_Trace_Filter`, `_CO2_Trap`, `_Water_Maker`, `_Oxygen_Maker`, `_Flows` |
+| `ring_a_exit` | stores and control post at 60°, two suit stands at 75° | stand places in `[params.exit]`; suits are hung by the walk; `Prod_RA_EXIT_POST_Screens` are bare, `_Drawings` hold their pictures |
+| `ring_b_navigation` | chart table at 90°, watch seats and view ahead at 105° | `Prod_RB_NAV_CHART_Chart_Surface` and `Prod_RB_NAV_WATCH_View_Ahead` are the faces for the live chart and sky |
+| `ring_a_balance` | water store, pumps with a way to each of the three stores, and the opened hub at 135° | the panel hangs on `Prod_RA_BAL_Pumps`; `_Magnet_Bearing`, `_Catch_Bearing`, `_Power_Gap` and `_Turning_Pipe` are one object each |
+| `ring_a_safety` | the same leak kit in both rooms at 180°, 0.75 m or more free in front of it | the panels hang on `Prod_RA_SAFE_A_Rack` and `Prod_RA_SAFE_B_Rack` |
 
 ## Session handoff template
 

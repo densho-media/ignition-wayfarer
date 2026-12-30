@@ -300,7 +300,7 @@ func door_ahead_shut(way_m: float) -> bool:
 			continue
 		var gap := _door_gap_m(door) * signf(way_m)
 		if gap > 0.0 and gap < minf(DOOR_OPENS_FROM_M, absf(way_m)):
-			if float(door["target"]) < 1.0:
+			if float(door["target"]) < 1.0 and host.learning.holds_shut(id) == "":
 				door["target"] = 1.0
 				opened.append(id)
 			return gap < DOOR_STOPS_AT_M and float(door["value"]) < DOOR_CLEARED

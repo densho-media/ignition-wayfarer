@@ -1,0 +1,74 @@
+# Detail pack ring_a_exit (docs/MODULES.md): the ring exit of ring A at 60 and 75 degrees: stores, control post and the room with two suit stands.
+# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice; the exit is SIMULATION_ONLY.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Ring exit: netted and latched stores before the spoke, a standing control post behind it, and two suit stands under the roof hatch."
+
+[assembly."RA.EXIT.STORES"]
+anchor = "WF-RING-A.BAY.1.060"
+zone = "ring-A bay 60 deg before the spoke, exit stores (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, -1.90]
+
+[assembly."RA.EXIT.POST"]
+anchor = "WF-RING-A.BAY.1.060"
+zone = "ring-A bay 60 deg behind the spoke, exit control post (bay frame)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, 1.90]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RA.EXIT.STANDS"]
+anchor = "WF-RING-A.BAY.1.075"
+zone = "ring-A bay 75 deg, first 2.30 m, ring exit with two suit stands (bay frame)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, -1.08]
+
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[params.stores]
+place = "A060a"
+along_m = [-3.475, -2.02]
+equipment_kg = 400.0           # design value of the finished room (lab/studies/habitat-bays)
+
+[params.post]
+place = "A060b"
+along_m = [2.02, 3.475]
+equipment_kg = 400.0
+
+# Stand places: the pair of lab/studies/suit-room (#378) moved for the bay's sliding front, which the study did not have. With the study's own suit hulls and
+# climbing-in poses, seen mirrored so that the back hatch opens to the wearer's right, everything keeps 14 cm or more: walls, front, grab rail, the other suit, an open back hatch and a 0.75 m way in from the corridor.
+# along: metres from the room's middle; face_deg: turn of the suit's face from the corridor, positive toward the spoke.
+[params.exit]
+place = "A075near"
+along_m = [-3.475, -1.18]
+middle_m = -2.33
+equipment_kg = 1600.0
+stands = [{ along_m = 0.490, u_m = 0.242, face_deg = -32.2 }, { along_m = -0.695, u_m = 0.775, face_deg = 80.9 }]
+step_height_m = 0.35           # folding step and overhead bar for climbing in with aft down (data of #381)
+bar_height_m = 2.15
+
+[materials]
+rx_panel_locker = [0.60, 0.62, 0.62, 0.50, 0.05]
+rx_shelf = [0.16, 0.17, 0.19, 0.60, 0.20]
+rx_pocket_sand = [0.62, 0.55, 0.42, 0.92, 0.0]
+rx_pocket_blue = [0.10, 0.22, 0.42, 0.92, 0.0]
+rx_strap = [0.80, 0.34, 0.07, 0.80, 0.0]
+rx_glass = [0.02, 0.035, 0.05, 0.15, 0.0]
+rx_line = [0.45, 0.78, 0.90, 0.40, 0.0]
+rx_line_warm = [0.95, 0.50, 0.12, 0.40, 0.0]
+rx_steel = [0.60, 0.62, 0.64, 0.32, 0.85]
+rx_pad = [0.09, 0.10, 0.11, 0.90, 0.0]
