@@ -1,0 +1,2512 @@
+{
+ "label": "RESEARCH hand checks on the PROTOTYPE rings of main b31506f; no value here is canon",
+ "geometry": {
+  "floor_r_m": 28.15,
+  "corridor_wall_u_m": -0.325,
+  "deepest_u_m": 1.41,
+  "planned_u_m": 1.6,
+  "fill_left_if_planned_m": 0.31,
+  "planned_full": {
+   "length_m": 6.97,
+   "depth_m": 1.925,
+   "floor_m2": 13.42,
+   "clear_m3": 30.83,
+   "gross_m3": 35.36
+  },
+  "full": {
+   "length_m": 6.97,
+   "depth_m": 1.735,
+   "floor_m2": 12.09,
+   "clear_m3": 27.79,
+   "gross_m3": 31.87
+  },
+  "half": {
+   "length_m": 1.47,
+   "depth_m": 1.735,
+   "floor_m2": 2.55,
+   "clear_m3": 5.859,
+   "gross_m3": 6.72
+  },
+  "shell_height_m": 2.75
+ },
+ "shell_of_one_full_bay": {
+  "areal_kg_m2": {
+   "forward_wall": 25.06,
+   "floor_and_ceiling": 25.06,
+   "ends": 25.06,
+   "corridor_today": 15.0
+  },
+  "parts_kg": {
+   "forward_wall": 480.4,
+   "floor_and_ceiling": 920.5,
+   "ends": 239.1,
+   "deck": 120.9,
+   "front": 334.6,
+   "corridor_liner_removed": -444.4
+  },
+  "total_kg": 1651.0,
+  "pressure_on_forward_wall_kN": 1533.0
+ },
+ "budget": {
+  "pressure_structure_line": {
+   "line_t": 90.0,
+   "six_sector_skins_t": 16.0,
+   "corridors_t": 40.23,
+   "bay_shells_t": 64.71,
+   "short_by_t": 30.94,
+   "design_margin_t": 30.0,
+   "note": "sector skins sized like the bay panels, without water or radiation layers",
+   "corridor_liner_sized_the_same_way_adds_t": 21.47
+  },
+  "fill": {
+   "left_per_ring_m3": 1133.0,
+   "water_per_ring_m3": 80.0
+  },
+  "cabin": {
+   "today_gross_m3": 1111.0,
+   "added_clear_m3": 1043.0,
+   "added_gross_m3": 1196.0,
+   "total_with_clear_bays_m3": 2154.0,
+   "total_gross_m3": 2307.0,
+   "owner_gross_m3": [
+    400.0,
+    460.0
+   ],
+   "added_gas_kg": 1132.0,
+   "gas_kg_m3": 0.9462
+  },
+  "mass_t": {
+   "allowance": 330.0,
+   "corridors": 40.23,
+   "bay_shells_fronts_decks": 64.71,
+   "equipment": {
+    "low": 49.27,
+    "middle": 85.24,
+    "high": 125.9
+   },
+   "equipment_paid_by": {
+    "life_support_garden_medical (already rotating)": 47.9,
+    "power_computers_steering_comms (not rotating today)": 12.9,
+    "workshop_spares_cargo (not rotating today)": 6.1,
+    "food_consumables (not rotating today)": 5.0,
+    "no line today, falls on design_margin": 13.34
+   },
+   "unassigned": [],
+   "equipment_already_in_the_allowance": 47.9,
+   "turning_total": {
+    "low": 436.3,
+    "middle": 472.3,
+    "high": 513.0
+   },
+   "per_ring_middle": 236.1
+  },
+  "loads": {
+   "spoke_kN": {
+    "low": 534.8,
+    "middle": 578.9,
+    "high": 628.8
+   },
+   "spoke_today_kN": 453.8,
+   "axial_per_ring_MN": 3.474,
+   "momentum_per_ring_MN_m_s": 72.11,
+   "spin_energy_both_MJ": 30.21
+  },
+  "ring_mass_kg": 236100.0,
+  "ring_mass_high_kg": 256500.0
+ },
+ "structure": {
+  "middle": {
+   "ring_mass_t": 236.1,
+   "spoke_load_kN": 578.9,
+   "spoke_load_today_kN": 453.8,
+   "shear_flow_kN_m": 36.18,
+   "allowable_mpa": 200.0,
+   "corridor_portal": {
+    "opening_m": [
+     1.2,
+     2.75
+    ],
+    "collar_m": 0.06,
+    "stress_mpa": 165.8,
+    "collar_needed_m": 0.05464
+   },
+   "node_portal": {
+    "opening_m": [
+     1.2,
+     2.75
+    ],
+    "collar_m": 0.08,
+    "stress_mpa": 93.29,
+    "collar_needed_m": 0.05464
+   },
+   "web_opened_to_the_bay_depth": {
+    "opening_m": [
+     2.935,
+     2.75
+    ],
+    "collar_m": 0.08,
+    "stress_mpa": 228.2,
+    "collar_needed_m": 0.08545
+   },
+   "roof_hatch_in_inner_hoop": {
+    "opening_m": [
+     1.4,
+     1.4
+    ],
+    "collar_m": 0.1,
+    "stress_mpa": 21.28,
+    "collar_needed_m": 0.03262
+   },
+   "ring_mass_at_corridor_portal_limit_t": 284.8,
+   "ring_beam": {
+    "bending_at_spoke_MN_m": 1.39,
+    "bending_stress_in_faces_mpa": 31.3,
+    "shear_stress_in_faces_mpa": 25.1
+   },
+   "forward_spoke_rail": {
+    "lands_at_u_m": 0.53,
+    "force_up_to_MN": 6.288,
+    "inside_bay_depth": true
+   }
+  },
+  "high": {
+   "ring_mass_t": 256.5,
+   "spoke_load_kN": 628.8,
+   "spoke_load_today_kN": 453.8,
+   "shear_flow_kN_m": 39.3,
+   "allowable_mpa": 200.0,
+   "corridor_portal": {
+    "opening_m": [
+     1.2,
+     2.75
+    ],
+    "collar_m": 0.06,
+    "stress_mpa": 180.1,
+    "collar_needed_m": 0.05694
+   },
+   "node_portal": {
+    "opening_m": [
+     1.2,
+     2.75
+    ],
+    "collar_m": 0.08,
+    "stress_mpa": 101.3,
+    "collar_needed_m": 0.05694
+   },
+   "web_opened_to_the_bay_depth": {
+    "opening_m": [
+     2.935,
+     2.75
+    ],
+    "collar_m": 0.08,
+    "stress_mpa": 247.8,
+    "collar_needed_m": 0.08905
+   },
+   "roof_hatch_in_inner_hoop": {
+    "opening_m": [
+     1.4,
+     1.4
+    ],
+    "collar_m": 0.1,
+    "stress_mpa": 23.11,
+    "collar_needed_m": 0.03399
+   },
+   "ring_mass_at_corridor_portal_limit_t": 284.8,
+   "ring_beam": {
+    "bending_at_spoke_MN_m": 1.509,
+    "bending_stress_in_faces_mpa": 33.99,
+    "shear_stress_in_faces_mpa": 27.26
+   },
+   "forward_spoke_rail": {
+    "lands_at_u_m": 0.53,
+    "force_up_to_MN": 6.829,
+    "inside_bay_depth": true
+   }
+  }
+ },
+ "balance": {
+  "planned": {
+   "after step 1": {
+    "A": {
+     "added_t": 7.625,
+     "imbalance_kg_m": 153500.0,
+     "direction_deg": 121.7,
+     "imbalance_95_percent_kg_m": 179400.0,
+     "trim_water_moved_kg": 3746.0,
+     "trim_water_95_percent_kg": 4382.0,
+     "whirl_force_kN": 26.92,
+     "tilting_couple_left_kg_m2": 83250.0,
+     "under_limit_without_trim": false
+    },
+    "B": {
+     "added_t": 5.302,
+     "imbalance_kg_m": 143500.0,
+     "direction_deg": 97.5,
+     "imbalance_95_percent_kg_m": 156500.0,
+     "trim_water_moved_kg": 3238.0,
+     "trim_water_95_percent_kg": 3822.0,
+     "whirl_force_kN": 25.18,
+     "tilting_couple_left_kg_m2": 77860.0,
+     "under_limit_without_trim": false
+    },
+    "between_rings": {
+     "momentum_gap_percent": 1.231,
+     "tolerance_percent": 0.1,
+     "rpm_split": 0.04923
+    }
+   },
+   "after step 2": {
+    "A": {
+     "added_t": 34.25,
+     "imbalance_kg_m": 702600.0,
+     "direction_deg": 155.7,
+     "imbalance_95_percent_kg_m": 769500.0,
+     "trim_water_moved_kg": 15640.0,
+     "trim_water_95_percent_kg": 18790.0,
+     "whirl_force_kN": 123.3,
+     "tilting_couple_left_kg_m2": 381200.0,
+     "under_limit_without_trim": false
+    },
+    "B": {
+     "added_t": 5.302,
+     "imbalance_kg_m": 143500.0,
+     "direction_deg": 97.5,
+     "imbalance_95_percent_kg_m": 156500.0,
+     "trim_water_moved_kg": 3238.0,
+     "trim_water_95_percent_kg": 3822.0,
+     "whirl_force_kN": 25.18,
+     "tilting_couple_left_kg_m2": 77860.0,
+     "under_limit_without_trim": false
+    },
+    "between_rings": {
+     "momentum_gap_percent": 13.45,
+     "tolerance_percent": 0.1,
+     "rpm_split": 0.5378
+    }
+   },
+   "after step 3": {
+    "A": {
+     "added_t": 73.39,
+     "imbalance_kg_m": 369400.0,
+     "direction_deg": 196.6,
+     "imbalance_95_percent_kg_m": 444200.0,
+     "trim_water_moved_kg": 8643.0,
+     "trim_water_95_percent_kg": 10850.0,
+     "whirl_force_kN": 64.81,
+     "tilting_couple_left_kg_m2": 200400.0,
+     "under_limit_without_trim": false
+    },
+    "B": {
+     "added_t": 5.302,
+     "imbalance_kg_m": 143500.0,
+     "direction_deg": 97.5,
+     "imbalance_95_percent_kg_m": 156500.0,
+     "trim_water_moved_kg": 3238.0,
+     "trim_water_95_percent_kg": 3822.0,
+     "whirl_force_kN": 25.18,
+     "tilting_couple_left_kg_m2": 77860.0,
+     "under_limit_without_trim": false
+    },
+    "between_rings": {
+     "momentum_gap_percent": 26.76,
+     "tolerance_percent": 0.1,
+     "rpm_split": 1.07
+    }
+   },
+   "after step 4": {
+    "A": {
+     "added_t": 73.39,
+     "imbalance_kg_m": 369400.0,
+     "direction_deg": 196.6,
+     "imbalance_95_percent_kg_m": 444200.0,
+     "trim_water_moved_kg": 8643.0,
+     "trim_water_95_percent_kg": 10850.0,
+     "whirl_force_kN": 64.81,
+     "tilting_couple_left_kg_m2": 200400.0,
+     "under_limit_without_trim": false
+    },
+    "B": {
+     "added_t": 75.14,
+     "imbalance_kg_m": 212000.0,
+     "direction_deg": 253.2,
+     "imbalance_95_percent_kg_m": 281100.0,
+     "trim_water_moved_kg": 5040.0,
+     "trim_water_95_percent_kg": 6865.0,
+     "whirl_force_kN": 37.2,
+     "tilting_couple_left_kg_m2": 115000.0,
+     "under_limit_without_trim": false
+    },
+    "between_rings": {
+     "momentum_gap_percent": -0.6835,
+     "tolerance_percent": 0.1,
+     "rpm_split": 0.02734
+    }
+   },
+   "people": {
+    "1 people at the long table": {
+     "imbalance_kg_m": 2240.0,
+     "trim_water_moved_kg": 47.37
+    },
+    "6 people at the long table": {
+     "imbalance_kg_m": 13440.0,
+     "trim_water_moved_kg": 284.2
+    },
+    "12 people at the long table": {
+     "imbalance_kg_m": 26880.0,
+     "trim_water_moved_kg": 568.5
+    }
+   },
+   "pantry": {
+    "kg_m_per_day": 299.8,
+    "days_until_the_limit": 50.04
+   },
+   "water_shift_when_complete_kg": {
+    "A": {
+     "berths": 8643.0,
+     "workshop": -2087.0,
+     "garden": -6556.0
+    },
+    "B": {
+     "berths": 1494.0,
+     "workshop": 3546.0,
+     "garden": -5040.0
+    }
+   },
+   "water_per_ring_t": 80.0
+  },
+  "corrected": {
+   "after step 1": {
+    "A": {
+     "added_t": 9.13,
+     "imbalance_kg_m": 184800.0,
+     "direction_deg": 112.4,
+     "imbalance_95_percent_kg_m": 211500.0,
+     "trim_water_moved_kg": 4473.0,
+     "trim_water_95_percent_kg": 5165.0,
+     "whirl_force_kN": 32.43,
+     "tilting_couple_left_kg_m2": 100300.0,
+     "under_limit_without_trim": false
+    },
+    "B": {
+     "added_t": 5.302,
+     "imbalance_kg_m": 143500.0,
+     "direction_deg": 97.5,
+     "imbalance_95_percent_kg_m": 156500.0,
+     "trim_water_moved_kg": 3238.0,
+     "trim_water_95_percent_kg": 3822.0,
+     "whirl_force_kN": 25.18,
+     "tilting_couple_left_kg_m2": 77860.0,
+     "under_limit_without_trim": false
+    },
+    "between_rings": {
+     "momentum_gap_percent": 2.012,
+     "tolerance_percent": 0.1,
+     "rpm_split": 0.0805
+    }
+   },
+   "after step 2": {
+    "A": {
+     "added_t": 35.76,
+     "imbalance_kg_m": 710900.0,
+     "direction_deg": 152.4,
+     "imbalance_95_percent_kg_m": 776200.0,
+     "trim_water_moved_kg": 15380.0,
+     "trim_water_95_percent_kg": 18960.0,
+     "whirl_force_kN": 124.7,
+     "tilting_couple_left_kg_m2": 385700.0,
+     "under_limit_without_trim": false
+    },
+    "B": {
+     "added_t": 5.302,
+     "imbalance_kg_m": 143500.0,
+     "direction_deg": 97.5,
+     "imbalance_95_percent_kg_m": 156500.0,
+     "trim_water_moved_kg": 3238.0,
+     "trim_water_95_percent_kg": 3822.0,
+     "whirl_force_kN": 25.18,
+     "tilting_couple_left_kg_m2": 77860.0,
+     "under_limit_without_trim": false
+    },
+    "between_rings": {
+     "momentum_gap_percent": 14.05,
+     "tolerance_percent": 0.1,
+     "rpm_split": 0.5619
+    }
+   },
+   "after step 3": {
+    "A": {
+     "added_t": 74.1,
+     "imbalance_kg_m": 361500.0,
+     "direction_deg": 193.7,
+     "imbalance_95_percent_kg_m": 436700.0,
+     "trim_water_moved_kg": 8575.0,
+     "trim_water_95_percent_kg": 10660.0,
+     "whirl_force_kN": 63.43,
+     "tilting_couple_left_kg_m2": 196100.0,
+     "under_limit_without_trim": false
+    },
+    "B": {
+     "added_t": 5.302,
+     "imbalance_kg_m": 143500.0,
+     "direction_deg": 97.5,
+     "imbalance_95_percent_kg_m": 156500.0,
+     "trim_water_moved_kg": 3238.0,
+     "trim_water_95_percent_kg": 3822.0,
+     "whirl_force_kN": 25.18,
+     "tilting_couple_left_kg_m2": 77860.0,
+     "under_limit_without_trim": false
+    },
+    "between_rings": {
+     "momentum_gap_percent": 26.96,
+     "tolerance_percent": 0.1,
+     "rpm_split": 1.078
+    }
+   },
+   "after step 4": {
+    "A": {
+     "added_t": 74.1,
+     "imbalance_kg_m": 361500.0,
+     "direction_deg": 193.7,
+     "imbalance_95_percent_kg_m": 436700.0,
+     "trim_water_moved_kg": 8575.0,
+     "trim_water_95_percent_kg": 10660.0,
+     "whirl_force_kN": 63.43,
+     "tilting_couple_left_kg_m2": 196100.0,
+     "under_limit_without_trim": false
+    },
+    "B": {
+     "added_t": 75.85,
+     "imbalance_kg_m": 192200.0,
+     "direction_deg": 252.3,
+     "imbalance_95_percent_kg_m": 259400.0,
+     "trim_water_moved_kg": 4585.0,
+     "trim_water_95_percent_kg": 6334.0,
+     "whirl_force_kN": 33.72,
+     "tilting_couple_left_kg_m2": 104300.0,
+     "under_limit_without_trim": false
+    },
+    "between_rings": {
+     "momentum_gap_percent": -0.6816,
+     "tolerance_percent": 0.1,
+     "rpm_split": 0.02726
+    }
+   },
+   "people": {
+    "1 people at the long table": {
+     "imbalance_kg_m": 2240.0,
+     "trim_water_moved_kg": 47.37
+    },
+    "6 people at the long table": {
+     "imbalance_kg_m": 13440.0,
+     "trim_water_moved_kg": 284.2
+    },
+    "12 people at the long table": {
+     "imbalance_kg_m": 26880.0,
+     "trim_water_moved_kg": 568.5
+    }
+   },
+   "pantry": {
+    "kg_m_per_day": 299.8,
+    "days_until_the_limit": 50.04
+   },
+   "water_shift_when_complete_kg": {
+    "A": {
+     "berths": 8575.0,
+     "workshop": -2474.0,
+     "garden": -6101.0
+    },
+    "B": {
+     "berths": 1427.0,
+     "workshop": 3159.0,
+     "garden": -4585.0
+    }
+   },
+   "water_per_ring_t": 80.0
+  }
+ },
+ "sections": {
+  "planned": {
+   "sections": {
+    "AC1a": {
+     "bays": [
+      "15 Quiet cabins",
+      "45 Atlas",
+      "60a Ring exit"
+     ],
+     "today_m3": 72.73,
+     "opened_m3": 143.2,
+     "gas_kg": 135.5,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 77.49,
+       "time_constant_min": 347.3
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 4.464,
+       "time_constant_min": 20.0
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 1.116,
+       "time_constant_min": 5.001
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 152.6,
+       "time_constant_min": 683.7
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 8.788,
+       "time_constant_min": 39.38
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.197,
+       "time_constant_min": 9.846
+      }
+     },
+     "co2_to_flood_the_section_kg": 178.3
+    },
+    "AC1b": {
+     "bays": [
+      "60b Ring exit",
+      "75 Gym",
+      "90 Clinic",
+      "105 Balance bay"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "AC2a": {
+     "bays": [
+      "135 Power bay",
+      "150 Air bay",
+      "165 Heat bay",
+      "180a Safety kit"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [
+      "Power bay",
+      "Air bay",
+      "Heat bay"
+     ],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "AC2b": {
+     "bays": [
+      "180b Safety kit",
+      "195 Water bay",
+      "210 Waste bay",
+      "225 Culture bay"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [
+      "Water bay"
+     ],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "AC3a": {
+     "bays": [
+      "255 Leaf and fruit farm",
+      "270 Staple farm",
+      "285 Mushroom bay",
+      "300a Pantry"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "AC3b": {
+     "bays": [
+      "300b Pantry",
+      "315 Galley",
+      "330 Long table",
+      "345 Wash and laundry"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC1a": {
+     "bays": [
+      "15 Robocrat dock",
+      "30 Signal room",
+      "45 Ship brain",
+      "60a Ring exit"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC1b": {
+     "bays": [
+      "60b Ring exit",
+      "75 Spin lab",
+      "90 Navigation room, chart",
+      "105 Navigation room, watch"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC2a": {
+     "bays": [
+      "135 Fabrication bay",
+      "150 Lattice lab",
+      "165 Drone dock",
+      "180a Safety kit"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC2b": {
+     "bays": [
+      "180b Safety kit",
+      "195 Heat bay",
+      "210 Air bay",
+      "225 Water bay"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [
+      "Heat bay",
+      "Air bay",
+      "Water bay"
+     ],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC3a": {
+     "bays": [
+      "255 Leaf and fruit farm",
+      "270 Culture bay",
+      "285 Power bay",
+      "300a Pantry"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [
+      "Power bay"
+     ],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC3b": {
+     "bays": [
+      "300b Pantry",
+      "315 Burn deck",
+      "330 Balance bay",
+      "345 Wash and laundry"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    }
+   },
+   "co2_to_flood_one_bay_kg": 39.68,
+   "farthest_point_to_a_door_m": 15.01,
+   "refill_gas_largest_kg": 150.2,
+   "most_vital_machines_in_one_section": 3
+  },
+  "corrected": {
+   "sections": {
+    "AC1a": {
+     "bays": [
+      "15 Quiet cabins",
+      "45 Atlas",
+      "60a Exit stores"
+     ],
+     "today_m3": 72.73,
+     "opened_m3": 143.2,
+     "gas_kg": 135.5,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 77.49,
+       "time_constant_min": 347.3
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 4.464,
+       "time_constant_min": 20.0
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 1.116,
+       "time_constant_min": 5.001
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 152.6,
+       "time_constant_min": 683.7
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 8.788,
+       "time_constant_min": 39.38
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.197,
+       "time_constant_min": 9.846
+      }
+     },
+     "co2_to_flood_the_section_kg": 178.3
+    },
+    "AC1b": {
+     "bays": [
+      "60b Exit control post",
+      "75 near the spoke Ring exit",
+      "75 rest Gym",
+      "90 Clinic",
+      "105 Power bay"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [
+      "Power bay"
+     ],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "AC2a": {
+     "bays": [
+      "135 Balance bay",
+      "150 Air bay",
+      "165 Heat bay",
+      "180a Safety kit"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [
+      "Air bay",
+      "Heat bay"
+     ],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "AC2b": {
+     "bays": [
+      "180b Safety kit",
+      "195 Water bay",
+      "210 Waste bay",
+      "225 Culture bay"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [
+      "Water bay"
+     ],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "AC3a": {
+     "bays": [
+      "255 Leaf and fruit farm",
+      "270 Staple farm",
+      "285 Mushroom bay",
+      "300a Pantry"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "AC3b": {
+     "bays": [
+      "300b Pantry",
+      "315 Galley",
+      "330 Long table",
+      "345 Wash and laundry"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC1a": {
+     "bays": [
+      "15 Robocrat dock",
+      "30 Signal room",
+      "45 Ship brain",
+      "60a Exit stores"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC1b": {
+     "bays": [
+      "60b Exit control post",
+      "75 near the spoke Ring exit",
+      "75 rest Spin lab",
+      "90 Navigation room, chart",
+      "105 Navigation room, watch"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC2a": {
+     "bays": [
+      "135 Fabrication bay",
+      "150 Lattice lab",
+      "165 Drone dock",
+      "180a Safety kit"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC2b": {
+     "bays": [
+      "180b Safety kit",
+      "195 Heat bay",
+      "210 Air bay",
+      "225 Culture bay"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [
+      "Heat bay",
+      "Air bay"
+     ],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC3a": {
+     "bays": [
+      "255 Leaf and fruit farm",
+      "270 Water bay",
+      "285 Power bay",
+      "300a Pantry"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [
+      "Water bay",
+      "Power bay"
+     ],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    },
+    "BC3b": {
+     "bays": [
+      "300b Pantry",
+      "315 Burn deck",
+      "330 Balance bay",
+      "345 Wash and laundry"
+     ],
+     "today_m3": 56.41,
+     "opened_m3": 158.7,
+     "gas_kg": 150.2,
+     "vital": [],
+     "leak_today": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 60.11,
+       "time_constant_min": 269.4
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 3.462,
+       "time_constant_min": 15.52
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 0.8656,
+       "time_constant_min": 3.879
+      }
+     },
+     "leak_opened": {
+      "6 mm": {
+       "minutes_to_low_oxygen": 169.1,
+       "time_constant_min": 758.0
+      },
+      "25 mm": {
+       "minutes_to_low_oxygen": 9.743,
+       "time_constant_min": 43.66
+      },
+      "50 mm": {
+       "minutes_to_low_oxygen": 2.436,
+       "time_constant_min": 10.92
+      }
+     },
+     "co2_to_flood_the_section_kg": 197.7
+    }
+   },
+   "co2_to_flood_one_bay_kg": 39.68,
+   "farthest_point_to_a_door_m": 15.01,
+   "refill_gas_largest_kg": 150.2,
+   "most_vital_machines_in_one_section": 2
+  }
+ },
+ "noise": {
+  "octaves": {
+   "63 Hz": {
+    "nc40_db": 64,
+    "laundry_through_the_shut_door_db": 45.48,
+    "margin_db": 18.52,
+    "berth_wall_velocity_limit_um_s": 5.115
+   },
+   "125 Hz": {
+    "nc40_db": 56,
+    "laundry_through_the_shut_door_db": 39.53,
+    "margin_db": 16.47,
+    "berth_wall_velocity_limit_um_s": 2.036
+   },
+   "250 Hz": {
+    "nc40_db": 50,
+    "laundry_through_the_shut_door_db": 33.51,
+    "margin_db": 16.49,
+    "berth_wall_velocity_limit_um_s": 1.021
+   },
+   "500 Hz": {
+    "nc40_db": 44,
+    "laundry_through_the_shut_door_db": 27.49,
+    "margin_db": 16.51,
+    "berth_wall_velocity_limit_um_s": 0.5115
+   },
+   "1000 Hz": {
+    "nc40_db": 41,
+    "laundry_through_the_shut_door_db": 21.47,
+    "margin_db": 19.53,
+    "berth_wall_velocity_limit_um_s": 0.3621
+   },
+   "2000 Hz": {
+    "nc40_db": 39,
+    "laundry_through_the_shut_door_db": 15.45,
+    "margin_db": 23.55,
+    "berth_wall_velocity_limit_um_s": 0.2877
+   },
+   "4000 Hz": {
+    "nc40_db": 38,
+    "laundry_through_the_shut_door_db": 9.427,
+    "margin_db": 28.57,
+    "berth_wall_velocity_limit_um_s": 0.2564
+   },
+   "8000 Hz": {
+    "nc40_db": 37,
+    "laundry_through_the_shut_door_db": 3.406,
+    "margin_db": 33.59,
+    "berth_wall_velocity_limit_um_s": 0.2285
+   }
+  },
+  "worst_margin_shut_door_db": 16.47,
+  "berths_over_nc40_with_the_door_open_db": 20.99,
+  "quiet_cabin_front_must_stop_db_against_a_laundry_in_its_corridor": 35.23
+ },
+ "fittings_of_the_first_corridor": {
+  "today": {
+   "plates": 169,
+   "first_string": 78,
+   "second_string": 91,
+   "fittings": 1180,
+   "doors": {
+    "forward": 4,
+    "aft": 0
+   },
+   "fire": {
+    "forward": 6,
+    "aft": 0
+   },
+   "by_kind": {
+    "DOOR": 4,
+    "FRAME": 8,
+    "POWER": 33,
+    "AIR": 33,
+    "FIRE": 6,
+    "LOOP": 34,
+    "CALL": 18,
+    "HOLD": 33
+   },
+   "access_faults": [],
+   "forward_wall_and_rail_left_m": 47.9,
+   "corridor_m": 52.1
+  },
+  "after step 1": {
+   "plates": 161,
+   "first_string": 78,
+   "second_string": 83,
+   "fittings": 1123,
+   "doors": {
+    "forward": 4,
+    "aft": 0
+   },
+   "fire": {
+    "forward": 5,
+    "aft": 1
+   },
+   "by_kind": {
+    "DOOR": 4,
+    "FRAME": 8,
+    "POWER": 30,
+    "AIR": 31,
+    "FIRE": 6,
+    "LOOP": 34,
+    "CALL": 17,
+    "HOLD": 31
+   },
+   "access_faults": [],
+   "forward_wall_and_rail_left_m": 37.89,
+   "corridor_m": 52.1
+  },
+  "after step 2": {
+   "plates": 154,
+   "first_string": 78,
+   "second_string": 76,
+   "fittings": 1074,
+   "doors": {
+    "forward": 3,
+    "aft": 1
+   },
+   "fire": {
+    "forward": 4,
+    "aft": 2
+   },
+   "by_kind": {
+    "DOOR": 4,
+    "FRAME": 8,
+    "POWER": 28,
+    "AIR": 29,
+    "FIRE": 6,
+    "LOOP": 34,
+    "CALL": 16,
+    "HOLD": 29
+   },
+   "access_faults": [],
+   "forward_wall_and_rail_left_m": 30.92,
+   "corridor_m": 52.1
+  },
+  "after step 3": {
+   "plates": 130,
+   "first_string": 78,
+   "second_string": 52,
+   "fittings": 906,
+   "doors": {
+    "forward": 2,
+    "aft": 2
+   },
+   "fire": {
+    "forward": 2,
+    "aft": 4
+   },
+   "by_kind": {
+    "DOOR": 4,
+    "FRAME": 8,
+    "POWER": 20,
+    "AIR": 23,
+    "FIRE": 6,
+    "LOOP": 34,
+    "CALL": 13,
+    "HOLD": 22
+   },
+   "access_faults": [],
+   "forward_wall_and_rail_left_m": 10.01,
+   "corridor_m": 52.1
+  }
+ },
+ "browser": {
+  "evidence": "EMU+SW, issues 289, 293, 320, 346; no phone",
+  "measured": {
+   "loaded_mb": 65.8,
+   "triangles": 2258455,
+   "package_mb_before_brotli": 24.4,
+   "ring_view_median_mb": 7.0,
+   "ring_view_largest_mb": 9.8,
+   "load_set_s": 0.39,
+   "load_item_s": 0.1,
+   "walk_game_mb": 234,
+   "walk_graphics_mb": 155,
+   "package_mb": 67.2,
+   "package_budget_mb": 90.0,
+   "viewer_mb": 10.67,
+   "viewer_model_mb": 8.79,
+   "viewer_budget_mb": 12.0,
+   "lookout_triangles": 5548,
+   "workshop_pack_triangles": 35864,
+   "garden_pack_triangles": 12320,
+   "berth_pack_triangles": 4968
+  },
+  "loaded_bytes_per_triangle": 29.13,
+  "package_bytes_per_triangle_upper": 10.8,
+  "package_headroom_mb": 22.8,
+  "viewer_headroom_mb": 1.33,
+  "viewer_triangles_per_bay_at_the_budget": 6974.0,
+  "bays_in_the_fullest_section": 5,
+  "cases": {
+   "low": {
+    "triangles_per_bay": 8000,
+    "loaded_mb_per_bay": 0.2331,
+    "all_bays_loaded_mb": 11.42,
+    "one_section_mb": 1.165,
+    "two_sections_mb": 2.331,
+    "package_added_mb": 4.235
+   },
+   "middle": {
+    "triangles_per_bay": 15000,
+    "loaded_mb_per_bay": 0.437,
+    "all_bays_loaded_mb": 21.41,
+    "one_section_mb": 2.185,
+    "two_sections_mb": 4.37,
+    "package_added_mb": 7.941
+   },
+   "high": {
+    "triangles_per_bay": 25000,
+    "loaded_mb_per_bay": 0.7284,
+    "all_bays_loaded_mb": 35.69,
+    "one_section_mb": 3.642,
+    "two_sections_mb": 7.284,
+    "package_added_mb": 13.23
+   }
+  },
+  "load_time_one_section_s": 0.89
+ },
+ "corrected_bays": [
+  {
+   "place": "A 15",
+   "name": "Quiet cabins",
+   "kind": "room",
+   "step": 3,
+   "section": "AC1a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "A 45",
+   "name": "Atlas",
+   "kind": "room",
+   "step": 3,
+   "section": "AC1a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "A 60a",
+   "name": "Exit stores",
+   "kind": "half",
+   "step": 1,
+   "section": "AC1a",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    200.0,
+    400.0,
+    800.0
+   ]
+  },
+  {
+   "place": "A 60b",
+   "name": "Exit control post",
+   "kind": "half",
+   "step": 1,
+   "section": "AC1b",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    200.0,
+    400.0,
+    800.0
+   ]
+  },
+  {
+   "place": "A 75 near the spoke",
+   "name": "Ring exit",
+   "kind": "exit",
+   "step": 1,
+   "section": "AC1b",
+   "length_m": 2.3,
+   "clear_m3": 9.169,
+   "shell_kg": 705.1,
+   "equipment_kg": [
+    1000.0,
+    1600.0,
+    2200.0
+   ]
+  },
+  {
+   "place": "A 75 rest",
+   "name": "Gym",
+   "kind": "room",
+   "step": 3,
+   "section": "AC1b",
+   "length_m": 4.67,
+   "clear_m3": 18.62,
+   "shell_kg": 1185.0,
+   "equipment_kg": [
+    335.0,
+    670.0,
+    1005.0
+   ]
+  },
+  {
+   "place": "A 90",
+   "name": "Clinic",
+   "kind": "room",
+   "step": 3,
+   "section": "AC1b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "A 105",
+   "name": "Power bay",
+   "kind": "machine",
+   "step": 2,
+   "section": "AC1b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "A 135",
+   "name": "Balance bay",
+   "kind": "machine",
+   "step": 2,
+   "section": "AC2a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "A 150",
+   "name": "Air bay",
+   "kind": "machine",
+   "step": 1,
+   "section": "AC2a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "A 165",
+   "name": "Heat bay",
+   "kind": "machine",
+   "step": 2,
+   "section": "AC2a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "A 180a",
+   "name": "Safety kit",
+   "kind": "half",
+   "step": 2,
+   "section": "AC2a",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    200.0,
+    400.0,
+    800.0
+   ]
+  },
+  {
+   "place": "A 180b",
+   "name": "Safety kit",
+   "kind": "half",
+   "step": 2,
+   "section": "AC2b",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    200.0,
+    400.0,
+    800.0
+   ]
+  },
+  {
+   "place": "A 195",
+   "name": "Water bay",
+   "kind": "machine",
+   "step": 2,
+   "section": "AC2b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "A 210",
+   "name": "Waste bay",
+   "kind": "machine",
+   "step": 2,
+   "section": "AC2b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "A 225",
+   "name": "Culture bay",
+   "kind": "machine",
+   "step": 3,
+   "section": "AC2b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "A 255",
+   "name": "Leaf and fruit farm",
+   "kind": "farm",
+   "step": 3,
+   "section": "AC3a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    1200.0,
+    1900.0,
+    3100.0
+   ]
+  },
+  {
+   "place": "A 270",
+   "name": "Staple farm",
+   "kind": "farm",
+   "step": 3,
+   "section": "AC3a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    1200.0,
+    1900.0,
+    3100.0
+   ]
+  },
+  {
+   "place": "A 285",
+   "name": "Mushroom bay",
+   "kind": "machine",
+   "step": 3,
+   "section": "AC3a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "A 300a",
+   "name": "Pantry",
+   "kind": "pantry",
+   "step": 3,
+   "section": "AC3a",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    600.0,
+    1250.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "A 300b",
+   "name": "Pantry",
+   "kind": "pantry",
+   "step": 3,
+   "section": "AC3b",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    600.0,
+    1250.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "A 315",
+   "name": "Galley",
+   "kind": "room",
+   "step": 3,
+   "section": "AC3b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "A 330",
+   "name": "Long table",
+   "kind": "room",
+   "step": 3,
+   "section": "AC3b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "A 345",
+   "name": "Wash and laundry",
+   "kind": "room",
+   "step": 3,
+   "section": "AC3b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 15",
+   "name": "Robocrat dock",
+   "kind": "room",
+   "step": 4,
+   "section": "BC1a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 30",
+   "name": "Signal room",
+   "kind": "room",
+   "step": 4,
+   "section": "BC1a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 45",
+   "name": "Ship brain",
+   "kind": "machine",
+   "step": 4,
+   "section": "BC1a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "B 60a",
+   "name": "Exit stores",
+   "kind": "half",
+   "step": 4,
+   "section": "BC1a",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    200.0,
+    400.0,
+    800.0
+   ]
+  },
+  {
+   "place": "B 60b",
+   "name": "Exit control post",
+   "kind": "half",
+   "step": 4,
+   "section": "BC1b",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    200.0,
+    400.0,
+    800.0
+   ]
+  },
+  {
+   "place": "B 75 near the spoke",
+   "name": "Ring exit",
+   "kind": "exit",
+   "step": 4,
+   "section": "BC1b",
+   "length_m": 2.3,
+   "clear_m3": 9.169,
+   "shell_kg": 705.1,
+   "equipment_kg": [
+    1000.0,
+    1600.0,
+    2200.0
+   ]
+  },
+  {
+   "place": "B 75 rest",
+   "name": "Spin lab",
+   "kind": "room",
+   "step": 4,
+   "section": "BC1b",
+   "length_m": 4.67,
+   "clear_m3": 18.62,
+   "shell_kg": 1185.0,
+   "equipment_kg": [
+    335.0,
+    670.0,
+    1005.0
+   ]
+  },
+  {
+   "place": "B 90",
+   "name": "Navigation room, chart",
+   "kind": "room",
+   "step": 1,
+   "section": "BC1b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 105",
+   "name": "Navigation room, watch",
+   "kind": "room",
+   "step": 1,
+   "section": "BC1b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 135",
+   "name": "Fabrication bay",
+   "kind": "machine",
+   "step": 4,
+   "section": "BC2a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "B 150",
+   "name": "Lattice lab",
+   "kind": "room",
+   "step": 4,
+   "section": "BC2a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 165",
+   "name": "Drone dock",
+   "kind": "room",
+   "step": 4,
+   "section": "BC2a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 180a",
+   "name": "Safety kit",
+   "kind": "half",
+   "step": 4,
+   "section": "BC2a",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    200.0,
+    400.0,
+    800.0
+   ]
+  },
+  {
+   "place": "B 180b",
+   "name": "Safety kit",
+   "kind": "half",
+   "step": 4,
+   "section": "BC2b",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    200.0,
+    400.0,
+    800.0
+   ]
+  },
+  {
+   "place": "B 195",
+   "name": "Heat bay",
+   "kind": "machine",
+   "step": 4,
+   "section": "BC2b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "B 210",
+   "name": "Air bay",
+   "kind": "machine",
+   "step": 4,
+   "section": "BC2b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "B 225",
+   "name": "Culture bay",
+   "kind": "machine",
+   "step": 4,
+   "section": "BC2b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "B 255",
+   "name": "Leaf and fruit farm",
+   "kind": "farm",
+   "step": 4,
+   "section": "BC3a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    1200.0,
+    1900.0,
+    3100.0
+   ]
+  },
+  {
+   "place": "B 270",
+   "name": "Water bay",
+   "kind": "machine",
+   "step": 4,
+   "section": "BC3a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "B 285",
+   "name": "Power bay",
+   "kind": "machine",
+   "step": 4,
+   "section": "BC3a",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "B 300a",
+   "name": "Pantry",
+   "kind": "pantry",
+   "step": 4,
+   "section": "BC3a",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    600.0,
+    1250.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 300b",
+   "name": "Pantry",
+   "kind": "pantry",
+   "step": 4,
+   "section": "BC3b",
+   "length_m": 1.47,
+   "clear_m3": 5.859,
+   "shell_kg": 536.9,
+   "equipment_kg": [
+    600.0,
+    1250.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 315",
+   "name": "Burn deck",
+   "kind": "room",
+   "step": 4,
+   "section": "BC3b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  },
+  {
+   "place": "B 330",
+   "name": "Balance bay",
+   "kind": "machine",
+   "step": 4,
+   "section": "BC3b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    2000.0,
+    3300.0,
+    4800.0
+   ]
+  },
+  {
+   "place": "B 345",
+   "name": "Wash and laundry",
+   "kind": "room",
+   "step": 4,
+   "section": "BC3b",
+   "length_m": 6.97,
+   "clear_m3": 27.79,
+   "shell_kg": 1651.0,
+   "equipment_kg": [
+    500.0,
+    1000.0,
+    1500.0
+   ]
+  }
+ ]
+}
