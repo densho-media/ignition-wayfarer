@@ -8,6 +8,7 @@ const FOLDER := "res://scripts/machines/bays"
 var machines: Array = []                # of {"machine": WfMachine, "mesh": MeshInstance3D, "sign": WfMachineSign}
 var live := WfLiveRing.new()
 var sheet: WfMachineSheet = null
+var tells: WfRingTells = null
 
 func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dictionary) -> void:
 	super(by_name, layer, owner, manifest)
@@ -18,6 +19,7 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 		_by_source[str(record.get("source_name", ""))] = str(record.get("node", ""))
 	for file in files():
 		_take_in(load(FOLDER.path_join(file)).new())
+	tells = WfRingTells.new(live, owner, manifest)
 	sheet = WfMachineSheet.new(live)
 	sheet.stand_over(layer)
 	sheet.left.connect(close)
@@ -45,8 +47,11 @@ static func files() -> Array:
 
 func _take_in(machine: WfMachine) -> void:
 	var mesh := part(machine.bay)
-	if mesh == null and machine.bay_may_be_shut:
-		return
+	if mesh == null and machine.stands_in != "":
+		if not shows_closed_bays():
+			return
+		mesh = part(machine.stands_in)
+		machine.sign_above_deck_m = 0.0
 	if mesh == null:
 		push_warning("machine %s: its bay %s is not in the package" % [machine.name, machine.bay])
 		return
@@ -55,6 +60,9 @@ func _take_in(machine: WfMachine) -> void:
 	var sign := WfMachineSign.new(machine)
 	sign.hang_on(mesh, _up_in(mesh))
 	machines.append({"machine": machine, "mesh": mesh, "sign": sign})
+
+static func shows_closed_bays() -> bool:
+	return WfMachinesCheck.asked() or "--closed-bays" in OS.get_cmdline_user_args()
 
 ## Towards the axis of the mesh's ring, in the mesh's own frame.
 func _up_in(mesh: MeshInstance3D) -> Vector3:
@@ -147,3 +155,9 @@ func update(p: Vector3, zone: String, size: Vector2) -> void:
 		super(p, zone, size)
 	elif in_reach(p, zone) != open:
 		close()
+	if tells != null:
+		tells.update(zone, not is_machine(open))
+
+func count_line() -> String:
+	var fares := tells.line(host.walk_zone) if tells != null else ""
+	return super() if fares == "" else super() + "\n" + fares

@@ -9,25 +9,24 @@ var bay := ""                           # the exported part it stands in, by its
 var ring := "RING_A"
 var reach_m := 1.75                     # from the middle of the bay, at the deck's height or above
 var sign_above_deck_m := 1.95
-var hours_a_second := 1.0               # ship time while its panel is open
-var bay_may_be_shut := false            # its room opens with a later step: until then neither a warning nor a sign
+var sign_turns := true
+var stops_with := [0]                   # the levers that stop it altogether, for the check
+var stands_in := ""                     # a part of the ship at the place of a bay that is not built yet: checks and previews find the panel there
 var sign_faces_x := 0.0                 # -1 or 1 along the ship where the sign does not look towards the middle of the ring
+var hours_pass := true                  # an open panel speeds the ship's time up, so that the ring can be watched; off where nothing gathers
 var live: WfLiveRing
+
+func letter() -> String:
+	return ring.right(1)
 
 func runs() -> bool:
 	return true
-
-func set_running(_on: bool) -> void:
-	pass
 
 ## Once its bay is found: the place to look up other parts of the room (points.part).
 func settle_in(_points: WfMachinePoints) -> void:
 	pass
 
-func pull_the_lever() -> void:
-	set_running(not runs())
-
-## Further places on Touch beside the lever: [WfMenuPlace, what it does]. One that ends in leave closes the panel.
+## Further places on Touch beside the levers: [WfMenuPlace, what it does]. One that ends in leave closes the panel.
 func more_to_touch(_leave: Callable) -> Array:
 	return []
 
@@ -53,9 +52,23 @@ func lever_name() -> String:
 func lever_icon() -> String:
 	return "shut" if runs() else "run"
 
-## Ship time waits here, so nobody comes to harm while a visitor looks.
-func time_waits() -> bool:
-	return false
+## What a visitor can pull: [place, what it does]. The first one is what Use does until another has been pulled.
+func levers() -> Array:
+	return [[WfMenuPlace.make(lever_name(), lever_icon(), WfMachineLoop.LEVER, "", WfMenuPlace.Tone.MAIN), throw_the_lever]]
+
+func throw_the_lever() -> void:
+	pass
+
+## Whatever changes the levers or the picture without a pull; the panel is drawn anew when it reads otherwise.
+func state_now() -> String:
+	return str(runs())
+
+## Other dials of the same ring that its people feel as well.
+func also() -> Array:
+	return []
+
+func people_feel() -> float:
+	return ([dial()] + also()).map(WfMachineLook.unwell).max()
 
 ## What goes in and what comes out, as colours.
 func in_ink() -> Color:

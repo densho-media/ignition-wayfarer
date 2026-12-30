@@ -656,7 +656,7 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Trainings: ring A's air | the bulkhead, the fans or the sector a switch acts on | `ring_picture.gd` with `ring_scene.gd`: nine compartments evenly round the ring, in the colour of the gas |
 | Trainings: the ops console | the line that feeds a load, the tie between the two | `power_picture.gd` |
 | Trainings: the intercom | who goes where | `errand_picture.gd`: a row for every goal, a letter for every pair that can be sent |
-| A machine of the rings: Touch, Open, a part's reason | the loop between the people and the machine, the way through its parts, the same scene with and without the part | `scripts/machines/pictures/`: `machine_loop.gd`, `machine_opened.gd`, `reason_picture.gd` |
+| A machine of the rings: Touch, Open, a part's reason | the loop between the people and the machine, the way through its parts, the same scene with and without the part | `scripts/machines/pictures/`: `machine_loop.gd` (cooling: `heat_loops.gd`, power: `ring_lines.gd`), `machine_opened.gd`, `reason_picture.gd` |
 
 The trainings' consoles (`WfTrainingConsole`, one subclass beside each training in `scripts/deadship/`) read the training and press its own
 choices (`_items()`, Use for the next one, Ops to do it), so keys, fingers and checks take the same path. A finger or the mouse presses a switch
@@ -665,18 +665,20 @@ aside (`whole_screen` in the touch state) and the body stands still. The touch p
 `web_check.py --part training` presses on an emulated phone.
 
 **Machine panels.** A machine a visitor can see, touch and open is one file in `scripts/machines/bays/`; the walk finds it there
-(`WfMachinePoints`), no other file changes. `air_unit.gd` is the example. The file extends `WfMachine` and gives:
+(`WfMachinePoints`), no other file changes. `air_unit.gd` is the example, `heat_pump.gd` and `power_lines.gd` have more than one lever. The file
+extends `WfMachine` and gives:
 
 | | What to fill in |
 | --- | --- |
-| Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon` |
+| Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon`; `stands_in` while the bay is not built |
 | See | `runs()`, `in_ink()`, `out_ink()`: the lit sign over the bay (`WfMachineSign`) turns and carries both colours, or stands still and red |
-| Touch | `set_running()`, `lever_name()`, `dial()` (where the needle stands, good up to, bad from), `said()` (one short sentence a state), `time_waits()` (ship time stops before anybody comes to harm) |
+| Touch | `throw_the_lever()` and `lever_name()`, or `levers()` for several; `dial()` (where the needle stands, good up to, bad from) and `also()` (other dials of the ring), from `WfRingDials` where they are shared; `said()` (one short sentence a state); `state_now()` when more than `runs()` changes the levers |
 | Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
-| More, where the room needs it | `pull_the_lever()` for a lever with several states, `more_to_touch()` for a second button, `opened_picture()` and `opened_says()` for another picture than the row of parts (`WfBodyOpened` hangs them on a body), `settle_in()` to take hold of real parts of the room, `left_alone()` to put them back, `sounds()` for what the open panel lets one hear, `check_in_the_room()` for what the check tries there |
+| More, where the room needs it | `hours_pass` off where nothing gathers in the ring, `more_to_touch()` for a second button, `opened_picture()` and `opened_says()` for another picture than the row of parts (`WfBodyOpened` hangs them on a body), `settle_in()` to take hold of real parts of the room, `left_alone()` to put them back, `sounds()` for what the open panel lets one hear, `check_in_the_room()` for what the check tries there |
 
 Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, water and power for all panels, on `WfRingServices` and its log,
-kept in `WfSession.habitat`; never start a second model. The engineer's lesson and the trainings have their own copies, and trainings show no
+kept in `WfSession.habitat`; never start a second model. It sets the clock for every panel: `waits()` stops ship time before anybody comes to
+harm, `pace_h_s()` slows it while the ring warms fast. The engineer's lesson and the trainings have their own copies, and trainings show no
 machine panels. An unknown value stays out of the dial and is named open in words. `touch_picture()` and `draw_heart()` can be replaced when the
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
@@ -686,8 +688,14 @@ The rooms at A 15°, A 75° and A 90° have their files too: `quiet_cabins.gd` (
 sound), `gym.gd` ("Run it yourself" leads into the corridor with the visitor's own weight in view, `WfGymReadout`; the weight is
 `WfFrames.spin_gravity_g` at the body's real speed) and `clinic.gd` (the seven Burnmods, FICTION; its bearable loads are copied from
 `lab/studies/human-acceleration/results/human_g.json`, and the figure in the room shows the same layers as the panel). Their packs are switched
-off, so the three set `bay_may_be_shut` and stay silent until the parts are in the ship. `src/wayfarer/rest_places.py` lists the places there for the crew's
+off, so the three wait at a corridor lamp (`stands_in`, below) until the parts are in the ship. `src/wayfarer/rest_places.py` lists the places there for the crew's
 rounds in the form of `crew_routines.py`, which does not read them yet.
+
+A machine whose bay is still closed names a corridor lamp beside it in `stands_in`: visitors see nothing of it, the check and
+`scenes/excursion.tscn -- --tour --closed-bays` find its panel there, and with the bay in the package it moves into it by itself. Cooling
+(A 165°, pack `ring_a_heat_bay`) and power (A 105°, pack `ring_a_power_bay`) wait that way. `WfRingTells` is what the walk itself notices of the
+live ring: lamps go dark with their load, and a sentence says once when it gets warm or stale. The power panel cuts a line with the service log's
+`open` and `reset`; its load switches act in both rings, because both hang on the same two lines.
 
 **Atlas rules.** Each rule of the universe is one file in `scripts/atlas/rules/`; the Atlas finds it there (`WfAtlas`), no other file changes.
 `heat_never_disappears.gd` is an example. The file extends `WfAtlasRule` and gives:

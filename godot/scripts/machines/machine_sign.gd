@@ -70,7 +70,7 @@ func _process(dt: float) -> void:
 	var runs := machine.runs()
 	if runs and not WfMachineLook.is_calm():
 		_seconds += dt
-	_icon.rotation.z = -TAU * TURNS_S * _seconds
+	_icon.rotation.z = -TAU * TURNS_S * _seconds if machine.sign_turns else 0.0
 	_icon.modulate = machine.out_ink() if runs else WfMenuLook.WARNING
 	var room := (WIDE_M - ICON_M) * 0.5
 	for way in _ways:

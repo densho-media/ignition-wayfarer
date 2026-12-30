@@ -19,9 +19,9 @@ func _init() -> void:
 	name = "Quiet cabin"
 	icon = "berths"
 	bay = "Prod_RA15_QUIET_Front_2"
-	bay_may_be_shut = true
+	stands_in = "Ring_1_Circ_Light_1_02"
 	sign_faces_x = -1.0
-	hours_a_second = 1.0 / 3600.0
+	hours_pass = false
 
 func settle_in(points: WfMachinePoints) -> void:
 	_door = points.part(DOOR)
@@ -31,7 +31,7 @@ func settle_in(points: WfMachinePoints) -> void:
 func is_shut() -> bool:
 	return _shut
 
-func pull_the_lever() -> void:
+func throw_the_lever() -> void:
 	_shut = not _shut
 	_slide(1.0 if _shut else 0.0, DOOR_MOVES_S)
 
@@ -81,10 +81,12 @@ func parts() -> Array:
 	]
 
 func check_in_the_room(check: WfMachinesCheck, points: WfMachinePoints, index: int) -> void:
+	if _door == null:
+		return
 	await check.until(func(): return _over_the_opening == 0.0)
 	var stood := _door.transform.origin
 	points.advance(index)
-	points.sheet.throw_the_lever()
+	points.sheet.pull(0)
 	await check.until(func(): return _over_the_opening == 1.0)
 	check.expect(absf(_door.transform.origin.distance_to(stood) - DOOR_TRAVEL_M) < 0.02, "the cabin's door does not slide over its opening")
 	points.close()

@@ -21,13 +21,13 @@ func _init() -> void:
 	name = "Gym"
 	icon = "runner"
 	bay = "Prod_RA75_GYM_Run_Board"
-	bay_may_be_shut = true
-	hours_a_second = 1.0 / 3600.0
+	stands_in = "Ring_1_Circ_Light_1_12"
+	hours_pass = false
 
 func settle_in(points: WfMachinePoints) -> void:
 	_points = points
 
-func pull_the_lever() -> void:
+func throw_the_lever() -> void:
 	_does = LEVER_ORDER[_does]
 
 func left_alone() -> void:
