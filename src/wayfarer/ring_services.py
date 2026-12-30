@@ -368,6 +368,11 @@ def reset_breaker(st, bus):
     st['log'].append((st['t_s'], 'breaker', bus, True))
 
 
+def open_breaker(st, bus):
+    st['breaker'][bus] = False
+    st['log'].append((st['t_s'], 'breaker', bus, False))
+
+
 def set_converter(st, bus, on):
     st['conv_on'][bus] = bool(on)
     st['log'].append((st['t_s'], 'converter', bus, bool(on)))

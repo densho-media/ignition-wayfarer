@@ -656,7 +656,7 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Trainings: ring A's air | the bulkhead, the fans or the sector a switch acts on | `ring_picture.gd` with `ring_scene.gd`: nine compartments evenly round the ring, in the colour of the gas |
 | Trainings: the ops console | the line that feeds a load, the tie between the two | `power_picture.gd` |
 | Trainings: the intercom | who goes where | `errand_picture.gd`: a row for every goal, a letter for every pair that can be sent |
-| A machine of the rings: Touch, Open, a part's reason | the loop between the people and the machine, the way through its parts, the same scene with and without the part | `scripts/machines/pictures/`: `machine_loop.gd`, `machine_opened.gd`, `reason_picture.gd` |
+| A machine of the rings: Touch, Open, a part's reason | the loop between the people and the machine, the way through its parts, the same scene with and without the part | `scripts/machines/pictures/`: `machine_loop.gd` (cooling: `heat_loops.gd`, power: `ring_lines.gd`), `machine_opened.gd`, `reason_picture.gd` |
 
 The trainings' consoles (`WfTrainingConsole`, one subclass beside each training in `scripts/deadship/`) read the training and press its own
 choices (`_items()`, Use for the next one, Ops to do it), so keys, fingers and checks take the same path. A finger or the mouse presses a switch
@@ -665,21 +665,45 @@ aside (`whole_screen` in the touch state) and the body stands still. The touch p
 `web_check.py --part training` presses on an emulated phone.
 
 **Machine panels.** A machine a visitor can see, touch and open is one file in `scripts/machines/bays/`; the walk finds it there
-(`WfMachinePoints`), no other file changes. `air_unit.gd` is the example. The file extends `WfMachine` and gives:
+(`WfMachinePoints`), no other file changes. `air_unit.gd` is the example, `heat_pump.gd` and `power_lines.gd` have more than one lever. The file
+extends `WfMachine` and gives:
 
 | | What to fill in |
 | --- | --- |
-| Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon` |
+| Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon`; `stands_in` while the bay is not built |
 | See | `runs()`, `in_ink()`, `out_ink()`: the lit sign over the bay (`WfMachineSign`) turns and carries both colours, or stands still and red |
-| Touch | `set_running()`, `lever_name()`, `dial()` (where the needle stands, good up to, bad from), `said()` (one short sentence a state), `time_waits()` (ship time stops before anybody comes to harm) |
+| Touch | `throw_the_lever()` and `lever_name()`, or `levers()` for several; `dial()` (where the needle stands, good up to, bad from) and `also()` (other dials of the ring), from `WfRingDials` where they are shared; `said()` (one short sentence a state); `state_now()` when more than `runs()` changes the levers |
 | Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
 
 Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, water and power for all panels, on `WfRingServices` and its log,
-kept in `WfSession.habitat`; never start a second model. The engineer's lesson and the trainings have their own copies, and trainings show no
+kept in `WfSession.habitat`; never start a second model. It sets the clock for every panel: `waits()` stops ship time before anybody comes to
+harm, `pace_h_s()` slows it while the ring warms fast. The engineer's lesson and the trainings have their own copies, and trainings show no
 machine panels. An unknown value stays out of the dial and is named open in words. `touch_picture()` and `draw_heart()` can be replaced when the
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
 web package's native checks; it visits every file in the folder.
+
+A machine whose bay is still closed names a corridor lamp beside it in `stands_in`: visitors see nothing of it, the check and
+`scenes/excursion.tscn -- --tour --closed-bays` find its panel there, and with the bay in the package it moves into it by itself. Cooling
+(A 165°, pack `ring_a_heat_bay`) and power (A 105°, pack `ring_a_power_bay`) wait that way. `WfRingTells` is what the walk itself notices of the
+live ring: lamps go dark with their load, and a sentence says once when it gets warm or stale. The power panel cuts a line with the service log's
+`open` and `reset`; its load switches act in both rings, because both hang on the same two lines.
+
+**Atlas rules.** Each rule of the universe is one file in `scripts/atlas/rules/`; the Atlas finds it there (`WfAtlas`), no other file changes.
+`heat_never_disappears.gd` is an example. The file extends `WfAtlasRule` and gives:
+
+| | What to fill in |
+| --- | --- |
+| Where | `ring`, `bay_deg` (0 to 345 in steps of 15), `room` as it reads in "you will meet it in the ..." |
+| Say | `name` (up to about 22 letters, it stands on a phone beside its icon), `says` in one or two short sentences, `icon` |
+| Try | two or three `add_try(name, icon, what happens)`: ways to break the rule, and why it holds |
+| Show | `draw(on, within, tried, seconds)`: one scene, `tried` is `NO_TRY` or the number of the try (`atlas_look.gd`, `machine_look.gd`) |
+
+A rule lights up once its own bay is explored, and a bay is explored once a visitor has opened anything in it: a machine, a learning point or the
+Atlas itself. So a bay with a machine needs nothing more. A room without one names an exported part in `stands_at`; Use there shows the rule. The
+bays explored are kept in `WfSession.habitat["atlas"]`; there is no score and nothing is locked. The table and the wall map stand in the detail
+pack `ring_a_atlas`; until it is switched on the Atlas shows only with `--with-atlas`, at the shut wall of its bay. Check: `scenes/excursion.tscn
+-- --check-atlas --with-atlas --tour` (WF_GODOT_ATLAS), in the web package's native checks; it picks up every rule in the folder.
 
 A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
 the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).

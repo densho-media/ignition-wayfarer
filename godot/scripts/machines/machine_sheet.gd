@@ -15,6 +15,9 @@ var page := Page.TOUCH
 var part := 0
 var _seen := {}
 var _main: Array = []
+var _levers: Array = []
+var _pulled := 0
+var _drawn_as := ""
 
 func _init(shared: WfLiveRing) -> void:
 	super()
@@ -25,6 +28,7 @@ func open_at(of: WfMachine) -> void:
 	machine = of
 	page = Page.TOUCH
 	_seen.clear()
+	_pulled = 0
 	show_state()
 
 func leave() -> void:
@@ -50,9 +54,7 @@ func main_name() -> String:
 func show_state() -> void:
 	match page:
 		Page.TOUCH:
-			_show_choices(machine.name, machine.said(), machine.touch_picture(), [
-				[WfMenuPlace.make(machine.lever_name(), machine.lever_icon(), WfMachineLoop.LEVER, "", WfMenuPlace.Tone.MAIN), throw_the_lever],
-				[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]])
+			_show_the_levers(_pulled)
 		Page.OPEN:
 			_show_the_parts()
 		Page.PART:
@@ -60,6 +62,14 @@ func show_state() -> void:
 			_show_choices(shown.name, shown.why, WfReasonPicture.new(shown), [
 				[WfMenuPlace.make("Next part" if _next_unseen() != ALL_SEEN else "All parts", "next", "", "", WfMenuPlace.Tone.MAIN), _go_on],
 				[WfMenuPlace.make("Back", "back"), turn_to.bind(Page.OPEN)]])
+
+func _show_the_levers(in_focus: int) -> void:
+	_drawn_as = machine.state_now()
+	_levers = machine.levers()
+	var choices := range(_levers.size()).map(func(i): return [_levers[i][0], pull.bind(i)])
+	_show_choices(machine.name, machine.said(), machine.touch_picture(), choices + [[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]])
+	_main = choices[_pulled]
+	choose(in_focus)
 
 func _show_the_parts() -> void:
 	var parts := machine.parts()
@@ -98,9 +108,13 @@ func _go_on() -> void:
 	else:
 		look_at_part(_next_unseen())
 
-func throw_the_lever() -> void:
-	machine.set_running(not machine.runs())
+func pull(lever: int) -> void:
+	_pulled = lever
+	_levers[lever][1].call()
 	show_state()
+
+func _is_being_pressed() -> bool:
+	return _choices.any(func(place): return place.button_pressed)
 
 func _process(dt: float) -> void:
 	super(dt)
@@ -108,15 +122,18 @@ func _process(dt: float) -> void:
 		_let_time_pass(dt)
 	if not visible:
 		return
-	if page == Page.TOUCH and words.text != machine.said():
-		words.text = machine.said()
+	if page == Page.TOUCH:
+		if _drawn_as != machine.state_now() and not _is_being_pressed():
+			_show_the_levers(maxi(index_in_focus(), 0))
+		elif words.text != machine.said():
+			words.text = machine.said()
 	elif page == Page.OPEN:
 		(map.picture as WfMachineOpened).draw_out(dt)
 	keep_layout()
 
 func _let_time_pass(dt: float) -> void:
-	if machine == null or not machine.time_waits():
-		live.pass_time(dt, machine.hours_a_second * WfLiveRing.HOUR_S if visible and page == Page.TOUCH else 1.0)
+	if live.waits() == WfLiveRing.Waits.FOR_NOTHING:
+		live.pass_time(dt, live.pace_h_s() * WfLiveRing.HOUR_S if visible and page == Page.TOUCH else 1.0)
 
 func _unhandled_input(e: InputEvent) -> void:
 	super(e)
