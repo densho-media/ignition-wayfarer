@@ -47,6 +47,9 @@ var _drift_m := 0.0
 var _sway_s := 0.0
 var _gust := 0.0
 
+static func beside_the_trunk(passage: Dictionary, p_cycle: WfAirlockCycle, outward: Vector3) -> WfAirlockChamber:
+	return WfSideDoorChamber.new(passage, p_cycle, outward) if WfSuitRoomPlan.on() else WfAirlockChamber.new(passage, p_cycle, outward)
+
 func _init(passage: Dictionary, p_cycle: WfAirlockCycle, outward: Vector3) -> void:
 	name = "AirlockChamber"
 	spec = passage
@@ -197,8 +200,8 @@ func _leaf(radius: float, at_r: float, into_the_chamber: float) -> Node3D:
 
 func _draw_rail() -> void:
 	var yellow := _paint(RAIL)
-	_add(_tube(path.points(path.first_u, path.joins_u), RAIL_RADIUS_M), yellow)
-	for r in [2.35, 3.8, 5.2]:
+	_add(_tube(path.points(_rail_from_u(), path.joins_u), RAIL_RADIUS_M), yellow)
+	for r in _rail_posts_r():
 		_post(at(r, 0.9), at(r, _m("clear_radius_m")), yellow)
 	_post(at(6.97, 1.18), at(6.45, 1.22), yellow)
 	for i in spec["handholds_u"].size():
@@ -210,6 +213,12 @@ func _draw_rail() -> void:
 		knob.rings = 5
 		_add(knob, yellow, Transform3D(Basis.IDENTITY, hold))
 		_label(str(i + 1), at((hold - foot).dot(out), 0.8, 0.6), 44, RAIL)
+
+func _rail_from_u() -> float:
+	return path.first_u
+
+func _rail_posts_r() -> Array:
+	return [2.35, 3.8, 5.2]
 
 func _post(a: Vector3, b: Vector3, paint: Material) -> void:
 	_add(_tube([a, b], POST_RADIUS_M), paint)
