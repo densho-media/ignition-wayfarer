@@ -691,11 +691,20 @@ A machine whose bay is still closed names a corridor lamp beside it in `stands_i
 live ring: lamps go dark with their load, and a sentence says once when it gets warm or stale. The power panel cuts a line with the service log's
 `open` and `reset`; its load switches act in both rings, because both hang on the same two lines.
 
-A machine with something of its own loads it in `prepare()`, once its place is found, sets its own time with `pace_h_s()` and `waits()`, and ends what the visitor
-holds in `let_go()`; what only this machine does is tried by the file of the same name in `machines/checks/`. `lever_after()` says which lever Use goes on with.
+**Safety and balance (#386).** Both keep the ship's numbers in a pure module, which writes them with a rehearsed run as JSON for the game; the game's copy
+counts for itself and is compared with that run in the check. A machine with a model of its own loads it in `prepare()`, sets its own time with
+`pace_h_s()` and `waits()`, and ends what the visitor holds in `let_go()`; what only this machine does is tried by the file of the same name in
+`machines/checks/`.
+
+| Model | What it holds |
+| --- | --- |
+| `ring_leak.py`, `systems/ring_leak.gd` (`WfRingLeak`), `data/ring_leak.toml` | a 6 mm hole in the section behind the door beside the kit: air lost through it, the pull on the doors, foam that sets, new air from bottles, a plate for good. The machine's `holds_the_door()` keeps the real doors of that section shut from outside for the visitor, the automatic doors and the crew; from inside they open, and time waits before the air is too thin |
+| `ring_trim.py`, `systems/ring_trim.gd` (`WfRingTrim`), `data/ring_trim.toml` | twelve people on one side of the ring, water in three stores, and the wobble that is left. The wobble is taken as linear in the unbalance |
+
+Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md), switched off until the bays are open.
 
 **Food (#387).** `bays/food_*.gd` are the culture bay (A 225°), leaf and fruit farm (255°), staple farm (270°), mushroom bay (285°) and pantry (300°).
-They extend `WfFoodMachine`. `WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
+They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. `WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
 its own. Its `join()` turns the live ring to the layout "farms" as soon as one of these bays stands in the ship: ring A's Garden lamps rest, salad and
 tomatoes start in full light, potatoes at two thirds and wheat at one third, because the ring's cooler does not carry the Garden and the farms together
 (31 °C). `WfLiveRing.opening` is where a machine sets such a first state. In a ring too warm for
