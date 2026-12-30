@@ -408,7 +408,7 @@ func _debrief() -> void:
 	for k in so.DEB_PAGES:
 		var pg := so.deb_page
 		await _still("SO_%s_%d_debrief_%d" % [so.key, 3 + k, k + 1], "bay")
-		await _use("Use · next page" if pg < so.DEB_PAGES - 1 else "Use · close", func(): return so.deb_page != pg)
+		await _use("Use · next page" if pg < so.DEB_PAGES - 1 else "Use · close", func(): return so.deb_page != pg or so.page == "")
 	if so.page != "":
 		fail("the debrief did not close after its last page")
 

@@ -7,6 +7,7 @@ const PARTS := [["supply", "plug", "Power"], ["fan", "fan", "Fan"], ["bed", "bed
 const SIMULATED := "Simulation, not scored. The model's values are PROTOTYPE."
 
 var unit: WfDeadship
+var _told_in_full := -1                # the run whose debrief is shown whole
 
 func _init(of: WfDeadship) -> void:
 	super()
@@ -14,7 +15,7 @@ func _init(of: WfDeadship) -> void:
 
 func show_state() -> void:
 	if unit.page == WfDeadship.DEBRIEF:
-		show_reading("The ring is stable" if unit.result == "PASS" else "Too late", _debrief(), _drawing(), [_choice("Do it again", "again", unit.ops, WfMenuPlace.Tone.MAIN), _closing()])
+		show_reading("The ring is stable" if unit.result == "PASS" else "Too late", _debrief(), _drawing(), _after_the_end())
 	elif unit.page == 0:
 		show_reading("The air unit of ring A", _overview(), _drawing(), _parts_to_read())
 	else:
@@ -22,6 +23,14 @@ func show_state() -> void:
 
 func _choice(name: String, icon: String, what: Callable, tone := WfMenuPlace.Tone.PLAIN) -> Array:
 	return [WfMenuPlace.make(name, icon, "", "", tone), what]
+
+func _after_the_end() -> Array:
+	var more := [] if _told_in_full == unit.runs else [_choice("What happened", "readings", tell_in_full)]
+	return more + [_choice("Do it again", "again", unit.ops, WfMenuPlace.Tone.MAIN), _closing()]
+
+func tell_in_full() -> void:
+	_told_in_full = unit.runs
+	show_state()
 
 func _closing() -> Array:
 	return [WfMenuPlace.make("Close", "close", CLOSE), unit._close]
@@ -68,6 +77,8 @@ func _evidence(shown: Dictionary) -> String:
 	return "%s\n\n%s" % [lead(unit.fill(str(shown["reading"]))), unit.fill(str(shown["meaning"]))]
 
 func _debrief() -> String:
+	if _told_in_full != unit.runs:
+		return lead("The fan had failed. You found it, changed it, and the air stays good." if unit.result == "PASS" else "The CO2 passed %.1f %%. The fan had failed and its spare lay in sector 2." % (100.0 * float(unit.air.p["co2_max"]))) + "\n\n" + quiet(SIMULATED)
 	var said: Array = unit.sc["debrief"]["pass" if unit.result == "PASS" else "fail"].map(func(line): return _headed(unit.fill(str(line))))
 	return "\n\n".join(said + [quiet("%d min played, %.1f h of ship time. %s" % [int(unit.real_s / 60.0), (unit.air.t_s - unit.t0_ship) / 3600.0, SIMULATED])])
 

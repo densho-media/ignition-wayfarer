@@ -361,22 +361,21 @@ func _ready() -> void:
 		if not deadship.verified:
 			push_error("DEADSHIP: the training is unavailable: %s" % str(deadship.errors))
 		else:
-			say("GU instructor: " + " ".join(deadship.sc["steps"][0]["brief"].map(func(l): return deadship.fill(str(l)))))
+			say(deadship.opening())
 	elif shared_air_requested():
 		shared_air = WfSharedAir.new(by_name, manifest, self, layer)
 		equipment = shared_air.eq
 		if not shared_air.verified:
 			push_error("SHARED AIR: the training is unavailable: %s" % str(shared_air.errors))
 		else:
-			say("GU instructor: Shared Air, a training run on ring A's air model. You are sector 1's crew with your partner; pairs B and C are in sectors 2 and 3. Ship time runs x%d. Walk your sector; the map (%s) shows the air." % [int(shared_air.scale()), key("exc.map")])
+			say(shared_air.opening())
 	elif ship_ops_requested() != "":
 		ship_ops = WfShipOps.new(ship_ops_requested(), by_name, manifest, self, layer)
 		equipment = ship_ops.eq
 		if not ship_ops.verified:
 			push_error("SHIP OPS: the training is unavailable: %s" % str(ship_ops.errors))
 		else:
-			say("GU instructor: %s, a training run on both rings' services. You are pair A's crew with your partner; pairs B and C are with you in ring A. Ship time runs x%d. The ECLSS bay is in sector 3, the ops console in sector 2; %s anywhere else is the intercom." % [
-				ship_ops.sc["scenario"]["name"], int(ship_ops.scale()), key("exc.ops")])
+			say(ship_ops.opening())
 	elif airflow_requested():
 		equipment = WfAirflow.new(by_name, manifest, self)
 		var af := equipment as WfAirflow
