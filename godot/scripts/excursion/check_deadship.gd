@@ -278,7 +278,11 @@ func run(host: WfExcursion) -> void:
 	await _shot("DS_5_stable", _board())
 	notes["run"] = d.record()
 	# replay: Ops at the bay starts the training again from the same model state
-	await pl.act("exc.ops", "Ops · replay training", h.ops, func(): return d.runs == 2)
+	var runs_again := func(): return d.runs == 2
+	if pl.by_finger():
+		await pl.press_place(d.panel, 0, runs_again)
+	else:
+		await pl.act("exc.ops", "Ops · replay training", h.ops, runs_again)
 	_need(d.index <= 1 and d.flags.is_empty() and d.result == ""   # at the bay, Recognize completes on the next frame
 		 and _close(air.m_kg - G * (air.t_s - d.t0_ship), float(ref["start_m_kg"]), tol) and air.spare == "BENCH" and d.on_bench.visible,
 		"replay did not restart the training from its start (%s)" % str(d.record()))
