@@ -48,6 +48,9 @@ def log_tail(run_dir, name, n=6):
 def build(root, ident, integrate=False, rebind=False, run_dir=None, lock=None):
     """Rebuild the selection's detail assets; --integrate rebuilds each host that links them (its details, the host and the vehicle)."""
     mid, names, asm = selection(root, ident)
+    off = sorted(set(asm)-set(modules.linked(modules.packs(root))))
+    if off:
+        return dict(result='REFUSED', reason=f'{off} switched off: no ship holds them; set enabled = true to build them')
     run_dir = run_dir or root/'runs'/f'{pipeline.stamp()}-module-{ident}'
     steps = []
     script = root/'src/wayfarer/build/build.py'
@@ -85,6 +88,7 @@ def validate(root, ident, run_dir=None, lock=None, blender=True):
     pure = validate_pure(root, ident)
     result = dict(module=mid, packs=names, pure=pure, run_dir=str(run_dir))
     ok = pure['result'] == 'PASS'
+    asm = {a: t for a, t in asm.items() if a in modules.linked(modules.packs(root))}
     if blender and asm:
         out = run_dir/'detail_readback.json'
         code, secs = blender_step(run_dir, 'detail-readback', root/'src/wayfarer/validation/detail_readback.py', '--root', root,
@@ -167,11 +171,12 @@ def publish(root, ident, lock=None):
 
 
 def assembly_validate(root, lock=None):
-    """Every pack against its publication record: unpublished, stale inputs, a changed contract or anchor, or saved geometry that differs from
-    the published fingerprint fail. Packs switched off are still checked (their files are empty but linked)."""
+    """Every switched-on pack against its publication record: unpublished, stale inputs, a changed contract or anchor, or saved geometry that differs from
+    the published fingerprint fail."""
     from spec import load
     compare = pipeline.load_module(ROOT/'tests/compare_fingerprint.py', 'compare_fingerprint').compare
-    s = load(root)[0]; reg = modules.registry(root); anc = modules.anchors(s, reg); packs_ = modules.packs(root)
+    s = load(root)[0]; reg = modules.registry(root); anc = modules.anchors(s, reg)
+    packs_ = {name: q for name, q in modules.packs(root).items() if modules.switched_on(q)}
     run_dir = root/'runs'/f'{pipeline.stamp()}-assembly'
     allasm = modules.assemblies(packs_)
     fp = fingerprint_slice(root, allasm, run_dir, lock) if allasm else {}

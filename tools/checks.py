@@ -184,7 +184,8 @@ def pack_name(rel):
 
 def detail_selection(root, names, base='HEAD'):
     """Build targets and inspection groups of the named packs: DETAIL_<assembly> for an edited pack, its anchor's host for a new pack or a
-    changed anchor (the host must link it); a pack removed from the tree selects the hosts it was on."""
+    changed anchor (the host must link it); a pack removed or switched off selects the hosts it was on; one that
+    stays off is in no ship and selects nothing."""
     sys.path.insert(0, str(root/'src/wayfarer'))
     import modules
     targets, groups = set(), set()
@@ -196,10 +197,13 @@ def detail_selection(root, names, base='HEAD'):
             old = None
         new = tomllib.loads((root/rel).read_text()) if (root/rel).is_file() else None
         cur = (new or old or {})
+        was_on, is_on = (q is not None and modules.switched_on(q) for q in (old, new))
+        if not (was_on or is_on):
+            continue
         groups.update(cur.get('pack', {}).get('inspect', []))
         for a, t in (cur.get('assembly') or {}).items():
             was = (old or {}).get('assembly', {}).get(a)
-            moved = new is None or was is None or was.get('anchor') != t.get('anchor')
+            moved = was_on != is_on or was is None or was.get('anchor') != t.get('anchor')
             targets.add(modules.anchor_host(t['anchor']) if moved else modules.target(a))
     return targets, groups & set(INSPECT_GROUPS)
 
@@ -329,7 +333,7 @@ def plan(root=ROOT, paths=None, base='HEAD'):
         groups |= NEIGHBOURS[k]
     if pmds_targets and not used_by_build:
         used_by_build = {True}
-    if (packs_touched | reached) and not used_by_build:
+    if pack_targets and not used_by_build:
         used_by_build = {True}
     component_files = [q for q in g if q.parent == Path('src/wayfarer/components')]
     if everything or data_values:

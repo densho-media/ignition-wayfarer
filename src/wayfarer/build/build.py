@@ -149,8 +149,8 @@ def build_station(root,s,spec_text,source_text):
 
 
 def detail_targets(s):
-    """{DETAIL_<assembly> target: assembly} of every registered detail pack assembly (docs/MODULES.md)."""
-    return {modules.target(a):a for a in modules.assemblies(s['detail_packs'])}
+    """{DETAIL_<assembly> target: assembly} of every switched-on detail pack assembly (docs/MODULES.md)."""
+    return {modules.target(a):a for a in modules.linked(s['detail_packs'])}
 
 
 def build_detail(root,assets,s,assembly,spec_text,source_text,rebind=False):
@@ -216,7 +216,7 @@ def build_target(records,root,target,rebind):
         # sees it through that nested link, so neither the other ring, the assembly nor the vehicle is rewritten.
         rings=[x for x in RING_FAMILY if x in names]
         for a in details.values():
-            if modules.anchor_host(modules.assemblies(s['detail_packs'])[a]['anchor']) in rings:
+            if modules.anchor_host(modules.linked(s['detail_packs'])[a]['anchor']) in rings:
                 detail_asset(a)
         for name in rings:subsystem(name)
         modules.write(s,root);return
@@ -237,7 +237,7 @@ def build_target(records,root,target,rebind):
     # Detail assets first: their hosts link them. A host rebuild also rebuilds its own details (they read the host's pure geometry).
     hosts=set(parts)|set(systems)
     for a in details.values():
-        if modules.anchor_host(modules.assemblies(s['detail_packs'])[a]['anchor']) in hosts:
+        if modules.anchor_host(modules.linked(s['detail_packs'])[a]['anchor']) in hosts:
             detail_asset(a)
     for name in parts:records.output(assets/f'components/WF_{name}.blend',lambda:build_one_component(assets,name,s,spec_text,source_text,root))
     for name in systems:subsystem(name)

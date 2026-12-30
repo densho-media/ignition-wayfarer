@@ -1,0 +1,48 @@
+# Detail pack ring_a_air_bay (docs/MODULES.md): the ring's air unit in the bay at 150 degrees of ring A, open to view behind the bay's clear front.
+# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice; place of a part = metres along the ring from 150 degrees.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "The air unit of ring A, laid out in the order the air takes: fan, trace filter, CO2 trap, water maker, oxygen maker, with each flow in its own colour."
+
+[assembly."RA.AIR"]
+anchor = "WF-RING-A.BAY.1.150"
+zone = "ring-A bay 150 deg, air bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params]
+place = "A150"
+along_m = [-3.475, 3.475]
+equipment_kg = 3300.0          # design value of the finished bay (lab/studies/habitat-bays)
+frame_at_m = [-3.38, -2.02, -0.60, 0.90, 2.08, 3.38]
+fan_at_m = 2.73
+filter_at_m = 1.49
+trap_at_m = 0.15
+water_at_m = -1.31
+oxygen_at_m = -2.70
+name_height_m = 0.075
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+ra5_air = [0.80, 0.82, 0.83, 0.40, 0.0]
+ra5_shell = [0.30, 0.33, 0.36, 0.45, 0.35]
+ra5_blade = [0.62, 0.66, 0.70, 0.30, 0.80]
+ra5_co2 = [0.85, 0.50, 0.08, 0.45, 0.0]
+ra5_water = [0.06, 0.28, 0.72, 0.30, 0.0]
+ra5_oxygen = [0.12, 0.55, 0.26, 0.40, 0.0]
+ra5_hydrogen = [0.80, 0.24, 0.20, 0.45, 0.0]
+ra5_copper = [0.62, 0.32, 0.17, 0.35, 0.85]
+ra5_dark = [0.035, 0.04, 0.045, 0.80, 0.0]

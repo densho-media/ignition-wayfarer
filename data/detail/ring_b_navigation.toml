@@ -1,0 +1,73 @@
+# Detail pack ring_b_navigation (docs/MODULES.md): the navigation room of ring B, two bays (90 and 105 degrees) with a web frame between them.
+# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice.
+[pack]
+module = "WF-RING-B"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Navigation room: a round chart table, two watch seats before the view ahead, and one ledge, one band and one course line through both bays."
+
+[assembly."RB.NAV.CHART"]
+anchor = "WF-RING-B.BAY.2.090"
+zone = "ring-B bay 90 deg, navigation room, chart (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.NAV.WATCH"]
+anchor = "WF-RING-B.BAY.2.105"
+zone = "ring-B bay 105 deg, navigation room, watch (bay frame)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[params.chart]
+place = "B090"
+along_m = [-3.475, 3.475]
+equipment_kg = 1000.0          # design value of the finished bay (lab/studies/habitat-bays)
+table_u_m = 0.56
+table_at_m = 0.0
+table_radius_m = 0.56
+table_height_m = 0.98          # people stand round it at half weight; the rim is also their hold under thrust
+orbit_radii_m = [0.10, 0.17, 0.24, 0.31, 0.38, 0.45]    # engraved circles, not to scale: the game draws the live chart over them
+
+[params.watch]
+place = "B105"
+along_m = [-3.475, 3.475]
+equipment_kg = 1000.0
+view_at_m = 0.0
+view_height_m = 1.47
+view_radius_m = 0.45
+seats_at_m = [-0.62, 0.62]
+seat_u_m = 0.32                # facing the bow, so thrust presses the watch into the backrest
+
+# What runs through both bays and up to the frame on each side, so that they read as one room.
+[params.shared]
+ledge_u_m = [1.02, 1.30]
+ledge_height_m = 0.74
+band_height_m = [1.98, 2.12]
+course_height_m = 1.10
+name_plate_half_m = 1.22       # the bay's own name plate hangs in the middle of the band
+
+[materials]
+nav_wood = [0.34, 0.20, 0.105, 0.50, 0.0]
+nav_blue = [0.035, 0.075, 0.13, 0.65, 0.0]
+nav_glass = [0.008, 0.014, 0.028, 0.10, 0.0]
+nav_orbit = [0.30, 0.52, 0.66, 0.40, 0.0]
+nav_course = [0.95, 0.48, 0.10, 0.45, 0.0]
+nav_brass = [0.70, 0.48, 0.20, 0.32, 0.85]
+nav_star = [0.92, 0.95, 1.0, 0.40, 0.0]
+nav_cushion = [0.09, 0.15, 0.24, 0.92, 0.0]
+nav_strap = [0.72, 0.36, 0.09, 0.80, 0.0]
+nav_lamp = [0.97, 0.92, 0.80, 0.30, 0.0]
