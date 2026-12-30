@@ -15,6 +15,7 @@ var page := Page.TOUCH
 var part := 0
 var _seen := {}
 var _main: Array = []
+var _levers: Array = []
 var _pulled := 0
 var _drawn_as := ""
 
@@ -64,8 +65,8 @@ func show_state() -> void:
 
 func _show_the_levers(in_focus: int) -> void:
 	_drawn_as = machine.state_now()
-	var levers := machine.levers()
-	var choices := range(levers.size()).map(func(i): return [levers[i][0], pull.bind(i)])
+	_levers = machine.levers()
+	var choices := range(_levers.size()).map(func(i): return [_levers[i][0], pull.bind(i)])
 	_show_choices(machine.name, machine.said(), machine.touch_picture(), choices + [[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]])
 	_main = choices[_pulled]
 	choose(in_focus)
@@ -109,7 +110,7 @@ func _go_on() -> void:
 
 func pull(lever: int) -> void:
 	_pulled = lever
-	machine.levers()[lever][1].call()
+	_levers[lever][1].call()
 	show_state()
 
 func _is_being_pressed() -> bool:
