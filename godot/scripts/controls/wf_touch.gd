@@ -10,7 +10,8 @@ extends CanvasLayer
 ## WfInput.touch_provider ({move: "" | "1d" | "2d", actions: [[id, label, role]], utility: [[id, label]], look: bool}).
 ## MOB-002 (Explore Exterior) adds, all optional: turn: [left, right, up, down] hold ids for a second stick under the right thumb
 ## (the right thumb then turns; "Right thumb" under More switches it to looking), menu: [[id, label]] behind a More button,
-## help: [lines] for the help panel, and the role "hold" for a button held like a key (Up, Down, Brake).
+## help: [lines] for the help panel, and the role "hold" for a button held like a key (Up, Down, Brake). whole_screen: a menu of the scene fills
+## the screen and brings its own buttons, so these step aside.
 ## On a touch-first device (coarse pointer, no fine pointer, or -- --touch) the 2-D interface is scaled to CSS pixels, the 3-D
 ## quality adapts to the frame time (wf_quality.gd, #124), and a touch welcome replaces the keyboard first launch. A desktop browser
 ## draws the interface at its screen's pixel ratio, enlarged with a window larger than DESKTOP_DESIGN_CSS_PX.
@@ -76,12 +77,11 @@ var actions_box := Control.new()
 var util_box := Control.new()
 var buttons: Array = []        # [{node, id, role, label}]
 var signature := ""
-var panel := PanelContainer.new()
-var dim := ColorRect.new()
-var panel_col := VBoxContainer.new()
-var panel_title := Label.new()
-var panel_body := Label.new()
-var panel_buttons := HFlowContainer.new()
+var panel := WfMenuSheet.new()
+var panel_body: Label = panel.words
+var panel_buttons: WfMenuMap = panel.map
+var seen_screen := []          # the controls as they stood when a panel opened, for the small screen in the help
+var help_picked := 0
 var hint := Label.new()
 
 func _ready() -> void:
@@ -563,8 +563,8 @@ func _process(dt: float) -> void:
 			probe_t = 0.0
 			_publish()
 
-func _refresh(force: bool) -> void:
-	var want := visible_controls() and not state.is_empty() and not welcome_due()
+func _refresh(force: bool, for_the_welcome := false) -> void:
+	var want: bool = visible_controls() and not state.is_empty() and not state.get("whole_screen", false) and (for_the_welcome or not welcome_due())
 	var sig := "%s|%s|%s|%s|%s|%s|%s" % [want, state.get("actions", []), state.get("utility", []), _size(), safe, right_look,
 		state.has("menu")]
 	if sig == signature and not force:
@@ -583,12 +583,12 @@ func _refresh(force: bool) -> void:
 		var util: Array = state.get("utility", []).duplicate()
 		if state.has("menu"):
 			util.append(["touch.menu", "More"])
-		util.append(["touch.help", "?", "util"])
+		util.append(["touch.help", "Help", "util"])
 		util.reverse()
 		util_without_room.clear()
 		var row_left: float = float(safe[0]) + (EDGE if narrow() else PAGE_ROW.x)
 		for u in util:
-			var bn := _make_button(str(u[1]), "util")
+			var bn := _make_button(str(u[1]), "util", str(u[0]))
 			if x - bn.size.x < row_left:
 				bn.visible = false
 				bn.queue_free()
@@ -612,7 +612,7 @@ func _refresh(force: bool) -> void:
 		var max_w := vs.x * (1.0 - ZONE) - EDGE
 		for a in acts:
 			var role := str(a[2]) if a.size() > 2 else "game"
-			var bn := _make_button(str(a[1]), role)
+			var bn := _make_button(str(a[1]), role, str(a[0]))
 			if vs.x - safe[2] - EDGE - row_x + bn.size.x > max_w and row_h > 0.0:
 				y -= row_h + GAP
 				row_x = vs.x - safe[2] - EDGE
@@ -634,7 +634,7 @@ func _columns(acts: Array, top_y: float) -> void:
 	var left := col_x
 	for a in acts:
 		var role := str(a[2]) if a.size() > 2 else "game"
-		var bn := _make_button(str(a[1]), role)
+		var bn := _make_button(str(a[1]), role, str(a[0]))
 		if y - bn.size.y < top_y and col_w > 0.0:
 			col_x -= col_w + GAP
 			y = bottom
@@ -656,7 +656,7 @@ func _rows_above_sticks(acts: Array) -> void:
 	var row_h := 0.0
 	for a in acts:
 		var role := str(a[2]) if a.size() > 2 else "game"
-		var bn := _make_button(str(a[1]), role)
+		var bn := _make_button(str(a[1]), role, str(a[0]))
 		if x - bn.size.x < safe[0] + EDGE and row_h > 0.0:
 			y -= row_h + GAP
 			x = right
@@ -666,22 +666,32 @@ func _rows_above_sticks(acts: Array) -> void:
 		row_h = maxf(row_h, bn.size.y)
 		buttons.append({"node": bn, "id": a[0], "role": role, "label": a[1]})
 
-func _make_button(text: String, role: String) -> Button:
+const BUTTON_ICON_PX := 21.0
+const BUTTON_PAD_PX := Vector2(9.0, 5.0)
+
+func _make_button(text: String, role: String, id: String) -> Button:
 	var bn := Button.new()
 	bn.text = text
 	bn.focus_mode = Control.FOCUS_NONE
 	bn.mouse_filter = Control.MOUSE_FILTER_IGNORE     # fingers are hit-tested here by touch index (multitouch), never by mouse emulation
 	var big := role in ["primary", "primary_game"]
-	bn.add_theme_font_size_override("font_size", 17 if big else 15)
+	var icon_px := BUTTON_ICON_PX + (3.0 if big else 0.0)
+	bn.draw.connect(func(): WfMenuIcons.put(bn, WfMenuIcons.of_action(id, text), Vector2(bn.size.x * 0.5, BUTTON_PAD_PX.y + icon_px * 0.5), icon_px, WfReviewGuide.C_TITLE))
+	bn.add_theme_font_size_override("font_size", 14 if big else 13)
 	var c: Color = WfReviewGuide.C_NEXT if big else (Color("5F5E5A") if role == "util" else (Color("3A8FD6") if role == "hold" else WfReviewGuide.C_NOW))
 	var bg := Color(0.07, 0.08, 0.09, 0.78)
 	for st in ["normal", "hover", "pressed", "disabled"]:
-		bn.add_theme_stylebox_override(st, WfReviewGuide._box(bg, c, 10, 12))
-	bn.add_theme_color_override("font_color", WfReviewGuide.C_TITLE)
-	bn.add_theme_color_override("font_hover_color", WfReviewGuide.C_TITLE)
+		var look := WfReviewGuide._box(bg, c, 10, 0)
+		look.content_margin_left = BUTTON_PAD_PX.x
+		look.content_margin_right = BUTTON_PAD_PX.x
+		look.content_margin_top = BUTTON_PAD_PX.y + icon_px
+		look.content_margin_bottom = BUTTON_PAD_PX.y
+		bn.add_theme_stylebox_override(st, look)
+	for ink in ["font_color", "font_hover_color"]:
+		bn.add_theme_color_override(ink, WfReviewGuide.C_TITLE)
 	root.add_child(bn)
 	var h := TARGET + (8.0 if big else 0.0)
-	bn.size = Vector2(maxf(bn.get_combined_minimum_size().x + 8.0, TARGET if role == "util" else 76.0), h)
+	bn.size = Vector2(maxf(bn.get_combined_minimum_size().x + 4.0, TARGET if role == "util" else 72.0), h)
 	return bn
 
 func _draw_pad() -> void:
@@ -736,61 +746,58 @@ func _draw_look_hint(vs: Vector2) -> void:
 # ---- modal panels: touch welcome and help ------------------------------------------------------------------------------------------
 
 func _build_panel() -> void:
-	dim.color = Color(0, 0, 0, 0.55)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(dim)
-	panel.add_theme_stylebox_override("panel", WfReviewGuide._box(Color("17181a"), WfReviewGuide.C_NEXT, 12, 18))
 	add_child(panel)
-	# title, the text (scrolls on a short screen) and the buttons (always on screen: Close never scrolls away)
-	panel_col.add_theme_constant_override("separation", 10)
-	panel.add_child(panel_col)
-	panel_col.add_child(panel_title)
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.name = "scroll"
-	panel_col.add_child(scroll)
-	scroll.add_child(panel_body)
-	for l in [panel_title, panel_body]:
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	panel_title.add_theme_font_size_override("font_size", 20)
-	panel_title.add_theme_color_override("font_color", WfReviewGuide.C_TITLE)
-	panel_body.add_theme_font_size_override("font_size", 15)
-	panel_body.add_theme_color_override("font_color", WfReviewGuide.C_BODY)
-	panel_buttons.add_theme_constant_override("h_separation", 8)
-	panel_buttons.add_theme_constant_override("v_separation", 8)
-	panel_col.add_child(panel_buttons)
-	dim.visible = false
-	panel.visible = false
 
 func _layout_panel() -> void:
-	var vs := _size()
-	var w := minf(640.0, vs.x - safe[0] - safe[2] - 2.0 * EDGE)
-	for c in [panel_title, panel_body, panel_buttons]:
-		c.custom_minimum_size.x = w - 40.0
-	var scroll: ScrollContainer = panel_col.get_node("scroll")
-	var top: float = safe[1] + (60.0 if primary else EDGE)      # under the page's Exit and Full screen buttons
-	var room: float = vs.y - top - safe[3] - EDGE - 36.0 - 20.0 - panel_title.get_combined_minimum_size().y - panel_buttons.get_combined_minimum_size().y
-	scroll.custom_minimum_size = Vector2(w - 36.0, clampf(panel_body.get_combined_minimum_size().y, 0.0, maxf(room, 40.0)))
-	panel.size = Vector2(w, 0)
-	panel.size = panel.get_combined_minimum_size()
-	panel.position = Vector2((vs.x - panel.size.x) / 2.0, maxf(top, (vs.y - panel.size.y - safe[3]) / 2.0))
+	panel.layout(safe if primary else [0.0, 0.0, 0.0, PAGE_FOOT_PX], PAGE_ROW if primary else Vector2.ZERO)
 
-func _panel_button(text: String, f: Callable, primary_role := false) -> void:
-	var b := Button.new()
-	b.text = text
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 46.0)                  # ≥ 44 pt
-	b.add_theme_font_size_override("font_size", 15)
-	var c := WfReviewGuide.C_NEXT if primary_role else Color("5F5E5A")
-	for st in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(st, WfReviewGuide._box(Color("2C2D31") if st != "normal" else Color("232427"), c, 8, 12))
-	b.pressed.connect(f)
-	panel_buttons.add_child(b)
+func _panel_button(text: String, f: Callable, icon := "dot", spot := "", tone := WfMenuPlace.Tone.PLAIN, note := "") -> WfMenuPlace:
+	var place := WfMenuPlace.make(text, icon, spot, note, tone)
+	place.focus_mode = Control.FOCUS_NONE
+	place.pressed.connect(f)
+	return panel.add(place) as WfMenuPlace
+
+func _close_button(text := "Close", f := close_panel) -> void:
+	_panel_button(text, f, "close" if text == "Close" else "previous", WfMenuSheet.CLOSE)
+
+func _switch(text: String, f: Callable, icon: String, spot: String, is_on: bool) -> void:
+	_panel_button(text, f, icon, spot, WfMenuPlace.Tone.ON if is_on else WfMenuPlace.Tone.OFF)
+
+## Every control on the screen now: what it is called, where it stands and what it does.
+func _screen_now() -> Array:
+	var out := buttons.map(func(b): return {"id": b.id, "name": b.label, "rect": _rect(b), "icon": WfMenuIcons.of_action(str(b.id), str(b.label)), "what": _what_it_does(str(b.id))})
+	var vs := _size()
+	var stick_px := Vector2.ONE * STICK_R
+	if _turn_on():
+		out.push_front({"id": "rstick", "name": "Right thumb", "rect": Rect2(rstick_rest - stick_px, 2.0 * stick_px), "icon": "again", "what": "Turns you. Under More it can look around instead."})
+	elif I.look_wanted():
+		out.push_front({"id": "look", "name": "Drag", "rect": Rect2(vs * Vector2(0.46, 0.32), vs * Vector2(0.4, 0.3)), "icon": "look", "what": "Drag anywhere here to look around."})
+	if str(state.get("move", "")) != "":
+		out.push_front({"id": "stick", "name": "Left thumb", "rect": Rect2(_fixed_base() - stick_px, 2.0 * stick_px), "icon": "walk" if I.experience != "exterior" else "flight",
+			"what": _stick_words()})
+	return out
+
+func _stick_words() -> String:
+	if state.has("help"):
+		return _sentence(str(state["help"][0]).trim_prefix("Left thumb: "))
+	return "Walks. Push it to the rim to run." if str(state["move"]) == "2d" else "Up and down, along the line or the rungs."
+
+static func _sentence(words: String) -> String:
+	return words.left(1).to_upper() + words.substr(1)
+
+func _what_it_does(id: String) -> String:
+	if id in ["touch.menu", "touch.help"]:
+		return {"touch.menu": "Everything else you can do here.", "touch.help": "This help and your settings."}[id]
+	var what: String = HELP.get(id, I.action(id).get("what", ""))
+	for place_name in ["Helm: ", "EVA Operations: ", "Habitat Tour: "]:
+		what = what.trim_prefix(place_name)
+	return _sentence(what)
 
 func _open(m: String) -> void:
 	if mode == "":
 		was_paused = get_tree().paused
+		seen_screen = _screen_now()
+		help_picked = 0
 	mode = m
 	I.release_touch()
 	get_tree().paused = true
@@ -801,7 +808,6 @@ func close_panel() -> void:
 		Input.mouse_mode = mouse_before
 	mode = ""
 	get_tree().paused = was_paused
-	dim.visible = false
 	panel.visible = false
 	signature = ""
 	log.append(["close", ""])
@@ -809,6 +815,7 @@ func close_panel() -> void:
 ## The touch welcome (first launch on a touch-first device): what the thumbs do and the tips preference, all by tapping. It replaces
 ## the keyboard first launch, which needs a key press; the keyboard and controller bindings stay as they are.
 func open_welcome() -> void:
+	_refresh(true, true)
 	_open("welcome")
 
 func open_help() -> void:
@@ -830,41 +837,49 @@ func _answered(what_follows: Callable) -> void:
 	close_panel()
 	what_follows.call()
 
+const DISTANCE_SPOT := "RAM_FACE"
+
 func _list_the_assignments(group := "") -> void:
-	panel_title.text = "DISTANCE AND SPEED" if group == WfAssignments.DISTANCE else "SHORT ASSIGNMENTS"
-	panel_body.text = WfAssignments.list_words(group)
+	var far: bool = group == WfAssignments.DISTANCE
+	panel.begin("Distance and speed" if far else "Short assignments", WfAssignments.list_words(group), WfDistancePicture.new() if far else WfShipPicture.new())
 	for job in WfAssignments.offered(group):
-		_panel_button(("✓ " if WfAssignments.times_done(job["id"]) > 0 else "") + job["title"], _answered.bind(WfAssignments.begin.bind(job["id"])))
+		_panel_button((WfMenuPlace.DONE if WfAssignments.times_done(job["id"]) > 0 else "") + job["title"], _answered.bind(WfAssignments.begin.bind(job["id"])),
+			job["icon"], job["at"], WfMenuPlace.Tone.PLAIN, job["asks"])
 	if group != "":
-		_panel_button("More assignments", _open.bind("assignments"))
+		_panel_button("More assignments", _open.bind("assignments"), "ship")
 	elif not WfAssignments.offered(WfAssignments.DISTANCE).is_empty():
-		_panel_button("Distance and speed", _open.bind(WfAssignments.DISTANCE))
-	_panel_button("Close" if WfAssignments.under_way() == "" else "Back", close_panel if WfAssignments.under_way() == "" else _open.bind("assignment"), true)
+		_panel_button("Distance and speed", _open.bind(WfAssignments.DISTANCE), "distance", DISTANCE_SPOT, WfMenuPlace.Tone.PLAIN, "Five questions about the way ahead")
+	if WfAssignments.under_way() == "":
+		_close_button()
+	else:
+		_close_button("Back", _open.bind("assignment"))
 
 func _show_the_assignment(with_the_reason: bool) -> void:
-	panel_title.text = WfAssignments.title().to_upper()
-	panel_body.text = WfAssignments.words() + ("\n\n" + WfAssignments.explanation() if with_the_reason else "")
-	var back := ["End, back to your visit", _answered.bind(WfAssignments.end)]
-	var go_on := ["Go on", close_panel]
+	var job := WfAssignments.of(WfAssignments.under_way())
+	panel.begin(WfAssignments.title(), WfAssignments.words() + ("\n\n" + WfAssignments.explanation() if with_the_reason else ""),
+		WfDistancePicture.new() if WfAssignments.group() == WfAssignments.DISTANCE else WfShipPicture.new(), true)
+	panel.map.picture.point_at(job["at"], job["icon"])
+	var back := ["End, back to your visit", _answered.bind(WfAssignments.end), "leave"]
+	var go_on := ["Go on", close_panel, "run"]
 	var first: Array = back if WfAssignments.finished() else go_on
-	_panel_button(first[0], first[1], true)
+	_panel_button(first[0], first[1], first[2], "", WfMenuPlace.Tone.MAIN)
 	if not with_the_reason:
-		_panel_button("Why?", _open.bind("reason"))
+		_panel_button("Why?", _open.bind("reason"), "why")
 	else:
 		_offer_the_science(WfAssignments.science())
-	_panel_button("Start again", _answered.bind(WfAssignments.begin_again))
-	_panel_button("Another one", _open.bind("assignments" if WfAssignments.group() == "" else WfAssignments.group()))
+	_panel_button("Start again", _answered.bind(WfAssignments.begin_again), "again")
+	_panel_button("Another one", _open.bind("assignments" if WfAssignments.group() == "" else WfAssignments.group()), "tasks")
 	var last: Array = go_on if WfAssignments.finished() else back
-	_panel_button(last[0], last[1])
+	_panel_button(last[0], last[1], last[2])
 
 func _offer_the_science(page: Array) -> void:
 	if not page.is_empty() and OS.has_feature("web"):
-		_panel_button("Science: " + page[1], func(): _js("void window.open(%s, '_blank', 'noopener')" % JSON.stringify("../" + page[0]), null))
+		_panel_button("Science: " + page[1], func(): _js("void window.open(%s, '_blank', 'noopener')" % JSON.stringify("../" + page[0]), null), "science")
 
 func _hand_the_keyboard_the_first_button() -> void:
-	for b in panel_buttons.get_children():
+	var fresh := panel_buttons.places()
+	for b in fresh:
 		b.focus_mode = Control.FOCUS_ALL
-	var fresh := panel_buttons.get_children().filter(func(b): return not b.is_queued_for_deletion())
 	if not I.uses_touch_labels():
 		fresh[0].grab_focus()
 
@@ -878,18 +893,24 @@ func finish_welcome(pref: String) -> void:
 	I.save_profile()
 	close_panel()
 
-func _welcome_words() -> String:
+## [the control it speaks of, icon, name, what it does]
+func _welcome_rows() -> Array:
+	var rest := [["touch.menu", "more", "More", "Everything else."], ["touch.help", "why", "Help", "This help and your settings."]]
 	if I.context == "helm":
-		return "Drag: look around the ship.\nGo to: choose a destination. The ship flies there by itself.\nWarp +: speeds up time.\nMore: everything else."
+		return [["look", "look", "Drag", "Look around the ship."], ["helm.go", "course", "Go to", "Choose a destination. The ship flies there by itself."],
+			["helm.warp_up", "speed", "Warp +", "Speeds up time."]] + rest
 	if I.experience == "exterior":
-		return ("Left thumb: fly forward, back and sideways. On magnetic boots it walks.\nRight thumb: turn.\n"
-			+ "Fly there: takes you to the next stop by itself.\nMore: everything else.")
-	return "Left thumb: walk or climb.\nRight thumb: look around.\nButtons appear when you can use them."
+		return [["stick", "flight", "Left thumb", "Fly forward, back and sideways. On magnetic boots it walks."], ["rstick", "again", "Right thumb", "Turn."],
+			["evaops.go", "course", "Fly there", "Takes you to the next stop by itself."]] + rest
+	return [["stick", "walk", "Left thumb", "Walk or climb."], ["look", "look", "Right thumb", "Look around."],
+		["exc.view", "hands", "Buttons", "Appear when you can use them."], rest[1]]
+
+const HELP_LINES := [["thumbs", "hands", "Your thumbs"], ["senses", "look", "See and hear"], ["learn", "lessons", "Find out more"]]
+const OUTSIDE_LINES := [["you", "outside", "You"], ["drone", "drone", "The drone"], ["ship", "ship", "The ship and the task"]]
+const OUTSIDE_SHIP := ["evaops.helm", "evaops.frame", "evaops.scenario", "evaops.training", "evaops.reset", "evaops.checkpoint"]
+const OUTSIDE_DRONE := ["evaops.help", "evaops.fault", "evaops.drone", "evaops.dock", "evaops.arms", "evaops.gripper", "evaops.autopilot"]
 
 func _show_panel() -> void:
-	for c in panel_buttons.get_children():
-		c.queue_free()
-	dim.visible = true
 	panel.visible = true
 	match mode:
 		"assignments", "distance", "assignment", "reason":
@@ -899,68 +920,66 @@ func _show_panel() -> void:
 				_show_the_assignment(mode == "reason")
 			_hand_the_keyboard_the_first_button()
 		"welcome":
-			panel_title.text = "TOUCH CONTROLS"
-			panel_body.text = _welcome_words() + "\n?: this help and your settings." + ("\n\nHold the phone sideways for the widest view." if narrow() else "")
-			_panel_button("Start", finish_welcome.bind("SUGGESTED"), true)
-			_panel_button("Start with sound", _start_with_sound)
+			panel.begin("Your controls", "Hold the phone sideways for the widest view." if narrow() else "", WfWelcomePicture.new(_size(), seen_screen, _welcome_rows()))
+			_panel_button("Start", finish_welcome.bind("SUGGESTED"), "run", "", WfMenuPlace.Tone.MAIN)
+			_panel_button("Start with sound", _start_with_sound, "sound")
 		"help":
-			panel_title.text = "CONTROLS"
-			var lines := []
-			var move := str(state.get("move", ""))
-			if state.has("help"):
-				lines += state.help
-			elif move == "2d":
-				lines.append("Left thumb: stick — walk on the deck (spin gravity presses you onto it); push it to the rim to run.")
-			elif move == "1d":
-				lines.append("Left thumb: stick up / down — along the line or the rungs.")
-			else:
-				lines.append("No stick here: weightless or guided, only rails and the chapter move you.")
-			if state.has("help"):
-				pass
-			elif I.look_wanted():
-				lines.append("Right thumb: drag to look; your view also aims a push-off.")
-			for a in state.get("actions", []):
-				var what: String = HELP.get(str(a[0]), I.action(str(a[0])).get("what", ""))
-				lines.append("%s — %s" % [a[1], what])
-			for u in state.get("utility", []):
-				lines.append("%s — %s" % [u[1], I.action(str(u[0])).get("what", "")])
-			lines.append("\nLook speed ×%.2f · stick %s · touch controls %s · tips %s." % [I.touch_look, I.touch_stick, I.touch_controls,
-				"on" if I.preference != "EXPERIENCED" else "off"])
-			panel_body.text = "\n".join(lines)
-			_panel_button("Close", close_panel, true)
-			if _assignments_fit_here():
-				_panel_button("Short assignments", open_assignments)
-			if state.has("menu"):
-				_panel_button("More actions", _open.bind("menu"))
-			else:
-				for u in util_without_room:
-					_panel_button(str(u[1]), _menu_pick.bind(str(u[0])))
-			if bool(_js("!!window.wayfarerCanFull && !document.fullscreenElement", false)):
-				_panel_button("Full screen", func(): close_panel(); _js("window.wayfarerFull()", null))
-			_panel_button("Look speed ×%.2f" % I.touch_look, _cycle_look)
-			_panel_button("Stick: %s" % I.touch_stick, _cycle_stick)
-			_panel_button("Tips: %s" % ("on" if I.preference != "EXPERIENCED" else "off"), _cycle_tips)
-			_panel_button("Touch controls: %s" % I.touch_controls, _cycle_controls)
-			_panel_button("Graphics: %s" % I.quality.setting_label(), func(): I.quality.next_setting(); _show_panel())
-			_panel_button("Sound and captions", _open.bind("sound"))
-			_panel_button("Replay lessons", func(): I.replay_lessons(); _show_panel())
-			_panel_button("Keyboard / controller keys", func(): close_panel(); I.overlay.open_codex())
+			_show_help()
 		"sound":
-			panel_title.text = "SOUND"
-			panel_body.text = WfSound.ABOUT
-			_panel_button("Close", close_panel, true)
-			for row in WfSound.ROWS:
-				_panel_button(WfSound.row_text(row), _press_sound_row.bind(row[0]))
+			show_sound_on(panel, _press_sound_row)
+			_close_button()
 		"menu":
-			panel_title.text = "MORE"
-			panel_body.text = "Everything the keyboard can do here that has no button on screen."
-			_panel_button("Close", close_panel, true)
-			var items: Array = util_without_room + state.get("menu", [])
-			if state.get("turn", []).size() == 4:
-				items.append(["touch.right", "Right thumb: %s" % ("looks" if right_look else "turns")])
-			for m in items:
-				_panel_button(str(m[1]), _menu_pick.bind(str(m[0])))
+			_show_more()
 	_layout_panel.call_deferred()
+
+func _show_help() -> void:
+	var screen := WfScreenPicture.new(_size(), seen_screen, HELP_LINES, help_picked)
+	screen.tell_picked = func(i: int): help_picked = i
+	panel.begin("Your screen", "Press a control on the small screen to see what it does." if not seen_screen.is_empty() else "", screen)
+	_panel_button("Look speed: ×%.2f" % I.touch_look, _cycle_look, "look", "thumbs")
+	_panel_button("Stick: %s" % I.touch_stick, _cycle_stick, "stick", "thumbs")
+	_panel_button("Touch controls: %s" % I.touch_controls, _cycle_controls, "hands", "thumbs")
+	_switch("Tips: %s" % ("on" if I.preference != "EXPERIENCED" else "off"), _cycle_tips, "tips", "thumbs", I.preference != "EXPERIENCED")
+	_panel_button("Graphics: %s" % I.quality.setting_label(), func(): I.quality.next_setting(); _show_panel(), "picture", "senses")
+	_switch("Sound: %s" % WfSound.value_text("on"), _open.bind("sound"), "sound" if WfSound.on else "silent", "senses", WfSound.on)
+	if bool(_js("!!window.wayfarerCanFull && !document.fullscreenElement", false)):
+		_panel_button("Full screen", func(): close_panel(); _js("window.wayfarerFull()", null), "expand", "senses")
+	if _assignments_fit_here():
+		_panel_button("Short assignments", open_assignments, "tasks", "learn")
+	if state.has("menu"):
+		_panel_button("More actions", _open.bind("menu"), "more", "learn")
+	else:
+		for u in util_without_room:
+			_panel_button(str(u[1]), _menu_pick.bind(str(u[0])), WfMenuIcons.of_action(str(u[0])), "learn")
+	_panel_button("Replay lessons", func(): I.replay_lessons(); _show_panel(), "lessons", "learn")
+	_panel_button("Keyboard and controller", func(): close_panel(); I.overlay.open_codex(), "keys", "learn")
+	_close_button()
+
+## The same sound map serves a finger here and the keyboard in the control overlay.
+static func show_sound_on(sheet: WfMenuSheet, press: Callable) -> void:
+	sheet.begin("Sound", WfSound.ABOUT, WfSoundPicture.new())
+	for row in WfSound.ROWS:
+		var id: String = row[0]
+		var is_on := WfSound.value_text(id) == "on"
+		var place := WfMenuPlace.make(WfSound.row_text(row), {"on": "sound" if WfSound.on else "silent", "volume": "volume", "ship": "machines", "suit": "outside", "cue": "music",
+			"voice": "voice", "captions": "captions"}[id], id, "", WfMenuPlace.Tone.PLAIN if id == "volume" else WfMenuPlace.Tone.ON if is_on else WfMenuPlace.Tone.OFF)
+		place.focus_mode = Control.FOCUS_NONE
+		place.pressed.connect(press.bind(id))
+		sheet.add(place)
+
+func _show_more() -> void:
+	var items: Array = util_without_room + state.get("menu", [])
+	if state.get("turn", []).size() == 4:
+		items.append(["touch.right", "Right thumb: %s" % ("looks" if right_look else "turns")])
+	var flight := WfSession.flight as WfVoyage
+	var at_the_helm: bool = I.context == "helm" and flight != null
+	panel.begin("More", "", WfCoursePicture.new(flight) if at_the_helm else WfLinesPicture.new(OUTSIDE_LINES))
+	for m in items:
+		var id := str(m[0])
+		var spot: String = WfCoursePicture.SPOT_OF.get(id, "") if at_the_helm else "ship" if id in OUTSIDE_SHIP else "drone" if id in OUTSIDE_DRONE else "you"
+		var value := str(m[1]).get_slice(WfMenuPlace.VALUE_AFTER, 1) if str(m[1]).contains(WfMenuPlace.VALUE_AFTER) else ""
+		_panel_button(str(m[1]), _menu_pick.bind(id), WfMenuIcons.of_action(id, str(m[1])), spot, {"on": WfMenuPlace.Tone.ON, "off": WfMenuPlace.Tone.OFF}.get(value, WfMenuPlace.Tone.PLAIN))
+	_close_button()
 
 ## A More item: close the panel (the scene runs again), then the action reaches the scene like its key.
 func _menu_pick(id: String) -> void:
@@ -1009,6 +1028,8 @@ func snapshot() -> Dictionary:
 		"preference": I.preference, "intro_done": I.touch_intro_done, "paused": get_tree().paused,
 		"panel": panel_buttons.get_children().filter(func(b): return b is Button and not b.is_queued_for_deletion() and b.is_visible_in_tree()).map(
 			func(b): var r: Rect2 = b.get_global_rect(); return [b.text, [r.position.x, r.position.y, r.size.x, r.size.y]]),
+		"places": _scene_panels().filter(func(p): return p is WfMenuSheet and p.is_visible_in_tree()).reduce(func(all, sheet): return all + sheet.map.places(), []).map(
+			func(place): var r: Rect2 = place.get_global_rect(); return ["place", place.text, [r.position.x, r.position.y, r.size.x, r.size.y]]),
 		"lesson": I.overlay.lesson_now.get("id", "") if I.overlay.card.visible else ""}
 	var extra = state.get("probe", null)
 	if extra is Callable:

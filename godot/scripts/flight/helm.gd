@@ -326,7 +326,7 @@ func _process(dt: float) -> void:
 		practice.refresh()
 	hud.text = hud_text()
 	hud.size.y = 0.0
-	texts.visible = not (WfInput.compact() and voyage_helm != null and voyage_helm.desk.visible)
+	texts.visible = not (voyage_helm != null and voyage_helm.desk.visible)
 	if keys.visible and _keys_text() != _keys_shown:
 		_layout()
 	_place_bottom_texts()

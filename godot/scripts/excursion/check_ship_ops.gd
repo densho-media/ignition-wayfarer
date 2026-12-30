@@ -99,6 +99,8 @@ func _parity() -> void:
 # ---- the player's requests -------------------------------------------------------------------------------------------------------------------
 
 func _ui_says(action: String, label: String) -> void:
+	if so.panel.visible:
+		return
 	var acts: Array = h.touch_state().get("actions", [])
 	if not acts.any(func(a): return a[0] == action and a[1] == label):
 		fail("touch: no '%s' button for %s (%s)" % [label, action, str(acts)])
@@ -110,15 +112,18 @@ func _ops(label: String, done: Callable) -> void:
 	_ui_says("exc.ops", label)
 	await pl.act("exc.ops", label, h.ops, done)
 
-func _select(kind: String, args: Array = []) -> bool:
+## The place of the first item of `kind` (matching args) on the open page, or -1.
+func _item(kind: String, args: Array = []) -> int:
 	var items := so._items()
-	var want := -1
 	for i in items.size():
 		if str(items[i][0]) == kind and (args.is_empty() or items[i].slice(2, 2 + args.size()) == args):
-			want = i
-			break
+			return i
+	fail("no %s %s item on the %s page: %s" % [kind, str(args), so.page, str(items.map(func(it): return it[1]))])
+	return -1
+
+func _select(kind: String, args: Array = []) -> bool:
+	var want := _item(kind, args)
 	if want < 0:
-		fail("no %s %s item on the %s page: %s" % [kind, str(args), so.page, str(items.map(func(it): return it[1]))])
 		return false
 	var guard := 0
 	while so.sel != want and guard < 40:
@@ -128,6 +133,11 @@ func _select(kind: String, args: Array = []) -> bool:
 	return so.sel == want
 
 func _do(kind: String, args: Array, done: Callable) -> void:
+	if pl.by_finger():
+		var at := _item(kind, args)
+		if at >= 0:
+			await pl.press_place(so.panel, at, done)
+		return
 	if await _select(kind, args):
 		await _ops(so.ops_label(), done)
 

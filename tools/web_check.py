@@ -1116,7 +1116,7 @@ def run_training(url, play_release, binary, sandbox, out, record_check, metrics,
                             b = None
                             for i in range(120):                 # the button showing the awaited label (the probe publishes every 0.25 s)
                                 st = page.js('window.wayfarerTouch || null') or {}
-                                b = next((b for b in st.get('buttons', []) if b[0] == rec['action'] and (i >= 8 or b[1] == rec.get('label'))), None)
+                                b = next((b for b in st.get('buttons', []) + st.get('places', []) if b[0] == rec['action'] and (b[1] == rec.get('label') or i >= 8 and b[0] != 'place')), None)
                                 if b:
                                     break
                                 time.sleep(0.25)

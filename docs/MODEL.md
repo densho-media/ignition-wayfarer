@@ -2466,7 +2466,8 @@ Checks: `tests/test_cabin_air.py` (12), `tests/test_deadship.py` (4), the runtim
 (`--deadship --check-deadship`, WF_GODOT_DEADSHIP) and the opt-in browser part `web_check.py --part training` (real keys and touch).
 The default start is unchanged. Design, decisions and the Phase 2B proposal: `lab/studies/deadship/REPORT.md`.
 
-On a phone (`WfInput.compact`) a training page (DS-1 or a learning station) takes the free band between the page's top row and the
+The trainings' consoles fill the screen as drawings with the switches on them (`WfTrainingConsole`, docs/IMPLEMENTATION.md "Drawn menus");
+the body stands still while one is open. On a phone (`WfInput.compact`) a learning station's page takes the free band between the page's top row and the
 touch buttons, full width inside the safe area, its type stepped down until it fits (`WfPagePanel`, one rule for every screen); the
 goal, prompt and map step aside while it is open and return when it closes. The map stays under the touch utility row, which an
 upright phone moves below the page's Exit row. A training's equipment points (the ECLSS bay, the workbench) are amber marks on the

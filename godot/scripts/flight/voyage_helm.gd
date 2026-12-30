@@ -10,7 +10,7 @@ const TONNE_KG := 1000.0
 const SURE_WITHIN_S := 10.0
 const SHIFT_OVER_SHOWN_S := 45.0
 const FIRST_BUTTON_PX := Vector2(320, 60)
-const PRACTICE_BUTTON_ON_A_PHONE_PX := 236.0
+const PRACTICE_BUTTON_ON_A_PHONE_PX := 264.0
 
 var voyage: WfVoyage
 var desk: WfVoyageDesk
@@ -59,6 +59,9 @@ func _keep_names_clear() -> void:
 func _first_button() -> void:
 	WfVoyageDesk.dress_main(first)
 	first.text = "Choose where to go"
+	first.icon = WfMenuIcons.picture("map")
+	first.add_theme_constant_override("icon_max_width", 30)
+	first.add_theme_constant_override("h_separation", 10)
 	first.custom_minimum_size = FIRST_BUTTON_PX
 	first.focus_mode = Control.FOCUS_NONE
 	first.pressed.connect(act.bind("helm.go"))
@@ -68,6 +71,7 @@ func _place_first_button() -> void:
 	first.visible = voyage.phase in WfVoyage.STANDING and _helm.practice == null and preview == null and not desk.visible and not voyage.waiting() and not _helm.view_clear
 	var picture: Vector2 = _helm.get_viewport().get_visible_rect().size
 	first.size = FIRST_BUTTON_PX
+	WfVoyageDesk._stand_in_the_middle(first)
 	var upright := picture.y > picture.x
 	var above: float = _helm.note.position.y if _helm.note.visible else _helm.keys.position.y if _helm.keys.visible else picture.y
 	first.position = Vector2((picture.x - first.size.x) * 0.5, minf(picture.y * (0.61 if upright else 0.7), above - first.size.y - practice.size.y - 20.0))
@@ -84,6 +88,9 @@ func _offer_practice() -> void:
 	practice.focus_mode = Control.FOCUS_NONE
 	practice.add_theme_font_size_override("font_size", 15)
 	WfVoyageDesk._dress(practice, WfVoyageDesk.PLAIN)
+	practice.icon = WfMenuIcons.picture("cold")
+	practice.add_theme_constant_override("icon_max_width", 18)
+	practice.add_theme_constant_override("h_separation", 6)
 	practice.pressed.connect(func(): _helm.begin_practice())
 	_helm.texts.add_child(practice)
 
@@ -92,6 +99,7 @@ func _place_practice_button() -> void:
 	practice.text = "Go on with the cooling practice" if WfCoolingExercise.waits() else "Practice: a blade stops cooling"
 	practice.custom_minimum_size.x = PRACTICE_BUTTON_ON_A_PHONE_PX if WfInput.compact() else FIRST_BUTTON_PX.x
 	practice.size = practice.custom_minimum_size
+	WfVoyageDesk._stand_in_the_middle(practice)
 	practice.position = first.position + Vector2((first.size.x - practice.size.x) * 0.5, first.size.y + 8.0)
 
 static func _hull(node: Node) -> AABB:

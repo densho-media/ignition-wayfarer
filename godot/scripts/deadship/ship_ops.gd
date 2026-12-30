@@ -10,7 +10,7 @@ extends RefCounted
 ##
 ## Interaction (no new action, the player's own bindings and touch buttons): Use at ring A's sector 3 ECLSS bay opens its page (the
 ## machines, their parts and the parts shelf), Use at the sector 2 ops console opens the electrical overview and the load switching; on a
-## page Use moves down it and Ops does the selected line. Ops anywhere else on ring A opens the intercom (orders to the pairs, the crew
+## page (WfShipOpsConsole) a press on a switch does it, or Use goes to the next one and Ops does it. Ops anywhere else on ring A opens the intercom (orders to the pairs, the crew
 ## report, the watch). After the run Use pages through the debrief and Ops replays.
 
 const H := 3600.0
@@ -75,9 +75,8 @@ var deb_page := 0
 var flags := {}
 var debrief_cache := {}
 var frame_cost := {"live_us": 0, "watch_us": 0, "projection_us": 0, "max_frame_us": 0}
-var panel := PanelContainer.new()
-var text := RichTextLabel.new()
-var rendered_compact := false
+var said := ""                          # the last answer, shown on the open console
+var panel: WfShipOpsConsole
 
 func _init(which: String, by_name: Dictionary, manifest: Dictionary, owner: Node, ui_layer: CanvasLayer) -> void:
 	key = which
@@ -819,6 +818,7 @@ func _event(what: String) -> void:
 		host.call("_log", "ship_ops", {"what": what, "ship_s": snappedf(t(), 0.01), "phase": phase, "scenario": sc["scenario"]["id"]})
 
 func _say(s: String) -> void:
+	said = s
 	if host != null:
 		host.call("say", s)
 
@@ -1002,9 +1002,8 @@ func use() -> String:
 		_open("intercom")
 		return "intercom"
 	if page in ["bay", "console", "intercom"]:
-		var n := _items().size()
-		sel = (sel + 1) % n
-		_render()
+		sel = (sel + 1) % _items().size()
+		panel.choose(sel)
 		return "select %d" % sel
 	if _door_first() or _learning_first():
 		return ""
@@ -1035,7 +1034,7 @@ func ops() -> String:
 	if not verified or not on_ring_a():
 		return ""
 	if ended():
-		_replay()
+		replay()
 		return "replay"
 	if page == "debrief":
 		_close_page()
@@ -1052,7 +1051,7 @@ func ops() -> String:
 	_open("intercom")
 	return "intercom"
 
-func _replay() -> void:
+func replay() -> void:
 	begin()
 	if host.has_method("training_reset"):
 		host.call("training_reset")
@@ -1061,6 +1060,7 @@ func _replay() -> void:
 func _open(pg: String) -> void:
 	page = pg
 	sel = 0
+	said = ""
 	if alerted:
 		flags["looked"] = true
 	if pg == "console" and phase == "LIVE":
@@ -1074,7 +1074,7 @@ func _open(pg: String) -> void:
 
 func _close_page() -> void:
 	page = ""
-	panel.visible = false
+	panel.close()
 
 # ---- the pages' lines ---------------------------------------------------------------------------------------------------------------------
 
@@ -1199,7 +1199,7 @@ func _activate(it: Array) -> String:
 		_:
 			r = act(kind, it.slice(2))
 			if r == "" and kind in ["remove", "install"]:
-				_say("Bay: %s started, %d ship min; stay at the bay." % [kind, int(float(sc["work"][kind + "_s"]) / 60.0)])
+				_say("Bay: %s takes %d min at the bay. The clock runs once you leave this console." % ["Taking the part out" if kind == "remove" else "Fitting the part", int(float(sc["work"][kind + "_s"]) / 60.0)])
 	if r != "":
 		_say("Refused: %s." % r)
 		_event("refused " + kind)
@@ -1290,13 +1290,20 @@ func lines() -> Array:
 
 ## A cabin temperature and humidity as shown: outside the model's valid range only the bound, never the extrapolated number.
 func _th_text(T_C: float, rh_: float) -> String:
-	var hi := float(p["T_max"]) + VALID_ABOVE_LIMIT_K - 273.15
-	var lo := float(p["T_min"]) - VALID_BELOW_LIMIT_K - 273.15
-	if T_C > hi:
-		return "above %.0f C (outside the model)" % hi
-	if T_C < lo:
-		return "below %.0f C (outside the model)" % lo
-	return "%.1f C RH %d%%" % [T_C, int(round(100.0 * rh_))]
+	return warmth_text(T_C) + " (outside the model)" if not _model_knows(T_C) else "%.1f C RH %d%%" % [T_C, int(round(100.0 * rh_))]
+
+func _model_knows(T_C: float) -> bool:
+	return T_C >= float(p["T_min"]) - VALID_BELOW_LIMIT_K - 273.15 and T_C <= float(p["T_max"]) + VALID_ABOVE_LIMIT_K - 273.15
+
+func warmth_text(T_C: float) -> String:
+	if T_C > float(p["T_max"]) + VALID_ABOVE_LIMIT_K - 273.15:
+		return "above %.0f °C" % (float(p["T_max"]) + VALID_ABOVE_LIMIT_K - 273.15)
+	if T_C < float(p["T_min"]) - VALID_BELOW_LIMIT_K - 273.15:
+		return "below %.0f °C" % (float(p["T_min"]) - VALID_BELOW_LIMIT_K - 273.15)
+	return "%.1f °C" % T_C
+
+func damp_text(T_C: float, rh_: float) -> String:
+	return "%d %%" % int(round(100.0 * rh_)) if _model_knows(T_C) else "not known"
 
 func _ring_line(r: String) -> String:
 	var rr: Dictionary = st["ring"][r]
@@ -1391,228 +1398,28 @@ func board_text() -> String:
 # ---- pages ---------------------------------------------------------------------------------------------------------------------------------
 
 func _build_ui(ui_layer: CanvasLayer) -> void:
-	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0.02, 0.04, 0.08, 0.94)
-	back.border_color = Color(0.75, 0.55, 0.25)
-	back.set_border_width_all(2)
-	back.set_content_margin_all(14.0)
-	panel.add_theme_stylebox_override("panel", back)
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.bbcode_enabled = true
-	text.fit_content = true
-	text.scroll_active = false
-	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.custom_minimum_size = Vector2(560, 0)
-	text.add_theme_font_size_override("normal_font_size", 15)
-	text.add_theme_font_size_override("bold_font_size", 16)
-	panel.add_child(text)
-	panel.visible = false
+	panel = WfShipOpsConsole.new(self)
+	panel.left_by_key.connect(_close_page)
 	if ui_layer != null:
-		ui_layer.add_child(panel)
+		panel.stand_over(ui_layer)
 
 func _render() -> void:
 	if page == "":
-		panel.visible = false
-		return
-	var small := WfInput.compact()
-	var out := []
-	var head := "[b]%s · %s[/b]" % [str(sc["scenario"]["name"]).to_upper(), {"bay": "ring A ECLSS bay", "console": "ops console", "intercom": "intercom",
-		"report": "crew and ring report", "debrief": "debrief %d of %d" % [deb_page + 1, DEB_PAGES]}[page]]
-	out.append(head + ("" if small else "  [color=#9fb4d0](simulation, unscored · %s)[/color]" % _clock()))
-	match page:
-		"bay":
-			out.append(_ring_line("A"))
-			var c := rs.coil_now(st, "A") if st.has("plan") else {"Q_s": 0.0, "cond": 0.0, "T_coil": 0.0}
-			var ms := []
-			for e in BAY_MACHINES:
-				ms.append("%s %s" % [e, _state_of("A", e)])
-			out.append(" · ".join(ms))
-			out.append("Coil %.1f kW, %.2f kg/h condensed, surface %.1f C · in hand: %s%s" % [float(c["Q_s"]) / 1000.0, float(c["cond"]) * 3600.0,
-				float(c["T_coil"]) - 273.15, "nothing" if hands == null else hands,
-				"" if job == null else " · %s %d/%d min" % [job["kind"], int(float(job["done_s"]) / 60.0), int(float(job["need_s"]) / 60.0)]])
-			if not small:
-				out.append("[color=#9fb4d0][font_size=12]Isolate a machine before you work on it. The CO2 unit's fan and the heat exchanger's fan are one family; so are the pumps.[/font_size][/color]")
-		"console":
-			out.append(_power_line())
-			var dem := rs.demand_now(st)
-			out.append("Demand if all ready loads run: bus A %.1f kW, bus B %.1f kW · each converter carries %.0f kW, each generator %.0f kW" % [
-				float(dem["A"]) / 1000.0, float(dem["B"]) / 1000.0, float(p["conv_W"]) / 1000.0, float(p["gen_W"]) / 1000.0])
-			var conv := []
-			for b in rs.BUSES:
-				conv.append("BC-%s %s" % [b, "OK" if rs.slot_ok(st, "BC-" + b) else "FAULT"])
-			out.append("%s · %s · %s%s" % [" · ".join(conv), _ring_line("A"), _ring_line("B"),
-				"" if restart_s == null else " · restart window T+%d h, needs %.0f kWh" % [int(float(restart_s) / H), float(p["pulse_Wh"]) / 1000.0]])
-		"intercom":
-			out.append("Crew: " + "  ".join(_pair_lines()))
-		"report":
-			out.append_array(_report_lines(small))
-		"debrief":
-			out.append_array(_debrief_lines(small))
-	if page in ["bay", "console", "intercom"]:
-		var items := _items()
-		var lo := 0
-		var hi := items.size()
-		var cap := 9 if small else 16
-		if hi > cap:
-			lo = clampi(sel - cap / 2, 0, hi - cap)
-			hi = lo + cap
-		for k in range(lo, hi):
-			out.append(("[b][color=#ffd27a]> %s[/color][/b]" if k == sel else "[color=#b8c4d8]  %s[/color]") % str(items[k][1]))
-		out.append("[color=#9fb4d0]%s next · %s do it%s[/color]" % [host.call("key", "exc.use"), host.call("key", "exc.ops"),
-			"" if items.size() <= cap else " · %d of %d" % [sel + 1, items.size()]])
-	if not small:
-		out.append("[font_size=12][color=#8090a0]Engineering model: both rings' cabin heat, humidity and CO2, the cooling chain, buses and stores (src/wayfarer/ring_services.py, SYS-003, PROTOTYPE). Scenario %s (%s): the premise, crew, timing and criteria are training values.[/color][/font_size]" % [sc["scenario"]["id"], sc["scenario"]["status"]])
-	text.text = "\n".join(out)
-	rendered_compact = small
-	panel.visible = true
-	panel.reset_size()
-
-func _pair_lines() -> Array:
-	var out := []
-	for pr in ["A", "B", "C"]:
-		var ms := people.filter(func(q): return str(q["pair"]) == pr)
-		var s: String = str(pr) + " "
-		var where := []
-		for q in ms:
-			var w := "ring %s" % q["ring"] if str(q["ring"]) != "X" else "crossing"
-			if q["task"] != null:
-				var ph: Array = q["task"]["plan"][int(q["task"]["k"])]
-				w = {"cross": "crossing to ring %s" % ph[2], "isolate": "working in ring B", "deliver": "delivering"}.get(str(ph[0]), w)
-			where.append(("you " if str(q["id"]) == "A-1" else "") + w)
-		s += " / ".join(where)
-		out.append(s)
-	return out
-
-func _report_lines(small: bool) -> Array:
-	var out := []
-	for r in rs.RINGS:
-		var rr: Dictionary = st["ring"][r]
-		var ms := []
-		for e in rs.equipment:
-			var s := _state_of(r, str(e["id"]))
-			if s != "RUN":
-				ms.append("%s %s" % [e["id"], s])
-		out.append("%s · dew %.1f C · %s" % [_ring_line(r), rs.dew_point(float(rr["T"]), float(rr["m_w"])) - 273.15,
-			"all machines running" if ms.is_empty() else ", ".join(ms)])
-	out.append(_power_line())
-	out.append("Crew: " + "  ".join(_pair_lines()))
-	var moved := []
-	for k in st["parts"]:
-		if str(st["parts"][k]["at"]) != str(start_parts[k]):
-			moved.append("%s at %s" % [k, st["parts"][k]["at"]])
-	out.append("Parts moved: " + (", ".join(moved) if not moved.is_empty() else "none"))
-	out.append("[color=#9fb4d0]Limits where people live: 18-27 C, under 75 % RH (band 40-50 %), CO2 under 0.5 % (target 0.3 %). %s back.[/color]" % host.call("key", "exc.ops"))
-	return out
-
-func _family_text(f: String) -> String:
-	var fams: Array = sc["debrief"]["families"]
-	var idx := {"BORROW_FAN": 0, "BORROW_FAN_PUMP": 1, "RELOCATE": 2, "CANNIBALIZE": 3, "NO_REPAIR": 4, "SHED_GARDEN": 0, "SHED_DARK_B": 1,
-		"SHED_ECONOMY": 2, "KEEP_GARDEN": 3, "PACKS_ONLY": 4}
-	return str(fams[idx[f]]) if idx.has(f) and int(idx[f]) < fams.size() else f
-
-func _debrief_lines(small: bool) -> Array:
-	var d := debrief_cache
-	if d.is_empty():
-		return ["(the projection is still running)"]
-	var out := []
-	var v: Dictionary = d["watch"]["verdict"]
-	var m: Dictionary = d["metrics"]
-	var res := str(v["result"])
-	if deb_page == 0:
-		var head: String = {"STABLE": "Stable", "TEMPORARY": "Temporary", "CO2_LIMIT": "Operational failure: CO2", "HEAT_LIMIT": "Operational failure: heat",
-			"HUMIDITY_LIMIT": "Operational failure: humidity", "COLD_LIMIT": "Operational failure: cold", "RESTART_FAILED": "Operational failure: no restart"}.get(res, res)
-		if bool(v["degraded"]):
-			head += ", degraded (humidity above its band or CO2 above its target for a time)"
-		out.append("[b]%s.[/b] %s." % [head, _verdict_text(res)])
-		out.append("What happened: %s" % str(sc["premise"]["basis"]).get_slice(". ", 0) + ".")
-		var did := []
-		for e in d["decisions"]:
-			did.append("T+%s %s" % [_hm(float(e[0]) * H), _decision_text(str(e[1]), e[2])])
-		out.append("What you did: " + (" · ".join(did) if not did.is_empty() else "nothing"))
-		out.append("What you chose: " + _family_text(str(d["watch"]["family"])))
-		var cost := []
-		if not (m["parts_from_ring_b"] as Array).is_empty():
-			cost.append("parts taken from ring B: " + ", ".join(m["parts_from_ring_b"]))
-		if float(m["shed_kWh"]) > 0.5:
-			cost.append("%.0f kWh of service switched off where people live" % float(m["shed_kWh"]))
-		if not (m["dark_rings"] as Array).is_empty():
-			cost.append("ring %s left dark" % ", ".join(m["dark_rings"]))
-		if not (m["economy"] as Array).is_empty():
-			cost.append("heat pump on economy in ring %s" % ", ".join(m["economy"]))
-		var host_l := []
-		for r in rs.RINGS:
-			if bool(m["hostable"][r]):
-				host_l.append(r)
-		cost.append("rings able to host the crew afterwards: %s" % (", ".join(host_l) if not host_l.is_empty() else "none"))
-		out.append("What it cost: " + "; ".join(cost) + ".")
-		var lim := []
-		for k in ["co2_limit", "heat_limit", "humidity_limit", "cold_limit"]:
-			if float(v["crew_h"][k]) > 0.0:
-				lim.append("%s %.0f crew-h" % [k.replace("_limit", ""), float(v["crew_h"][k])])
-		var ex = v.get("range_exit")
-		if ex == null:
-			out.append("Where people lived: peak CO2 %.2f %%, peak %.1f C, peak RH %d %%%s." % [float(v["peak"]["co2_pct"]), float(v["peak"]["T_C"]),
-				int(round(100.0 * float(v["peak"]["rh"]))), "" if lim.is_empty() else " · over a limit: " + ", ".join(lim)])
-		else:
-			out.append(_range_exit_line(v, ex, lim))
-	elif deb_page == 1:
-		out.append("[b]The ship at 7 days[/b]")
-		for r in rs.RINGS:
-			var q: Dictionary = d["rings"][r]
-			out.append("Ring %s: %d aboard, %s, CO2 %.2f %%" % [r, int(q["occupants"]), _th_text(float(q["T_C"]), float(q["rh"])), float(q["co2_pct"])])
-		out.append("Battery %.0f kWh (used %.0f) · packs %.1f / %.1f kWh%s%s" % [float(m["battery_kWh"]), float(m["battery_used_kWh"]), float(m["packs_kWh"]["A"]),
-			float(m["packs_kWh"]["B"]), "" if m["restart"] == null else " · restart window: battery %.0f kWh, %s" % [float(m["restart"]["battery_kWh"]), "fired" if m["restart"]["ok"] else "NOT ENOUGH"],
-			"" if (m["trips"] as Array).is_empty() else " · trips: " + ", ".join((m["trips"] as Array).map(func(x): return "bus %s at T+%s" % [x[1], _hm(float(x[0]) * H)]))])
-		out.append("Unresolved machines: %s · crossings %d · refused requests %d" % [", ".join(m["unresolved"]) if not (m["unresolved"] as Array).is_empty() else "none",
-			int(m["crossings"]), int(m["refusals"])])
-		var led := 0.0
-		for k in d["ledgers"]:
-			led = maxf(led, absf(float(d["ledgers"][k])))
-		out.append("[color=#9fb4d0]Every inventory closes (water, CO2, cabin heat, coolant, battery, packs, energy served, parts): largest error %s.[/color]" % String.num_scientific(snappedf(led, 1e-15)))
-	elif deb_page == 2:
-		out.append("[b]Crew limit-hours (where each person lived; habitability limits, not injury thresholds)[/b]")
-		var vv: Dictionary = d["watch"]["verdict"]
-		for k in vv["crew_h"]:
-			out.append("%s: %.1f crew-hours" % [str(k).replace("_", " "), float(vv["crew_h"][k])])
-		out.append("First limit crossings: %s" % ", ".join(vv["first_cross_h"].keys().filter(func(k): return vv["first_cross_h"][k] != null).map(func(k): return "%s T+%.1f h" % [k, float(vv["first_cross_h"][k])])) if vv["first_cross_h"].values().any(func(x): return x != null) else "First limit crossings: none")
+		panel.close()
 	else:
-		out.append("[b]The same model, the reference strategies (computed, not graded)[/b]")
-		for c in doc["references"]:
-			if str(c["name"]).begins_with("replay") or str(c["name"]) == "refused":
-				continue
-			var cd: Dictionary = c["debrief"]
-			var cm: Dictionary = cd["metrics"]
-			var cv: Dictionary = cd["watch"]["verdict"]
-			out.append("· %s: %s%s · from ring B %d · shed %.0f kWh%s%s" % [c["name"], cv["result"], " (degraded)" if cv["degraded"] else "",
-				(cm["parts_from_ring_b"] as Array).size(), float(cm["shed_kWh"]), "" if cm["restart"] == null else " · restart battery %.0f kWh" % float(cm["restart"]["battery_kWh"]),
-				"" if small else " · " + str(c["description"]).left(90)])
-		out.append("[color=#9fb4d0]%s Replay (%s) to try another way.[/color]" % [sc["debrief"]["notes"], host.call("key", "exc.ops")])
-	return out
+		panel.show_state()
 
-func _decision_text(k: String, a: Array) -> String:
-	match k:
-		"isolate": return "%s %s" % [a[0], "isolated" if a[1] else "returned to service"]
-		"removed": return "part %s removed" % a[1]
-		"installed": return "%s installed in %s" % [a[1], str(a[0]).trim_prefix("A.")]
-		"take": return "took %s" % a[0]
-		"stow": return "part to the shelf"
-		"switch": return "ring %s %s %s" % [a[0], a[1], "on" if a[2] else "off"]
-		"tie": return "tie %s" % ("closed" if a[0] else "opened")
-		"reset": return "bus %s reset" % a[0]
-		"economy": return "ring %s heat pump %s" % [a[0], "economy" if a[1] else "normal"]
-		"order": return "%s %s %s" % ["partner" if str(a[0]) == "A" else "pair " + str(a[0]), a[1], a[2]]
-		"watch": return "watch declared"
-		"restart": return "restart %s" % ("fired" if a[0] else "FAILED")
-	return k
+func show_debrief(which: int) -> void:
+	deb_page = which
+	_render()
 
-func update_panel(size: Vector2) -> void:
+func update_panel(_size: Vector2) -> void:
 	if not verified:
 		return
 	eq.board.text = board_text()
 	eq.fit_display()
-	if panel.visible and WfInput.compact() != rendered_compact:
-		_render()
-	WfPagePanel.place(panel, text, size, 560.0)
+	if panel.visible:
+		panel.keep_layout()
 
 func record() -> Dictionary:
 	if not verified:
