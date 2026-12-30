@@ -10,7 +10,7 @@ extends RefCounted
 ## to the packaged checkpoints.
 ##
 ## Interaction (no new action, the player's own bindings and touch buttons): Ops at hygiene A starts or pauses the containment work; Use
-## there inspects the store. Use at the sector 3 ECLSS bay opens its control page and moves down it; Ops operates the selected control.
+## there inspects the store. Use at the sector 3 ECLSS bay opens its control page (WfSharedAirConsole): a press operates a control, or Use goes to the next one and Ops operates it.
 ## Ops anywhere else on ring A opens the intercom (map layer, orders to the pairs, the crew report, the recovery plan, the watch); Use moves
 ## down it. After the run Use pages through the debrief and Ops replays.
 
@@ -71,9 +71,8 @@ var report_cache := {}
 var debrief_cache := {}
 var frame_cost := {"live_us": 0, "watch_us": 0, "projection_us": 0, "max_frame_us": 0}
 
-var panel := PanelContainer.new()
-var text := RichTextLabel.new()
-var rendered_compact := false
+var said := ""                        # the last answer, shown on the open console
+var panel: WfSharedAirConsole
 
 func _init(by_name: Dictionary, manifest: Dictionary, owner: Node, ui_layer: CanvasLayer) -> void:
 	host = owner
@@ -729,6 +728,7 @@ func _event(what: String) -> void:
 		host.call("_log", "shared_air", {"what": what, "ship_s": snappedf(t(), 0.01), "phase": phase})
 
 func _say(s: String) -> void:
+	said = s
 	if host != null:
 		host.call("say", s)
 
@@ -961,9 +961,8 @@ func use() -> String:
 		_open("intercom")
 		return "intercom"
 	if page == "bay" or page == "intercom":
-		var n := _items().size()
-		sel = (sel + 1) % n
-		_render()
+		sel = (sel + 1) % _items().size()
+		panel.choose(sel)
 		return "select %d" % sel
 	if _door_first():
 		return ""
@@ -985,7 +984,7 @@ func ops() -> String:
 	if not verified or not on_ring_a():
 		return ""
 	if ended():
-		_replay()
+		replay()
 		return "replay"
 	if page == "debrief" or page == "hygiene":
 		_close()
@@ -1025,7 +1024,7 @@ func _contain() -> String:
 		int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0)])
 	return "contain_start"
 
-func _replay() -> void:
+func replay() -> void:
 	begin()
 	if host.has_method("training_reset"):
 		host.call("training_reset")
@@ -1034,6 +1033,7 @@ func _replay() -> void:
 func _open(pg: String) -> void:
 	page = pg
 	sel = 0
+	said = ""
 	report_cache = {}
 	if pg != "hygiene" and str(ring.source["state"]) == "ISOLATED":
 		flags["assessed"] = true
@@ -1043,7 +1043,7 @@ func _open(pg: String) -> void:
 
 func _close() -> void:
 	page = ""
-	panel.visible = false
+	panel.close()
 
 # ---- the bay's controls and the intercom --------------------------------------------------------------------------------------------------
 
@@ -1325,117 +1325,28 @@ func board_text() -> String:
 # ---- pages ---------------------------------------------------------------------------------------------------------------------------------
 
 func _build_ui(ui_layer: CanvasLayer) -> void:
-	var back := StyleBoxFlat.new()                 # the learning stations' panel look (WfLearning, DS-1)
-	back.bg_color = Color(0.02, 0.04, 0.08, 0.94)
-	back.border_color = Color(0.75, 0.55, 0.25)
-	back.set_border_width_all(2)
-	back.set_content_margin_all(14.0)
-	panel.add_theme_stylebox_override("panel", back)
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.bbcode_enabled = true
-	text.fit_content = true
-	text.scroll_active = false
-	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.custom_minimum_size = Vector2(560, 0)
-	text.add_theme_font_size_override("normal_font_size", 15)
-	text.add_theme_font_size_override("bold_font_size", 16)
-	panel.add_child(text)
-	panel.visible = false
+	panel = WfSharedAirConsole.new(self)
+	panel.left_by_key.connect(_close)
 	if ui_layer != null:
-		ui_layer.add_child(panel)
-
-func _ppm_row(i: int) -> String:
-	return "%s %.1f" % [ids[i], ring.ppm(i)]
+		panel.stand_over(ui_layer)
 
 func _f(v, fmt := "%.1f") -> String:
 	return "-" if v == null else fmt % float(v)
 
 func _render() -> void:
 	if page == "":
-		panel.visible = false
-		return
-	var small := WfInput.compact()
-	var out := []
-	var head := "[b]SHARED AIR · %s[/b]" % {"hygiene": "hygiene A", "bay": "sector 3 ECLSS bay", "intercom": "intercom", "report": "crew report",
-		"debrief": "debrief %d of %d" % [deb_page + 1, DEB_PAGES]}[page]
-	out.append(head + ("" if small else "  [color=#9fb4d0](simulation, unscored · %s)[/color]" % _clock()))
-	match page:
-		"hygiene":
-			var s := str(ring.source["state"])
-			out.append("Stored urine, pretreatment failed: the bag split and the hydrolysed urine gives off ammonia.")
-			out.append("Store %s · %.2f g NH3 still in it · %.2f g released so far" % [s, ring.S * 1000.0, ring.released * 1000.0])
-			out.append("Here (A1): NH3 %.1f ppm · CO2 %.2f %%" % [ring.ppm(ring.index("A1")), 100.0 * ring.x(ring.index("A1"))])
-			if s == "LEAKING":
-				out.append("Release now %.2f g/h, emptying over about %d min (first order: it never just stops)." % [
-					ring.S / float(ring.source["tau_s"]) * H * 1000.0, int(float(ring.source["tau_s"]) / 60.0)])
-				out.append("Containment %s · %d of %d ship min done. %s at the store bags it; work done is kept if you step away." % [
-					str(contain["state"]).to_lower(), int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0), host.call("key", "exc.ops")])
-			else:
-				out.append("Contained: nothing more is released; what the bag holds stays in it.")
-		"bay", "intercom":
-			if page == "bay":
-				var rr: Array = []
-				for i in N:
-					rr.append("%s %.2f%% %.1fppm" % [ids[i], 100.0 * ring.x(i), ring.ppm(i)])
-				out.append("[font_size=12]" + ("  ".join(rr.slice(0, 3)) + "\n" + "  ".join(rr.slice(3, 6)) + "\n" + "  ".join(rr.slice(6, 9))) + "[/font_size]")
-				out.append("CO2 unit %s (removes CO2) · TCC %s (removes NH3) · fans %s · %d group%s%s" % [ring.removal, ring.tcc, ring.vent, groups().size(),
-					"" if groups().size() == 1 else "s", "" if schedule == null else " · reconnection " + _sched_text()])
-				out.append("[color=#9fb4d0][font_size=12]Air crosses a bulkhead through its door if open and its damper pair if open (fans on). A bulkhead is sealed only when both are shut. Doors are worked where they are; dampers, fans and units from here.[/font_size][/color]")
-			else:
-				out.append("Ring A crew: " + "  ".join(_pair_lines()))
-			var items := _items()
-			for k in items.size():
-				var line := str(items[k][1])
-				out.append(("[b][color=#ffd27a]> %s[/color][/b]" if k == sel else "[color=#b8c4d8]  %s[/color]") % line)
-			out.append("[color=#9fb4d0]%s next · %s do it[/color]" % [host.call("key", "exc.use"), host.call("key", "exc.ops")])
-		"report":
-			out.append_array(_report_lines(small))
-		"debrief":
-			out.append_array(_debrief_lines(small))
-	if not small:
-		out.append("[font_size=12][color=#8090a0]Engineering model: ring A air by compartment, CO2 and NH3 (src/wayfarer/ring_air.py, SYS-002 v2, PROTOTYPE). Scenario %s (%s): the source, crew, timing and criteria are training values.[/color][/font_size]" % [doc["source"], sc["scenario"]["status"]])
-	text.text = "\n".join(out)
-	rendered_compact = small
-	panel.visible = true
-	panel.reset_size()
+		panel.close()
+	else:
+		panel.show_state()
 
-func _pair_lines() -> Array:
-	var out := []
-	for pr in ["A", "B", "C"]:
-		var ms := people.filter(func(q): return str(q["pair"]) == pr)
-		var s := "%s %s" % [pr, ids[int(ms[0]["node"])]] if int(ms[0]["node"]) == int(ms[1]["node"]) else "%s %s/%s" % [pr, ids[int(ms[0]["node"])], ids[int(ms[1]["node"])]]
-		for q in ms:
-			if not (q["route"] as Array).is_empty():
-				s += " -> %s" % ids[int(q["route"][-1])]
-				break
-		out.append(s)
-	return out
+func show_debrief(which: int) -> void:
+	deb_page = which
+	_render()
 
-## The crew report: the present value, the peak, the completed 1 h window and the running dose; the 24 h and 7 d windows only as
-## incomplete or as a labelled hypothetical projection (nothing changing, everybody where they are or going).
-func _report_lines(small: bool) -> Array:
-	if report_cache.is_empty():
-		report_cache = _hypothetical(24.0 * H)
-	var smac: Dictionary = doc["smac"]
-	var out := []
-	var t_h := t() / H
-	out.append("[b]%-5s %-10s %7s %6s %7s %8s %6s[/b]" % ["who", "place", "NH3 ppm", "peak", "max 1h", "CO2 %", "CO2>t h"] if not small else "[b]who place NH3 now/peak/1h · CO2[/b]")
-	for k in NP:
-		var q: Dictionary = people[k]
-		var n := int(q["node"])
-		var place: String = str(ids[n]) + ("->" + ids[int(q["route"][-1])] if not (q["route"] as Array).is_empty() else "")
-		var one_h := "%.1f" % float(q["max1h"]) if t() >= H - EPS else "(<1h)"
-		if small:
-			out.append("%s %s %.1f/%.1f/%s · %.2f%%" % [q["id"], place, ring.ppm(n), float(q["peak"]), one_h, 100.0 * ring.x(n)])
-		else:
-			out.append("%-5s %-10s %7.1f %6.1f %7s %8.2f %6.1f" % [q["id"], place, ring.ppm(n), float(q["peak"]), one_h, 100.0 * ring.x(n), float(q["co2_s"]) / H])
-	out.append("Measured: now, peak, the largest completed 1 h mean (reference %d ppm). Running dose so far: %s ppm h (ship T+%.1f h)." % [
-		int(smac["1h"]), ", ".join(people.map(func(q): return "%s %.1f" % [q["id"], float(q["E"]) / H])), t_h])
-	out.append("[color=#ffd27a]HYPOTHETICAL, not measured: if nothing changes for 24 h (everybody where they are or going, every door, duct and unit as now):[/color]")
-	out.append("  24 h mean ahead: " + ", ".join(people.map(func(q): return "%s %.1f" % [q["id"], float(report_cache["mean"][q["id"]])])) +
-		" ppm (24 h reference %d, 7 d %d)" % [int(smac["24h"]), int(smac["7d"])])
-	out.append("  CO2 at 24 h where people are: up to %.2f %% (target %.1f, limit %.1f)" % [100.0 * float(report_cache["co2"]), 100.0 * float(p["co2_target"]), 100.0 * float(p["co2_max"])])
-	return out
+## The spill is contained by hand at the store: the console steps aside so that the clock runs.
+func contain_from_the_page() -> void:
+	_close()
+	_contain()
 
 ## A labelled what-if on a copy of the model: the ring held as it is for `span` seconds, each person at their place (or destination).
 ## Never touches the run.
@@ -1483,150 +1394,17 @@ func _clone() -> WfRingAir:
 	a.source = ring.source.duplicate()
 	return a
 
-func _debrief_lines(small: bool) -> Array:
-	var d := debrief_cache
-	var out := []
-	if d.is_empty():
-		return ["(the projection is still running)"]
-	var v: Dictionary = d["watch"]["verdict"]
-	var fam := str(d["watch"]["family"])
-	var smac: Dictionary = doc["smac"]
-	if deb_page == 0:
-		out.append_array(_summary_lines(d, small))
-	elif deb_page == 1:
-		out.append("[b]The ship · watch to %d h: %s[/b]" % [int(float(d["watch"]["end_s"]) / H), _verdict_text(str(v["result"]))])
-		out.append("Your configuration at the watch: %s. Plan: %s%s." % [_family_text(fam), d["plan"],
-			" (applied by your declaration at the end of the watch)" if str(d["plan"]) == "RESTORE" else " (nothing changed after you declared)"])
-		var cfg: Dictionary = d["watch"]["config"]
-		out.append("Doors open: %s · dampers shut: %s · fans %s · CO2 unit %s · TCC %s" % [", ".join(cfg["doors_open"]) if not cfg["doors_open"].is_empty() else "none",
-			", ".join((cfg["dampers_closed"] as Array).map(func(s): return str(s).trim_prefix("IMV."))) if not cfg["dampers_closed"].is_empty() else "none", cfg["vent"], cfg["removal"], cfg["tcc"]])
-		out.append("NH3: %.2f g in the store, %.2f g released, %.2f g still in the bag, %.2f g captured by the TCC, %.2f g still in the air at 7 days." % [
-			float(d["inventory_g"]), float(d["released_g"]), float(d["retained_g"]), float(d["removed_g"]), float(d["airborne_g"])])
-		out.append("Contained at %s. CO2 at 7 days: mean %.2f %%, highest %.2f %%%s." % [
-			"T+%.2f h" % float(d["contained_at_h"]) if d["contained_at_h"] != null else "no time (never contained)", float(d["co2_mean_pct"]), float(d["co2_max_pct"]),
-			"; the 0.5 %% limit was passed at T+%.1f h" % float(v["co2_limit_crossed_at_h"]) if v["co2_limit_crossed_at_h"] != null else ""])
-		out.append("CO2 where people were, live and in the watch: highest %.2f %% at T+%s (target %.1f %%, control limit %.1f %%) · %.1f crew-hours above the target." % [
-			float(d["co2_peak_pct"]), _hm(float(d["co2_peak_h"]) * H), 100.0 * float(p["co2_target"]), 100.0 * float(p["co2_max"]), float(v["co2_above_target_crew_h"])])
-		var clear := []
-		for k in ids:
-			if str(k).length() == 2 or not small:
-				var c = d["clear_h"][k]
-				clear.append("%s %s" % [k, "clean" if c != null and float(c) == 0.0 else ("not within 7 d" if c == null else "%.0f h" % float(c))])
-		out.append("Back under the %.0f ppm reuse criterion (a conservative training rule, not a NASA clearance): %s" % [reuse, ", ".join(clear)])
-	elif deb_page == 2:
-		out.append("[b]Crew exposure (NH3, ppm; the 1 h / 24 h / 7 d SMACs are %d / %d / %d, duration references, not injury thresholds)[/b]" % [int(smac["1h"]), int(smac["24h"]), int(smac["7d"])])
-		for q in d["people"]:
-			var rt := " ".join((q["route"] as Array).map(func(r): return str(r[1])))
-			out.append("%s: peak %.1f · max 1 h %s · max 24 h %s · 7 d mean %s · %.1f ppm h · CO2 above target %.1f h%s%s" % [
-				q["id"], float(q["peak_ppm"]), _f(q["max_1h_ppm"]), _f(q["max_24h_ppm"]), _f(q["mean_7d_ppm"], "%.2f"), float(q["dose_ppm_h"]),
-				float(q["co2_above_target_h"]), " · over: " + ", ".join(q["over"]) if not (q["over"] as Array).is_empty() else "", "" if small else " · " + rt])
-		out.append("[color=#9fb4d0]The trainee's (A-1) exposure is where your body was; during the watch and projection the model keeps you where you stood.[/color]")
-	else:
-		out.append("[b]The same model, the reference strategies (computed, not graded)[/b]")
-		var fams: Array = sc["debrief"]["families"]
-		for row in [["isolate", 0], ["purge", 1], ["separate_reconnect", 2], ["separate", 3]]:
-			var c := case_named(str(row[0]))
-			if c.is_empty():
-				continue
-			var cd: Dictionary = c["debrief"]
-			var worst1 := 0.0
-			var worst24 := 0.0
-			var co2h := 0.0
-			for q in cd["people"]:
-				worst1 = maxf(worst1, float(q["max_1h_ppm"]))
-				worst24 = maxf(worst24, float(q["max_24h_ppm"]) if q["max_24h_ppm"] != null else 0.0)
-				co2h += float(q["co2_above_target_h"])
-			var a1 = cd["clear_h"]["A1"]
-			out.append("· %s" % fams[row[1]])
-			out.append("   worst 1 h %.1f ppm · worst 24 h %.1f ppm · CO2 peak %.2f %%, %.0f crew-hours above target · A1 reusable %s · %s" % [worst1, worst24,
-				float(cd["co2_peak_pct"]), co2h, "not within 7 d" if a1 == null else "after %.0f h" % float(a1), _verdict_text(str(cd["watch"]["verdict"]["result"])).get_slice(" (", 0)])
-		var w1 := 0.0
-		var co2y := 0.0
-		for q in d["people"]:
-			w1 = maxf(w1, float(q["max_1h_ppm"]))
-			co2y += float(q["co2_above_target_h"])
-		var ya1 = d["clear_h"]["A1"]
-		out.append("Yours: worst 1 h %.1f ppm · CO2 peak %.2f %%, %.0f crew-hours above target · A1 reusable %s." % [w1, float(d["co2_peak_pct"]), co2y,
-			"not within 7 d" if ya1 == null else "after %.0f h" % float(ya1)])
-		out.append("[color=#9fb4d0]%s[/color]" % sc["debrief"]["references"])
-		out.append(fill(str(sc["debrief"]["replay"])))
-	return out
-
-## Debrief page 1: what happened, what the trainee did, what was saved, what it cost, and whether it holds (numbers from the run).
-func _summary_lines(d: Dictionary, small: bool) -> Array:
-	var out := []
-	var v: Dictionary = d["watch"]["verdict"]
-	var smac: Dictionary = doc["smac"]
-	var res := str(v["result"])
-	var head: String = {"STABLE": "Stable", "STABLE_RESIDUE": "Stable isolation", "TEMPORARY": "Temporary", "CO2_LIMIT": "Operational failure: CO2 control limit",
-		"NOT_CONTAINED": "Operational failure: not contained"}.get(res, res)
-	if bool(v.get("degraded", false)):
-		head += ", with degraded CO2 control"
-	out.append("[b]%s.[/b] %s." % [head, _verdict_text(res)])
-	if d["contained_at_h"] != null:
-		out.append("What happened: hygiene A's store released %.2f g of NH3 before you had it bagged at T+%s; %.2f g stayed in the bag." % [
-			float(d["released_g"]), _hm(float(d["contained_at_h"]) * H), float(d["retained_g"])])
-	else:
-		out.append("What happened: hygiene A's store was never contained and released all %.2f g of NH3." % float(d["released_g"]))
-	var did := []
-	for e in d["decisions"]:
-		var k := str(e[1])
-		var a: Array = e[2]
-		var w := ""
-		match k:
-			"contain_start": w = "containment started"
-			"contained": w = "contained"
-			"order": w = "%s to %s" % ["partner" if str(a[0]) == "A" else "pair " + str(a[0]), a[1]]
-			"hold": w = "%s held" % ("partner" if str(a[0]) == "A" else "pair " + str(a[0]))
-			"damper": w = "damper %s %s" % [a[0], "open" if a[1] else "shut"]
-			"vent": w = "fans %s" % ("on" if a[0] else "off")
-			"tcc": w = "TCC %s" % ("on" if a[0] else "off")
-			"removal": w = "CO2 unit %s" % ("on" if a[0] else "off")
-			"schedule": w = "reconnection cancelled" if a[0] == null else "reconnection set for T+%s" % _hm(float(a[0]))
-			"watch": w = "watch declared (plan %s)" % a[0]
-			"reconnect": w = "ducts reconnected (scheduled)"
-			"restore": w = "restore plan ran"
-			"stopped": w = "%s stopped at a sealed door" % a[0]
-		if w != "" and (k != "contain_start" or did.is_empty() or not str(did[-1]).ends_with("containment started")):
-			did.append("T+%s %s" % [_hm(float(e[0]) * H), w])
-	out.append("What you did: " + (" · ".join(did) if not did.is_empty() else "nothing beyond walking") + " (doors as listed on the next page).")
-	var clean := []
-	for k in ids:
-		if d["clear_h"][k] != null and float(d["clear_h"][k]) == 0.0:
-			clean.append(k)
-	var w1 := 0.0
-	var w24 := 0.0
-	var w7 := 0.0
-	var dose := 0.0
-	for q in d["people"]:
-		w1 = maxf(w1, float(q["max_1h_ppm"]))
-		w24 = maxf(w24, float(q["max_24h_ppm"]) if q["max_24h_ppm"] != null else 0.0)
-		w7 = maxf(w7, float(q["mean_7d_ppm"]) if q["mean_7d_ppm"] != null else 0.0)
-		dose += float(q["dose_ppm_h"]) / float(d["people"].size())
-	var inside := w1 <= float(smac["1h"]) and w24 <= float(smac["24h"]) and w7 <= float(smac["7d"])
-	out.append("Saved: %s; the crew %s the NH3 references (worst 1 h %.1f of %d, 24 h %.1f of %d, 7 d %.2f of %d ppm)." % [
-		"compartments never above %.0f ppm: %s" % [reuse, ", ".join(clean)] if not clean.is_empty() else "no compartment stayed under %.0f ppm (the ducts carried the NH3 everywhere before the ring was set)" % reuse,
-		"stayed inside" if inside else "did not stay inside", w1, int(smac["1h"]), w24, int(smac["24h"]), w7, int(smac["7d"])])
-	var a1 = d["clear_h"]["A1"]
-	out.append("Sacrificed: sector 1 (A1) out of use %s · CO2 above its %.1f %% target for %.1f crew-hours, peak %.2f %%%s · a mean crew NH3 dose of %.0f ppm h over 7 days." % [
-		"for the whole week" if a1 == null else "for %.0f h" % float(a1), 100.0 * float(p["co2_target"]), float(v["co2_above_target_crew_h"]), float(d["co2_peak_pct"]),
-		" (over the %.1f %% limit at T+%.1f h)" % [100.0 * float(p["co2_max"]), float(v["co2_limit_crossed_at_h"])] if v["co2_limit_crossed_at_h"] != null else "", dose])
-	if not small:
-		out.append("[color=#9fb4d0]The 0.3 % CO2 target and 0.5 % control limit are Wayfarer's operating levels (PROTOTYPE), not injury thresholds; the NH3 references are NASA exposure-duration guidelines; the 3 ppm reuse criterion is a training rule. Next pages: the ship, the crew, the alternatives.[/color]")
-	return out
-
 func _family_text(f: String) -> String:
 	return {"ISOLATE": "sector 1 kept apart from the TCC", "ROUTE": "the residue routed to the TCC through occupied air",
 		"SEPARATE": "the purge path joined to the TCC with crew sealed away from it%s" % ("" if watch.get("schedule") == null else ", ducts reconnected at T+%s" % _hm(float(watch["schedule"]["t_s"]))), "UNCONTAINED": "the store still leaking"}.get(f, f)
 
-func update_panel(size: Vector2) -> void:
+func update_panel(_size: Vector2) -> void:
 	if not verified:
 		return
 	eq.board.text = board_text()
 	eq.fit_display()
-	if panel.visible and WfInput.compact() != rendered_compact:
-		_render()
-	WfPagePanel.place(panel, text, size, 560.0)
+	if panel.visible:
+		panel.keep_layout()
 
 ## The browser / headless record (window.wayfarerWalk.sharedAir).
 func record() -> Dictionary:

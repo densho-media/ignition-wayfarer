@@ -1,6 +1,6 @@
 class_name WfPagePanel
 extends RefCounted
-## Where a training page (a learning station, the Deadship tutorial) sits on any screen. One layout rule for every page, no separate
+## Where a page to read (a learning station) sits on any screen; the trainings' consoles fill it (WfTrainingConsole). One layout rule for every page, no separate
 ## mobile pages. Desktop: the right column, as before, with the type stepped down when a page is taller than the window. Phone or tablet (WfInput.compact): the free band between the page's top row
 ## (Exit, Full screen, Map, ?) and the lowest controls (the touch buttons and the stick), across the width inside the safe area, with
 ## smaller type stepped down until the text fits; the scene hides its goal, prompt and map while a page is open (`open_any`), so the

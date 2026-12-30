@@ -10,7 +10,8 @@ extends CanvasLayer
 ## WfInput.touch_provider ({move: "" | "1d" | "2d", actions: [[id, label, role]], utility: [[id, label]], look: bool}).
 ## MOB-002 (Explore Exterior) adds, all optional: turn: [left, right, up, down] hold ids for a second stick under the right thumb
 ## (the right thumb then turns; "Right thumb" under More switches it to looking), menu: [[id, label]] behind a More button,
-## help: [lines] for the help panel, and the role "hold" for a button held like a key (Up, Down, Brake).
+## help: [lines] for the help panel, and the role "hold" for a button held like a key (Up, Down, Brake). whole_screen: a menu of the scene fills
+## the screen and brings its own buttons, so these step aside.
 ## On a touch-first device (coarse pointer, no fine pointer, or -- --touch) the 2-D interface is scaled to CSS pixels, the 3-D
 ## quality adapts to the frame time (wf_quality.gd, #124), and a touch welcome replaces the keyboard first launch. A desktop browser
 ## draws the interface at its screen's pixel ratio, enlarged with a window larger than DESKTOP_DESIGN_CSS_PX.
@@ -563,7 +564,7 @@ func _process(dt: float) -> void:
 			_publish()
 
 func _refresh(force: bool, for_the_welcome := false) -> void:
-	var want := visible_controls() and not state.is_empty() and (for_the_welcome or not welcome_due())
+	var want: bool = visible_controls() and not state.is_empty() and not state.get("whole_screen", false) and (for_the_welcome or not welcome_due())
 	var sig := "%s|%s|%s|%s|%s|%s|%s" % [want, state.get("actions", []), state.get("utility", []), _size(), safe, right_look,
 		state.has("menu")]
 	if sig == signature and not force:
@@ -1027,6 +1028,8 @@ func snapshot() -> Dictionary:
 		"preference": I.preference, "intro_done": I.touch_intro_done, "paused": get_tree().paused,
 		"panel": panel_buttons.get_children().filter(func(b): return b is Button and not b.is_queued_for_deletion() and b.is_visible_in_tree()).map(
 			func(b): var r: Rect2 = b.get_global_rect(); return [b.text, [r.position.x, r.position.y, r.size.x, r.size.y]]),
+		"places": _scene_panels().filter(func(p): return p is WfMenuSheet and p.is_visible_in_tree()).reduce(func(all, sheet): return all + sheet.map.places(), []).map(
+			func(place): var r: Rect2 = place.get_global_rect(); return ["place", place.text, [r.position.x, r.position.y, r.size.x, r.size.y]]),
 		"lesson": I.overlay.lesson_now.get("id", "") if I.overlay.card.visible else ""}
 	var extra = state.get("probe", null)
 	if extra is Callable:

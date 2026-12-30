@@ -109,6 +109,8 @@ func _debrief_parity(d: Dictionary, w: Dictionary, name: String) -> Array:
 # ---- the play -------------------------------------------------------------------------------------------------------------------------------
 
 func _ui_says(action: String, label: String) -> void:
+	if sa.panel.visible:
+		return
 	var acts: Array = h.touch_state().get("actions", [])
 	if not acts.any(func(a): return a[0] == action and a[1] == label):
 		fail("touch: no '%s' button for %s (%s)" % [label, action, str(acts)])
@@ -120,16 +122,19 @@ func _ops(label: String, done: Callable) -> void:
 	_ui_says("exc.ops", label)
 	await pl.act("exc.ops", label, h.ops, done)
 
-## Move the page's selection to the first item of `kind` (matching args), Use by Use as a player does.
-func _select(kind: String, args: Array = []) -> bool:
+## The place of the first item of `kind` (matching args) on the open page, or -1.
+func _item(kind: String, args: Array = []) -> int:
 	var items := sa._items()
-	var want := -1
 	for i in items.size():
 		if str(items[i][0]) == kind and (args.is_empty() or items[i].slice(2, 2 + args.size()) == args):
-			want = i
-			break
+			return i
+	fail("no %s %s item on the %s page: %s" % [kind, str(args), sa.page, str(items.map(func(it): return it[1]))])
+	return -1
+
+## Move the page's selection to the first item of `kind` (matching args), Use by Use as a player does.
+func _select(kind: String, args: Array = []) -> bool:
+	var want := _item(kind, args)
 	if want < 0:
-		fail("no %s %s item on the %s page: %s" % [kind, str(args), sa.page, str(items.map(func(it): return it[1]))])
 		return false
 	var guard := 0
 	while sa.sel != want and guard < 20:
@@ -142,6 +147,11 @@ func _op_label() -> String:
 	return sa.ops_label()
 
 func _do(kind: String, args: Array, done: Callable) -> void:
+	if pl.by_finger():
+		var at := _item(kind, args)
+		if at >= 0:
+			await pl.press_place(sa.panel, at, done)
+		return
 	if await _select(kind, args):
 		await _ops(_op_label(), done)
 

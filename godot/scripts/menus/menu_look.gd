@@ -15,6 +15,8 @@ const ON_CHOSEN := Color("14100a")
 const HERE := Color(0.6, 1.0, 0.85)
 const WARNING := Color("ff7f73")
 const SUN := Color(1.0, 0.93, 0.7)
+const AIR := Color("9fd6e6")
+const COOLANT := Color("6f9df0")
 const NOTE_PX := 12
 const NAME_PX := 14
 const TITLE_PX := 20
@@ -29,10 +31,11 @@ static func size_of(text: String, px: int, wide := -1.0) -> Vector2:
 	var font := ThemeDB.fallback_font
 	return font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, wide, px) if wide > 0.0 else font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
 
-static func write(on: CanvasItem, text: String, middle: Vector2, px: int, ink: Color) -> void:
+static func write(on: CanvasItem, text: String, middle: Vector2, px: int, ink: Color, outline_px := 4) -> void:
 	var font := ThemeDB.fallback_font
 	var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-	on.draw_string_outline(font, middle + Vector2(-wide * 0.5, px * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 4, SPACE)
+	if outline_px > 0:
+		on.draw_string_outline(font, middle + Vector2(-wide * 0.5, px * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, outline_px, SPACE)
 	on.draw_string(font, middle + Vector2(-wide * 0.5, px * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, ink)
 
 ## A line from one mark to another with a soft bend, so lines that leave a row side by side stay apart.
@@ -50,6 +53,45 @@ static func dashes(on: CanvasItem, points: PackedVector2Array, ink: Color, wide:
 		if fposmod(walked, 2.0 * dash_px) < dash_px:
 			on.draw_line(points[i], points[i + 1], ink, wide, true)
 		walked += step
+
+## What moves along a pipe or a wire: short strokes that travel while it flows and stand grey while it does not.
+static func flow(on: CanvasItem, way: PackedVector2Array, ink: Color, flows: bool, seconds: float) -> void:
+	on.draw_polyline(way, Color(ink, 0.28) if flows else LINE, FLOW_WIDE_PX, true)
+	if not flows:
+		return
+	var long := 0.0
+	for i in way.size() - 1:
+		long += way[i].distance_to(way[i + 1])
+	var at := fposmod(seconds * FLOW_PX_S, FLOW_EVERY_PX)
+	while at < long:
+		var from := along(way, at)
+		var to := along(way, minf(at + FLOW_STROKE_PX, long))
+		on.draw_line(from, to, ink, FLOW_WIDE_PX, true)
+		at += FLOW_EVERY_PX
+
+const FLOW_WIDE_PX := 2.4
+const FLOW_PX_S := 26.0
+const FLOW_EVERY_PX := 17.0
+const FLOW_STROKE_PX := 6.0
+
+static func along(way: PackedVector2Array, walked: float) -> Vector2:
+	for i in way.size() - 1:
+		var step := way[i].distance_to(way[i + 1])
+		if walked <= step:
+			return way[i].lerp(way[i + 1], walked / maxf(step, 0.001))
+		walked -= step
+	return way[-1]
+
+## A person or a pair on a drawing: a filled disc with their letter, hollow while they are on their way.
+static func person(on: CanvasItem, letter: String, at: Vector2, ink: Color, on_the_way := false) -> void:
+	on.draw_circle(at, PERSON_PX + 1.5, SPACE, true, -1.0, true)
+	if on_the_way:
+		on.draw_arc(at, PERSON_PX, 0.0, TAU, 28, ink, 1.6, true)
+	else:
+		on.draw_circle(at, PERSON_PX, ink, true, -1.0, true)
+	write(on, letter, at, NOTE_PX, ink if on_the_way else ON_CHOSEN, 0)
+
+const PERSON_PX := 9.5
 
 static func ellipse(middle: Vector2, half: Vector2, corners := 96) -> PackedVector2Array:
 	var points := PackedVector2Array()

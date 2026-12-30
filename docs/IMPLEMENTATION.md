@@ -645,6 +645,16 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Short assignments, Distance and speed | where on the ship, how far out | `ship_picture.gd`, `distance_picture.gd` |
 | Controls (F10) | where the key is | `keyboard_picture.gd`; "every context" and small windows keep the list |
 | Stops on the walk's map | the order of the walk and the ring | `stop_line.gd` |
+| Trainings: the air unit, the ECLSS bay | the air and the coolant that pass through the machines | `machines_picture.gd`: the pipes' strokes travel while something flows |
+| Trainings: ring A's air | the bulkhead, the fans or the sector a switch acts on | `ring_picture.gd` with `ring_scene.gd`: nine compartments evenly round the ring, in the colour of the gas |
+| Trainings: the ops console | the line that feeds a load, the tie between the two | `power_picture.gd` |
+| Trainings: the intercom | who goes where | `errand_picture.gd`: a row for every goal, a letter for every pair that can be sent |
+
+The trainings' consoles (`WfTrainingConsole`, one subclass beside each training in `scripts/deadship/`) read the training and press its own
+choices (`_items()`, Use for the next one, Ops to do it), so keys, fingers and checks take the same path. A finger or the mouse presses a switch
+itself; arrows or the walking keys go from switch to switch, Enter does it, Esc leaves. While one is open the walk's own buttons and texts step
+aside (`whole_screen` in the touch state) and the body stands still. The touch probe lists the switches as `places`, which
+`web_check.py --part training` presses on an emulated phone.
 
 `menu_icons.gd` is the one icon family (vectors on a 24-unit grid, as `wos.ICONS` on the site) and says which icon an action wears
 (`OF_ACTION`), on the touch buttons, the small screen, the keyboard and the menus alike. `menu_look.gd` holds the colours: amber is chosen or

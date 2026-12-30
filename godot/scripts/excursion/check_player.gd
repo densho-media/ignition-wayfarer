@@ -107,6 +107,9 @@ func act(action: String, label: String, handler: Callable, done: Callable, limit
 		var r := str(handler.call())
 		await ticks(2)                          # the scene's own frame then follows the action (a step completes on the next frame)
 		return r
+	if by_finger() and h._at_a_console() and action != "place":
+		label = _place_that_does(h._page() as WfTrainingConsole, label)
+		action = "place"
 	trace("act " + label)
 	awaited += 1
 	var rec := {"action": action, "label": label, "n": awaited}
@@ -122,6 +125,22 @@ func act(action: String, label: String, handler: Callable, done: Callable, limit
 	WfWebPage.publish("wayfarerAwait", {"action": "", "label": "", "n": awaited})
 	await ticks(2)                              # as headless: the scene's frame after the action completes its step
 	return "awaited"
+
+## With --await-player on a touch screen the page's finger presses a console's switches themselves; the keys go through Use and Ops.
+func by_finger() -> bool:
+	return await_player and WfInput.compact()
+
+## On a drawn console a finger has no Use or Ops button: the place that does what the key would do.
+static func _place_that_does(console: WfTrainingConsole, label: String) -> String:
+	var places := console.map.places()
+	if label == "Use · next reading":
+		return places[0].text
+	if label == "Use · next page":
+		return places[places.find_custom(func(place): return place.tone == WfMenuPlace.Tone.ON) + 1].text
+	return places[-1].text
+
+func press_place(console: WfTrainingConsole, index: int, done: Callable) -> void:
+	await act("place", console.name_of(index), Callable(), done)
 
 ## A still looking at a body-frame point from the trainee's eyes; with `from`, the trainee first steps to that spot (stills only).
 func shot(name: String, look_at: Vector3, from := Vector3.INF, side := 0.0) -> void:

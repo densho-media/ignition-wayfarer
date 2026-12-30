@@ -1327,6 +1327,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	# CTRL-001: dispatch on the action the player's binding names, never on a key.
 	var action: String = WfInput.action_of(e, ["excursion"])
+	if _at_a_console() and not action in ["exc.use", "exc.ops"]:
+		return
 	if WfAssignments.takes(action):
 		get_viewport().set_input_as_handled()
 		return
@@ -1933,7 +1935,7 @@ func _step_walk(dt: float) -> void:
 	if walk_override != Vector3.INF:
 		d = walk_override
 		run = run_override
-	else:
+	elif not _at_a_console():
 		var f := WfInput.strength("player.move_forward") - WfInput.strength("player.move_back")
 		var r := WfInput.strength("player.move_right") - WfInput.strength("player.move_left")
 		d -= b.z * f
@@ -3112,6 +3114,9 @@ func _page() -> Control:
 		return ending.card
 	return null
 
+func _at_a_console() -> bool:
+	return _page() is WfTrainingConsole
+
 ## On a phone a page takes the band between the top row and the touch buttons (WfPagePanel): the goal, prompt and map step aside while
 ## it is open (the page names the step and the next action, the touch buttons the actions) and come back when it closes. The player's
 ## own Map choice is kept.
@@ -3119,7 +3124,7 @@ func _page_hud() -> void:
 	if not _ring_seen and ring_index() >= 0:
 		_ring_seen = true
 		ring_map.visible = true
-	var hide := WfInput.compact() and _page() != null or ending.showing
+	var hide := WfInput.compact() and _page() != null or _at_a_console() or ending.showing
 	hud_goal.visible = not hide
 	hud_prompt.visible = not hide
 	if hide and ring_map.visible:
@@ -3397,6 +3402,8 @@ func _touch_controls() -> Dictionary:
 		return {}
 	if ship_map != null and ship_map.visible:
 		return {"move": "", "look": false, "actions": [], "utility": [["exc.map", "Close map"]], "probe": touch_probe, "panels": []}
+	if _at_a_console():
+		return {"move": "", "look": false, "actions": [], "utility": [], "whole_screen": true, "probe": touch_probe, "panels": [_page()]}
 	var acts := []
 	var u := use_label()
 	if u != "":

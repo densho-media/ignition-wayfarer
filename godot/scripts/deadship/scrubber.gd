@@ -6,7 +6,8 @@ extends RefCounted
 ## and advances each of the eight steps from the model's state and the trainee's own actions. It owns no engineering value and decides
 ## no physics: the model refuses unsafe operations, and the stability watch is the same model run forward. No score is kept.
 ##
-## Interaction (no new action): Use at the bay inspects the unit (and pages through the evidence), or installs a carried spare; Use at
+## Interaction (no new action): Use at the bay inspects the unit (and pages through the evidence, WfScrubberConsole, where a press on a part
+## reads it), or installs a carried spare; Use at
 ## the sector 2 workbench takes the spare; Ops at the bay isolates or restores the unit, starts the watch once restored, and replays
 ## the training after it ends.
 
@@ -24,7 +25,7 @@ var errors: Array = []
 
 var index := 0                    # the current step (0..7); 8 when the run has ended
 var flags := {}                   # inspected, diagnosed, watch_passed
-var page := -1                    # -1 no page; 0 the inspection overview; 1.. the evidence pages; 100 the debrief
+var page := -1                    # -1 no page; 0 the inspection overview; 1.. the evidence pages; DEBRIEF
 var watching := false
 var watch_t0 := 0.0
 var watch_x_max := 0.0
@@ -36,9 +37,10 @@ var real_s := 0.0                 # real seconds played
 var runs := 0
 var events: Array = []            # [real_s, ship_s, what] for the record and the debrief
 
-var panel := PanelContainer.new()
-var rendered_compact := false                     # the page's text was laid out for a touch-first screen
-var text := RichTextLabel.new()
+const DEBRIEF := 100
+var panel: WfScrubberConsole
+var text: RichTextLabel
+var _read := {}                                   # the evidence pages looked at
 var carried := MeshInstance3D.new()   # small runtime placeholders (no exported geometry changes): the spare on the bench / in hand
 var on_bench := MeshInstance3D.new()
 
@@ -84,6 +86,7 @@ func begin() -> void:
 	t0_ship = air.t_s
 	index = 0
 	flags = {}
+	_read = {}
 	page = -1
 	watching = false
 	watch_result = {}
@@ -148,7 +151,7 @@ func step(dt: float) -> void:
 		index += 1
 		if index < 8:
 			_say("Step %d · %s: %s" % [index + 1, current()["title"], fill(str(current()["objective"]))])
-	if page >= 0 and page < 100 and not eq.in_reach(host.get("actor").global_position, str(host.get("walk_zone")), "bay"):
+	if page >= 0 and page < DEBRIEF and not eq.in_reach(host.get("actor").global_position, str(host.get("walk_zone")), "bay"):
 		_close()                                  # a page closes when the trainee walks away (as a learning station does)
 	carried.visible = air.spare == "CARRIED"
 	eq.update()
@@ -194,7 +197,7 @@ func _finish(how: String) -> void:
 	index = 8 if how == "PASS" else index
 	eq.paused = true
 	_event("end " + how)
-	page = 100
+	page = DEBRIEF
 	_render()
 
 # ---- the trainee's actions --------------------------------------------------------------------------------------------------------------------
@@ -222,7 +225,7 @@ func use() -> String:
 	if at != "bay":
 		return ""
 	if ended():
-		page = 100 if page != 100 else -1
+		page = DEBRIEF if page != DEBRIEF else -1
 		_render()
 		return "debrief"
 	if air.spare == "CARRIED":
@@ -230,17 +233,28 @@ func use() -> String:
 		_event("install_spare" if not r2.begins_with("ECLSS: refused") else "refused install_spare")
 		_say(r2)
 		return "install_spare"
-	# inspection: the overview, then each evidence page, then closed
-	var n: int = sc["evidence"].size()
-	page = 0 if page < 0 else (page + 1 if page < n else -1)
+	look_at(0 if page < 0 else (page + 1 if page < sc["evidence"].size() else -1))
+	return "inspect %d" % page
+
+## The overview (0), one part's evidence (1 and on, the last names the trouble), or closed (-1).
+func look_at(which: int) -> void:
+	page = which
+	_read[page] = true
 	if page == 0:
 		flags["inspected"] = true
 		_event("inspect")
-	if page == n:
+	if page == sc["evidence"].size():
 		flags["diagnosed"] = true
 		_event("diagnosed")
 	_render()
-	return "inspect %d" % page
+
+func has_read(which: int) -> bool:
+	return _read.has(which)
+
+## What Ops does at the bay, asked for on the console, which steps aside so that the clock runs.
+func work_from_the_page() -> void:
+	_close()
+	ops()
 
 ## Ops at the bay: "" when the bay is not in reach (the walk's own Ops then applies).
 func ops() -> String:
@@ -360,90 +374,25 @@ func lines() -> Array:
 	return out
 
 func _build_ui(layer: CanvasLayer) -> void:
-	var back := StyleBoxFlat.new()                 # the learning stations' panel look (WfLearning)
-	back.bg_color = Color(0.02, 0.04, 0.08, 0.94)
-	back.border_color = Color(0.75, 0.55, 0.25)
-	back.set_border_width_all(2)
-	back.set_content_margin_all(14.0)
-	panel.add_theme_stylebox_override("panel", back)
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.bbcode_enabled = true
-	text.fit_content = true
-	text.scroll_active = false
-	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.custom_minimum_size = Vector2(540, 0)
-	text.add_theme_font_size_override("normal_font_size", 15)
-	text.add_theme_font_size_override("bold_font_size", 16)
-	panel.add_child(text)
-	panel.visible = false
+	panel = WfScrubberConsole.new(self)
+	text = panel.text
+	panel.left_by_key.connect(_close)
 	if layer != null:
-		layer.add_child(panel)
+		panel.stand_over(layer)
 
 func _close() -> void:
 	page = -1
-	panel.visible = false
+	panel.close()
 
 func _render() -> void:
 	if page < 0:
-		panel.visible = false
-		return
-	var out := []
-	var ev: Array = sc["evidence"]
-	var tabs := []
-	for i in 8:
-		var st: Dictionary = sc["steps"][i]
-		tabs.append(("[b][color=#ffd27a]%d %s[/color][/b]" if i == mini(index, 7) and not ended() else "[color=#7f8fa8]%d %s[/color]") % [i + 1, st["title"]])
-	var small := WfInput.compact()                 # a phone: the step in the title, no tab row, no spacer lines, a one-line source note
-	if small:
-		out.append("[b]DEADSHIP · %s %s[/b] · %s" % [sc["scenario"]["id"], sc["scenario"]["name"],
-			"debrief" if ended() else "step %d of 8 · %s" % [mini(index, 7) + 1, sc["steps"][mini(index, 7)]["title"]]])
+		panel.close()
 	else:
-		out.append("[b]DEADSHIP TRAINING · %s %s[/b]  [color=#9fb4d0](simulation, unscored)[/color]" % [sc["scenario"]["id"], sc["scenario"]["name"]])
-		out.append("[font_size=12]" + "  ".join(tabs) + "[/font_size]")
-		out.append("")
-	if page == 100:
-		var pass_run := result == "PASS"
-		out.append("[b]%s · %s[/b]" % [sc["debrief"]["title"], "the ring is stable" if pass_run else "operational failure"])
-		for l in sc["debrief"]["pass" if pass_run else "fail"]:
-			out.append("· " + fill(str(l)))
-		out.append("")
-		out.append("[color=#9fb4d0]Played %d min real time, %.1f h of ship time. %s[/color]" % [int(real_s / 60.0), (air.t_s - t0_ship) / 3600.0,
-			fill(str(sc["debrief"]["replay"]))])
-	elif page == 0:
-		var d := air.diagnostics()
-		var r := air.readout()
-		out.append("[b]Inspect · ring A CO2-removal unit[/b]")
-		out.append("[i]GU instructor: symptoms first. Read what the unit reports before you guess.[/i]")
-		out.append("Unit %s · supply %s · CO2 %.3f %% (%s %%/h)" % [air.mode, d["supply"], 100.0 * float(r["x"]), "%+.3f" % (100.0 * float(r["dxdt_per_h"]))])
-		out.append("Removal now %.3f kg/h against the crew's %.2f kg/h: the unit is %s." % [float(d["removal_kg_h"]),
-			float(air.p["occupants"]) * float(air.p["per_person_kg_s"]) * 3600.0, "removing CO2" if air.removing() else "not removing CO2"])
-		out.append("")
-		out.append("[color=#9fb4d0]%s for the evidence, one reading at a time.[/color]" % (host.call("key", "exc.use") if host != null else "Use"))
-	else:
-		var e: Dictionary = ev[page - 1]
-		out.append("[b]Evidence %d of %d · %s[/b]" % [page, ev.size(), str(e["id"]).capitalize()])
-		out.append(fill(str(e["reading"])))
-		out.append("")
-		out.append("[i]" + fill(str(e["meaning"])) + "[/i]")
-		if page == ev.size():
-			out.append("")
-			out.append("[color=#9fb4d0]Next: " + fill(str(sc["steps"][3]["objective"])) + "[/color]")
-	if small:
-		out = out.filter(func(l): return l != "")
-		out.append("[color=#8090a0]Simulation, unscored · PROTOTYPE values · 0.5 % limit WORKING canon[/color]")
-	else:
-		out.append("")
-		out.append("[font_size=12][color=#8090a0]Engineering model: ring A cabin CO2 (src/wayfarer/cabin_air.py); volume, occupancy, unit rating and the "
-			+ "degraded / danger levels are PROTOTYPE, the 0.5 %% control limit is WORKING canon. Scenario %s: %s.[/color][/font_size]" % [doc["source"], sc["scenario"]["status"]])
-	text.text = "\n".join(out)
-	rendered_compact = small
-	panel.visible = true
-	panel.reset_size()
+		panel.show_state()
 
-func update_panel(size: Vector2) -> void:
-	if panel.visible and WfInput.compact() != rendered_compact:
-		_render()                                  # the screen changed between desktop and touch layouts (a resize or a first touch)
-	WfPagePanel.place(panel, text, size, 540.0)
+func update_panel(_size: Vector2) -> void:
+	if panel.visible:
+		panel.keep_layout()
 
 # ---- the spare's placeholder ---------------------------------------------------------------------------------------------------------------------
 
