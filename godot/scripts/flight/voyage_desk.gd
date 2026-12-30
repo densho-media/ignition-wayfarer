@@ -129,7 +129,7 @@ func open() -> void:
 		chart.follow(voyage)
 	for id in voyage.destinations:
 		_reckon(id)
-	choose(voyage.target if voyage.target != "" else chosen if chosen != "" else "MARS" if voyage.port != "MARS" else "LUNA_YARD")
+	choose(voyage.planned if voyage.planned != "" else voyage.target if voyage.target != "" else chosen if chosen != "" else "MARS" if voyage.port != "MARS" else "LUNA_YARD")
 	_laid_out_for = []
 	layout()
 	(_rows[chosen]["button"] as Button).grab_focus()

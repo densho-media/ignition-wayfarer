@@ -44,7 +44,7 @@ func _phase() -> String:
 	return _voyage().phase
 
 func _own_flight_shown() -> bool:
-	return _helm.practice == null and _of.preview == null and not _of.desk.visible
+	return _helm.practice == null and _of.preview == null and not _of.menu_open()
 
 func steering() -> bool:
 	return _phase() == "HAND" and _own_flight_shown() and not _helm.view_clear
@@ -100,6 +100,8 @@ func two_fingers_set_the_distance() -> bool:
 func touch_state() -> Dictionary:
 	if _of.desk.visible:
 		return {"move": "", "look": false, "actions": [], "utility": [["helm.go", "Close"]], "panels": [_of.desk]}
+	if _of.table.visible:
+		return {"move": "", "look": false, "actions": [], "utility": [["helm.table", "Close"]], "panels": [_of.table]}
 	var panels := [_helm.hud, _helm.map, _helm.note, _of.first, _of.practice, readings_button] + ([_of.shift_over] if _of.shift_over.visible else [])
 	var state := {"move": "", "look": true, "actions": [], "utility": [], "panels": panels, "local": {"helm.steer": take_the_controls, "helm.keep": _of.keep_the_voyage}}
 	if _of.preview != null:
@@ -111,6 +113,7 @@ func touch_state() -> Dictionary:
 	state["actions"] = _actions()
 	state["utility"] = [["helm.view", "View"]] + ([["helm.outside", "Outside"]] if WfSession.eva_hold() == "" and not _turning else []) + [["helm.inside", "Inside"]]
 	state["menu"] = _menu()
+	state["menu_spots"] = {"helm.table": "goal"}
 	if steering():
 		state.merge({"move": "2d", "stick_hint": "turn the bow", "help": ["Left thumb: turns the ship's bow. Let go and it holds its course."]}, true)
 	return state
@@ -147,7 +150,7 @@ func _actions_by_hand(slower: Array) -> Array:
 func _menu() -> Array:
 	var voyage := _voyage()
 	var standing: bool = voyage.phase in WfVoyage.STANDING
-	var menu := [["helm.go", "Where to go" if standing else "New course"], ["helm.preview", "Look ahead"], ["helm.map", "Map and readings: %s" % ("on" if map_shown() else "off")],
+	var menu := [["helm.go", "Where to go" if standing else "New course"], ["helm.table", "Chart table"], ["helm.preview", "Look ahead"], ["helm.map", "Map and readings: %s" % ("on" if map_shown() else "off")],
 		["helm.camera", "Camera"], ["helm.clear", "Clear view"]]
 	if WfCoolingExercise.available():
 		menu.append(["helm.practice", _of.practice_words()])

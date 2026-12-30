@@ -28,6 +28,7 @@ import eva_system as ev
 import eva_tour
 import forward_shield
 import front_lances
+import ring_crossing
 import spec
 import vertex_cluster
 
@@ -39,6 +40,11 @@ LAYOUT = ROOT/'references/p1_eva_system.json'
 def g(p):
     """Blender (x, y, z) -> Godot (x, z, -y)."""
     return [round(p[0], 5), round(p[2], 5), round(-p[1], 5)]
+
+
+def ship_axes(p):
+    """Godot (x, y, z) -> Blender (x, -z, y)."""
+    return (p[0], -p[2], p[1])
 
 
 def sub(a, b):
@@ -213,6 +219,23 @@ def brow_inspection(s, space, c, handrail_dx):
                 way_clearance_m=c['way_clearance_m'], cruise_m_s=c['cruise_m_s'], corner_m_s=c['corner_m_s'])
 
 
+def ring_exit(s, c, end, allocation, worn, budget):
+    """The way between ring A's roof hatch and the main airlock (src/wayfarer/ring_crossing.py), Godot axes: a knot is `rail point, ahead, away`,
+    the ones on the ring from the ring's centre at its zero angle. The aids are what somebody who let go could still use."""
+    plan = ring_crossing.plan(s, c, ship_axes(end['p']))
+    knots = lambda rows: [' '.join(f'{v:.4f}' for q in row for v in g(q)) for row in rows]
+    aid = lambda id_, dv_m_s, axes, kg: dict(id=id_, dv_m_s=round(dv_m_s, 3), push_m_s2=round(axes['+Fz']['max']/kg, 4))
+    kg = budget['suited_crew_wet_kg']; land = plan['still'][0]; speed = abs(plan['rate_rad_s'])*(c['hoop_r_m']+c['body_off_rail_m'])
+    return dict(status='PROTOTYPE, SIMULATION_ONLY; drawn by the runtime only, the engineering model is unchanged. Emergency and practice: stopping the ring stays the fallback',
+                rotor=f"WF.ROTOR.{c['rotor']}", centre_x_m=plan['centre_x_m'], rate_rad_s=plan['rate_rad_s'], spoke_deg=c['spoke_deg'],
+                hatch=dict(p=g(ring_crossing.along_ship(c['hatch_u_m'], plan['let_go']['roof_r_m'], c['hatch_deg'])), out=g(ring_crossing.minus(ring_crossing.out(c['hatch_deg']))), clear_m=c['hatch_clear_m']),
+                roof=[g(p) for p in plan['roof']], ring=knots(plan['ring']), still=knots(plan['still']), step=dict(lands_deg=c['step_lands_deg'], takes_s=c['step_over_s'],
+                arms_take_n=round(kg*speed/c['step_over_s'], 1)), hoop=dict(x_m=land[0][0], r_m=c['hoop_r_m']), body_off_rail_m=c['body_off_rail_m'], strap_m=c['strap_m'], fast_forward=c['fast_forward'],
+                ends_at=end['id'], let_go=plan['let_go'],
+                aids=[aid('JETS', budget['dv_suit_reserve_alone_m_s'], allocation['suit_reserve']['axes'], kg), aid('DRONE', budget['dv_docked_drone_gas_m_s'], allocation['docked']['axes'], budget['docked_kg']),
+                      aid('BACKPACK', worn['dv_m_s'], worn['allocation']['axes'], worn['worn_kg'])])
+
+
 def ship(s):
     """Brow, truss, body and hull route in Godot axes from the shared formulas."""
     st = forward_shield.stations(s); p = forward_shield.prototype(s); R = st['shield_r']
@@ -311,6 +334,8 @@ def build(root=ROOT, layout_path=LAYOUT):
     rep = json.loads(Path(layout_path).read_text()); layout = rep['runtime_layout']
     ops = tomllib.loads((root/'data/eva_ops.toml').read_text()); rig = json.loads((root/'data/simulations/wf_sim_rig.json').read_text())
     suit, drone, dock = bodies(layout); b = ev.budget(); sh = ship(s); alloc = tables(suit, drone, dock)
+    worn = backpack(ops['backpack'], suit); hold_id = anchor_at(sh['route'], ops['exit']['hold_from_hatch_m'])
+    hold = next(a for a in sh['route']['anchors'] if a['id'] == hold_id)
     net, space = eva_tour.network(s, ops['tour'], ops['exit']['hold_from_hatch_m'])
     cabin_kpa = tomllib.loads((root/'data/eva_suit.toml').read_text())['telemetry']['cabin_pressure_kpa']['value']
     modes = {}
@@ -319,13 +344,13 @@ def build(root=ROOT, layout_path=LAYOUT):
         modes[k] = dict(m, accel_g=a_g, source=('wf_sim_rig.json dynamics.modes.'+m['rig_mode']) if 'rig_mode' in m else 'eva_drone.toml gas.burn_g')
     return dict(contract='wf_eva_ops v1', status='PROTOTYPE / TRAINING SIMULATION', generated_by='src/wayfarer/eva_ops.py',
                 sources=['data/eva_suit.toml', 'data/eva_drone.toml', 'src/wayfarer/eva_system.py', 'references/p1_eva_system.json runtime_layout',
-                         'src/wayfarer/forward_shield.py', 'src/wayfarer/eva_route.py', 'src/wayfarer/eva_ship.py', 'src/wayfarer/eva_tour.py',
+                         'src/wayfarer/forward_shield.py', 'src/wayfarer/eva_route.py', 'src/wayfarer/eva_ship.py', 'src/wayfarer/eva_tour.py', 'src/wayfarer/ring_crossing.py',
                          'data/simulations/wf_sim_rig.json', 'data/eva_ops.toml'],
                 gas=dict(isp_s=ev.P['isp_s'], g0=ev.G0, ve_m_s=round(ev.P['isp_s']*ev.G0, 4), tank_pressure_pa=ev.P['tank_pressure_pa'],
                          usable_fraction=ev.P['usable_fraction'], n2_density_kg_m3=b['n2_density_kg_m3']),
                 suit=suit, drone=drone, dock=dock, allocation=alloc, cartridge=cartridge(ops['cartridge']), station=ops['station'], modes=modes,
                 rules=ops['rules'], assist=ops['assist'], easy_flight=ops['easy_flight'], mag_boots=mag_boots(ops['mag_boots'], sh['route'], s, root),
-                backpack=backpack(ops['backpack'], suit),
+                backpack=worn, ring_exit=ring_exit(s, ops['ring_exit'], hold, alloc, worn, b),
                 passage=passage(ops['passage'], sh['route'], cabin_kpa), tour=tour(s, ops['tour'], net),
                 exit={k: anchor_at(sh['route'], ops['exit'][f'{k}_from_hatch_m']) for k in ('hold', 'first_goal')},
                 first_flight=dict(surface_goal=anchor_at(sh['route'], ops['first_flight']['surface_goal_from_hatch_m'])), work_site=work_site(s, ops['work_site']),

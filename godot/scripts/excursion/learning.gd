@@ -76,7 +76,9 @@ func count_line() -> String:
 ## The station's centre at the index pose, the frame the walking body lives in: a ring's meshes ride its spinning pivot, so the pivot's
 ## current turn is taken out (otherwise the centre runs at rim speed between rendered frames and the open station falls out of reach).
 func centre(i: int) -> Vector3:
-	var m: MeshInstance3D = stations[i]["mesh"]
+	return centre_of(stations[i]["mesh"])
+
+func centre_of(m: MeshInstance3D) -> Vector3:
 	var g := m.global_transform * m.get_aabb().get_center()
 	var frames = host.get("frames") if host != null else null
 	if frames is Dictionary:

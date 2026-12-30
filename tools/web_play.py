@@ -69,6 +69,7 @@ JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--c
 ASSIGNMENTS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-assignments', '--tour']
 FLIGHT_EXERCISES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-flight-exercises', '--tour']
 FIRST_SHIFT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-first-shift', '--shift']
+RING_EXIT_CHECK = ['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--quit-after', '60000', '--', '--check-ring-exit']
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
 SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
@@ -79,6 +80,7 @@ VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #2
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
+MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-machines', '--tour']
 CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 BAYS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-bays']
@@ -374,6 +376,10 @@ def mentor_result(log):
     return marked_result(log, 'WF_GODOT_MENTOR')
 
 
+def machines_result(log):
+    return marked_result(log, 'WF_GODOT_MACHINES')
+
+
 def crew_result(log):
     return marked_result(log, 'WF_GODOT_CREW_ROUNDS')
 
@@ -417,6 +423,10 @@ def flight_exercises_result(log):
 
 def first_shift_result(log):
     return marked_result(log, 'WF_GODOT_FIRST_SHIFT')
+
+
+def ring_exit_result(log):
+    return marked_result(log, 'WF_GODOT_RING_EXIT')
 
 
 def airlock_result(log):
@@ -507,6 +517,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('return', [], RETURN_CHECK, return_result, False),
     NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
+    NativeCheck('machines', [], MACHINES_CHECK, machines_result, False),
     NativeCheck('crew_a', [], [*CREW_CHECK, '--ring=A'], crew_result, True),
     NativeCheck('crew_b', [], [*CREW_CHECK, '--ring=B'], crew_result, True),
     NativeCheck('shared_ship', [], SHARED_SHIP_CHECK, shared_ship_result, False),
@@ -521,6 +532,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('flight_exercises', [], FLIGHT_EXERCISES_CHECK, flight_exercises_result, False),
     NativeCheck('first_shift', [], [*FIRST_SHIFT_CHECK, '--yard-scan=25:repair'], first_shift_result, True),
     NativeCheck('first_shift_skipped', [], [*FIRST_SHIFT_CHECK, '--straight-through'], first_shift_result, False),
+    NativeCheck('ring_exit', [], RING_EXIT_CHECK, ring_exit_result, False),
     NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),
     NativeCheck('sound', [], SOUND_CHECK, sound_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),

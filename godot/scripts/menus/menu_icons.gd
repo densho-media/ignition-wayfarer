@@ -112,7 +112,7 @@ const DRAWN := {
 }
 
 const OF_ACTION := {
-	"helm.go": "course", "helm.preview": "look", "helm.pause": "pause", "helm.back": "back", "helm.berth": "berth", "helm.practice": "cold", "helm.use": "tasks",
+	"helm.go": "course", "helm.table": "map", "helm.preview": "look", "helm.pause": "pause", "helm.back": "back", "helm.berth": "berth", "helm.practice": "cold", "helm.use": "tasks",
 	"helm.ops": "more", "helm.throttle_up": "flame", "helm.throttle_down": "flame", "helm.yaw_left": "previous", "helm.yaw_right": "next", "helm.pitch_up": "up", "helm.pitch_down": "down",
 	"helm.warp_up": "speed", "helm.warp_down": "clock", "helm.guide": "pointer", "helm.view": "watch", "helm.skip": "next", "helm.camera": "film",
 	"helm.steer": "stick", "helm.keep": "close", "helm.map": "map", "helm.clear": "clear", "helm.test": "ruler", "helm.reset": "berth", "helm.outside": "outside", "helm.inside": "inside",

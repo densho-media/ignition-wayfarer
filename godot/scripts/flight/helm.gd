@@ -142,6 +142,8 @@ func park() -> void:
 		_show_flight(WfSession.flight)
 	if watch.watching():
 		watch.go_to(WfDepartureWatch.FOLLOW)
+	if voyage_helm != null:
+		voyage_helm.leave_the_table()
 	if still_ship != null:
 		still_ship.off()
 	for part in _left_behind:
@@ -235,6 +237,7 @@ func _layout() -> void:
 	_place_bottom_texts()
 	if voyage_helm != null:
 		voyage_helm.desk.layout()
+		voyage_helm.table.layout()
 
 func status_width() -> float:
 	var vs := get_viewport().get_visible_rect().size
@@ -343,7 +346,7 @@ func _process(dt: float) -> void:
 	hud.size.y = 0.0
 	if voyage_helm != null:
 		voyage_helm.thumbs.fit_the_status()
-	texts.visible = not (voyage_helm != null and voyage_helm.desk.visible)
+	texts.visible = not (voyage_helm != null and voyage_helm.menu_open())
 	if keys.visible and _keys_text() != _keys_shown:
 		_layout()
 	_place_bottom_texts()

@@ -32,7 +32,9 @@ func _run() -> void:
 	_clock_that_falls_behind()
 	await _look_ahead(helm)
 	await _wait_for_an_opening(helm)
+	await _decide_at_the_chart_table(helm, "SATURN")
 	await _choose(helm, "MARS")
+	expect(voyage.planned == "", "a course flown from the helm leaves nothing waiting")
 	expect(not helm.voyage_helm.first.visible and helm.view.filming, "under way the button is gone and the camera follows the flight")
 	expect(voyage.phase == "TOW" and voyage.target == "MARS", "choosing Mars calls the tugs (%s)" % voyage.phase)
 	await _press(helm, "helm.outside", false)
@@ -136,6 +138,35 @@ func _wait_for_an_opening(helm) -> void:
 	expect(voyage.met >= opens - 1.0 and voyage.warp() == 1.0 and voyage.phase == "MOORED", "time runs to the day the way opens and stops there")
 	expect(desk.visible and voyage.estimate(shut[0])["ok"], "then the way to %s is open" % shut[0])
 	desk.close()
+
+func _decide_at_the_chart_table(helm, id: String) -> void:
+	var before := voyage.state_hash()
+	await _press(helm, "helm.table")
+	var table: WfChartTable = helm.voyage_helm.table
+	expect(table.visible and not helm.ship.visible and not helm.texts.visible, "the chart table opens and the ship leaves the picture")
+	table.choose(id)
+	var plan: Dictionary = table.plans[id]
+	var asked := voyage.estimate(id)
+	expect(plan["days"] == asked["days"] and plan["propellant_t"] == asked["propellant_t"], "the table shows the voyage's own estimate")
+	expect(table._gauges.readings().size() == WfCourseGauges.ROWS and plan["light_s"] > 3600.0 and plan["heat_w"] > 0.0, "time, fuel, heat and the message home are told")
+	WfInput.touch.state = helm.touch_state()
+	for button in [table.keep, table.chart.places[id]]:
+		expect(WfInput.touch._gui_at((button as Button).get_global_rect().get_center()), "a finger at the chart table reaches %s" % (button as Button).name)
+	await _press(helm, "helm.throttle_up", false)
+	table.keep.pressed.emit()
+	await _ticks(3)
+	expect(voyage.phase == "MOORED" and voyage.target == "" and voyage.state_hash() == before, "deciding a course leaves the flight as it was")
+	expect(not table.visible and helm.ship.visible, "the ship is back after the chart table")
+	expect(helm.voyage_helm.first.is_visible_in_tree() and helm.voyage_helm.first.text.contains(voyage.destinations[id]["name"]), "the helm offers the course from the table (%s)" % helm.voyage_helm.first.text)
+	var kept := voyage.copy()
+	kept.restore(JSON.parse_string(JSON.stringify(voyage.save(), "", true, true)))
+	expect(kept.planned == id, "the page store keeps the waiting course")
+	var flown := voyage.copy()
+	flown.command_helm("go", flown.planned)
+	expect(flown.target == id and flown.planned == "", "flying it takes the course")
+	await _press(helm, "helm.go")
+	expect(helm.voyage_helm.desk.chosen == id, "the helm's own chart opens on the waiting course")
+	helm.voyage_helm.desk.close()
 
 func _choose(helm, id: String) -> void:
 	await _press(helm, "helm.go")
