@@ -1,13 +1,14 @@
 """Detail assets (docs/MODULES.md): one pack assembly per file, linked into its host at its anchor.
 
 `build()` fills a detail asset (assets/wayfarer/detail/WF_DETAIL_<assembly>.blend) with the assembly's production families, in its anchor's
-frame; a disabled pack leaves the file empty, so switching a pack never rewrites its host. `attach()` links every pack assembly anchored on a
+frame; it stays empty while the pack's scope is off. `attach()` links every assembly of a switched-on pack anchored on a
 host into that host's GEN collection as a collection instance (kind detail_instance) parented to the anchor object with an identity local
 transform (plain parent, identity parent inverse), or at the collection origin. The host never builds the detail itself, so a detail-only
 change rewrites only its own file and the vehicle sees it through the nested link.
 """
 import bpy
-from common import link_instance, tag, OWNER
+from mathutils import Matrix
+from common import empty, link_instance, tag, OWNER
 import modules
 import production
 
@@ -131,10 +132,17 @@ def adopt(name, s, root, assembly, rebind=False):
     return out
 
 
+def bay_frame(c, name, anchor):
+    frame = empty(c, name)
+    frame.matrix_basis = Matrix(anchor['matrix'])
+    frame.parent = bpy.data.objects[anchor['parent']]
+    return frame
+
+
 def attach(c, s, assets, host, root):
-    """Link every pack assembly anchored on `host` (a build target) into collection c; returns the instance empties."""
+    """Link every switched-on pack's assembly anchored on `host` (a build target) into collection c; returns the instance empties."""
     reg = modules.registry(root); anchors = modules.anchors(s, reg); made = []
-    for a, t in sorted(modules.assemblies(s['detail_packs']).items()):
+    for a, t in sorted(modules.linked(s['detail_packs']).items()):
         q = anchors[t['anchor']]
         if q['host'] != host:
             continue
@@ -144,6 +152,8 @@ def attach(c, s, assets, host, root):
         obj['anchor'] = t['anchor']; obj['anchor_hash'] = modules.anchor_hash(reg, q)
         if q['object']:
             parent = next((o for o in bpy.data.objects if o.library is None and o.name == q['object']), None)
+            if parent is None and q['family'] == 'ring_bay':
+                parent = bay_frame(c, q['object'], q)
             if parent is None:
                 raise ValueError(f'{a}: anchor {t["anchor"]} needs object {q["object"]} in {host}, which has none')
             obj.parent = parent
