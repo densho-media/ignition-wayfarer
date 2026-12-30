@@ -69,6 +69,7 @@ JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--c
 ASSIGNMENTS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-assignments', '--tour']
 FLIGHT_EXERCISES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-flight-exercises', '--tour']
 FIRST_SHIFT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-first-shift', '--shift']
+RING_EXIT_CHECK = ['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--quit-after', '60000', '--', '--check-ring-exit']
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
 SUIT_ROOM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-suit-room', '--with-suit-room', '--tour']
 SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
@@ -415,6 +416,10 @@ def first_shift_result(log):
     return marked_result(log, 'WF_GODOT_FIRST_SHIFT')
 
 
+def ring_exit_result(log):
+    return marked_result(log, 'WF_GODOT_RING_EXIT')
+
+
 def airlock_result(log):
     return marked_result(log, 'WF_GODOT_AIRLOCK')
 
@@ -520,6 +525,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('flight_exercises', [], FLIGHT_EXERCISES_CHECK, flight_exercises_result, False),
     NativeCheck('first_shift', [], [*FIRST_SHIFT_CHECK, '--yard-scan=25:repair'], first_shift_result, True),
     NativeCheck('first_shift_skipped', [], [*FIRST_SHIFT_CHECK, '--straight-through'], first_shift_result, False),
+    NativeCheck('ring_exit', [], RING_EXIT_CHECK, ring_exit_result, False),
     NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),
     NativeCheck('suit_room', [], SUIT_ROOM_CHECK, suit_room_result, False),
     NativeCheck('sound', [], SOUND_CHECK, sound_result, False),

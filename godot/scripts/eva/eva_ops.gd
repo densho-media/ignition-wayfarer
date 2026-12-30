@@ -77,6 +77,7 @@ var engine_glow: WfEngineGlow
 var pointer: WfFlightPointer
 var rail: WfRailGrip
 var airlock: WfAirlockPassage
+var ring_exit: WfRingExit
 var arrival := WfViewCarry.new()
 var drone_station: WfDroneStation
 var easy: WfEasyFlight
@@ -123,6 +124,7 @@ func _ready() -> void:
 	backpack = WfEvaBackpack.new(self)
 	rail = WfRailGrip.new(self)
 	airlock = WfAirlockPassage.new(self)
+	ring_exit = WfRingExit.new(self)
 	drone_station = WfDroneStation.new(self)
 	easy = WfEasyFlight.new(self)
 	stick_view = WfStickView.new(easy.spec)
@@ -156,6 +158,10 @@ func _ready() -> void:
 	if "--check-eva-ops" in OS.get_cmdline_user_args():
 		check = WfEvaCheck.new()
 		check.run(self)
+	elif "--check-ring-exit" in OS.get_cmdline_user_args():
+		var ring_exit_check := WfRingExitCheck.new()
+		add_child(ring_exit_check)
+		ring_exit_check.run(self)
 	elif "--first-flight" in OS.get_cmdline_user_args() or WfWebPage.start_variant() == "first_flight":
 		scenario.start()
 	for a in OS.get_cmdline_user_args():
@@ -241,6 +247,8 @@ func _begin() -> void:
 		start_walkway(false)
 	elif start_kind == "TOUR":
 		start_tour()
+	elif start_kind == WfRingExit.START:
+		ring_exit.start()
 	elif start_kind == WfAirlockPassage.START:
 		airlock.start(WfSession.airlock.get("outside", {}))
 		if WfSession.views.just_left == "interior":
@@ -912,7 +920,7 @@ func stow_cartridge() -> bool:
 
 # ------------------------------------------------------------------------------------------------------------------------ simulation
 func _physics_process(dt: float) -> void:
-	if pkg.is_empty():
+	if pkg.is_empty() or ring_exit.on():
 		return
 	t_sim += dt
 	_boot_points()
@@ -1178,10 +1186,14 @@ func _process(dt: float) -> void:
 	if pkg.is_empty():
 		return
 	_show_the_rack_stock()
-	_camera()
+	if ring_exit.on():
+		ring_exit.step(dt)
+	else:
+		_camera()
 	if solar != null and is_instance_valid(cam):
 		solar.position = cam.global_position           # WF-9: the sky follows the eye (true angular sizes)
-	_animate_suit()
+	if not ring_exit.on():
+		_animate_suit()
 	airlock.draw_the_strap()
 	_show_the_drone()
 	_turn_rings()
@@ -1381,7 +1393,7 @@ const ENDS_TRAVEL := ["evaops.assist", "evaops.att_hold", "evaops.pos_hold", "ev
 
 ## Every player action, by registry id (the headless check uses the same entry point).
 func do_action(id: String) -> void:
-	if WfAssignments.takes(id):
+	if ring_exit.takes(id) or WfAssignments.takes(id):
 		return
 	if airlock.takes(id):
 		return
@@ -1514,6 +1526,8 @@ func do_action(id: String) -> void:
 func touch_state() -> Dictionary:
 	if pkg.is_empty():
 		return {}
+	if ring_exit.on():
+		return ring_exit.touch_state()
 	if map_is_open():
 		return {"move": "", "look": false, "actions": [], "utility": [["evaops.map", "Close map"]], "probe": touch_probe}
 	if airlock.inside():
@@ -2132,6 +2146,8 @@ func start_free(announce: bool) -> void:
 ## Where Explore Exterior begins: the flight round the ship, unless the page or the command line names the walkway or the airlock hatch.
 static func requested_start() -> String:
 	var args := OS.get_cmdline_user_args()
+	if WfRingExit.asked_for():
+		return WfRingExit.START
 	if "--check-eva-ops" in args or "--hatch" in args or "--first-flight" in args or WfWebPage.start_variant() in ["hatch", "first_flight"]:
 		return "HATCH"
 	if WfAssignments.under_way() != "":
