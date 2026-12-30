@@ -1658,7 +1658,7 @@ func _line_cmd() -> float:
 	if cmd_override != INF:
 		return cmd_override
 	var fwd := WfInput.strength("player.move_forward") - WfInput.strength("player.move_back")
-	if absf(fwd) < 1e-6 or _skipping:
+	if absf(fwd) < 1e-6 or _skipping or _at_a_console():
 		forward_held = 0.0
 		return 0.0
 	if forward_held == 0.0:
@@ -2224,6 +2224,8 @@ func ops() -> String:
 	if ending.showing:
 		ending.close()
 		return "back inside"
+	if airlock_visit != null and airlock_visit.ops() != "":
+		return "suit"
 	if mentor != null and mentor.ops_label() != "":
 		mentor.ops()
 		return "mentor"
@@ -3133,6 +3135,8 @@ static func _without_numbers(text: String) -> String:
 
 ## The open training page (a learning station or Deadship), or null.
 func _page() -> Control:
+	if airlock_visit != null and airlock_visit.suit_view != null:
+		return airlock_visit.suit_view
 	if deadship != null and deadship.panel.visible:
 		return deadship.panel
 	if shared_air != null and shared_air.panel.visible:
@@ -3476,6 +3480,8 @@ func _touch_controls() -> Dictionary:
 			"utility": [["exc.eva", "Outside"], ["exc.helm", "Helm"]], "stick_hint": "back inside", "probe": touch_probe, "panels": [ending.card]}
 	if mentor != null and mentor.ops_label() != "":
 		acts.append(["exc.ops", mentor.ops_label(), "game"])
+	elif airlock_visit != null and airlock_visit.ops_label() != "":
+		acts.append(["exc.ops", airlock_visit.ops_label(), "game"])
 	elif move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
 		if ctl.mode == "DOCKED" or tour == null:
 			acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
