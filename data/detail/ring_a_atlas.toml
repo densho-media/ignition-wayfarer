@@ -1,0 +1,48 @@
+# Detail pack ring_a_atlas (docs/MODULES.md): the Atlas in the bay at 45 degrees of ring A, a long table with one thing to pick up for every rule of the
+# universe, under the map of both rings. Switched off until the opened bays are in the ship. Every value is a PROTOTYPE choice.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "The Atlas: a long table with twelve things to pick up, one for each rule of the universe, and the wall panel on which the walk lights the bays a visitor has explored."
+
+[assembly."RA.ATL"]
+anchor = "WF-RING-A.BAY.1.045"
+zone = "ring-A bay 45 deg, Atlas (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params]
+place = "A045"
+along_m = [-3.47, 3.47]
+equipment_kg = 1000.0          # design value of a finished room (lab/studies/habitat-bays)
+table_u_m = [0.66, 1.10]
+table_height_m = 0.86
+table_reach_m = 3.05           # each way from the middle of the bay
+socket_radius_m = 0.085
+map_height_m = [1.16, 2.20]
+map_reach_m = 1.32             # each way
+name_height_m = 0.05
+things = ["SHIELD", "BODY", "HEAT", "LEAK", "PLENTY", "MIND", "LIGHT", "SENSE", "WEIGHT", "THRUST", "PRINT", "LATTICE"]
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+atl_wood = [0.36, 0.20, 0.10, 0.55, 0.0]
+atl_dark = [0.012, 0.016, 0.024, 0.45, 0.0]
+atl_brass = [0.70, 0.48, 0.20, 0.30, 0.85]
+atl_steel = [0.60, 0.63, 0.66, 0.30, 0.80]
+atl_amber = [0.86, 0.42, 0.06, 0.45, 0.0]
+atl_water = [0.06, 0.28, 0.72, 0.30, 0.0]
+atl_pale = [0.80, 0.80, 0.76, 0.50, 0.0]
+atl_red = [0.70, 0.12, 0.07, 0.45, 0.0]

@@ -188,6 +188,21 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
   chamber is drawn by the runtime, not built in the vehicle.
 - Check: `scenes/excursion.tscn -- --check-airlock --tour` (`check_airlock.gd`, `WF_GODOT_AIRLOCK`).
 
+**Through the suit room (#381, trial, off by default).** With `--with-suit-room` the same visit leads through a drum beside the airlock, 2.70 m
+across and 2.30 m high, with six suits in a circle (`lab/studies/suit-room/REPORT.md`). Use at the forward end of the trunk opens a passage
+round the frame into the room; Use at a suit opens its back and the visitor climbs in; three checks follow (back shut, oxygen flows, suit
+stays tight); then the suit floats soles first through a second passage into the airlock, and the pressure cycle above goes on unchanged.
+Every way back in, also from the direct starts, ends in the room, out of the suit.
+
+- Numbers and poses: `data/suit_room.toml`. `src/wayfarer/suit_room.py` works out the ways and writes `data/simulations/wf_suit_room.json`;
+  rerun it after `eva_ops.py` moves the airlock or the suit's envelopes change.
+- Parts: `airlock/suit_room.gd` (the drum), `side_door_chamber.gd` (the airlock with its door on the side), `hanging_suit.gd` (one suit, joined
+  and shared by the six stands), `suit_checks.gd` (the console), `excursion/suit_room_visit.gd` (the visit).
+- The airlock's old hatch to the trunk stays shut as the second way out. The interlocks count the suit room's door as the inner hatch.
+- All of it is PROTOTYPE and drawn by the runtime. The width of the back hatch, the doors, the strength of the drum, the equipment on its
+  walls and every suit value stay OPEN, and the checks say so instead of showing figures. #397 decides whether it joins the ship.
+- Check: `scenes/excursion.tscn -- --check-suit-room --with-suit-room --tour` (`check_suit_room.gd`, `WF_GODOT_SUIT_ROOM`).
+
 **The suit taken apart (#394).** At the suit-up point Ops opens the suit of the spacewalk layer by layer: gas jets, backpack, outer shell, air
 bladder, cooling garment, body (`scripts/suit/`). Each layer has a drawing of what it does and one of what happens without it; put together
 again, its backpack stands open and Climb in suits up. Any suit stand opens it with `WfSuitView.open_over(hud, climb_in)`. The layers are
