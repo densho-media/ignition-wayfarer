@@ -649,6 +649,7 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Short assignments, Distance and speed | where on the ship, how far out | `ship_picture.gd`, `distance_picture.gd` |
 | Controls (F10) | where the key is | `keyboard_picture.gd`; "every context" and small windows keep the list |
 | Stops on the walk's map | the order of the walk and the ring | `stop_line.gd` |
+| Out of a turning ring | how far out on the ring, and the weight there | `eva/ring_exit/ring_exit_picture.gd`: rim, roof, spoke, still hub, main airlock |
 | Trainings: the air unit, the ECLSS bay | the air and the coolant that pass through the machines | `machines_picture.gd`: the pipes' strokes travel while something flows |
 | Trainings: ring A's air | the bulkhead, the fans or the sector a switch acts on | `ring_picture.gd` with `ring_scene.gd`: nine compartments evenly round the ring, in the colour of the gas |
 | Trainings: the ops console | the line that feeds a load, the tie between the two | `power_picture.gd` |

@@ -908,6 +908,10 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
     a visitor back in from the inspection starts at the trunk's EVA airlock); the airlock passage (#243) is drawn by the
     runtime only, its fitting and SP-11 lock stay a solid PROTOTYPE rod in the vehicle; the 2 s place lookup scans every
     part (6-7 ms SW), to be indexed if a real phone shows the hitch; real-phone switch times and long-session memory are PENDING (HW).
+  - Out of a turning ring (#382, `#exterior-ring-exit`, not linked): the room below the roof hatch and the way into it belong to step 1's
+    integration; hatch, handrails and the still hoop are runtime-only PROTOTYPE gear, because no still structure leads from the hub to the
+    airlock, so the ship needs an owner decision before any of it is built; the suit's grip on a turning spoke and the 125 N step are not
+    tested by anybody; played on emulated phones only (HW PENDING, #144).
   - Flight and helm (WF-9, #93; lab/studies/flight-state REPORT section 9): the crew perspectives do not feel thrust (the walk and
     EVA keep their gravity while the drive burns; EVA is held instead); E-guidance thrusts until arrival, so guided flights hold EVA
     to the Mars orbit; away from the helm the flight runs at 1x; the #88 scenario stays only as the reference of check `flight`; the epoch, parking orbit, transfer and guidance law are CANDIDATE/PROTOTYPE;
