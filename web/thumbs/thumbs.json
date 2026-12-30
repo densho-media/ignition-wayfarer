@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "92186f6",
+ "git_revision": "6cbbf3d",
  "thumbs": {
   "home": {
    "class": "MODEL",
@@ -12,7 +12,7 @@
    ],
    "files": {
     "home-960.webp": {
-     "bytes": 17926,
+     "bytes": 17844,
      "quality": 78,
      "size": [
       960,
@@ -20,7 +20,7 @@
      ]
     },
     "home-1920.webp": {
-     "bytes": 48602,
+     "bytes": 48562,
      "quality": 78,
      "size": [
       1920,
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -41,8 +41,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -56,7 +56,7 @@
    ],
    "files": {
     "home-tall-480.webp": {
-     "bytes": 7710,
+     "bytes": 7684,
      "quality": 78,
      "size": [
       480,
@@ -64,7 +64,7 @@
      ]
     },
     "home-tall-960.webp": {
-     "bytes": 22280,
+     "bytes": 22322,
      "quality": 78,
      "size": [
       960,
@@ -72,7 +72,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -85,8 +85,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -100,7 +100,7 @@
    ],
    "files": {
     "ship-side-960.webp": {
-     "bytes": 33748,
+     "bytes": 33790,
      "quality": 78,
      "size": [
       960,
@@ -116,7 +116,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -129,8 +129,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -144,7 +144,7 @@
    ],
    "files": {
     "ship-3d-480.webp": {
-     "bytes": 12832,
+     "bytes": 12790,
      "quality": 78,
      "size": [
       480,
@@ -152,7 +152,7 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 38868,
+     "bytes": 38898,
      "quality": 78,
      "size": [
       960,
@@ -160,7 +160,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -173,8 +173,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -188,7 +188,7 @@
    ],
    "files": {
     "first-look-480.webp": {
-     "bytes": 9680,
+     "bytes": 9664,
      "quality": 78,
      "size": [
       480,
@@ -196,7 +196,7 @@
      ]
     },
     "first-look-960.webp": {
-     "bytes": 32244,
+     "bytes": 32310,
      "quality": 78,
      "size": [
       960,
@@ -204,7 +204,7 @@
      ]
     },
     "first-look-1920.webp": {
-     "bytes": 93478,
+     "bytes": 93544,
      "quality": 78,
      "size": [
       1920,
@@ -212,7 +212,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -225,8 +225,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -240,7 +240,7 @@
    ],
    "files": {
     "interior-480.webp": {
-     "bytes": 12100,
+     "bytes": 12088,
      "quality": 78,
      "size": [
       480,
@@ -248,7 +248,7 @@
      ]
     },
     "interior-960.webp": {
-     "bytes": 31904,
+     "bytes": 31896,
      "quality": 78,
      "size": [
       960,
@@ -256,7 +256,7 @@
      ]
     },
     "interior-1920.webp": {
-     "bytes": 105248,
+     "bytes": 105144,
      "quality": 78,
      "size": [
       1920,
@@ -264,7 +264,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -277,8 +277,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -292,7 +292,7 @@
    ],
    "files": {
     "aboard-inside-360.webp": {
-     "bytes": 6082,
+     "bytes": 6120,
      "quality": 78,
      "size": [
       360,
@@ -300,7 +300,7 @@
      ]
     },
     "aboard-inside-600.webp": {
-     "bytes": 9528,
+     "bytes": 9632,
      "quality": 72,
      "size": [
       600,
@@ -308,7 +308,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -321,8 +321,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    },
    "figure": "e8f5ff75da42"
@@ -337,7 +337,7 @@
    ],
    "files": {
     "aboard-outside-360.webp": {
-     "bytes": 9864,
+     "bytes": 9852,
      "quality": 78,
      "size": [
       360,
@@ -345,7 +345,7 @@
      ]
     },
     "aboard-outside-600.webp": {
-     "bytes": 10870,
+     "bytes": 10832,
      "quality": 36,
      "size": [
       600,
@@ -353,7 +353,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -366,8 +366,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    },
    "figure": "e8f5ff75da42"
@@ -382,7 +382,7 @@
    ],
    "files": {
     "engines-480.webp": {
-     "bytes": 22772,
+     "bytes": 22746,
      "quality": 78,
      "size": [
       480,
@@ -390,7 +390,7 @@
      ]
     },
     "engines-960.webp": {
-     "bytes": 61912,
+     "bytes": 61952,
      "quality": 72,
      "size": [
       960,
@@ -398,7 +398,7 @@
      ]
     },
     "engines-1920.webp": {
-     "bytes": 109868,
+     "bytes": 109990,
      "quality": 36,
      "size": [
       1920,
@@ -406,7 +406,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -419,8 +419,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -434,7 +434,7 @@
    ],
    "files": {
     "radiators-480.webp": {
-     "bytes": 25752,
+     "bytes": 25712,
      "quality": 78,
      "size": [
       480,
@@ -442,7 +442,7 @@
      ]
     },
     "radiators-960.webp": {
-     "bytes": 66696,
+     "bytes": 66816,
      "quality": 66,
      "size": [
       960,
@@ -450,7 +450,7 @@
      ]
     },
     "radiators-1920.webp": {
-     "bytes": 134138,
+     "bytes": 134004,
      "quality": 36,
      "size": [
       1920,
@@ -458,7 +458,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -471,8 +471,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -486,7 +486,7 @@
    ],
    "files": {
     "fly-ship-480.webp": {
-     "bytes": 11654,
+     "bytes": 11800,
      "quality": 78,
      "size": [
       480,
@@ -494,7 +494,7 @@
      ]
     },
     "fly-ship-960.webp": {
-     "bytes": 30632,
+     "bytes": 30726,
      "quality": 78,
      "size": [
       960,
@@ -502,7 +502,7 @@
      ]
     },
     "fly-ship-1920.webp": {
-     "bytes": 80534,
+     "bytes": 80624,
      "quality": 78,
      "size": [
       1920,
@@ -510,7 +510,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -523,8 +523,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -538,7 +538,7 @@
    ],
    "files": {
     "film-sets-480.webp": {
-     "bytes": 11644,
+     "bytes": 11656,
      "quality": 78,
      "size": [
       480,
@@ -546,7 +546,7 @@
      ]
     },
     "film-sets-960.webp": {
-     "bytes": 30352,
+     "bytes": 30314,
      "quality": 78,
      "size": [
       960,
@@ -554,7 +554,7 @@
      ]
     },
     "film-sets-1920.webp": {
-     "bytes": 92216,
+     "bytes": 92250,
      "quality": 78,
      "size": [
       1920,
@@ -562,7 +562,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -575,8 +575,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -590,7 +590,7 @@
    ],
    "files": {
     "luna-yard-480.webp": {
-     "bytes": 13934,
+     "bytes": 13876,
      "quality": 78,
      "size": [
       480,
@@ -598,7 +598,7 @@
      ]
     },
     "luna-yard-960.webp": {
-     "bytes": 35198,
+     "bytes": 35148,
      "quality": 78,
      "size": [
       960,
@@ -606,7 +606,7 @@
      ]
     },
     "luna-yard-1920.webp": {
-     "bytes": 71784,
+     "bytes": 71490,
      "quality": 78,
      "size": [
       1920,
@@ -614,7 +614,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -627,8 +627,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -642,7 +642,7 @@
    ],
    "files": {
     "exterior-480.webp": {
-     "bytes": 24092,
+     "bytes": 24094,
      "quality": 78,
      "size": [
       480,
@@ -650,7 +650,7 @@
      ]
     },
     "exterior-960.webp": {
-     "bytes": 61800,
+     "bytes": 61804,
      "quality": 72,
      "size": [
       960,
@@ -658,7 +658,7 @@
      ]
     },
     "exterior-1920.webp": {
-     "bytes": 119400,
+     "bytes": 119302,
      "quality": 42,
      "size": [
       1920,
@@ -666,7 +666,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -679,8 +679,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -694,7 +694,7 @@
    ],
    "files": {
     "sim-fusion-ignition-480.webp": {
-     "bytes": 6190,
+     "bytes": 8658,
      "quality": 78,
      "size": [
       480,
@@ -702,7 +702,7 @@
      ]
     },
     "sim-fusion-ignition-960.webp": {
-     "bytes": 15404,
+     "bytes": 22758,
      "quality": 78,
      "size": [
       960,
@@ -710,7 +710,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-dust": {
    "class": "SIM",
@@ -722,7 +722,7 @@
    ],
    "files": {
     "sim-dust-480.webp": {
-     "bytes": 4254,
+     "bytes": 4056,
      "quality": 78,
      "size": [
       480,
@@ -730,7 +730,7 @@
      ]
     },
     "sim-dust-960.webp": {
-     "bytes": 11502,
+     "bytes": 10558,
      "quality": 78,
      "size": [
       960,
@@ -738,7 +738,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-human-g": {
    "class": "SIM",
@@ -766,7 +766,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-burn": {
    "class": "ILLUSTRATIVE",
@@ -778,7 +778,7 @@
    ],
    "files": {
     "sim-burn-480.webp": {
-     "bytes": 10236,
+     "bytes": 10212,
      "quality": 78,
      "size": [
       480,
@@ -786,7 +786,7 @@
      ]
     },
     "sim-burn-960.webp": {
-     "bytes": 24388,
+     "bytes": 24178,
      "quality": 78,
      "size": [
       960,
@@ -794,7 +794,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-flight": {
    "class": "SIM",
@@ -806,7 +806,7 @@
    ],
    "files": {
     "sim-flight-480.webp": {
-     "bytes": 12396,
+     "bytes": 12344,
      "quality": 78,
      "size": [
       480,
@@ -814,7 +814,7 @@
      ]
     },
     "sim-flight-960.webp": {
-     "bytes": 32926,
+     "bytes": 32918,
      "quality": 78,
      "size": [
       960,
@@ -822,7 +822,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "figure": "e8f5ff75da42"
   },
   "sim-first-ignition": {
@@ -835,7 +835,7 @@
    ],
    "files": {
     "sim-first-ignition-480.webp": {
-     "bytes": 11954,
+     "bytes": 11948,
      "quality": 78,
      "size": [
       480,
@@ -843,7 +843,7 @@
      ]
     },
     "sim-first-ignition-960.webp": {
-     "bytes": 23120,
+     "bytes": 23186,
      "quality": 78,
      "size": [
       960,
@@ -851,7 +851,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "figure": "e8f5ff75da42"
   },
   "sim-fortress": {
@@ -880,7 +880,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-fusion": {
    "class": "SIM",
@@ -892,7 +892,7 @@
    ],
    "files": {
     "sim-fusion-480.webp": {
-     "bytes": 4958,
+     "bytes": 4828,
      "quality": 78,
      "size": [
       480,
@@ -900,7 +900,7 @@
      ]
     },
     "sim-fusion-960.webp": {
-     "bytes": 10288,
+     "bytes": 9998,
      "quality": 78,
      "size": [
       960,
@@ -908,7 +908,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-fiji": {
    "class": "SCHEMATIC",
@@ -936,7 +936,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-protection": {
    "class": "SIM",
@@ -948,7 +948,7 @@
    ],
    "files": {
     "sim-protection-480.webp": {
-     "bytes": 9662,
+     "bytes": 9592,
      "quality": 78,
      "size": [
       480,
@@ -956,7 +956,7 @@
      ]
     },
     "sim-protection-960.webp": {
-     "bytes": 27502,
+     "bytes": 27418,
      "quality": 78,
      "size": [
       960,
@@ -964,7 +964,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-leading-side": {
    "class": "SIM",
@@ -984,7 +984,7 @@
      ]
     },
     "sim-leading-side-960.webp": {
-     "bytes": 5544,
+     "bytes": 5578,
      "quality": 78,
      "size": [
       960,
@@ -992,7 +992,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-mission": {
    "class": "SIM",
@@ -1020,7 +1020,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-ignition": {
    "class": "SIM",
@@ -1032,7 +1032,7 @@
    ],
    "files": {
     "sim-ignition-480.webp": {
-     "bytes": 17346,
+     "bytes": 17596,
      "quality": 78,
      "size": [
       480,
@@ -1040,7 +1040,7 @@
      ]
     },
     "sim-ignition-960.webp": {
-     "bytes": 48468,
+     "bytes": 51988,
      "quality": 78,
      "size": [
       960,
@@ -1048,7 +1048,7 @@
      ]
     }
    },
-   "revision": "92186f6"
+   "revision": "6cbbf3d"
   },
   "sim-build": {
    "class": "MODEL",
@@ -1076,7 +1076,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1089,8 +1089,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -1104,7 +1104,7 @@
    ],
    "files": {
     "sim-compare-480.webp": {
-     "bytes": 6436,
+     "bytes": 6444,
      "quality": 78,
      "size": [
       480,
@@ -1112,7 +1112,7 @@
      ]
     },
     "sim-compare-960.webp": {
-     "bytes": 14060,
+     "bytes": 14048,
      "quality": 78,
      "size": [
       960,
@@ -1120,7 +1120,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1133,8 +1133,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -1164,7 +1164,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1177,8 +1177,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   },
@@ -1192,7 +1192,7 @@
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 6928,
+     "bytes": 6920,
      "quality": 78,
      "size": [
       480,
@@ -1200,7 +1200,7 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 22060,
+     "bytes": 22032,
      "quality": 78,
      "size": [
       960,
@@ -1208,7 +1208,7 @@
      ]
     },
     "engineering-1920.webp": {
-     "bytes": 77710,
+     "bytes": 77578,
      "quality": 78,
      "size": [
       1920,
@@ -1216,7 +1216,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "6cbbf3d",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1229,8 +1229,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_guns_on_arms_2026_12_29",
-     "digest": "d89f61f221fc"
+     "baseline": "baseline_ring_bays_2026_12_30",
+     "digest": "cdde5eb5c37c"
     }
    }
   }
