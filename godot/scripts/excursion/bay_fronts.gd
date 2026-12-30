@@ -38,13 +38,13 @@ func build(builder: WfExcursionBuild) -> void:
 
 func begin() -> void:
 	for bay in bays:
-		_move(bay, LATCHED if _wanted_shut() else 0.0)
+		set_shut(bay, LATCHED if _wanted_shut() else 0.0)
 
 func step(dt: float) -> void:
 	for bay in bays:
 		var goal := LATCHED if _wanted_shut() and not _occupied(bay) else 0.0
 		if bay["shut"] != goal:
-			_move(bay, move_toward(bay["shut"], goal, dt / TRAVEL_S))
+			set_shut(bay, move_toward(bay["shut"], goal, dt / TRAVEL_S))
 
 func here() -> Dictionary:
 	if _host.move != "WALK":
@@ -83,7 +83,7 @@ func _alongside(bay: Dictionary, at: Vector3) -> bool:
 	var angle := atan2(at.y, -at.z) - float(circuit["phase_rad"])
 	return absf(angle_difference(angle, (float(t[0]) + float(t[1])) * 0.5)) <= (float(t[1]) - float(t[0])) * 0.5
 
-func _move(bay: Dictionary, shut: float) -> void:
+func set_shut(bay: Dictionary, shut: float) -> void:
 	bay["shut"] = shut
 	for leaf in bay["leaves"]:
 		var out := lerpf(1.0, leaf["shut_scale"], shut)

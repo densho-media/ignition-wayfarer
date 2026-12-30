@@ -105,6 +105,8 @@ func _set_doors(value_of: Callable) -> void:
 		walk.circ_doors[id]["value"] = value_of.call()
 	for id in walk.hatch:
 		walk.hatch[id]["value"] = value_of.call()
+	for bay in walk.bay_fronts.bays:
+		walk.bay_fronts.set_shut(bay, 1.0 - value_of.call())
 
 func _survey() -> void:
 	_set_doors(func(): return 1.0)
@@ -356,6 +358,8 @@ func _collect_parts() -> void:
 		index[str(nodes[i]["node"])] = i
 	var closure_nodes: Array = walk.closures.values().map(func(c): return c["node"])
 	var leaves: Array = walk.circ_doors.values().map(func(d): return d["node"])
+	for bay in walk.bay_fronts.bays:
+		leaves.append_array(bay["leaves"].map(func(leaf): return leaf["node"]))
 	for item: GeometryInstance3D in root.find_children("*", "GeometryInstance3D", true, false):
 		var i: int = index.get(str(item.name).get_slice(".", 0), -1) if walk.ship.is_ancestor_of(item) else -1
 		var q := {"item": item, "index": i, "always": i < 0, "role": ""}
