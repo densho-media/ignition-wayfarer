@@ -42,7 +42,7 @@ def detail_boxes(s, anchor_suffix):
         if manifest['anchor'].endswith(anchor_suffix) and production_detail.enabled(s, name):
             for q in production_detail.elements(s, name):
                 if q['vs']:
-                    yield q['name'], bounding_box(q['vs'])
+                    yield from ((q['name'], box) for box in q.get('stops', [bounding_box(q['vs'])]))
 
 
 def fitout_boxes(s, function):

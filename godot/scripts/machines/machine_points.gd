@@ -15,16 +15,16 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 	super(by_name, layer, owner, manifest)
 	if WfExcursion.training_requested():
 		return
-	var by_source := {}
+	_by_name = by_name
 	for record in manifest.get("nodes", []):
-		by_source[str(record.get("source_name", ""))] = str(record.get("node", ""))
+		_by_source[str(record.get("source_name", ""))] = str(record.get("node", ""))
 	for file in files():
-		_take_in(load(FOLDER.path_join(file)).new(), by_name, by_source)
+		_take_in(load(FOLDER.path_join(file)).new())
 	tells = WfRingTells.new(live, owner, manifest)
 	sheet = WfMachineSheet.new(live)
 	sheet.stand_over(layer)
 	sheet.left.connect(close)
-	open_the_rooms(func(name: String) -> MeshInstance3D: return _mesh(by_name.get(by_source.get(name, name))), layer)
+	open_the_rooms(part, layer)
 	if live.was_touched():
 		live.load_once()
 	WfSession.keeping.connect(live.keep_in_session)
@@ -37,6 +37,16 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 
 var _check: RefCounted = null
 var _sheet_of_the_machines: WfMachineSheet = null      # set aside while a room shows its own
+var _by_name := {}
+var _by_source := {}
+
+## A part of the ship by its Blender name, null where it is not in the package.
+func part(source_name: String) -> MeshInstance3D:
+	return _mesh(_by_name.get(_by_source.get(source_name, source_name)))
+
+func sounds(heard: WfWalkSounds) -> void:
+	if is_machine(open):
+		machine_at(open).sounds(heard)
 
 func open_the_rooms(part_called: Callable, layer: CanvasLayer) -> void:
 	for file in WfSenseRoom.files():
@@ -57,17 +67,18 @@ func _furnish_the_room(room: WfSenseRoom, part_called: Callable, layer: CanvasLa
 static func files() -> Array:
 	return Array(ResourceLoader.list_directory(FOLDER)).filter(func(file): return file.ends_with(".gd"))
 
-func _take_in(machine: WfMachine, by_name: Dictionary, by_source: Dictionary) -> void:
-	var mesh := _mesh(by_name.get(by_source.get(machine.bay, machine.bay)))
+func _take_in(machine: WfMachine) -> void:
+	var mesh := part(machine.bay)
 	if mesh == null and machine.stands_in != "":
 		if not shows_closed_bays():
 			return
-		mesh = _mesh(by_name.get(by_source.get(machine.stands_in, machine.stands_in)))
+		mesh = part(machine.stands_in)
 		machine.sign_above_deck_m = 0.0
 	if mesh == null:
 		push_warning("machine %s: its bay %s is not in the package" % [machine.name, machine.bay])
 		return
 	machine.live = live
+	machine.settle_in(self)
 	if not machine.prepare():
 		return
 	var sign := WfMachineSign.new(machine)
