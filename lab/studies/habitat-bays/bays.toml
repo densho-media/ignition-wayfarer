@@ -1,0 +1,108 @@
+# The bay plan of issue #376 (planned) and the corrected table of issue #377. Everything here is PROTOTYPE.
+# place = ring and ring-local angle; a and b are the two half bays beside a spoke node. kind picks the mass row of [equipment_t].
+
+[assumed]
+forward_u_planned_m = 1.60
+clear_height_m = 2.40
+fill_forward_of_bay_m = 0.50        # the lookout's own check (LOOK-001)
+mass_radius_m = 27.3
+rib_depth_wall_m = 0.15
+rib_depth_floor_m = 0.25
+skin_m = 0.003
+alloy_density_kg_m3 = 2700.0
+rib_and_joint_factor = 1.30
+insulation_kg_m2 = 4.0
+front_kg_m2 = 20.0
+hatch_clear_m = 1.20                # lead study of docs/EVA.md
+chamber_length_m = 2.30
+rack_width_m = 1.05
+stowed_food_kg_m3 = 300.0
+stowed_fill = 0.70
+imbalance_limit_kg_m = 15000.0      # the ship's frame study (primary-structural-architecture): 4.6 mm at 1x
+leak_holes_m = [0.006, 0.025, 0.050]
+leak_discharge = 0.62
+oxygen_low_kpa = 16.0
+laundry_sound_power_db = 81.0       # front loader at 800 rpm, unweighted (DAGA 2025, paper 25)
+liner_surface_kg_m2 = 15.0
+absorption_bay_m2 = 15.0
+absorption_berths_m2 = 10.0
+berth_radiating_m2 = 60.0
+single_source_margin_db = 10.0
+food_use_kg_person_day = 1.83
+triangles_per_bay = [8000, 15000, 25000]
+
+[equipment_t]                       # low, middle, high; a machine bay is six racks (rack 104 kg empty, 700 kg payload at most)
+room = [0.5, 1.0, 1.5]
+machine = [2.0, 3.3, 4.8]
+farm = [1.2, 1.9, 3.1]
+exit = [1.0, 1.6, 2.2]
+half = [0.2, 0.4, 0.8]
+pantry = [0.6, 1.25, 1.5]
+
+[paid_by]                           # the line of the present mass budget that the equipment belongs to
+"life_support_garden_medical (already rotating)" = ["Clinic", "Air bay", "Heat bay", "Water bay", "Waste bay", "Culture bay", "Mushroom bay", "Leaf and fruit farm", "Staple farm", "Safety kit", "Balance bay"]
+"power_computers_steering_comms (not rotating today)" = ["Power bay", "Signal room", "Ship brain", "Navigation room, chart", "Navigation room, watch"]
+"workshop_spares_cargo (not rotating today)" = ["Fabrication bay", "Lattice lab", "Drone dock", "Exit stores"]
+"food_consumables (not rotating today)" = ["Pantry"]
+"no line today, falls on design_margin" = ["Quiet cabins", "Atlas", "Gym", "Galley", "Long table", "Wash and laundry", "Spin lab", "Burn deck", "Robocrat dock", "Ring exit", "Exit control post"]
+
+[built]
+A = { 0 = "Berths", 30 = "Lookout", 120 = "Workshop, medical, operations", 240 = "Garden and mess" }
+B = { 0 = "Berths", 120 = "Workshop, medical, operations", 240 = "Garden and mess" }
+
+[planned.A]
+15 = ["Quiet cabins", "room", 3]
+45 = ["Atlas", "room", 3]
+60 = ["Ring exit", "exit", 1]
+75 = ["Gym", "room", 3]
+90 = ["Clinic", "room", 3]
+105 = ["Balance bay", "machine", 2]
+135 = ["Power bay", "machine", 2]
+150 = ["Air bay", "machine", 1]
+165 = ["Heat bay", "machine", 2]
+180 = ["Safety kit", "half", 2]
+195 = ["Water bay", "machine", 2]
+210 = ["Waste bay", "machine", 2]
+225 = ["Culture bay", "machine", 3]
+255 = ["Leaf and fruit farm", "farm", 3]
+270 = ["Staple farm", "farm", 3]
+285 = ["Mushroom bay", "machine", 3]
+300 = ["Pantry", "pantry", 3]
+315 = ["Galley", "room", 3]
+330 = ["Long table", "room", 3]
+345 = ["Wash and laundry", "room", 3]
+
+[planned.B]
+15 = ["Robocrat dock", "room", 4]
+30 = ["Signal room", "room", 4]
+45 = ["Ship brain", "machine", 4]
+60 = ["Ring exit", "exit", 4]
+75 = ["Spin lab", "room", 4]
+90 = ["Navigation room, chart", "room", 1]
+105 = ["Navigation room, watch", "room", 1]
+135 = ["Fabrication bay", "machine", 4]
+150 = ["Lattice lab", "room", 4]
+165 = ["Drone dock", "room", 4]
+180 = ["Safety kit", "half", 4]
+195 = ["Heat bay", "machine", 4]
+210 = ["Air bay", "machine", 4]
+225 = ["Water bay", "machine", 4]
+255 = ["Leaf and fruit farm", "farm", 4]
+270 = ["Culture bay", "machine", 4]
+285 = ["Power bay", "machine", 4]
+300 = ["Pantry", "pantry", 4]
+315 = ["Burn deck", "room", 4]
+330 = ["Balance bay", "machine", 4]
+345 = ["Wash and laundry", "room", 4]
+
+[corrected.A]
+60 = { a = ["Exit stores", "half", 1], b = ["Exit control post", "half", 1] }
+75 = { near = ["Ring exit", "exit", 1], rest = ["Gym", "room", 3] }
+105 = ["Power bay", "machine", 2]
+135 = ["Balance bay", "machine", 2]
+
+[corrected.B]
+60 = { a = ["Exit stores", "half", 4], b = ["Exit control post", "half", 4] }
+75 = { near = ["Ring exit", "exit", 4], rest = ["Spin lab", "room", 4] }
+225 = ["Culture bay", "machine", 4]
+270 = ["Water bay", "machine", 4]
