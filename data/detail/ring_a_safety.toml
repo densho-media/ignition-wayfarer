@@ -1,0 +1,54 @@
+# Detail pack ring_a_safety (docs/MODULES.md): the two safety rooms of ring A at 180 degrees, one on each side of the middle door, with the same kit in each.
+# Switched off until the opened bays are in the ship. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 180 degrees.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Two safety kits of ring A in the order they are used: masks, leak ear, foam gun, new air, and plates to close a hole for good."
+
+[assembly."RA.SAFE.A"]
+anchor = "WF-RING-A.BAY.1.180"
+zone = "ring-A bay 180 deg before the spoke, safety room (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, -1.85]
+
+[assembly."RA.SAFE.B"]
+anchor = "WF-RING-A.BAY.1.180"
+zone = "ring-A bay 180 deg behind the spoke, safety room (bay frame)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, 1.85]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params]
+equipment_kg = 400.0           # design value of the finished room (lab/studies/habitat-bays)
+way_through_u_m = 0.60         # everything stands behind this, so that a person passes the kit upright
+name_height_m = 0.075
+[params.a]
+place = "A180a"
+along_m = [-3.475, -2.02]
+[params.b]
+place = "A180b"
+along_m = [2.02, 3.475]
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+rs_board = [0.60, 0.62, 0.62, 0.50, 0.05]
+rs_foam = [0.86, 0.60, 0.10, 0.45, 0.0]
+rs_air = [0.80, 0.82, 0.83, 0.40, 0.0]
+rs_oxygen = [0.12, 0.55, 0.26, 0.40, 0.0]
+rs_mask = [0.09, 0.10, 0.11, 0.85, 0.0]
+rs_visor = [0.45, 0.66, 0.76, 0.15, 0.0]
+rs_steel = [0.62, 0.66, 0.70, 0.30, 0.85]
+rs_ear = [0.07, 0.30, 0.62, 0.45, 0.0]
+rs_strap = [0.80, 0.34, 0.07, 0.80, 0.0]

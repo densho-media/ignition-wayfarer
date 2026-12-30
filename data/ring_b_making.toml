@@ -1,0 +1,47 @@
+# RING-B-MAKING: the practice pieces of ring B's fabrication bay, lattice lab, drone dock and burn deck (issue #402).
+# Every value here is a PROTOTYPE choice for a practice panel. The lattice law, the drone's body and the ring's spin are read from their owners
+# by src/wayfarer/ring_b_making.py, which writes data/simulations/wf_ring_b_making.json.
+status = "PROTOTYPE"
+
+[[rooms]]
+id = "fabrication"
+at_deg = 135
+[[rooms]]
+id = "lattice"
+at_deg = 150
+[[rooms]]
+id = "drone"
+at_deg = 165
+[[rooms]]
+id = "burn"
+at_deg = 315
+
+[sleeve]                              # the ring that carries a pump's shaft; Ti-6Al-4V, density as [physics.fuel_loads]
+outer_mm = 60.0
+high_mm = 30.0
+shaft_mm = 40.0
+printed_bore_mm = 39.2                # printed too tight on purpose; the mill finishes the bore
+pass_mm = 0.3                         # what one pass of the mill opens the bore by
+snug_gap_mm = [0.03, 0.25]
+hopper_g = 90.0                       # not enough for one sleeve
+worn_part_g = 250.0                   # what goes back into the hopper
+print_s = 5.0
+
+[sample]
+seed_mT = 50.0                        # a bench magnet, not the drive's 5 T seed
+heater_K = 1750.0                     # where the heater alone would take the sample
+room_K = 293.0
+settles_s = 8.0
+hold_from_K = 950.0
+hold_to_K = 1200.0
+hold_s = 4.0
+
+[drone]
+class = "DR-IVA-02"
+seen_from_deg = [32.0, 24.0]          # round the drone from its right side toward its bow, and up
+lid_lift_m = 0.17
+round_faces = 14
+
+[burn]
+thrust_s = 6.0                        # practice time to full thrust; the ring's own time is shown beside its picture
+ring_stop_shown_s = 6.0

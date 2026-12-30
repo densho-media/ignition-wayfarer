@@ -8,6 +8,7 @@ const OPEN_BEFORE_ARRIVAL_S := WfExcursion.CLOSURE_S + 0.4
 const WALKS_FROM_M_S := 0.2
 const HEADS_FOR_IT_COS := 0.7
 const CREW_NEAR_M := 2.4
+const DOORWAY_CLEAR_M := 0.9
 
 var _host: WfExcursion
 var _opened := {}
@@ -32,6 +33,10 @@ func step() -> void:
 		var to_door := _along_the_deck(door) if on_this_deck else Vector3.INF
 		if to_door.length() > OPENS_FROM_M:
 			_shut_by_hand.erase(id)
+		if _host.learning.holds_shut(id) != "":
+			if to_door.length() > DOORWAY_CLEAR_M:
+				door["target"] = 0.0
+			continue
 		if on_this_deck and not _shut_by_hand.has(id) and _walks_up_to(to_door):
 			_open(id, door)
 		elif _opened.has(id) and to_door.length() > OPENS_FROM_M and not _crew_near(door):

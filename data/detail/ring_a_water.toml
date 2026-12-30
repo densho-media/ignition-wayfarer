@@ -1,0 +1,51 @@
+# Detail pack ring_a_water (docs/MODULES.md): the water bay of ring A at 195 degrees: used-water tank, pump, membranes, spare membranes, tester and clean tank.
+# Switched off until the opened bays are in the ship. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 195 degrees.
+# The recovery of the ship's own membranes is OPEN: nothing here is sized from it.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Water bay of ring A: used-water tank, pump, a rack of membrane tubes with one roll laid open, spare rolls, tester and clean tank, joined by the pipes the water takes."
+
+[assembly."RA.WATER"]
+anchor = "WF-RING-A.BAY.1.195"
+zone = "ring-A bay 195 deg, water bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params]
+place = "A195"
+along_m = [-3.475, 3.475]
+equipment_kg = 3300.0          # design value of the finished bay (lab/studies/habitat-bays)
+frame_at_m = [-3.32, -2.24, -1.64, -0.62, 1.32, 2.16, 3.30]
+used_tank_at_m = 2.73
+pump_at_m = 1.74
+membranes_from_to_m = [-0.42, 1.14]
+spares_at_m = -1.13
+tester_at_m = -1.94
+clean_tank_at_m = -2.78
+tank_radius_m = 0.42
+tank_height_m = [0.16, 1.86]
+name_height_m = 0.075
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+wtr_shell = [0.30, 0.33, 0.36, 0.45, 0.35]
+wtr_steel = [0.62, 0.66, 0.70, 0.30, 0.85]
+wtr_water = [0.06, 0.28, 0.72, 0.30, 0.0]
+wtr_used = [0.36, 0.27, 0.12, 0.45, 0.0]
+wtr_glass = [0.55, 0.74, 0.86, 0.12, 0.0]
+wtr_roll = [0.72, 0.74, 0.70, 0.70, 0.0]
+wtr_slime = [0.20, 0.36, 0.08, 0.60, 0.0]
+wtr_dark = [0.035, 0.04, 0.045, 0.80, 0.0]

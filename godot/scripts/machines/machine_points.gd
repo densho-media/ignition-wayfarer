@@ -2,13 +2,13 @@ class_name WfMachinePoints
 extends WfLearning
 ## The machines of the rings beside the learning points: every file in machines/bays is one (WfMachine). Close to a machine Use opens its panel; from
 ## farther off the bay's learning point keeps its place. The rooms with something to do (WfSenseRoom) stand in the same list, each once its bay is
-## in the ship. Trainings and their own consoles have no machine panels.
+## in the ship, and bring a panel of their own. Trainings and their own consoles have no machine panels.
 
 const FOLDER := "res://scripts/machines/bays"
 
-var machines: Array = []                # of {"machine": WfMachine, "mesh": MeshInstance3D, "sheet": WfMachineSheet}
+var machines: Array = []                # of {"machine": WfMachine, "mesh": MeshInstance3D, "sign": WfMachineSign}; a WfSenseRoom has a "sheet" instead of a sign
 var live := WfLiveRing.new()
-var sheet: WfMachineSheet = null        # the one that is open, or was last
+var sheet: WfMachineSheet = null
 var tells: WfRingTells = null
 
 func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dictionary) -> void:
@@ -18,11 +18,13 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 	var by_source := {}
 	for record in manifest.get("nodes", []):
 		by_source[str(record.get("source_name", ""))] = str(record.get("node", ""))
-	sheet = _stand_up(WfMachineSheet.new(live), layer)
 	for file in files():
 		_take_in(load(FOLDER.path_join(file)).new(), by_name, by_source)
-	open_the_rooms(func(name: String) -> MeshInstance3D: return _mesh(by_name.get(by_source.get(name, name))), layer)
 	tells = WfRingTells.new(live, owner, manifest)
+	sheet = WfMachineSheet.new(live)
+	sheet.stand_over(layer)
+	sheet.left.connect(close)
+	open_the_rooms(func(name: String) -> MeshInstance3D: return _mesh(by_name.get(by_source.get(name, name))), layer)
 	if live.was_touched():
 		live.load_once()
 	WfSession.keeping.connect(live.keep_in_session)
@@ -34,24 +36,23 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 		_check.run(owner, layer)
 
 var _check: RefCounted = null
-
-func _stand_up(made: WfMachineSheet, layer: CanvasLayer) -> WfMachineSheet:
-	made.stand_over(layer)
-	made.left.connect(close)
-	return made
+var _sheet_of_the_machines: WfMachineSheet = null      # set aside while a room shows its own
 
 func open_the_rooms(part_called: Callable, layer: CanvasLayer) -> void:
 	for file in WfSenseRoom.files():
-		_open_the_room(load(file).new(), part_called, layer)
+		_furnish_the_room(load(file).new(), part_called, layer)
 
-func _open_the_room(room: WfSenseRoom, part_called: Callable, layer: CanvasLayer) -> void:
+func _furnish_the_room(room: WfSenseRoom, part_called: Callable, layer: CanvasLayer) -> void:
 	var mesh: MeshInstance3D = part_called.call(room.part_name(room.stands_at))
 	if mesh == null:
 		return
 	room.live = live
 	room.stage = WfSenseStage.new(host, mesh, func(family: String) -> MeshInstance3D: return part_called.call(room.part_name(family)))
 	room.furnish()
-	machines.append({"machine": room, "mesh": mesh, "sheet": _stand_up(WfSenseSheet.new(live), layer)})
+	var own := WfSenseSheet.new(live)
+	own.stand_over(layer)
+	own.left.connect(close)
+	machines.append({"machine": room, "mesh": mesh, "sheet": own})
 
 static func files() -> Array:
 	return Array(ResourceLoader.list_directory(FOLDER)).filter(func(file): return file.ends_with(".gd"))
@@ -67,8 +68,11 @@ func _take_in(machine: WfMachine, by_name: Dictionary, by_source: Dictionary) ->
 		push_warning("machine %s: its bay %s is not in the package" % [machine.name, machine.bay])
 		return
 	machine.live = live
-	WfMachineSign.new(machine).hang_on(mesh, _up_in(mesh))
-	machines.append({"machine": machine, "mesh": mesh, "sheet": sheet})
+	if not machine.prepare():
+		return
+	var sign := WfMachineSign.new(machine)
+	sign.hang_on(mesh, _up_in(mesh))
+	machines.append({"machine": machine, "mesh": mesh, "sign": sign})
 
 static func shows_closed_bays() -> bool:
 	return WfMachinesCheck.asked() or "--closed-bays" in OS.get_cmdline_user_args()
@@ -112,6 +116,19 @@ func in_reach(p: Vector3, zone: String) -> int:
 			return nearest
 	return super(p, zone)
 
+## Why the ring's door stays shut, or "" while nothing holds it. Nobody is kept in: from inside the closed section every door opens.
+func holds_shut(door_id: String) -> String:
+	for q in machines:
+		var machine: WfMachine = q["machine"]
+		if machine.holds_the_door(door_id) and not machine.is_behind_the_doors(_turned_rad()):
+			return machine.why_shut()
+	return ""
+
+## How far round the ring the visitor stands, from the middle of its first sector.
+func _turned_rad() -> float:
+	var p: Vector3 = host.actor.global_position
+	return atan2(p.y, -p.z) - float(host.stages["circuit"][host.walk_zone]["phase_rad"])
+
 ## A machine and the engineer's lever or the engineer may stand side by side: Use goes to the one the visitor looks at.
 func is_looked_at_before(other: Vector3) -> bool:
 	var i: int = host._learning_in_reach()
@@ -141,7 +158,9 @@ func advance(i: int) -> String:
 		push_error("MACHINES: the ring services' model does not reproduce its reference")
 		return ""
 	open = i
-	sheet = machines[i - stations.size()]["sheet"]
+	if machine_at(i) is WfSenseRoom:
+		_sheet_of_the_machines = sheet
+		sheet = machines[i - stations.size()]["sheet"]
 	sheet.open_at(machine_at(i))
 	return title(i)
 
@@ -152,8 +171,12 @@ func close() -> void:
 	if not is_machine(open):
 		super()
 		return
+	machine_at(open).let_go()
 	open = -1
 	sheet.close()
+	if _sheet_of_the_machines != null:
+		sheet = _sheet_of_the_machines
+		_sheet_of_the_machines = null
 
 func remote_camera() -> Dictionary:
 	return {} if is_machine(open) else super()
