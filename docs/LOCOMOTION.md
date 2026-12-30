@@ -64,11 +64,17 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   First person is unchanged.
 - **Undocking and docking** (`way_cameras.gd`). From the request until the change is over, the view is outside: the station leaves or
   returns and both rings start or stop. A step brings the visitor back inside.
-- **On a phone** the goal and the prompt fade 5 s after they last said something new; Map brings them back. The ring map there is 112 px and
-  shows ring and share walked in its middle. The trainings keep their texts and their larger map. The ring map first appears in a ring.
+- **On a phone** one text stands at a time: a passing message, else the step to do now, else the next place. It fades 5 s after it last said
+  something new; Map brings it back. The buttons are those that do something here and now; the view, another place first, Outside, Helm, the film
+  sets and docking are behind More. The big amber button is the next step: a ladder at hand, or ring B's opening, is a plain button while the
+  tour or a training leads elsewhere, and an open door that shuts by itself has none. A question of the engineer's keeps the buttons from
+  fading. The ring map there is 112 px, shows ring and share walked in its middle, and steps aside off the decks. The trainings keep their
+  larger map. The ring map first appears in a ring.
+- **Once round the ring** the tour's marker leads the shorter way to what has not been walked yet, with the metres still to go.
 - **Training reset (R).** Back to the landing, standing still; labelled and counted. Only on ring A's deck.
-- **Run** (LOCO-003). Run held runs in any direction but straight back. On a touch screen the stick pushed to its rim (90 % of its
-  radius) runs, and a Jump button shows while walking: the phone had neither, so a phone player could only walk.
+- **Run** (LOCO-003). Run held runs in any direction but straight back. On a touch screen the pace follows the
+  stick: up to 1.0 m/s at 60 % of its travel, then on to the run of 2.4 m/s at the rim, without a step. The view never turns to the engineer
+  while a thumb steers. A Jump button shows while walking.
 - **Doors** (LOCO-003). A ring door opens by itself for a visitor who walks up to it and shuts behind them (`automatic_doors.gd`; not in
   the trainings). Use opens or closes the corridor or sector door in reach: one opened by hand stays open, one shut by hand stays shut
   until the visitor has left it; the leaf slides aft into its pocket over 1.5 s and the

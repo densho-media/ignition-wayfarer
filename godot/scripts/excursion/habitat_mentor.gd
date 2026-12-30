@@ -356,7 +356,7 @@ func _words_now() -> Dictionary:
 	if talk == "greeting" and WfFirstShift.under_way():
 		return {"words": "Welcome aboard. I look after the systems on this ring. Before you climb out of its weight, want to find out where that weight comes from?", "use": "Show me", "ops": "Go straight on"}
 	if talk == "greeting":
-		return {"words": "Hello. I look after the systems on this ring. Want to find out why you can stand here? Or look round alone, that is fine too.", "use": "Show me", "ops": "Look round alone"}
+		return {"words": "Hello. I look after the systems on this ring. Want to find out why you can stand here?", "use": "Show me", "ops": "Look round alone"}
 	match _next_topic():
 		"life": return {"words": "Next I can show you what keeps us breathing and cool. It is in the next room but one, against the spin.", "use": _show_or_lead("life"), "ops": "Not now"}
 		"weight": return {"words": "I can also show you why you can stand here at all. That is best tried by the ladder.", "use": _show_or_lead("weight"), "ops": "Not now"}

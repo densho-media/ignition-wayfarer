@@ -26,7 +26,7 @@ const BRANCH_REACH_S := 2.0       # the ring B branch is taken from this far alo
 const OPENING_PACE_M_S := 0.25     # PROTOTYPE: the hands slow to this within BRANCH_REACH_S of ring B's opening when the guide leads into it
 const MENTOR_REACH_M := 3.2
 const USE_REACH_M := 1.4         # a corridor door or the ladder foot from this far
-const TOUCH_RUN_PUSH := 0.9     # LOCO-003: the touch stick this far out (of its radius) runs
+const TOUCH_WALK_PUSH := 0.6
 const LADDER_LOOK_DOWN := 0.5    # LOCO-003: without a route, forward descends the ladder only with the view this far down the tube (cos 60 deg)
 const ARM_REACH_M := 0.65
 const SHOULDER_HEIGHT_M := 1.45
@@ -42,6 +42,7 @@ const EYE_DRAWN_RATE_S := 3.0
 const PAGE_BELOW_THE_VIEW_RAD := 0.22
 const PAGE_BESIDE_THE_VIEW_RAD := 0.45
 const PATH_VIEW_AHEAD_M := 0.5
+const STANDING_VIEW_PITCH := -0.12
 const LADDER_VIEW_PITCH := 0.95
 const CLIMB_HASTE := 0.8         # PROTOTYPE: a weightless climber pulls this much faster than one at the deck's full load
 const CLIMB_DRIFT_M := 0.06      # PROTOTYPE display: how far the unloaded body swings off the rungs
@@ -101,6 +102,7 @@ var _lv_before := 0.0            # the line speed at the start of this step (arr
 var forward_held := 0.0          # the way along s that Forward was given when the key went down; 0 with no key held
 static var climbed_before := false
 var _climb_from := ""
+var _view_levels := false
 var _skipping := false
 var _clear_of_ladder := false
 var coasting := false
@@ -960,7 +962,7 @@ func _ring_start(k0 := 0, place := {}) -> void:
 	loco.heading = nxt.normalized() if nxt.length() > 0.1 else loco.deck_up().cross(Vector3.RIGHT).normalized()
 	var dv := ref_basis().inverse() * loco.heading
 	yaw = atan2(-dv.x, -dv.z)
-	pitch = -0.12
+	pitch = STANDING_VIEW_PITCH
 	_last_pos = Vector3.ZERO
 	_closure_colliders()
 	_apply_mechanisms()
@@ -1404,6 +1406,7 @@ func _hold_body_for_map() -> void:
 func say(text: String) -> void:
 	refusal = text
 	refusal_t = 6.0
+	hud_prompt.set_meta("read_for_s", 0.0)
 	_log("say", {"text": text})
 
 ## The reference frame of the view: up is the body's up (the field's, on a deck; the line's head direction, weightless); forward the ship axis
@@ -1424,6 +1427,7 @@ func _turn_view(by: Vector2) -> void:
 	yaw -= by.x
 	pitch = clampf(pitch - by.y, -1.45, 1.45)
 	_look_rest_s = 0.0
+	_view_levels = _view_levels and absf(by.y) <= absf(by.x)
 
 func look_basis() -> Basis:
 	return ref_basis() * Basis.from_euler(Vector3(pitch, yaw, 0))
@@ -1899,6 +1903,7 @@ func _line_transitions(cmd: float) -> void:
 		# stay on the rungs until the trainee climbs (LOCO-003; it stepped straight back onto the deck before); arriving from above it steps off
 		if ls >= line.length() - 1e-6 and (cmd > 0.0 or _lv_before > 0.0):
 			enter_walk(line.zone)
+			_view_levels = true
 
 const SIDESTEPS_M := [0.2, 0.4, 0.6]
 const FREE_AHEAD_M := 0.7
@@ -1924,6 +1929,23 @@ func _round_a_narrow_obstacle(wish: Vector3) -> Vector3:
 				return (across * way + ahead * 0.2).normalized() * wish.length()
 	return wish
 
+## The part of ring k's circuit the body stands in, counted by the vehicle angle from +Y about +X (Godot (y, z) = (z, -y)).
+func deck_bin(k: int) -> int:
+	var p := actor.global_position - Vector3(float(dyn["rings"][k]["centre_x_m"]), 0, 0)
+	return int(fposmod(atan2(p.y, -p.z), TAU) / TAU * BINS) % BINS
+
+func _walk_pace() -> float:
+	return loco.num("walk_speed_m_s", 1.0)
+
+func _run_pace() -> float:
+	return loco.num("run_speed_m_s", 2.4)
+
+## The farther a thumb pushes the stick, the faster the body goes (m/s): a walk up to TOUCH_WALK_PUSH, a run at the rim, no step between them.
+func _pace_of_a_push(push: float) -> float:
+	if push <= TOUCH_WALK_PUSH:
+		return _walk_pace() * push / TOUCH_WALK_PUSH
+	return remap(minf(push, 1.0), TOUCH_WALK_PUSH, 1.0, _walk_pace(), _run_pace())
+
 func _step_walk(dt: float) -> void:
 	_keep_inside_the_ring()
 	if not _clear_of_ladder:
@@ -1941,21 +1963,19 @@ func _step_walk(dt: float) -> void:
 		d -= b.z * f
 		d += b.x * r
 		back_only = f < -0.1 and absf(r) < 0.1
-		# LOCO-003: Run (held) in any direction but straight back; on a touch screen the stick pushed to its rim runs (the phone has no
-		# Shift, so the walk was all a phone player ever got)
 		var push := Vector2(r, f).length()
-		run = not back_only and push > 0.1 and (WfInput.held("exc.run") or (WfInput.device == "touch" and push >= TOUCH_RUN_PUSH))
+		run = not back_only and push > 0.1 and WfInput.held("exc.run")
+		if WfInput.device == "touch" and not back_only and push > 0.0:
+			var pace := _pace_of_a_push(push)
+			run = pace > _walk_pace()
+			d = d.normalized() * pace / (_run_pace() if run else _walk_pace())
 	loco.step(dt, _round_a_narrow_obstacle(d), run, back_only, jump_queued)
 	jump_queued = false
 	# the circuit record: the ring angle the body has covered
 	var k := WfFrames.ring_index(walk_zone)
-	var cx: float = dyn["rings"][k]["centre_x_m"]
-	var p := actor.global_position - Vector3(cx, 0, 0)
-	var ang := fposmod(atan2(p.y, -p.z), TAU)        # Godot (y, z) = (z, -y): the vehicle angle from +Y about +X
 	var rec: Dictionary = progress[walk_zone]
 	rec["entered"] = true
-	var bin := int(ang / TAU * BINS) % BINS
-	rec["bins"][bin] = 1
+	rec["bins"][deck_bin(k)] = 1
 	if not rec["circuit"] and rec["bins"].count(1) == BINS:
 		rec["circuit"] = true
 		_log("circuit", {"ring": walk_zone})
@@ -2397,6 +2417,7 @@ func _process(dt: float) -> void:
 	_turn_view(WfInput.take_look())
 	_keep_view_through_a_turn_of_the_body()
 	_turn_view_along_the_path(dt)
+	_raise_the_view_off_the_ladder(dt)
 	_follow_the_eye(dt)
 	var look := look_basis()
 	var up: Vector3 = loco.deck_up() if move == "WALK" else (line.at(ls)[1] as Vector3)
@@ -2515,11 +2536,14 @@ func draw_the_eye_to(place: Vector3) -> void:
 	_eye_drawn_to = place
 	_look_rest_s = INF
 
+func _a_thumb_steers() -> bool:
+	return WfInput.touch != null and WfInput.touch.stick_touch >= 0
+
 func _follow_the_eye(dt: float) -> void:
 	if _eye_drawn_to == Vector3.INF:
 		return
 	var stopped_on_a_rail := move == "LINE" and absf(lv) < 1e-3
-	if _look_rest_s < LOOK_REST_S or move != "WALK" and not stopped_on_a_rail:
+	if _look_rest_s < LOOK_REST_S or _a_thumb_steers() or move != "WALK" and not stopped_on_a_rail:
 		_eye_drawn_to = Vector3.INF
 		return
 	var up: Vector3 = loco.deck_up() if move == "WALK" else line.at(ls)[1]
@@ -2543,6 +2567,13 @@ func _keep_view_through_a_turn_of_the_body() -> void:
 		pitch = view.y
 	_view_basis = basis_now
 	_view_kept = true
+
+## Off the ladder the view comes up from the rungs to the room; a look up or down by the visitor ends it at once.
+func _raise_the_view_off_the_ladder(dt: float) -> void:
+	if not _view_levels:
+		return
+	pitch = lerpf(pitch, STANDING_VIEW_PITCH, 1.0 - exp(-dt * EYE_DRAWN_RATE_S))
+	_view_levels = move == "WALK" and absf(pitch - STANDING_VIEW_PITCH) > 0.01
 
 func _turn_view_along_the_path(dt: float) -> void:
 	if move != "LINE" or absf(lv) < 1e-6 or _look_rest_s < LOOK_REST_S or cmd_override != INF:
@@ -3076,7 +3107,7 @@ const TEXT_READ_IN_S := 5.0
 const TEXT_FADES_IN_S := 0.6
 
 ## On a phone the goal and the prompt give the picture back once they have been read, and return when they say something new; a changed
-## number alone is nothing new. The trainings keep theirs, which show readings.
+## number alone is nothing new.
 func _let_read_texts_fade(dt: float) -> void:
 	for box in [hud_goal, hud_prompt]:
 		var says := _without_numbers(str(box.get_meta("shown", "")))
@@ -3085,7 +3116,7 @@ func _let_read_texts_fade(dt: float) -> void:
 			box.set_meta("read_for_s", 0.0)
 		box.set_meta("read_for_s", float(box.get_meta("read_for_s", 0.0)) + dt)
 		var left := 1.0 - (float(box.get_meta("read_for_s")) - TEXT_READ_IN_S) / TEXT_FADES_IN_S
-		box.modulate.a = clampf(left, 0.0, 1.0) if WfInput.compact() and not _training() else 1.0
+		box.modulate.a = clampf(left, 0.0, 1.0) if WfInput.compact() else 1.0
 
 func _texts_read_again() -> void:
 	for box in [hud_goal, hud_prompt]:
@@ -3127,10 +3158,11 @@ func _page_hud() -> void:
 	var hide := WfInput.compact() and _page() != null or _at_a_console() or ending.showing
 	hud_goal.visible = not hide
 	hud_prompt.visible = not hide
-	if hide and ring_map.visible:
+	var hide_map := hide or WfInput.compact() and move != "WALK"
+	if hide_map and ring_map.visible:
 		ring_map.visible = false
 		map_hidden_by_page = true
-	elif not hide and map_hidden_by_page:
+	elif not hide_map and map_hidden_by_page:
 		ring_map.visible = true
 		map_hidden_by_page = false
 
@@ -3339,6 +3371,19 @@ func _nothing_here() -> String:
 		return "Nothing to use here. Walk up to a door, a ladder or a console first."
 	return "Nothing to use here yet. Float on first."
 
+const LADDER_LABEL := "Use · climb ladder"
+const RING_B_LABEL := "Use · into ring B"
+
+## On a phone a door that is open and shuts behind the visitor asks for no button.
+func _shuts_by_itself(door: String) -> bool:
+	return WfInput.uses_touch_labels() and automatic_doors != null and circ_doors[door]["target"] >= 1.0
+
+## A way at hand is no next step while the training or the tour leads elsewhere.
+func _can_wait(use_now: String) -> bool:
+	if use_now == RING_B_LABEL:
+		return tour != null and not tour.wants_ring(1)
+	return use_now == LADDER_LABEL and (_training() or tour != null and not tour.complete() and tour.current_zone() == tour.checkpoints[tour.suggested]["zone"])
+
 ## The short label of what E (the Use button) works now, "" when nothing is in reach (the same order as use()).
 func use_label() -> String:
 	if ending.showing:
@@ -3355,7 +3400,7 @@ func use_label() -> String:
 		return "Use · work station"
 	if move == "LINE":
 		if line.zone != "SHIP" and absf(ls - float(line.marks["hold"])) < 1e-6 and absf(lv) < 1e-9:
-			return "Use · cycle drum"
+			return {"DESPUN": "Use · turn the drum", "SYNCED": "Use · stop the drum"}.get(drum[WfFrames.ring_index(line.zone)]["mode"], "")
 		var h := _hatch_in_reach()
 		if h != "":
 			return "Use · %s %s hatch" % ["close" if hatch[h]["target"] > 0.0 else "open", "outer" if h == "OUTER_HATCH" else "inner"]
@@ -3364,7 +3409,7 @@ func use_label() -> String:
 		if airlock_visit != null and airlock_visit.use_label() != "":
 			return airlock_visit.use_label()
 		if ring_b_in_reach():
-			return "Use · into ring B"
+			return RING_B_LABEL
 		if line.zone != "SHIP" and ls < float(line.marks["port"]) + 1e-6 and float(line.marks["port"]) - ls < USE_REACH_S \
 				and closures[_port_gate(WfFrames.ring_index(line.zone))]["value"] < 0.999:
 			return "Use · open gate"
@@ -3384,17 +3429,17 @@ func use_label() -> String:
 	if w == "mentor":
 		return "Use · " + mentor.use_label() if mentor.use_label() != "" else ""
 	if w == "ladder":
-		return "Use · climb ladder"
-	if w != "":
+		return LADDER_LABEL
+	if w != "" and not _shuts_by_itself(w):
 		return "Use · %s door" % ("close" if circ_doors[w]["target"] > 0.0 else "open")
 	return ""
 
-## MOB-001 touch controls now: the stick along the line (1d) or on the deck (2d), the look drag, Use when something is in reach, Ops at
-## a trunk panel, View and the ring map (wf_touch.gd draws and routes them; the buttons send the same actions as the keys).
+## MOB-001 touch controls now: the stick along the line (1d) or on the deck (2d), the look drag, the buttons that do something here and now, and
+## everything else behind More (wf_touch.gd draws and routes them; the buttons send the same actions as the keys).
 func touch_state() -> Dictionary:
 	var now := _touch_controls()
 	now["training"] = _training()
-	now["keep_clear"] = [set_view.open_button] if set_view != null else []
+	now["asks"] = mentor != null and mentor.has_the_word() and mentor.use_label() != ""
 	return now if actor != null else {}
 
 func _touch_controls() -> Dictionary:
@@ -3407,9 +3452,10 @@ func _touch_controls() -> Dictionary:
 	var acts := []
 	var u := use_label()
 	if u != "":
-		acts.append(["exc.use", u, "primary_game"])
-	if move == "WALK":
-		acts.append(["exc.jump", "Jump", "game"])     # LOCO-003: the phone had no jump; running is the stick pushed to its rim
+		acts.append(["exc.use", u, "game" if _can_wait(u) else "primary_game"])
+	var listens := mentor != null and mentor.has_the_word()
+	if move == "WALK" and not _training() and not listens:
+		acts.append(["exc.jump", "Jump", "game"])
 	elif float_push_label() != "":
 		acts.append(["exc.jump", float_push_label(), "game"])     # WF-6: let go / push off in the trunk
 	if ship_ops != null:
@@ -3429,17 +3475,29 @@ func _touch_controls() -> Dictionary:
 	if mentor != null and mentor.ops_label() != "":
 		acts.append(["exc.ops", mentor.ops_label(), "game"])
 	elif move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
-		acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
-	if mentor == null or mentor.ops_label() == "":
-		acts.append(["exc.view", "View", "nav"])
-	var util := [["exc.eva", "Outside"], ["exc.helm", "Helm"]]
-	if _map_can_show():
-		util.push_front(["exc.map", "Map"])
-	if tour != null and not (mentor != null and mentor.has_the_word()):
-		acts.append(["exc.next", "Next", "nav"])
-	return {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts, "utility": util,
-		"stick_hint": ("climb / down" if on_ladder() else "up / down") if move == "LINE" else "move · rim runs",
-		"probe": touch_probe, "panels": [hud_goal, hud_prompt, ring_map] + ([_page()] if _page() != null else [])}
+		if ctl.mode == "DOCKED" or tour == null:
+			acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
+	var now := {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts,
+		"utility": [["exc.map", "Map"]] if _map_can_show() else [],
+		"stick_hint": ("climb / down" if on_ladder() else "up / down") if move == "LINE" else "walk",
+		"probe": touch_probe, "panels": [hud_goal, hud_prompt].filter(_can_be_read) + [ring_map] + ([_page()] if _page() != null else [])}
+	if not _training():
+		now.merge(_more_controls())
+	return now
+
+func _can_be_read(box: Control) -> bool:
+	return box.modulate.a > 0.0
+
+const MORE_LINES := [["you", "walk", "You"], ["places", "ship_map", "Other places"]]
+
+func _more_controls() -> Dictionary:
+	var here := [["exc.view", "From your eyes" if view_out else "From behind"]]
+	if tour != null:
+		here.append(["exc.next", "Another place first"])
+		if move == "LINE" and line.id == "BOARD" and where() == "trunk" and ctl.mode == "COAST" and not ctl.busy():
+			here.append(["exc.ops", "Dock at the station"])
+	return {"menu": here + [["exc.eva", "Outside"], ["exc.helm", "Helm"], ["set_view.open", "Film sets"]], "menu_lines": MORE_LINES,
+		"menu_spots": {"exc.eva": "places", "exc.helm": "places", "set_view.open": "places"}, "local": {"set_view.open": set_view.open}}
 
 ## The excursion state a browser check reads (-- --touch-probe).
 func touch_probe() -> Dictionary:
@@ -3454,23 +3512,27 @@ func _prompt_text() -> String:
 	var actions := _action_lines()
 	if step.contains(key("exc.use")):
 		actions = actions.filter(func(a): return not str(a).begins_with(key("exc.use")))
+	if WfInput.compact() and refusal_t > 0.0:
+		return refusal
 	return "\n".join([refusal if refusal_t > 0.0 else "", step, "  ·  ".join(actions)].filter(func(l): return l != ""))
 
 func _action_lines() -> Array:
+	var the_buttons_say_it := WfInput.uses_touch_labels()
+	if the_buttons_say_it:
+		return []
 	var out: Array = []
 	var use_now := use_label().trim_prefix("Use · ")
-	var the_button_says_it := WfInput.uses_touch_labels()
 	if move == "LINE":
 		var said_on_the_card := mentor != null and mentor.card.visible and use_now == mentor.use_label()
-		if use_now != "" and use_now != "cycle drum" and not said_on_the_card:          # the step names what the drum does next
+		if use_now != "" and not use_now.ends_with(" the drum") and not said_on_the_card:          # the step names what the drum does next
 			out.append("%s %s" % [key("exc.use"), use_now])
-		if float_push_label() != "" and worker != null and not the_button_says_it:
+		if float_push_label() != "" and worker != null:
 			out.append("%s let go" % key("exc.jump"))
 		return out
 	if move == "FLOAT":
 		if use_now != "":
 			out.append("%s %s" % [key("exc.use"), use_now])
-		if float_push_label() != "" and not the_button_says_it:
+		if float_push_label() != "":
 			out.append("%s push off" % key("exc.jump"))
 		return out
 	var target := _walk_target()
@@ -3606,7 +3668,8 @@ func _update_hud() -> void:
 	if hud_prompt.get_meta("shown") == "":
 		hud_prompt.visible = false
 	if WfInput.compact():
-		hud_prompt.position.y = hud_goal.position.y + hud_goal.size.y + 6.0     # the goal's height follows its text
+		hud_prompt.position.y = hud_goal.position.y
+		hud_goal.visible = hud_goal.visible and not hud_prompt.visible
 	else:
 		_place_desktop_hud()
 	_let_read_texts_fade(get_process_delta_time())

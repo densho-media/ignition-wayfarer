@@ -764,8 +764,8 @@ class JourneyStop(Exception):
     pass
 
 
-def session_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics):
-    """WF-5 (#89): one ship session across perspectives on the phone. Outside (the walk's touch utility row) opens EVA Operations,
+def session_leg(page, state, until, button, pick_more, tap_at, centre, scene, record_check, need, out, metrics):
+    """WF-5 (#89): one ship session across perspectives on the phone. Outside (behind the walk's More button) opens EVA Operations,
     Inside brings the walk back; the session clock keeps running through both, the place is an export ID of the same package, the
     ship scene is loaded once and reused, and Exit returns to the launcher under the WOS ship line. Behaviour only."""
     def sess():
@@ -782,10 +782,8 @@ def session_leg(page, state, until, button, tap_at, centre, scene, record_check,
 
     s0 = wait_sess(lambda s_: s_.get('perspective') == 'interior' and s_.get('place', {}).get('node', '').startswith('WF_') and s_['place'].get('id'), 30)
     need('session: the walk reports the shared clock and its place as a component ID of the ship', s0, session=s0 or sess())
-    b = button(state(), 'exc.eva')
-    need('session: Outside is a touch button of the walk', b, buttons=[x[0] for x in state().get('buttons', [])])
     t_switch = time.monotonic()
-    tap_at(centre(b[2]))
+    need('session: Outside is behind More in the walk', pick_more('Outside'), panel=[x[0] for x in state().get('panel', [])])
     s = until(lambda s: scene(s).get('scene') == 'eva_ops' and button(s, 'evaops.exit'), 600)
     out_s = wait_sess(lambda s_: s_.get('perspective') == 'exterior' and s_.get('place', {}).get('node', '').startswith('WF_') and s_['place'].get('id'), 60)
     out_seconds = round(time.monotonic() - t_switch, 1)
@@ -798,7 +796,7 @@ def session_leg(page, state, until, button, tap_at, centre, scene, record_check,
                  arrived_from=out_s.get('arrived_from'))
     t_back = time.monotonic()
     tap_at(centre(button(s, 'evaops.exit')[2]))
-    s = until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'exc.eva'), 600)
+    s = until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'touch.menu'), 600)
     back = wait_sess(lambda s_: s_.get('perspective') == 'interior' and len(s_.get('switches', [])) >= 2, 60)
     back_seconds = round(time.monotonic() - t_back, 1)
     need('session: Inside brings the walk back in the same session', s and back, session=back or sess(), seconds=back_seconds)
@@ -810,7 +808,7 @@ def session_leg(page, state, until, button, tap_at, centre, scene, record_check,
     page.screenshot(out / 'touch_walk_5_inside.png')
     metrics['session'] = {'outside_s': out_seconds, 'inside_s': back_seconds, 'switches': back.get('switches'), 'loads': back.get('loads'),
                           'locate_ms': [s0.get('locate_ms'), out_s.get('locate_ms'), back.get('locate_ms')]}
-    helm_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess)
+    helm_leg(page, state, until, button, pick_more, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess)
     leave_by_exit(page, tap_at, record_check)
 
 
@@ -838,13 +836,11 @@ def lost_session(chrome, traffic, last_check):
             'pages': pages}
 
 
-def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess):
-    """WF-9 (#93): fly while exploring, on the phone. Helm (the walk's utility row) opens the helm; Warp + four times runs the mission
+def helm_leg(page, state, until, button, pick_more, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess):
+    """WF-9 (#93): fly while exploring, on the phone. Helm (behind the walk's More button) opens the helm; Warp + four times runs the mission
     clock thousands of times faster, as fast as an orbit can be watched; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
     its mission time moved on by the time away. Behaviour and the helm's sustained frame rate (EMU+SW: relative only)."""
-    b = button(state(), 'exc.helm')
-    need('helm: Helm is a touch button of the walk', b, buttons=[x[0] for x in state().get('buttons', [])])
-    tap_at(centre(b[2]))
+    need('helm: Helm is behind More in the walk', pick_more('Helm'), panel=[x[0] for x in state().get('panel', [])])
     s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.warp_up'), 600)
     h0 = wait_sess(lambda s_: s_.get('perspective') == 'helm' and s_.get('flight', {}).get('phase'), 60)
     need('helm: the helm opens in the same session with the flight', s and h0, session=h0 or sess())
@@ -863,11 +859,11 @@ def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, ne
     t_left = time.monotonic()
     left = sess().get('flight', {})
     tap_at(centre(button(state(), 'helm.inside')[2]))
-    s = until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'exc.helm'), 600)
+    s = until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'touch.menu'), 600)
     w = wait_sess(lambda s_: s_.get('perspective') == 'interior' and s_.get('flight', {}).get('met_s', 0) > left.get('met_s', 0), 60)
     record_check('helm: the ship flies on while the visitor walks', s and w, flight=(w or sess()).get('flight', {}))
     time.sleep(3)
-    tap_at(centre(button(state(), 'exc.helm')[2]))
+    need('helm: Helm is behind More again', pick_more('Helm'))
     s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.warp_up'), 600)
     back = wait_sess(lambda s_: s_.get('perspective') == 'helm', 60)
     away = time.monotonic() - t_left
@@ -880,7 +876,7 @@ def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, ne
     metrics['helm'] = {'fps_at_pace': fps, 'step_us': f1.get('step_us'), 'lag_ticks': f1.get('lag_ticks'), 'away_s': round(away, 1),
                        'moved_s': moved, 'class': 'EMU+SW'}
     tap_at(centre(button(state(), 'helm.inside')[2]))
-    until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'exc.eva'), 600)
+    until(lambda s: scene(s).get('scene') == 'excursion' and button(s, 'touch.menu'), 600)
 
 
 def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metrics, timeout=150):
@@ -937,6 +933,18 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
             if not navigates:
                 page.frames(2)
 
+        def pick_more(*labels):
+            """Whether a tap on More and one on an item of these names reached the scene."""
+            s = until(lambda s: button(s, 'touch.menu'), 30)
+            if not s:
+                return False
+            tap_at(centre(button(s, 'touch.menu')[2]))
+            s = until(lambda s: any(item[0] in labels for item in s['panel']), 30)
+            if not s:
+                return False
+            tap_at(centre(next(item[1] for item in s['panel'] if item[0] in labels)))
+            return True
+
         def need(name, ok, **detail):
             record_check(name, ok, **detail)
             if not ok:
@@ -963,9 +971,9 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         page.frames(2)
         page.screenshot(out / 'touch_walk_1_station.png')
         page.send('Emulation.setDeviceMetricsOverride', {**LANDSCAPE, 'deviceScaleFactor': FRAME_BOUND_PHONE_RATIO})
-        ready = until(lambda s: s['move'] == '1d' and s['look'] and button(s, 'exc.view') and button(s, 'exc.map'), 30)
+        ready = until(lambda s: s['move'] == '1d' and s['look'] and button(s, 'touch.menu') and button(s, 'exc.map'), 30)
         s = ready or state() or s
-        record_check('touch walk: weightless line: 1-D stick, look, View and Map', ready,
+        record_check('touch walk: weightless line: 1-D stick, look, More and Map', ready,
                      move=s.get('move'), look=s.get('look'), buttons=[b[0] for b in s.get('buttons', [])])
         s0 = scene(s).get('s', 0.0)
         touch('touchStart', 1, (110, 300))
@@ -991,14 +999,16 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         s = until(lambda s: abs(scene(s).get('yaw', yaw0) - yaw0) > 0.05, 20)
         record_check('touch walk: a look drag turns the view', s, yaw=[yaw0, scene(s).get('yaw') if s else None])
         s = state()
-        for bid in ('exc.map', 'exc.view', 'exc.view', 'exc.map'):
-            b = button(state(), bid)
-            if b:
+        for press in ('Map', 'view', 'view', 'Map'):
+            if press == 'view':
+                pick_more('From your eyes', 'From behind')
+                until(lambda s: not s['mode'], 30)
+            elif b := button(state(), 'exc.map'):
                 tap_at(centre(b[2]))
         s = until(lambda s: s['triggered'][-4:] == ['exc.map', 'exc.view', 'exc.view', 'exc.map'], 20)
-        record_check('touch walk: Map and View answer by touch', s, triggered=(s or state()).get('triggered', [])[-4:])
+        record_check('touch walk: Map and the view behind More answer by touch', s, triggered=(s or state()).get('triggered', [])[-4:])
         page.screenshot(out / 'touch_walk_3_after.png')
-        session_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics)
+        session_leg(page, state, until, button, pick_more, tap_at, centre, scene, record_check, need, out, metrics)
         errors = [t_ for k, t_ in traffic.since((0, 0))[1] if k in ('error', 'exception') and not t_.startswith('   at:')]
         record_check('touch walk: no engine or script errors', not errors and not traffic.crashed, errors=errors[:5])
         metrics['touch_walk'] = {'seconds': round(time.monotonic() - t_start, 1)}

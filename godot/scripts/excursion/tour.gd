@@ -8,6 +8,7 @@ extends RefCounted
 
 const KEPT_TO_M := 1.0 / 1024.0                          # a power of two reads back from the stored text to the last bit
 const REACH_M := 3.0
+const SETS_OUT_M := 1.0                                  # a place the visitor stands in from the start is ticked without words
 const BEACON_HEIGHT_M := 2.2
 const LABEL_BELOW_THE_TOP_M := 0.15
 const BEACON_RADIUS_M := 0.22
@@ -266,8 +267,8 @@ func step() -> void:
 			if complete():
 				finished_s = WfSession.clock_s
 				host.say(summary())
-			else:
-				host.say("[x] %s · %d of %d done" % [_done_line(cp), done_count(), checkpoints.size()])
+			elif walked_m > SETS_OUT_M:
+				host.say("[x] " + _done_line(cp) + ("" if WfInput.compact() else " · %d of %d done" % [done_count(), checkpoints.size()]))
 	if changed:
 		_refresh()
 
@@ -313,7 +314,7 @@ func waypoint() -> Dictionary:
 	if here == goal and cp["kind"] in ["point", "back", "deck"]:
 		return WfDeckWay.waypoint(host, int(cp["ring"]), cp["p"], str(cp["title"]))
 	if here == goal and cp["kind"] == "lap":
-		return {}
+		return _onward_round_the_ring(int(cp["ring"]))
 	if here.begins_with("RING_"):
 		var k := 0 if here == "RING_A" else 1
 		return WfDeckWay.waypoint(host, k, _landing(k), "Ladder to the trunk")
@@ -328,6 +329,24 @@ func waypoint() -> Dictionary:
 		return {"p": cp["p"], "frame": host.frames["STATIONARY"], "label": str(cp["title"])}
 	return {"p": host.opening_point(dest), "frame": host.frames["STATIONARY"], "label": "Ring %s's opening" % "AB"[dest]}
 
+const LAP_AHEAD_RAD := TAU / 4.0
+
+## The shorter way to where the visitor has not walked yet on ring k's deck.
+func _onward_round_the_ring(k: int) -> Dictionary:
+	var bins: PackedByteArray = host.progress["RING_" + "AB"[k]]["bins"]
+	var here: int = host.deck_bin(k)
+	var onward := 1
+	for away in bins.size():
+		if bins[(here + away) % bins.size()] == 0:
+			break
+		if bins[posmod(here - away, bins.size())] == 0:
+			onward = -1
+			break
+	var ahead: Vector3 = host.actor.global_position.rotated(Vector3.RIGHT, LAP_AHEAD_RAD * onward)
+	var w := WfDeckWay.waypoint(host, k, ahead, "Round ring %s" % "AB"[k])
+	w["distance_m"] = WfDeckWay.length_m(WfDeckWay.circuit_points(host, k)) * bins.count(0) / bins.size()
+	return w
+
 func waypoint_world(w: Dictionary) -> Vector3:
 	return WfDeckWay.world_place(w)
 
@@ -336,6 +355,8 @@ func waypoint_world(w: Dictionary) -> Vector3:
 func header() -> String:
 	if complete():
 		return "Tour complete"
+	if WfInput.compact():
+		return "Next: %s · %d of %d done" % [checkpoints[suggested]["title"], done_count(), checkpoints.size()]
 	return "%d of %d done · Next: %s" % [done_count(), checkpoints.size(), checkpoints[suggested]["title"]]
 
 func goal_text() -> String:
@@ -352,7 +373,7 @@ func deck_step() -> String:
 	var cp: Dictionary = checkpoints[suggested]
 	if current_zone() != cp["zone"]:
 		return "Follow the marker to the ladder, then press %s to climb to the trunk." % host.key("exc.use")
-	if cp["kind"] == "lap":
+	if cp["kind"] == "lap" and not WfInput.compact():
 		return "Walk on in the same direction: %d %% of the ring done." % int(host.walked_percent(int(cp["ring"])))
 	return ""
 

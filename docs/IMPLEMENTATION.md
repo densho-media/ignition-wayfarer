@@ -544,7 +544,7 @@ clock (ship time since boarding; it survives a perspective change and, in the br
 visitor's place as the manifest `component_id` (and `WF_` node) of the nearest exported part, and the ship scene and manifest, loaded
 once by the first perspective (`WfSession.ship_scene()`, `manifest()`) and reused by the other. A scene calls
 `WfSession.enter(name, ship, locator)` in `_ready` and changes perspective only with `WfSession.switch("interior" | "exterior")`
-(the walk's Outside touch button or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
+(the walk's Outside behind More on touch or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
 perspective, place, the place left from, switch times, loads); the `walk` part of `web_check.py` checks the round trip on a phone.
 
 **Streaming (#122, #204).** `web/play/shell.html` downloads the resource packs and `WfPacks` (`scripts/packs.gd`) mounts them. Ten seconds after the

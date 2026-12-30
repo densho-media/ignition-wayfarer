@@ -134,7 +134,7 @@ func _build_open_button() -> void:
 	open_button.focus_mode = Control.FOCUS_NONE
 	open_button.custom_minimum_size = Vector2(118, 44)
 	open_button.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
-	open_button.pressed.connect(func(): enter(_nearest_set()))
+	open_button.pressed.connect(open)
 	add_child(open_button)
 
 func _button(text: String, tip: String, action: Callable, icon := "") -> Button:
@@ -188,6 +188,9 @@ func _nearest_set() -> int:
 	return best
 
 # ---- in and out ------------------------------------------------------------------------------------------------------------------------------
+
+func open() -> void:
+	enter(_nearest_set())
 
 func enter(i: int) -> void:
 	if sets.is_empty() or active:
@@ -397,11 +400,11 @@ func _light_the_set() -> void:
 		near[i][1].visible = true
 
 func _process(dt: float) -> void:
-	open_button.visible = not active and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and host.actor != null and host.layer.visible \
+	open_button.visible = not active and not WfInput.uses_touch_labels() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and host.actor != null and host.layer.visible \
 		and not (host.ship_map != null and host.ship_map.visible) and not WfInput.modal()
 	var view := get_viewport().get_visible_rect().size
 	open_button.modulate.a = WfRestingControls.opacity
-	open_button.text = "Set view" if WfInput.uses_touch_labels() else "Set view  F8"
+	open_button.text = "Set view  F8"
 	open_button.position = Vector2(view.x - open_button.size.x - 12.0, (host.ring_map.position.y + host.ring_map.size.y + 10.0) if host.ring_map != null else 74.0)
 	if open_button.visible and _under_a_card(open_button.get_global_rect()):
 		open_button.visible = false
