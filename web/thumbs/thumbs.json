@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "92186f6",
+ "git_revision": "cdf73e3",
  "thumbs": {
   "home": {
    "class": "MODEL",
@@ -12,7 +12,7 @@
    ],
    "files": {
     "home-960.webp": {
-     "bytes": 17926,
+     "bytes": 17848,
      "quality": 78,
      "size": [
       960,
@@ -20,7 +20,7 @@
      ]
     },
     "home-1920.webp": {
-     "bytes": 48602,
+     "bytes": 49178,
      "quality": 78,
      "size": [
       1920,
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "cdf73e3",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -56,7 +56,7 @@
    ],
    "files": {
     "home-tall-480.webp": {
-     "bytes": 7710,
+     "bytes": 7644,
      "quality": 78,
      "size": [
       480,
@@ -64,7 +64,7 @@
      ]
     },
     "home-tall-960.webp": {
-     "bytes": 22280,
+     "bytes": 22254,
      "quality": 78,
      "size": [
       960,
@@ -72,7 +72,7 @@
      ]
     }
    },
-   "revision": "92186f6",
+   "revision": "cdf73e3",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",

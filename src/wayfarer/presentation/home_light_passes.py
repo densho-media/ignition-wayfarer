@@ -1,13 +1,13 @@
 """One linear EXR per light source of the home picture, at unit emission: the sun, each blade station, the 3,000 K engine rims, the loop
-armour. The camera never moves, so every moment of the ignition is a weighted sum of these (ignition.py).
+armour. The camera never moves, so every moment of the ignition is a weighted sum of these (home_ignition.py).
 
-    /snap/bin/blender -b --python work/home-ignition/light_passes.py -- --out runs/ignite/home --view home [--samples 64] [--scale 1] [--only sun]
+    /snap/bin/blender -b --python src/wayfarer/presentation/home_light_passes.py -- --out runs/ignite/home --view home [--samples 64] [--scale 1] [--only sun]
 """
 from pathlib import Path
 import argparse
 import json
 import sys
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT/'src/wayfarer'), str(ROOT/'src/wayfarer/build'), str(ROOT/'src/wayfarer/presentation')]
 import bpy
 import home_picture

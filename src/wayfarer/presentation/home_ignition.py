@@ -1,7 +1,7 @@
-"""The ignition of the home picture, mixed from the light passes (light_passes.py): every source glows as a grey body at its own
+"""The ignition of the home picture, mixed from the light passes (home_light_passes.py): every source glows as a grey body at its own
 temperature, the exhaust edge is integrated along each camera ray, and one camera exposure closes down as the glow builds.
 
-    /snap/bin/blender -b --python work/home-ignition/ignition.py -- --passes runs/ignite/home --out runs/ignite/stills --stills
+    /snap/bin/blender -b --python src/wayfarer/presentation/home_ignition.py -- --passes runs/ignite/home --out runs/ignite/stills --stills
 """
 from pathlib import Path
 import argparse
@@ -12,7 +12,7 @@ import numpy as np
 import OpenImageIO as oiio
 import PyOpenColorIO as ocio
 import bpy
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT/'src/wayfarer')]
 import look
 import vertex_cluster
@@ -149,7 +149,7 @@ def visible_glow(kelvin):
 
 
 def film(picture, path, part, parts):
-    """One slice of the film as a lossless file; make_film.sh joins the slices."""
+    """One slice of the film as a lossless file; tools/home_ignition_film.sh joins the slices."""
     import subprocess
     frames = range(round(END_S*FPS))[part*round(END_S*FPS)//parts:(part+1)*round(END_S*FPS)//parts]; height, width = picture.sun.shape[:2]
     encoder = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{height}', '-r', str(FPS),
