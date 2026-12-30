@@ -1,4 +1,4 @@
-"""A hole in one closed section of ring A: how its air leaves, what foam and new air do about it, and when its doors can be opened.
+"""A hole in one closed section of a habitat ring: how its air leaves, what foam and new air do about it, and when its doors can be opened.
 Standard library only. data/ring_leak.toml holds the choices; Godot repeats `advance` (godot/scripts/systems/ring_leak.gd) and must
 reproduce `checkpoints` before it shows a leak.
 
@@ -38,8 +38,8 @@ def params(s, leak):
     air = s['habitat']['atmosphere']
     pressure_pa = air['cabin_pressure_kpa']*1000.0
     density = ring_circulation.gas_density(s)
-    sections = {c['id']: c for c in ring_circulation.compartments(s, 1)}
-    doors = ring_circulation.doors(s, 1)
+    sections = {c['id']: c for ring in (1, 2) for c in ring_circulation.compartments(s, ring)}
+    doors = [d for ring in (1, 2) for d in ring_circulation.doors(s, ring)]
     outflow = choked_flow_kg_s(math.pi*leak['hole']['diameter_m']**2/4, leak['hole']['discharge'], pressure_pa, density,
                                leak['air']['heat_capacity_ratio'])
     return {'pressure_kpa': air['cabin_pressure_kpa'], 'oxygen_share': air['o2_fraction'], 'full_outflow_kg_s': outflow,

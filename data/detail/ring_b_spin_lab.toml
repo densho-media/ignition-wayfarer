@@ -16,7 +16,7 @@ summary = "Spin lab: an arm that lets a ball go over a scale on the deck, a smal
 anchor = "WF-RING-B.BAY.2.075"
 zone = "ring-B bay 75 deg, spin lab beside the ring exit (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
 classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
-envelope_min = [-0.186, -2.62, -3.50]
+envelope_min = [-0.186, -2.62, -1.08]
 envelope_max = [1.411, 0.01, 3.50]
 
 [params.bay]

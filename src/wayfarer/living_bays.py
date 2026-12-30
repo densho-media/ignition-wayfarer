@@ -1,4 +1,4 @@
-"""The galley, the long table and the wash room of ring A (issue #388): their common bay frame, the physics each room shows, the places the crew
+"""The galley and the long table of ring A and the wash rooms of both rings (issues #388, #390): their common bay frame, the physics each room shows, the places the crew
 routines can use and the document the walk reads. Standard library only.
 
 A place in a bay is (u, height, along): metres forward of the ring's centreline, above the corridor floor and round the ring from the bay's middle.
@@ -10,13 +10,15 @@ import math
 import sys
 from pathlib import Path
 
+import crew_dynamics
 import habitat_ring
 import production_detail as pd
 import ring_circulation
 
 FILE = 'wf_living_rooms.json'
 SCHEMA = 'WF_LIVING_ROOMS'
-GALLEY, TABLE, WASH = 'RA.GAL', 'RA.TBL', 'RA.WSH'
+GALLEY, TABLE, WASH, WASH_B = 'RA.GAL', 'RA.TBL', 'RA.WSH', 'RB.WSH'
+RINGS = {1: 'RING_A', 2: 'RING_B'}
 G0 = 9.80665
 FORWARD = (1.0, 0.0, 0.0)
 AIR_KG_M3 = 1.2
@@ -128,13 +130,13 @@ def spin_rad_s(s):
     return habitat_ring.omega(s)
 
 
-def falls(s, from_height_m, to_height_m, share=1.0):
-    """(height, metres round the ring) after `share` of the fall of a thing let go at rest in ring A, which turns toward growing angles: it flies
-    straight on and the floor overtakes it, so it always lands behind its own "straight down"."""
+def falls(s, from_height_m, to_height_m, share=1.0, ring=1):
+    """(height, metres round the ring toward growing angles) after `share` of the fall of a thing let go at rest in a ring: it flies straight on and
+    the floor overtakes it, so it always lands behind its own "straight down". Ring A turns toward growing angles, ring B the other way."""
     top, bottom, rate = floor_radius_m(s)-from_height_m, floor_radius_m(s)-to_height_m, spin_rad_s(s)
     turned = share*math.sqrt((bottom/top)**2-1)
     radius = top*math.sqrt(1+turned**2)
-    return floor_radius_m(s)-radius, (math.atan(turned)-turned)*radius
+    return floor_radius_m(s)-radius, crew_dynamics.ring_sign(s, ring-1)*(math.atan(turned)-turned)*radius
 
 
 def drops_fall(s, from_height_m, to_height_m, drop_m, step_s=0.0005):
@@ -229,18 +231,22 @@ def bay_angle_deg(s, assembly):
     return int(pd.pack_assemblies(s)[assembly]['anchor'].rsplit('.', 1)[1])
 
 
+def ring_of(s, assembly):
+    return int(pd.pack_assemblies(s)[assembly]['anchor'].rsplit('.', 2)[1])
+
+
 def in_ring(s, room, u, height, along):
     middle, r = math.radians(bay_angle_deg(s, room)), floor_radius_m(s)
     return ring_circulation.radial(u, r-height, middle+along/r)
 
 
 def in_ship(s, room, u, height, along):
-    return [round(v, 5) for v in ring_circulation.at_index(s, 1, in_ring(s, room, u, height, along))]
+    return [round(v, 5) for v in ring_circulation.at_index(s, ring_of(s, room), in_ring(s, room, u, height, along))]
 
 
 def direction_in_ship(s, room, along, u, up, side):
     angle = math.radians(bay_angle_deg(s, room))+along/floor_radius_m(s)
-    return [round(v, 5) for v in ring_circulation.at_index(s, 1, ring_circulation.sector_dir(angle, (u, -up, side)), False)]
+    return [round(v, 5) for v in ring_circulation.at_index(s, ring_of(s, room), ring_circulation.sector_dir(angle, (u, -up, side)), False)]
 
 
 def crew_place(s, duty):
@@ -276,13 +282,12 @@ def _unit(v):
 # The document ---------------------------------------------------------------------------------------------------------------------------------
 
 def spill(s, room, u, from_height_m, to_height_m, along, node):
-    height, beside = falls(s, from_height_m, to_height_m)
+    height, beside = falls(s, from_height_m, to_height_m, ring=ring_of(s, room))
     return dict(node=node, from_m=in_ship(s, room, u, from_height_m, along), straight_down_m=in_ship(s, room, u, to_height_m, along),
                 lands_m=in_ship(s, room, u, to_height_m, along+beside), beside_m=round(abs(beside), 4), catch_radius_m=round(floor_radius_m(s)-to_height_m, 5))
 
 
-def document(s):
-    """What the walk shows in the switched-on rooms; {} while all of them are off."""
+def rooms_of_ring_a(s):
     rooms = {}
     if pd.enabled(s, GALLEY):
         q = pd.params(s, pack_of(s, GALLEY))
@@ -295,16 +300,33 @@ def document(s):
                               cradles=[dict(node=pd.object_name(TABLE, f'cradle_{k}'), bowls=pd.object_name(TABLE, f'bowls_{k}'), pivot_m=in_ship(s, TABLE, pu, ph, along),
                                             axis=direction_in_ship(s, TABLE, along, 0.0, 0.0, 1.0)) for k, along in enumerate(cradle_stations(q), 1)])
     if pd.enabled(s, WASH):
-        q = pd.params(s, pack_of(s, WASH))
-        rooms['wash'] = dict(shower=dict(use_at_m=in_ship(s, WASH, 0.30, 1.2, q['shower_along_m']+q['shower_use_beside_m']),
-                                         **spill(s, WASH, q['shower_u_m'], q['shower_head_height_m'], q['tray_height_m'], q['shower_along_m'], pd.object_name(WASH, 'rain'))),
-                             washer=dict(use_at_m=in_ship(s, WASH, 0.45, 1.0, q['washer_along_m'][1]), quiet_door=q['quiet_door'], turns_per_s=q['shown_turns_per_s'], runs_s=q['runs_s'],
-                                         drums=[dict(node=pd.object_name(WASH, f'drum_{k}'), middle_m=in_ship(s, WASH, q['drum_u_m'], q['drum_height_m'], along),
-                                                     axis=direction_in_ship(s, WASH, along, 1.0, 0.0, 0.0)) for k, along in enumerate(q['washer_along_m'], 1)]))
-    if not rooms:
+        rooms['wash'] = wash_room(s, WASH, pd.params(s, pack_of(s, WASH)))
+    return rooms
+
+
+def rooms_of_ring_b(s):
+    if not pd.enabled(s, WASH_B):
         return {}
-    places = [crew_place(s, duty) for duty in CREW_PLACES+(seats(s) if 'table' in rooms else []) if pd.enabled(s, duty['room'])]
-    return dict(schema=SCHEMA, version=1, status='PROTOTYPE', note='Rooms of ring A at half weight. Places for roles, not persons.', ring='RING_A', rooms=rooms, crew_places=places)
+    import pack_ring_b_survival
+    return {'wash': wash_room(s, WASH_B, pack_ring_b_survival.params(s, WASH_B))}
+
+
+def wash_room(s, room, q):
+    return dict(shower=dict(use_at_m=in_ship(s, room, 0.30, 1.2, q['shower_along_m']+q['shower_use_beside_m']),
+                            **spill(s, room, q['shower_u_m'], q['shower_head_height_m'], q['tray_height_m'], q['shower_along_m'], pd.object_name(room, 'rain'))),
+                washer=dict(use_at_m=in_ship(s, room, 0.45, 1.0, q['washer_along_m'][1]), quiet_door=q['quiet_door'], turns_per_s=q['shown_turns_per_s'], runs_s=q['runs_s'],
+                            drums=[dict(node=pd.object_name(room, f'drum_{k}'), middle_m=in_ship(s, room, q['drum_u_m'], q['drum_height_m'], along),
+                                        axis=direction_in_ship(s, room, along, 1.0, 0.0, 0.0)) for k, along in enumerate(q['washer_along_m'], 1)]))
+
+
+def document(s):
+    """What the walk shows in the switched-on rooms; {} while all of them are off."""
+    rings = {ring: rooms for ring, rooms in ((RINGS[1], rooms_of_ring_a(s)), (RINGS[2], rooms_of_ring_b(s))) if rooms}
+    if not rings:
+        return {}
+    in_ring_b = [dict(duty, id=f"{duty['id']}_b", room=WASH_B) for duty in CREW_PLACES if duty['room'] == WASH]
+    places = [crew_place(s, duty) for duty in CREW_PLACES+(seats(s) if pd.enabled(s, TABLE) else [])+in_ring_b if pd.enabled(s, duty['room'])]
+    return dict(schema=SCHEMA, version=2, status='PROTOTYPE', note='Rooms of the rings at half weight. Places for roles, not persons.', rings=rings, crew_places=places)
 
 
 def write(s, path):
@@ -332,7 +354,7 @@ if __name__ == '__main__':
     from spec import load
     spec = load()[0]
     for q in spec['detail_packs'].values():
-        if set(q['assembly']) & {GALLEY, TABLE, WASH}:
+        if set(q['assembly']) & {GALLEY, TABLE, WASH, WASH_B}:
             q['pack']['enabled'] = True
     print(json.dumps(document(spec), indent=1, ensure_ascii=False))
     print(json.dumps(numbers(spec), indent=1), file=sys.stderr)
