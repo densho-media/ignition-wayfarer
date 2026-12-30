@@ -9,6 +9,7 @@ const FAN_AT := 0.34
 const SPECKS_AT_MOST := 46
 const LEVER_ROOM_PX := 58.0
 const SAYS_PX := 34.0
+const ROUND_THE_NAMES := 0.86
 
 var _lending: WfRingLending
 var _at := {}
@@ -80,8 +81,11 @@ func _draw_the_fan(on: CanvasItem, at: Vector2, ring: String, is_dark: bool, now
 	if is_broken:
 		on.draw_line(at - Vector2.ONE * px * 0.7, at + Vector2.ONE * px * 0.7, WfMenuLook.WARNING, 4.0, true)
 
+## Upright, the names stand between the rings, so the way bows round them.
 func _draw_the_way(on: CanvasItem, now_s: float) -> void:
 	var from: Vector2 = _at[_lending.mine]
 	var to: Vector2 = _at[_lending.theirs]
-	var ahead := (to - from).normalized()
-	WfMenuLook.flow(on, PackedVector2Array([from + ahead * _px * FAN_AT, to - ahead * _px * FAN_AT]), WfMenuLook.CHOSEN, true, now_s)
+	var leaves := Vector2.RIGHT * _px * FAN_AT if upright else (to - from).normalized() * _px * FAN_AT
+	var arrives := leaves if upright else -leaves
+	var bows := Vector2.RIGHT * _px * ROUND_THE_NAMES if upright else Vector2.ZERO
+	WfMenuLook.flow(on, PackedVector2Array([from + leaves, (from + to) * 0.5 + bows, to + arrives]), WfMenuLook.CHOSEN, true, now_s)

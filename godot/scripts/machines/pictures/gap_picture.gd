@@ -6,6 +6,8 @@ extends WfMenuPicture
 const LEVER_ROOM_PX := 56.0
 const RIBS := 7
 const RIB_PASSES_S := 0.7
+const NAMED_IN_PX := 160.0
+const CLEAR_OF_THE_NAME_PX := 24.0
 
 var _exit: WfMachine
 var _rings := {}
@@ -18,7 +20,7 @@ func arrange(places: Array, within: Rect2) -> void:
 	upright = within.size.y > within.size.x
 	area = within
 	var free := Rect2(within.position + Vector2(0, 18.0), within.size - Vector2(0, LEVER_ROOM_PX + 36.0))
-	var wide := minf(free.size.x * 0.36, free.size.y * 0.72)
+	var wide := minf(free.size.x * 0.36, maxf(free.size.y * 0.72, NAMED_IN_PX))
 	var middle := free.get_center().x
 	var gap := wide * 0.42
 	var tall := free.size.y * 0.72
@@ -53,6 +55,7 @@ func _draw_a_ring(on: CanvasItem, ring: String, now_s: float) -> void:
 	for i in RIBS:
 		var down := fposmod(float(i) / RIBS + (now_s / RIB_PASSES_S / RIBS if passes else 0.0), 1.0)
 		var y := body.position.y + 6.0 + down * (body.size.y - 12.0)
-		on.draw_line(Vector2(body.position.x + 6.0, y), Vector2(body.end.x - 6.0, y), Color(ink, 0.4), 2.0, true)
+		if absf(y - body.get_center().y) > CLEAR_OF_THE_NAME_PX:
+			on.draw_line(Vector2(body.position.x + 6.0, y), Vector2(body.end.x - 6.0, y), Color(ink, 0.4), 2.0, true)
 	WfMenuLook.write(on, "Ring %s" % ring, body.get_center() - Vector2(0, 9.0), WfMenuLook.TITLE_PX, WfMenuLook.INK)
 	WfMenuLook.write(on, "%d m/s" % roundi(_exit.passes_m_s()) if passes else "stands still for you", body.get_center() + Vector2(0, 13.0), WfMenuLook.NOTE_PX, ink)

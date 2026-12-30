@@ -86,17 +86,32 @@ func mend_and_come_home() -> void:
 # One ring alone -------------------------------------------------------------------------------------------------------------------------------
 
 func live_alone() -> void:
-	var was_on := live.model.equipment.map(func(e): return str(e["id"])).filter(func(id): return live.is_on(theirs, id))
-	_begin(Beat.ALONE, {"was_on": was_on})
+	_begin(Beat.ALONE, {"was_on": _machines_running(theirs), "lamps": _farm_lamps(theirs)})
 	_everybody_to(mine)
-	for id in was_on:
+	for id in _story()["was_on"]:
 		live.switch(theirs, id, false)
+	for bed in _story()["lamps"]:
+		WfFoodBeds.set_level(live, bed, 0, theirs)
 
 func open_the_other_ring() -> void:
 	for id in _story()["was_on"]:
 		live.switch(theirs, id, true)
+	for bed in _story()["lamps"]:
+		WfFoodBeds.set_level(live, bed, int(_story()["lamps"][bed]), theirs)
 	_everybody_home()
 	WfSession.habitat.erase(KEPT_AS)
+
+## The farm lamps follow the level of their beds, not a switch of their own (WfProvisionedServices).
+func _machines_running(ring: String) -> Array:
+	return live.model.equipment.map(func(e): return str(e["id"])).filter(func(id): return live.is_on(ring, id) and not id in live.provisions.q["lamp_W"])
+
+func _farm_lamps(ring: String) -> Dictionary:
+	var levels := {}
+	for bed in live.provisions.beds[ring]:
+		var level := WfFoodBeds.level(live, bed["id"], ring)
+		if bed["lamp"] != WfFoodBeds.RESTS_AT_FIRST and level > 0:
+			levels[bed["id"]] = level
+	return levels
 
 ## Whole days until this ring's clean water no longer covers a day, by the water model itself.
 func water_lasts_days() -> int:

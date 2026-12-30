@@ -41,8 +41,11 @@ func _live_alone(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMac
 	var live := points.live
 	var help: WfRingLending = machine.lending
 	var equipment: Array = live.model.equipment.map(func(e): return e["id"])
-	var was_on := equipment.filter(func(id): return live.is_on(help.theirs, id))
+	var running := func(): return equipment.filter(func(id): return live.is_on(help.theirs, id) and not id in live.provisions.q["lamp_W"])
+	var lamps := func(): return live.stocks(help.theirs)["beds"].values().map(func(bed): return int(bed["level"]))
+	var left := [running.call(), lamps.call()]
 	points.sheet.pull(2)
+	await _hours(check, live, SHOWN_H)
 	check._expect(help.beat() == WfRingLending.Beat.ALONE and not equipment.any(func(id): return live.is_on(help.theirs, id)), "the other ring is not shut down")
 	var water_kg := float(live.stocks(help.mine)["potable"])
 	var began_s := live.log.now_s
@@ -55,7 +58,7 @@ func _live_alone(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMac
 	await check.player.shot("alone_" + help.mine, points.centre(points.open))
 	_kept(check, live)
 	check.host.use()
-	check._expect(help.beat() == WfRingLending.Beat.NONE and equipment.filter(func(id): return live.is_on(help.theirs, id)) == was_on, "the other ring does not come back as it was")
+	check._expect(help.beat() == WfRingLending.Beat.NONE and [running.call(), lamps.call()] == left, "the other ring does not come back as it was")
 	await _hours(check, live, SHOWN_H)
 	check._expect(live.waits() == WfLiveRing.Waits.FOR_NOTHING, "the reopened ring harms its people")
 
