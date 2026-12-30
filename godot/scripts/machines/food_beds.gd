@@ -67,6 +67,10 @@ static func let_days_go_by(live: WfLiveRing, days: float) -> void:
 	for ring in WfRingProvisions.RINGS:
 		live.provide(["swap", ring])
 
+## The ring was too warm for people and has not cooled down enough for the lamps yet (WfProvisionedServices).
+static func lamps_rest(live: WfLiveRing) -> bool:
+	return live.log.play.st["pv"].get("lamps_rest", {}).get(RING, false)
+
 static func is_day(live: WfLiveRing, id: String) -> bool:
 	return live.provisions.in_photoperiod(crop(live, id), bed(live, id), live.log.now_s)
 

@@ -5,6 +5,7 @@ extends WfRingServices
 ## to the air and take from it. No equation of its own.
 
 const AHEAD_STEP_S := 3600.0
+const LAMPS_BACK_BELOW_K := 1.0         # PROTOTYPE
 
 var provisions: WfRingProvisions
 
@@ -25,11 +26,15 @@ func step(st: Dictionary, dt: float) -> void:
 func before_step(st: Dictionary) -> void:
 	_switch_lamps(st["pv"], st)
 
-## The farm lamps as their beds want them; in a ring too warm for people they rest, because its cooler cannot carry both.
+## The farm lamps as their beds want them. In a ring too warm for people they rest until it is well below that, because its cooler cannot carry
+## both; without the gap they would flicker at the limit.
 func _switch_lamps(pv: Dictionary, st: Dictionary) -> void:
 	provisions.switch_lamps(pv, st)
+	var rest: Dictionary = pv.get_or_add("lamps_rest", {})
 	for ring in RINGS:
-		if float(st["ring"][ring]["T"]) > float(p["T_max"]):
+		var rests_above_K := float(p["T_max"]) - (LAMPS_BACK_BELOW_K if rest.get(ring, false) else 0.0)
+		rest[ring] = float(st["ring"][ring]["T"]) > rests_above_K
+		if rest[ring]:
 			for lamp in provisions.q["lamp_W"]:
 				if bool(st["ring"][ring]["on"][lamp]):
 					set_on(st, ring, lamp, false)

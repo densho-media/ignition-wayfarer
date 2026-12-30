@@ -723,7 +723,7 @@ They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. 
 its own. Its `join()` turns the live ring to the layout "farms" as soon as one of these bays stands in the ship: ring A's Garden lamps rest, salad and
 tomatoes start in full light, potatoes at two thirds and wheat at one third, because the ring's cooler does not carry the Garden and the farms together
 (31 °C). `WfLiveRing.opening` is where a machine sets such a first state. In a ring too warm for
-people (over 27 °C) the farm lamps rest by themselves (`WfProvisionedServices`), otherwise the ring would not cool down again after its loops stood still. When a food panel skips days, `let_days_go_by()` has the crew change the water bay's
+people (over 27 °C) the farm lamps rest by themselves until it is 1 K cooler (`WfProvisionedServices`), otherwise the ring would not cool down again after its loops stood still. When a food panel skips days, `let_days_go_by()` has the crew change the water bay's
 membranes meanwhile. Counted: one farm bay each of leaf and staple gives about 6 % of the crew's calories;
 all calories take about 15 bays of potatoes, all oxygen about 10. The Garden gets no food credit in the pantry's days. OPEN, and shown without a
 number: what mushrooms and cultures yield.

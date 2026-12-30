@@ -48,7 +48,7 @@ func oxygen_people_a_day() -> float:
 func tells() -> String:
 	if not runs():
 		return "In the dark plants stand still. They breathe oxygen in, like you."
-	if live.is_too_warm(letter()):
+	if WfFoodBeds.lamps_rest(live):
 		return "The ring is too warm. The lamps rest until it cools."
 	var asleep := BEDS.filter(func(bed): return not WfFoodBeds.is_day(live, bed))
 	if asleep.size() == BEDS.size():
