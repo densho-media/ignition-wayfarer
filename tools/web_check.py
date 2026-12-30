@@ -839,22 +839,33 @@ def lost_session(chrome, traffic, last_check):
 
 
 def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess):
-    """WF-9 (#93): fly while exploring, on the phone. Helm (the walk's utility row) opens the helm; Warp + four times runs the mission
-    clock thousands of times faster, as fast as an orbit can be watched; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
+    """WF-9 (#93): fly while exploring, on the phone. Helm (the walk's utility row) opens the helm; a course is set on the chart, the tow is
+    skipped, and Time + four times runs the mission clock thousands of times faster, as fast as an orbit can be watched; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
     its mission time moved on by the time away. Behaviour and the helm's sustained frame rate (EMU+SW: relative only)."""
     b = button(state(), 'exc.helm')
     need('helm: Helm is a touch button of the walk', b, buttons=[x[0] for x in state().get('buttons', [])])
     tap_at(centre(b[2]))
-    s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.warp_up'), 600)
+    s = until(lambda s: scene(s).get('scene') == 'helm' and scene(s).get('next'), 600)
     h0 = wait_sess(lambda s_: s_.get('perspective') == 'helm' and s_.get('flight', {}).get('phase'), 60)
     need('helm: the helm opens in the same session with the flight', s and h0, session=h0 or sess())
+    record_check('helm: moored, only the way out and the other places are offered', not button(s, 'helm.warp_up') and not button(s, 'helm.throttle_up'), buttons=[x[0] for x in s.get('buttons', [])])
+    tap_at(centre(scene(s)['next']))
+    chart = until(lambda s: scene(s).get('chart') and scene(s).get('next'), 60)
+    need('helm: the chart of destinations opens', chart)
+    time.sleep(0.6)
+    tap_at(centre(scene(state())['next']))
+    need('helm: Set course calls the tugs and Skip leaves them', until(lambda s: button(s, 'helm.skip') and button(s, 'helm.warp_up'), 60), buttons=[x[0] for x in state().get('buttons', [])])
+    tap_at(centre(button(state(), 'helm.skip')[2]))
+    moored_s = h0['flight']['met_s']
+    h0 = wait_sess(lambda s_: s_.get('flight', {}).get('met_s', 0) > moored_s + 3600, 60)
+    need('helm: Skip leaves the tow behind', h0, flight=sess().get('flight', {}))
     for _ in range(4):
         tap_at(centre(button(state(), 'helm.warp_up')[2]))
         time.sleep(0.6)
     def ran_two_seconds_at_pace(flight):
         return flight.get('warp', 0) >= 1000 and flight['met_s'] > h0['flight']['met_s'] + 2 * flight['warp']
     h1 = wait_sess(lambda s_: ran_two_seconds_at_pace(s_.get('flight', {})), 60)
-    record_check('helm: Warp + runs the mission clock thousands of times faster', h1, flight=(h1 or sess()).get('flight', {}))
+    record_check('helm: Time + runs the mission clock thousands of times faster', h1, flight=(h1 or sess()).get('flight', {}))
     fps = []
     for _ in range(10):                                  # the helm's own frame counter over ~10 s at that pace
         time.sleep(1.0)
@@ -868,7 +879,7 @@ def helm_leg(page, state, until, button, tap_at, centre, scene, record_check, ne
     record_check('helm: the ship flies on while the visitor walks', s and w, flight=(w or sess()).get('flight', {}))
     time.sleep(3)
     tap_at(centre(button(state(), 'exc.helm')[2]))
-    s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.warp_up'), 600)
+    s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.inside'), 600)
     back = wait_sess(lambda s_: s_.get('perspective') == 'helm', 60)
     away = time.monotonic() - t_left
     f0, f1 = (w or {}).get('flight', {}), (back or {}).get('flight', {})

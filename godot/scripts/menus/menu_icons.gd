@@ -115,7 +115,7 @@ const OF_ACTION := {
 	"helm.go": "course", "helm.preview": "look", "helm.pause": "pause", "helm.back": "back", "helm.berth": "berth", "helm.practice": "cold", "helm.use": "tasks",
 	"helm.ops": "more", "helm.throttle_up": "flame", "helm.throttle_down": "flame", "helm.yaw_left": "previous", "helm.yaw_right": "next", "helm.pitch_up": "up", "helm.pitch_down": "down",
 	"helm.warp_up": "speed", "helm.warp_down": "clock", "helm.guide": "pointer", "helm.view": "watch", "helm.skip": "next", "helm.camera": "film",
-	"helm.map": "map", "helm.clear": "clear", "helm.test": "ruler", "helm.reset": "berth", "helm.outside": "outside", "helm.inside": "inside",
+	"helm.steer": "stick", "helm.keep": "close", "helm.map": "map", "helm.clear": "clear", "helm.test": "ruler", "helm.reset": "berth", "helm.outside": "outside", "helm.inside": "inside",
 	"exc.use": "hands", "exc.ops": "settings", "exc.view": "film", "exc.jump": "up", "exc.run": "speed", "exc.reset": "again", "exc.map": "ship_map",
 	"exc.next": "next", "exc.guide": "pointer", "exc.eva": "outside", "exc.helm": "helm",
 	"evaops.details": "readings", "evaops.camera": "film", "evaops.vertical": "up_down", "evaops.helm": "helm", "evaops.backpack": "backpack", "evaops.speed": "speed",

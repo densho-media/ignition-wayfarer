@@ -626,6 +626,8 @@ ship in float64 (the floating origin); `save()`/`restore()` keep it in the sessi
 `WfSession.eva_hold()` refuses the spacewalk while the engine thrusts. `solar_view.gd` draws the bodies (Earth and Mars from `godot/textures/planets/`,
 `tools/planet_textures.py`, with `planet.gdshader` and `planet_air.gdshader`), `engine_glow.gd` the four plumes and the hot engine armour with the
 model's thrust (`plume.gdshader`; places from `wf_eva_ops.json` `engines`), `key_symbols.gd` the key signs, `flight_map.gd` the map,
+`helm_thumbs.gd` the helm on a phone: the buttons of the phase, the bow under the left thumb (the ship's own turn rate, its clock at 10x or 30x while
+pushed), two fingers for the distance, the flight in two short lines whose tap opens the readings and the map,
 `distance_test.gd` the far-coordinate test. Check `flight` (`scripts/flight/check_flight.gd`, `res://scenes/helm.tscn -- --training --check-flight`,
 WF_GODOT_FLIGHT) in `runtime-export` and the web package; the `walk` part of `web_check.py` flies the helm leg on a phone.
 

@@ -248,7 +248,7 @@ func _classify(p: Vector2) -> String:
 		return "stick"
 	if _turn_on() and p.x >= vs.x * 0.5 and p.y > vs.y * 0.18:
 		return "rstick"
-	if bool(state.get("look", I.look_wanted())) and I.look_wanted() and p.x >= vs.x * ZONE:
+	if bool(state.get("look", I.look_wanted())) and I.look_wanted() and (p.x >= vs.x * ZONE or str(state.get("move", "")) == ""):
 		return "look"
 	return "none"
 
@@ -897,8 +897,7 @@ func finish_welcome(pref: String) -> void:
 func _welcome_rows() -> Array:
 	var rest := [["touch.menu", "more", "More", "Everything else."], ["touch.help", "why", "Help", "This help and your settings."]]
 	if I.context == "helm":
-		return [["look", "look", "Drag", "Look around the ship."], ["helm.go", "course", "Go to", "Choose a destination. The ship flies there by itself."],
-			["helm.warp_up", "speed", "Warp +", "Speeds up time."]] + rest
+		return [["look", "look", "Drag", "Look around the ship. Two fingers bring it nearer."], ["helm.view", "watch", "View", "Watch from the lookout, a drone or the Yard."]] + rest
 	if I.experience == "exterior":
 		return [["stick", "flight", "Left thumb", "Fly forward, back and sideways. On magnetic boots it walks."], ["rstick", "again", "Right thumb", "Turn."],
 			["evaops.go", "course", "Fly there", "Takes you to the next stop by itself."]] + rest
