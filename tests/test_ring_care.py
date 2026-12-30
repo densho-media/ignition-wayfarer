@@ -54,6 +54,10 @@ class RingTrim(unittest.TestCase):
             self.assertAlmostEqual(sum(step['kg']), 3*self.p['tank_kg'], places=6)
             self.assertGreaterEqual(min(step['kg']), 0.0)
 
+    def test_the_rings_turn_against_each_other(self):
+        rings = ring_trim.contract()['rings']
+        self.assertEqual((rings['RING_A']['turns'], rings['RING_B']['turns']), (1, -1))
+
     def test_the_crew_at_one_table_needs_the_water_the_study_found(self):
         crowd = dict(ring_trim.even(self.p), place=0)
         self.assertAlmostEqual(math.hypot(*ring_trim.imbalance_kg_m(self.p, crowd)), 26880.0, places=6)

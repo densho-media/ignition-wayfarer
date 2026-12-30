@@ -1,5 +1,5 @@
 extends WfFoodMachine
-## The culture bay of ring A: algae, yeast and cell protein. The visitor lays one of them on a plate, with a meal or alone, and sees what the jar
+## The culture bay of a ring: algae, yeast and cell protein. The visitor lays one of them on a plate, with a meal or alone, and sees what the jar
 ## brings and what it does not. How much the tanks bear is open.
 
 const TANKS := [

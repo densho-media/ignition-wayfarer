@@ -58,6 +58,9 @@ func stream_material(stream: Node3D) -> Material:
 func lands() -> Vector3:
 	return _fall.landing()
 
+func starts() -> Vector3:
+	return _fall.place(0.0)
+
 func running() -> bool:
 	return left_s > 0.0
 

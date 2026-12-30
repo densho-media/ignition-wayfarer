@@ -1,6 +1,6 @@
 class_name WfSafetyKit
 extends WfMachine
-## A safety kit beside a door of ring A. It mends the section behind that door, so it stays in reach while the section is shut: the visitor makes a
+## A safety kit beside a door of a ring. It mends the section behind that door, so it stays in reach while the section is shut: the visitor makes a
 ## practice hole there, finds it by the dust, foams it and lets new air in. The hole and the lost air stay (WfRingLeak).
 
 const PACE_H_S := 1.0 / 30.0

@@ -1,5 +1,5 @@
 extends WfFoodMachine
-## The pantry of ring A: open the stores and count the days they last for twelve, with the farm bays and without them.
+## The pantry of a ring: open the stores and count the days they last for twelve, with the farm bays and without them.
 
 const A_ROOM_KG := 1250.0               # as the bay plan has it (lab/studies/habitat-bays)
 const ROOMS := 4                        # two beside a spoke of each ring; the rest lies in the spine
@@ -15,7 +15,7 @@ func _init() -> void:
 	reach_m = 1.35                       # not through the wall of the mushroom bay
 
 func prepare() -> bool:
-	WfFoodBeds.join(live)
+	WfFoodBeds.join(live, letter())
 	return true
 
 func runs() -> bool:

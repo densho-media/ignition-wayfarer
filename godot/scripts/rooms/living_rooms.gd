@@ -1,11 +1,11 @@
 class_name WfLivingRooms
 extends RefCounted
-## Galley, long table and wash room of ring A in the walk (issue #388, src/wayfarer/living_bays.py): what Use does at the soup station, the
+## Galley, long table and wash room of one ring in the walk (issue #388, src/wayfarer/living_bays.py): what Use does at the soup station, the
 ## table, the shower and the washers. Open only where the package holds the rooms; display only, PROTOTYPE values.
 
-const FILE := "res://generated/wf_living_rooms.json"
 const WALK_TARGET := "living_room"
 const REACH_M := 1.3
+const MIRRORED := " It drifts the other way in this ring."
 const POURS_S := 7.0
 const RAINS_S := 9.0
 const WASHER_SPINS_UP_S := 3.0
@@ -23,19 +23,16 @@ var washer_left_s := 0.0
 var washer_pace := 0.0
 
 var _host: WfExcursion
+var _ring_index := 0
 var _ring: Dictionary
 var _nodes := {}
 var _places := {}                         # what Use works -> where it is worked, index pose
 var _table_goal := 0.0
 
-static func open(host: WfExcursion, by_name: Dictionary) -> WfLivingRooms:
-	if WfExcursion.training_requested() or not WfSharedJson.exists(FILE):
-		return null
-	return WfLivingRooms.new(host, by_name, WfSharedJson.read(FILE)["rooms"])
-
-func _init(host: WfExcursion, by_name: Dictionary, rooms: Dictionary) -> void:
+func _init(host: WfExcursion, by_name: Dictionary, ring_index: int, rooms: Dictionary) -> void:
 	_host = host
-	_ring = host.frames[host.ring_ids[0]]
+	_ring_index = ring_index
+	_ring = host.frames[host.ring_ids[ring_index]]
 	for record in host.manifest["nodes"]:
 		if by_name.has(record["node"]):
 			_nodes[str(record.get("source_name", ""))] = by_name[record["node"]]
@@ -76,7 +73,7 @@ func _open_washer(rec: Dictionary) -> void:
 
 ## The nearest thing in reach to work, "" for none.
 func in_reach() -> String:
-	if _host.move != "WALK" or WfFrames.ring_index(_host.walk_zone) != 0:
+	if _host.move != "WALK" or WfFrames.ring_index(_host.walk_zone) != _ring_index:
 		return ""
 	var best := ""
 	var nearest := REACH_M
@@ -109,7 +106,7 @@ func use() -> String:
 				rain.stop()
 				return "shower off"
 			rain.run(RAINS_S)
-			_host.say("The water flies straight on, and the floor turns away under it. It lands %d cm beside the blue mark." % roundi(rain.beside_m * 100.0))
+			_host.say("The water flies straight on, and the floor turns away under it. It lands %d cm beside the blue mark.%s" % [roundi(rain.beside_m * 100.0), MIRRORED if _ring_index == 1 else ""])
 			return "shower on"
 		"table": return _use_the_table()
 		"washer": return _use_the_washer()
@@ -178,10 +175,10 @@ func _ring_turns() -> bool:
 
 func _somebody_in_its_way() -> bool:
 	var people := []
-	if _host.move == "WALK" and WfFrames.ring_index(_host.walk_zone) == 0:
+	if _host.move == "WALK" and WfFrames.ring_index(_host.walk_zone) == _ring_index:
 		people.append(_host.actor.global_position)
 	if _host.mentor != null:
-		people.append_array(_host.mentor.people().filter(func(p: WfDeckPerson): return p.ring == 0).map(func(p: WfDeckPerson): return p.here()))
+		people.append_array(_host.mentor.people().filter(func(p: WfDeckPerson): return p.ring == _ring_index).map(func(p: WfDeckPerson): return p.here()))
 	return people.any(func(at: Vector3): return cradles.any(func(q): return _within_the_swing(q, at)))
 
 func _within_the_swing(cradle: Dictionary, at: Vector3) -> bool:

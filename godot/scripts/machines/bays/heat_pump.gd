@@ -1,5 +1,5 @@
 extends WfMachine
-## The cooling of ring A in its heat bay: two loops, the heat pump and the rim that sends the heat off as light.
+## The cooling of a ring in its heat bay: two loops, the heat pump and the rim that sends the heat off as light.
 
 const LOOPS := ["P1", "P2"]
 const COOLER := "CHX"

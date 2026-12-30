@@ -1,12 +1,23 @@
 extends WfMachine
-## The air unit of ring A in its life-support bay: the fan, and what the CO2 of the people in the ring does with it and without it.
+## The air unit of a ring in its life-support bay: the fan, and what the CO2 of the people in the ring does with it and without it. Once both rings
+## have one, each can lend the other its fan or carry all twelve alone (WfRingLending).
 
 const EQUIPMENT := "CO2"
+const IN_BOTH_RINGS := ["Prod_RA3_GDN_ECLSS", "Prod_RB_AIR_Fan"]
+
+var lending: WfRingLending = null
 
 func _init() -> void:
 	name = "Air unit"
 	icon = "fan"
-	bay = "Prod_RA3_GDN_ECLSS"
+	bay = IN_BOTH_RINGS[0]
+
+func settle_in(points: WfMachinePoints) -> void:
+	if WfMachinePoints.shows_closed_bays() or IN_BOTH_RINGS.all(func(one): return points.part(one) != null):
+		lending = WfRingLending.new(live, letter())
+
+func is_helping() -> bool:
+	return lending != null and lending.beat() != WfRingLending.Beat.NONE
 
 func _is_switched_on() -> bool:
 	return live.is_on(letter(), EQUIPMENT)
@@ -17,6 +28,23 @@ func runs() -> bool:
 func throw_the_lever() -> void:
 	live.switch(letter(), EQUIPMENT, not _is_switched_on())
 
+func levers() -> Array:
+	if lending == null:
+		return super()
+	if is_helping():
+		var next := lending.next_step()
+		return [[WfMenuPlace.make(next[0], next[1], WfMachineLoop.LEVER, "", WfMenuPlace.Tone.MAIN), next[2]]]
+	return super() + lending.offers().map(func(offer): return [WfMenuPlace.make(offer[0], offer[1]), offer[2]])
+
+func lever_after(_pulled: int) -> int:
+	return 0
+
+func state_now() -> String:
+	return str([super(), lending.beat() if lending != null else 0, lending.offers().size() if lending != null else 0])
+
+func touch_picture() -> WfMenuPicture:
+	return WfTwoRingsPicture.new(lending) if is_helping() else super()
+
 func dial() -> Dictionary:
 	return WfRingDials.air(live, letter())
 
@@ -24,6 +52,8 @@ func also() -> Array:
 	return [WfRingDials.heat(live, letter())]
 
 func said() -> String:
+	if is_helping():
+		return "Headaches. Time waits until you help." if live.waits() == WfLiveRing.Waits.FOR_AIR else lending.said()
 	var reads := dial()
 	var good := float(reads["now"]) <= float(reads["good_to"])
 	match live.waits():

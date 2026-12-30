@@ -1,5 +1,5 @@
 extends WfMachine
-## The water bay of ring A: one drop on its way from the shower to the cup, slime that clogs the membranes, and fresh membranes. The visitor lets
+## The water bay of a ring: one drop on its way from the shower to the cup, slime that clogs the membranes, and fresh membranes. The visitor lets
 ## weeks pass; time waits before the cups run dry.
 
 const EQUIPMENT := "WATER"

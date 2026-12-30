@@ -1,5 +1,5 @@
 extends WfMachine
-## The power of ring A in its power bay: the ship's two lines, the tie between them and every load of the rings. A load's switch acts in both rings,
+## The power of a ring in its power bay: the ship's two lines, the tie between them and every load of the rings. A load's switch acts in both rings,
 ## because both hang on the same two lines.
 
 const LOADS := {"CO2": ["filter", "CO₂ trap"], "P1": ["pump", "Loop 1"], "HP": ["heat_pump", "Heat pump"], "VENT": ["fan", "Fans"], "LIGHT": ["light", "Lights"], "LAB": ["workshop", "Lab"],

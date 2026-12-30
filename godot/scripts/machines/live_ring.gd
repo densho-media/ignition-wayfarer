@@ -23,6 +23,7 @@ enum Waits {FOR_NOTHING, FOR_AIR, FOR_COOLING}
 
 var layout := "today"                   # of wf_ring_provisions.json, chosen before the first load; a kept state keeps its own
 var opening: Array = []                 # how bays leave a new ring, as callables (model, state); they come before the air settles
+var farms_in: Array = []                # the rings whose farm bays are open (WfFoodBeds)
 var model: WfProvisionedServices = null
 var provisions: WfRingProvisions = null
 var log: WfServiceLog = null
