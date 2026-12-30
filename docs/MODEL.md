@@ -2530,6 +2530,23 @@ capacities and the loads are PROTOTYPE (the whole-ship load `power.rating` and t
 package `wf_ring_services.json` carries a model proof; `godot/scripts/systems/ring_services.gd` (`WfRingServices`) must reproduce it
 at relative 10⁻⁹ before a scenario starts. Tests: `tests/test_ring_services.py` (11).
 
+**Ring provisions (SYS-004).** `src/wayfarer/ring_provisions.py` gives the water, waste and food of both rings, coupled to SYS-003 without a
+second model of the air: it adds machines (membranes 1 kW, dryer 0.5 kW, farm lamps) to a copy of SYS-003's equipment list and passes it each
+ring's vapour, the CO₂ plants take, and the power that leaves as vapour or plant matter. Water: drinking, washing and urine go through membranes
+at the owner's 90 % scenario; slime doubles about every 6 days (LITERATURE range 2.3–15.4 days) and leaves a quarter of the flow at full
+cover (PROTOTYPE) until a swap. Waste: brine, trash and plant waste are dried, the vapour returns through the cooling coil, bricks remain.
+Food: plantings of staggered age grow by light, CO₂, humidity and water at NASA BVAD 2022 rates (leaf, fruit, potato, wheat); the crew eat fresh
+food first, the owner's 10,000 kg store covers the rest. Rates, sources and the OPEN list: `data/ring_provisions.toml`. Mass, plant carbon and food
+ledgers close. Two layouts: `today` (4 m² of Garden trays per ring) and `farms` (three bays of 31 m² more, PROTOTYPE).
+What it says for twelve people, membranes swapped monthly: today's Garden gives 0.5 % of the calories and 1 % of the oxygen, and the store lasts
+458 days; with the farm bays 10.6 %, 23 % and 509 days. Of potatoes alone, twelve need about 10 bays for oxygen and 14 for calories, at 135 W of lamps
+per m² averaged over the day. The water loop needs no makeup while the dryer runs, because packaged food and breathing bring water in; the gain is about what making
+the missing oxygen would take, which is OPEN and not drawn. The farm lamps pass what a ring's one 16 kW heat pump can carry: with the Garden and Lab
+lights off, ring B holds its bay, ring A only with the wheat dark. In an empty ring the plants use up the CO₂ and stop.
+The package `wf_ring_provisions.json` carries a 36 h coupled proof and a 60-day one; `godot/scripts/systems/ring_provisions.gd` (`WfRingProvisions`) must
+reproduce both at relative 10⁻⁹ (native check `ring_provisions`). No scene shows it yet, so the browser does not get the package.
+Tests: `tests/test_ring_provisions.py` (14).
+
 **Deadship DS-2C "Borrowed Air" and DS-3 "Dark Bus" (training challenges, unscored).** Both run on SYS-003 through one scenario machine,
 `src/wayfarer/ship_ops.py` (`Run`), mirrored by `godot/scripts/deadship/ship_ops.gd` (`WfShipOps`). The scenarios
 `data/deadship/ds2c_borrowed_air.toml` and `ds3_dark_bus.toml` own only training values (PROTOTYPE); `ship_ops.load` refuses
