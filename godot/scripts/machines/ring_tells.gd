@@ -68,9 +68,9 @@ func _speak_of(ring: String) -> void:
 		now["heat"] = "It gets warm in here, %.0f °C. The ring keeps its heat." % live.celsius(ring)
 	if live.is_stale(ring):
 		now["air"] = "The air is stale here. CO₂ gathers."
-	for tell in now:
-		if not _told.has(ring + tell):
-			_host.say(now[tell])
+	var unheard := now.keys().filter(func(tell): return not _told.has(ring + tell)).map(func(tell): return now[tell])
+	if not unheard.is_empty():
+		_host.say(" ".join(unheard))
 	for tell in ["lights", "heat", "air"]:
 		if now.has(tell):
 			_told[ring + tell] = true

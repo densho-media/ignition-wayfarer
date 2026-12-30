@@ -41,7 +41,7 @@ def loops(room, q):
         room.add(f'Pump_{number}', 'stop_wheel', 'safety_orange', *bays.hand_wheel(room, pump_a+0.34, 0.325, h, 0.12), room.rod([(0.325, h, pump_a+0.34), (WARM_U_M, h, pump_a+0.34)], 0.016, 8))
         room.add('Lettering_Plates', f'loop_{number}', 'placard', room.slab(pump_a, (0.325, h+0.30, 0.0), (0.012, 0.15, 0.46)))
         room.text(f'loop_{number}', 'gasket', f'LOOP {number}', 0.318, h+0.30, pump_a, q['name_height_m'])
-    bays.name_plate(room, pump_a, 'COOLANT PUMPS', q['name_height_m'])
+    bays.name_plate(room, pump_a, 'PUMPS', q['name_height_m'])
 
 
 def heat_pump(room, q):

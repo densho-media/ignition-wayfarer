@@ -12,7 +12,8 @@ func _init() -> void:
 	stops_with = [0, 1]
 	stands_in = "Ring_1_Circ_Light_2_07"
 	reach_m = 2.4
-	sign_above_deck_m = 2.22
+	sign_above_deck_m = 2.03
+	sign_turns = false
 
 func _is_open(loop: int) -> bool:
 	return live.is_on(letter(), LOOPS[loop])
