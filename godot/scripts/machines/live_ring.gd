@@ -1,8 +1,8 @@
 class_name WfLiveRing
 extends RefCounted
-## The air, heat, water and power of the rings as the visitor's machines find and leave them: one state for every machine panel, on the ring
-## services' own model and log (WfRingServices, WfServiceLog), kept in the session. It is loaded when the first panel opens. The engineer's
-## lesson and the trainings have their own copies.
+## The air, heat, power, water, waste and food of the rings as the visitor's machines find and leave them: one state for every machine panel, on
+## the ring services with their provisions (WfProvisionedServices) and their log (WfServiceLog), kept in the session. It is loaded when the
+## first panel opens. The engineer's lesson and the trainings have their own copies.
 
 const KEPT_AS := "live_ring"
 const HOUR_S := 3600.0
@@ -20,7 +20,9 @@ const REJECTED := 12
 
 enum Waits {FOR_NOTHING, FOR_AIR, FOR_COOLING}
 
-var model: WfRingServices = null
+var layout := "today"                   # of wf_ring_provisions.json, chosen before the first load; a kept state keeps its own
+var model: WfProvisionedServices = null
+var provisions: WfRingProvisions = null
 var log: WfServiceLog = null
 var cabin: WfCabinAir = null
 var _saved_as_of := []
@@ -29,17 +31,20 @@ func ready() -> bool:
 	return log != null
 
 func was_touched() -> bool:
-	return WfSession.habitat.has(KEPT_AS)
+	return WfSession.habitat.get(KEPT_AS) is Dictionary
 
 func load_once() -> bool:
 	if ready():
 		return true
-	model = WfRingServices.load_package()
+	var kept: Dictionary = WfSession.habitat[KEPT_AS] if was_touched() else {}
+	layout = kept.get("layout", layout)
+	provisions = WfRingProvisions.load_package(WfRingServices.load_package(), layout)
 	cabin = WfCabinAir.load_package()
-	if model == null or cabin == null or not model.verified or not cabin.verified:
+	if provisions == null or cabin == null or not provisions.services.verified or not cabin.verified:
 		return false
-	if was_touched():
-		log = WfServiceLog.restore(model, WfSession.habitat[KEPT_AS])
+	model = WfProvisionedServices.of(provisions)
+	if not kept.is_empty():
+		log = WfServiceLog.restore(model, kept["log"])
 		return true
 	var state := model.start()
 	for i in WfLifeLesson.SETTLE_STEPS:
@@ -59,6 +64,27 @@ func co2_share(ring: String) -> float:
 
 func share_at_kpa(kpa: float) -> float:
 	return kpa * 1000.0 / float(model.p["P_Pa"])
+
+## What people do with water, waste and food: an event of WfProvisionedServices.provide(), such as ["swap", "A"].
+func provide(event: Array) -> void:
+	operate("provide", [event])
+
+## The stocks, membranes, plantings and counters at the last boundary of the log, at most one step old.
+func stocks(ring: String) -> Dictionary:
+	return log.play.st["pv"]["ring"][ring]
+
+func counted(ring: String) -> Dictionary:
+	return log.play.st["pv"]["acc"][ring]
+
+func readout() -> Dictionary:
+	return provisions.readout(log.play.st["pv"], log.play.st["occ"])
+
+## {vapour kg/s, co2 kg/s taken by plants, heat_W bound} of the step under way.
+func giving(ring: String) -> Dictionary:
+	return _under_way().flows["given"][ring]
+
+func people(ring: String) -> int:
+	return int(log.play.st["occ"][ring])
 
 func operate(operation: String, arguments: Array) -> void:
 	log.add(log.now_s, operation, arguments)
@@ -151,4 +177,4 @@ func keep_in_session() -> void:
 	var as_of := [log.now_s, log.entries.size()]
 	if as_of != _saved_as_of:
 		_saved_as_of = as_of
-		WfSession.habitat[KEPT_AS] = log.save()
+		WfSession.habitat[KEPT_AS] = {"layout": layout, "log": log.save()}

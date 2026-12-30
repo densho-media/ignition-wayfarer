@@ -85,7 +85,7 @@ func _show_the_parts() -> void:
 		back[0].tone = WfMenuPlace.Tone.MAIN
 	else:
 		choices[_next_unseen()][0].tone = WfMenuPlace.Tone.ON
-	_show_choices(machine.name, "Press a part to see why it is there. Simulation: the ship's own unit is not chosen yet.", WfMachineOpened.new(machine, not _seen.is_empty()), choices + [back])
+	_show_choices(machine.name, machine.opened_says(), WfMachineOpened.new(machine, not _seen.is_empty()), choices + [back])
 
 func _show_choices(head: String, said_now: String, picture: WfMenuPicture, choices: Array) -> void:
 	var marked := choices.find_custom(func(choice): return choice[0].tone in [WfMenuPlace.Tone.MAIN, WfMenuPlace.Tone.ON])
@@ -136,8 +136,11 @@ func _process(dt: float) -> void:
 	keep_layout()
 
 func _let_time_pass(dt: float) -> void:
-	if live.waits() == WfLiveRing.Waits.FOR_NOTHING and not (visible and machine.waits()):
-		live.pass_time(dt, machine.pace_h_s() * WfLiveRing.HOUR_S if visible and page == Page.TOUCH else 1.0)
+	if live.waits() != WfLiveRing.Waits.FOR_NOTHING or visible and machine.waits():
+		return
+	var is_watched := visible and page == Page.TOUCH
+	if not is_watched or not machine.goes_its_own_pace(dt):
+		live.pass_time(dt, machine.pace_h_s() * WfLiveRing.HOUR_S if is_watched else 1.0)
 
 func _unhandled_input(e: InputEvent) -> void:
 	super(e)

@@ -511,7 +511,7 @@ hangs it otherwise. Godot's version comes from `WAYFARER_GODOT` (default `/snap/
 
 **Package.** `runtime-export` exports `wayfarer.glb` + `manifest.json` (COAST) and `wayfarer_docked.glb` + `manifest_docked.json`
 (DOCKED, with the characters asset appended in memory: the `Characters` group, records with `layer` and `scene`), the rig
-`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the rings' water, waste and food `wf_ring_provisions.json` (`ring_provisions.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
+`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the rings' water, waste and food `wf_ring_provisions.json` and its cases `wf_ring_provisions_cases.json` (`ring_provisions.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
 revision/dirty state, Blender version, node provenance, exclusions, triangle count, measured bounds, package checksums, `look` (changed
 materials, light count) and per emitter `light` (class, colour, energy, range, emitter centre). Geometry uses metres and Blender's glTF
 basis `(x,y,z) -> (x,z,-y)`: bow +X, dorsal +Y. The rig keeps its canonical Blender coordinates and declares them; unknown physics stays
@@ -674,11 +674,13 @@ extends `WfMachine` and gives:
 | Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon`; `stands_in` while the bay is not built |
 | See | `runs()`, `in_ink()`, `out_ink()`: the lit sign over the bay (`WfMachineSign`) turns and carries both colours, or stands still and red |
 | Touch | `throw_the_lever()` and `lever_name()`, or `levers()` for several; `dial()` (where the needle stands, good up to, bad from) and `also()` (other dials of the ring), from `WfRingDials` where they are shared; `said()` (one short sentence a state); `state_now()` when more than `runs()` changes the levers |
-| Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
+| Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it, and `opened_says()`: what is study value and what is OPEN (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
 
-Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, water and power for all panels, on `WfRingServices` and its log,
-kept in `WfSession.habitat`; never start a second model. It sets the clock for every panel: `waits()` stops ship time before anybody comes to
-harm, `pace_h_s()` slows it while the ring warms fast. The engineer's lesson and the trainings have their own copies, and trainings show no
+Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, power, water, waste and food for all panels, on `WfRingServices`
+with `WfRingProvisions` (joined in `WfProvisionedServices`) and one log, kept in `WfSession.habitat`; never start a second model. What people do
+with water, waste and food goes through `live.provide(["swap", "A"])` (the events of `WfRingProvisions.apply`, and `["ahead", days]`). It sets the
+clock for every panel: `waits()` stops ship time before anybody comes to harm, `pace_h_s()` slows it while the ring warms fast. A story of days
+moves only water, waste and food, in whole hours, while air and heat wait: `goes_its_own_pace()` with `WfDaysAhead`. The engineer's lesson and the trainings have their own copies, and trainings show no
 machine panels. An unknown value stays out of the dial and is named open in words. `touch_picture()` and `draw_heart()` can be replaced when the
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
@@ -689,6 +691,12 @@ A machine whose bay is still closed names a corridor lamp beside it in `stands_i
 (A 165°, pack `ring_a_heat_bay`) and power (A 105°, pack `ring_a_power_bay`) wait that way. `WfRingTells` is what the walk itself notices of the
 live ring: lamps go dark with their load, and a sentence says once when it gets warm or stale. The power panel cuts a line with the service log's
 `open` and `reset`; its load switches act in both rings, because both hang on the same two lines.
+
+**Water and waste (#385).** Both panels show SYS-004 as it runs in ring A. At the water bay (A 195°, pack `ring_a_water`) slime grows by days until the
+membranes pass less than people use and used water piles up; time waits with three days of clean water left, and fresh membranes fill the tank again.
+At the waste bay (A 210°, pack `ring_a_waste`) the dryer works off the wet waste by hours, water comes back and bricks are pressed; with the dryer off
+the bin fills. The marks on the waste dial are PROTOTYPE. The share of water won back is the study's value and shown as such; the ship's own share, the growth of slime
+on board and the use of the bricks are OPEN.
 
 **Safety and balance (#386).** Both keep the ship's numbers in a pure module, which writes them with a rehearsed run as JSON for the game; the game's copy
 counts for itself and is compared with that run in the check. A machine with a model of its own loads it in `prepare()`, sets its own time with

@@ -57,6 +57,10 @@ func waits() -> bool:
 func pace_h_s() -> float:
 	return live.pace_h_s()
 
+## Moves the ring's time itself, for a story of days (WfDaysAhead); false leaves it to pace_h_s().
+func goes_its_own_pace(_frame_s: float) -> bool:
+	return false
+
 func pace_in_words() -> String:
 	return live.pace_in_words()
 
@@ -98,3 +102,7 @@ func draw_heart(on: CanvasItem, middle: Vector2, radius: float, seconds: float) 
 ## The parts in the order in which things pass through them (WfMachinePart).
 func parts() -> Array:
 	return []
+
+## What the opened machine's page says, with what is study value and what is OPEN.
+func opened_says() -> String:
+	return "Press a part to see why it is there. Simulation: the ship's own unit is not chosen yet."

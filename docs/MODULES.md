@@ -297,6 +297,8 @@ The first rooms are ready and switched off until the opened bays are in the ship
 | `ring_b_navigation` | chart table at 90°, watch seats and view ahead at 105° | `Prod_RB_NAV_CHART_Chart_Surface` and `Prod_RB_NAV_WATCH_View_Ahead` are the faces for the live chart and sky |
 | `ring_a_balance` | water store, pumps with a way to each of the three stores, and the opened hub at 135° | the panel hangs on `Prod_RA_BAL_Pumps`; `_Magnet_Bearing`, `_Catch_Bearing`, `_Power_Gap` and `_Turning_Pipe` are one object each |
 | `ring_a_safety` | the same leak kit in both rooms at 180°, 0.75 m or more free in front of it | the panels hang on `Prod_RA_SAFE_A_Board` and `Prod_RA_SAFE_B_Board` |
+| `ring_a_water` | used-water tank, pump, six membrane tubes with one roll laid open, spare rolls, tester and clean tank at 195° | the panel hangs on `Prod_RA_WATER_Membranes`; `_Used_Tank`, `_Pump`, `_Opened_Roll`, `_Spares`, `_Tester`, `_Clean_Tank` and `_Flows` are one object each |
+| `ring_a_waste` | sealed bin, dryer, cold plate with its drip tank, press and brick store at 210° | the panel hangs on `Prod_RA_WASTE_Press`; `_Bin`, `_Dryer`, `_Cold_Plate`, `_Drip_Tank`, `_Brick_Store` and `_Flows` are one object each |
 
 ## Session handoff template
 

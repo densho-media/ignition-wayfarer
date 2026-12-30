@@ -2560,8 +2560,8 @@ What it says for twelve people, membranes swapped monthly: today's Garden gives 
 per m² averaged over the day. The water loop needs no makeup while the dryer runs, because packaged food and breathing bring water in; the gain is about what making
 the missing oxygen would take, which is OPEN and not drawn. The farm lamps pass what a ring's one 16 kW heat pump can carry: with the Garden and Lab
 lights off, ring B holds its bay, ring A only with the wheat dark. In an empty ring the plants use up the CO₂ and stop.
-The package `wf_ring_provisions.json` carries a 36 h coupled proof and a 60-day one; `godot/scripts/systems/ring_provisions.gd` (`WfRingProvisions`) must
-reproduce both at relative 10⁻⁹ (native check `ring_provisions`). No scene shows it yet, so the browser does not get the package.
+Beside the package `wf_ring_provisions.json` stand a 36 h coupled proof and a 60-day one (`wf_ring_provisions_cases.json`); `godot/scripts/systems/ring_provisions.gd` (`WfRingProvisions`) must
+reproduce both at relative 10⁻⁹ (native check `ring_provisions`). The machine panels' one live ring carries it in the service log (`WfProvisionedServices`).
 Tests: `tests/test_ring_provisions.py` (14).
 
 **Deadship DS-2C "Borrowed Air" and DS-3 "Dark Bus" (training challenges, unscored).** Both run on SYS-003 through one scenario machine,
