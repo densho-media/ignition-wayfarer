@@ -13,7 +13,8 @@ const SAID := {
 	Runs.BELT: "On the belt you stay in one place. Your weight stays too."}
 const RING_INDEX := 0
 
-var _points: WfMachinePoints
+var _host: WfExcursion                  # not the points themselves: they hold this machine, and two that hold each other are never freed
+var _layer: Node
 var _does := Runs.STANDS
 var _readout: WfGymReadout = null
 
@@ -25,7 +26,8 @@ func _init() -> void:
 	hours_pass = false
 
 func settle_in(points: WfMachinePoints) -> void:
-	_points = points
+	_host = points.host
+	_layer = points.panel.get_parent()
 
 func throw_the_lever() -> void:
 	_does = LEVER_ORDER[_does]
@@ -48,25 +50,25 @@ func more_to_touch(leave: Callable) -> Array:
 func _run_yourself(leave: Callable) -> void:
 	leave.call()
 	if _readout == null:
-		_readout = WfGymReadout.new(_points.host, self)
-		_points.panel.get_parent().add_child(_readout)
+		_readout = WfGymReadout.new(_host, self)
+		_layer.add_child(_readout)
 	_readout.begin()
 
 func readout() -> WfGymReadout:
 	return _readout
 
 func deck_radius_m() -> float:
-	return float(_points.host.dyn["rings"][RING_INDEX]["floor_radius_m"])
+	return float(_host.dyn["rings"][RING_INDEX]["floor_radius_m"])
 
 func deck_speed_m_s() -> float:
-	return absf(float(WfFrames.ring(_points.host.dyn, RING_INDEX)["omega_rad_s"])) * deck_radius_m()
+	return absf(float(WfFrames.ring(_host.dyn, RING_INDEX)["omega_rad_s"])) * deck_radius_m()
 
 func run_speed_m_s() -> float:
-	return _points.host.loco.num("run_speed_m_s", 2.4) if _points.host.loco != null else 2.4
+	return _host.loco.num("run_speed_m_s", 2.4) if _host.loco != null else 2.4
 
 ## What a body weighs on the deck, as a share of its weight on Earth, while it goes this fast with the spin.
 func weight_g(spinward_m_s: float) -> float:
-	return WfFrames.spin_gravity_g(_points.host.dyn, RING_INDEX, deck_radius_m(), spinward_m_s)
+	return WfFrames.spin_gravity_g(_host.dyn, RING_INDEX, deck_radius_m(), spinward_m_s)
 
 func touch_picture() -> WfMenuPicture:
 	var sense: float = {Runs.WITH: 1.0, Runs.AGAINST: -1.0}.get(_does, 0.0)
