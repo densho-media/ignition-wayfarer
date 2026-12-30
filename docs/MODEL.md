@@ -2002,6 +2002,8 @@ off until those bays open in the ship; until then the ship, its export and the w
 - **Wash and laundry.** Shower water let go 2.04 m up lands 0.54 m beside the point under the head, inside the tray. The washers' axes
   lie along the ship, like the ring's own, so the turning ring does not twist them. They stand at the end away from the berths and do
   not spin while the door `CIRC.A1N` is open.
+- **Ring B.** `ring_b_survival` repeats the wash room at ring B's 345 degrees. That ring turns the other way, so the same water lands 0.54 m to
+  the other side, and the tray and drain are mirrored.
 
 Open: the strength of a bay's shut front as the floor under thrust, the loads of the cradles' pins against a chosen section, and the
 mass of the three rooms in the ship's mass model.
