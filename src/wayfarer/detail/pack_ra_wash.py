@@ -6,7 +6,7 @@ import math
 import living_bays as lb
 import production_detail as pd
 
-PACK, ASM = 'ra_wash', lb.WASH
+PACK, ASM = 'ra_wash', 'RA.WSH'
 
 
 def machine(f, q, number, foot, washer):

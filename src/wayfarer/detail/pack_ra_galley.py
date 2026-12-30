@@ -4,7 +4,7 @@ soup comes down. Every front latches, and the hob's pots stand in clamps, becaus
 import living_bays as lb
 import production_detail as pd
 
-PACK, ASM = 'ra_galley', lb.GALLEY
+PACK, ASM = 'ra_galley', 'RA.GAL'
 PLUMB_BEFORE_THE_SPOUT_M = 0.11
 
 

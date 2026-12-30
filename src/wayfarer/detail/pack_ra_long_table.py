@@ -7,7 +7,7 @@ import math
 import living_bays as lb
 import production_detail as pd
 
-PACK, ASM = 'ra_long_table', lb.TABLE
+PACK, ASM = 'ra_long_table', 'RA.TBL'
 
 
 def cradle(s, q, number, along):
