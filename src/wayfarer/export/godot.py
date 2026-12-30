@@ -640,6 +640,9 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import ring_services
     ring_services.write(root, out / ring_services.FILE)
     packaged.append(ring_services.FILE)
+    import ring_provisions
+    ring_provisions.write(root, out / ring_provisions.FILE)
+    packaged.append(ring_provisions.FILE)
     import service_log
     service_log.write(out / service_log.CASES_FILE)
     packaged.append(service_log.CASES_FILE)

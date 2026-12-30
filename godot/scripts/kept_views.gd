@@ -81,7 +81,8 @@ func _place_for_the_first_picture(scene: Node) -> void:
 	scene._process(0.0)
 
 static func _through_the_airlock(scene: Node) -> bool:
-	return scene is WfEvaOps and scene.airlock.inside() or scene is WfExcursion and WfSession.walk.get("on", "") == WfAirlockVisit.LINE_ID
+	return scene is WfEvaOps and scene.airlock.inside() or scene is WfExcursion and WfSession.walk.get("on", "") == WfAirlockVisit.LINE_ID \
+		and WfSession.walk.get("suited", not WfSuitRoomPlan.on())
 
 func held_for(ms: int) -> void:
 	log[-1]["held_ms"] = ms
