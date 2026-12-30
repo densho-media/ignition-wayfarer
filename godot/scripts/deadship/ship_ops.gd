@@ -829,7 +829,7 @@ func opening() -> String:
 func _on_alert() -> void:
 	if host == null:
 		return
-	_say(str(sc["alert"]["text"]), str(sc["alert"]["short"]))
+	_say(str(sc["alert"]["text"]), "")
 	_event("alert")
 
 func on_ring_a() -> bool:

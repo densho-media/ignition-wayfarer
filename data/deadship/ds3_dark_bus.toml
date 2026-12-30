@@ -56,7 +56,6 @@ min_h = 1.0
 projection_h = 168.0
 
 [alert]
-short = "Alarm: power line B is dead. Its machines run on small packs."
 text = "WARNING · ELECTRICAL: converter BC-B FAULT, bus B NO SUPPLY. Bus B survival loads on SURVIVAL PACKS in both rings. Fusion plant: planned shutdown, restart window at 48 h."
 
 [[stages]]

@@ -62,7 +62,6 @@ min_h = 1.0
 projection_h = 168.0
 
 [alert]
-short = "Alarm: the CO2 unit and coolant pump 1 have stopped."
 text = "CAUTION · RING A ECLSS: CO2 unit process flow LOW. Cooling: coolant pump 1 NO FLOW. Cabin temperature rising."
 
 [[stages]]

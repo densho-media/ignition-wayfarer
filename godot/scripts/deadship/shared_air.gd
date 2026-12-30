@@ -736,7 +736,7 @@ func opening() -> String:
 	return fill(str(sc["stages"][0]["opening"])).format({"scale": int(scale())}) if WfInput.compact() else "GU instructor: Shared Air, a training run on ring A's air model. You are sector 1's crew with your partner; pairs B and C are in sectors 2 and 3. Ship time runs x%d. Walk your sector; the map (%s) shows the air." % [int(scale()), host.call("key", "exc.map")]
 
 func _on_alert() -> void:
-	_say(str(sc["alert"]["text"]), str(sc["alert"]["short"]))
+	_say(str(sc["alert"]["text"]), "")
 	_event("alert")
 
 func on_ring_a() -> bool:
