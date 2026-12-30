@@ -640,6 +640,12 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import ring_services
     ring_services.write(root, out / ring_services.FILE)
     packaged.append(ring_services.FILE)
+    import ring_leak
+    ring_leak.write(root, out / ring_leak.FILE)
+    packaged.append(ring_leak.FILE)
+    import ring_trim
+    ring_trim.write(root, out / ring_trim.FILE)
+    packaged.append(ring_trim.FILE)
     import service_log
     service_log.write(out / service_log.CASES_FILE)
     packaged.append(service_log.CASES_FILE)

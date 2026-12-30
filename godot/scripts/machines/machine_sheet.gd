@@ -15,6 +15,7 @@ var page := Page.TOUCH
 var part := 0
 var _seen := {}
 var _main: Array = []
+var _lever := ""
 
 func _init(shared: WfLiveRing) -> void:
 	super()
@@ -50,8 +51,12 @@ func main_name() -> String:
 func show_state() -> void:
 	match page:
 		Page.TOUCH:
-			_show_choices(machine.name, machine.said(), machine.touch_picture(), [
-				[WfMenuPlace.make(machine.lever_name(), machine.lever_icon(), WfMachineLoop.LEVER, "", WfMenuPlace.Tone.MAIN), throw_the_lever],
+			_lever = machine.lever_name()
+			var more := machine.more_places().map(func(choice): return [choice[0], func():
+				choice[1].call()
+				show_state()])
+			_show_choices(machine.name, machine.said(), machine.touch_picture(), more + [
+				[WfMenuPlace.make(_lever, machine.lever_icon(), WfMachineLoop.LEVER, "", machine.lever_tone()), throw_the_lever],
 				[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]])
 		Page.OPEN:
 			_show_the_parts()
@@ -74,7 +79,7 @@ func _show_the_parts() -> void:
 	_show_choices(machine.name, "Press a part to see why it is there. Simulation: the ship's own unit is not chosen yet.", WfMachineOpened.new(machine, not _seen.is_empty()), choices + [back])
 
 func _show_choices(head: String, said_now: String, picture: WfMenuPicture, choices: Array) -> void:
-	var marked := choices.find_custom(func(choice): return choice[0].tone in [WfMenuPlace.Tone.MAIN, WfMenuPlace.Tone.ON])
+	var marked := maxi(choices.find_custom(func(choice): return choice[0].tone in [WfMenuPlace.Tone.MAIN, WfMenuPlace.Tone.ON]), 0)
 	_main = choices[marked]
 	show_page(head, said_now, picture, choices + [[WfMenuPlace.make("Close", "close", CLOSE), leave]])
 	if not WfInput.uses_touch_labels():
@@ -108,7 +113,9 @@ func _process(dt: float) -> void:
 		_let_time_pass(dt)
 	if not visible:
 		return
-	if page == Page.TOUCH and words.text != machine.said():
+	if page == Page.TOUCH and _lever != machine.lever_name():
+		show_state()
+	elif page == Page.TOUCH and words.text != machine.said():
 		words.text = machine.said()
 	elif page == Page.OPEN:
 		(map.picture as WfMachineOpened).draw_out(dt)

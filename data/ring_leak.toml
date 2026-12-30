@@ -1,0 +1,33 @@
+# A hole in one section of ring A and its repair from the safety kit (issue #386). Choices for the simulation: everything here is PROTOTYPE
+# unless its source says otherwise. Volumes, pressure and doors come from data/wayfarer_3d.toml through ring_circulation.
+status = "PROTOTYPE"
+
+[hole]
+diameter_m = 0.006
+discharge = 0.62
+source = "lab/studies/habitat-bays: the smallest of its three holes, a sharp-edged one"
+
+[air]
+heat_capacity_ratio = 1.4
+masks_on_oxygen_kpa = 18.0
+low_oxygen_kpa = 16.0
+source = "lab/studies/habitat-bays: 16 kPa of oxygen is where people begin to fail; masks go on before that"
+
+[door]
+pull_by_hand_n = 250.0
+source = "what one person pulls for a moment; with less air behind it, the air in front presses the door shut"
+
+[kit]
+foam_sets_s = 240.0
+new_air_kg_s = 0.02
+wall_panels = 5
+source = "sized so that a lesson lasts about a minute; the size of the ship's air store is OPEN"
+
+# Each kit stands beside the door of its corridor and mends the section behind that door, so that it stays in reach while the section is shut.
+[[kits]]
+id = "180a"
+mends = "AC2b"
+
+[[kits]]
+id = "180b"
+mends = "AC2a"

@@ -2155,7 +2155,7 @@ func _walk_target() -> String:
 	var fwd := -look_basis().z
 	var cand := {}
 	var dd := _door_in_reach()
-	if dd != "":
+	if dd != "" and not learning.is_looked_at_before((circ_doors[dd]["collider"] as Node3D).global_position):
 		cand[dd] = (circ_doors[dd]["collider"] as Node3D).global_position
 	var L: WfLine = lines["ACCESS_" + "AB"[WfFrames.ring_index(walk_zone)]]
 	if actor.global_position.distance_to(L.p[-1]) < USE_REACH_M:
@@ -2195,6 +2195,9 @@ func _toggle_door(id: String) -> String:
 		if why != "":
 			say(why)
 			return ""
+	if d["target"] < 1.0 and learning.holds_shut(id) != "":
+		say(learning.holds_shut(id))
+		return ""
 	if d["target"] < 1.0:
 		d["target"] = 1.0
 		_tell_the_automatic_doors(id)
