@@ -639,6 +639,7 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Menu | What its entries share | Picture |
 | --- | --- | --- |
 | Where do you want to go? (helm) | direction, distance, whether the way is free | `solar_chart.gd`: true directions and orbit order on the day, distances squeezed; the way, the Sun in the way, the tanks |
+| Chart table (helm, More > Chart table; H) | years, fuel, heat and the way of a message for each place, the view ahead | `chart_table.gd` in `scripts/flight/`: people round the same Solar System, `eye_window.gd` the sky ahead as a still, `course_gauges.gd` the four costs, `course_plan.gd` their numbers from the voyage's own estimate; the course waits in `WfVoyage.planned` until the helm flies it |
 | More (helm) | where along the voyage it acts | `course_picture.gd`: Yard, last stop, ship, goal |
 | More (spacewalk) | whom it acts on | `lines_picture.gd`: you, the drone, the ship |
 | Help on a phone | where the control is on the screen | `screen_picture.gd`: the real screen, small; settings on lines |
