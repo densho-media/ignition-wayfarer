@@ -1,0 +1,55 @@
+# Detail pack ra_gym (docs/MODULES.md, issue #400): the gym in the second part of the bay at 75 degrees of ring A. Switched off until the bay opens
+# (#379, #401). A start line sends the runner out along the corridor, with the turn of the ring or against it; a belt runner stands beside it for
+# comparison. The first 2.4 m of the bay belong to the ring exit. Room sizes repeat [ring_bays] of the opened ship (tests/test_rest_rooms.py).
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+views = ["overhead", "cutaway"]
+summary = "Gym: a start line for running with and against the turn of the ring, a belt runner with a harness, a flywheel machine, wall bars and a latched weight rack."
+
+[assembly."RA75.GYM"]
+anchor = "WF-RING-A.BAY.1.075"
+zone = "ring-A bay at 75 degrees, second part (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.17, -2.61, -1.08]
+envelope_max = [1.40, 0.06, 3.48]
+
+[params]
+room_u_m = [-0.17, 1.398]
+room_a_m = [-1.077, 3.477]
+room_high_m = 2.40
+rail_from_u_m = 1.32
+rail_h_m = [0.92, 0.98]
+free = { start = [[-0.17, 0.40], [-1.05, 3.45]], between = [[0.40, 1.20], [2.02, 2.36]] }
+line_h_m = 0.003
+start_a_m = 1.20
+belt_a_m = 1.00
+belt_u_m = 0.86
+belt_m = [1.80, 0.62]
+belt_top_m = 0.17
+posts_h_m = 1.20
+flywheel_a_m = 2.84
+flywheel_r_m = 0.26
+bars_a_m = [-1.00, -0.25]
+bar_pitch_m = 0.19
+board_m = [1.30, 0.62]
+board_h_m = 1.62
+
+[materials]
+rag_frame = [0.24, 0.26, 0.28, 0.45, 0.7]
+rag_belt = [0.025, 0.027, 0.03, 0.80, 0.0]
+rag_with = [0.95, 0.42, 0.08, 0.60, 0.0]
+rag_against = [0.10, 0.52, 0.66, 0.60, 0.0]
+rag_mark = [0.88, 0.88, 0.84, 0.60, 0.0]
+rag_wood = [0.46, 0.31, 0.17, 0.55, 0.0]
+rag_strap = [0.13, 0.13, 0.15, 0.85, 0.0]
+rag_pad = [0.36, 0.09, 0.07, 0.75, 0.0]
+rag_board = [0.03, 0.04, 0.05, 0.35, 0.0]
+rag_wheel = [0.62, 0.62, 0.60, 0.28, 0.85]

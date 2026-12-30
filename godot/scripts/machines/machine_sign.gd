@@ -57,7 +57,7 @@ func hang_on(bay: MeshInstance3D, up: Vector3) -> void:
 		if absf(up[i]) < 0.5 and (absf(up[thin]) >= 0.5 or box.size[i] < box.size[thin]):
 			thin = i
 	var out := Vector3.ZERO
-	out[thin] = -signf(box.get_center()[thin])
+	out[thin] = -signf(box.get_center()[thin]) if machine.sign_faces_x == 0.0 else machine.sign_faces_x
 	var deck := minf(box.position.dot(up), box.end.dot(up))
 	var centre := box.get_center()
 	transform = Transform3D(Basis(up.cross(out).normalized(), up, out),

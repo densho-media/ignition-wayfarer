@@ -671,6 +671,7 @@ aside (`whole_screen` in the touch state) and the body stands still. The touch p
 | See | `runs()`, `in_ink()`, `out_ink()`: the lit sign over the bay (`WfMachineSign`) turns and carries both colours, or stands still and red |
 | Touch | `set_running()`, `lever_name()`, `dial()` (where the needle stands, good up to, bad from), `said()` (one short sentence a state), `time_waits()` (ship time stops before anybody comes to harm) |
 | Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
+| More, where the room needs it | `pull_the_lever()` for a lever with several states, `more_to_touch()` for a second button, `opened_picture()` and `opened_says()` for another picture than the row of parts (`WfBodyOpened` hangs them on a body), `settle_in()` to take hold of real parts of the room, `left_alone()` to put them back, `sounds()` for what the open panel lets one hear, `check_in_the_room()` for what the check tries there |
 
 Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, water and power for all panels, on `WfRingServices` and its log,
 kept in `WfSession.habitat`; never start a second model. The engineer's lesson and the trainings have their own copies, and trainings show no
@@ -678,6 +679,13 @@ machine panels. An unknown value stays out of the dial and is named open in word
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
 web package's native checks; it visits every file in the folder.
+
+The rooms at A 15°, A 75° and A 90° have their files too: `quiet_cabins.gd` (its lever slides the cabin's own door and takes the pumps out of the
+sound), `gym.gd` ("Run it yourself" leads into the corridor with the visitor's own weight in view, `WfGymReadout`; the weight is
+`WfFrames.spin_gravity_g` at the body's real speed) and `clinic.gd` (the seven Burnmods, FICTION; its bearable loads are copied from
+`lab/studies/human-acceleration/results/human_g.json`, and the figure in the room shows the same layers as the panel). Their packs are switched
+off, so the three set `bay_may_be_shut` and stay silent until the parts are in the ship. `src/wayfarer/rest_places.py` lists the places there for the crew's
+rounds in the form of `crew_routines.py`, which does not read them yet.
 
 A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
 the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).

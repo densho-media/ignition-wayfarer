@@ -52,7 +52,7 @@ func show_state() -> void:
 		Page.TOUCH:
 			_show_choices(machine.name, machine.said(), machine.touch_picture(), [
 				[WfMenuPlace.make(machine.lever_name(), machine.lever_icon(), WfMachineLoop.LEVER, "", WfMenuPlace.Tone.MAIN), throw_the_lever],
-				[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]])
+				[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]] + machine.more_to_touch(leave))
 		Page.OPEN:
 			_show_the_parts()
 		Page.PART:
@@ -71,7 +71,7 @@ func _show_the_parts() -> void:
 		back[0].tone = WfMenuPlace.Tone.MAIN
 	else:
 		choices[_next_unseen()][0].tone = WfMenuPlace.Tone.ON
-	_show_choices(machine.name, "Press a part to see why it is there. Simulation: the ship's own unit is not chosen yet.", WfMachineOpened.new(machine, not _seen.is_empty()), choices + [back])
+	_show_choices(machine.name, machine.opened_says(), machine.opened_picture(not _seen.is_empty()), choices + [back])
 
 func _show_choices(head: String, said_now: String, picture: WfMenuPicture, choices: Array) -> void:
 	var marked := choices.find_custom(func(choice): return choice[0].tone in [WfMenuPlace.Tone.MAIN, WfMenuPlace.Tone.ON])
@@ -99,7 +99,7 @@ func _go_on() -> void:
 		look_at_part(_next_unseen())
 
 func throw_the_lever() -> void:
-	machine.set_running(not machine.runs())
+	machine.pull_the_lever()
 	show_state()
 
 func _process(dt: float) -> void:

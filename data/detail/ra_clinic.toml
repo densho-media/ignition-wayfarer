@@ -1,0 +1,62 @@
+# Detail pack ra_clinic (docs/MODULES.md, issue #400): the clinic in the bay at 90 degrees of ring A. Switched off until the bay opens (#379, #401).
+# A walk-through scanner, a life-size figure whose seven layers are the seven Burnmods, and a treatment bed that holds its patient under spin, under
+# thrust and without either. The Burnmods are fiction (lab/studies/human-acceleration). Room sizes repeat [ring_bays] of the opened ship
+# (tests/test_rest_rooms.py).
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+views = ["overhead", "cutaway"]
+summary = "Clinic: a walk-through scanner, a life-size figure with the seven Burnmods as seven layers of one body, a treatment bed with straps and lee boards."
+
+[assembly."RA90.CLINIC"]
+anchor = "WF-RING-A.BAY.1.090"
+zone = "ring-A bay at 90 degrees (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.17, -2.61, -3.48]
+envelope_max = [1.40, 0.06, 3.48]
+
+[params]
+room_u_m = [-0.17, 1.398]
+room_a_m = [-3.477, 3.477]
+room_high_m = 2.40
+rail_from_u_m = 1.32
+rail_h_m = [0.92, 0.98]
+free = { front = [[-0.17, 0.05], [-3.45, 3.45]], through_scanner = [[0.24, 0.96], [-3.40, -1.45]], before_figure = [[-0.17, 1.10], [-1.90, 0.20]], bedside = [[-0.17, 0.42], [0.20, 3.45]] }
+scanner_a_m = -2.30
+scanner_u_m = 0.60
+scanner_clear_m = [0.80, 2.06]
+scanner_deep_m = 0.34
+scanner_frame_m = 0.13
+figure_a_m = -0.88
+figure_board_m = [0.98, 2.02]
+figure_m = 1.72
+bed_a_m = 1.45
+bed_u_m = 0.86
+bed_m = [2.02, 0.72]
+bed_top_m = 0.66
+cabinet_a_m = [2.78, 3.46]
+
+[materials]
+rac_white = [0.66, 0.68, 0.67, 0.45, 0.0]
+rac_frame = [0.34, 0.36, 0.37, 0.40, 0.6]
+rac_pad = [0.12, 0.34, 0.36, 0.75, 0.0]
+rac_strap = [0.62, 0.36, 0.08, 0.85, 0.0]
+rac_dark = [0.02, 0.028, 0.035, 0.30, 0.0]
+rac_scan = [0.25, 0.85, 0.95, 0.40, 0.0, 1.8]
+rac_lamp = [0.95, 0.96, 0.92, 0.40, 0.0, 2.0]
+rac_mark = [0.80, 0.82, 0.80, 0.60, 0.0]
+rac_body = [0.13, 0.25, 0.31, 0.55, 0.0]
+rac_breath = [0.45, 0.80, 0.95, 0.45, 0.0, 0.5]
+rac_heart = [0.90, 0.10, 0.08, 0.45, 0.0, 0.6]
+rac_vessels = [0.85, 0.30, 0.16, 0.45, 0.0, 0.5]
+rac_web = [0.80, 0.72, 0.45, 0.45, 0.0, 0.35]
+rac_bone = [0.88, 0.87, 0.78, 0.55, 0.0, 0.3]
+rac_blood = [0.38, 0.06, 0.16, 0.45, 0.0, 0.6]
+rac_nerve = [0.62, 0.45, 0.95, 0.45, 0.0, 0.7]

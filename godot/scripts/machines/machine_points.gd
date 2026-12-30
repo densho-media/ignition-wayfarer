@@ -13,11 +13,11 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 	super(by_name, layer, owner, manifest)
 	if WfExcursion.training_requested():
 		return
-	var by_source := {}
+	_by_name = by_name
 	for record in manifest.get("nodes", []):
-		by_source[str(record.get("source_name", ""))] = str(record.get("node", ""))
+		_by_source[str(record.get("source_name", ""))] = str(record.get("node", ""))
 	for file in files():
-		_take_in(load(FOLDER.path_join(file)).new(), by_name, by_source)
+		_take_in(load(FOLDER.path_join(file)).new())
 	sheet = WfMachineSheet.new(live)
 	sheet.stand_over(layer)
 	sheet.left.connect(close)
@@ -29,16 +29,29 @@ func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dicti
 		_check.run(owner)
 
 var _check: WfMachinesCheck = null
+var _by_name := {}
+var _by_source := {}
+
+## A part of the ship by its Blender name, null where it is not in the package.
+func part(source_name: String) -> MeshInstance3D:
+	return _mesh(_by_name.get(_by_source.get(source_name, source_name)))
+
+func sounds(heard: WfWalkSounds) -> void:
+	if is_machine(open):
+		machine_at(open).sounds(heard)
 
 static func files() -> Array:
 	return Array(ResourceLoader.list_directory(FOLDER)).filter(func(file): return file.ends_with(".gd"))
 
-func _take_in(machine: WfMachine, by_name: Dictionary, by_source: Dictionary) -> void:
-	var mesh := _mesh(by_name.get(by_source.get(machine.bay, machine.bay)))
+func _take_in(machine: WfMachine) -> void:
+	var mesh := part(machine.bay)
+	if mesh == null and machine.bay_may_be_shut:
+		return
 	if mesh == null:
 		push_warning("machine %s: its bay %s is not in the package" % [machine.name, machine.bay])
 		return
 	machine.live = live
+	machine.settle_in(self)
 	var sign := WfMachineSign.new(machine)
 	sign.hang_on(mesh, _up_in(mesh))
 	machines.append({"machine": machine, "mesh": mesh, "sign": sign})
@@ -118,8 +131,10 @@ func close() -> void:
 	if not is_machine(open):
 		super()
 		return
+	var left := machine_at(open)
 	open = -1
 	sheet.close()
+	left.left_alone()
 
 func remote_camera() -> Dictionary:
 	return {} if is_machine(open) else super()
