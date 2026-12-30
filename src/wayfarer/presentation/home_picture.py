@@ -54,38 +54,45 @@ def add_stars(scene, camera):
     stars.visible_shadow = stars.visible_diffuse = stars.visible_glossy = False
 
 
-def render(out, views, samples, scale):
+def stage(s, name, samples, scale):
+    """The dressed ship, the sun, the stars and the camera of one view, in memory and ready to render."""
     import bpy
     from mathutils import Quaternion, Vector
     from common import pose_configuration
-    from spec import load
     from m8_exterior import sun_vector
     import hero_preview
+    view = VIEWS[name]; width, height = view['size']
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'assets/wayfarer'/(s['vehicle']['asset']+'.blend'))); scene = bpy.context.scene
+    pose_configuration(s, 'COAST'); scene.frame_set(scene.frame_current)
+    hero_preview.dress(s, functional=True, emit=False, grammar=True, wear=False)
+    scene.render.engine = 'CYCLES'; scene.cycles.device = 'CPU'; scene.cycles.samples = samples; scene.cycles.use_denoising = True
+    scene.cycles.seed = 0; scene.render.resolution_x, scene.render.resolution_y = round(width*scale), round(height*scale)
+    scene.render.image_settings.file_format = 'PNG'; scene.world.use_nodes = True
+    background = next(n for n in scene.world.node_tree.nodes if n.type == 'BACKGROUND')
+    background.inputs['Color'].default_value = (0, 0, 0, 1); background.inputs['Strength'].default_value = 0.0
+    look = s['look']['exterior']; light = bpy.data.lights.new('Home_Sun', 'SUN'); light.energy = look['sun_strength']
+    light.angle = math.radians(look['sun_angular_deg']); sun = bpy.data.objects.new(light.name, light); scene.collection.objects.link(sun)
+    sun.rotation_euler = (-sun_vector(SUN_FROM_AFT_DEG, SUN_AZIMUTH_DEG)).to_track_quat('-Z', 'Y').to_euler()
+    scene.view_settings.view_transform = 'AgX'; scene.view_settings.exposure = look['exposure_ev']+EXPOSURE_EV
+    data = bpy.data.cameras.new('Home_Camera'); camera = bpy.data.objects.new(data.name, data); scene.collection.objects.link(camera)
+    scene.camera = camera; data.lens = view['lens']; data.sensor_fit = 'HORIZONTAL'; data.clip_start, data.clip_end = .5, 6000
+    focus, points = corners_of_the_ship(s); direction = Vector(view['direction']).normalized()
+    quat = (-direction).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), math.radians(view['roll_deg']))
+    tan_x = data.sensor_width/2/data.lens; tan_y = tan_x*height/width
+    local = [quat.inverted() @ (p-focus) for p in points]
+    distance = view['distance_factor']*max(max(abs(p.x)/tan_x, abs(p.y)/tan_y)+p.z for p in local)
+    camera.location = focus+direction*distance; camera.rotation_euler = quat.to_euler()
+    data.shift_x, data.shift_y = view['ship_shift']
+    bpy.context.view_layer.update(); add_stars(scene, camera)
+    return scene
+
+
+def render(out, views, samples, scale):
+    import bpy
+    from spec import load
     s = load(ROOT)[0]; out.mkdir(parents=True, exist_ok=True)
     for name in views:
-        view = VIEWS[name]; width, height = view['size']
-        bpy.ops.wm.open_mainfile(filepath=str(ROOT/'assets/wayfarer'/(s['vehicle']['asset']+'.blend'))); scene = bpy.context.scene
-        pose_configuration(s, 'COAST'); scene.frame_set(scene.frame_current)
-        hero_preview.dress(s, functional=True, emit=False, grammar=True, wear=False)
-        scene.render.engine = 'CYCLES'; scene.cycles.device = 'CPU'; scene.cycles.samples = samples; scene.cycles.use_denoising = True
-        scene.cycles.seed = 0; scene.render.resolution_x, scene.render.resolution_y = round(width*scale), round(height*scale)
-        scene.render.image_settings.file_format = 'PNG'; scene.world.use_nodes = True
-        background = next(n for n in scene.world.node_tree.nodes if n.type == 'BACKGROUND')
-        background.inputs['Color'].default_value = (0, 0, 0, 1); background.inputs['Strength'].default_value = 0.0
-        look = s['look']['exterior']; light = bpy.data.lights.new('Home_Sun', 'SUN'); light.energy = look['sun_strength']
-        light.angle = math.radians(look['sun_angular_deg']); sun = bpy.data.objects.new(light.name, light); scene.collection.objects.link(sun)
-        sun.rotation_euler = (-sun_vector(SUN_FROM_AFT_DEG, SUN_AZIMUTH_DEG)).to_track_quat('-Z', 'Y').to_euler()
-        scene.view_settings.view_transform = 'AgX'; scene.view_settings.exposure = look['exposure_ev']+EXPOSURE_EV
-        data = bpy.data.cameras.new('Home_Camera'); camera = bpy.data.objects.new(data.name, data); scene.collection.objects.link(camera)
-        scene.camera = camera; data.lens = view['lens']; data.sensor_fit = 'HORIZONTAL'; data.clip_start, data.clip_end = .5, 6000
-        focus, points = corners_of_the_ship(s); direction = Vector(view['direction']).normalized()
-        quat = (-direction).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), math.radians(view['roll_deg']))
-        tan_x = data.sensor_width/2/data.lens; tan_y = tan_x*height/width
-        local = [quat.inverted() @ (p-focus) for p in points]
-        distance = view['distance_factor']*max(max(abs(p.x)/tan_x, abs(p.y)/tan_y)+p.z for p in local)
-        camera.location = focus+direction*distance; camera.rotation_euler = quat.to_euler()
-        data.shift_x, data.shift_y = view['ship_shift']
-        bpy.context.view_layer.update(); add_stars(scene, camera)
+        scene = stage(s, name, samples, scale)
         scene.render.filepath = str(out/f'{name}.png'); bpy.ops.render.render(write_still=True)
         print('WF_HOME_PICTURE', name, flush=True)
 

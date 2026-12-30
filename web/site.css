@@ -508,6 +508,17 @@ body[data-kind="home"] .mark { visibility: hidden; }
 body[data-kind="home"] .wos-bar > .wos-util { margin-left: auto; }
 .home { min-height: 100svh; }
 .home h1 { letter-spacing: 0.02em; }
+video.scene-pic { opacity: 0; transition: opacity 400ms; pointer-events: none; }
+video.scene-pic.on { opacity: 1; }
+.ignite { position: absolute; right: clamp(16px, 6vw, 96px); bottom: clamp(28px, 7vh, 80px); display: grid; justify-items: end; gap: 12px; }
+.ignite p { margin: 0; font-size: clamp(16px, 1.2vw, 18px); color: var(--ink-strong); text-align: right; max-width: 34ch; }
+.ignite button { min-height: 52px; min-width: 132px; padding: 0 28px; font-size: 17px; }
+@media (max-width: 899px), (max-height: 519px), (max-aspect-ratio: 4/5) {
+  .ignite { display: contents; }
+  .ignite p { position: absolute; top: 20px; left: clamp(16px, 6vw, 96px); max-width: calc(100% - 88px); text-align: left; }
+  .ignite button { position: absolute; right: clamp(16px, 6vw, 96px); bottom: clamp(28px, 7vh, 80px); min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { video.scene-pic { transition: none; } }
 @media (max-aspect-ratio: 4/5) { .home { --at: 78% 50%; } }
 @media (max-width: 699px) {
   .home .scene-act { gap: 8px; }

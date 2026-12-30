@@ -161,7 +161,11 @@ technical user; nothing is gated by experience level.
   sentences, one thing to try), *go deeper* (numbers, evidence, limits, labels, records). A main page shows the first level; no label,
   table or evidence stands before the visitor has chosen something. Nothing is dropped: it opens on demand.
 - **Home** is one still picture of the whole ship (`src/wayfarer/presentation/home_picture.py`; a wide and an upright one), the name, one
-  sentence, the buttons Ship, Experience and Engineering, and About. It creates no graphics context and loads no model. Old anchors of the
+  sentence, the buttons Ship, Experience and Engineering, and About. It creates no graphics context and loads no model. **Ignite** (owner
+  2026-12-30) loads and plays a film of the same view on request only: the engines start, the hot radiator panels light up from the engine
+  end and hold their glow until **Shut down**, then cool back to the still picture (`web/ignition/`, one wide and one upright film from
+  `tools/home_ignition_film.sh`). Colours are grey bodies at the model's temperatures; the times are compressed (OPEN). With reduced motion
+  the button shows the glowing picture without the film's movement. Old anchors of the
   earlier scroll story lead to the page that holds the subject now (`MOVED_TO` in `web/index.html`).
 - **About** holds the world, the route and the ship in numbers; **Experience** ends with the one-minute ride film (`web/ride/`), which plays on request only.
 - **Marks.** Evidence marks pair a glyph with a word, never colour alone: ● established physics, ◐ modeled
