@@ -119,7 +119,7 @@ func _place_of(item: Array) -> WfMenuPlace:
 			return WfMenuPlace.make("Fit your part" if ops.hands != null else "Its part is out", "part_in", ops.equipment_of(item[2]), "", _tone_of_next(item, tones.ON if ops.hands != null else tones.OFF))
 		"take":
 			var part: Dictionary = ops.st["parts"][item[2]]
-			return WfMenuPlace.make("Take %s%s" % ["" if part["ok"] else "old ", PARTS[part["lru"]]], "hands", "CABIN", "ring %s's" % str(item[2]).left(1) if part["ok"] else "it has failed", _tone_of_next(item))
+			return WfMenuPlace.make("%s %s" % ["Take" if part["ok"] else "Old", PARTS[part["lru"]]], "hands", "CABIN", "ring %s's" % str(item[2]).left(1) if part["ok"] else "it has failed", _tone_of_next(item))
 		"stow":
 			return WfMenuPlace.make("Shelve the %s" % PARTS[ops.st["parts"][ops.hands]["lru"]], "shelf", "CABIN", "", tones.MAIN if _goes_on("stow", "") else tones.ON)
 		"view":
