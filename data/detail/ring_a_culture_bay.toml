@@ -1,0 +1,50 @@
+# Detail pack ring_a_culture_bay (docs/MODULES.md): the culture bay at 225 degrees of ring A.
+# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice; place of a part = metres along the ring from the bay's middle.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Culture bay of ring A: algae in lit glass tubes, a yeast tank, a tank for cell protein and the jars they fill."
+
+[assembly."RA.CULT"]
+anchor = "WF-RING-A.BAY.1.225"
+zone = "ring-A bay 225 deg, culture bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.5]
+envelope_max = [1.411, 0.01, 3.5]
+
+[params]
+place = "A225"
+along_m = [-3.475, 3.475]
+equipment_kg = 3300.0          # design value of the finished bay (lab/studies/habitat-bays)
+frame_at_m = [-3.38, -1.06, 1.30, 3.38]
+algae_at_m = 2.34
+yeast_at_m = 0.62
+protein_at_m = -0.42
+jars_at_m = -2.22
+name_height_m = 0.075
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+rc_algae = [0.05, 0.42, 0.10, 0.20, 0.0]
+rc_glass = [0.55, 0.72, 0.62, 0.12, 0.0]
+rc_lamp = [0.95, 0.90, 0.82, 0.30, 0.0]
+rc_shell = [0.30, 0.33, 0.36, 0.45, 0.35]
+rc_steel = [0.62, 0.64, 0.66, 0.30, 0.85]
+rc_copper = [0.62, 0.32, 0.17, 0.35, 0.85]
+rc_yeast = [0.78, 0.50, 0.14, 0.25, 0.0]
+rc_protein = [0.76, 0.36, 0.34, 0.25, 0.0]
+rc_water = [0.06, 0.28, 0.72, 0.30, 0.0]
+rc_algae_dry = [0.04, 0.24, 0.08, 0.80, 0.0]
+rc_yeast_dry = [0.72, 0.52, 0.26, 0.80, 0.0]
+rc_protein_dry = [0.66, 0.40, 0.36, 0.80, 0.0]

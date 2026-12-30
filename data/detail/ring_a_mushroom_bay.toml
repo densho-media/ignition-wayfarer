@@ -1,0 +1,50 @@
+# Detail pack ring_a_mushroom_bay (docs/MODULES.md): the mushroom bay at 285 degrees of ring A.
+# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice; place of a part = metres along the ring from the bay's middle.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Mushroom bay of ring A: bin of dead leaves, steam drum, dark shelf of white threads and the shelf the mushrooms are picked from."
+
+[assembly."RA.MUSH"]
+anchor = "WF-RING-A.BAY.1.285"
+zone = "ring-A bay 285 deg, mushroom bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.5]
+envelope_max = [1.411, 0.01, 3.5]
+
+[params]
+place = "A285"
+along_m = [-3.475, 3.475]
+equipment_kg = 3300.0          # design value of the finished bay (lab/studies/habitat-bays)
+frame_at_m = [-3.38, -1.42, 0.56, 1.76, 3.38]
+bin_at_m = 2.58
+drum_at_m = 1.16
+threads_at_m = -0.43
+fruit_at_m = -2.40
+shelf_half_m = 0.92
+shelf_h_m = [0.24, 0.86, 1.48]
+name_height_m = 0.075
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+rm_leaf_dead = [0.36, 0.25, 0.09, 0.85, 0.0]
+rm_leaf_green = [0.20, 0.32, 0.08, 0.75, 0.0]
+rm_steel = [0.62, 0.64, 0.66, 0.30, 0.85]
+rm_shell = [0.30, 0.33, 0.36, 0.45, 0.35]
+rm_steam = [0.80, 0.82, 0.83, 0.40, 0.0]
+rm_shelf = [0.62, 0.64, 0.64, 0.55, 0.0]
+rm_strap = [0.10, 0.22, 0.42, 0.90, 0.0]
+rm_threads = [0.84, 0.82, 0.75, 0.85, 0.0]
+rm_spent = [0.40, 0.30, 0.17, 0.85, 0.0]
+rm_cap = [0.70, 0.66, 0.62, 0.70, 0.0]
