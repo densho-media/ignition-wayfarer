@@ -1,18 +1,20 @@
 class_name WfRingTrim
 extends RefCounted
-## The balance of ring A (src/wayfarer/ring_trim.py): the runtime copy. It repeats the module's two ways of moving water on the packaged
+## The balance of a ring (src/wayfarer/ring_trim.py): the runtime copy. It repeats the module's two ways of moving water on the packaged
 ## parameters and shows nothing unless it reproduces the packaged checkpoints. Kept in the session once a visitor has touched it.
 
 const FILE := "res://generated/wf_ring_trim.json"
-const KEPT_AS := "ring_trim"
+const KEPT_AS := {"RING_A": "ring_trim", "RING_B": "ring_trim_b"}
 const SPREAD_OUT := -1
 const NOWHERE := -1
 
 var p := {}
 var state := {}                         # {kg, place, by_itself}
 var into := NOWHERE                     # the store a visitor pumps to; never kept, a hand valve shuts when it is let go
+var turns := 1.0                        # which way the ring goes round: 1 toward growing angles, -1 the other way
+var _ring := ""
 
-static func load_package() -> WfRingTrim:
+static func load_package(ring := "RING_A") -> WfRingTrim:
 	if not FileAccess.file_exists(FILE):
 		return null
 	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
@@ -21,7 +23,10 @@ static func load_package() -> WfRingTrim:
 	if not trim._reproduces(doc["checkpoints"], float(doc["tolerance_kg"])):
 		push_error("RING TRIM: the model does not reproduce its reference")
 		return null
-	trim.state = WfSession.habitat.get(KEPT_AS, trim._even())
+	trim._ring = ring
+	trim.turns = float(doc["rings"][ring]["turns"])
+	trim.p["places"] = doc["rings"][ring]["places"]
+	trim.state = WfSession.habitat.get(KEPT_AS[ring], trim._even())
 	return trim
 
 func _even() -> Dictionary:
@@ -107,7 +112,7 @@ func is_smooth() -> bool:
 func leave_it_to_the_visitor() -> void:
 	state["by_itself"] = false
 	state["place"] = (int(state["place"]) + 1) % p["places"].size()
-	WfSession.habitat[KEPT_AS] = state
+	WfSession.habitat[KEPT_AS[_ring]] = state
 
 func mind_itself() -> void:
 	state["by_itself"] = true

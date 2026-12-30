@@ -30,11 +30,32 @@ func run(of: WfExcursion) -> void:
 	var bays := range(points.stations.size(), points.stations.size() + points.machines.size()).filter(func(i): return not points.rooms().has(i))
 	_expect(bays.size() == WfMachinePoints.files().size() and not bays.is_empty(), "%d of %d machine files stand in the ship" % [bays.size(), WfMachinePoints.files().size()])
 	_expect(points.stations.size() == points.doc["stations"].size(), "the learning points are not all there")
-	for i in bays:
-		await _visit(points, i)
+	for ring in ["RING_A", "RING_B"]:
+		await _go_into(ring)
+		for i in bays.filter(func(one): return points.machine_at(one).ring == ring and _is_asked_for(points.machine_at(one))):
+			await _visit(points, i)
 	fails.append_array(player.fails)
 	print("WF_GODOT_MACHINES " + JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes}))
 	host.get_tree().quit(0 if fails.is_empty() else 1)
+
+## --machines=<part of a file's name> visits only those, --machines=RING_B one ring.
+func _is_asked_for(machine: WfMachine) -> bool:
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--machines="):
+			var part := argument.trim_prefix("--machines=")
+			return part == machine.ring or machine.get_script().resource_path.get_file().contains(part)
+	return true
+
+func _go_into(ring: String) -> void:
+	if host.walk_zone == ring:
+		return
+	var line: WfLine = host.lines["ACCESS_" + ring.right(1)]
+	host.enter_line(line.id, line.length())
+	host.enter_walk(ring)
+	await _frames(30)
+
+static func _called(machine: WfMachine) -> String:
+	return machine.name if machine.letter() == "A" else "%s %s" % [machine.name, machine.letter()]
 
 func _visit(points: WfMachinePoints, i: int) -> void:
 	var machine := points.machine_at(i)
@@ -47,7 +68,7 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 		return now == i, func(): return points.centre(i), machine.reach_m - SEES_PAST_THE_WALL_M, machine.ring, machine.reach_m - 0.5)
 	host.walk_override = Vector3.ZERO
 	if not reached:
-		fails.append("%s was not reached" % machine.name)
+		fails.append("%s was not reached" % _called(machine))
 		return
 	if points.stations.any(func(station): return points.centre_of(station["mesh"]).distance_to(points.centre(i)) < LEARNING_POINT_WITHIN_M):
 		_expect(not points.is_machine(first_offer[0]), "the learning point of the bay is hidden behind %s" % machine.name)
@@ -70,7 +91,7 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 	await _open(points, machine)
 	await _keys(points, machine)
 	await machine.check_in_the_room(self, points, i)
-	notes[machine.name] = {"distance_m": snappedf(host.actor.global_position.distance_to(points.centre(i)), 0.01), "opened_ms": opened_ms, "hours_to_the_limit": _hours_to_the_limit}
+	notes[_called(machine)] = {"distance_m": snappedf(host.actor.global_position.distance_to(points.centre(i)), 0.01), "opened_ms": opened_ms, "hours_to_the_limit": _hours_to_the_limit}
 
 ## The walk's Use on doors also says yes to the engineer, whose lessons keep Use for themselves.
 func _leave_the_lesson() -> void:
@@ -102,7 +123,7 @@ func _touch(points: WfMachinePoints, machine: WfMachine) -> void:
 		return live.waits() != WfLiveRing.Waits.FOR_NOTHING)
 	_expect(crossed_h[0] > 0.0 and float(machine.dial()["now"]) > float(start["now"]), "nothing gathers while %s stands still" % machine.name)
 	_hours_to_the_limit = snappedf(crossed_h[0], 0.01)
-	for other in points.machines.filter(func(one): return not one["machine"].dial().is_empty()):
+	for other in points.machines.filter(func(one): return one["machine"].ring == machine.ring and not one["machine"].dial().is_empty()):
 		_expect(is_equal_approx(other["machine"].people_feel(), machine.people_feel()), "%s and %s do not show the same ring" % [other["machine"].name, machine.name])
 	await player.shot("stopped " + machine.name, points.centre(points.open))
 	var waits_at := live.log.now_s
@@ -111,7 +132,7 @@ func _touch(points: WfMachinePoints, machine: WfMachine) -> void:
 	live.keep_in_session()
 	var again := WfLiveRing.new()
 	_expect(again.load_once() and again.log.save() == live.log.save(), "the session does not keep what the visitor did")
-	await _lamps_follow(points)
+	await _lamps_follow(points, machine.letter())
 	_pull(points, machine)
 	_expect(machine.runs(), "the levers do not start %s again" % machine.name)
 	await _until(func(): return machine.people_feel() <= 0.0)
@@ -130,12 +151,12 @@ func _go_through_the_states(points: WfMachinePoints, machine: WfMachine) -> void
 		_expect(not machine.said() in told, "%s says the same after another pull" % machine.name)
 		told.append(machine.said())
 	_expect(told.size() > 1 and machine.said() == began_with, "the lever of %s does not come round" % machine.name)
-	notes[machine.name + " states"] = told.size()
+	notes[_called(machine) + " states"] = told.size()
 
-func _lamps_follow(points: WfMachinePoints) -> void:
+func _lamps_follow(points: WfMachinePoints, ring: String) -> void:
 	await _frames(2)
-	var is_lit := points.live.has_power("A", "LIGHT")
-	for lamp: OmniLight3D in points.tells.lamps_on("A", "LIGHT"):
+	var is_lit := points.live.has_power(ring, "LIGHT")
+	for lamp: OmniLight3D in points.tells.lamps_on(ring, "LIGHT"):
 		if (lamp.light_cull_mask != 0) != is_lit:
 			fails.append("the ring's lamps do not follow their line")
 			return

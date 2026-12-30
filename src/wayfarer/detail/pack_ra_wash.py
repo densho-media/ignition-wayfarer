@@ -91,7 +91,8 @@ def shower(s, q):
     f = lb.Fitting(s, ASM, 'RA_WSH_Shower', q['shower_along_m'])
     (u0, u1), (a0, a1), tray = q['tray_u_m'], q['tray_along_m'], q['tray_height_m']
     u, head = q['shower_u_m'], q['shower_head_height_m']
-    lands = lb.falls(s, head, tray)[1]
+    lands = lb.falls(s, head, tray, ring=q['ring'])[1]
+    toward_the_drain = math.copysign(1.0, lands)
     f.arc('cases', 'wsh_tray', 'tray two metres long, falling to the drain under the landing mark', (u0, u1), (0.0, tray-0.012), (a0, a1))
     for edge in ((u0, u0+0.03), (u1-0.03, u1)):
         f.arc('cases', 'wsh_tray', 'raised edge of the tray', edge, (0.0, tray+0.03), (a0, a1))
@@ -101,9 +102,9 @@ def shower(s, q):
     f.turned('fittings', 'wsh_steel', 'shower head: the drops leave it almost at rest', (u, head, 0.0), [(0.13, 0.0), (0.13, 0.016), (0.03, 0.045)], sides=24)
     f.bar('fittings', 'wsh_steel', 'shower pipe', [(u, head+0.04, 0.0), (u, head+0.09, 0.0), (u1-0.02, head+0.09, 0.0), (u1-0.02, 1.10, 0.0)], 0.012)
     f.turned('fittings', 'safety_orange', 'mixing valve', (u1-0.05, 1.10, 0.0), [(0.035, 0.0), (0.035, 0.03)], axis='forward', sides=14)
-    f.bar('fittings', 'wsh_steel', 'grab bar', [(u1-0.05, 0.75, -0.95), (u1-0.05, 1.45, -0.95)], 0.016)
+    f.bar('fittings', 'wsh_steel', 'grab bar', [(u1-0.05, h, 0.95*toward_the_drain) for h in (0.75, 1.45)], 0.016)
     for h in (0.75, 1.45):
-        f.bar('fittings', 'wsh_steel', 'grab bar foot', [(u1-0.05, h, -0.95), (u1-0.012, h, -0.95)], 0.012)
+        f.bar('fittings', 'wsh_steel', 'grab bar foot', [(u1-0.05, h, 0.95*toward_the_drain), (u1-0.012, h, 0.95*toward_the_drain)], 0.012)
     f.turned('marks', 'wayfinding_blue', 'straight below the shower head', (u, tray-0.012, 0.0), [(0.05, 0.0), (0.05, 0.004)], sides=20)
     beneath = lb.Fitting(s, ASM, 'RA_WSH_Drain', q['shower_along_m']+lands)
     beneath.turned('marks', 'wsh_water', 'where the water lands', (u, tray-0.012, 0.0), [(0.155, 0.0), (0.155, 0.003), (0.135, 0.003), (0.135, 0.0)], sides=28)
@@ -112,7 +113,8 @@ def shower(s, q):
     beneath.label('wsh_dark', 'names the two marks on the wall', 'LANDS HERE', u1-0.0125, 0.34, 0.0, 0.075)
     pleats = 9
     for k in range(pleats):
-        f.block('fittings', 'wsh_curtain', 'curtain, drawn aside', (u0+0.035+0.03*(k % 2), u0+0.055+0.03*(k % 2)), (0.12, 2.06), (0.60-0.03*k-0.017, 0.60-0.03*k+0.017))
+        middle = (0.03*k-0.60)*toward_the_drain
+        f.block('fittings', 'wsh_curtain', 'curtain, drawn aside', (u0+0.035+0.03*(k % 2), u0+0.055+0.03*(k % 2)), (0.12, 2.06), (middle-0.017, middle+0.017))
     f.arc('fittings', 'wsh_steel', 'curtain rail', (u0+0.045, u0+0.065), (2.07, 2.09), (a0+0.025, a1-0.025))
     rain(f, q, s)
     return [f, beneath]
@@ -125,7 +127,7 @@ def rain(f, q, s, dashes=9):
         off_u, off_side = ring*math.cos(a), ring*math.sin(a)
         for n in range(dashes):
             start = (n+(k*0.37) % 1.0*0.6+0.1)/dashes
-            ends = [lb.falls(s, head, tray, min(1.0, share)) for share in (start, start+0.045)]
+            ends = [lb.falls(s, head, tray, min(1.0, share), q['ring']) for share in (start, start+0.045)]
             f.bar('rain', 'wsh_water', 'water on its way: straight in space, sideways here', [(u+off_u, h, beside+off_side) for h, beside in ends], 0.0035, 5)
 
 
@@ -139,8 +141,8 @@ def screen(s, made):
     """In the bay, the water inside its tray, and the laundry at the end away from the berths."""
     q = pd.params(s, PACK)
     wrong = lb.clear_of_the_bay(s, PACK, made)
-    lands = q['shower_along_m']+lb.falls(s, q['shower_head_height_m'], q['tray_height_m'])[1]
-    if not q['tray_along_m'][0]+0.30 < lands-0.15:
+    lands = q['shower_along_m']+lb.falls(s, q['shower_head_height_m'], q['tray_height_m'], ring=q['ring'])[1]
+    if not (q['tray_along_m'][0]+0.30 < lands-0.15 and lands+0.15 < q['tray_along_m'][1]-0.30):
         wrong.append(f'the water lands at {lands:.2f} m, too near the end of its tray')
     if max(q['washer_along_m']) > 0.0:
         wrong.append('a washer stands on the berths\' side of the room')

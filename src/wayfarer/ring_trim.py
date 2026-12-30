@@ -1,4 +1,4 @@
-"""Ring A's balance: three water stores a third of a turn apart, the people, and the pull on the axle when they do not cancel.
+"""A ring's balance: three water stores a third of a turn apart, the people, and the pull on the axle when they do not cancel.
 Standard library only. data/ring_trim.toml holds the choices; Godot repeats `fill` and `trim` (godot/scripts/systems/ring_trim.gd) and must
 reproduce `checkpoints` before it shows a balance.
 
@@ -35,9 +35,16 @@ def params(s, balance):
     sectors = len(water['tank'])
     return {'tanks': [{'name': t['name'], 'angle_deg': (t['sector']-1)*360.0/sectors} for t in water['tank']],
             'tank_kg': ring_water_kg/sectors, 'radius_m': water['radius_m'], 'pump_kg_s': water['pump_kg_s'],
-            'spin_rad_s': habitat_ring.dynamics(s)['omega_rad_s'], 'limit_kg_m': wobble['limit_kg_m'], 'at_limit_mm': wobble['at_limit_mm'],
+            'spin_rad_s': habitat_ring.dynamics(s)['omega_rad_s'], 'floor_radius_m': habitat_ring.floor(s), 'limit_kg_m': wobble['limit_kg_m'], 'at_limit_mm': wobble['at_limit_mm'],
             'smooth_kg_m': wobble['smooth_kg_m'], 'shown_to_kg_m': wobble['shown_to_kg_m'], 'people': people['count'],
             'people_kg_m': people['count']*mass_model.q(s)['person_kg']*habitat_ring.floor(s), 'places': people['place']}
+
+
+def rings(s, balance):
+    """What differs between the rings: which way each turns (1 toward growing angles) and where its people gather."""
+    import crew_dynamics
+    return {'RING_A': {'turns': crew_dynamics.ring_sign(s, 0), 'places': balance['people']['place']},
+            'RING_B': {'turns': crew_dynamics.ring_sign(s, 1), 'places': balance['people']['place_in_ring_b']}}
 
 
 def even(p):
@@ -94,8 +101,9 @@ def rehearse(p):
 
 def contract(root=ROOT):
     import spec
-    p = params(spec.load(Path(root))[0], load(root))
-    return {'schema': 'WF_RING_TRIM', 'version': 1, 'status': 'PROTOTYPE', 'params': p, 'tolerance_kg': TOLERANCE*p['tank_kg'],
+    s, balance = spec.load(Path(root))[0], load(root)
+    p = params(s, balance)
+    return {'schema': 'WF_RING_TRIM', 'version': 2, 'status': 'PROTOTYPE', 'params': p, 'rings': rings(s, balance), 'tolerance_kg': TOLERANCE*p['tank_kg'],
             'checkpoints': rehearse(p)}
 
 

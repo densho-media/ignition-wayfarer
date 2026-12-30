@@ -305,6 +305,10 @@ The first rooms are ready and switched off until the opened bays are in the ship
 | `ring_a_safety` | the same leak kit in both rooms at 180°, 0.75 m or more free in front of it | the panels hang on `Prod_RA_SAFE_A_Board` and `Prod_RA_SAFE_B_Board` |
 | `ring_a_water` | used-water tank, pump, six membrane tubes with one roll laid open, spare rolls, tester and clean tank at 195° | the panel hangs on `Prod_RA_WATER_Membranes`; `_Used_Tank`, `_Pump`, `_Opened_Roll`, `_Spares`, `_Tester`, `_Clean_Tank` and `_Flows` are one object each |
 | `ring_a_waste` | sealed bin, dryer, cold plate with its drip tank, press and brick store at 210° | the panel hangs on `Prod_RA_WASTE_Press`; `_Bin`, `_Dryer`, `_Cold_Plate`, `_Drip_Tank`, `_Brick_Store` and `_Flows` are one object each |
+| `ring_b_survival` | ring B's own stores, post and suit stands at 60° and 75°, leak kits at 180°, cooling 195°, air 210°, cultures 225°, leaf farm 255°, water 270°, power 285°, pantry and spares 300°, balance 330°, wash 345° | the panels hang on the same parts as in ring A, named `Prod_RB_…` |
+
+`ring_twins.py` lets a bay of ring B be built by the builder of ring A's bay: `Twin` names both assemblies, the pack gives only what differs, and labels
+are changed by their words. What the opposite turning mirrors, such as the wash room's tray, the builder takes from its parameter `ring`.
 
 `farm_racks.py` builds the racks of both farms and screens that their trays hold at least the bed areas of `data/ring_provisions.toml`; `machine_racks.py`
 holds the frame and name plate the cultures and mushrooms share. The farms take 8,800 to 9,000 triangles, more than the 7,000 a bay planned for Ship 3D.

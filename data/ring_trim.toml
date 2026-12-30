@@ -1,4 +1,4 @@
-# Water that keeps ring A balanced (issue #386). Choices for the simulation: everything here is PROTOTYPE unless its source says otherwise.
+# Water that keeps a ring balanced (issues #386, #390): both rings have the same stores and people, each its own places where people gather. Choices for the simulation: everything here is PROTOTYPE unless its source says otherwise.
 # The ring's spin and water and a person's mass come from data/wayfarer_3d.toml.
 status = "PROTOTYPE"
 
@@ -35,5 +35,13 @@ name = "Dinner. All twelve sit on one side."
 angle_deg = 330.0
 
 [[people.place]]
+name = "Harvest. All twelve are in the Garden."
+angle_deg = 240.0
+
+[[people.place_in_ring_b]]
+name = "All twelve stand at the chart table."
+angle_deg = 90.0
+
+[[people.place_in_ring_b]]
 name = "Harvest. All twelve are in the Garden."
 angle_deg = 240.0

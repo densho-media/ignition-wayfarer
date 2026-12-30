@@ -1,6 +1,6 @@
 class_name WfLivingRoomsCheck
 extends RefCounted
-## Galley, long table and wash room on foot (-- --check-living-rooms): the soup and the shower land beside their plumb marks, the table turns a
+## Galley, long table and the wash rooms of both rings on foot (-- --check-living-rooms): the soup and the shower land beside their plumb marks, the table turns a
 ## quarter with nobody in its way and lines up flat, and the washer spins only behind a shut berths door. Prints WF_GODOT_LIVING_ROOMS.
 ## With --shots=DIR it keeps a picture of each.
 
@@ -14,6 +14,7 @@ var rooms: WfLivingRooms
 var fails: Array = []
 var notes := {}
 var shots := ""
+var in_ring := "RING_A"
 
 func run(host: WfExcursion) -> void:
 	h = host
@@ -21,19 +22,30 @@ func run(host: WfExcursion) -> void:
 		if argument.begins_with("--shots="):
 			shots = argument.trim_prefix("--shots=")
 			RenderingServer.render_loop_enabled = false
-	rooms = h.living_rooms
 	await _ticks(20)
-	if rooms == null:
+	if h.living_rooms == null:
 		fails.append("the package holds no living rooms")
 	else:
-		h.enter_line("ACCESS_A", h.lines["ACCESS_A"].length())
-		h.enter_walk("RING_A")
-		await _soup()
-		await _table()
-		await _shower()
-		await _washer()
+		await _enter(0)
+		if rooms.soup != null:
+			await _soup()
+			await _table()
+			await _shower()
+			await _washer()
+		await _enter(1)
+		if rooms.rain != null:
+			await _shower()
+			await _washer()
 	print("WF_GODOT_LIVING_ROOMS " + JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes}))
 	h.get_tree().quit(0 if fails.is_empty() else 1)
+
+func _enter(ring: int) -> void:
+	rooms = h.living_rooms.of_ring(ring)
+	in_ring = WfRoomsOfBothRings.RINGS[ring]
+	var line: String = ["ACCESS_A", "ACCESS_B"][ring]
+	h.enter_line(line, h.lines[line].length())
+	h.enter_walk(in_ring)
+	await _ticks(20)
 
 func _soup() -> void:
 	if not await _go_to("soup", 0.25):
@@ -95,12 +107,22 @@ func _shower() -> void:
 		return
 	_press_use("shower on")
 	await _ticks(90)
-	notes["shower_beside_m"] = snappedf(rooms.rain.beside_m, 0.001)
+	var drifts_m := _toward_growing_angles_m(rooms.rain)
+	notes["shower_beside_m " + in_ring] = snappedf(drifts_m, 0.001)
+	if signf(drifts_m) != (-1.0 if in_ring == "RING_A" else 1.0):
+		fails.append("the water of %s does not drift against its turning" % in_ring)
 	if not rooms.rain.running() or absf(rooms.rain.beside_m - 0.5) > 0.1:
 		fails.append("the water lands %.3f m beside straight down" % rooms.rain.beside_m)
 	_meets_the_stream("shower", rooms.rain)
-	await _picture("shower", rooms.rain.drawn_to)
+	await _picture("shower_" + in_ring.to_lower(), rooms.rain.drawn_to)
 	_press_use("shower off")
+
+func _toward_growing_angles_m(falling: WfSideFall) -> float:
+	var foot := falling.lands()
+	return falling.beside_m * signf(angle_difference(_angle(falling.starts()), _angle(foot)))
+
+static func _angle(at: Vector3) -> float:
+	return atan2(at.y, -at.z)
 
 func _washer() -> void:
 	var door: Dictionary = h.circ_doors[rooms.washer["quiet_door"]]
@@ -116,7 +138,7 @@ func _washer() -> void:
 	await _until(func(): return rooms.washer_pace == 1.0, 30.0)
 	if rooms.washer_pace != 1.0:
 		fails.append("the washer does not start behind the shut door")
-	await _picture("washer", rooms.drums[1]["middle"])
+	await _picture("washer_" + in_ring.to_lower(), rooms.drums[1]["middle"])
 	door["target"] = 1.0
 	await _until(func(): return rooms.washer_pace == 0.0, 6.0)
 	if rooms.washer_pace > 0.0:
@@ -145,7 +167,7 @@ func _go_to(what: String, u_m: float) -> bool:
 	return true
 
 func _beside(what: String, u_m: float) -> Vector3:
-	var circuit: Dictionary = h.stages["circuit"]["RING_A"]
+	var circuit: Dictionary = h.stages["circuit"][in_ring]
 	var place: Vector3 = rooms._places[what]
 	var out := Vector3(0.0, place.y, place.z).normalized() * (float(circuit["floor_radius_m"]) - 0.9)
 	return Vector3(float(circuit["centre_x_m"]) + u_m, out.y, out.z)

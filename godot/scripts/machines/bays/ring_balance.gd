@@ -1,5 +1,5 @@
 extends WfMachine
-## The balance bay of ring A: pumps that move water between three stores until the ring turns smoothly. Left to the visitor, the people gather on
+## The balance bay of a ring: pumps that move water between three stores until the ring turns smoothly. Left to the visitor, the people gather on
 ## one side and the visitor evens the ring out by hand (WfRingTrim).
 
 const PACE_H_S := 1.0 / 60.0
@@ -17,7 +17,7 @@ func _init() -> void:
 	sign_above_deck_m = 2.09
 
 func prepare() -> bool:
-	trim = WfRingTrim.load_package()
+	trim = WfRingTrim.load_package(ring)
 	return trim != null
 
 func _follow() -> void:

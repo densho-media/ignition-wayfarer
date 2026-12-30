@@ -35,9 +35,9 @@ func touch(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMachine) 
 	await check._frames(3)
 	check.host.use()
 	WfSession.habitat = JSON.parse_string(JSON.stringify(WfSession.habitat))
-	var again := WfRingTrim.load_package()
+	var again := WfRingTrim.load_package(machine.ring)
 	check._expect(not again.state["by_itself"] and is_equal_approx(again.off_kg_m(), trim.off_kg_m()), "the session does not keep the water")
-	WfSession.habitat[WfRingTrim.KEPT_AS] = trim.state
+	WfSession.habitat[WfRingTrim.KEPT_AS[machine.ring]] = trim.state
 	points.sheet.pull(0)
 	check._expect(machine.runs(), "the pumps do not take over again")
 	await check._until(func(): return trim.off_kg_m() < 1.0)

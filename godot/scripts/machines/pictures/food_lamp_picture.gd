@@ -39,8 +39,8 @@ func draw(on: CanvasItem) -> void:
 	var live := _farm.live
 	for i in 2:
 		var id: String = _farm.BEDS[i]
-		var lit := WfFoodBeds.lit(live, id)
-		var kept := WfFoodBeds.share_of_level(live.provisions, WfFoodBeds.level(live, id))
+		var lit := WfFoodBeds.lit(live, id, _farm.letter())
+		var kept := WfFoodBeds.share_of_level(live.provisions, WfFoodBeds.level(live, id, _farm.letter()))
 		WfFoodLook.bed(on, _beds[i], WfFoodLook.salad if i == 0 else WfFoodLook.tomato, 7 if i == 0 else 6, lit, kept)
 		if lit == 0.0 and kept > 0.0:
 			WfMenuLook.write(on, "night", _beds[i].position + Vector2(_beds[i].size.x * 0.5, 16.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
