@@ -7,6 +7,7 @@ const LEG_S := 20.0
 const PUSH_TICKS := 90
 const PUSH_REACH_M := 0.12
 const SMOOTH_M := 0.10
+const JUST_INSIDE_M := 0.20             # past the front; further in a furnished bay may hold a table
 const RINGS_STOP_S := 60.0
 
 var h: WfExcursion
@@ -35,7 +36,7 @@ func _visit(bay: Dictionary) -> void:
 	var t: Array = bay["rec"]["t_rad"]
 	var middle := (float(t[0]) + float(t[1])) * 0.5
 	await _stand_beside(bay)
-	if not await _walk_to(_at(bay, _middle_u(bay), middle), 0.15) or h.bay_fronts.here().get("id", "") != bay["id"]:
+	if not await _walk_to(_at(bay, _just_inside_u(bay), middle), 0.15) or h.bay_fronts.here().get("id", "") != bay["id"]:
 		fails.append("%s cannot be walked into; the visitor stands at %s" % [bay["id"], _place(bay)])
 		return
 	notes["entered"].append("%s %s" % [bay["id"], bay["name"]])
@@ -52,7 +53,7 @@ func _visit(bay: Dictionary) -> void:
 		if h.bay_fronts.here().is_empty():
 			fails.append("%s: the visitor went through a side wall to %s" % [bay["id"], at])
 			return
-	await _walk_to(_at(bay, _middle_u(bay), middle), 0.2)
+	await _walk_to(_at(bay, _just_inside_u(bay), middle), 0.2)
 	if not await _walk_to(_at(bay, _lane_u(), middle), 0.2):
 		fails.append("%s: no way out again" % bay["id"])
 	if h.max_jump > SMOOTH_M:
@@ -74,7 +75,7 @@ func _latch(bay: Dictionary) -> void:
 	var t: Array = bay["rec"]["t_rad"]
 	var middle := (float(t[0]) + float(t[1])) * 0.5
 	await _stand_beside(bay)
-	await _walk_to(_at(bay, _middle_u(bay), middle), 0.15)
+	await _walk_to(_at(bay, _just_inside_u(bay), middle), 0.15)
 	if h.ctl.mode != "COAST" or h.ctl.request("DOCKED").get("refused", false):
 		fails.append("the rings cannot be stopped from %s" % h.ctl.mode)
 		return
@@ -119,8 +120,8 @@ func _lane_u() -> float:
 	var corridor: Array = h.stages["circuit"]["RING_A"]["segments"].filter(func(q): return q["kind"] == "corridor" and not q.has("room"))
 	return (float(corridor[0]["u_m"][0]) + float(corridor[0]["u_m"][1])) * 0.5
 
-func _middle_u(bay: Dictionary) -> float:
-	return (float(bay["rec"]["u_m"][0]) + float(bay["rec"]["u_m"][1])) * 0.5
+func _just_inside_u(bay: Dictionary) -> float:
+	return float(bay["rec"]["u_m"][0]) + JUST_INSIDE_M
 
 func _at(bay: Dictionary, u: float, t: float) -> Vector3:
 	var angle := t + float(_circuit(bay)["phase_rad"])
