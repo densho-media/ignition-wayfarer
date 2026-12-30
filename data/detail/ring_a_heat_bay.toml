@@ -1,0 +1,47 @@
+# Detail pack ring_a_heat_bay (docs/MODULES.md): the machine that carries ring A's heat to its rim, in the bay at 165 degrees, open to view behind the bay's clear front.
+# Switched off until the bay is opened (#399). Every value is a PROTOTYPE choice; place of a part = metres along the ring from 165 degrees.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "The way of ring A's heat, left to right: cabin cooler, two coolant loops with a stop wheel each, heat pump, and the hot line down to the radiators on the rim."
+
+[assembly."RA.HEAT"]
+anchor = "WF-RING-A.BAY.1.165"
+zone = "ring-A bay 165 deg, heat bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params]
+place = "A165"
+along_m = [-3.48, 3.48]
+equipment_kg = 3300.0          # design value of the finished bay (lab/studies/habitat-bays)
+frame_at_m = [-3.38, -1.86, -0.07, 1.70, 3.38]
+cooler_at_m = 2.54
+pumps_at_m = 0.82
+heat_pump_at_m = -0.96
+rim_at_m = -2.62
+loop_h_m = [1.42, 0.66]        # loop 1 above loop 2
+name_height_m = 0.075
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[materials]
+ra6_shell = [0.30, 0.33, 0.36, 0.45, 0.35]
+ra6_air = [0.80, 0.82, 0.83, 0.40, 0.0]
+ra6_blade = [0.62, 0.66, 0.70, 0.30, 0.80]
+ra6_cold = [0.06, 0.28, 0.72, 0.30, 0.0]
+ra6_warm = [0.80, 0.42, 0.06, 0.40, 0.0]
+ra6_hot = [0.70, 0.10, 0.06, 0.40, 0.0]
+ra6_water = [0.30, 0.55, 0.78, 0.25, 0.0]
+ra6_black = [0.018, 0.018, 0.020, 0.92, 0.0]
