@@ -653,6 +653,7 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | A space suit taken apart (suit-up point; any suit stand) | what each layer lies on, and what it keeps out or in | `scripts/suit/suit_picture.gd` round the suit itself (`suit_stage.gd`), with a moving cut through the layer (`suit_section.gd`) |
 | Out of a turning ring | how far out on the ring, and the weight there | `eva/ring_exit/ring_exit_picture.gd`: rim, roof, spoke, still hub, main airlock |
 | Trainings: the air unit, the ECLSS bay | the air and the coolant that pass through the machines | `machines_picture.gd`: the pipes' strokes travel while something flows |
+| The making rooms of ring B | all the metal as one bar; warmth against field; the drone, its way and its job; the room and the way down | `scripts/making/pictures/`, one file a room |
 | Trainings: ring A's air | the bulkhead, the fans or the sector a switch acts on | `ring_picture.gd` with `ring_scene.gd`: nine compartments evenly round the ring, in the colour of the gas |
 | Trainings: the ops console | the line that feeds a load, the tie between the two | `power_picture.gd` |
 | Trainings: the intercom | who goes where | `errand_picture.gd`: a row for every goal, a letter for every pair that can be sent |
@@ -673,13 +674,13 @@ extends `WfMachine` and gives:
 | Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon`; `stands_in` while the bay is not built |
 | See | `runs()`, `in_ink()`, `out_ink()`: the lit sign over the bay (`WfMachineSign`) turns and carries both colours, or stands still and red |
 | Touch | `throw_the_lever()` and `lever_name()`, or `levers()` for several; `dial()` (where the needle stands, good up to, bad from) and `also()` (other dials of the ring), from `WfRingDials` where they are shared; `said()` (one short sentence a state); `state_now()` when more than `runs()` changes the levers |
-| Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
+| Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it, and `opened_says()`: what is study value and what is OPEN (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
 
 Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, power, water, waste and food for all panels, on `WfRingServices`
 with `WfRingProvisions` (joined in `WfProvisionedServices`) and one log, kept in `WfSession.habitat`; never start a second model. What people do
 with water, waste and food goes through `live.provide(["swap", "A"])` (the events of `WfRingProvisions.apply`, and `["ahead", days]`). It sets the
 clock for every panel: `waits()` stops ship time before anybody comes to harm, `pace_h_s()` slows it while the ring warms fast. A story of days
-moves only water, waste and food, in whole hours, while air and heat wait: `goes_its_own_pace()`. The engineer's lesson and the trainings have their own copies, and trainings show no
+moves only water, waste and food, in whole hours, while air and heat wait: `goes_its_own_pace()` with `WfDaysAhead`. The engineer's lesson and the trainings have their own copies, and trainings show no
 machine panels. An unknown value stays out of the dial and is named open in words. `touch_picture()` and `draw_heart()` can be replaced when the
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
 beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
@@ -690,6 +691,12 @@ A machine whose bay is still closed names a corridor lamp beside it in `stands_i
 (A 165°, pack `ring_a_heat_bay`) and power (A 105°, pack `ring_a_power_bay`) wait that way. `WfRingTells` is what the walk itself notices of the
 live ring: lamps go dark with their load, and a sentence says once when it gets warm or stale. The power panel cuts a line with the service log's
 `open` and `reset`; its load switches act in both rings, because both hang on the same two lines.
+
+**Water and waste (#385).** Both panels show SYS-004 as it runs in ring A. At the water bay (A 195°, pack `ring_a_water`) slime grows by days until the
+membranes pass less than people use and used water piles up; time waits with three days of clean water left, and fresh membranes fill the tank again.
+At the waste bay (A 210°, pack `ring_a_waste`) the dryer works off the wet waste by hours, water comes back and bricks are pressed; with the dryer off
+the bin fills. The marks on the waste dial are PROTOTYPE. The share of water won back is the study's value and shown as such; the ship's own share, the growth of slime
+on board and the use of the bricks are OPEN.
 
 **Safety and balance (#386).** Both keep the ship's numbers in a pure module, which writes them with a rehearsed run as JSON for the game; the game's copy
 counts for itself and is compared with that run in the check. A machine with a model of its own loads it in `prepare()`, sets its own time with
@@ -708,7 +715,8 @@ They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. 
 its own. Its `join()` turns the live ring to the layout "farms" as soon as one of these bays stands in the ship: ring A's Garden lamps rest, salad and
 tomatoes start in full light, potatoes at two thirds and wheat at one third, because the ring's cooler does not carry the Garden and the farms together
 (31 °C). `WfLiveRing.opening` is where a machine sets such a first state. In a ring too warm for
-people (over 27 °C) the farm lamps rest by themselves (`WfProvisionedServices`), otherwise the ring would not cool down again after its loops stood still. Counted: one farm bay each of leaf and staple gives about 6 % of the crew's calories;
+people (over 27 °C) the farm lamps rest by themselves (`WfProvisionedServices`), otherwise the ring would not cool down again after its loops stood still. When a food panel skips days, `let_days_go_by()` has the crew change the water bay's
+membranes meanwhile. Counted: one farm bay each of leaf and staple gives about 6 % of the crew's calories;
 all calories take about 15 bays of potatoes, all oxygen about 10. The Garden gets no food credit in the pantry's days. OPEN, and shown without a
 number: what mushrooms and cultures yield.
 
@@ -734,6 +742,17 @@ the buttons bright until the visitor has moved (`resting_controls.gd` otherwise 
 `menu_icons.gd` is the one icon family (vectors on a 24-unit grid, as `wos.ICONS` on the site) and says which icon an action wears
 (`OF_ACTION`), on the touch buttons, the small screen, the keyboard and the menus alike. `menu_look.gd` holds the colours: amber is chosen or
 next, green is where you are, grey is shut. One-question dialogs (setup, a key already in use) stay dialogs.
+
+**Making rooms (#402, trial, off by default).** Fabrication bay (135°), lattice lab (150°), drone dock (165°) and burn deck (315°) of ring B are
+machine panels whose page follows a piece of work instead of a lever. With `--with-ring-b-making` the walk puts them at their bays, or at the shut
+fronts while the bays are closed (`WfMakingPoints`). A room is one file in `scripts/making/rooms/` that extends `WfMakingRoom`: `choices()` (what can be
+done now, one of them the next step), `said()`, `pass_seconds()`, `touch_picture()` and `rule()`, the one sentence it teaches with its picture. They
+are practice pieces of their own and change nothing in `WfLiveRing`. Opening one marks its bay as explored in the Atlas.
+
+- Numbers: `data/ring_b_making.toml` (PROTOTYPE). `src/wayfarer/ring_b_making.py` adds the lattice law, the drone's shapes, the ring's weight and the
+  thrust load from their owners and writes `data/simulations/wf_ring_b_making.json`; rerun it after one of them changes.
+- Furniture: the detail pack `ring_b_making`, switched off until #403 opens the bays.
+- Check: `scenes/excursion.tscn -- --check-making --with-ring-b-making --tour` (`check_making.gd`, `WF_GODOT_MAKING`).
 
 **Voyage (#202).** `WfSession.fly("voyage")` starts the flight (`"training"`, the #88 scenario, only with `--training` for check `flight`); `WfVoyage` (`scripts/flight/voyage.gd`) extends `WfFlightModel` with the
 phases MOORED, TOW, CLEAR, TURN, BURN, COAST, FLIP, BRAKE, PORT and LOST and reads `generated/wf_voyage_v1.json` (copied like the training

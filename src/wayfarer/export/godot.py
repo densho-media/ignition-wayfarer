@@ -640,15 +640,15 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import ring_services
     ring_services.write(root, out / ring_services.FILE)
     packaged.append(ring_services.FILE)
+    import ring_provisions
+    ring_provisions.write(root, out / ring_provisions.FILE)
+    packaged += [ring_provisions.FILE, ring_provisions.CASES_FILE]
     import ring_leak
     ring_leak.write(root, out / ring_leak.FILE)
     packaged.append(ring_leak.FILE)
     import ring_trim
     ring_trim.write(root, out / ring_trim.FILE)
     packaged.append(ring_trim.FILE)
-    import ring_provisions
-    ring_provisions.write(root, out / ring_provisions.FILE)
-    packaged += [ring_provisions.FILE, ring_provisions.CASES_FILE]
     import service_log
     service_log.write(out / service_log.CASES_FILE)
     packaged.append(service_log.CASES_FILE)
@@ -658,6 +658,9 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import crew_routines
     crew_routines.write(root, out / crew_routines.FILE)
     packaged.append(crew_routines.FILE)
+    import living_bays
+    if living_bays.write(s, out / living_bays.FILE):
+        packaged.append(living_bays.FILE)
     import ship_ops
     for name in ship_ops.SCENARIOS:
         ship_ops.write(root, out / ship_ops.FILES[name], name)

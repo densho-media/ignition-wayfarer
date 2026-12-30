@@ -28,7 +28,7 @@ func days() -> float:
 	return WfFoodBeds.days_left(live, with_the_farms)
 
 func eat_for_a_week() -> void:
-	live.provide(["ahead", GOES_BY_DAYS])
+	WfFoodBeds.let_days_go_by(live, GOES_BY_DAYS)
 
 func more_places() -> Array:
 	return [[WfMenuPlace.make("A week goes by", "clock", WfFoodPantryPicture.WEEK), eat_for_a_week]]

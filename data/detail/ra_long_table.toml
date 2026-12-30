@@ -1,0 +1,57 @@
+# Detail pack ra_long_table (docs/MODULES.md, issue #388): the long table at ring A's 330 degree place. Off until the bay opens in the ship.
+[pack]
+module = "WF-RING-A"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation"]
+views = ["threequarter"]
+summary = "Long table of ring A: twelve seats on six cradles that hang on trunnions and turn a quarter when down moves from the floor to the bay's shut front."
+
+[assembly."RA.TBL"]
+anchor = "WF-RING-A.BAY.1.330"
+zone = "ring A, 330 degree place, long table (bay frame: +X to the bow, +Y down in spin, +Z along the ring; floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.20, -2.41, -3.50]
+envelope_max = [1.40, 0.23, 3.50]
+
+[params]
+clear_u_m = [-0.18, 1.398]
+clear_height_m = 2.40
+clear_length_m = 6.92
+cradles = 6
+cradle_pitch_m = 0.86
+way_through_m = 0.55
+post_m = 0.06
+pivot_u_m = 0.50
+pivot_height_m = 0.72
+swing_m = 0.69
+top_half_width_m = 0.28
+top_length_m = 0.80
+top_height_m = [0.745, 0.770]
+seat_from_pivot_m = 0.47
+seat_height_m = 0.46
+cradle_kg = 60.0
+person_kg = 100.0
+thrust_g = 1.5
+lock_radius_m = 0.10
+turns_in_s = 8.0
+bowl_radius_m = 0.075
+line_height_m = 1.62
+wall_u_m = 1.396
+bevel_m = 0.004
+
+[materials]
+tbl_wood = [0.42, 0.24, 0.115, 0.50, 0.0]
+tbl_frame = [0.055, 0.075, 0.095, 0.45, 0.35]
+tbl_seat = [0.045, 0.16, 0.21, 0.80, 0.0]
+tbl_bowl = [0.80, 0.77, 0.69, 0.40, 0.0]
+tbl_soup = [0.78, 0.27, 0.04, 0.30, 0.0]
+tbl_felt = [0.10, 0.20, 0.23, 0.95, 0.0]
+tbl_felt_light = [0.40, 0.42, 0.37, 0.95, 0.0]
+tbl_level = [0.98, 0.72, 0.24, 0.40, 0.0, 1.2]
+tbl_straight = [0.85, 0.88, 0.90, 0.40, 0.0, 0.8]

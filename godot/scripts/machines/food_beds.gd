@@ -61,6 +61,12 @@ static func level(live: WfLiveRing, id: String) -> int:
 static func set_level(live: WfLiveRing, id: String, to: int) -> void:
 	live.provide(["lamps", RING, id, to])
 
+## Days that a food panel skips; the crew keeps house meanwhile, so nobody finds the water bay's membranes clogged by a harvest elsewhere.
+static func let_days_go_by(live: WfLiveRing, days: float) -> void:
+	live.provide(["ahead", days])
+	for ring in WfRingProvisions.RINGS:
+		live.provide(["swap", ring])
+
 static func is_day(live: WfLiveRing, id: String) -> bool:
 	return live.provisions.in_photoperiod(crop(live, id), bed(live, id), live.log.now_s)
 

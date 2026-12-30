@@ -43,7 +43,7 @@ func throw_the_lever() -> void:
 		live.provide(["pick", WfFoodBeds.RING, bed(), planting])
 	else:
 		weighed = {}
-		live.provide(["ahead", GROWS_ON_DAYS])
+		WfFoodBeds.let_days_go_by(live, GROWS_ON_DAYS)
 
 func lever_name() -> String:
 	return "Harvest" if weighed.is_empty() else "Let %d days go by" % int(GROWS_ON_DAYS)
