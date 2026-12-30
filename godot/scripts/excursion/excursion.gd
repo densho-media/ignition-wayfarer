@@ -88,6 +88,8 @@ var view_root := Node3D.new()
 var body_vis := Node3D.new()
 var _figure_stands_clear := true
 var automatic_doors: WfAutomaticDoors = null
+var living_rooms: WfLivingRooms = null
+var living_rooms_check: WfLivingRoomsCheck = null
 var camera := Camera3D.new()
 var lamp := OmniLight3D.new()
 var lamps: Array = []
@@ -330,6 +332,7 @@ func _ready() -> void:
 	if lines.has(WfAirlockVisit.LINE_ID):
 		airlock_visit = WfAirlockVisit.of(self)
 		add_child(airlock_visit)
+	living_rooms = WfLivingRooms.open(self, by_name)
 	_environment(by_name)
 	field = WfFrameField.new(dyn, "SHIP", "DOCKED")
 	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), "DOCKED")
@@ -464,6 +467,9 @@ func _ready() -> void:
 	elif "--check-lap" in OS.get_cmdline_user_args():
 		lap_check = WfLapCheck.new()
 		lap_check.run(self)
+	elif "--check-living-rooms" in OS.get_cmdline_user_args():
+		living_rooms_check = WfLivingRoomsCheck.new()
+		living_rooms_check.run(self)
 	elif "--check-return" in OS.get_cmdline_user_args():
 		return_check = WfReturnCheck.new()
 		return_check.run(self)
@@ -1590,6 +1596,8 @@ func _step_drums(dt: float) -> void:
 func _step_closures(dt: float) -> void:
 	if automatic_doors != null:
 		automatic_doors.step()
+	if living_rooms != null:
+		living_rooms.step(dt)
 	for name in closures:
 		var c: Dictionary = closures[name]
 		c["value"] = move_toward(c["value"], c["target"], dt / CLOSURE_S)
@@ -2055,6 +2063,8 @@ func use() -> String:
 	var ls_i := _learning_in_reach()
 	if ls_i >= 0 and (learning.open == ls_i or w == ""):
 		return "learn " + learning.advance(ls_i)
+	if w == WfLivingRooms.WALK_TARGET:
+		return living_rooms.use()
 	if w == "mentor":
 		mentor.use()
 		return "mentor"
@@ -2169,6 +2179,8 @@ func _walk_target() -> String:
 		cand["mentor"] = mentor.use_place()
 	if mentor != null and mentor.keeps_use() or mentor_acts and mentor.has_the_word() and cand.has("mentor"):
 		return "mentor"
+	if living_rooms != null and living_rooms.use_label() != "":
+		cand[WfLivingRooms.WALK_TARGET] = living_rooms.place_in_reach()
 	for id in cand:
 		var to: Vector3 = (cand[id] as Vector3) - actor.global_position
 		var score := to.length() + (0.0 if to.dot(fwd) > 0.0 or to.length() < 0.6 else 0.8)     # within 0.6 m: at hand whichever way
@@ -3436,6 +3448,8 @@ func use_label() -> String:
 	var ls_i := _learning_in_reach()
 	if ls_i >= 0 and (learning.open == ls_i or w == ""):
 		return "Use · %s" % (learning.next_label() if learning.open == ls_i else learning.short_offer(ls_i))
+	if w == WfLivingRooms.WALK_TARGET:
+		return living_rooms.use_label()
 	if w == "mentor":
 		return "Use · " + mentor.use_label() if mentor.use_label() != "" else ""
 	if w == "ladder":
@@ -3556,6 +3570,8 @@ func _action_lines() -> Array:
 	elif target == "mentor":
 		if use_now != "" and not mentor.card.visible:
 			out.append("%s %s" % [key("exc.use"), use_now])
+	elif target == WfLivingRooms.WALK_TARGET:
+		out.append("%s %s" % [key("exc.use"), use_now])
 	elif target == "ladder":
 		out.append("%s climb the ladder" % key("exc.use"))
 	elif target != "":

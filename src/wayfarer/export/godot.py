@@ -658,6 +658,9 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import crew_routines
     crew_routines.write(root, out / crew_routines.FILE)
     packaged.append(crew_routines.FILE)
+    import living_bays
+    if living_bays.write(s, out / living_bays.FILE):
+        packaged.append(living_bays.FILE)
     import ship_ops
     for name in ship_ops.SCENARIOS:
         ship_ops.write(root, out / ship_ops.FILES[name], name)
