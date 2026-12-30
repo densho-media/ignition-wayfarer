@@ -68,47 +68,56 @@ reconnect_options_h = [2.0, 3.0, 4.0, 5.0, 6.0, 8.0]
 ppm = 3.0
 
 [alert]
+short = "Alarm: a smell in sector 1."
 text = "CAUTION · RING A AIR: odour reported in sector 1 (habitation). Trace-contaminant reading rising in A1."
 
 [[stages]]
 id = "recognize"
+opening = "Training, not scored. You and your partner look after sector 1. Ship time runs {scale} times faster."
 title = "Recognize"
+now = "Something smells in sector 1. Find the leak in the hygiene room (HYG on the map)."
 objective = "Something is wrong with ring A's air. Look at the map ({map}) and the air readings."
 hint = "Two gases matter here: CO2, which the crew make and the CO2 unit removes, and a trace contaminant, which something releases and only the TCC removes."
 
 [[stages]]
 id = "investigate"
 title = "Investigate"
+now = "Find the leak: look into the hygiene room in sector 1 (HYG on the map)."
 objective = "Find the source. Hygiene A is in your own sector 1: {use} there to inspect it."
 hint = "A source releases into one compartment. Removal happens only where the sink is, in the sector 3 ECLSS bay."
 
 [[stages]]
 id = "contain"
 title = "Contain"
+now = "Bag the leaking store. It takes {work_min} ship minutes beside it."
 objective = "Contain the spill: {ops} at hygiene A starts bagging it ({work_min} ship minutes, stay at the store)."
 hint = "Until the last bag is sealed the store keeps releasing at full rate."
 
 [[stages]]
 id = "assess"
 title = "Assess"
+now = "The leak is shut. See at the bay in sector 3 where the ammonia went."
 objective = "The source is contained. {nh3_g} g of NH3 are in the air. Review the ring: the map's NH3 layer and the sector 3 ECLSS bay."
 hint = "Nothing removes NH3 except the TCC in sector 3. Air reaches it only through open doors and ducts."
 
 [[stages]]
 id = "decide"
 title = "Decide and stabilize"
+now = "Shut the ammonia in or clean it out, at the bay in sector 3. Then start the watch on the intercom."
 objective = "Choose how to handle the residue: doors ({use}), ducts and units at the ECLSS bay, the other pairs by intercom ({ops} away from equipment)."
 hint = "Keeping it in sector 1 keeps everyone else's air clean but leaves sector 1 out of use. Sending it to the TCC clears it sooner but spreads it. CO2 still needs removal wherever people are: a sealed group without the CO2 unit needs its ducts reconnected (the bay can schedule it) before CO2 reaches 0.5 %."
 
 [[stages]]
 id = "verify"
 title = "Verify"
+now = "The watch runs."
 objective = "When the ring is set up as you want it, declare it by intercom: the stability watch runs the model to {watch_h} h after the release, then the 7-day projection."
 hint = "The watch changes nothing except what you declared: a reconnection you scheduled at the bay, and the restore plan at its end."
 
 [[stages]]
 id = "debrief"
 title = "Debrief"
+now = "It is over. See how it went."
 objective = "Read what your plan saved and what it cost. {ops} replays the challenge."
 hint = "There is no score. Every result comes from the same air model."
 

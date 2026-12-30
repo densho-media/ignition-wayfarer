@@ -56,47 +56,57 @@ min_h = 1.0
 projection_h = 168.0
 
 [alert]
+short = "Alarm: power line B is dead. Its machines run on small packs."
 text = "WARNING · ELECTRICAL: converter BC-B FAULT, bus B NO SUPPLY. Bus B survival loads on SURVIVAL PACKS in both rings. Fusion plant: planned shutdown, restart window at 48 h."
 
 [[stages]]
 id = "recognize"
+opening = "Training, not scored. The ship runs on its battery. Ship time runs {scale} times faster."
 title = "Recognize"
+now = "Power line B is dead. Walk to the power console in sector 2."
+now_there = "This is the power console. Open it."
 objective = "Bus B has lost its supply. Go to the ops console in sector 2 and read the electrical overview ({use})."
 hint = "Which loads are on bus B, and what carries them now? How long do the packs last?"
 
 [[stages]]
 id = "diagnose"
 title = "Diagnose"
+now = "See at the power console what line B carried."
 objective = "Find the cause and what follows from it: what stops when the packs are empty?"
 hint = "The cabin heat exchanger fans are on bus B. Without them no heat and no water leave the cabin air."
 
 [[stages]]
 id = "assess"
 title = "Assess"
+now = "See what converter A can carry for both lines."
 objective = "Work out what bus A's converter can carry, and what the battery must still hold at the restart window."
 hint = "The bus tie lets BC-A feed both buses, but only up to its rating: asked for more, the breakers trip. Energy is power times hours."
 
 [[stages]]
 id = "act"
 title = "Decide and act"
+now = "Switch off what you can spare, then close the tie to feed line B."
 objective = "Shed what you can spare, set the heat pumps, close the tie, reset the breakers."
 hint = "The Garden lights are the largest load. A dark ring needs nothing. The economy setpoint saves heat-pump power but condenses less water."
 
 [[stages]]
 id = "stabilize"
 title = "Stabilize"
+now = "When both lines are live, start the watch on the intercom."
 objective = "When both buses are live within BC-A's rating and the cabin holds, declare the watch ({ops} at the intercom)."
 hint = "A load that grows with the cabin's temperature can trip the tie later."
 
 [[stages]]
 id = "verify"
 title = "Verify"
+now = "The watch runs."
 objective = "The watch runs the model through the restart window (60 hours), then the 7-day projection."
 hint = "Nothing changes during the watch."
 
 [[stages]]
 id = "debrief"
 title = "Debrief"
+now = "It is over. See how it went."
 objective = "Read what held, what it cost and what was left at the restart window."
 hint = "Replay ({ops}) to try another way."
 

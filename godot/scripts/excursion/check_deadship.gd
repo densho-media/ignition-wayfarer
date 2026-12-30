@@ -267,6 +267,12 @@ func run(host: WfExcursion) -> void:
 	_need(d.result == "PASS" and d.flags.has("watch_passed") and d.page == 100, "the watch did not pass: %s" % str(w))
 	_need(_close(air.m_kg, want_w, tol), "watch end m %s kg, closed form %s kg" % [str(air.m_kg), str(want_w)])
 	_need(absf(air.t_s - d.watch_t0 - float(d.sc["watch"]["ship_h"]) * 3600.0) < 1e-6, "the watch ran %s ship s" % str(air.t_s - d.watch_t0))
+	_need(d.text.text.contains("The fan had failed"), "the end does not say what it was: %s" % d.text.text)
+	var in_full := func(): return d.text.text.contains("What failed")
+	if pl.by_finger():
+		await pl.press_place(d.panel, 0, in_full)
+	else:
+		d.panel.tell_in_full()
 	_need(d.text.text.contains("What failed") and d.text.text.contains("Why it is stable"), "the debrief is missing: %s" % d.text.text)
 	_need(absf(air.ledger_error()) <= float(tol["abs_kg"]), "ledger open by %s kg" % str(air.ledger_error()))
 	await _shot("DS_5_stable", _board())
@@ -280,6 +286,7 @@ func run(host: WfExcursion) -> void:
 	if not pl.await_player:
 		air.step((float(air.readout()["hours_to_control_limit"]) + 0.05) * 3600.0)
 		await _ticks(3)
+		d.panel.tell_in_full()
 		_need(d.result == "FAIL" and d.page == 100 and d.text.text.contains("not that the crew is harmed") and d.text.text.contains("degraded-habitability"),
 			"passing the control limit did not end the run as an operational failure: %s" % d.text.text)
 		notes["failure"] = {"result": d.result, "x": air.x(), "band": air.readout()["band"]}

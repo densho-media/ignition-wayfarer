@@ -55,8 +55,10 @@ events = [[1500.0, "isolate"], [4500.0, "take_spare"], [7200.0, "install_spare"]
 [[steps]]
 id = "recognize"
 title = "Recognize"
+now = "The air is going bad. Walk to the air unit in sector 3."
 done = ["at:bay"]
 objective = "Ring A's CO2 is rising. Go to the sector 3 ECLSS bay (the Garden sector) and find out why."
+opening = "Training, not scored. CO2 stands at {x} % and must stay under {limit} %."
 brief = [
   "Station simulator: Wayfarer in coast, six people aboard ring A. Its air reads {x} % CO2, rising {trend} per hour",
   "(target {target} %, control limit {limit} %). At this rate the limit is {limit_time} away, counted from now:",
@@ -67,6 +69,7 @@ hint = "Follow the corridor to sector 3. The bay's board shows the ring's CO2."
 [[steps]]
 id = "inspect"
 title = "Inspect"
+now = "Look at the air unit."
 done = ["flag:inspected"]
 objective = "Inspect the CO2-removal unit: {use} at the ECLSS bay."
 hint = "Symptoms first: what does the unit itself report?"
@@ -74,6 +77,7 @@ hint = "Symptoms first: what does the unit itself report?"
 [[steps]]
 id = "diagnose"
 title = "Diagnose"
+now = "Look at each part until you know what is wrong."
 done = ["flag:diagnosed"]
 objective = "Compare the readings: {use} again shows each piece of evidence."
 hint = "Four things can stop removal: the supply, the fan, the sorbent bed, the controller. Rule them out one by one."
@@ -81,6 +85,7 @@ hint = "Four things can stop removal: the supply, the fan, the sorbent bed, the 
 [[steps]]
 id = "isolate"
 title = "Isolate"
+now = "Switch the unit off before you open it."
 done = ["mode:ISOLATED"]
 objective = "Isolate the unit before maintenance: {ops} at the bay."
 hint = "Never open a live unit: its fan is energized and its process duct is under flow."
@@ -88,6 +93,7 @@ hint = "Never open a live unit: its fan is energized and its process duct is und
 [[steps]]
 id = "retrieve"
 title = "Navigate and retrieve"
+now = "Fetch the spare fan from the workbench in sector 2."
 done = ["spare:CARRIED", "at:bay"]
 objective = "Fetch the spare fan from the sector 2 workbench ({use} there) and carry it back to the bay."
 hint = "The CIRC doors open with {use}. The workbench is in sector 2, the work sector."
@@ -95,6 +101,7 @@ hint = "The CIRC doors open with {use}. The workbench is in sector 2, the work s
 [[steps]]
 id = "repair"
 title = "Repair"
+now = "Fit the spare fan."
 done = ["fan:OK"]
 objective = "Install the spare fan: {use} at the bay."
 hint = "The unit must stay isolated while it is open."
@@ -102,6 +109,7 @@ hint = "The unit must stay isolated while it is open."
 [[steps]]
 id = "restore"
 title = "Restore"
+now = "Switch the unit back on."
 done = ["mode:RUNNING", "fan:OK"]
 objective = "Restore the unit to service: {ops} at the bay. Watch the trend on the board."
 hint = "A repaired unit stays off until someone deliberately restores it."
@@ -109,6 +117,7 @@ hint = "A repaired unit stays off until someone deliberately restores it."
 [[steps]]
 id = "verify"
 title = "Verify"
+now = "Check that it holds: start the watch, {watch_h} h of ship time."
 done = ["flag:watch_passed"]
 objective = "Confirm it is stable: {ops} at the bay runs a {watch_h} h stability watch on the model."
 hint = "One good reading is not stability. The watch runs the same air model forward with nobody touching anything."

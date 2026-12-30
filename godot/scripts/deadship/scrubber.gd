@@ -150,7 +150,7 @@ func step(dt: float) -> void:
 		_event("done " + str(current()["id"]))
 		index += 1
 		if index < 8:
-			_say("Step %d · %s: %s" % [index + 1, current()["title"], fill(str(current()["objective"]))])
+			_say("Step %d · %s: %s" % [index + 1, current()["title"], fill(str(current()["objective"]))], "")
 	if page >= 0 and page < DEBRIEF and not eq.in_reach(host.get("actor").global_position, str(host.get("walk_zone")), "bay"):
 		_close()                                  # a page closes when the trainee walks away (as a learning station does)
 	carried.visible = air.spare == "CARRIED"
@@ -183,7 +183,7 @@ func _step_watch(dt: float) -> void:
 			flags["watch_passed"] = true
 			_finish("PASS")
 		else:
-			_say("Stability watch failed: the unit does not hold the ring at or below the target. Check it and run the watch again.")
+			_say("Stability watch failed: the unit does not hold the ring at or below the target. Check it and run the watch again.", "The watch failed: the air does not stay good. Look at the unit again.")
 
 ## The watch verdict (deadship.watch): removing, never reached the control limit, ended at or below the target, steady state too.
 func verdict(reached: bool) -> Dictionary:
@@ -262,12 +262,12 @@ func ops() -> String:
 		return ""
 	if ended():
 		begin()
-		_say("Training restarted: " + fill(str(current()["objective"])))
+		_say("Training restarted: " + fill(str(current()["objective"])), opening())
 		return "replay"
 	if watching:
 		return "watching"
 	if index == 7 and air.removing():
-		_say(_start_watch())
+		_say(_start_watch(), "")
 		return "watch"
 	var op := eq.next_op()
 	var r := eq.request(op)
@@ -345,14 +345,20 @@ func fill(t: String) -> String:
 		"degraded_kpa": "%.1f" % air.band_kpa("DEGRADED"), "danger_kpa": "%.1f" % air.band_kpa("DANGER"),
 		"to_degraded": none_to.call(air.band_kpa("DEGRADED")), "to_danger": none_to.call(air.band_kpa("DANGER"))})
 
-func _say(t: String) -> void:
+func _say(t: String, on_a_phone = null) -> void:
 	if host != null:
-		host.call("say", t)
+		host.call("say", on_a_phone if on_a_phone != null and WfInput.compact() else t)
+
+func opening() -> String:
+	var first: Dictionary = sc["steps"][0]
+	return fill(str(first["opening"])) if WfInput.compact() else "GU instructor: " + fill(" ".join(first["brief"]))
 
 ## The goal line on the HUD.
 func goal_text() -> String:
 	if not verified:
 		return "DEADSHIP TRAINING unavailable: " + (str(errors[0]) if not errors.is_empty() else "")
+	if WfInput.compact():
+		return _now()
 	var head := "DEADSHIP TRAINING · %s %s (simulation, unscored)" % [sc["scenario"]["id"], sc["scenario"]["name"]]
 	if result == "PASS":
 		return head + " · COMPLETE: the ring is stable. " + fill(str(sc["debrief"]["replay"]))
@@ -362,6 +368,14 @@ func goal_text() -> String:
 		return head + " · Step 8 · Verify: stability watch running (%.1f of %s ship hours)" % [(air.t_s - watch_t0) / 3600.0, str(sc["watch"]["ship_h"])]
 	var carry := " · Carrying: the spare fan." if air.spare == "CARRIED" else ""
 	return "%s · Step %d of 8 · %s: %s%s" % [head, index + 1, current()["title"], fill(str(current()["objective"])), carry]
+
+func _now() -> String:
+	if ended():
+		return "The air is good again." if result == "PASS" else "Too late: the CO2 passed its limit."
+	if watching:
+		return "The watch runs: %d of %d hours." % [int((air.t_s - watch_t0) / 3600.0), int(sc["watch"]["ship_h"])]
+	var next := "Carrying: the spare fan. Bring it to the air unit in sector 3." if current()["id"] == "retrieve" and air.spare == "CARRIED" else fill(str(current()["now"]))
+	return "Step %d of 8 · %s" % [index + 1, next]
 
 ## The hint and the step list for the HUD's side block.
 func lines() -> Array:

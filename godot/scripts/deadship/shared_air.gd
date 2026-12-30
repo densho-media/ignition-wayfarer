@@ -727,13 +727,16 @@ func _event(what: String) -> void:
 	if host != null and host.has_method("_log"):
 		host.call("_log", "shared_air", {"what": what, "ship_s": snappedf(t(), 0.01), "phase": phase})
 
-func _say(s: String) -> void:
-	said = s
+func _say(s: String, on_a_phone = null) -> void:
+	said = on_a_phone if on_a_phone != null and WfInput.compact() else s
 	if host != null:
-		host.call("say", s)
+		host.call("say", said)
+
+func opening() -> String:
+	return fill(str(sc["stages"][0]["opening"])).format({"scale": int(scale())}) if WfInput.compact() else "GU instructor: Shared Air, a training run on ring A's air model. You are sector 1's crew with your partner; pairs B and C are in sectors 2 and 3. Ship time runs x%d. Walk your sector; the map (%s) shows the air." % [int(scale()), host.call("key", "exc.map")]
 
 func _on_alert() -> void:
-	_say(str(sc["alert"]["text"]))
+	_say(str(sc["alert"]["text"]), str(sc["alert"]["short"]))
 	_event("alert")
 
 func on_ring_a() -> bool:
@@ -827,7 +830,7 @@ func step(dt: float) -> void:
 		if str(contain["state"]) == "WORKING" and not _hygiene_in_reach():
 			act("contain_stop")
 			_say("Containment paused: you stepped away from the store. %d of %d ship minutes done; the store keeps releasing until you finish." % [
-				int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0)])
+				int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0)], "")
 	if page != "" and page != "intercom" and page != "report" and page != "debrief" and _at() != page:
 		_close()                                   # a station page closes when the trainee walks away
 	eq.paused = _pause_now()
@@ -861,7 +864,7 @@ func step(dt: float) -> void:
 		_crew_news(moving, log_n)
 		if was != "DONE" and str(contain["state"]) == "DONE":
 			_say("CONTAINED: the store is bagged and sealed; it releases nothing more. %.2f g of NH3 are in ring A's air, %.2f g stay in the bag." % [
-				_airborne_g(), ring.S * 1000.0])
+				_airborne_g(), ring.S * 1000.0], "The store is sealed. %.1f g of ammonia is in the air." % _airborne_g())
 			_event("contained")
 	var us := Time.get_ticks_usec() - t0
 	frame_cost[kind] = maxi(int(frame_cost[kind]), us)
@@ -905,18 +908,18 @@ func _start_watch_now() -> String:
 	_say("STABILITY WATCH: the same model runs on from the ring exactly as it is now to %d h after the release (x%d), then the 7-day projection. %s.%s" % [
 		int(float(watch["end_s"]) / H), int(sc["time"]["watch_scale"]),
 		"Nothing changes on its own" if plan == "NONE" else "At its end the restore plan you declared runs: every damper pair open, fans and both units on, doors as you left them, everyone home once their way is under %.0f ppm" % reuse,
-		"" if schedule == null else " · The reconnection you scheduled runs at T+%s." % _hm(float(schedule["t_s"]))])
+		"" if schedule == null else " · The reconnection you scheduled runs at T+%s." % _hm(float(schedule["t_s"]))], "")
 	return ""
 
 func _end_watch() -> void:
 	finish_watch()
 	_event("watch end " + str(watch["verdict"]["result"]))
-	_say("Watch complete at %d h: %s. The 7-day projection runs now." % [int(t() / H), _verdict_text(str(watch["verdict"]["result"]))])
+	_say("Watch complete at %d h: %s. The 7-day projection runs now." % [int(t() / H), _verdict_text(str(watch["verdict"]["result"]))], "")
 
 func _finish() -> void:
 	debrief_cache = debrief()
 	_event("debrief")
-	_say("7-day projection complete: %s. The debrief shows what was saved and what it cost." % _verdict_text(str(watch["verdict"]["result"])))
+	_say("7-day projection complete: %s. The debrief shows what was saved and what it cost." % _verdict_text(str(watch["verdict"]["result"])), "")
 	page = "debrief"
 	deb_page = 0
 	_render()
@@ -998,7 +1001,7 @@ func ops() -> String:
 	if at == "hygiene" and phase == "LIVE" and str(ring.source["state"]) == "LEAKING":
 		if str(contain["state"]) == "WORKING":
 			act("contain_stop")
-			_say("Containment paused: %d of %d ship minutes done (kept)." % [int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0)])
+			_say("Containment paused: %d of %d ship minutes done (kept)." % [int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0)], "")
 			return "contain_stop"
 		return _contain()
 	if at == "bay":
@@ -1021,14 +1024,14 @@ func _contain() -> String:
 		return "refused contain"
 	_event("contain_start")
 	_say("CONTAINING: bagging the liquid and the absorbent, %d of %d ship minutes done. Stay at the store; it releases at full rate until the last bag is sealed." % [
-		int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0)])
+		int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0)], "")
 	return "contain_start"
 
 func replay() -> void:
 	begin()
 	if host.has_method("training_reset"):
 		host.call("training_reset")
-	_say("Shared Air restarted from the same start: " + fill(str(sc["stages"][0]["objective"])))
+	_say("Shared Air restarted from the same start: " + fill(str(sc["stages"][0]["objective"])), opening())
 
 func _open(pg: String) -> void:
 	page = pg
@@ -1098,6 +1101,7 @@ func _items() -> Array:
 	return out
 
 func _activate(it: Array) -> String:
+	said = ""
 	var kind := str(it[0])
 	var r := ""
 	match kind:
@@ -1223,6 +1227,8 @@ func _clock() -> String:
 func goal_text() -> String:
 	if not verified:
 		return "DEADSHIP TRAINING unavailable: " + (str(errors[0]) if not errors.is_empty() else "")
+	if WfInput.compact():
+		return _now()
 	var head := "DEADSHIP TRAINING · %s %s (simulation, unscored)" % [sc["scenario"]["id"], sc["scenario"]["name"]]
 	var st: Dictionary = sc["stages"][stage()]
 	if phase == "WATCH":
@@ -1238,6 +1244,24 @@ func goal_text() -> String:
 	if str(contain["state"]) in ["WORKING", "PAUSED"]:
 		work = " · containment %s %d/%d min" % [str(contain["state"]).to_lower(), int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0)]
 	return "%s · Stage %d of 7 · %s: %s%s · %s" % [head, stage() + 1, st["title"], fill(str(st["objective"])), work, _clock()]
+
+func _now() -> String:
+	match phase:
+		"WATCH":
+			return "The watch runs: %d of %d hours." % [int(t() / H), int(float(watch["end_s"]) / H)]
+		"PROJECTION":
+			return "The week after is being worked out."
+		"DONE":
+			return str(sc["stages"][6]["now"])
+	if not alerted:
+		return "Your shift in sector 1 begins."
+	var bagged := [int(float(contain["progress_s"]) / 60.0), int(float(sc["containment"]["work_s"]) / 60.0)]
+	match str(contain["state"]):
+		"WORKING":
+			return "Bagging the leaking store: %d of %d minutes. Stay beside it." % bagged
+		"PAUSED":
+			return "The store still leaks: %d of %d minutes done. Go on bagging it in the hygiene room (HYG on the map)." % bagged
+	return "Step %d of 7 · %s" % [stage() + 1, fill(str(sc["stages"][stage()]["now"]))]
 
 func lines() -> Array:
 	var out := []

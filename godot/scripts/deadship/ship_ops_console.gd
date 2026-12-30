@@ -25,7 +25,7 @@ func _init(of: WfShipOps) -> void:
 func show_state() -> void:
 	match ops.page:
 		"bay":
-			show_page("Air and cooling, ring A", _said("Press a machine to look at it. Isolate it before you take its part out."), _bay(), _choices_of_the_page())
+			show_page("Air and cooling, ring A", _said(_bay_advice()), _bay(), _choices_of_the_page())
 		"console":
 			show_page("Power, loads of ring %s" % ops.view_ring, _said(_power_advice()), WfPowerPicture.new(_power()), _choices_of_the_page())
 		"intercom":
@@ -37,10 +37,65 @@ func show_state() -> void:
 	if ops.page in LISTS:
 		choose(ops.sel)
 
+func _bay_advice() -> String:
+	if ops.job != null:
+		return "The work goes on once you leave this page. Stay at the bay."
+	if ops.hands != null and ops.st["parts"][ops.hands]["ok"]:
+		if ops.BAY_SLOTS.any(func(slot): return _goes_on("install", slot)):
+			return "Its place is free. Fit the part you hold."
+		return "Isolate a machine, take its old part out, then fit the one you hold."
+	if ops.hands != null:
+		return "The part you hold has failed. Put it on the shelf."
+	if ops.phase == "LIVE" and ops.inspected.keys().filter(func(id): return id in ops.BAY_MACHINES).is_empty():
+		return "Press a red machine to see what is wrong with it."
+	for id in ops.st["parts"]:
+		if str(ops.st["parts"][id]["at"]) == "A.SHELF" and ops.st["parts"][id]["ok"] and not _goes_on("take", id):
+			return "A whole %s lies on the shelf. Isolate the machine that needs it." % ops.plain_part(id)
+		if _goes_on("take", id) and str(ops.st["parts"][id]["at"]) == "A.SHELF":
+			return "The old part is out. Take the whole %s from the shelf." % ops.plain_part(id)
+	if ops.BAY_MACHINES.any(func(id): return _goes_on("isolate", id)):
+		return "The machine is whole. Put it in service."
+	return "Isolate a machine before you take its part out."
+
+## The step that finishes a repair already begun, so that the page can point to it. Which machine to repair stays the visitor's choice.
+func _goes_on(kind: String, about: String) -> bool:
+	var parts: Dictionary = ops.st["parts"]
+	var held = parts[ops.hands] if ops.hands != null else null
+	match kind:
+		"stow":
+			return held != null and not held["ok"]
+		"install":
+			return held != null and held["ok"] and str(held["lru"]) == str(ops.rs.slots[about]) and ops._part_at("A." + about) == null
+		"remove":
+			var here = ops._part_at("A." + about)
+			return ops.hands == null and here != null and not parts[here]["ok"] and _isolated(ops.equipment_of(about))
+		"take":
+			return ops.hands == null and parts[about]["ok"] and ops.BAY_SLOTS.any(func(slot): return ops._part_at("A." + slot) == null and str(ops.rs.slots[slot]) == str(parts[about]["lru"]))
+		"isolate":
+			return _isolated(about) and ops.rs.eq(about)["slots"].all(func(slot): return ops.rs.slot_ok(ops.st, "A." + slot))
+	return false
+
+func _isolated(machine: String) -> bool:
+	return bool(ops.st["ring"]["A"]["isolated"][machine])
+
 func _said(otherwise: String) -> String:
 	if ops.said != "":
-		return ops.said.trim_prefix("Bay: ").trim_prefix("Intercom: ")
+		return sentence(ops.said.trim_prefix("Bay: ").trim_prefix("Intercom: "))
 	return otherwise
+
+func _open_ends() -> String:
+	if ops.job != null or ops.hands != null:
+		return "your hands are full"
+	if not ["A", "B", "C"].all(ops.idle):
+		return "a pair is on its way"
+	if ops.rs.BUSES.any(func(bus): return not _once_the_clock_runs()["live"][bus]):
+		return "a power line is dead"
+	if _battery_at_restart_kwh() < _restart_needs_kwh():
+		return "the battery will run too low"
+	if not ops.flags.get("acted", false):
+		return "nothing is changed yet"
+	var stopped := MACHINES.filter(func(machine): return machine[0] != "CABIN" and ops._state_of("A", machine[0]) in FAULTS)
+	return "" if stopped.is_empty() else "%s: %s" % [stopped[0][2].to_lower(), STATES[ops._state_of("A", stopped[0][0])]]
 
 func _choices_of_the_page() -> Array:
 	var items := ops._items()
@@ -56,17 +111,17 @@ func _place_of(item: Array) -> WfMenuPlace:
 		"inspect":
 			return _look_at(item)
 		"isolate":
-			return WfMenuPlace.make("Isolate" if item[3] else "Put in service", "shut" if item[3] else "run", item[2])
+			return WfMenuPlace.make("Isolate" if item[3] else "Put in service", "shut" if item[3] else "run", item[2], "", _tone_of_next(item))
 		"remove":
 			var part: Dictionary = ops.st["parts"][ops._part_at("A." + item[2])]
-			return WfMenuPlace.make("Take out the %s" % PARTS[part["lru"]], "part_out", ops.equipment_of(item[2]))
+			return WfMenuPlace.make("Take out the %s" % PARTS[part["lru"]], "part_out", ops.equipment_of(item[2]), "", _tone_of_next(item))
 		"install":
-			return WfMenuPlace.make("Fit your part" if ops.hands != null else "Its part is out", "part_in", ops.equipment_of(item[2]), "", tones.ON if ops.hands != null else tones.OFF)
+			return WfMenuPlace.make("Fit your part" if ops.hands != null else "Its part is out", "part_in", ops.equipment_of(item[2]), "", _tone_of_next(item, tones.ON if ops.hands != null else tones.OFF))
 		"take":
 			var part: Dictionary = ops.st["parts"][item[2]]
-			return WfMenuPlace.make("Take the %s" % PARTS[part["lru"]], "hands", "CABIN", "ring %s's" % str(item[2]).left(1) if part["ok"] else "it has failed")
+			return WfMenuPlace.make("Take %s" % PARTS[part["lru"]], "hands", "CABIN", "ring %s's" % str(item[2]).left(1) if part["ok"] else "it has failed", _tone_of_next(item))
 		"stow":
-			return WfMenuPlace.make("Shelve the %s" % PARTS[ops.st["parts"][ops.hands]["lru"]], "shelf", "CABIN", "", tones.ON)
+			return WfMenuPlace.make("Shelve the %s" % PARTS[ops.st["parts"][ops.hands]["lru"]], "shelf", "CABIN", "", tones.MAIN if _goes_on("stow", "") else tones.ON)
 		"view":
 			return WfMenuPlace.make("Show ring %s" % ("B" if ops.view_ring == "A" else "A"), "inside")
 		"switch":
@@ -84,12 +139,16 @@ func _place_of(item: Array) -> WfMenuPlace:
 		"report":
 			return WfMenuPlace.make("Crew and rings", "readings")
 		"watch":
-			return WfMenuPlace.make("Start the watch", "clock", "", "the ship is set", tones.MAIN)
+			var not_yet := _open_ends()
+			return WfMenuPlace.make("Start the watch", "clock", "", "the ship is set" if not_yet == "" else not_yet, tones.MAIN if not_yet == "" else tones.PLAIN)
 		"intercom":
 			return WfMenuPlace.make("Intercom", "voice")
 	if ops.job != null and ops.page == "bay":
 		return WfMenuPlace.make("Do the work, %d min" % ceili((float(ops.job["need_s"]) - float(ops.job["done_s"])) / 60.0), "run", "", "", tones.MAIN)
 	return WfMenuPlace.make("Close", "close", CLOSE)
+
+func _tone_of_next(item: Array, otherwise := WfMenuPlace.Tone.PLAIN) -> WfMenuPlace.Tone:
+	return WfMenuPlace.Tone.MAIN if ops.job == null and _goes_on(item[0], item[2]) else otherwise
 
 func _letter(item: Array, goal: String) -> WfMenuPlace:
 	var place := WfMenuPlace.make(item[1], "dot", goal)
@@ -133,15 +192,22 @@ func _machine(id: String, icon: String, name: String) -> Dictionary:
 		return {"id": id, "icon": icon, "name": name, "state": "%s, CO2 %s" % [_warmth("A"), _co2("A")], "ink": WfMenuLook.HERE}
 	var state := ops._state_of("A", id)
 	return {"id": id, "icon": icon, "name": name, "state": STATES[state],
-		"ink": WfMenuLook.INK if state.begins_with("RUN") else WfMenuLook.SHUT if state in ["ISOLATED", "OFF"] else WfMenuLook.WARNING}
+		"ink": WfMenuLook.INK if state.begins_with("RUN") else WfMenuLook.SHUT if state in ["ISOLATED", "OFF"] else WfMenuLook.WARNING if state in FAULTS else WfMenuLook.INK}
 
 func _power() -> Dictionary:
 	var st := ops.st
 	var needs := ops.rs.demand_now(st)
+	var after := _once_the_clock_runs()
+	var live: Dictionary = after["live"] if after["holds"] or not st.has("plan") else st["plan"]["live"]
 	var lines := {}
 	for bus in ops.rs.BUSES:
-		lines[bus] = {"live": st.has("plan") and bool(st["plan"]["live"][bus]), "tripped": not bool(st["breaker"][bus]), "converter_ok": ops.rs.slot_ok(st, "BC-" + bus), "needs_kw": float(needs[bus]) / 1000.0}
+		lines[bus] = {"live": live[bus], "tripped": not bool(st["breaker"][bus]), "converter_ok": ops.rs.slot_ok(st, "BC-" + bus), "needs_kw": float(needs[bus]) / 1000.0}
 	return {"fusion": bool(st["fusion"]), "battery_kwh": float(st["E"]) / 3.6e6, "tie": bool(st["tie"]), "bus": lines}
+
+## What the switches as they stand will do: the clock waits while this page is open, so the model has not stepped yet.
+func _once_the_clock_runs() -> Dictionary:
+	var ahead: Dictionary = ops.st.duplicate(true)
+	return {"live": ops.rs.settle(ahead)["live"], "holds": ahead["breaker"] == ops.st["breaker"]}
 
 func _goals() -> Array:
 	var minutes := "%d min across" % int(float(ops.sc["crew"]["transfer_s"]) / 60.0)
@@ -192,7 +258,36 @@ func _report() -> String:
 
 func _power_advice() -> String:
 	var tripped: Array = ops.rs.BUSES.filter(func(bus): return not bool(ops.st["breaker"][bus]))
-	return "Press a load to switch it off or on." if tripped.is_empty() else "Line %s tripped: its loads asked for more than it gets. Switch some off, then press its red arrow." % " and ".join(tripped)
+	return _supply_advice() if tripped.is_empty() else "Line %s tripped: its loads asked for more than it gets. Switch some off, then press its red arrow." % " and ".join(tripped)
+
+func _supply_advice() -> String:
+	var needs := ops.rs.demand_now(ops.st)
+	var gives := ops.rs.sources(ops.st)
+	var asked := 0.0
+	var given := 0.0
+	for bus in ops.rs.BUSES:
+		asked += float(needs[bus]) / 1000.0
+		given += (float(gives[bus]["gen"]) + float(gives[bus]["conv"])) / 1000.0
+	var dead: Array = ops.rs.BUSES.filter(func(bus): return float(gives[bus]["gen"]) + float(gives[bus]["conv"]) <= 0.0)
+	if dead.is_empty():
+		return "Press a load to switch it off or on."
+	var sum := "Both lines ask for %.1f kW, %.1f is there." % [asked, given]
+	if asked > given:
+		return "%s Switch off %.1f kW more%s." % [sum, asked - given, ", or both trip" if ops.st["tie"] else ", then close the tie"]
+	if _battery_at_restart_kwh() < _restart_needs_kwh():
+		return "%s But the restart needs %.0f kWh and about %.0f would be left. Switch off more." % [sum, _restart_needs_kwh(), maxf(_battery_at_restart_kwh(), 0.0)]
+	return sum + (" It holds. Close this page to go on." if ops.st["tie"] else " Close the tie to feed line %s." % " and ".join(dead))
+
+## What the battery holds when the plant restarts, if the loads stay as they are now: energy is power times hours.
+func _battery_at_restart_kwh() -> float:
+	if ops.restart_s == null or ops.restart != null or ops.st["fusion"]:
+		return INF
+	var needs := ops.rs.demand_now(ops.st)
+	var hours := (float(ops.restart_s) - ops.t()) / ops.H
+	return float(ops.st["E"]) / 3.6e6 - (float(needs["A"]) + float(needs["B"])) / 1000.0 * hours
+
+func _restart_needs_kwh() -> float:
+	return float(ops.rs.p["pulse_Wh"]) / 1000.0
 
 func _power_words() -> String:
 	var now := _power()
@@ -216,11 +311,9 @@ func _debrief() -> String:
 func _result(d: Dictionary) -> String:
 	var verdict: Dictionary = d["watch"]["verdict"]
 	var ending := str(verdict["result"])
-	var did: Array = d["decisions"].map(func(e): return "%s  %s" % [ops._hm(float(e[0]) * ops.H), _decision(str(e[1]), e[2])])
 	return "\n\n".join([lead("It %s%s." % [RESULTS[ending] if ending in ["STABLE", "TEMPORARY"] else "does not hold: " + RESULTS[ending],
 			", with damp or stale air for a time" if verdict["degraded"] else ""]) + "\n" + sentence(ops._verdict_text(ending)) + ".",
-		titled("What happened", str(ops.sc["premise"]["basis"]).get_slice(". ", 0) + "."), titled("What you did", "\n".join(did) if not did.is_empty() else "Nothing."),
-		titled("What you chose", _family(str(d["watch"]["family"]))), titled("What it cost", _cost(d["metrics"])), titled("Where people lived", _lived(verdict))])
+		titled("What you chose", _family(str(d["watch"]["family"]))), titled("What it cost", _cost(d["metrics"]))])
 
 func _cost(m: Dictionary) -> String:
 	var out := []
@@ -255,7 +348,9 @@ func _ship_after_a_week(d: Dictionary) -> String:
 	var open_by := 0.0
 	for k in d["ledgers"]:
 		open_by = maxf(open_by, absf(float(d["ledgers"][k])))
-	var out := [table(rows), titled("Battery", "%.0f kWh left, %.0f used" % [float(m["battery_kWh"]), float(m["battery_used_kWh"])])]
+	var did: Array = d["decisions"].map(func(e): return "%s  %s" % [ops._hm(float(e[0]) * ops.H), _decision(str(e[1]), e[2])])
+	var out := [titled("What happened", str(ops.sc["premise"]["basis"]).get_slice(". ", 0) + "."), titled("What you did", "\n".join(did) if not did.is_empty() else "Nothing."),
+		table(rows), titled("Battery", "%.0f kWh left, %.0f used" % [float(m["battery_kWh"]), float(m["battery_used_kWh"])])]
 	if m["restart"] != null:
 		out.append(titled("Restart of the plant", "%s, with %.0f kWh in the battery" % ["It fired" if m["restart"]["ok"] else "Not enough charge", float(m["restart"]["battery_kWh"])]))
 	if not m["trips"].is_empty():
@@ -270,7 +365,7 @@ func _crew_after_a_week(d: Dictionary) -> String:
 	for k in verdict["crew_h"]:
 		rows.append([names.get(k, k), "%.1f" % float(verdict["crew_h"][k])])
 	var first: Array = verdict["first_cross_h"].keys().filter(func(k): return verdict["first_cross_h"][k] != null).map(func(k): return "%s at %s" % [{"co2": "CO2", "hot": "heat", "wet": "humidity", "cold": "cold"}[k], ops._hm(float(verdict["first_cross_h"][k]) * ops.H)])
-	return "\n\n".join([table(rows), titled("First limit passed", ", ".join(first) if not first.is_empty() else "none"), quiet("These are limits for living well, not for injury.")])
+	return "\n\n".join([table(rows), titled("At the worst", _lived(verdict)), titled("First limit passed", ", ".join(first) if not first.is_empty() else "none"), quiet("These are limits for living well, not for injury.")])
 
 func _other_ways(d: Dictionary) -> String:
 	var out := [_way("Yours", d)]
