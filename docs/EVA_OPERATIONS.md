@@ -188,6 +188,12 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
   chamber is drawn by the runtime, not built in the vehicle.
 - Check: `scenes/excursion.tscn -- --check-airlock --tour` (`check_airlock.gd`, `WF_GODOT_AIRLOCK`).
 
+**The suit taken apart (#394).** At the suit-up point Ops opens the suit of the spacewalk layer by layer: gas jets, backpack, outer shell, air
+bladder, cooling garment, body (`scripts/suit/`). Each layer has a drawing of what it does and one of what happens without it; put together
+again, its backpack stands open and Climb in suits up. Any suit stand opens it with `WfSuitView.open_over(hud, climb_in)`. The layers are
+the parts of `eva_instructor.glb` sorted by their assembly (`suit_layers.gd`), so it is the same suit and no second model. The wearer's
+body is not exported: the cooling garment's shape, drawn in by 5 mm, stands for it. Values that `data/eva_suit.toml` keeps OPEN read "open".
+
 ## Experience
 
 - **Names on the ship.** The rail anchors carry the numbers 1 to 44 from the stern ("yellow anchor 4") and every tank its number and what is
