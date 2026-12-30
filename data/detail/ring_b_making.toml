@@ -46,9 +46,8 @@ forward_u_m = 1.41
 clear_height_m = 2.40
 fixing_rated_N = 5000.0
 
-[params.wall]                  # one band and one ledge run through all four rooms, each in the room's colour
+[params.wall]                  # one band runs through all four rooms, each in the room's colour; the bay's own sign carries its name
 band_height_m = [2.14, 2.22]
-lettering_height_m = 0.09
 
 [params.fabrication]
 place = "B135"

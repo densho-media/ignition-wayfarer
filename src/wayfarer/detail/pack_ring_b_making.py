@@ -27,10 +27,9 @@ def wall_of(q):
     return q['bay']['forward_u_m']-0.0125
 
 
-def mark_the_wall(room, q, colour, name, name_at_m):
-    wall, (low, high), (first, last) = wall_of(q), q['wall']['band_height_m'], q['along_m']
-    room.add('Band', 'band', colour, room.block((wall-SHEET_M, wall), (low, high), (first+END_GAP_M, last-END_GAP_M)))
-    room.text('name', 'placard', name, wall-SHEET_M-0.0015, high+0.075, name_at_m, q['wall']['lettering_height_m'])
+def mark_the_wall(room, q, colour):
+    wall, (first, last) = wall_of(q), q['along_m']
+    room.add('Band', 'band', colour, room.block((wall-SHEET_M, wall), q['wall']['band_height_m'], (first+END_GAP_M, last-END_GAP_M)))
 
 
 def lugs(room, name, spots):
@@ -55,7 +54,7 @@ def fabrication(s):
     q = params(s, 'fabrication')
     room = room_for(s, 'RB.MAKE.FABRICATION', q, 'fabrication bay: stock is printed, milled, measured and fitted on one bench')
     (u0, u1), bench, top, half = q['machine_u_m'], q['bench_height_m'], q['machine_top_m'], q['machine_long_m']/2
-    mark_the_wall(room, q, 'making_amber', 'FABRICATION', -2.3)
+    mark_the_wall(room, q, 'making_amber')
     first, last = q['printer_at_m']-half-0.30, q['scanner_at_m']+half+0.30
     room.add('Bench', 'top', 'making_steel', room.block((u0-0.10, u1), (bench-0.04, bench), (first, last)))
     legs = [first+0.10+(last-first-0.20)*k/6 for k in range(7)]
@@ -97,7 +96,7 @@ def fabrication(s):
 def lattice(s):
     q = params(s, 'lattice')
     room = room_for(s, 'RB.MAKE.LATTICE', q, 'lattice lab: a small sample is warmed between two magnet poles, behind a guard')
-    mark_the_wall(room, q, 'making_sample', 'LATTICE LAB', -2.3)
+    mark_the_wall(room, q, 'making_sample')
     u, h, gap = q['stand_u_m'], q['sample_height_m'], q['pole_gap_m']
     edge = q['sample_edge_m']/2
     room.add('Sample', 'sample', 'making_sample', *[room.slab(0.0, (u+x*edge*0.7, h+y*edge*0.7, z*edge*0.7), (edge*0.55,)*3) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)])
@@ -151,7 +150,7 @@ def arm(room, a, u, h):
 def drones(s):
     q = params(s, 'drones')
     room = room_for(s, 'RB.MAKE.DRONES', q, 'drone dock: the inside drones charge, are opened and get new arms here')
-    mark_the_wall(room, q, 'making_green', 'DRONE DOCK', -2.3)
+    mark_the_wall(room, q, 'making_green')
     (u0, u1), bench = q['bench_u_m'], q['bench_height_m']
     first, last = q['drone_at_m'][0]-0.75, q['drone_at_m'][1]+0.85
     room.add('Bench', 'top', 'making_steel', room.block((u0, u1), (bench-0.05, bench), (first, last)))
@@ -202,7 +201,7 @@ def wall_arrow(room, a, h, wall, down):
 def burn(s):
     q = params(s, 'burn')
     room = room_for(s, 'RB.MAKE.BURN', q, 'burn deck: seats to practise the moment when the engine fires and down moves from the floor to the aft wall')
-    mark_the_wall(room, q, 'making_strap', 'BURN DECK', -2.3)
+    mark_the_wall(room, q, 'making_strap')
     wall = wall_of(q)
     for k, a in enumerate(q['seats_at_m']):
         practice_seat(room, 'abcd'[k], a, q['seat_u_m'])
