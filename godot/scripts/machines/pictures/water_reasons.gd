@@ -27,7 +27,7 @@ static func _grain(on: CanvasItem, at: Vector2, px: float) -> void:
 
 static func used_tank(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
 	for i in 3:
-		_person(on, Rect2(within.position + Vector2(0, within.size.y * 0.1), within.size), 0.15 + 0.12 * i, 0.0 if with_it else 0.6)
+		person_in(on, Rect2(within.position + Vector2(0, within.size.y * 0.1), within.size), 0.15 + 0.12 * i, 0.0 if with_it else 0.6)
 	if with_it:
 		_tank(on, within, 0.62, 0.55, WfMachineLook.USED_WATER)
 		_pipe(on, within, 0.42, 0.52, 0.5, WfMachineLook.USED_WATER, true, now_s)
@@ -57,7 +57,7 @@ static func pump(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> 
 static func membranes(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
 	var px := _molecule_px(within)
 	var stops := _membrane(on, within, 0.42, 0.0) - px * 1.6 if with_it else INF
-	var mouth := _person(on, within, 0.86, 0.0 if with_it else 1.0)
+	var mouth := person_in(on, within, 0.86, 0.0 if with_it else 1.0)
 	var goes_to := mouth.x - _head_px(within) * 1.6
 	for i in GRAINS:
 		var spot := WfMachineLook.scattered(i)
@@ -79,7 +79,7 @@ static func spares(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -
 
 static func tester(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
 	var eye := within.position + within.size * Vector2(0.45, 0.42)
-	var mouth := _person(on, within, 0.86, 0.0 if with_it else 1.0)
+	var mouth := person_in(on, within, 0.86, 0.0 if with_it else 1.0)
 	_pipe(on, within, 0.04, 0.36, 0.42, WfMachineLook.USED_WATER, true, now_s)
 	if not with_it:
 		WfMenuLook.flow(on, PackedVector2Array([within.position + within.size * Vector2(0.36, 0.42), Vector2(mouth.x - _head_px(within) * 1.6, mouth.y)]), WfMachineLook.USED_WATER, true, now_s)
@@ -94,4 +94,4 @@ static func clean_tank(on: CanvasItem, within: Rect2, with_it: bool, now_s: floa
 	if with_it:
 		_tank(on, within, 0.42, 0.75, WfMachineLook.WATER)
 	_pipe(on, within, 0.52 if with_it else 0.16, 0.72, 0.5, WfMachineLook.WATER, with_it, now_s)
-	_person(on, within, 0.86, 0.0 if with_it else 1.0)
+	person_in(on, within, 0.86, 0.0 if with_it else 1.0)

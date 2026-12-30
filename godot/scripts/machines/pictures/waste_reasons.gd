@@ -15,7 +15,7 @@ static func _bin(on: CanvasItem, within: Rect2, across: float, ink: Color) -> Re
 static func sealed_bin(on: CanvasItem, within: Rect2, with_it: bool, now_s: float) -> void:
 	var box := _bin(on, within, 0.26, WfMenuLook.EDGE)
 	_lumps(on, box, 22, 0.8, WfMachineLook.WET_WASTE, 4.5)
-	_person(on, within, 0.82, 0.0 if with_it else 1.0)
+	person_in(on, within, 0.82, 0.0 if with_it else 1.0)
 	if with_it:
 		on.draw_line(box.position + Vector2(-5.0, -4.0), Vector2(box.end.x + 5.0, box.position.y - 4.0), WfMenuLook.INK, 5.0, true)
 		return
