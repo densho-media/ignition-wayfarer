@@ -72,6 +72,36 @@ func card() -> String:
 		7: g = g % [k.call("evaops.interact"), k.call("evaops.dock"), k.call("evaops.grab")]
 	return "FIRST FLIGHT · %s\n%s" % [s["title"], g]
 
+## The buttons that a step of the guided flight needs on a touch screen.
+const BUTTONS := [["evaops.interact"], ["evaops.tether"], ["evaops.push"], ["evaops.dock"], ["evaops.drone"], ["evaops.dock"],
+	["evaops.help", "evaops.arms"], ["evaops.dock"]]
+
+## The first two steps are done holding on.
+func stays_on_the_rail() -> bool:
+	return running and stage < 2
+
+func asks_for(id: String) -> bool:
+	return running and id in BUTTONS[stage]
+
+const BRIEF := ["The drone rides on your back and carries your nitrogen. %s", "Tether on (%s), then left thumb up along the rail.",
+	"Fly to the yellow fixture on the tank and grip it (%s).", "Release the drone: %s", "Steer the drone (%s) to another fixture and inspect it: nose on it, near.",
+	"Fly the drone back to you and stop it there. Slowly saves nitrogen.", "Your nitrogen is nearly gone. Ask the drone: %s", "Back to the hatch: dock the drone (%s) and grip the rail (%s)."]
+const BRIEF_KEYS := [["evaops.interact"], ["evaops.tether"], ["evaops.grab"], ["evaops.dock"], ["evaops.drone"], [], ["evaops.help"], ["evaops.dock", "evaops.grab"]]
+
+## The step in one line, for a small screen.
+func brief() -> String:
+	if stage == 1 and ops.suit.tether_on:
+		return "2 / 8 · Left thumb up: hand over hand to %s." % _surface_goal()
+	if stage == 7 and ops.cartridge_seated != null:
+		return "8 / 8 · Bring the empty cartridge to the rack at the hatch (%s)." % ops.key("evaops.interact")
+	if stage == 7 and ops.docked:
+		return "8 / 8 · Back to the hatch: grip the rail there (%s)." % ops.key("evaops.grab")
+	return "%d / 8 · %s" % [stage + 1, BRIEF[stage] % BRIEF_KEYS[stage].map(func(id): return ops.key(id))]
+
+func brief_first_goal() -> String:
+	return "Let go (%s), fly along the rail and grip it again at %s." % [ops.key("evaops.grab"), ops.world.hold_by_id(first_goal)["label"]] if ops.suit.held \
+		else "Fly along the rail and grip it (%s) at %s." % [ops.key("evaops.grab"), ops.world.hold_by_id(first_goal)["label"]]
+
 func _surface_goal() -> String:
 	return ops.world.hold_by_id(ops.pkg["first_flight"]["surface_goal"])["label"]
 
@@ -167,6 +197,10 @@ func waypoint() -> Dictionary:
 	if ops.cartridge_seated != null:
 		return _to(ops.world.station["rack"], "Cartridge rack", ops.suit.global_position)
 	return _to_hold(ops.world.exit_hold)
+
+## A drone flown freely leads back to the astronaut who catches it.
+func waypoint_of_the_drone() -> Dictionary:
+	return {} if ops.docked else _to(ops.suit.global_position, "Astronaut", ops.drone.global_position)
 
 func _nearest_fixture(from: Vector3, but_not: String) -> Dictionary:
 	var best := {}
