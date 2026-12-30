@@ -132,16 +132,21 @@ func _nearest_suit() -> int:
 
 # ---- what a press does ---------------------------------------------------------------------------------------------------------------------------
 
+func _into_the_suit() -> String:
+	return "Use · climb into the suit"
+
 func use_label() -> String:
 	if in_reach():
 		return "Use · into the suit room"
 	if at_the_suit():
-		return "Use · climb into the suit"
+		return _into_the_suit()
 	if in_the_airlock() and not suiting:
 		return "Use · shut the hatch"
 	return "Use · climb out" if _at_the_stand() else ""
 
 func use() -> String:
+	if suit_view != null:
+		return super()
 	if page() != null:
 		checks.go_on()
 		return "suit check"
@@ -171,7 +176,7 @@ func step_text() -> String:
 	match step:
 		TO_THE_ROOM:
 			if at_the_suit():
-				return "Six suits hang with their backs open to you. Look at one and press %s to climb in." % use_key
+				return "Six suits hang with their backs open to you. Look at one and press %s to climb in%s." % [use_key, _look_first()]
 			return "Hold %s: float round the airlock into the suit room." % on if hatch_open() else "The door to the suit room opens."
 		SUITED:
 			if in_the_airlock():

@@ -120,8 +120,23 @@ func _in_and_out_again(walk) -> void:
 	_expect(_visit(walk).at_the_suit() and _visit(walk).page() == null, "climbing out again leads back into the room (step %d)" % _visit(walk).step)
 	_expect(_visit(walk).cycle.inner == 0.0, "nothing of the airlock moved")
 
+func _climbs_in_from_the_view_of_the_layers(walk) -> void:
+	walk.yaw = walk._look_along(WfSuitRoomPlan.faces(1)).x
+	await _ticks(3)
+	_expect("exc.ops" in walk.touch_state()["actions"].map(func(a): return a[0]), "a touch button takes the suit apart")
+	WfInput.trigger("exc.ops")
+	await _ticks(5)
+	var view: WfSuitView = _visit(walk).suit_view
+	if view == null:
+		return fail("the suit does not come apart in the suit room")
+	view.put_together()
+	await _ticks(3)
+	WfInput.trigger("exc.use")
+	await _until(func(): return _visit(walk).page() != null, 40.0)
+	_expect(_visit(walk).suit_view == null and _visit(walk).suit == 1 and _visit(walk).page() != null, "from the layers straight into suit 2 (step %d)" % _visit(walk).step)
+
 func _into_the_suit(walk) -> void:
-	await _climbs_into(walk, 1)
+	await _climbs_in_from_the_view_of_the_layers(walk)
 
 func _place(walk, words: String) -> WfMenuPlace:
 	for place: WfMenuPlace in _visit(walk).checks.map.places():

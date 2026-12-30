@@ -129,7 +129,7 @@ func use() -> String:
 func use_label() -> String:
 	if in_reach():
 		return "Use · into the airlock"
-	return "Use · suit up" if at_the_suit() and not suiting else ""
+	return _into_the_suit() if at_the_suit() and not suiting else ""
 
 func ops() -> String:
 	if suit_view != null:
@@ -137,13 +137,16 @@ func ops() -> String:
 		return "suit view"
 	if ops_label() == "":
 		return ""
-	suit_view = WfSuitView.open_over(host.layer, _suit_up)
+	suit_view = WfSuitView.open_over(host.layer, use)
 	suit_view.closed.connect(func(): suit_view = null)
 	return "take the suit apart"
 
 func ops_label() -> String:
 	var engineer_asks := host.mentor != null and host.mentor.ops_label() != ""
-	return "Ops · take the suit apart" if use_label() == "Use · suit up" and not engineer_asks and not host._training() else ""
+	return "Ops · take the suit apart" if use_label() == _into_the_suit() and not engineer_asks and not host._training() else ""
+
+func _into_the_suit() -> String:
+	return "Use · suit up"
 
 func _suit_up() -> String:
 	if WfSession.eva_hold() != "":
@@ -165,8 +168,10 @@ func step_text() -> String:
 	if suiting:
 		return "The suit is sealed and checked. The inner hatch shuts."
 	if at_the_suit():
-		var look_first := ", %s to take the suit apart" % host.key("exc.ops") if ops_label() != "" and not WfInput.uses_touch_labels() else ""
-		return "The EVA airlock. Press %s to suit up%s, hold %s to float back into the trunk." % [host.key("exc.use"), look_first, host.key("player.move_back")]
+		return "The EVA airlock. Press %s to suit up%s, hold %s to float back into the trunk." % [host.key("exc.use"), _look_first(), host.key("player.move_back")]
 	if not hatch_open():
 		return "The inner hatch of the airlock is opening."
 	return "Hold %s: float through the inner hatch into the airlock." % host.key("player.move_forward")
+
+func _look_first() -> String:
+	return ", %s to take the suit apart" % host.key("exc.ops") if ops_label() != "" and not WfInput.uses_touch_labels() else ""
