@@ -1697,6 +1697,8 @@ func _ctl() -> WfEvaControl:
 func _name_on_the_screen(id: String) -> String:
 	if id == "evaops.interact" and airlock.use_label() != "":
 		return airlock.use_label()
+	if id == "evaops.go" and airlock.other_label() != "":
+		return airlock.other_label()
 	for button in _buttons_now() + _switches_now():
 		if button[0] == id:
 			return button[1]
