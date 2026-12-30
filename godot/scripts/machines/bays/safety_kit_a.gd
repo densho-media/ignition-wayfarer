@@ -1,4 +1,4 @@
 extends WfSafetyKit
 
 func _init() -> void:
-	super("180a", "Prod_RA_SAFE_A_Rack", 176.0)
+	super("180a", "Prod_RA_SAFE_A_Rack", "Ring_1_Circ_Light_2_08")

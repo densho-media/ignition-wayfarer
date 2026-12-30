@@ -40,9 +40,7 @@ func arrange(places: Array, within: Rect2) -> void:
 func draw(on: CanvasItem) -> void:
 	var now_s := WfMachineLook.seconds()
 	var reads := machine.dial()
-	var taken := machine.runs()
-	WfMenuLook.flow(on, _way(-1.0), machine.in_ink(), taken, now_s)
-	WfMenuLook.flow(on, _way(1.0), machine.out_ink(), taken, now_s)
+	_draw_the_ways(on, now_s)
 	_draw_the_case(on, now_s)
 	_draw_the_room(on, reads, now_s)
 	_draw_the_dial(on, reads)
@@ -54,6 +52,10 @@ func _way(side: float) -> PackedVector2Array:
 	var case := Vector2(_dial_at.x + out, _case.position.y) if upright else Vector2(_case.end.x, _dial_at.y + out)
 	return PackedVector2Array([room, case]) if side < 0.0 else PackedVector2Array([case, room])
 
+func _draw_the_ways(on: CanvasItem, now_s: float) -> void:
+	WfMenuLook.flow(on, _way(-1.0), machine.in_ink(), machine.runs(), now_s)
+	WfMenuLook.flow(on, _way(1.0), machine.out_ink(), machine.runs(), now_s)
+
 func _draw_the_case(on: CanvasItem, now_s: float) -> void:
 	on.draw_style_box(WfMenuLook.box(WfMenuLook.RAISED, WfMenuLook.EDGE if machine.runs() else WfMenuLook.WARNING, 14, 2), _case)
 	var free := Rect2(_case.position, _case.size - Vector2(0, 58.0))
@@ -64,11 +66,12 @@ func _draw_the_room(on: CanvasItem, reads: Dictionary, now_s: float) -> void:
 	on.draw_style_box(WfMenuLook.box(Color(ink, 0.10), ink, 14, 2), _room)
 	var head := minf(_room.size.x * 0.088, _room.size.y * 0.17)
 	for i in 3:
-		WfMachineLook.person(on, Vector2(_room.get_center().x + (i - 1) * head * 3.5, _room.end.y - head * (3.0 if i == 1 else 2.8)), head, WfMachineLook.unwell(reads))
+		WfMachineLook.person(on, Vector2(_room.get_center().x + (i - 1) * head * 3.5, _room.end.y - head * (3.0 if i == 1 else 2.8)), head, machine.people_feel())
 	var inside := _room.grow(-8.0)
 	for i in int(SPECKS_AT_MOST * clampf(float(reads["now"]) / float(reads["ends_at"]), 0.0, 1.0)):
 		var drift := Vector2(sin(now_s * 0.5 + i), cos(now_s * 0.4 + i * 1.7)) * 4.0
 		on.draw_circle(inside.position + WfMachineLook.scattered(i) * inside.size + drift, 2.6, ink, true, -1.0, true)
+	WfMachineLook.pills(on, machine.also(), Vector2(_room.get_center().x, _room.position.y + 16.0))
 
 func _angle(reads: Dictionary, value: float) -> float:
 	return DIAL_FROM + DIAL_SWEEP * clampf(value / float(reads["ends_at"]), 0.0, 1.0)
@@ -84,4 +87,4 @@ func _draw_the_dial(on: CanvasItem, reads: Dictionary) -> void:
 	on.draw_line(_dial_at, _dial_at + points_to * _dial_px * 0.84, WfMenuLook.INK, 3.0, true)
 	on.draw_circle(_dial_at, _dial_px * 0.1, WfMenuLook.INK, true, -1.0, true)
 	WfMenuLook.write(on, reads["says"], _dial_at + Vector2(0, _dial_px * 0.62), WfMenuLook.NAME_PX, WfMenuLook.INK)
-	WfMenuLook.write(on, "waits" if machine.time_waits() else machine.pace_says(), _dial_at + Vector2(0, _dial_px * 0.62 + 17.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
+	WfMenuLook.write(on, machine.pace_in_words(), _dial_at + Vector2(0, _dial_px * 0.62 + 17.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)

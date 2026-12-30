@@ -3,7 +3,7 @@ extends WfMachine
 ## A safety kit beside a door of ring A. It mends the section behind that door, so it stays in reach while the section is shut: the visitor makes a
 ## practice hole there, finds it by the dust, foams it and lets new air in. The hole and the lost air stay (WfRingLeak).
 
-const RING_NAME := "A"
+const PACE_H_S := 1.0 / 30.0
 const LABELS := {"WHOLE": "Practise a leak", "FOAMING": "Foam sets ...", "SEALED": "Let new air in", "REFILLING": "Air flows in ...", "PATCHED": "Send a plate out"}
 const ICONS := {"WHOLE": "alert", "FOAMING": "lap", "SEALED": "run", "REFILLING": "lap", "PATCHED": "part_in"}
 const WALL := "wall "
@@ -13,12 +13,12 @@ var _kit := ""
 var _quiet := {}                        # the walls where the visitor listened in vain
 var _now_s := NAN
 
-func _init(kit: String, own_bay: String, coming_deg: float) -> void:
+func _init(kit: String, own_bay: String, lamp_before_it: String) -> void:
 	name = "Safety kit"
 	icon = "bag"
 	bay = own_bay
-	coming_at_deg = coming_deg
-	hours_a_second = 1.0 / 30.0
+	stands_in = lamp_before_it
+	reach_m = 2.4
 	_kit = kit
 
 func prepare() -> bool:
@@ -38,7 +38,7 @@ func is_searching() -> bool:
 func runs() -> bool:
 	return _phase() in ["WHOLE", "PATCHED"]
 
-func set_running(_on: bool) -> void:
+func throw_the_lever() -> void:
 	match _phase():
 		"WHOLE":
 			_quiet.clear()
@@ -61,13 +61,14 @@ func lever_icon() -> String:
 		return "bag" if leak.state["found"] else "look"
 	return ICONS[_phase()]
 
-func lever_tone() -> WfMenuPlace.Tone:
+func _lever_tone() -> WfMenuPlace.Tone:
 	return WfMenuPlace.Tone.PLAIN if is_searching() or _phase() in ["FOAMING", "REFILLING"] else WfMenuPlace.Tone.MAIN
 
-func more_places() -> Array:
+func levers() -> Array:
+	var lever := [[WfMenuPlace.make(lever_name(), lever_icon(), WfMachineLoop.LEVER, "", _lever_tone()), throw_the_lever]]
 	if not is_searching():
-		return []
-	return range(int(leak.p["wall_panels"])).map(func(i):
+		return lever
+	return lever + range(int(leak.p["wall_panels"])).map(func(i):
 		var place := WfMenuPlace.make("Wall %d" % (i + 1), "shut" if _quiet.has(i) else "ear", WALL + str(i), "", WfMenuPlace.Tone.OFF if _quiet.has(i) else WfMenuPlace.Tone.PLAIN)
 		return [place, _listen_at.bind(i)])
 
@@ -77,14 +78,22 @@ func _listen_at(wall: int) -> void:
 	else:
 		_quiet[wall] = true
 
+func state_now() -> String:
+	return str([_phase(), leak.state["found"], _quiet])
+
+func people_feel() -> float:
+	return WfRingDials.felt(live, letter())
+
 func said() -> String:
+	if live.waits() != WfLiveRing.Waits.FOR_NOTHING:
+		return "Time waits until the ring has good air and cooling again."
 	match _phase():
 		"WHOLE": return "Practise on the empty section next door." if int(leak.state["plates"]) == 0 else "A plate covers the hole from outside. The doors open."
 		"FOAMING": return "The foam swells and sets."
 		"SEALED": return "The leak has stopped. The lost air stays lost."
 		"REFILLING": return "New air comes from the store."
 		"PATCHED": return "%.1f kg of new air used. Under the foam the hole is still there." % float(leak.state["spent_kg"])
-	if time_waits():
+	if waits():
 		return "Too thin to breathe. Everyone left in time. Time waits."
 	if leak.state["found"]:
 		return "Here: a hole of %d mm. The air hisses out." % roundi(float(leak.p["hole_mm"]))
@@ -96,8 +105,14 @@ func dial() -> Dictionary:
 	var low := full - float(leak.p["low_oxygen_kpa"])
 	return {"now": full - leak.oxygen_kpa(), "good_to": full - float(leak.p["masks_on_oxygen_kpa"]), "bad_from": low, "ends_at": 1.25 * low, "says": "%.0f kPa" % leak.pressure_kpa()}
 
-func time_waits() -> bool:
+func waits() -> bool:
 	return leak.waits()
+
+func pace_h_s() -> float:
+	return PACE_H_S
+
+func pace_in_words() -> String:
+	return "waits" if waits() or live.waits() != WfLiveRing.Waits.FOR_NOTHING else "1 s = %d min" % roundi(PACE_H_S * 60.0)
 
 func holds_the_door(id: String) -> bool:
 	return id in leak.kit["doors"] and _phase() != "WHOLE" and leak.presses_the_doors_shut()

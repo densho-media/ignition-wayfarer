@@ -59,7 +59,7 @@ func draw(on: CanvasItem) -> void:
 	_draw_the_water(on, trim, now_s)
 	_draw_the_people(on, trim)
 	WfMenuLook.write(on, "wobble " + reads["says"], _said_at, WfMenuLook.TITLE_PX, ink)
-	WfMenuLook.write(on, "pulls %.1f kN · %s" % [trim.pull_on_axle_n() * 0.001, machine.pace_says()], _said_at + Vector2(0, 18.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
+	WfMenuLook.write(on, "pulls %.1f kN · %s" % [trim.pull_on_axle_n() * 0.001, machine.pace_in_words()], _said_at + Vector2(0, 18.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
 
 func _draw_the_level(on: CanvasItem, reads: Dictionary, trim: WfRingTrim, now_s: float) -> void:
 	var level := _ring_px * LEVEL_AT

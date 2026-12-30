@@ -678,16 +678,13 @@ Read and switch `live` (`WfLiveRing`), the one state of the rings' air, heat, wa
 kept in `WfSession.habitat`; never start a second model. The engineer's lesson and the trainings have their own copies, and trainings show no
 machine panels. An unknown value stays out of the dial and is named open in words. `touch_picture()` and `draw_heart()` can be replaced when the
 loop or the fan does not fit. Where a bay is also a learning point the machine answers Use up close and the learning point from farther off;
-beside the engineer or a lever of the lesson Use goes to what the visitor looks at. `more_places()` adds buttons beside the lever (the three stores of the
-balance bay), `prepare()` loads what is the machine's own and `let_go()` ends what the visitor holds when the panel closes. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
-web package's native checks; it visits every file in the folder. What only one machine does is tried by the file of the same name in `machines/checks/`.
-
-A machine whose bay is still to come gives `coming_at_deg`, its place round ring A. Without its bay it is not in the walk; with `--with-coming-bays`
-a plain front stands there (`WfComingBay`) and the panel opens at it. Once the exported ship holds the part named in `bay`, the machine stands
-at it by itself. `coming_bays` runs the same check that way.
+beside the engineer or a lever of the lesson Use goes to what the visitor looks at. Check: `scenes/excursion.tscn -- --check-machines --tour` (WF_GODOT_MACHINES), in the
+web package's native checks; it visits every file in the folder.
 
 **Safety and balance (#386).** Both keep the ship's numbers in a pure module, which writes them with a rehearsed run as JSON for the game; the game's copy
-counts for itself and is compared with that run in the check.
+counts for itself and is compared with that run in the check. A machine with a model of its own loads it in `prepare()`, sets its own time with
+`pace_h_s()` and `waits()`, and ends what the visitor holds in `let_go()`; what only this machine does is tried by the file of the same name in
+`machines/checks/`.
 
 | Model | What it holds |
 | --- | --- |

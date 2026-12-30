@@ -2,6 +2,7 @@ extends WfMachine
 ## The balance bay of ring A: pumps that move water between three stores until the ring turns smoothly. Left to the visitor, the people gather on
 ## one side and the visitor evens the ring out by hand (WfRingTrim).
 
+const PACE_H_S := 1.0 / 60.0
 const STORE := "store "
 
 var trim: WfRingTrim = null
@@ -11,8 +12,8 @@ func _init() -> void:
 	name = "Balance"
 	icon = "tank"
 	bay = "Prod_RA_BAL_Pumps"
-	coming_at_deg = 135.0
-	hours_a_second = 1.0 / 60.0
+	stands_in = "Ring_1_Circ_Light_2_02"
+	reach_m = 2.4
 
 func prepare() -> bool:
 	trim = WfRingTrim.load_package()
@@ -27,19 +28,32 @@ func _follow() -> void:
 func runs() -> bool:
 	return trim.state["by_itself"]
 
-func set_running(on: bool) -> void:
-	if on:
-		trim.mind_itself()
-	else:
+func throw_the_lever() -> void:
+	if runs():
 		trim.leave_it_to_the_visitor()
+	else:
+		trim.mind_itself()
+
+func pace_h_s() -> float:
+	return PACE_H_S
+
+func pace_in_words() -> String:
+	return "waits" if live.waits() != WfLiveRing.Waits.FOR_NOTHING else "1 s = %d min" % roundi(PACE_H_S * 60.0)
+
+func people_feel() -> float:
+	return WfRingDials.felt(live, letter())
+
+func state_now() -> String:
+	return str([runs(), trim.into, trim.is_smooth()])
 
 func let_go() -> void:
 	trim.into = WfRingTrim.NOWHERE
 
-func more_places() -> Array:
+func levers() -> Array:
+	var lever := [[WfMenuPlace.make(lever_name(), lever_icon(), WfMachineLoop.LEVER, "", _lever_tone()), throw_the_lever]]
 	if runs():
-		return []
-	return range(trim.p["tanks"].size()).map(func(i):
+		return lever
+	return lever + range(trim.p["tanks"].size()).map(func(i):
 		var place := WfMenuPlace.make(trim.p["tanks"][i]["name"], "tank", STORE + str(i), "", WfMenuPlace.Tone.ON if trim.into == i else WfMenuPlace.Tone.PLAIN)
 		return [place, trim.pump_to.bind(i)])
 
@@ -49,11 +63,13 @@ func lever_name() -> String:
 func lever_icon() -> String:
 	return "hands" if runs() else "run"
 
-func lever_tone() -> WfMenuPlace.Tone:
+func _lever_tone() -> WfMenuPlace.Tone:
 	return WfMenuPlace.Tone.MAIN if runs() or trim.is_smooth() else WfMenuPlace.Tone.PLAIN
 
 func said() -> String:
 	_follow()
+	if live.waits() != WfLiveRing.Waits.FOR_NOTHING:
+		return "Time waits until the ring has good air and cooling again."
 	if runs():
 		return "Evenly spread, the ring turns smoothly. Pumps see to it." if trim.is_smooth() else "The pumps move water. The wobble fades."
 	if trim.into != WfRingTrim.NOWHERE:
