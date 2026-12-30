@@ -1,0 +1,49 @@
+# Detail pack ring_b_ship_brain (docs/MODULES.md): the computers that feel the ship, ring B at 45 degrees.
+# Switched off until the opened bay is in the ship (#397). Every value is a PROTOTYPE choice.
+[pack]
+module = "WF-RING-B"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Ship brain: the ship along the wall with a feeling point on each part, a fibre from each to three thinkers that compare, and a repair crawler that waits."
+
+[assembly."RB.BRAIN.MACHINE"]
+anchor = "WF-RING-B.BAY.2.045"
+zone = "ring-B bay 45 deg, ship brain, behind the clear front (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[params.machine]
+place = "B045"
+along_m = [-3.477, 3.477]
+equipment_kg = 3300.0          # design value of the finished bay (lab/studies/habitat-bays)
+ship_height_m = 1.68
+ship_half_length_m = 2.95
+feels_at = [[-0.97, 0.18], [-0.62, 0.24], [-0.50, -0.24], [-0.24, 0.0], [0.02, 0.075], [0.36, -0.075], [0.55, 0.22], [0.70, -0.22], [0.96, 0.09]]
+thinkers_at_m = [-0.62, 0.0, 0.62]
+thinker_u_m = 0.52
+thinker_top_m = 0.96
+racks_m = [[-3.30, -2.36], [-2.26, -1.32], [1.32, 2.26], [2.36, 3.30]]
+crawler_at_m = 1.62
+
+[materials]
+brain_dark = [0.020, 0.022, 0.040, 0.55, 0.0]
+brain_glass = [0.050, 0.060, 0.120, 0.12, 0.0]
+brain_nerve = [0.36, 0.86, 0.78, 0.35, 0.0]
+brain_ship = [0.66, 0.68, 0.72, 0.45, 0.10]
+brain_ring = [0.30, 0.60, 0.42, 0.45, 0.0]
+brain_warm = [0.82, 0.32, 0.10, 0.45, 0.0]
+brain_cold = [0.10, 0.28, 0.50, 0.45, 0.0]
+brain_brass = [0.70, 0.48, 0.20, 0.32, 0.85]

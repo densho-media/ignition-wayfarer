@@ -1,0 +1,48 @@
+# Detail pack ring_b_spin_lab (docs/MODULES.md): where a falling ball misses the plumb line, ring B at 75 degrees.
+# Switched off until the opened bay is in the ship (#397). Every value is a PROTOTYPE choice.
+[pack]
+module = "WF-RING-B"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "Spin lab: an arm that lets a ball go over a scale on the deck, a small wheel that shows the ring from outside, and balls of cork and steel."
+
+[assembly."RB.SPIN.LAB"]
+anchor = "WF-RING-B.BAY.2.075"
+zone = "ring-B bay 75 deg, spin lab beside the ring exit (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[params.bay]
+equipment_from_u_m = -0.185
+forward_u_m = 1.41
+clear_height_m = 2.40
+fixing_rated_N = 5000.0
+
+[params.room]
+place = "B075rest"
+along_m = [-1.07, 3.47]
+equipment_kg = 1000.0          # design value of the finished bay (lab/studies/habitat-bays)
+drop_at_m = 1.20
+drop_u_m = 0.48
+arm_height_m = 2.00
+scale_reach_m = 0.85
+wheel_at_m = -0.45
+wheel_height_m = 1.42
+wheel_radius_m = 0.27
+balls_at_m = 2.85
+
+[materials]
+spin_pale = [0.74, 0.72, 0.64, 0.60, 0.0]
+spin_line = [0.40, 0.44, 0.46, 0.60, 0.0]
+spin_dark = [0.055, 0.065, 0.080, 0.40, 0.20]
+spin_mark = [0.93, 0.46, 0.08, 0.45, 0.0]
+spin_brass = [0.70, 0.48, 0.20, 0.32, 0.85]
+spin_wood = [0.42, 0.27, 0.14, 0.50, 0.0]
+spin_cork = [0.60, 0.40, 0.22, 0.90, 0.0]

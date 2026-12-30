@@ -710,6 +710,16 @@ counts for itself and is compared with that run in the check. A machine with a m
 
 Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md), switched off until the bays are open.
 
+**Rooms with something to do.** The Robocrat dock, signal room, ship brain and spin lab of ring B (`scripts/machines/rooms/`, one file each) extend
+`WfSenseRoom`, a `WfMachine` that goes from beat to beat. `shown()` gives a beat either as a page (`head`, `said`, `picture`, `choices`) or as something
+that happens in the room (`use`, `does`): then the panel makes way and Use stays in charge. `pack` and `stands_at` name the exported part the visitor
+steps up to (`Prod_<pack>_<family>`); a room whose part is not in the package stays away without a word, so a switched-off pack needs no change
+here. `furnish()` hangs up what the walk adds itself through `stage` (`WfSenseStage`: x to the bow, y up from the curved deck, z to the right looking to the
+bow; it rides the ring). The ball falls by `WfSpinFall` with the ring's own rate and deck; the light takes what `WfCoursePlan.light_time_s` gives; the
+blade's time comes from the helm's exercises. The ship brain's crack and the Robocrat are practice and placeholder. Check:
+`scenes/excursion.tscn -- --check-sense-rooms --tour` (WF_GODOT_SENSE), in the web package's native checks; a ship without the rooms gets boxes in their
+places.
+
 **Atlas rules.** Each rule of the universe is one file in `scripts/atlas/rules/`; the Atlas finds it there (`WfAtlas`), no other file changes.
 `heat_never_disappears.gd` is an example. The file extends `WfAtlasRule` and gives:
 
