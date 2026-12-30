@@ -1,0 +1,97 @@
+# The suit room beside the main airlock (#381, PROTOTYPE, SIMULATION_ONLY): siting and layout found by lab/studies/suit-room (#378).
+# Vehicle axes, metres: x to the bow, y to port, z dorsal. The game draws it only with --with-suit-room; the ship itself does not hold it yet (#397).
+contract = "wf_suit_room v1"
+status = "PROTOTYPE / TRAINING SIMULATION"
+
+[drum]                              # the aft wall is the floor under thrust
+aft_face_x_m = 103.10
+axis_yz_m = [2.27, 1.31]
+clear_radius_m = 1.35
+clear_height_m = 2.30
+wall_m = 0.05
+
+[stands]                            # suits face outward, their back hatches a free middle
+count = 6
+first_deg = 90.0
+twist_deg = -8.0
+clearance_m = 0.05
+
+[lock_passage]
+clear_m = 1.10
+meets_lock_at_radius_m = 2.7
+door_from_junction_m = 1.275
+door_slides_toward = [0.362, -0.304, 0.881]     # away from the trunk passage, the airlock and the frame
+
+[trunk_passage]                     # shirt-sleeve way round the airlock, so the airlock is never the only way out
+clear_m = 0.75
+points_m = [[100.95, 0.89, -0.32], [101.2, 2.5, -0.2], [102.82, 2.20, 1.41]]
+door_slides_toward = [-0.494, 0.141, -0.858]    # 17 cm from the nearest part of the ship
+
+[sliding_doors]                     # round leaves in flat pockets: too little room beside the passages for a swinging one
+leaf_overlap_m = 0.06
+leaf_thick_m = 0.07
+pocket_wall_m = 0.03
+trunk_door_from_start_m = 0.40
+
+[pace]                              # training pace, far quicker than real suits and doors
+trunk_door_s = 2.5
+back_hatch_s = 2.5
+climb_haste = 2.2                   # climbing in and out against the hand-over-hand pace of the trunk
+check_s = 2.0
+
+[under_thrust]                      # what a person climbs in with when aft is down
+step_height_m = 0.35
+bar_height_m = 2.15
+
+[wearer]                            # jointed body of the study
+torso_m = 0.47
+neck_m = 0.20
+view_above_body_point_m = 0.20      # the walk's eye above the point it moves along a line, for a drawn-in body
+
+[back_hatch]                        # of the suit, in its own frame
+opening_centre_m = [0.0, 0.16, 1.265]
+opening_half_m = [0.215, 0.30]
+depth_m = 0.155
+opens_deg = 115.0
+
+# Climbing in from behind: pelvis [m behind the suit's middle, m above its soles], lean back of the torso and nod of the head, degrees.
+[[climb]]
+step = "floating behind the suit"
+pelvis_m = [0.74, 0.95]
+lean_deg = 0.0
+nod_deg = 0.0
+[[climb]]
+step = "knees drawn up"
+pelvis_m = [0.95, 1.18]
+lean_deg = 8.0
+nod_deg = 5.0
+[[climb]]
+step = "feet at the opening"
+pelvis_m = [0.90, 1.28]
+lean_deg = 12.0
+nod_deg = 10.0
+[[climb]]
+step = "feet through"
+pelvis_m = [0.64, 1.29]
+lean_deg = 14.0
+nod_deg = 10.0
+[[climb]]
+step = "seated on the lower edge"
+pelvis_m = [0.30, 1.16]
+lean_deg = 16.0
+nod_deg = 15.0
+[[climb]]
+step = "head ducked under the upper edge"
+pelvis_m = [0.05, 0.98]
+lean_deg = 35.0
+nod_deg = 80.0
+[[climb]]
+step = "shoulders in"
+pelvis_m = [-0.01, 0.94]
+lean_deg = 9.0
+nod_deg = 40.0
+[[climb]]
+step = "standing in the suit"
+pelvis_m = [-0.01, 0.95]
+lean_deg = 0.0
+nod_deg = 5.0

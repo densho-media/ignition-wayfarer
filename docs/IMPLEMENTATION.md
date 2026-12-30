@@ -497,6 +497,8 @@ timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/e
 timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/excursion.tscn --quit-after 400000 -- --borrowed-air --check-ship-ops [--strategy=borrow_fan_shed|borrow_fan_pump|relocate|cannibalize]   # WF_GODOT_SHIP_OPS (DS-2C on SYS-003: 11-case parity, a strategy by Use and Ops, watch, debrief, replay)
 timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/excursion.tscn --quit-after 400000 -- --dark-bus --check-ship-ops [--strategy=shed_garden|shed_dark_b|shed_economy|keep_garden|short_reserve]   # WF_GODOT_SHIP_OPS (DS-3 on SYS-003: 9-case parity)
 python3 src/wayfarer/ring_services.py; python3 src/wayfarer/ship_ops.py [ds2c|ds3]   # SYS-003's normal state and proof; every reference case's outcome
+python3 src/wayfarer/ring_provisions.py [<out.json>]   # SYS-004: water, waste and food for twelve, area per person, what the cooler carries; or the package
+timeout -s KILL 120 godot --headless --path godot --script res://scripts/systems/verify_ring_provisions.gd [-- <folder>]   # WF_GODOT_RING_PROVISIONS (both proofs)
 python3 lab/studies/deadship/ds3_sensitivity.py   # lab study (not the build): PROTOTYPE power values and a what-if hull path, one at a time (about 5 min)
 python3 tools/web_check.py <site> --out <dir> --part training [--training systems|deadship|airflow|shared-air[-purge|-separate|-separate-late|-nocontain]|borrowed-air[-pump|-relocate|-cannibalize]|dark-bus[-dark-b|-economy|-keep-garden|-short]] [--no-touch] [--rotate] [--desktop WxH]   # in Chrome, every action by the player's key or touch button; --rotate turns the phone upright mid-run
 timeout -s KILL 120 godot --headless --path godot --script res://scripts/check_route.gd    # WF_GODOT_ROUTE (route playback against all rows)
@@ -509,7 +511,7 @@ hangs it otherwise. Godot's version comes from `WAYFARER_GODOT` (default `/snap/
 
 **Package.** `runtime-export` exports `wayfarer.glb` + `manifest.json` (COAST) and `wayfarer_docked.glb` + `manifest_docked.json`
 (DOCKED, with the characters asset appended in memory: the `Characters` group, records with `layer` and `scene`), the rig
-`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
+`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the rings' water, waste and food `wf_ring_provisions.json` (`ring_provisions.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
 revision/dirty state, Blender version, node provenance, exclusions, triangle count, measured bounds, package checksums, `look` (changed
 materials, light count) and per emitter `light` (class, colour, energy, range, emitter centre). Geometry uses metres and Blender's glTF
 basis `(x,y,z) -> (x,z,-y)`: bow +X, dorsal +Y. The rig keeps its canonical Blender coordinates and declares them; unknown physics stays
@@ -648,6 +650,7 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Short assignments, Distance and speed | where on the ship, how far out | `ship_picture.gd`, `distance_picture.gd` |
 | Controls (F10) | where the key is | `keyboard_picture.gd`; "every context" and small windows keep the list |
 | Stops on the walk's map | the order of the walk and the ring | `stop_line.gd` |
+| A space suit taken apart (suit-up point; any suit stand) | what each layer lies on, and what it keeps out or in | `scripts/suit/suit_picture.gd` round the suit itself (`suit_stage.gd`), with a moving cut through the layer (`suit_section.gd`) |
 | Out of a turning ring | how far out on the ring, and the weight there | `eva/ring_exit/ring_exit_picture.gd`: rim, roof, spoke, still hub, main airlock |
 | Trainings: the air unit, the ECLSS bay | the air and the coolant that pass through the machines | `machines_picture.gd`: the pipes' strokes travel while something flows |
 | Trainings: ring A's air | the bulkhead, the fans or the sector a switch acts on | `ring_picture.gd` with `ring_scene.gd`: nine compartments evenly round the ring, in the colour of the gas |

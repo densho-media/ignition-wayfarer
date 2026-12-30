@@ -330,7 +330,7 @@ func _ready() -> void:
 	helm_visit = WfHelmVisit.new(self)
 	add_child(helm_visit)
 	if lines.has(WfAirlockVisit.LINE_ID):
-		airlock_visit = WfAirlockVisit.new(self, WfAirlockVisit.package())
+		airlock_visit = WfAirlockVisit.of(self)
 		add_child(airlock_visit)
 	living_rooms = WfLivingRooms.open(self, by_name)
 	_environment(by_name)
@@ -511,6 +511,10 @@ func _ready() -> void:
 		var passage_check := WfAirlockCheck.new()
 		passage_check.name = "WfAirlockCheck"
 		get_tree().root.add_child.call_deferred(passage_check)
+	if "--check-suit-room" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfSuitRoomCheck") == null:
+		var suit_room_check := WfSuitRoomCheck.new()
+		suit_room_check.name = "WfSuitRoomCheck"
+		get_tree().root.add_child.call_deferred(suit_room_check)
 	if "--check-sound" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfSoundCheck") == null:
 		var sound_check := WfSoundCheck.new()
 		sound_check.name = "WfSoundCheck"
@@ -1093,7 +1097,7 @@ func resume() -> void:
 		airlock_visit.suiting = false
 		arrival.take_over()
 		if airlock_visit.on_the_way():
-			airlock_visit.arrive()
+			airlock_visit.arrive(ls)
 		else:
 			_trunk_at(WfAirlockVisit.LINE_ID, lines[WfAirlockVisit.LINE_ID].length())
 	var inspecting := WfInspection.wants_airlock()
@@ -1154,7 +1158,7 @@ func _trunk_at(line_id: String, s0: float) -> void:
 		hatch_to_the_helm["value"] = 1.0
 		hatch_to_the_helm["target"] = 1.0
 	elif line_id == WfAirlockVisit.LINE_ID:
-		airlock_visit.arrive()
+		s0 = airlock_visit.arrive(s0)
 	enter_line(line_id, s0)
 	var d := ref_basis().inverse() * line.tangent(ls)
 	yaw = atan2(-d.x, -d.z)
@@ -1666,7 +1670,7 @@ func _line_cmd() -> float:
 	if cmd_override != INF:
 		return cmd_override
 	var fwd := WfInput.strength("player.move_forward") - WfInput.strength("player.move_back")
-	if absf(fwd) < 1e-6 or _skipping:
+	if absf(fwd) < 1e-6 or _skipping or _at_a_console():
 		forward_held = 0.0
 		return 0.0
 	if forward_held == 0.0:
@@ -1877,7 +1881,7 @@ func _line_transitions(cmd: float) -> void:
 			branch_line = "ACCESS_B"
 		return
 	if line.id == WfAirlockVisit.LINE_ID:
-		if ls <= 1e-6 and cmd < 0.0:
+		if ls <= 1e-6 and cmd < 0.0 and airlock_visit.leads_to_the_trunk():
 			airlock_visit.leave_for_the_trunk()
 			enter_line("BOARD", float(lines["BOARD"].marks[WfAirlockVisit.LINE_ID]))
 		return
@@ -2233,6 +2237,8 @@ func ops() -> String:
 	if ending.showing:
 		ending.close()
 		return "back inside"
+	if airlock_visit != null and airlock_visit.ops() != "":
+		return "suit"
 	if mentor != null and mentor.ops_label() != "":
 		mentor.ops()
 		return "mentor"
@@ -3142,6 +3148,8 @@ static func _without_numbers(text: String) -> String:
 
 ## The open training page (a learning station or Deadship), or null.
 func _page() -> Control:
+	if airlock_visit != null and airlock_visit.suit_view != null:
+		return airlock_visit.suit_view
 	if deadship != null and deadship.panel.visible:
 		return deadship.panel
 	if shared_air != null and shared_air.panel.visible:
@@ -3154,7 +3162,7 @@ func _page() -> Control:
 		return mentor.card
 	if ending.card.visible:
 		return ending.card
-	return null
+	return airlock_visit.page() if airlock_visit != null else null
 
 func _at_a_console() -> bool:
 	return _page() is WfTrainingConsole
@@ -3195,7 +3203,7 @@ func where() -> String:
 	if line.id == WfHelmVisit.LINE_ID:
 		return "helm" if helm_visit.inside() else "trunk"
 	if line.id == WfAirlockVisit.LINE_ID:
-		return "EVA airlock" if airlock_visit.inside() else "trunk"
+		return airlock_visit.place()
 	if line.id == "BOARD":
 		var s1: float = hatch["STATION_HATCH"]["gate"][0]
 		if ls < s1:
@@ -3323,7 +3331,7 @@ func _hatches_ahead(way: float) -> Array:
 
 func _trunk_step() -> String:
 	if branch_to >= 0.0:
-		return "Into the helm room." if branch_line == WfHelmVisit.LINE_ID else "To the inner hatch of the EVA airlock." if branch_line == WfAirlockVisit.LINE_ID else "Into ring B's violet opening."
+		return "Into the helm room." if branch_line == WfHelmVisit.LINE_ID else airlock_visit.on_the_rail_to_it() if branch_line == WfAirlockVisit.LINE_ID else "Into ring B's violet opening."
 	if ctl.mode == "DOCKED":
 		return "Float back through the airlock to the station: hold %s." % _hold_key(-1.0) if _homeward() \
 			else "Press %s: Wayfarer undocks and its rings start to turn." % key("exc.ops")
@@ -3487,6 +3495,8 @@ func _touch_controls() -> Dictionary:
 			"utility": [["exc.eva", "Outside"], ["exc.helm", "Helm"]], "stick_hint": "back inside", "probe": touch_probe, "panels": [ending.card]}
 	if mentor != null and mentor.ops_label() != "":
 		acts.append(["exc.ops", mentor.ops_label(), "game"])
+	elif airlock_visit != null and airlock_visit.ops_label() != "":
+		acts.append(["exc.ops", airlock_visit.ops_label(), "game"])
 	elif move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
 		if ctl.mode == "DOCKED" or tour == null:
 			acts.append(["exc.ops", "Ops · undock" if ctl.mode == "DOCKED" else "Ops · dock", "game"])
