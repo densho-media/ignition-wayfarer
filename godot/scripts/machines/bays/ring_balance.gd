@@ -10,7 +10,7 @@ var _now_s := NAN
 func _init() -> void:
 	name = "Balance"
 	icon = "tank"
-	bay = "Prod_RA_BAL_MACHINE"
+	bay = "Prod_RA_BAL_Pumps"
 	coming_at_deg = 135.0
 	hours_a_second = 1.0 / 60.0
 
