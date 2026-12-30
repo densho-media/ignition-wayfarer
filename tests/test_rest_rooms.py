@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'src/wayfarer')]
 import rest_places
-import ring_room
+import room_frame
 from spec import load
 
 S = load(ROOT)[0]
@@ -18,7 +18,7 @@ class RestRooms(unittest.TestCase):
     def test_each_room_passes_its_own_screen(self):
         for assembly, room in ROOMS.items():
             with self.subTest(assembly):
-                self.assertEqual(ring_room.screen(room), [])
+                self.assertEqual(room_frame.screen(room), [])
 
     def test_the_crew_stands_reaches_and_lies_where_nothing_is_in_the_way(self):
         self.assertEqual(rest_places.in_the_way(S), [])

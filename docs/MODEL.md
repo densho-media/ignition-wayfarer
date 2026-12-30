@@ -1836,7 +1836,7 @@ record (`references/modules/<pack>.json`); docs/MODULES.md. Every production ass
   the bays at 15°, 75° (second part) and 90° of ring A open. Three cabins with beds on soft mounts behind sealed sliding doors; a gym whose
   track is the ring's own deck, with a belt runner, a flywheel, wall bars and latched weight balls; a clinic with a walk-through scanner, a
   treatment bed and a life-size figure that wears the seven Burnmods (fiction) as seven layers. Beds, doors and loose things are held with
-  spin, under thrust and without either. `ring_room.py` is the frame they are built in and checks the free floors; `rest_places.py` lists where
+  spin, under thrust and without either. `room_frame.py` is the frame they are built in and checks the free floors; `rest_places.py` lists where
   the crew can stand, hold on and lie, in the form `crew_routines.py` uses.
 - `rb_fitout` (RB1.BRT, RB2.WRK, RB3.GDN, L4_VISUAL_CANDIDATE): ring B's three sectors take ring A's berth, work/medical/ops and
   Garden/mess passes by one definition (ring A's builders and checks, names RB*, berth numbers B1-k); every crew member keeps a berth,

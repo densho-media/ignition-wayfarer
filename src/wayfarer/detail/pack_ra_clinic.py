@@ -1,20 +1,20 @@
 """Detail pack ra_clinic (docs/MODULES.md): RA90.CLINIC, the clinic in the bay at 90 degrees of ring A (issue #400).
 
-Built in the bay frame by ring_room. The visitor steps through the scanner along the ring and finds a life-size figure on the back wall. Its seven
+Built in the bay frame by room_frame. The visitor steps through the scanner along the ring and finds a life-size figure on the back wall. Its seven
 layers are the seven Burnmods, each in a family of its own (`Mod_Breath` to `Mod_Neural`), so that the walk can light one alone or all as one body;
 they are fiction. The treatment bed holds its patient towards the deck, towards the aft wall and without weight. Owned with data/detail/ra_clinic.toml.
 """
 import math
 
 import production_detail as pd
-import ring_room
+import room_frame
 
 PACK, ASM = 'ra_clinic', 'RA90.CLINIC'
 MIRROR = (-1.0, 1.0)
 
 
 def furnish(s):
-    room = ring_room.Room(s, ASM, 'RAC', pd.params(s, PACK))
+    room = room_frame.Room(s, ASM, 'RAC', pd.params(s, PACK))
     _scanner(room)
     _figure(room)
     _bed(room)
@@ -174,4 +174,4 @@ def clinic_elements(s):
     return furnish(s).elements
 
 
-pd.CHECKS[ASM] = lambda s, els: ring_room.screen(furnish(s))
+pd.CHECKS[ASM] = lambda s, els: room_frame.screen(furnish(s))

@@ -1,7 +1,7 @@
 """Where the crew stands, holds on and lies in the quiet cabins, the gym and the clinic of ring A (issue #400). Standard library only.
 
 The duties are written as in crew_routines and its rounds can take them up once the bays are open (#401): a standing place, the way to it from the
-corridor, what the hands touch and for how long. Rooms are given as ring_room gives them: u towards the bow, a along the ring. Every contact is read
+corridor, what the hands touch and for how long. Rooms are given as room_frame gives them: u towards the bow, a along the ring. Every contact is read
 off the packs' own elements. A lying place says where head and feet are and what holds the sleeper with spin, under thrust and without either.
 PROTOTYPE duties, times and words.
 
@@ -65,7 +65,7 @@ LYING += [dict(id='treatment_bed', name='treatment bed', room='RA90.CLINIC', on=
 # Places -------------------------------------------------------------------------------------------------------------------------------------
 
 def rooms(s):
-    """{assembly: its furnished ring_room.Room}"""
+    """{assembly: its furnished room_frame.Room}"""
     import importlib
     return {asm: importlib.import_module('detail.'+name).furnish(s)
             for asm, name in (('RA15.QUIET', 'pack_ra_quiet_cabins'), ('RA75.GYM', 'pack_ra_gym'), ('RA90.CLINIC', 'pack_ra_clinic'))}

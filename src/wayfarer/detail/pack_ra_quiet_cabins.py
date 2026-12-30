@@ -1,12 +1,12 @@
 """Detail pack ra_quiet_cabins (docs/MODULES.md): RA15.QUIET, three quiet cabins in the bay at 15 degrees of ring A (issue #400).
 
-Built in the bay frame by ring_room. Each cabin has a sliding door of its own family (`Door_1` to `Door_3`), so that the walk can close it, a front that carries its sign (`Front_1` to `Front_3`), a bed on four
+Built in the bay frame by room_frame. Each cabin has a sliding door of its own family (`Door_1` to `Door_3`), so that the walk can close it, a front that carries its sign (`Front_1` to `Front_3`), a bed on four
 soft mounts, a lee board and two straps for thrust and for the ring at rest, lined walls and a shelf. Owned with data/detail/ra_quiet_cabins.toml.
 """
 import math
 
 import production_detail as pd
-import ring_room
+import room_frame
 
 PACK, ASM = 'ra_quiet_cabins', 'RA15.QUIET'
 
@@ -20,7 +20,7 @@ def cabins(q):
 
 def furnish(s):
     q = pd.params(s, PACK)
-    room = ring_room.Room(s, ASM, 'RAQ', q)
+    room = room_frame.Room(s, ASM, 'RAQ', q)
     high = q['room_high_m']
     for number, wall in enumerate(q['cabin_walls_a_m'], 1):
         rail, thick = q['rail_h_m'], (wall-q['wall_m']/2, wall+q['wall_m']/2)
@@ -128,4 +128,4 @@ def cabin_elements(s):
     return furnish(s).elements
 
 
-pd.CHECKS[ASM] = lambda s, els: ring_room.screen(furnish(s))
+pd.CHECKS[ASM] = lambda s, els: room_frame.screen(furnish(s))

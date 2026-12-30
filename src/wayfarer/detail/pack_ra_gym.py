@@ -1,19 +1,19 @@
 """Detail pack ra_gym (docs/MODULES.md): RA75.GYM, the gym in the second part of the bay at 75 degrees of ring A (issue #400).
 
-Built in the bay frame by ring_room. The run itself happens on the deck and out into the corridor, because only a runner on the deck adds to the
+Built in the bay frame by room_frame. The run itself happens on the deck and out into the corridor, because only a runner on the deck adds to the
 ring's turn or takes from it; on a belt the body keeps the ring's speed. So the start line and the board over it are the heart of the room, and the
 belt runner stands beside them. Orange is with the turn (growing angle in ring A), blue against it. Owned with data/detail/ra_gym.toml.
 """
 import math
 
 import production_detail as pd
-import ring_room
+import room_frame
 
 PACK, ASM = 'ra_gym', 'RA75.GYM'
 
 
 def furnish(s):
-    room = ring_room.Room(s, ASM, 'RAG', pd.params(s, PACK))
+    room = room_frame.Room(s, ASM, 'RAG', pd.params(s, PACK))
     _start_line(room)
     _run_board(room)
     _belt_runner(room)
@@ -31,7 +31,7 @@ def _arrow(room, u, tip, tail, wide):
     shaft = room.arc((u-wide*0.18, u+wide*0.18), h, tuple(sorted((tail, neck))))
     flat = [(tip, 0.0), (neck, wide/2), (neck, -wide/2)]
     corners = [room.point(u+across, high, along) for high in h for along, across in flat]
-    return [shaft, ring_room.closed(corners, [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)])]
+    return [shaft, room_frame.closed(corners, [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)])]
 
 
 def _start_line(room):
@@ -131,4 +131,4 @@ def gym_elements(s):
     return furnish(s).elements
 
 
-pd.CHECKS[ASM] = lambda s, els: ring_room.screen(furnish(s))
+pd.CHECKS[ASM] = lambda s, els: room_frame.screen(furnish(s))
