@@ -1,0 +1,155 @@
+# Detail pack ring_b_survival (docs/MODULES.md): ring B's eleven survival bays: exit (60 and 75 degrees), safety (180), heat (195), air (210), culture (225),
+# leaf and fruit farm (255), water (270), power (285), pantry and spares (300), balance (330), wash and laundry (345).
+# Switched off until the opened bays are in the ship (#403). Every value is a PROTOTYPE choice. A room is built by its twin in ring A from ring A's parameters;
+# [params.rooms] holds only what differs, and the finishes are ring A's.
+[pack]
+module = "WF-RING-B"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["rotation", "route"]
+summary = "What keeps ring B alive without ring A: its own exit, leak kits, heat, air, cultures, farm, water, power, food and spares, balance and wash room, with the same parts as ring A."
+
+[assembly."RB.EXIT.STORES"]
+anchor = "WF-RING-B.BAY.2.060"
+zone = "ring-B bay 60 deg, before the spoke, exit stores (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, -1.90]
+
+[assembly."RB.EXIT.POST"]
+anchor = "WF-RING-B.BAY.2.060"
+zone = "ring-B bay 60 deg, behind the spoke, exit control post (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, 1.90]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.EXIT.STANDS"]
+anchor = "WF-RING-B.BAY.2.075"
+zone = "ring-B bay 75 deg, first 2.30 m, ring exit with two suit stands (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, -1.09]
+
+[assembly."RB.SAFE.A"]
+anchor = "WF-RING-B.BAY.2.180"
+zone = "ring-B bay 180 deg, before the spoke, safety room (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, -1.85]
+
+[assembly."RB.SAFE.B"]
+anchor = "WF-RING-B.BAY.2.180"
+zone = "ring-B bay 180 deg, behind the spoke, safety room (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, 1.85]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.HEAT"]
+anchor = "WF-RING-B.BAY.2.195"
+zone = "ring-B bay 195 deg, heat bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.AIR"]
+anchor = "WF-RING-B.BAY.2.210"
+zone = "ring-B bay 210 deg, air bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.CULT"]
+anchor = "WF-RING-B.BAY.2.225"
+zone = "ring-B bay 225 deg, culture bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.LEAF"]
+anchor = "WF-RING-B.BAY.2.255"
+zone = "ring-B bay 255 deg, leaf and fruit farm (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.WATER"]
+anchor = "WF-RING-B.BAY.2.270"
+zone = "ring-B bay 270 deg, water bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.POWER"]
+anchor = "WF-RING-B.BAY.2.285"
+zone = "ring-B bay 285 deg, power bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.PANTRY.A"]
+anchor = "WF-RING-B.BAY.2.300"
+zone = "ring-B bay 300 deg, before the spoke, pantry (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, -1.85]
+
+[assembly."RB.PANTRY.B"]
+anchor = "WF-RING-B.BAY.2.300"
+zone = "ring-B bay 300 deg, behind the spoke, spares (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, 1.85]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.BAL"]
+anchor = "WF-RING-B.BAY.2.330"
+zone = "ring-B bay 330 deg, balance bay (bay frame: +X to the bow, +Y down in spin, +Z along the ring; corridor floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.186, -2.62, -3.50]
+envelope_max = [1.411, 0.01, 3.50]
+
+[assembly."RB.WSH"]
+anchor = "WF-RING-B.BAY.2.345"
+zone = "ring-B bay 345 deg, wash and laundry (bay frame; floor at y 0)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [-0.20, -2.41, -3.50]
+envelope_max = [1.34, 0.23, 3.50]
+
+[params.rooms]
+"RB.EXIT.STORES" = { place = "B060a" }
+"RB.EXIT.POST" = { place = "B060b" }
+"RB.EXIT.STANDS" = { place = "B075near" }
+"RB.SAFE.A" = { place = "B180a" }
+"RB.SAFE.B" = { place = "B180b" }
+"RB.HEAT" = { place = "B195" }
+"RB.AIR" = { place = "B210" }
+"RB.CULT" = { place = "B225" }
+"RB.LEAF" = { place = "B255" }
+"RB.WATER" = { place = "B270" }
+"RB.POWER" = { place = "B285" }
+"RB.PANTRY.A" = { place = "B300a" }
+"RB.PANTRY.B" = { place = "B300b", title = "SPARES" }
+"RB.BAL" = { place = "B330" }
+
+# Ring B turns toward falling angles, so water lands toward growing ones: the shower stands at the other end of the same tray. The berths lie on the same side
+# as in ring A, so the washers stay where they are.
+[params.rooms."RB.WSH"]
+ring = 2
+shower_along_m = 1.70
+shower_use_beside_m = 0.45
+quiet_door = "CIRC.B1N"
+
+# The balance bay stands in the Berths' sector, so the store beside its pumps is the Berths', and the ways left and right lead on to the other two.
+[params.words."RB.BAL"]
+BERTHS = "GARDEN"
+WORKSHOP = "BERTHS"
+GARDEN = "WORKSHOP"
+
+[params.spares_colours]        # the band on a box of spares: air, water and power
+rp_meal = "ra5_co2"
+rp_grain = "ra5_water"
+rp_fruit = "ra5_oxygen"

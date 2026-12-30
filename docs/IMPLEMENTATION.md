@@ -719,6 +719,29 @@ counts for itself and is compared with that run in the check. A machine with a m
 
 Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md), switched off until the bays are open.
 
+**Food (#387).** `bays/food_*.gd` are the culture bay (A 225°), leaf and fruit farm (255°), staple farm (270°), mushroom bay (285°) and pantry (300°).
+They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. `WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
+its own. Its `join()` turns the live ring to the layout "farms" as soon as one of these bays stands in the ship: ring A's Garden lamps rest, salad and
+tomatoes start in full light, potatoes at two thirds and wheat at one third, because the ring's cooler does not carry the Garden and the farms together
+(31 °C). `WfLiveRing.opening` is where a machine sets such a first state. In a ring too warm for
+people (over 27 °C) the farm lamps rest by themselves until it is 1 K cooler (`WfProvisionedServices`), otherwise the ring would not cool down again after its loops stood still. When a food panel skips days, `let_days_go_by()` has the crew change the water bay's
+membranes meanwhile. Counted: one farm bay each of leaf and staple gives about 6 % of the crew's calories;
+all calories take about 15 bays of potatoes, all oxygen about 10. The Garden gets no food credit in the pantry's days. OPEN, and shown without a
+number: what mushrooms and cultures yield.
+
+**Ring B's bays and one ring helping the other (#390).** Files ending in `_b` (and `safety_kit_ring_b_a/b`) extend ring A's machine by path: they set `ring`,
+`bay` and `stands_in` and add one part of their own to Open, the reason why ring B has it too (`twin_reasons.gd`). `ring_exit_b.gd` stands alone and shows the
+gap between the rings, whose rims pass each other at twice the rim speed. Their bays are the pack `ring_b_survival`, switched off.
+
+| Story, in both air bays (`WfRingLending`, kept in `WfSession.habitat["rings_helping"]`) | What happens in the one live state |
+| --- | --- |
+| Lend a fan | the other ring's fan breaks and CO₂ rises there; this ring's own fan goes over, all twelve follow it, and the broken one is mended for the way home |
+| Shut a ring down | all twelve gather in one ring, the other's bays stop; the panel counts how long the water lasts by running provisions ahead on a copy |
+
+The stories appear once both air bays are in the ship, or with `--closed-bays`. `ring_trim.py` writes both rings, each with its own turning and places;
+the food machines take a ring and `WfFoodBeds` adds the calories of every ring whose farms run. Check one ring or machine alone with
+`--check-machines --machines=RING_B` or part of a file name.
+
 **Rooms with something to do.** The Robocrat dock, signal room, ship brain and spin lab of ring B (`scripts/machines/rooms/`, one file each) extend
 `WfSenseRoom`, a `WfMachine` that goes from beat to beat. `shown()` gives a beat either as a page (`head`, `said`, `picture`, `choices`) or as something
 that happens in the room (`use`, `does`): then the panel makes way and Use stays in charge. `pack` and `stands_at` name the exported part the visitor

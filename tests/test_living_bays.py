@@ -30,6 +30,12 @@ class LivingBaysTests(unittest.TestCase):
         self.assertTrue(0.45 < water < 0.60, water)
         self.assertLess(self.wash['tray_along_m'][0], self.wash['shower_along_m']-water)
 
+    def test_ring_b_s_shower_lands_as_far_to_the_other_side(self):
+        height, tray = self.wash['shower_head_height_m'], self.wash['tray_height_m']
+        in_ring_a, in_ring_b = (lb.falls(self.s, height, tray, ring=ring) for ring in (1, 2))
+        self.assertEqual(in_ring_a[0], in_ring_b[0])
+        self.assertEqual(in_ring_a[1], -in_ring_b[1])
+
     def test_the_table_seats_twelve_and_is_level_under_both_downs(self):
         stations = lb.cradle_stations(self.table)
         self.assertEqual(12, len(lb.seats(self.s)))

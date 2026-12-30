@@ -296,10 +296,22 @@ The first rooms are ready and switched off until the opened bays are in the ship
 | `ring_a_exit` | stores and control post at 60°, two suit stands at 75° | stand places in `[params.exit]`; suits are hung by the walk; `Prod_RA_EXIT_POST_Screens` are bare, `_Drawings` hold their pictures |
 | `ring_b_making` | fabrication bay at 135°, lattice lab at 150°, drone dock at 165°, burn deck at 315° | the panels are in `godot/scripts/making/` and hang at the bays' anchors, not on named parts |
 | `ring_b_navigation` | chart table at 90°, watch seats and view ahead at 105° | `Prod_RB_NAV_CHART_Chart_Surface` and `Prod_RB_NAV_WATCH_View_Ahead` are the faces for the live chart and sky |
+| `ring_a_culture_bay` | algae tubes, yeast tank, cell tank and jars at 225° | `Prod_RA_CULT_Yeast` carries the panel |
+| `ring_a_leaf_farm` | five tiers of salad and tomatoes under lamps at 255° | `Prod_RA_LEAF_Control_Board` carries the panel; lamps and plants are objects of their own |
+| `ring_a_staple_farm` | five tiers of potatoes and wheat under lamps at 270° | `Prod_RA_STAPLE_Control_Board` carries the panel |
+| `ring_a_mushroom_bay` | leaf bin, steam drum, dark shelves and fan at 285° | `Prod_RA_MUSH_Steam_Drum` carries the panel |
+| `ring_a_pantry` | two rooms of sealed boxes beside the spoke at 300° | `Prod_RA_PANTRY_A_Latches` carries the panel |
 | `ring_a_balance` | water store, pumps with a way to each of the three stores, and the opened hub at 135° | the panel hangs on `Prod_RA_BAL_Pumps`; `_Magnet_Bearing`, `_Catch_Bearing`, `_Power_Gap` and `_Turning_Pipe` are one object each |
 | `ring_a_safety` | the same leak kit in both rooms at 180°, 0.75 m or more free in front of it | the panels hang on `Prod_RA_SAFE_A_Board` and `Prod_RA_SAFE_B_Board` |
 | `ring_a_water` | used-water tank, pump, six membrane tubes with one roll laid open, spare rolls, tester and clean tank at 195° | the panel hangs on `Prod_RA_WATER_Membranes`; `_Used_Tank`, `_Pump`, `_Opened_Roll`, `_Spares`, `_Tester`, `_Clean_Tank` and `_Flows` are one object each |
 | `ring_a_waste` | sealed bin, dryer, cold plate with its drip tank, press and brick store at 210° | the panel hangs on `Prod_RA_WASTE_Press`; `_Bin`, `_Dryer`, `_Cold_Plate`, `_Drip_Tank`, `_Brick_Store` and `_Flows` are one object each |
+| `ring_b_survival` | ring B's own stores, post and suit stands at 60° and 75°, leak kits at 180°, cooling 195°, air 210°, cultures 225°, leaf farm 255°, water 270°, power 285°, pantry and spares 300°, balance 330°, wash 345° | the panels hang on the same parts as in ring A, named `Prod_RB_…` |
+
+`ring_twins.py` lets a bay of ring B be built by the builder of ring A's bay: `Twin` names both assemblies, the pack gives only what differs, and labels
+are changed by their words. What the opposite turning mirrors, such as the wash room's tray, the builder takes from its parameter `ring`.
+
+`farm_racks.py` builds the racks of both farms and screens that their trays hold at least the bed areas of `data/ring_provisions.toml`; `machine_racks.py`
+holds the frame and name plate the cultures and mushrooms share. The farms take 8,800 to 9,000 triangles, more than the 7,000 a bay planned for Ship 3D.
 
 ## Session handoff template
 

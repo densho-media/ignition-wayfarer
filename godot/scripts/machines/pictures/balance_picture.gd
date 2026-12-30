@@ -10,6 +10,9 @@ const CROWDED_DEG := 3.4
 const LEVEL_AT := 0.42
 const STORE_PX := 22.0
 const AXLE_SWINGS := 0.2                # of the level's radius when the needle would stand at its end
+const TURNING_AT := 0.52
+const TURNING_AT_DEG := 90.0            # below the level, where no store stands
+const TURNING_HALF_DEG := 24.0
 const SHAKES_S := 1.6                   # a turn of the ring as shown
 
 var _ring_at := Vector2.ZERO
@@ -55,11 +58,23 @@ func draw(on: CanvasItem) -> void:
 	on.draw_circle(_ring_at, _ring_px * INNER_AT, WfMenuLook.SPACE, true, -1.0, true)
 	for px in [_ring_px, _ring_px * INNER_AT]:
 		on.draw_arc(_ring_at, px, 0.0, TAU, 96, ink, 2.0, true)
+	_draw_the_turning(on, trim)
 	_draw_the_level(on, reads, trim, now_s)
 	_draw_the_water(on, trim, now_s)
 	_draw_the_people(on, trim)
 	WfMenuLook.write(on, "wobble " + reads["says"], _said_at, WfMenuLook.TITLE_PX, ink)
 	WfMenuLook.write(on, "pulls %.1f kN · %s" % [trim.pull_on_axle_n() * 0.001, machine.pace_in_words()], _said_at + Vector2(0, 18.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
+
+## Which way the ring goes round: the two rings turn against each other.
+func _draw_the_turning(on: CanvasItem, trim: WfRingTrim) -> void:
+	var from := deg_to_rad(TURNING_AT_DEG - TURNING_HALF_DEG * trim.turns)
+	var to := deg_to_rad(TURNING_AT_DEG + TURNING_HALF_DEG * trim.turns)
+	var px := _ring_px * TURNING_AT
+	on.draw_arc(_ring_at, px, from, to, 24, WfMenuLook.QUIET, 2.0, true)
+	var tip := _ring_at + Vector2.from_angle(to) * px
+	var ahead := Vector2.from_angle(to + PI * 0.5 * trim.turns)
+	for side in [-1.0, 1.0]:
+		on.draw_line(tip, tip - ahead.rotated(side * 0.6) * 9.0, WfMenuLook.QUIET, 2.0, true)
 
 func _draw_the_level(on: CanvasItem, reads: Dictionary, trim: WfRingTrim, now_s: float) -> void:
 	var level := _ring_px * LEVEL_AT
@@ -70,7 +85,7 @@ func _draw_the_level(on: CanvasItem, reads: Dictionary, trim: WfRingTrim, now_s:
 		on.draw_arc(_ring_at, px, 0.0, TAU, 48, mark[1], 1.6, true)
 	var off := trim.imbalance_kg_m()
 	var leans := off.rotated(-PI * 0.5).limit_length(ends) * level / ends
-	var swing := Vector2.from_angle(TAU * now_s / SHAKES_S) * leans.length() * AXLE_SWINGS
+	var swing := Vector2.from_angle(trim.turns * TAU * now_s / SHAKES_S) * leans.length() * AXLE_SWINGS
 	for arm in [Vector2.RIGHT, Vector2.DOWN]:
 		on.draw_line(_ring_at + swing - arm * level * 0.16, _ring_at + swing + arm * level * 0.16, WfMenuLook.QUIET, 2.0, true)
 	on.draw_line(_ring_at, _ring_at + leans, WfMachineLook.ink_of(reads), 2.4, true)

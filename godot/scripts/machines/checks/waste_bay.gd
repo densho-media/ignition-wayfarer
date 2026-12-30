@@ -3,7 +3,7 @@ extends RefCounted
 
 func touch(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMachine) -> void:
 	var live := points.live
-	await check._until(func(): return machine.wet_kg() <= machine.TIDY_KG and float(machine.since_opened()["won_back"]) > 1.0)
+	await check._until(func(): return machine.wet_kg() <= machine.TIDY_KG and minf(machine.since_opened()["won_back"], machine.since_opened()["pressed"]) > 1.0)
 	check._expect(float(machine.since_opened()["pressed"]) > 1.0, "nothing is pressed while the dryer runs")
 	await check.player.shot("waste", points.centre(points.open))
 	check.host.use()

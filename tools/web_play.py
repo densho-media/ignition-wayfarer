@@ -83,7 +83,7 @@ VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #2
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
-MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-machines', '--tour']
+MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-machines', '--tour']
 SENSE_ROOMS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sense-rooms', '--tour']
 ATLAS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-atlas', '--with-atlas', '--tour']
 CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
@@ -545,7 +545,8 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('making', [], MAKING_CHECK, making_result, False),
     NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
-    NativeCheck('machines', [], MACHINES_CHECK, machines_result, False),
+    NativeCheck('machines', [], [*MACHINES_CHECK, '--machines=RING_A'], machines_result, False),
+    NativeCheck('machines_b', [], [*MACHINES_CHECK, '--machines=RING_B'], machines_result, False),
     NativeCheck('sense_rooms', [], SENSE_ROOMS_CHECK, sense_rooms_result, False),
     NativeCheck('atlas', [], ATLAS_CHECK, atlas_result, False),
     NativeCheck('crew_a', [], [*CREW_CHECK, '--ring=A'], crew_result, True),

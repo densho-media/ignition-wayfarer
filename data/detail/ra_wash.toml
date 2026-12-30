@@ -20,6 +20,7 @@ envelope_min = [-0.20, -2.41, -3.50]
 envelope_max = [1.34, 0.23, 3.50]
 
 [params]
+ring = 1                       # which way the floor turns: what falls lands on that side
 clear_u_m = [-0.18, 1.335]
 clear_height_m = 2.40
 clear_length_m = 6.92

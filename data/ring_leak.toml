@@ -1,4 +1,4 @@
-# A hole in one section of ring A and its repair from the safety kit (issue #386). Choices for the simulation: everything here is PROTOTYPE
+# A hole in one section of a habitat ring and its repair from the safety kit (issue #386). Choices for the simulation: everything here is PROTOTYPE
 # unless its source says otherwise. Volumes, pressure and doors come from data/wayfarer_3d.toml through ring_circulation.
 status = "PROTOTYPE"
 
@@ -31,3 +31,11 @@ mends = "AC2b"
 [[kits]]
 id = "180b"
 mends = "AC2a"
+
+[[kits]]
+id = "B180a"
+mends = "BC2b"
+
+[[kits]]
+id = "B180b"
+mends = "BC2a"

@@ -113,7 +113,7 @@ func _go_on() -> void:
 		look_at_part(_next_unseen())
 
 func pull(lever: int) -> void:
-	_pulled = lever
+	_pulled = machine.lever_after(lever)
 	_levers[lever][1].call()
 	show_state()
 

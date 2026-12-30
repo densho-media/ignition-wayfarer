@@ -14,7 +14,7 @@ import web_play
 MARKERS = {'forward_tour': 'WF_GODOT_FORWARD', 'forward_from_a': 'WF_GODOT_FORWARD', 'forward_from_b': 'WF_GODOT_FORWARD', 'lap_a': 'WF_GODOT_LAP', 'lap_b': 'WF_GODOT_LAP', 'return': 'WF_GODOT_RETURN', 'ring_bays': 'WF_GODOT_BAYS', 'helm_lookout': 'WF_GODOT_HELM',
            'shared_ship': 'WF_GODOT_SHARED_SHIP', 'shared_json': 'WF_GODOT_SHARED_JSON', 'service_log': 'WF_GODOT_SERVICE_LOG', 'ring_provisions': 'WF_GODOT_RING_PROVISIONS',
            **{name: 'WF_GODOT_KEPT_VIEWS' for name in ('kept_views', 'kept_views_one_died', 'kept_views_two_died')},
-           'machines': 'WF_GODOT_MACHINES', 'sense_rooms': 'WF_GODOT_SENSE',
+           'machines': 'WF_GODOT_MACHINES', 'machines_b': 'WF_GODOT_MACHINES', 'sense_rooms': 'WF_GODOT_SENSE',
            'atlas': 'WF_GODOT_ATLAS',
            'mentor_weight': 'WF_GODOT_MENTOR', 'mentor_life': 'WF_GODOT_MENTOR', 'crew_a': 'WF_GODOT_CREW_ROUNDS', 'crew_b': 'WF_GODOT_CREW_ROUNDS',
            'making': 'WF_GODOT_MAKING',

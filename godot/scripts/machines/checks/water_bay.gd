@@ -23,7 +23,7 @@ func touch(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMachine) 
 	live.keep_in_session()
 	var loading_us := Time.get_ticks_usec()
 	var again := WfLiveRing.new()
-	check._expect(again.load_once() and again.stocks("A") == live.stocks("A"), "the session does not keep the slime")
+	check._expect(again.load_once() and again.stocks(machine.letter()) == live.stocks(machine.letter()), "the session does not keep the slime")
 	check.notes["water_reload_ms"] = (Time.get_ticks_usec() - loading_us) / 1000
 	check.host.use()
 	check._expect(machine.runs() and machine.flow_share() > 1.0 / (1.0 + 3.0 * 0.01) - SHORT_OF_CAPACITY, "fresh membranes do not bring the flow back")

@@ -89,7 +89,7 @@ var body_vis := Node3D.new()
 var _figure_stands_clear := true
 var automatic_doors: WfAutomaticDoors = null
 var bay_fronts: WfBayFronts = null
-var living_rooms: WfLivingRooms = null
+var living_rooms: WfRoomsOfBothRings = null
 var living_rooms_check: WfLivingRoomsCheck = null
 var camera := Camera3D.new()
 var lamp := OmniLight3D.new()
@@ -334,7 +334,7 @@ func _ready() -> void:
 	if lines.has(WfAirlockVisit.LINE_ID):
 		airlock_visit = WfAirlockVisit.of(self)
 		add_child(airlock_visit)
-	living_rooms = WfLivingRooms.open(self, by_name)
+	living_rooms = WfRoomsOfBothRings.open(self, by_name)
 	_environment(by_name)
 	field = WfFrameField.new(dyn, "SHIP", "DOCKED")
 	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), "DOCKED")
