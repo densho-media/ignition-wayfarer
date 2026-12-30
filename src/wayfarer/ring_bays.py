@@ -299,7 +299,7 @@ def stage(s, ring):
             u = (leaves[0]['u'][0], leaves[-1]['u'][1])
             ts = rc._arc(p['t0'], p['t1'])
             boxes = [_tangent_box(u, (rc.section(s)['ceiling_r'], rc.floor_r(s)), t) for t in zip(ts, ts[1:])]
-            row |= {'kind': p['kind'], 'map_name': p['map'], 'u_m': [corridor_wall_u(s), table(s)['forward_u_m']],
+            row |= {'kind': p['kind'], 'map_name': p.get('map', p['name']), 'u_m': [corridor_wall_u(s), table(s)['forward_u_m']],
                     'front': {'leaves': [{'name': f['object'], 'parked_scale': f['parked_scale']} for f in front_parts(s, p)],
                               'boxes': [{'centre_m': list(rc.at_index(s, ring, c)), 'axes': [list(rc.at_index(s, ring, a, False)) for a in axes], 'half_m': list(half)}
                                         for c, axes, half in boxes]}}
