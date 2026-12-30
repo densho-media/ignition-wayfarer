@@ -23,6 +23,7 @@ func run(host: WfExcursion) -> void:
 		h.enter_walk(ring)
 		for bay in h.bay_fronts.bays.filter(func(b): return b["ring"] == WfFrames.ring_index(ring)):
 			await _visit(bay)
+			await _named_beside(bay)
 		await _ring_map_names(ring)
 	if h.bay_fronts.bays.is_empty():
 		fails.append("no bay is open")
@@ -68,8 +69,16 @@ func _ring_map_names(ring: String) -> void:
 		if bay["ring"] == WfFrames.ring_index(ring):
 			expected[bay["map_name"]] = true
 	notes["map_" + ring] = h.ring_map.bay_names_drawn.duplicate()
-	if h.ring_map.bay_names_drawn != expected.keys():
-		fails.append("%s's map names %s, not %s" % [ring, h.ring_map.bay_names_drawn, expected.keys()])
+	var strangers: Array = h.ring_map.bay_names_drawn.filter(func(room): return not expected.has(room))
+	if h.ring_map.bay_names_drawn.is_empty() or not strangers.is_empty():
+		fails.append("%s's map names %s, which are not all of %s" % [ring, h.ring_map.bay_names_drawn, expected.keys()])
+
+func _named_beside(bay: Dictionary) -> void:
+	h.ring_map.visible = true
+	await h.get_tree().process_frame
+	await h.get_tree().process_frame
+	if h.ring_map.bay_names_drawn.find(bay["map_name"]) != 0:
+		fails.append("the map does not name %s beside the visitor" % bay["id"])
 
 func _latch(bay: Dictionary) -> void:
 	var t: Array = bay["rec"]["t_rad"]

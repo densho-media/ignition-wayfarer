@@ -103,15 +103,25 @@ func _draw_open_bays_and_name_the_one_beside(ring: int, phase_rad: float, ctr: V
 		if bay["ring"] == ring:
 			rooms.get_or_add(bay["map_name"], []).append(bay["rec"]["t_rad"])
 	var beside := str(host.bay_fronts.beside().get("map_name", ""))
-	for room in rooms:
+	var names := rooms.keys()
+	if rooms.has(beside):
+		names.erase(beside)
+		names.push_front(beside)
+	var taken: Array[Rect2] = []
+	for room in names:
 		var colour := BAY_BESIDE if room == beside else BAY_OPEN
 		var middle := 0.0
 		for t in rooms[room]:
 			draw_arc(ctr, R - BAY_INSIDE_PX, float(t[0]) + phase_rad + PI, float(t[1]) + phase_rad + PI, 6, colour, 5.0)
 			middle += (float(t[0]) + float(t[1])) * 0.5 / rooms[room].size()
 		if size.x >= NAMES_FIT_FROM_PX:
+			var at := ctr + Vector2(-cos(middle + phase_rad), -sin(middle + phase_rad)) * (R - (22.0 if size.x < 200.0 else 28.0))
+			var place := _name_place(room, at, ctr)
+			if taken.any(func(other: Rect2) -> bool: return other.intersects(place)):
+				continue
+			taken.append(place)
 			bay_names_drawn.append(room)
-			_name_inward(room, ctr + Vector2(-cos(middle + phase_rad), -sin(middle + phase_rad)) * (R - (22.0 if size.x < 200.0 else 28.0)), ctr, colour)
+			_name_inward(room, at, ctr, colour)
 	return beside
 
 func _in_the_middle(text: String, baseline_y: float, font_px: int) -> void:
@@ -233,12 +243,20 @@ func _room_name(at: Vector2, sector_id: String, c: Dictionary, ctr: Vector2) -> 
 
 func _name_inward(text: String, at: Vector2, ctr: Vector2, colour: Color) -> void:
 	var font := ThemeDB.fallback_font
+	var px := _name_px()
+	draw_string(font, _name_place(text, at, ctr).position + Vector2(0, font.get_ascent(px)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, colour)
+
+func _name_place(text: String, at: Vector2, ctr: Vector2) -> Rect2:
+	var font := ThemeDB.fallback_font
 	var small := size.x < 200.0
-	var px := 10 if small else 12
-	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var extent := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name_px())
 	var inward := clampf((ctr.x - at.x) / maxf(size.x * 0.25, 1.0), -1.0, 1.0)
 	var own_row := -SMALL_MAP_ROW_PX * inward if small else 0.0
-	draw_string(font, at + Vector2(width * (inward * (0.45 if small else 0.35) - 0.5), 5 + own_row), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, colour)
+	var baseline := at + Vector2(extent.x * (inward * (0.45 if small else 0.35) - 0.5), 5 + own_row)
+	return Rect2(baseline - Vector2(0, font.get_ascent(_name_px())), extent)
+
+func _name_px() -> int:
+	return 10 if size.x < 200.0 else 12
 
 func _learning_points(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
 	if host.learning == null:
