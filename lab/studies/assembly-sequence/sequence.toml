@@ -513,14 +513,14 @@ view = "aft"
 id = "fitout"
 phase = "P10"
 title = "Interior fit-out, life support and stores"
-select = ["kind:route_fitout", "kind:entry_fixture", "kind:circulation_fixture", "kind:circulation_fitout", "kind:sector_interior_zone", "kind:storeroom_*", "kind:helm_fixture", "kind:lookout_fixture",
+select = ["kind:route_fitout", "kind:entry_fixture", "kind:circulation_fixture", "kind:circulation_fitout", "kind:sector_interior_zone", "kind:storeroom_*", "kind:helm_fixture", "kind:lookout_fixture", "kind:ring_bay_*",
           "kind:dry_storage", "kind:survival_envelope", "kind:production_detail"]
 fallback = ["sub:S04", "sub:S12"]
 after = ["ring_sectors", "crew_route", "ports"]
 rests_on = "the pressure sectors, the trunk and the storeroom"
 why = """Rooms, racks, bunks, garden, life support, lighting and handrails come in through the finished ports into pressurised spaces.
 The ring frames are filled with water for radiation shielding now, once their structure is proven."""
-detail = ["Sector rooms and life support", "Trunk and corridor fit-out", "Storeroom racks and containers", "Helm seats, consoles and screens", "Lookout recliners and lining", "Water shielding fill in the ring frames"]
+detail = ["Sector rooms and life support", "Trunk and corridor fit-out", "Storeroom racks and containers", "Helm seats, consoles and screens", "Lookout recliners and lining", "Ring bays: shells and fronts", "Water shielding fill in the ring frames"]
 mass = ["water_radiation_shielding@ring_*", "life_support_garden_medical@*", "workshop_spares_cargo"]
 wsi_mass = ["water_radiation_shielding@ring_*", "life_support_garden_medical@*", "workshop_spares_cargo", "body-bay module*", "payload: ECLSS CO2 reserve"]
 view = "threequarter"

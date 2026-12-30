@@ -526,12 +526,37 @@ def corridor_elements(s, j):
                 out.append(element(f'Ring_{j}_Circ_Door_Plate_{f["fill"]}{end}_{part}', 'GREAT_UNION', f'door plate: {sector_label(s, room).lower()}', 'ARTISTIC', paint,
                                    'wbox', signage=True, centre=rc.radial(u+.012, rf-high, a),
                                    axes=((0.0, -math.sin(a), math.cos(a)), (0.0, -math.cos(a), -math.sin(a)), (1.0, 0.0, 0.0)), size=size, text=text, text_paint=ink))
-        opened = rc.bay(s, j, f['fill'])
-        for end, t, inward in (('a', opened[0], -1.0), ('b', opened[1], 1.0)) if opened else ():
+        window = next((q for q in rc.openings(s, j, f['fill']) if q['id'] == 'Lookout'), None)
+        for end, t, inward in (('a', window['t0'], -1.0), ('b', window['t1'], 1.0)) if window else ():
             a = t+inward*(pw/2+.15)/rf
             out.append(element(f'Ring_{j}_Circ_Lookout_Plate_{end}', 'GREAT_UNION', 'plate: the lookout', 'ARTISTIC', 'placard', 'wbox', signage=True,
                                centre=rc.radial(sec['clear_u'][1]-.012, rf-high, a), axes=((0.0, math.sin(a), -math.cos(a)), (0.0, -math.cos(a), -math.sin(a)), (-1.0, 0.0, 0.0)),
                                size=(pw, ph*.5, .012), text='Lookout', text_paint='text'))
+    return out+bay_plates(s, j)
+
+
+BAY_PLATE_M = (0.34, 0.10)
+BAY_NAME_M = (2.40, 0.17)
+BAY_NAME_HEIGHT_M = 2.08
+
+
+def bay_plates(s, j):
+    """The bays' names: on the shut front of a closed bay; beside the opening and on the far wall of an opened one, so the name stays readable
+    when its front is down."""
+    import ring_bays
+    import ring_circulation as rc
+    p = s['route_fitout']; floor = rc.section(s)['floor_r']; wall = ring_bays.corridor_wall_u(s); wide, high = p['door_plate_m']; out = []
+    def plate(place, part, u, height, t, size, text):
+        out.append(element(f"{place['object']}_{part}", 'GREAT_UNION', f"name plate: {place['name'].lower()}", 'ARTISTIC', 'placard', 'wbox', signage=True,
+                           centre=rc.radial(u-size[2]/2, floor-height, t), axes=((0.0, math.sin(t), -math.cos(t)), (0.0, -math.cos(t), -math.sin(t)), (-1.0, 0.0, 0.0)),
+                           size=size, text=text, text_paint='text', curve_steps=3))
+    for place in ring_bays.shut(s, j):
+        plate(place, 'Plate', wall-0.004, p['door_plate_height_m'], place['middle'], (min(wide, place['length_m']-0.3), high*.5, .012), place['name'])
+    for place in ring_bays.opened(s, j):
+        beside = 0.20/floor
+        t = place['t1']+beside if place['part'] == 'a' else place['t0']-beside
+        plate(place, 'Plate', wall, p['door_plate_height_m'], t, (*BAY_PLATE_M, .012), place['name'].replace(', ', '\n'))
+        plate(place, 'Name', s['ring_bays']['forward_u_m']-0.012, BAY_NAME_HEIGHT_M, place['middle'], (min(BAY_NAME_M[0], place['length_m']-0.3), BAY_NAME_M[1], .008), place['name'])
     return out
 
 

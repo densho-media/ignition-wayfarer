@@ -310,18 +310,21 @@ def frame_mesh(s, q):
     vs, fs, cls = [], [], []
 
     hole = tunnel(s) if q.get('kind') == 'ring_fill' else None
-    import lookout
-    bay = lookout.cavity(s) if q.get('kind') == 'ring_fill' and lookout.here(s, q['ring'], q['sector']) else None
+    import ring_bays
+    cavities = ring_bays.cavities(s, q['ring'], q['sector']) if q.get('kind') == 'ring_fill' else []
 
     def add(kind, u0, u1, r0, r1, t0, t1, k=None):
-        if t1-t0 < 1e-9 or u1-u0 < 1e-9 or r1-r0 < 1e-9:
+        if t1-t0 < 1e-6 or u1-u0 < 1e-9 or r1-r0 < 1e-9:
             return
-        if bay and kind == 'cassette' and t0 < bay[5] and bay[6] < t1:
-            # LOOK-001: the lookout widens the tunnel forward and up to the inner hoop between two web frames.
-            corridor_u, open_u, forward_u, _, deck_r, start, stop = bay
-            add(kind, u0, u1, r0, r1, t0, start, k); add(kind, u0, u1, r0, r1, stop, t1, k)
-            for a in ((u0, corridor_u, r0, r1), (corridor_u, forward_u, deck_r, r1), (forward_u, u1, r0, r1), (corridor_u, open_u, r0, hole[2])):
-                add_piece(kind, *a, start, stop, k)
+        rooms = [c for c in cavities if t0 <= c['t0']+1e-9 and c['t1'] <= t1+1e-9] if kind == 'cassette' else []
+        if rooms:
+            # LOOK-001 and RING-BAYS: a room widens the tunnel forward and up between two web frames.
+            edges = [t0]+[t for c in rooms for t in (c['t0'], c['t1'])]+[t1]
+            for start, stop in zip(edges[::2], edges[1::2]):
+                add(kind, u0, u1, r0, r1, start, stop, k)
+            for c in rooms:
+                for solid in ring_bays.solids_left(c, u0, u1, r0, r1):
+                    add_piece(kind, *solid, c['t0'], c['t1'], k)
             return
         if hole and u0 < hole[1] and hole[0] < u1 and r0 < hole[3] and hole[2] < r1:
             # CIRC-001: the corridor's tunnel runs the whole fill; a piece it crosses keeps the four solids round it.

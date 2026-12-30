@@ -9,6 +9,7 @@ import habitat_ring
 import human_entry
 import lookout
 import production_detail
+import ring_bays
 import ring_circulation
 import route_fitout
 
@@ -110,6 +111,8 @@ def ring_obstacles(s, j):
     if lookout.here(s, j):
         for name, centre, axes, half in lookout.obstacles(s):
             add(name, None, centre, axes, half)
+    for name, centre, axes, half in ring_bays.obstacles(s, j):
+        add(name, None, centre, axes, half)
     return out
 
 

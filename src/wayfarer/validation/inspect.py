@@ -24,6 +24,7 @@ import reconciled
 import hull_geometry
 import ring_circulation
 import lookout
+import ring_bays
 import layout
 import habitat_interior
 import route_fitout
@@ -476,6 +477,26 @@ def closure_checks(s,objects,stationary):
     return len(closures)
 
 
+def inspect_ring_bays(s,j,objects,rotor):
+    """An opened bay is open from the corridor to its far wall, and every bay part rides on its rotor."""
+    bay_parts=[o for o in objects if o.name.startswith(f'Ring_{j}_Bay_')]
+    names={q['object'] for q in ring_bays.places(s,j) if q['state']!='built'}
+    assert names=={n for n in names if any(o.name.startswith(n+'_') for o in bay_parts)},f'Ring {j}: a place has no part'
+    assert all(o.parent is rotor for o in bay_parts),f'Ring {j}: a bay part does not ride on the rotor'
+    solids=[]
+    for o in objects:
+        if o.type=='MESH' and o.parent is rotor and o.name.startswith(f'Ring_{j}_'):
+            turn=o.matrix_parent_inverse@o.matrix_basis
+            solids.append((o.name,BVHTree.FromPolygons([turn@v.co for v in o.data.vertices],[tuple(q.vertices) for q in o.data.polygons])))
+    lane=sum(ring_circulation.section(s)['clear_u'])/2;reach=s['ring_bays']['forward_u_m']-0.15-lane;floor=ring_circulation.floor_r(s)
+    for bay in ring_bays.opened(s,j):
+        for share in (0.15,0.5,0.85):
+            for height in (0.10,1.0,s['ring_circulation']['corridor_clear_height_m']-0.10):
+                eye=Vector(ring_circulation.radial(lane,floor-height,bay['t0']+share*(bay['t1']-bay['t0'])))
+                blocking=[n for n,tree in solids if tree.ray_cast(eye,Vector((1,0,0)),reach)[0] is not None]
+                assert not blocking,f"{bay['id']}: {blocking} stands in the way {height:.2f} m over the deck"
+
+
 def crew_transfer_checks(s,objects,name):
     """P1-001: crew parts exactly where crew_transfer puts them (stationary in the vehicle frame, rotating in the rotor frame),
     crew tubes ending on their sector's hatch, interfaces placed and paired."""
@@ -559,6 +580,8 @@ def crew_transfer_checks(s,objects,name):
             for v in (-half+.05,0,half-.05):
                 a,b=(Vector(lookout.point(s,u,h,v)) for h in (0,ring_circulation.floor_r(s)-s['habitat_ring']['frame_inner_radius_m']+1))
                 assert tree.ray_cast(a,(b-a).normalized(),(b-a).length)[0] is None,f'{hoop.name}: the skylight is blocked at u {u:.2f}, v {v:.2f}'
+    for j in (rot['index'] for rot in rotor_interface.rotors(s)):
+        inspect_ring_bays(s,j,objects,ob[f'Rotor_{j}'])
     # HUM-001 zones 3-4: the vestibule and crew-tube fixtures ride on their rotors.
     fixtures={rot['index']:human_entry.ring_fixtures(s,rot['index']) for rot in rotor_interface.rotors(s)}
     assert {o.name for o in objects if o.get('kind')=='entry_fixture'}=={q['name'] for v in fixtures.values() for q in v},'Vestibule fixtures'

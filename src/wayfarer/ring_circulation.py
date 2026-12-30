@@ -123,21 +123,37 @@ def segments(s, j):
     return out
 
 
-def bay(s, j, fill):
-    """The lookout's ring-local angles where it opens the corridor's forward wall in this fill, or None."""
+def openings(s, j, fill=None):
+    """Where rooms open the corridor's forward wall, in ring order: the lookout and the opened bays (ring_bays), each with its angles, how far
+    forward it reaches and the clear volume it adds."""
     import lookout
-    return lookout.span(s) if lookout.here(s, j, fill) else None
+    import ring_bays
+    out = [ring_bays.corridor_opening(s, p) for p in ring_bays.opened(s, j)]
+    if lookout.here(s, j):
+        t0, t1 = lookout.span(s)
+        out.append(dict(id='Lookout', name='Lookout', t0=t0, t1=t1, forward_u=s['lookout']['forward_u_m'], clear_m3=lookout.clear_m3(s)))
+    within = [f for f in fills(s, j) if fill in (None, f['fill'])]
+    return sorted((q for q in out if any(f['t0'] < q['t0'] and q['t1'] < f['t1'] for f in within)), key=lambda q: q['t0'])
+
+
+def openings_in(s, j, run):
+    """The openings of one corridor run (a segment, or anything with t0 and t1)."""
+    return [q for q in openings(s, j) if run['t0'] <= q['t0'] and q['t1'] <= run['t1']]
+
+
+def shut_wall(s, j, run):
+    """The angles of a run's forward wall that no room opens."""
+    edges = [run['t0']]+[t for q in openings_in(s, j, run) for t in (q['t0'], q['t1'])]+[run['t1']]
+    return [(a, b) for a, b in zip(edges[::2], edges[1::2]) if b-a > 1e-9]
 
 
 def walking_segments(s, j):
-    """The segments a body walks in: a corridor run with the lookout in its forward wall is split at the bay, which reaches further forward."""
+    """The segments a body walks in: a corridor run is split at every room in its forward wall, where it reaches further forward."""
     out = []
     for g in segments(s, j):
-        opened = bay(s, j, g['fill'])
-        if not opened or not (g['t0'] < opened[0] and opened[1] < g['t1']):
-            out.append(g); continue
-        a, b = opened
-        out += [dict(g, t1=a), dict(g, t0=a, t1=b, u1=s['lookout']['forward_u_m']), dict(g, t0=b)]
+        rooms = openings_in(s, j, g) if g['kind'] == 'corridor' else []
+        out += sorted([dict(g, t0=a, t1=b) for a, b in shut_wall(s, j, g)]+[dict(g, t0=q['t0'], t1=q['t1'], u1=q['forward_u'], room=q['id']) for q in rooms],
+                      key=lambda q: q['t0']) if rooms else [g]
     return out
 
 
@@ -151,7 +167,7 @@ def compartments(s, j):
             out.append(dict(id=f"{'AB'[j-1]}{q['index']}", kind='sector', name=q['name'], function=q['function'], gross_m3=q['gross_m3']))
     for f in fills(s, j):
         for half, (t0, t1) in (('a', (f['t0'], f['tn'])), ('b', (f['tn'], f['t1']))):
-            out.append(dict(id=f"{'AB'[j-1]}C{f['fill']}{half}", kind='corridor', fill=f['fill'], t0=t0, t1=t1, gross_m3=cavity_m3(s, t1-t0)+bay_m3(s, j, f['fill'], t0, t1)))
+            out.append(dict(id=f"{'AB'[j-1]}C{f['fill']}{half}", kind='corridor', fill=f['fill'], t0=t0, t1=t1, gross_m3=cavity_m3(s, t1-t0)+open_air_m3(s, j, t0, t1)))
     return out
 
 
@@ -185,10 +201,9 @@ def cavity_m3(s, dt):
     return (u1-u0)*habitat_ring.annulus_area_factor(r0, r1)*dt
 
 
-def bay_m3(s, j, fill, t0, t1):
-    import lookout
-    opened = bay(s, j, fill)
-    return lookout.clear_m3(s) if opened and t0 <= opened[0] and opened[1] <= t1 else 0.0
+def open_air_m3(s, j, t0, t1):
+    """Air of the rooms that have no front of their own. A bay's air counts apart: the air model holds with the bays' fronts down (ring_bays)."""
+    return sum(q['clear_m3'] for q in openings_in(s, j, dict(t0=t0, t1=t1)) if not q.get('front'))
 
 
 def corridor_m3(s, j=None):
@@ -321,15 +336,14 @@ def handrail_u(s):
 
 
 def handrail_runs(s, fill):
-    """(name suffix, u, angles) of every handrail of a fill; the forward one stops either side of the lookout."""
+    """(name suffix, u, angles) of every handrail of a fill; the forward one stops either side of every room that opens the wall."""
     end = HANDRAIL_END_GAP_M/floor_r(s); start, stop = fill['t0']+end, fill['t1']-end
     out = []
     for side, u in handrail_u(s).items():
-        opened = bay(s, fill['ring'], fill['fill']) if side == '' else None
-        if opened:
-            out += [(side, u, _arc(start, opened[0]-end/2)), (side+'_Beyond_Lookout', u, _arc(opened[1]+end/2, stop))]
-        else:
-            out.append((side, u, _arc(start, stop)))
+        rooms = openings(s, fill['ring'], fill['fill']) if side == '' else []
+        begins = [(side, start)]+[(f"{side}_Beyond_{q['id']}", q['t1']+end/2) for q in rooms]
+        ends = [q['t0']-end/2 for q in rooms]+[stop]
+        out += [(name, u, _arc(a, b)) for (name, a), b in zip(begins, ends) if b-a > end]
     return out
 
 
@@ -426,6 +440,7 @@ def stage(s, j):
         boxes.append({'part': q['part'], 'sector': q['sector'], 'centre_m': list(c), 'axes': [list(x) for x in axes], 'half_m': list(half)})
     rot = rotor(s, j)
     segs = [{'fill': g['fill'], 'kind': g['kind'], 't_rad': [g['t0'], g['t1']], 'u_m': [g['u0'], g['u1']], 'r_m': [g['r_top'], g['r_floor']]}
+            | ({'room': g['room']} if 'room' in g else {})
             for g in walking_segments(s, j)]
     ds = []
     for d in doors(s, j):
@@ -436,9 +451,10 @@ def stage(s, j):
                    'width_m': d['width'], 'height_m': d['height'], 'normally': d['normally']})
     pts = [list(at_index(s, j, q)) for q in circuit(s, j)]
     sec = section(s); prof = crew_dynamics.profiles(s)['human_iva']
+    import ring_bays
     return {'frame': 'RING', 'ring': j-1, 'zone': f"RING_{'AB'[j-1]}", 'boxes': boxes, 'segments': segs, 'doors': ds,
             'centre_x_m': rot['x'], 'phase_rad': rot['phase'], 'step_deg': STEP_DEG,
-            'compartments': compartments(s, j), 'circuit_m': pts, 'circuit_length_m': sum(math.dist(a, b) for a, b in zip(pts, pts[1:]+pts[:1])),
+            'compartments': compartments(s, j), 'bays': ring_bays.stage(s, j), 'circuit_m': pts, 'circuit_length_m': sum(math.dist(a, b) for a, b in zip(pts, pts[1:]+pts[:1])),
             'floor_radius_m': sec['floor_r'], 'clear_height_m': p(s)['corridor_clear_height_m'], 'door_clear_m': [sec['door_width'], sec['door_height']],
             'landing_sector': s['human_entry']['vestibule_port_sectors'][j-1], 'body_radius_m': prof['radius_m'],
             'landing_m': [list(q) for q in landing_exit(s, j)],
@@ -463,9 +479,7 @@ def liner(s, j, fill):
                             ('ceiling', [radial(g['u0'], g['r_top'], a), radial(g['u1'], g['r_top'], a), radial(g['u1'], g['r_top'], b), radial(g['u0'], g['r_top'], b)]),
                             ('wall', [radial(g['u0'], g['r_top'], a), radial(g['u0'], g['r_top'], b), radial(g['u0'], g['r_floor'], b), radial(g['u0'], g['r_floor'], a)])):
                 fs.append(tuple(range(len(vs), len(vs)+4))); vs.extend(q); cls.append(part)
-        opened = bay(s, j, fill)
-        runs = [(g['t0'], opened[0]), (opened[1], g['t1'])] if opened and g['t0'] < opened[0] and opened[1] < g['t1'] else [(g['t0'], g['t1'])]
-        for ts in (_arc(*run) for run in runs):
+        for ts in (_arc(*run) for run in shut_wall(s, j, g)):
             for a, b in zip(ts, ts[1:]):
                 fs.append(tuple(range(len(vs), len(vs)+4))); cls.append('wall')
                 vs.extend([radial(g['u1'], g['r_top'], a), radial(g['u1'], g['r_floor'], a), radial(g['u1'], g['r_floor'], b), radial(g['u1'], g['r_top'], b)])
@@ -505,14 +519,14 @@ def leaf(s, d):
 
 def fitout(s, j, fill):
     """The corridor's fit-out in the interior design language of the sectors (route_fitout scheme A): ring solids (u0, u1, r0, r1, t0, t1)
-    per class: 'frame' ribs across the walls and ceiling every sector_frame_pitch_m (the overhead frame rhythm); 'sector_<k>', the colour of
+    per class: 'frame' ribs up the aft wall and across the ceiling every sector_frame_pitch_m (the forward wall carries the bays' fronts, ring_bays); 'sector_<k>', the colour of
     the room at that end, as one band along the aft wall and one along the floor by the forward wall; 'floor_light' strips at the foot of the
     aft wall, one per bay; 'cover' service panels under the band and 'bezel' wall panels over it; 'rail' brackets of the aft handrail; and
     'safety' trims round both faces of every door opening. Depiction only, PROTOTYPE."""
     sec = section(s); (cu0, cu1), (du0, du1) = sec['clear_u'], sec['door_u']; rf, rc, rd = sec['floor_r'], sec['ceiling_r'], sec['door_top_r']
     c = p(s)['fitout']; pitch = s['route_fitout']['sector_frame_pitch_m']; rib, depth, trim = 0.06, 0.01, 0.05     # flush strips: the clear section stays clear
     out = {}; add = lambda cls, *solids: out.setdefault(cls, []).extend(solids)
-    here = next(f for f in fills(s, j) if f['fill'] == fill); opened = bay(s, j, fill)
+    here = next(f for f in fills(s, j) if f['fill'] == fill)
     for g in [g for g in segments(s, j) if g['fill'] == fill]:
         if g['kind'] == 'corridor':
             L = (g['t1']-g['t0'])*rf; n = int(L/pitch); room = here['from_sector'] if g['t1'] <= here['tn'] else here['to_sector']
@@ -527,8 +541,6 @@ def fitout(s, j, fill):
             for i in range(1, n):
                 t = at(i); w = rib/2/rf
                 add('frame', (cu0, cu0+depth, rc, rf-0.10, t-w, t+w), (cu0, cu1, rc, rc+depth, t-w, t+w))
-                if not opened or not opened[0]-2*w < t < opened[1]+2*w:
-                    add('frame', (cu1-depth, cu1, rc, rf-0.10, t-w, t+w))
             ts = _arc(g['t0'], g['t1'])     # at the liner's floor stations, so the band lies on its chords
             for a, b in zip(ts, ts[1:]):
                 add(f'sector_{room}', (cu1-0.22, cu1-0.10, rf-0.010, rf-0.005, a, b), wall(c['band_y_m'], a, b, depth*1.3))

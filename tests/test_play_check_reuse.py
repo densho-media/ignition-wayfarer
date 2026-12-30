@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'tools')]
 import web_play
 
-MARKERS = {'forward_tour': 'WF_GODOT_FORWARD', 'forward_from_a': 'WF_GODOT_FORWARD', 'forward_from_b': 'WF_GODOT_FORWARD', 'lap_a': 'WF_GODOT_LAP', 'lap_b': 'WF_GODOT_LAP', 'return': 'WF_GODOT_RETURN', 'helm_lookout': 'WF_GODOT_HELM',
+MARKERS = {'forward_tour': 'WF_GODOT_FORWARD', 'forward_from_a': 'WF_GODOT_FORWARD', 'forward_from_b': 'WF_GODOT_FORWARD', 'lap_a': 'WF_GODOT_LAP', 'lap_b': 'WF_GODOT_LAP', 'return': 'WF_GODOT_RETURN', 'ring_bays': 'WF_GODOT_BAYS', 'helm_lookout': 'WF_GODOT_HELM',
            'shared_ship': 'WF_GODOT_SHARED_SHIP', 'shared_json': 'WF_GODOT_SHARED_JSON', 'service_log': 'WF_GODOT_SERVICE_LOG',
            **{name: 'WF_GODOT_KEPT_VIEWS' for name in ('kept_views', 'kept_views_one_died', 'kept_views_two_died')},
            'mentor_weight': 'WF_GODOT_MENTOR', 'mentor_life': 'WF_GODOT_MENTOR', 'crew_a': 'WF_GODOT_CREW_ROUNDS', 'crew_b': 'WF_GODOT_CREW_ROUNDS',
