@@ -5,7 +5,7 @@ extends Node
 
 const CARD_EDGE_PX := 10.0
 const SPEAKER := "Engineer, on the headset"
-const NOT_IN_AN_EXERCISE := ["helm.go", "helm.preview", "helm.guide", "helm.back", "helm.berth", "helm.throttle_up", "helm.throttle_down", "helm.yaw_left",
+const NOT_IN_AN_EXERCISE := ["helm.go", "helm.table", "helm.preview", "helm.guide", "helm.back", "helm.berth", "helm.throttle_up", "helm.throttle_down", "helm.yaw_left",
 	"helm.yaw_right", "helm.pitch_up", "helm.pitch_down", "helm.warp_up", "helm.warp_down", "helm.test", "helm.view", "helm.skip"]
 
 var card := WfMentorCard.new()
