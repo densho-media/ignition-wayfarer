@@ -71,6 +71,7 @@ FLIGHT_EXERCISES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', 
 FIRST_SHIFT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-first-shift', '--shift']
 RING_EXIT_CHECK = ['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--quit-after', '60000', '--', '--check-ring-exit']
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
+SUIT_ROOM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-suit-room', '--with-suit-room', '--tour']
 SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
@@ -81,6 +82,7 @@ FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
 MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-machines', '--tour']
+ATLAS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-atlas', '--with-atlas', '--tour']
 CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
@@ -381,6 +383,10 @@ def machines_result(log):
     return marked_result(log, 'WF_GODOT_MACHINES')
 
 
+def atlas_result(log):
+    return marked_result(log, 'WF_GODOT_ATLAS')
+
+
 def crew_result(log):
     return marked_result(log, 'WF_GODOT_CREW_ROUNDS')
 
@@ -432,6 +438,10 @@ def ring_exit_result(log):
 
 def airlock_result(log):
     return marked_result(log, 'WF_GODOT_AIRLOCK')
+
+
+def suit_room_result(log):
+    return marked_result(log, 'WF_GODOT_SUIT_ROOM')
 
 
 def sound_result(log):
@@ -518,6 +528,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('mentor_weight', [], [*MENTOR_CHECK, '--only=weight'], mentor_result, True),
     NativeCheck('mentor_life', [], [*MENTOR_CHECK, '--only=life'], mentor_result, True),
     NativeCheck('machines', [], MACHINES_CHECK, machines_result, False),
+    NativeCheck('atlas', [], ATLAS_CHECK, atlas_result, False),
     NativeCheck('crew_a', [], [*CREW_CHECK, '--ring=A'], crew_result, True),
     NativeCheck('crew_b', [], [*CREW_CHECK, '--ring=B'], crew_result, True),
     NativeCheck('shared_ship', [], SHARED_SHIP_CHECK, shared_ship_result, False),
@@ -535,6 +546,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('first_shift_skipped', [], [*FIRST_SHIFT_CHECK, '--straight-through'], first_shift_result, False),
     NativeCheck('ring_exit', [], RING_EXIT_CHECK, ring_exit_result, False),
     NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),
+    NativeCheck('suit_room', [], SUIT_ROOM_CHECK, suit_room_result, False),
     NativeCheck('sound', [], SOUND_CHECK, sound_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
@@ -636,6 +648,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
                                            '--out', generated, '--identity', identity))
     shutil.copy2(root / 'data/simulations/wf_route_v1.json', generated / 'wf_route_v1.json')
     shutil.copy2(root / 'data/simulations/wf_eva_ops.json', generated / 'wf_eva_ops.json')
+    shutil.copy2(root / 'data/simulations/wf_suit_room.json', generated / 'wf_suit_room.json')
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
     shutil.copy2(root / 'data/simulations/wf_cooling_exercise_v1.json', generated / 'wf_cooling_exercise_v1.json')
