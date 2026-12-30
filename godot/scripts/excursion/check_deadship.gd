@@ -41,7 +41,7 @@ func _ui(action: String, label: String) -> void:
 	if not acts.any(func(a): return a[0] == action and a[1] == label):
 		fail("touch: no '%s' button for %s (%s)" % [label, action, str(acts)])
 	var pr := h._prompt_text()
-	if not pr.contains(h.key(action)) or not pr.contains(label.get_slice(" · ", 1)):
+	if not WfInput.uses_touch_labels() and (not pr.contains(h.key(action)) or not pr.contains(label.get_slice(" · ", 1))):
 		fail("prompt does not offer '%s' with the player's key: %s" % [label, pr])
 
 func _walk_to(id: String) -> bool:

@@ -19,7 +19,7 @@ func _input(_e: InputEvent) -> void:
 
 func _process(dt: float) -> void:
 	var controls: Node = get_parent()
-	if Input.is_anything_pressed() or controls.overlay.is_modal() or controls.touch.is_modal():
+	if Input.is_anything_pressed() or controls.overlay.is_modal() or controls.touch.is_modal() or controls.touch.state.get("asks", false):
 		still_s = 0.0
 	still_s += dt
 	opacity = move_toward(opacity, 0.0 if still_s > REST_AFTER_S else 1.0, dt / FADE_S)

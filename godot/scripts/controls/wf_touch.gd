@@ -420,6 +420,9 @@ func _clamp_base(p: Vector2) -> Vector2:
 	var vs := _size()
 	return Vector2(clampf(p.x, safe[0] + STICK_R + 4.0, vs.x * ZONE), clampf(p.y, STICK_R + 4.0, vs.y - safe[3] - STICK_R - 4.0))
 
+func stick_top() -> float:
+	return _fixed_base().y - STICK_R
+
 func _size() -> Vector2:
 	return get_viewport().get_visible_rect().size
 
@@ -481,7 +484,7 @@ func occupied() -> Array:
 	return out
 
 func _covers_something(area: Rect2) -> bool:
-	return (_scene_panels() + state.get("keep_clear", [])).any(func(p): return p.is_visible_in_tree() and p.get_global_rect().intersects(area))
+	return _scene_panels().any(func(p): return p.is_visible_in_tree() and p.get_global_rect().intersects(area))
 
 func _scene_panels() -> Array:
 	return state.get("panels", []).filter(func(p): return is_instance_valid(p) and p is Control)
@@ -780,7 +783,7 @@ func _screen_now() -> Array:
 func _stick_words() -> String:
 	if state.has("help"):
 		return _sentence(str(state["help"][0]).trim_prefix("Left thumb: "))
-	return "Walks. Push it to the rim to run." if str(state["move"]) == "2d" else "Up and down, along the line or the rungs."
+	return "Walks. Push farther to go faster." if str(state["move"]) == "2d" else "Up and down, along the line or the rungs."
 
 static func _sentence(words: String) -> String:
 	return words.left(1).to_upper() + words.substr(1)
@@ -902,7 +905,7 @@ func _welcome_rows() -> Array:
 		return [["stick", "flight", "Left thumb", "Fly forward, back and sideways. On magnetic boots it walks."], ["rstick", "again", "Right thumb", "Turn."],
 			["evaops.go", "course", "Fly there", "Takes you to the next stop by itself."]] + rest
 	return [["stick", "walk", "Left thumb", "Walk or climb."], ["look", "look", "Right thumb", "Look around."],
-		["exc.view", "hands", "Buttons", "Appear when you can use them."], rest[1]]
+		["exc.jump", "hands", "Buttons", "Appear when you can use them."]] + rest
 
 const HELP_LINES := [["thumbs", "hands", "Your thumbs"], ["senses", "look", "See and hear"], ["learn", "lessons", "Find out more"]]
 const OUTSIDE_LINES := [["you", "outside", "You"], ["drone", "drone", "The drone"], ["ship", "ship", "The ship and the task"]]
@@ -972,10 +975,11 @@ func _show_more() -> void:
 		items.append(["touch.right", "Right thumb: %s" % ("looks" if right_look else "turns")])
 	var flight := WfSession.flight as WfVoyage
 	var at_the_helm: bool = I.context == "helm" and flight != null
-	panel.begin("More", "", WfCoursePicture.new(flight) if at_the_helm else WfLinesPicture.new(OUTSIDE_LINES))
+	panel.begin("More", "", WfCoursePicture.new(flight) if at_the_helm else WfLinesPicture.new(state.get("menu_lines", OUTSIDE_LINES)))
 	for m in items:
 		var id := str(m[0])
 		var spot: String = WfCoursePicture.SPOT_OF.get(id, "") if at_the_helm else "ship" if id in OUTSIDE_SHIP else "drone" if id in OUTSIDE_DRONE else "you"
+		spot = state.get("menu_spots", {}).get(id, spot)
 		var value := str(m[1]).get_slice(WfMenuPlace.VALUE_AFTER, 1) if str(m[1]).contains(WfMenuPlace.VALUE_AFTER) else ""
 		_panel_button(str(m[1]), _menu_pick.bind(id), WfMenuIcons.of_action(id, str(m[1])), spot, {"on": WfMenuPlace.Tone.ON, "off": WfMenuPlace.Tone.OFF}.get(value, WfMenuPlace.Tone.PLAIN))
 	_close_button()

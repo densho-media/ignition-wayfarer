@@ -2251,8 +2251,8 @@ package and the rig (contract 43: `dynamics.stages.boarding`, `trunk`, `access` 
 computes no spacecraft geometry. It is SIMULATION_ONLY. It is Explore Interior's other start (`#interior-excursion`,
 `-- --excursion`); the default start is the Habitat Tour from ring A's deck: both rings with checkpoints and the 3-D ship map; the first shift's part aboard is `#interior-shift` ([LOCOMOTION.md](LOCOMOTION.md)). On a touch device (MOB-001) the left thumb's stick moves along the body line (1-D) or
 on the deck (2-D), the right thumb drags to look, and Use (labelled with what it works, e.g. "Use · open outer hatch"), Ops at a
-trunk panel, View and Map appear when they apply; a phone layout keeps the goal and prompt top left and the ring map under the
-utility row.
+trunk panel and Map appear when they apply, everything else is behind More; a phone layout keeps one text at a time top left and the ring map
+under the utility row.
 
 - **The station (STN-001, `station.py`, `[station]`, PROTOTYPE, not part of Wayfarer).** A docking adapter mated to Dock_Primary through
   the common soft-capture standard (Q33, 1.6 m passage) with the station's own hatch, a 3 m boarding tunnel and a 4 m boarding node
