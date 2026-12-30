@@ -354,7 +354,7 @@ func _ready() -> void:
 	elif start_mode in ["EVA_AIRLOCK", "TRUNK_STATION"]:
 		_trunk_start(start_mode)
 	_hud()
-	learning = WfMachinePoints.new(by_name, layer, self, manifest)
+	learning = WfAtlasPoints.new(by_name, layer, self, manifest)
 	if deadship_requested():
 		deadship = WfDeadship.new(by_name, manifest, self, layer)
 		equipment = deadship.eq
