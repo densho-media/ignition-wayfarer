@@ -14,6 +14,7 @@ const FIRST_BUTTON_ON_A_PHONE_SHARE := 0.82
 
 var voyage: WfVoyage
 var desk: WfVoyageDesk
+var table: WfChartTable
 var yard: WfHelmYard
 var preview: WfVoyagePreview = null
 var thumbs: WfHelmThumbs
@@ -22,6 +23,7 @@ var _phase := ""
 var _ship_box := AABB()
 var first := Button.new()               # moored or in port: the one thing to do next
 var practice := Button.new()
+var to_the_table := Button.new()
 var _asked := ""                        # the command that ends a voyage, waiting for its second press
 var _asked_left_s := 0.0
 var _waited_for := ""
@@ -40,10 +42,12 @@ func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 	desk.closed.connect(desk.close)
 	desk.wait_wanted.connect(_wait_for_the_way)
 	helm.layer.add_child(desk)
+	_set_up_the_table()
 	helm.layer.add_child(shift_over)
 	thumbs = WfHelmThumbs.new(self, helm)
 	_first_button()
 	_offer_practice()
+	_offer_the_table()
 	var hull := _hull(helm.ship) if helm.ship != null else AABB(Vector3(-190, -45, -45), Vector3(380, 90, 90))
 	helm.solar.names.hull = hull
 	_ship_box = hull
@@ -66,27 +70,33 @@ func _first_button() -> void:
 	first.add_theme_constant_override("h_separation", 10)
 	first.custom_minimum_size = FIRST_BUTTON_PX
 	first.focus_mode = Control.FOCUS_NONE
-	first.pressed.connect(act.bind("helm.go"))
+	first.pressed.connect(_next_thing)
 	_helm.texts.add_child(first)
 
 func _place_first_button() -> void:
-	first.visible = voyage.phase in WfVoyage.STANDING and _helm.practice == null and preview == null and not desk.visible and not voyage.waiting() and not _helm.view_clear
+	first.visible = voyage.phase in WfVoyage.STANDING and _helm.practice == null and preview == null and not menu_open() and not voyage.waiting() and not _helm.view_clear
 	var picture: Vector2 = _helm.get_viewport().get_visible_rect().size
+	first.text = "Fly to %s" % voyage.destinations[voyage.planned]["name"] if voyage.planned != "" else "Choose where to go"
+	first.icon = WfMenuIcons.picture("course" if voyage.planned != "" else "map")
 	first.size = FIRST_BUTTON_PX
 	WfVoyageDesk._stand_in_the_middle(first)
 	if WfInput.compact():
 		first.position = Vector2((picture.x - first.size.x) * 0.5, picture.y * FIRST_BUTTON_ON_A_PHONE_SHARE - first.size.y * 0.5)
 		practice.visible = false
+		to_the_table.visible = false
 		return
 	var upright := picture.y > picture.x
 	var above: float = _helm.note.position.y if _helm.note.visible else _helm.keys.position.y if _helm.keys.visible else picture.y
-	first.position = Vector2((picture.x - first.size.x) * 0.5, minf(picture.y * (0.61 if upright else 0.7), above - first.size.y - practice.size.y - 20.0))
+	first.position = Vector2((picture.x - first.size.x) * 0.5, minf(picture.y * (0.61 if upright else 0.7), above - first.size.y - practice.size.y * (2.0 if _stacked() else 1.0) - (28.0 if _stacked() else 20.0)))
+	to_the_table.visible = first.visible
+	_place_under(first, to_the_table, 0.0 if _stacked() else -0.5)
 	_place_practice_button()
 
 ## The helm shows another flight from now on: the practice flight or the ship's own again.
 func fly(other: WfVoyage) -> void:
 	voyage = other
 	desk.voyage = other
+	table.voyage = other
 	_phase = other.phase
 
 func _offer_practice() -> void:
@@ -104,9 +114,18 @@ func _place_practice_button() -> void:
 	practice.visible = first.visible and WfCoolingExercise.available()
 	practice.text = practice_words()
 	practice.custom_minimum_size.x = FIRST_BUTTON_PX.x
-	practice.size = practice.custom_minimum_size
-	WfVoyageDesk._stand_in_the_middle(practice)
-	practice.position = first.position + Vector2((first.size.x - practice.size.x) * 0.5, first.size.y + 8.0)
+	if _stacked():
+		_place_under(to_the_table, practice)
+	else:
+		_place_under(first, practice, 0.5)
+
+func _stacked() -> bool:
+	return _helm.get_viewport().get_visible_rect().size.x < 2.5 * FIRST_BUTTON_PX.x
+
+func _place_under(upper: Button, lower: Button, widths_aside := 0.0) -> void:
+	lower.size = lower.custom_minimum_size
+	WfVoyageDesk._stand_in_the_middle(lower)
+	lower.position = upper.position + Vector2((upper.size.x - lower.size.x) * 0.5 + widths_aside * (lower.size.x + 8.0), upper.size.y + 8.0)
 
 func practice_words() -> String:
 	return "Go on with the cooling practice" if WfCoolingExercise.waits() else "Practice: a blade stops cooling"
@@ -143,7 +162,7 @@ func refresh(dt: float, eye: Vector3) -> void:
 		_helm.solar.override_sample = _still_beside_the_world()
 	elif _watch().from_the_yard():
 		_helm.solar.override_sample = _seen_from_the_yard()
-	visible = preview == null
+	visible = preview == null and not table.visible
 	_helm.solar.names.marks = [] if _watch().place == "lookout" else _marks()
 	if preview == null:
 		_helm.solar.names.hull = AABB(_ship_box.position * _watch().ship_scale, _ship_box.size * _watch().ship_scale)
@@ -289,7 +308,7 @@ func goal_direction() -> Vector3:
 
 ## Carries out a helm action of the voyage; false when it is not one.
 func act(id: String) -> bool:
-	if desk.visible and id != "helm.go":
+	if desk.visible and id not in ["helm.go", "helm.table"] or table.visible and id != "helm.table":
 		return true
 	if id != "" and shift_over.visible:
 		_put_the_card_away()
@@ -301,6 +320,11 @@ func act(id: String) -> bool:
 				_end_preview()
 				_stop_waiting()
 				desk.open()
+		"helm.table":
+			if table.visible:
+				leave_the_table()
+			else:
+				_stand_at_the_table()
 		"helm.preview":
 			if preview != null:
 				_end_preview()
@@ -365,7 +389,7 @@ func watch_from_the_flight() -> void:
 
 ## Where the one button that moves the visit on stands: [x, y, width, height], or [] when none does.
 func next_button() -> Array:
-	var button: Button = desk._go if desk.visible else first
+	var button: Button = desk._go if desk.visible else table.keep if table.visible else first
 	var area := button.get_global_rect()
 	return [area.position.x, area.position.y, area.size.x, area.size.y] if button.is_visible_in_tree() and not button.disabled else []
 
@@ -411,6 +435,8 @@ func _throttle(change: float) -> void:
 func _wait_for_the_way(id: String, days: int) -> void:
 	desk.close()
 	_waited_for = id
+	if voyage.planned != id:
+		voyage.planned = ""
 	_still_away = []
 	var line := voyage.command_helm("wait", days)
 	_helm.say(thumbs.news_in("wait", line) if thumbs.short() else line)
@@ -496,6 +522,61 @@ func _end_preview() -> void:
 		_helm.view.film()
 	_helm.view.cut()
 
+# ------------------------------------------------------------------------------------------------------------------------------ chart table
+
+func _set_up_the_table() -> void:
+	table = WfChartTable.new().setup(voyage)
+	table.see = _seen_through_the_eye
+	table.course_kept.connect(_take_the_course_along)
+	table.closed.connect(leave_the_table)
+	_helm.layer.add_child(table)
+
+func _offer_the_table() -> void:
+	to_the_table.custom_minimum_size = practice.custom_minimum_size
+	to_the_table.focus_mode = Control.FOCUS_NONE
+	to_the_table.text = "Chart table: weigh a course"
+	to_the_table.add_theme_font_size_override("font_size", 15)
+	WfVoyageDesk._dress(to_the_table, WfVoyageDesk.PLAIN)
+	to_the_table.icon = WfMenuIcons.picture("map")
+	to_the_table.add_theme_constant_override("icon_max_width", 18)
+	to_the_table.add_theme_constant_override("h_separation", 6)
+	to_the_table.pressed.connect(act.bind("helm.table"))
+	_helm.texts.add_child(to_the_table)
+
+func menu_open() -> bool:
+	return desk.visible or table.visible
+
+func _stand_at_the_table() -> void:
+	desk.close()
+	_end_preview()
+	_stop_waiting()
+	_helm.show_ship(false)
+	table.open()
+
+func leave_the_table() -> void:
+	if table.visible:
+		table.close()
+		_helm.show_ship(true)
+
+func _take_the_course_along(id: String) -> void:
+	leave_the_table()
+	var there: String = voyage.destinations[id]["name"]
+	_helm.say("Your course to %s waits here." % there if voyage.phase in WfVoyage.STANDING else "Your course to %s waits under %s." % [there, "New course" if WfInput.compact() else _key("helm.go")])
+
+## The one button at the helm: it flies the course that waits, or opens the chart when none does or its way is shut today.
+func _next_thing() -> void:
+	if voyage.planned != "" and voyage.estimate(voyage.planned)["ok"]:
+		_set_course(voyage.planned)
+	else:
+		act("helm.go")
+
+## The EYE looks along the bow: on a course under way that is where the ship points now, else where it will point once it has turned.
+func _seen_through_the_eye(id: String) -> Dictionary:
+	var mark := _mark(id, voyage.sample())
+	var on_this_course: bool = id == voyage.target and voyage.phase in WfVoyage.UNDER_WAY
+	return {"from": _helm.cam.position, "toward": Vector3.RIGHT if on_this_course else mark["dir"], "marked": not on_this_course and id != voyage.port,
+		"text": "The EYE, looking back while the ship brakes" if on_this_course and voyage.phase == "BRAKE" else "The EYE, ahead now" if on_this_course else "The EYE toward %s" % mark["text"]}
+
 # -------------------------------------------------------------------------------------------------------------------------------- readings
 
 static func _tonnes(mass_kg: float) -> String:
@@ -569,8 +650,8 @@ func keys_text() -> String:
 	if _helm.practice != null:
 		return " · ".join([_does("helm.practice", "end the practice"), _does("helm.reset", "start again"), _does("helm.pause", "pause"), _does("helm.camera", "camera")])
 	match voyage.phase:
-		"MOORED": parts = [_does("helm.go", "where to go"), time, _does("helm.practice", "practice"), watching, camera, _does("helm.inside", "inside")]
-		"PORT": parts = [_does("helm.berth", "to the berth") if voyage.port == "LUNA_YARD" else _does("helm.go", "where to go next"), time, watching, camera, _does("helm.outside", "outside"), _does("helm.inside", "inside")]
+		"MOORED": parts = [_does("helm.go", "where to go"), _does("helm.table", "chart table"), time, _does("helm.practice", "practice"), watching, camera, _does("helm.inside", "inside")]
+		"PORT": parts = [_does("helm.berth", "to the berth") if voyage.port == "LUNA_YARD" else _does("helm.go", "where to go next"), _does("helm.table", "chart table"), time, watching, camera, _does("helm.outside", "outside"), _does("helm.inside", "inside")]
 		"TOW": parts = [skip, time, watching, camera, _does("helm.pause", "pause"), _does("helm.inside", "inside")]
 		"HAND": parts = [steer, _does("helm.guide", "autopilot"), time]
 		"LOST": parts = [_does("helm.back", "back to the last stop")]

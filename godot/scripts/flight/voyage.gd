@@ -50,7 +50,7 @@ const MOST_SKIPPED_STEPS := 4000
 const UNDER_WAY := ["CLEAR", "TURN", "BURN", "COAST", "FLIP", "BRAKE"]
 const STATE_FIELDS := ["t", "prev_t", "met", "throttle", "last_thrust", "cruise_m_s", "leg_s", "t_arrive", "turn_t0", "turn_t1", "clear_since", "tug_x", "tug_y", "tug_z"]
 const VECTOR_FIELDS := ["s", "prev_s", "last_dir", "dir_before", "turn_from", "turn_to", "arrive_at", "arrive_along", "arrival_s"]
-const TEXT_FIELDS := ["phase", "target", "port"]
+const TEXT_FIELDS := ["phase", "target", "port", "planned"]
 
 var tracks: WfOrbitTracks
 var guidance := {}
@@ -60,6 +60,7 @@ var end_t := 0.0
 var phase := "MOORED"
 var target := ""
 var port := "LUNA_YARD"
+var planned := ""                        # the course decided at the chart table (WfChartTable), waiting for somebody at the helm
 var paused := false
 var cruise_m_s := 0.0                    # the speed this leg may reach and still keep the propellant to come home
 var leg_s := 0.0                         # how long the leg still took at the last knot, where the next reckoning starts
@@ -207,6 +208,7 @@ func reset() -> void:
 	warp_i = 0
 	arrival_s = PackedFloat64Array()
 	target = ""
+	planned = ""
 	paused = false
 	wait_until_t = 0.0
 	_moor()
@@ -931,13 +933,17 @@ func estimate(id: String) -> Dictionary:
 	var gain: PackedFloat64Array = leg["to_gain"]
 	var used := s[6] * (1.0 - exp(-(_length3(gain[0], gain[1], gain[2]) + float(leg["speed_m_s"])) / float(sc["ship"]["ve_m_s"])))
 	var out := {"ok": true, "why": "", "days": float(leg["time_s"]) / DAY_S, "propellant_t": used / 1000.0, "peak_m_s": leg["speed_m_s"],
-		"distance_m": leg["distance_m"]}
+		"distance_m": leg["distance_m"], "burn_days": _speeding_up_s(leg) / DAY_S, "coast_days": float(leg["coast_s"]) / DAY_S}
 	if t + float(leg["time_s"]) > end_t:
 		return {"ok": false, "why": "It would arrive after %s, where the catalogue ends." % sc["end"]["date"]}
 	if _sun_in_the_way(s, destination_place(id, minf(t + float(leg["time_s"]), end_t))):
 		var days := _opening_days(id, float(leg["time_s"]))
 		return {"ok": false, "opens_in_days": days, "why": "The Sun is in the way. " + ("The way opens in %d days." % days if days > 0 else "Choose another place first.")}
 	return out
+
+## How long the engine speeds the ship up on a leg reckoned from here.
+func _speeding_up_s(leg: Dictionary) -> float:
+	return absf(float(leg["speed_m_s"]) - float(leg["closing_m_s"])) * s[6] / thrust_n
 
 ## The fastest cruise that still leaves the propellant to come home, or on the way home, to stop.
 func _cruise_for(id: String) -> float:
@@ -983,6 +989,7 @@ func _go(id: String) -> String:
 		_hold_bow(bow(t))
 	cruise_m_s = _cruise_for(id)
 	target = id
+	planned = ""
 	leg_s = 0.0
 	mode = "GUIDE"
 	hit = ""
@@ -1337,8 +1344,8 @@ func days_left() -> float:
 		return NAN
 	return (t_arrive - met) / DAY_S if phase == "BRAKE" else (t + leg_s - met) / DAY_S
 
-func date_text() -> String:
-	var unix := Time.get_unix_time_from_datetime_string(str(sc["epoch"]["date"])) + int(met)
+func date_text(at_s := met) -> String:
+	var unix := Time.get_unix_time_from_datetime_string(str(sc["epoch"]["date"])) + int(at_s)
 	var d := Time.get_date_dict_from_unix_time(unix)
 	return "%d-%02d-%02d" % [d["year"], d["month"], d["day"]]
 
