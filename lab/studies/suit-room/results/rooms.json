@@ -1,0 +1,734 @@
+{
+ "needed_clearance_m": 0.05,
+ "least_height_m": 2.217,
+ "poses_per_donning": 36,
+ "chosen": {
+  "wearers": "as built",
+  "kind": "ring",
+  "suits": 6,
+  "size": {
+   "clear_diameter_m": 2.7,
+   "stand_twist_deg": -8,
+   "clear_height_m": 2.3
+  },
+  "floor_area_m2": 5.73,
+  "lowest_m": 0.052,
+  "clearances": {
+   "instructor": {
+    "between_suits_m": 0.365,
+    "two_people_passing_m": 0.4,
+    "exit_hatch_m": 0.271,
+    "suited_leaving_m": 0.151,
+    "suited_turning_m": 0.42,
+    "donning": [
+     {
+      "stand": 0,
+      "module_angle_deg": 115,
+      "wearer_m": 0.296,
+      "module_m": 0.292,
+      "own_module_m": 0.007,
+      "helper_m": 0.078,
+      "helper": {
+       "x_m": 0.05,
+       "y_m": -0.25,
+       "yaw_deg": 0
+      },
+      "lowest_m": 0.078
+     }
+    ],
+    "suit_care": [
+     {
+      "stand": 0,
+      "checker_m": 0.322,
+      "technician_m": 0.108,
+      "second_person_m": 0.055
+     }
+    ]
+   },
+   "newcomer": {
+    "between_suits_m": 0.321,
+    "two_people_passing_m": 0.412,
+    "exit_hatch_m": 0.207,
+    "suited_leaving_m": 0.167,
+    "suited_turning_m": 0.287,
+    "donning": [
+     {
+      "stand": 0,
+      "module_angle_deg": 115,
+      "wearer_m": 0.264,
+      "module_m": 0.06,
+      "own_module_m": 0.012,
+      "helper_m": 0.092,
+      "helper": {
+       "x_m": 0.05,
+       "y_m": -0.25,
+       "yaw_deg": 0
+      },
+      "lowest_m": 0.06
+     }
+    ],
+    "suit_care": [
+     {
+      "stand": 0,
+      "checker_m": 0.242,
+      "technician_m": 0.095,
+      "second_person_m": 0.052
+     }
+    ]
+   }
+  },
+  "clear_volume_m3": 13.2
+ },
+ "smallest": {
+  "ring_6": {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.7,
+    "stand_twist_deg": -8,
+    "clear_height_m": 2.3
+   },
+   "floor_area_m2": 5.73,
+   "lowest_m": 0.052,
+   "clearances": {
+    "instructor": {
+     "between_suits_m": 0.365,
+     "two_people_passing_m": 0.4,
+     "exit_hatch_m": 0.271,
+     "suited_leaving_m": 0.151,
+     "suited_turning_m": 0.42,
+     "donning": [
+      {
+       "stand": 0,
+       "module_angle_deg": 115,
+       "wearer_m": 0.296,
+       "module_m": 0.292,
+       "own_module_m": 0.007,
+       "helper_m": 0.078,
+       "helper": {
+        "x_m": 0.05,
+        "y_m": -0.25,
+        "yaw_deg": 0
+       },
+       "lowest_m": 0.078
+      }
+     ],
+     "suit_care": [
+      {
+       "stand": 0,
+       "checker_m": 0.322,
+       "technician_m": 0.108,
+       "second_person_m": 0.055
+      }
+     ]
+    },
+    "newcomer": {
+     "between_suits_m": 0.321,
+     "two_people_passing_m": 0.412,
+     "exit_hatch_m": 0.207,
+     "suited_leaving_m": 0.167,
+     "suited_turning_m": 0.287,
+     "donning": [
+      {
+       "stand": 0,
+       "module_angle_deg": 115,
+       "wearer_m": 0.264,
+       "module_m": 0.06,
+       "own_module_m": 0.012,
+       "helper_m": 0.092,
+       "helper": {
+        "x_m": 0.05,
+        "y_m": -0.25,
+        "yaw_deg": 0
+       },
+       "lowest_m": 0.06
+      }
+     ],
+     "suit_care": [
+      {
+       "stand": 0,
+       "checker_m": 0.242,
+       "technician_m": 0.095,
+       "second_person_m": 0.052
+      }
+     ]
+    }
+   },
+   "clear_volume_m3": 13.2
+  },
+  "rows_6": null,
+  "ring_4": {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 4,
+   "size": {
+    "clear_diameter_m": 2.5,
+    "stand_twist_deg": 0,
+    "clear_height_m": 2.3
+   },
+   "floor_area_m2": 4.91,
+   "lowest_m": 0.055,
+   "clearances": {
+    "instructor": {
+     "between_suits_m": 0.699,
+     "two_people_passing_m": 0.313,
+     "exit_hatch_m": 0.169,
+     "suited_leaving_m": 0.154,
+     "suited_turning_m": 0.303,
+     "donning": [
+      {
+       "stand": 0,
+       "module_angle_deg": 115,
+       "wearer_m": 0.313,
+       "module_m": 0.292,
+       "own_module_m": 0.007,
+       "helper_m": 0.055,
+       "helper": {
+        "x_m": -0.05,
+        "y_m": -0.35,
+        "yaw_deg": 0
+       },
+       "lowest_m": 0.055
+      }
+     ],
+     "suit_care": [
+      {
+       "stand": 0,
+       "checker_m": 0.143,
+       "technician_m": 0.108,
+       "second_person_m": 0.081
+      }
+     ]
+    },
+    "newcomer": {
+     "between_suits_m": 0.577,
+     "two_people_passing_m": 0.311,
+     "exit_hatch_m": 0.092,
+     "suited_leaving_m": 0.172,
+     "suited_turning_m": 0.171,
+     "donning": [
+      {
+       "stand": 0,
+       "module_angle_deg": 145,
+       "wearer_m": 0.313,
+       "module_m": 0.252,
+       "own_module_m": 0.077,
+       "helper_m": 0.066,
+       "helper": {
+        "x_m": -0.05,
+        "y_m": -0.35,
+        "yaw_deg": 0
+       },
+       "lowest_m": 0.066
+      }
+     ],
+     "suit_care": [
+      {
+       "stand": 0,
+       "checker_m": 0.141,
+       "technician_m": 0.095,
+       "second_person_m": 0.057
+      }
+     ]
+    }
+   },
+   "clear_volume_m3": 11.3
+  },
+  "ring_3": {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 3,
+   "size": {
+    "clear_diameter_m": 2.5,
+    "stand_twist_deg": 0,
+    "clear_height_m": 2.3
+   },
+   "floor_area_m2": 4.91,
+   "lowest_m": 0.054,
+   "clearances": {
+    "instructor": {
+     "between_suits_m": 1.1,
+     "two_people_passing_m": 0.313,
+     "exit_hatch_m": 0.169,
+     "suited_leaving_m": 0.154,
+     "suited_turning_m": 0.303,
+     "donning": [
+      {
+       "stand": 0,
+       "module_angle_deg": 115,
+       "wearer_m": 0.313,
+       "module_m": 0.292,
+       "own_module_m": 0.007,
+       "helper_m": 0.055,
+       "helper": {
+        "x_m": -0.05,
+        "y_m": -0.35,
+        "yaw_deg": 0
+       },
+       "lowest_m": 0.055
+      }
+     ],
+     "suit_care": [
+      {
+       "stand": 0,
+       "checker_m": 0.19,
+       "technician_m": 0.108,
+       "second_person_m": 0.064
+      }
+     ]
+    },
+    "newcomer": {
+     "between_suits_m": 0.873,
+     "two_people_passing_m": 0.311,
+     "exit_hatch_m": 0.092,
+     "suited_leaving_m": 0.172,
+     "suited_turning_m": 0.171,
+     "donning": [
+      {
+       "stand": 0,
+       "module_angle_deg": 115,
+       "wearer_m": 0.313,
+       "module_m": 0.292,
+       "own_module_m": 0.012,
+       "helper_m": 0.066,
+       "helper": {
+        "x_m": -0.05,
+        "y_m": -0.35,
+        "yaw_deg": 0
+       },
+       "lowest_m": 0.066
+      }
+     ],
+     "suit_care": [
+      {
+       "stand": 0,
+       "checker_m": 0.054,
+       "technician_m": 0.095,
+       "second_person_m": 0.056
+      }
+     ]
+    }
+   },
+   "clear_volume_m3": 11.3
+  }
+ },
+ "tall_crew": {
+  "stature_m": 1.9,
+  "size": {
+   "clear_diameter_m": 2.7,
+   "stand_twist_deg": -8
+  },
+  "lowest_m": 0.064,
+  "clearances": {
+   "tall": {
+    "between_suits_m": 0.276,
+    "two_people_passing_m": 0.316,
+    "exit_hatch_m": 0.22,
+    "suited_leaving_m": 0.115,
+    "suited_turning_m": 0.336,
+    "donning": [
+     {
+      "stand": 0,
+      "module_angle_deg": 120,
+      "wearer_m": 0.316,
+      "module_m": 0.202,
+      "own_module_m": 0.01,
+      "helper_m": 0.076,
+      "helper": {
+       "x_m": 0.05,
+       "y_m": -0.35,
+       "yaw_deg": 0
+      },
+      "lowest_m": 0.076
+     }
+    ],
+    "suit_care": [
+     {
+      "stand": 0,
+      "checker_m": 0.142,
+      "technician_m": 0.075,
+      "second_person_m": 0.064
+     }
+    ]
+   }
+  },
+  "least_height_m": 2.279
+ },
+ "tried": [
+  {
+   "wearers": "as built",
+   "kind": "rows",
+   "suits": 6,
+   "size": {
+    "clear_length_m": 2.79,
+    "clear_width_m": 2.23,
+    "stand_pitch_m": 0.75,
+    "aisle_m": 0.96
+   },
+   "floor_area_m2": 6.21,
+   "lowest_m": -0.026
+  },
+  {
+   "wearers": "as built",
+   "kind": "rows",
+   "suits": 6,
+   "size": {
+    "clear_length_m": 2.89,
+    "clear_width_m": 2.23,
+    "stand_pitch_m": 0.75,
+    "aisle_m": 0.96
+   },
+   "floor_area_m2": 6.43,
+   "lowest_m": -0.026
+  },
+  {
+   "wearers": "as built",
+   "kind": "rows",
+   "suits": 6,
+   "size": {
+    "clear_length_m": 2.89,
+    "clear_width_m": 2.23,
+    "stand_pitch_m": 0.8,
+    "aisle_m": 0.96
+   },
+   "floor_area_m2": 6.43,
+   "lowest_m": 0.019
+  },
+  {
+   "wearers": "as built",
+   "kind": "rows",
+   "suits": 6,
+   "size": {
+    "clear_length_m": 2.99,
+    "clear_width_m": 2.23,
+    "stand_pitch_m": 0.8,
+    "aisle_m": 0.96
+   },
+   "floor_area_m2": 6.65,
+   "lowest_m": 0.019
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.5,
+    "stand_twist_deg": 0
+   },
+   "floor_area_m2": 4.91,
+   "lowest_m": -0.087
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.5,
+    "stand_twist_deg": -8
+   },
+   "floor_area_m2": 4.91,
+   "lowest_m": -0.008
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.5,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 4.91,
+   "lowest_m": 0.008
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.6,
+    "stand_twist_deg": 0
+   },
+   "floor_area_m2": 5.31,
+   "lowest_m": -0.042
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.6,
+    "stand_twist_deg": -8
+   },
+   "floor_area_m2": 5.31,
+   "lowest_m": 0.026
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.6,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 5.31,
+   "lowest_m": 0.048
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.7,
+    "stand_twist_deg": 0
+   },
+   "floor_area_m2": 5.73,
+   "lowest_m": 0.004
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.7,
+    "stand_twist_deg": -8,
+    "clear_height_m": 2.3
+   },
+   "floor_area_m2": 5.73,
+   "lowest_m": 0.052
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.7,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 5.73,
+   "lowest_m": 0.053
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.8,
+    "stand_twist_deg": 0
+   },
+   "floor_area_m2": 6.16,
+   "lowest_m": 0.049
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.8,
+    "stand_twist_deg": -8
+   },
+   "floor_area_m2": 6.16,
+   "lowest_m": 0.06
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.8,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 6.16,
+   "lowest_m": 0.05
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.9,
+    "stand_twist_deg": 0
+   },
+   "floor_area_m2": 6.61,
+   "lowest_m": 0.055
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.9,
+    "stand_twist_deg": -8
+   },
+   "floor_area_m2": 6.61,
+   "lowest_m": 0.059
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.9,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 6.61,
+   "lowest_m": 0.059
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 4,
+   "size": {
+    "clear_diameter_m": 2.4,
+    "stand_twist_deg": 0
+   },
+   "floor_area_m2": 4.52,
+   "lowest_m": 0.043
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 4,
+   "size": {
+    "clear_diameter_m": 2.4,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 4.52,
+   "lowest_m": 0.01
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 4,
+   "size": {
+    "clear_diameter_m": 2.5,
+    "stand_twist_deg": 0,
+    "clear_height_m": 2.3
+   },
+   "floor_area_m2": 4.91,
+   "lowest_m": 0.055
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 4,
+   "size": {
+    "clear_diameter_m": 2.5,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 4.91,
+   "lowest_m": 0.047
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 3,
+   "size": {
+    "clear_diameter_m": 2.4,
+    "stand_twist_deg": 0
+   },
+   "floor_area_m2": 4.52,
+   "lowest_m": 0.043
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 3,
+   "size": {
+    "clear_diameter_m": 2.4,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 4.52,
+   "lowest_m": -1.0
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 3,
+   "size": {
+    "clear_diameter_m": 2.5,
+    "stand_twist_deg": 0,
+    "clear_height_m": 2.3
+   },
+   "floor_area_m2": 4.91,
+   "lowest_m": 0.054
+  },
+  {
+   "wearers": "as built",
+   "kind": "ring",
+   "suits": 3,
+   "size": {
+    "clear_diameter_m": 2.5,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 4.91,
+   "lowest_m": 0.008
+  },
+  {
+   "wearers": "tall",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.7,
+    "stand_twist_deg": -8
+   },
+   "floor_area_m2": 5.73,
+   "lowest_m": 0.064
+  },
+  {
+   "wearers": "tall",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.7,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 5.73,
+   "lowest_m": 0.034
+  },
+  {
+   "wearers": "tall",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.8,
+    "stand_twist_deg": -8
+   },
+   "floor_area_m2": 6.16,
+   "lowest_m": 0.072
+  },
+  {
+   "wearers": "tall",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.8,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 6.16,
+   "lowest_m": 0.067
+  },
+  {
+   "wearers": "tall",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.9,
+    "stand_twist_deg": -8
+   },
+   "floor_area_m2": 6.61,
+   "lowest_m": 0.059
+  },
+  {
+   "wearers": "tall",
+   "kind": "ring",
+   "suits": 6,
+   "size": {
+    "clear_diameter_m": 2.9,
+    "stand_twist_deg": -15
+   },
+   "floor_area_m2": 6.61,
+   "lowest_m": 0.057
+  }
+ ]
+}
