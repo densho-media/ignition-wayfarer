@@ -109,6 +109,7 @@ It builds no assembly itself any more: the legacy `ASSEMBLIES` table and the `[p
 | Family | ID | Host object | Frame |
 | --- | --- | --- | --- |
 | `ring_sector` | `WF-RING-<A\|B>.SECTOR.<ring>.<sector>` | `Sector_<ring>_<sector>` in the ring's asset `WF_HABITAT_<A\|B>`, under `Rotor_<ring>` | the sector frame: origin on the centreline at the deck, +X axial, +Y radially outward (down in spin), +Z tangential; turns with the ring |
+| `ring_bay` | `WF-RING-<A\|B>.BAY.<ring>.<ddd>`, ring angle 000 to 345 in steps of 15 | `Bay_<ring>_<ddd>` in the ring's asset, under `Rotor_<ring>`, made when a switched-on pack uses it | origin on the corridor floor (`ring_circulation.floor_r`) at the bay's ring angle, +X to the bow, +Y down in spin, +Z along the ring with growing angle; turns with the ring. The walk takes collision boxes from it (`walk_obstacles.bay_boxes`) |
 | `rotor_frame` | `WF-RING-<A\|B>.ROTOR.<ring>` | `Rotor_<ring>` in `WF_HABITAT_<A\|B>` | the ring centre (`rotor_interface.rotors` x), rest angle the index phase; motion `ROTOR_SPIN_X`: the driver turns it about +X, so detail on it spins, spins down and stops with the ring |
 | `drum_frame` | `WF-RING-<A\|B>.DRUM.<ring>` | `Drum_<ring>` in `WF_HABITAT_<A\|B>`, the despun transfer drum (human-entry rotors only) | same centre and rest angle; motion `DRUM_DESPUN_X`: it stays at the index angle while `drum_sync` is 0 and turns with its ring while it is 1 |
 | `asset_origin` | `<module>.<TARGET>.ORIGIN` | none (the collection origin) | identity. A component linked several times (the radiator blade) carries its detail on every copy |
@@ -134,7 +135,10 @@ centre and turning about +X only; the instance inherits the motion, and the runt
 
 **Attachment and build order.** `build.py` builds detail assets first, then components, subsystems and the vehicle:
 - **Linking.** Before each host is saved, `components/detail.attach()` links every pack assembly anchored on that host. The link is a collection instance, `Detail_<assembly>`, of kind `detail_instance`, parented to the anchor object with an identity local transform and parent inverse.
-- **Disabled packs.** A disabled pack is still built (empty) and linked, so switching it never rewrites the host.
+- **Disabled packs.** A pack with its own `enabled = false` is in no ship: it is neither built nor linked, and `checks` selects no build for it. Its
+  manifest, envelope and clearance screens still run (`module validate <pack>`, the unit tests). Switching it rebuilds its host
+  (`module build <pack> --integrate`); delete a leftover `assets/wayfarer/detail/WF_DETAIL_<assembly>.blend` after switching one off. A scope
+  switch (`[production].enabled`, `[production.m8].enabled`) still leaves its packs linked and empty.
 - **`DETAIL_<assembly>` targets.** Such a target rewrites only its own file and returns. The host and the vehicle pick the change up through the nested link.
 - **Host targets.** A host target also rebuilds the details anchored on it.
 - **Joined targets.** Several `DETAIL_*` targets, or several component and subsystem targets, may be joined with `+` (`DETAIL_M7_SPK+DETAIL_M7_XFR`, `CREW_TRANSFER+SERVICE`). `build.py` builds exactly those; `checks` selects that instead of a full build, so an edit to a pack with several assemblies rebuilds only its detail assets.
@@ -268,7 +272,7 @@ asset split) follows the same proof, recorded before the change. An engineering 
 6. `accept` the run.
 
 **Roll back.**
-- `git revert` the pack's commit, or set `enabled = false` in its manifest. A disabled pack builds empty, so the geometry diff shows the layer gone.
+- `git revert` the pack's commit, or set `enabled = false` in its manifest. A disabled pack is not linked, so the geometry diff shows the layer gone.
 - Retired generated files are moved to `milestones/` by a full build. Detail assets are backed up there like every asset (newest three).
 - A failed integration is undone by resetting the integration branch to the last accepted commit and rebuilding (`all`).
 

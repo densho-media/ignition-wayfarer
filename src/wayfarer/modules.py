@@ -35,6 +35,7 @@ IDENTITY = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0
 # The cap keeps the public repository small; a larger file waits for the storage decision (Git LFS or another store).
 AUTHORED_KEYS = ('id', 'file', 'sha256', 'authored_against', 'license', 'author', 'provenance')
 AUTHORED_MAX_BYTES = 2*1024*1024
+BAY_PITCH_DEG = 15
 
 
 def registry(root=ROOT):
@@ -58,6 +59,14 @@ def assemblies(packs_):
         for a, t in q.get('assembly', {}).items():
             out[a] = dict(t, pack=name, module=q['pack']['module'], scope=q['pack']['scope'])
     return out
+
+
+def switched_on(q):
+    return bool(q['pack'].get('enabled', True))
+
+
+def linked(packs_):
+    return assemblies({name: q for name, q in packs_.items() if switched_on(q)})
 
 
 def safe(assembly):
@@ -86,11 +95,11 @@ def ring_target(j):
 
 def anchor_host(anchor):
     """Host build target of an anchor ID: <module>.<TARGET>.ORIGIN, or one of a ring module's anchors <module>.SECTOR.<ring>.<sector>,
-    <module>.ROTOR.<ring> and <module>.DRUM.<ring>, hosted by that ring's own asset."""
+    <module>.BAY.<ring>.<ring angle in degrees>, <module>.ROTOR.<ring> and <module>.DRUM.<ring>, hosted by that ring's own asset."""
     parts = anchor.split('.')
     if parts[-1] == 'ORIGIN':
         return parts[-2]
-    if len(parts) >= 3 and parts[-3] == 'SECTOR':
+    if len(parts) >= 3 and parts[-3] in ('SECTOR', 'BAY'):
         return ring_target(int(parts[-2]))
     if len(parts) >= 2 and parts[-2] in ('ROTOR', 'DRUM'):
         return ring_target(int(parts[-1]))
@@ -109,6 +118,18 @@ def rx(angle):
 def matrix(location, rotation=None):
     m = rotation or [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
     return [[*m[i], float(location[i])] for i in range(3)]+[[0.0, 0.0, 0.0, 1.0]]
+
+
+def bay_anchors(s, module, ring):
+    import ring_circulation
+    floor_radius_m = ring_circulation.floor_r(s)
+    out = {}
+    for angle_deg in range(0, 360, BAY_PITCH_DEG):
+        angle_rad = math.radians(angle_deg)
+        out[f'{module}.BAY.{ring}.{angle_deg:03d}'] = dict(
+            module=module, family='ring_bay', host=ring_target(ring), object=f'Bay_{ring}_{angle_deg:03d}', parent=f'Rotor_{ring}',
+            matrix=rounded(matrix(ring_circulation.radial(0.0, floor_radius_m, angle_rad), rx(angle_rad)), 12))
+    return out
 
 
 def anchors(s, reg=None, root=ROOT):
@@ -136,6 +157,7 @@ def anchors(s, reg=None, root=ROOT):
         j = r['index']; mid = ring_module(reg, j); m = rounded(matrix((r['x'], 0.0, 0.0), rx(r['phase'])), 12)
         out[f'{mid}.ROTOR.{j}'] = dict(module=mid, family='rotor_frame', host=ring_target(j), object=f'Rotor_{j}', parent=None, matrix=m,
                                        motion='ROTOR_SPIN_X', rest_deg=round(math.degrees(r['phase']), 9))
+        out.update(bay_anchors(s, mid, j))
         if crew_transfer.vestibule(s, j)['human']:
             out[f'{mid}.DRUM.{j}'] = dict(module=mid, family='drum_frame', host=ring_target(j), object=f'Drum_{j}', parent=None, matrix=m,
                                           motion='DRUM_DESPUN_X', rest_deg=round(math.degrees(r['phase']), 9))
@@ -208,7 +230,7 @@ def write(s, root=ROOT):
 def detail_hosts(root=ROOT, packs_=None):
     """{detail asset stem: host asset stem}: a detail file belongs to the asset it is linked into (rotation, readback, inspection)."""
     packs_ = packs(root) if packs_ is None else packs_
-    return {asset_name(a): 'WF_'+anchor_host(t['anchor']) for a, t in assemblies(packs_).items()}
+    return {asset_name(a): 'WF_'+anchor_host(t['anchor']) for a, t in linked(packs_).items()}
 
 
 def inputs_hash(root, pack):
