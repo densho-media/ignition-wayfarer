@@ -11,6 +11,7 @@ import ring_rooms
 PACK = 'ring_a_exit'
 STORES, POST, STANDS = 'RA.EXIT.STORES', 'RA.EXIT.POST', 'RA.EXIT.STANDS'
 TIE_HEIGHT_M = 2.36
+WALL_PLATE_M = 0.012
 
 
 def params(s, room_name):
@@ -121,13 +122,18 @@ class Stand:
         return [self.room.point(*p) for p in corners], pd.BOX_FACES
 
 
+def room_ends(q):
+    first, last = q['along_m']
+    return first+WALL_PLATE_M, last-WALL_PLATE_M
+
+
 def wall_ties(room, stand, q):
     """The head of each upright held at the nearest wall: the lintel over the front, or the end of the room."""
     ties = []
     for across in (-0.24, 0.24):
         u, h, a = stand.at(across, -0.31, TIE_HEIGHT_M)
         walls = [(u-q['bay']['equipment_from_u_m'], (q['bay']['equipment_from_u_m'], h, a))]
-        walls += [(abs(a-end), (u, h, end)) for end in q['along_m']]
+        walls += [(abs(a-end), (u, h, end)) for end in room_ends(q)]
         ties.append(room.rod([(u, h, a), min(walls)[1]], 0.018, 6))
     return ties
 
@@ -154,7 +160,7 @@ def ring_exit(s):
     ladder_a, rungs = middle+q['ladder_from_middle_m'], q['rung_heights_m']
     room.add('Ladder', 'rungs', 'safety_orange', *[room.rod([(wall-0.085, h, ladder_a-0.20), (wall-0.085, h, ladder_a+0.20)], 0.016, 8) for h in rungs])
     room.add('Ladder', 'brackets', 'rx_steel', *[room.rod([(wall-0.012, h, a), (wall-0.085, h, a)], 0.012, 6) for h in rungs for a in (ladder_a-0.19, ladder_a+0.19)])
-    ends = (q['along_m'][0]+0.012, q['along_m'][1]-0.012)
+    ends = room_ends(q)
     for name, a in (('spoke_side', ends[0]), ('far_side', ends[1])):
         room.add('Tether_Points', name, 'safety_orange', *[room.hoop(a+(0.05 if a == ends[0] else -0.05), (u, 1.98, 0.0), 'u', 0.04, 0.009, 14, 6) for u in (0.20, 1.10)])
         room.add('Tether_Points', f'{name}_plates', 'rx_steel', *[room.block((u-0.05, u+0.05), (1.93, 2.03), (a-0.012, a+0.012)) for u in (0.20, 1.10)])

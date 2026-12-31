@@ -2447,7 +2447,7 @@ under the utility row.
   side by side and starts over as often as wanted. They run on the practice ship; the visitor's own flight waits unchanged. *A first burn*: 1, 6 or
   24 hours of full thrust on the voyage's own flight model (a training burn, not the ship's First Ignition). *Ask the Earth*: light time from the
   Moon, Mars, Jupiter, Pluto or the Oort point against three invented faults, each with the time the ship's models leave: lithium at its limit after
-  76 s, the ring's cooling 17 minutes, the air unit 9.6 hours. *Live on sunlight*: sunlight at the same places and the solar panels a coasting ship
+  76 s, the ring's cooling 17 minutes, the air unit 10.6 hours. *Live on sunlight*: sunlight at the same places and the solar panels a coasting ship
   would need (ESTIMATE: cells that keep 30 %, the 4.0 MW coast load). *Come home again*: the rocket equation with the ship's masses for the way out
   at 0.8, 1.6, 2.4 or 3.2 % of light speed; home after 11.9 years with 38 % left, after 6.1 years on empty tanks, after 8.1 years at 0.8 % home, or
   not at all. Reserve, food, wear and dust are left out, so none of it shows that the return is feasible; the exhaust speed is a TARGET. *A grain of
@@ -2506,8 +2506,8 @@ registry of equipment points): at the sector 3 ECLSS bay (`Prod_RA3_GDN_ECLSS`) 
 the bay shows the readout at a labelled ×60 rate.
 
 **DS-1 "Scrubber"** (`#interior-deadship`, `-- --deadship`; TUTORIAL, unscored) is a scenario on the same model. `data/deadship/
-ds1_scrubber.toml` holds only the scenario: start state, the injected fan fault and how long before the trainee arrives (4.5 h, so
-the ring starts at the model's 0.318 %), time scales, the bench node (`Prod_RA2_WRK_Tools_Workbench`), eight steps with their completion
+ds1_scrubber.toml` holds only the scenario: start state, the injected fan fault and how long before the trainee arrives (5 h, so
+the ring starts at the model's 0.313 %), time scales, the bench node (`Prod_RA2_WRK_Tools_Workbench`), eight steps with their completion
 conditions on engineering state or player actions, evidence and debrief texts with placeholders filled from the model. It refuses any
 engineering value (`deadship.py`). The export writes `wf_deadship_ds1.json` with the Python reference replay; `WfDeadship`
 (`godot/scripts/deadship/scrubber.gd`) replays it against the runtime model before starting. The trainee recognizes the warning,
