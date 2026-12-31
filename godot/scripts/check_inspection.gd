@@ -229,7 +229,7 @@ func _run() -> void:
 			fail("the work station does not show the inspection's result ('%s')" % h.refusal)
 	notes["max_jump_m"] = snappedf(h.max_jump, 0.0001)
 	if h.max_jump > WfExcursionCheck.MAX_JUMP_M:
-		fail("the walker's body jumped %.3f m" % h.max_jump)
+		fail("the walker's body jumped %.3f m, %s" % [h.max_jump, h.max_jump_at])
 	_end()
 
 ## Wait for a perspective's scene to be ready (the session names it), after `old` is gone.

@@ -264,8 +264,12 @@ func _climb_out() -> void:
 	step = UNSEALING
 	host.branch_to = host.ls
 
+func _trunk_way() -> WfLine:
+	var board: WfLine = host.lines["BOARD"]
+	return WfSuitRoomPlan.trunk_way(board.at(float(board.marks[LINE_ID]))[0], _tick_s)
+
 func _stand_in_the_room() -> void:
-	var way := WfSuitRoomPlan.trunk_way(_tick_s)
+	var way := _trunk_way()
 	_take(way, TO_THE_ROOM, way.length())
 
 ## Somebody who starts anew somewhere else leaves the suit where it hangs.
@@ -276,7 +280,7 @@ func _leave_everything() -> void:
 	_back_open = 0.0
 	cycle.shut_inner()
 	host.branch_to = -1.0
-	host.lines[LINE_ID] = WfSuitRoomPlan.trunk_way(_tick_s)
+	host.lines[LINE_ID] = _trunk_way()
 
 ## Suited in the airlock after a spacewalk that came back through it; otherwise in the middle of the room.
 func arrive(_at_s: float) -> float:

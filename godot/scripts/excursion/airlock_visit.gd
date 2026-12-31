@@ -32,7 +32,7 @@ static func add_line(host_: WfExcursion, passage: Dictionary, dt: float) -> void
 	var out := WfEvaPkg.v(WfEvaPkg.load_package()["ship"]["route"]["rail_up"]).normalized()
 	board.marks[LINE_ID] = from_s
 	if WfSuitRoomPlan.on():
-		host_.lines[LINE_ID] = WfSuitRoomPlan.trunk_way(dt)
+		host_.lines[LINE_ID] = WfSuitRoomPlan.trunk_way(node[0], dt)
 		return
 	var port := Vector3.RIGHT * float(passage["x"])
 	var way := WfLine.new()
