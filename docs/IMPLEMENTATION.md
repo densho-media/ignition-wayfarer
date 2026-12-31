@@ -730,8 +730,8 @@ all calories take about 15 bays of potatoes, all oxygen about 10. The Garden get
 number: what mushrooms and cultures yield.
 
 **Ring B's bays and one ring helping the other (#390).** Files ending in `_b` (and `safety_kit_ring_b_a/b`) extend ring A's machine by path: they set `ring`,
-`bay` and `stands_in` and add one part of their own to Open, the reason why ring B has it too (`twin_reasons.gd`). `ring_exit_b.gd` stands alone and shows the
-gap between the rings, whose rims pass each other at twice the rim speed. Their bays are the pack `ring_b_survival`, switched off.
+`bay` and `stands_in` and add one part of their own to Open, the reason why ring B has it too (`twin_reasons.gd`). `ring_exit_a.gd` and `ring_exit_b.gd` show the
+gap between the rings, whose rims pass each other at twice the rim speed. Ring B's bays are the pack `ring_b_survival`, switched off.
 
 | Story, in both air bays (`WfRingLending`, kept in `WfSession.habitat["rings_helping"]`) | What happens in the one live state |
 | --- | --- |
@@ -741,6 +741,11 @@ gap between the rings, whose rims pass each other at twice the rim speed. Their 
 The stories appear once both air bays are in the ship, or with `--closed-bays`. `ring_trim.py` writes both rings, each with its own turning and places;
 the food machines take a ring and `WfFoodBeds` adds the calories of every ring whose farms run. Check one ring or machine alone with
 `--check-machines --machines=RING_B` or part of a file name.
+
+**Rooms that lead on (#397, `scripts/rooms/`).** `WfRingPlaces` holds the ring exit's room (`ring_exit_room.gd`, with the ship's own hatch cover in
+`roof_hatch.gd`) and the chart table (`navigation_table.gd`). The walk asks it what Use does, which page is open and whether the visitor stands still;
+it is not made in the trainings. While somebody is in one of these places or at a machine, the walk hides its goal, status line, way marker and map
+(`_busy_with_one_thing`) and brings them back afterwards. `check_loop.gd` plays the whole way.
 
 **Rooms with something to do.** The Robocrat dock, signal room, ship brain and spin lab of ring B (`scripts/machines/rooms/`, one file each) extend
 `WfSenseRoom`, a `WfMachine` that goes from beat to beat. `shown()` gives a beat either as a page (`head`, `said`, `picture`, `choices`) or as something

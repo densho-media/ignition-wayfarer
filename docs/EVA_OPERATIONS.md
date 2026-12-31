@@ -186,9 +186,9 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
 - The direct starts (Explore Exterior, the walkway, the hatch, F9) are unchanged and keep the solid fitting.
 - All of it is PROTOTYPE and SIMULATION_ONLY. The 12 s cycle is a training pace. The SP-11 lock's size, doors and cycle stay OPEN, and the
   chamber is drawn by the runtime, not built in the vehicle.
-- Check: `scenes/excursion.tscn -- --check-airlock --tour` (`check_airlock.gd`, `WF_GODOT_AIRLOCK`).
+- Check: `scenes/excursion.tscn -- --check-airlock --without-suit-room --tour` (`check_airlock.gd`, `WF_GODOT_AIRLOCK`).
 
-**Through the suit room (#381, trial, off by default).** With `--with-suit-room` the same visit leads through a drum beside the airlock, 2.70 m
+**Through the suit room (#381, in the ship since #397).** The visit leads through a drum beside the airlock, 2.70 m
 across and 2.30 m high, with six suits in a circle (`lab/studies/suit-room/REPORT.md`). Use at the forward end of the trunk opens a passage
 round the frame into the room; Use at a suit opens its back and the visitor climbs in; three checks follow (back shut, oxygen flows, suit
 stays tight); then the suit floats soles first through a second passage into the airlock, and the pressure cycle above goes on unchanged.
@@ -200,8 +200,8 @@ Every way back in, also from the direct starts, ends in the room, out of the sui
   and shared by the six stands), `suit_checks.gd` (the console), `excursion/suit_room_visit.gd` (the visit).
 - The airlock's old hatch to the trunk stays shut as the second way out. The interlocks count the suit room's door as the inner hatch.
 - All of it is PROTOTYPE and drawn by the runtime. The width of the back hatch, the doors, the strength of the drum, the equipment on its
-  walls and every suit value stay OPEN, and the checks say so instead of showing figures. #397 decides whether it joins the ship.
-- Check: `scenes/excursion.tscn -- --check-suit-room --with-suit-room --tour` (`check_suit_room.gd`, `WF_GODOT_SUIT_ROOM`).
+  walls and every suit value stay OPEN, and the checks say so instead of showing figures. `--without-suit-room` opens the airlock as it was.
+- Check: `scenes/excursion.tscn -- --check-suit-room --tour` (`check_suit_room.gd`, `WF_GODOT_SUIT_ROOM`).
 
 **The suit taken apart (#394).** At the suit-up point Ops opens the suit of the spacewalk layer by layer: gas jets, backpack, outer shell, air
 bladder, cooling garment, body (`scripts/suit/`). Each layer has a drawing of what it does and one of what happens without it; put together
@@ -209,16 +209,22 @@ again, its backpack stands open and Climb in suits up. Any suit stand opens it w
 the parts of `eva_instructor.glb` sorted by their assembly (`suit_layers.gd`), so it is the same suit and no second model. The wearer's
 body is not exported: the cooling garment's shape, drawn in by 5 mm, stands for it. Values that `data/eva_suit.toml` keeps OPEN read "open".
 
-**Out of a turning ring (#382).** From the hatch in ring A's roof (70.9°) to the main airlock and back while the ring turns, and what happens
-to somebody who lets go. Emergency and practice only, SIMULATION_ONLY: in a real rescue the ring stops first. No page links to it yet; it opens
-with `#exterior-ring-exit` or `--ring-exit` (start kind `RING_EXIT`, `eva/ring_exit/`). `src/wayfarer/ring_crossing.py` works out the way, its
-clearances and the flights from the ship's own solids (`[ring_exit]` in `data/eva_ops.toml`, package `ring_exit`).
+**Out of a turning ring (#382, joined to the rooms by #397).** From the hatch in ring A's roof (70.8°) to the main airlock and back while the ring
+turns, and what happens to somebody who lets go. Emergency and practice only, SIMULATION_ONLY: in a real rescue the ring stops first.
+`src/wayfarer/ring_crossing.py` works out the way, its clearances and the flights from the ship's own solids (`[ring_exit]` in
+`data/eva_ops.toml`, package `ring_exit`); angles in the data count from the ring's own zero, the package has the ring as the ship is modelled.
 
+- From inside (`rooms/ring_exit_room.gd`): Use at a suit in ring A's exit room climbs in, the same three checks follow, the bay's front comes down
+  and latches, the air goes out and the hatch in the roof slides aside. The room is the air lock, with the interlocks of `airlock_cycle.gd`: front
+  and hatch are never open together. Stop lets the air back in at any point.
+- From outside: at the station beside the main airlock, "To the ring exit" goes the way back; at the open hatch "Into the ring" leads into the
+  exit room, where the air comes back, the front goes up and the visitor climbs out. A tow or a coming burn holds the way out, never the way in.
+- With its own menu, for the four places to let go: `#exterior-ring-exit` or `--ring-exit` (start kind `RING_EXIT`, `eva/ring_exit/`).
 - The way: 3.6 m over the roof, 21 m up the forward side of the 60° spoke, one step onto a still hoop round the fluid coupling, 102 m of still
   handrail out through the 1.7 m slot between the two rings, forward outside the frame and down between the tanks to ANC_AFT_03. The body's
   middle keeps 0.80 m from everything that turns and 0.77 m from everything still; the suit is 0.43 m deep there.
-- No still structure of the ship leads from the hub to the airlock: the spine lies bare only between the counter-turning rings. The hatch, both
-  handrails and the hoop are therefore PROTOTYPE gear that only the runtime draws. The engineering model is unchanged.
+- No still structure of the ship leads from the hub to the airlock: the spine lies bare only between the counter-turning rings. Both
+  handrails and the hoop are therefore PROTOTYPE gear that only the runtime draws. The hatch is the ship's own (`[ring_bays]`, 1.35 m clear).
 - The step: the arms take 1.0 m/s off in 1.2 s (125 N), when the spoke comes round to the handrail's foot, at most 15 s of waiting.
 - What the body feels is worked out in the ring's own frame (`WfFrames`): 0.44 g at the hatch's radius, 0.04 g at the hoop, and at 0.3 m/s along
   the spoke a push to the side that leans the pull from 4° at the roof to over 20° at the hub.
@@ -232,7 +238,9 @@ clearances and the flights from the ship's own solids (`[ring_exit]` in `data/ev
 | at the rim, r 30 m | 12.6 m/s | out of the shadow after 2.7 s | empty | empty | needs 129 s |
 
   Staying beside the rim would take 5.3 m/s² all the time; the strongest aid gives 0.1. That is why nobody gets in through the rim.
-- Check: `scenes/eva_ops.tscn -- --check-ring-exit` (`WF_GODOT_RING_EXIT`), and `RingExit` in `tests/test_eva_ops.py`.
+- Checks: `scenes/excursion.tscn -- --check-loop --tour` (`rooms/check_loop.gd`, `WF_GODOT_LOOP`) goes the whole loop: by touch from the trunk
+  through the suit room out, in through the roof, to the air bay, the chart table and the helm; by keys the other way about. `--only=touch|rooms|keys`
+  plays a part. `scenes/eva_ops.tscn -- --check-ring-exit` (`WF_GODOT_RING_EXIT`) covers the way and the flights, and `RingExit` in `tests/test_eva_ops.py`.
 
 ## Experience
 

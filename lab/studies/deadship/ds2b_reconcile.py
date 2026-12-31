@@ -37,7 +37,7 @@ def gate_run(strat, **over):
 
 def play_run(actions):
     """A playable script on shared_air.Run (as shared_air.play), scored on the gate's definitions."""
-    sc, p = sa.load(), sa.params()
+    sc, p = sa.load(), sa.params(with_bays=False)
     r, _, _ = sa.play(sc, p, actions)
     d = r.debrief()
     ch24 = 0.0
@@ -92,7 +92,7 @@ def main():
         'gate: purge to the TCC, all to A3': gate_run(dict(arcs=('O', 'O', 'Hb'), dest=('A3', 'A3', 'A3'), contain=1, t2=0)),
         'gate: isolate A1, all to A3': gate_run(dict(arcs=('Ha', 'Ha', 'Hb'), dest=('A3', 'A3', 'A3'), contain=1, t2=0)),
     }
-    cases = {n: a for n, _, a in sa.cases()}
+    cases = {n: a for n, _, a in sa.cases(sa.PUBLISHED_TOO_LATE_TO_RECONNECT_H)}
     play = {
         'play 3 separate (no reconnection)': play_run(cases['separate']),
         'play 17 separate_reconnect (4 h)': play_run(cases['separate_reconnect']),

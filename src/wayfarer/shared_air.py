@@ -72,10 +72,10 @@ def load(root=ROOT, path=SCENARIO):
     return sc
 
 
-def params(root=ROOT):
+def params(root=ROOT, with_bays=True):
     import life_support
     import spec
-    return ring_air.params(spec.load(Path(root))[0], life_support.load(Path(root)))
+    return ring_air.params(spec.load(Path(root))[0], life_support.load(Path(root)), with_bays)
 
 
 class Run:

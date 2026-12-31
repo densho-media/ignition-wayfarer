@@ -167,9 +167,9 @@ close-up, regression check, MODEL/TODO and Model Status update.
   equipment release (no machine list is selected, so a station would be a guess).
   Helm room and lookout (`docs/MODEL.md` HELM-001, LOOK-001): built as PROTOTYPE. Left: helm shell structure, seals, air, cooling, fire
   protection and redundancy; the hoop's strength round the skylight, ring balance, shutter drive; both masses in the budget.
-  Ring bays (`docs/MODEL.md` RING-BAYS): ring exit, air bay and navigation room are open as empty shells, the other places are named and shut. Left: their
-  equipment (one pack per bay), the exit's way out through the roof (the suit-room study asks for a 1.35 m hatch and 3.10 m of height, built are
-  1.20 m and 2.40 m), fronts' drive, seals and latches, ring balance and the 473 t against the 330 t allowance.
+  Ring bays (`docs/MODEL.md` RING-BAYS): ring exit, air bay and navigation room are open, furnished and joined to the suit room, the way outside
+  and the helm; the other places are named and shut, their packs switched off. Left: the next rooms; drive, seals and latches of the fronts and
+  the roof hatch, joints and fatigue of the collar round it, ring balance and the 473 t against the 330 t allowance.
 
 ## X — After Project FORTRESS: carried-forward objectives (FORTRESS closed by the owner 2026-12-05 17:12Z)
 
@@ -911,8 +911,7 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
     a visitor back in from the inspection starts at the trunk's EVA airlock); the airlock passage (#243) is drawn by the
     runtime only, its fitting and SP-11 lock stay a solid PROTOTYPE rod in the vehicle; the 2 s place lookup scans every
     part (6-7 ms SW), to be indexed if a real phone shows the hitch; real-phone switch times and long-session memory are PENDING (HW).
-  - Out of a turning ring (#382, `#exterior-ring-exit`, not linked): the room below the roof hatch and the way into it belong to step 1's
-    integration; hatch, handrails and the still hoop are runtime-only PROTOTYPE gear, because no still structure leads from the hub to the
+  - Out of a turning ring (#382, #397): the handrails and the still hoop are runtime-only PROTOTYPE gear, because no still structure leads from the hub to the
     airlock, so the ship needs an owner decision before any of it is built; the suit's grip on a turning spoke and the 125 N step are not
     tested by anybody; played on emulated phones only (HW PENDING, #144).
   - Flight and helm (WF-9, #93; lab/studies/flight-state REPORT section 9): the crew perspectives do not feel thrust (the walk and

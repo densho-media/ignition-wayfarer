@@ -1,6 +1,6 @@
 class_name WfAirlockCheck
 extends WfInspectionCheck
-## Headless check of the EVA airlock passage (-- --check-airlock --tour): a visitor goes by the touch buttons from the trunk through the
+## Headless check of the EVA airlock passage (-- --check-airlock --without-suit-room --tour): a visitor goes by the touch buttons from the trunk through the
 ## inner hatch, takes the suit apart, puts it together and climbs in (WfSuitView), then goes through the pressure cycle and the outer hatch
 ## along the rail to the equipment station, takes the drone and stows it, and comes back the same way. On the way: cancelled cycles,
 ## a checkpoint, a reload from the page store's text, a tow and a coming burn that hold the hatch, and afterwards

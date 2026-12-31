@@ -35,7 +35,7 @@ DT = 300.0             # the search step; the model's step is exact for any leng
 EPS_TREND = 1e-6       # %/h: a trend at or below this counts as settled
 DEGRADED = 0.5         # V3/V4: one of the unit's two swing beds out, the other cycling alone (half the duty): PROTOTYPE
 
-P = ra.params()
+P = ra.params(with_bays=False)
 IDS = P['ids']
 N = len(IDS)
 DOORS = [e['id'] for e in P['edges'] if e['kind'] == 'door']
