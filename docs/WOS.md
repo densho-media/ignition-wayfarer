@@ -111,7 +111,9 @@ screen and the rail 76 px of a landscape one. `body.wos[data-kind]` names the wo
   to the window. Picking uses the canvas rectangle. Full screen hides the shell.
 - `home`: the picture fills the screen, nothing scrolls.
 - `scenes` (Experience, Inside, Outside, Sets, the five questions): one picture per screen (`.scene`), with a heading, one sentence and one
-  button; what the page knows more about lies in closed folds (`.more`) below. A picture there carries no class chip, since the visitor has not chosen anything yet.
+  button. Experience is a wall instead (`.wall`, owner 2026-12-31): its six experiences stand on the first screen as picture cards, three
+  by two on a wide or a short screen, two by three on an upright one, and the whole card is the link; a phone card leaves out the sentence and grows to the
+  full workspace while it asks about the download. On every scenes page what the page knows more about lies in closed folds (`.more`) below. A picture there carries no class chip, since the visitor has not chosen anything yet.
 - `sim` (Fusion Ignition, Ignition, Dust, The Burn, Human limits): on a workstation the width limit goes, the stage takes the remaining height and the side panel docks right;
   on a terminal the stage is sticky (about 46 % of the height) and every control scrolls beneath it. No control is hidden at any size.
   A simulation page opens with its question and steps (section 9); this layout is its full lab.
@@ -167,7 +169,7 @@ technical user; nothing is gated by experience level.
   `tools/home_ignition_film.sh`). Colours are grey bodies at the model's temperatures; the times are compressed (OPEN). With reduced motion
   the button shows the glowing picture without the film's movement. Old anchors of the
   earlier scroll story lead to the page that holds the subject now (`MOVED_TO` in `web/index.html`).
-- **About** holds the world, the route and the ship in numbers; **Experience** ends with the one-minute ride film (`web/ride/`), which plays on request only.
+- **About** holds the world, the route and the ship in numbers; the last card of **Experience** opens the one-minute ride film (`web/ride/`) over the page, on request only.
 - **Marks.** Evidence marks pair a glyph with a word, never colour alone: ● established physics, ◐ modeled
   result, ◇ design target, ○ unresolved, ✦ fictional. Every page shares one set: the classes `ev ev-phys`, `ev-model`,
   `ev-target`, `ev-open`, `ev-fic` take their colour and border style from `site.css`. Records keep their finer words (SPECULATIVE, CALCULATED
