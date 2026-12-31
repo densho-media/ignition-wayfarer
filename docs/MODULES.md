@@ -288,7 +288,7 @@ way of the front and the grab rail, and few enough newtons on each fixing when t
 `[ring_bays]` is in the ship values it also compares the pack's room sizes with them. Under thrust the aft wall is down, so everything is held on the tracks in
 the deck and the forward wall, and stands or seats take their load from the corridor side.
 
-The first rooms are ready and switched off until the opened bays are in the ship:
+The rooms so far. In the ship: `ring_a_exit`, `ring_b_navigation` and ring A's machine bays (air, power, balance, heat, safety, water, waste); the others are switched off until their bays open:
 
 | Pack | Rooms | For the walk |
 | --- | --- | --- |
@@ -301,6 +301,8 @@ The first rooms are ready and switched off until the opened bays are in the ship
 | `ring_a_staple_farm` | five tiers of potatoes and wheat under lamps at 270° | `Prod_RA_STAPLE_Control_Board` carries the panel |
 | `ring_a_mushroom_bay` | leaf bin, steam drum, dark shelves and fan at 285° | `Prod_RA_MUSH_Steam_Drum` carries the panel |
 | `ring_a_pantry` | two rooms of sealed boxes beside the spoke at 300° | `Prod_RA_PANTRY_A_Latches` carries the panel |
+| `ring_a_power_bay` | both power lines with their breakers, open to view, at 105° | the panel hangs on `Prod_RA_POWER_Frame` |
+| `ring_a_heat_bay` | the machine that carries the ring's heat to its rim, at 165° | the panel hangs on `Prod_RA_HEAT_Frame` |
 | `ring_a_balance` | water store, pumps with a way to each of the three stores, and the opened hub at 135° | the panel hangs on `Prod_RA_BAL_Pumps`; `_Magnet_Bearing`, `_Catch_Bearing`, `_Power_Gap` and `_Turning_Pipe` are one object each |
 | `ring_a_safety` | the same leak kit in both rooms at 180°, 0.75 m or more free in front of it | the panels hang on `Prod_RA_SAFE_A_Board` and `Prod_RA_SAFE_B_Board` |
 | `ring_a_water` | used-water tank, pump, six membrane tubes with one roll laid open, spare rolls, tester and clean tank at 195° | the panel hangs on `Prod_RA_WATER_Membranes`; `_Used_Tank`, `_Pump`, `_Opened_Roll`, `_Spares`, `_Tester`, `_Clean_Tank` and `_Flows` are one object each |

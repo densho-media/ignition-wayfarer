@@ -1,6 +1,6 @@
 class_name WfBayFronts
 extends RefCounted
-## The fronts of the opened ring bays: parked overhead while the rings turn steadily, down and latched whenever they do not. A front waits for whoever stands in its bay, unless the bay is sealed on purpose (WfRingExitRoom). Display only, PROTOTYPE values.
+## The fronts of the opened ring bays: parked overhead while the rings turn steadily, down and latched whenever they do not. A front waits for whoever stands in its bay, unless the bay is sealed on purpose (WfRingExitRoom, WfFireDrill). Display only, PROTOTYPE values.
 
 const TRAVEL_S := 3.0
 const LATCHED := 1.0
@@ -9,6 +9,7 @@ const UNDER_THE_FRONT_M := WfExcursion.WALK_RADIUS_M - 0.05
 var bays: Array = []
 
 var _host: WfExcursion
+var _left_by_the_visitor := {}
 
 func _init(host: WfExcursion, by_source: Dictionary) -> void:
 	_host = host
@@ -40,21 +41,34 @@ func begin() -> void:
 		set_shut(bay, LATCHED if _wanted_shut() else 0.0)
 
 func step(dt: float) -> void:
+	if not _left_by_the_visitor.is_empty() and not (_host._at_a_console() and visitor_stands_in(_left_by_the_visitor)):
+		_left_by_the_visitor = {}
 	for bay in bays:
-		var goal := LATCHED if bay["sealed"] or _wanted_shut() and not _occupied(bay) else 0.0
+		var goal := LATCHED if bay["sealed"] or _wanted_shut() and not is_occupied(bay) else 0.0
 		if bay["shut"] != goal:
 			set_shut(bay, move_toward(bay["shut"], goal, dt / TRAVEL_S))
 
 func seal(bay: Dictionary, sealed: bool) -> void:
 	bay["sealed"] = sealed
 
-func here() -> Dictionary:
-	if _host.move != "WALK":
-		return {}
+## The visitor at a panel walks backwards out of the bay before its front comes down; closing the panel ends it.
+func walk_out_of(bay: Dictionary) -> void:
+	_left_by_the_visitor = bay
+
+func is_being_left(bay: Dictionary) -> bool:
+	return _left_by_the_visitor == bay
+
+func way_out() -> Vector3:
+	return Vector3.ZERO if _left_by_the_visitor.is_empty() else Vector3.LEFT
+
+func at(ring: int, place: Vector3) -> Dictionary:
 	for bay in bays:
-		if _stands_in(bay, WfFrames.ring_index(_host.walk_zone), _host.actor.global_position, 0.0):
+		if _stands_in(bay, ring, place, 0.0):
 			return bay
 	return {}
+
+func here() -> Dictionary:
+	return at(WfFrames.ring_index(_host.walk_zone), _host.actor.global_position) if _host.move == "WALK" else {}
 
 func beside() -> Dictionary:
 	if _host.move != "WALK":
@@ -70,9 +84,13 @@ func all_latched() -> bool:
 func _wanted_shut() -> bool:
 	return _host.ctl.ring_state != "ROTATING" or _host.ctl.queue.has("RINGS_SPIN_DOWN")
 
-func _occupied(bay: Dictionary) -> bool:
-	if _host.move == "WALK" and _stands_in(bay, WfFrames.ring_index(_host.walk_zone), _host.actor.global_position, UNDER_THE_FRONT_M):
-		return true
+func is_occupied(bay: Dictionary) -> bool:
+	return visitor_stands_in(bay) or somebody_else_stands_in(bay)
+
+func visitor_stands_in(bay: Dictionary) -> bool:
+	return _host.move == "WALK" and _stands_in(bay, WfFrames.ring_index(_host.walk_zone), _host.actor.global_position, UNDER_THE_FRONT_M)
+
+func somebody_else_stands_in(bay: Dictionary) -> bool:
 	return _host.mentor != null and _host.mentor.people().any(func(person: WfDeckPerson): return _stands_in(bay, person.ring, person.here(), UNDER_THE_FRONT_M))
 
 func _stands_in(bay: Dictionary, ring: int, at: Vector3, short_of_the_front_m: float) -> bool:

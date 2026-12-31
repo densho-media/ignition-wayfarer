@@ -20,6 +20,7 @@ const TURN_COST := 0.35
 const KEEP_BEARING_BONUS := 0.12
 const SHOULDERS := {1.0: 0.40, -1.0: 0.30, 0.0: 0.0}      # right, left, straight behind: what each metre beside the body is worth
 const BEARINGS_A_FRAME := 5
+const BEARINGS_A_FRAME_CRAMPED := 13
 const CRAMPED_ROOM_M := 0.8
 const TIGHT_FORGOTTEN_M := 0.4
 const TURN_RATE := 7.0
@@ -129,8 +130,9 @@ func follow(space: PhysicsDirectSpaceState3D, body: RID, at: Vector3, look: Basi
 	var side := look.x - up * look.x.dot(up)
 	side = side.normalized() if side.length() > 0.1 else look.x
 	_shoulder_room = {1.0: _sweep(space, pivot, side * SHOULDER_M, body), -1.0: _sweep(space, pivot, -side * SHOULDER_M, body), 0.0: 0.0}
-	_search(space, body, look, up, side, reach, room_lift, SIDESTEPS_DEG.size() * LIFTS_DEG.size() if fresh else BEARINGS_A_FRAME)
-	var haste := TURN_RATE_CRAMPED if room_m < CRAMPED_ROOM_M else TURN_RATE
+	var is_cramped := room_m < CRAMPED_ROOM_M
+	_search(space, body, look, up, side, reach, room_lift, SIDESTEPS_DEG.size() * LIFTS_DEG.size() if fresh else BEARINGS_A_FRAME_CRAMPED if is_cramped else BEARINGS_A_FRAME)
+	var haste := TURN_RATE_CRAMPED if is_cramped else TURN_RATE
 	var ease_turn := 1.0 if fresh else 1.0 - exp(-dt * haste)
 	_sidestep = lerpf(_sidestep, _want_sidestep, ease_turn)
 	_lift = lerpf(_lift, _want_lift, ease_turn)

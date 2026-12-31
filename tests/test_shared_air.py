@@ -257,21 +257,21 @@ class SharedAirTests(unittest.TestCase):
     def test_the_reconnection_boundary(self):
         # without a reconnection the sealed sector passes 0.5 % at tc; mixing after a reconnection takes minutes, so the last reconnection
         # that keeps everyone under the limit (t_ok, on the 10 s step) lies before tc; just before, at and just after it
-        tc = self._sealed_to(8.0).co2_limit_crossed_at
+        tc = self._sealed_to(sa.TOO_LATE_TO_RECONNECT_H).co2_limit_crossed_at
         self.assertIsNotNone(tc)
         lo, hi = tc - 600.0, tc                                   # lo stays under the limit, hi passes it
-        self.assertIsNone(self._sealed_to(8.0, lo).co2_limit_crossed_at)
-        self.assertIsNotNone(self._sealed_to(8.0, hi).co2_limit_crossed_at)
+        self.assertIsNone(self._sealed_to(sa.TOO_LATE_TO_RECONNECT_H, lo).co2_limit_crossed_at)
+        self.assertIsNotNone(self._sealed_to(sa.TOO_LATE_TO_RECONNECT_H, hi).co2_limit_crossed_at)
         while hi - lo > 10.0 + 1e-6:
             mid = lo + 10.0*round((hi - lo)/20.0)
-            if self._sealed_to(8.0, mid).co2_limit_crossed_at is None:
+            if self._sealed_to(sa.TOO_LATE_TO_RECONNECT_H, mid).co2_limit_crossed_at is None:
                 lo = mid
             else:
                 hi = mid
         t_ok = lo
         self.assertLess(t_ok, tc)
         for when, crossed in ((t_ok - 10.0, False), (t_ok, False), (t_ok + 10.0, True)):
-            r = self._sealed_to(8.0, when)
+            r = self._sealed_to(sa.TOO_LATE_TO_RECONNECT_H, when)
             self.assertEqual(r.co2_limit_crossed_at is not None, crossed, when)
             self.assertAlmostEqual(next(e[0] for e in r.log if e[1] == 'reconnect'), when)
             self.assertLessEqual(r.co2_peak, self.p['co2_max'] if not crossed else 1.0)

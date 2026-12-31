@@ -1,0 +1,153 @@
+{
+ "schema": "WF_RING_ALONE",
+ "status": "SIMULATION, PROTOTYPE values",
+ "question": "Can ring A keep its people alive on its own, and what do the others show when one machine stops?",
+ "6 people": {
+  "celsius": [
+   22.85,
+   25.71
+  ],
+  "humidity": [
+   0.3728,
+   0.42
+  ],
+  "co2_share": [
+   0.001496,
+   0.001508
+  ],
+  "clean_water_kg": [
+   149.7,
+   314.4
+  ],
+  "wet_waste_kg": [
+   0.0,
+   2.68
+  ],
+  "days": 30,
+  "clean_tank_empty_after_days": null,
+  "worst_ledger_kg": 5.078788944956614e-09
+ },
+ "12 people": {
+  "celsius": [
+   22.85,
+   26.34
+  ],
+  "humidity": [
+   0.3755,
+   0.42
+  ],
+  "co2_share": [
+   0.00301,
+   0.003032
+  ],
+  "clean_water_kg": [
+   0.07433,
+   149.8
+  ],
+  "wet_waste_kg": [
+   0.0,
+   2.702
+  ],
+  "days": 30,
+  "clean_tank_empty_after_days": 10.4,
+  "worst_ledger_kg": 1.2415739547577687e-09
+ },
+ "limits": {
+  "warmest_c": 27.0,
+  "hottest_borne_c": 35.0,
+  "co2_share": 0.005,
+  "headache_co2_share": 0.01
+ },
+ "one machine stopped, 6 people": {
+  "power line A": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 1.2,
+   "hours_to_too_warm": 0.2,
+   "hours_to_unbearable_heat": 1.2,
+   "clean_water_kg": [
+    163.9,
+    162.0
+   ],
+   "wet_waste_kg": [
+    0.0,
+    0.3
+   ]
+  },
+  "both power lines": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 8.2,
+   "hours_to_too_warm": 0.8,
+   "hours_to_unbearable_heat": 8.2,
+   "clean_water_kg": [
+    163.9,
+    155.2
+   ],
+   "wet_waste_kg": [
+    0.0,
+    2.0
+   ]
+  },
+  "cooling (both loops)": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 0.9,
+   "hours_to_too_warm": 0.2,
+   "hours_to_unbearable_heat": 0.9,
+   "clean_water_kg": [
+    163.9,
+    163.2
+   ],
+   "wet_waste_kg": [
+    0.0,
+    0.0
+   ]
+  },
+  "air unit": {
+   "hours_to_the_co2_limit": 10.9,
+   "hours_to_headaches": 26.4,
+   "hours_shown": 72.0,
+   "hours_to_too_warm": null,
+   "hours_to_unbearable_heat": null,
+   "clean_water_kg": [
+    163.9,
+    187.7
+   ],
+   "wet_waste_kg": [
+    0.0,
+    0.0
+   ]
+  },
+  "water membranes": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 72.0,
+   "hours_to_too_warm": null,
+   "hours_to_unbearable_heat": null,
+   "clean_water_kg": [
+    163.9,
+    91.1
+   ],
+   "wet_waste_kg": [
+    0.0,
+    0.0
+   ]
+  },
+  "waste dryer": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 72.0,
+   "hours_to_too_warm": null,
+   "hours_to_unbearable_heat": null,
+   "clean_water_kg": [
+    163.9,
+    174.1
+   ],
+   "wet_waste_kg": [
+    0.0,
+    28.9
+   ]
+  }
+ }
+}

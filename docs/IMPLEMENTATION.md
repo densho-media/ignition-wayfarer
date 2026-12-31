@@ -696,9 +696,17 @@ rounds in the form of `crew_routines.py`, which does not read them yet.
 
 A machine whose bay is still closed names a corridor lamp beside it in `stands_in`: visitors see nothing of it, the check and
 `scenes/excursion.tscn -- --tour --closed-bays` find its panel there, and with the bay in the package it moves into it by itself. Cooling
-(A 165°, pack `ring_a_heat_bay`) and power (A 105°, pack `ring_a_power_bay`) wait that way. `WfRingTells` is what the walk itself notices of the
+(A 165°, pack `ring_a_heat_bay`) and power (A 105°, pack `ring_a_power_bay`) waited that way until #399 opened their bays. `WfRingTells` is what the walk itself notices of the
 live ring: lamps go dark with their load, and a sentence says once when it gets warm or stale. The power panel cuts a line with the service log's
 `open` and `reset`; its load switches act in both rings, because both hang on the same two lines.
+
+**Fire practice (#399).** `WfFireDrill` (`fire_drill.gd`) hangs on every machine of a machine bay named in `data/bay_fire.toml` and is reached from
+its panel. `WfBayFire` (`systems/bay_fire.gd`) repeats `src/wayfarer/bay_fire.py` step by step and is checked against its checkpoints. The machine
+stops through the live ring's own service log, so every other panel shows it; the front is the bay's real front (`WfBayFronts.at`) and waits while
+somebody stands inside. The practice runs on when the visitor walks off (`pass_time`).
+
+**Only the prompt.** In front of a machine or one of the rooms' places the walk shows its prompt alone: tour hint, way marker, ring map and status
+line step aside (`_reads_a_prompt` in `excursion.gd`) and come back as soon as the visitor walks on.
 
 **Water and waste (#385).** Both panels show SYS-004 as it runs in ring A. At the water bay (A 195°, pack `ring_a_water`) slime grows by days until the
 membranes pass less than people use and used water piles up; time waits with three days of clean water left, and fresh membranes fill the tank again.

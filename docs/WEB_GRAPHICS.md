@@ -53,7 +53,7 @@ headers. Budgets in `tools/web_export.py` (raw bytes): start page 76 kB (`index.
 and deploys only `main`.
 
 Ship, the light 3D page (`web/explore/explore.js`, #133 from the #128 study): the viewer's own COAST GLB re-encoded at build time by the
-pinned gltf-transform 4.2.1 `meshopt` (reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
+pinned gltf-transform 4.2.1 `meshopt` (positions on a grid of 0.5 mm or, on meshes longer than 8 m, 16,383 steps; reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
 lockfile) into a file with the same nodes, meshes, materials and triangles (the build compares them), decoded by three.js's 6 kB meshopt
 module (no wasm fetch). Same lights, tone mapping, field of view, framing and `#cam=` bookmarks as the viewer; drive effect nodes hidden as
 with the drive off; the shared 3D controls of every page (`web/viewer/view-controls.js`, docs/WOS.md); render on
@@ -241,7 +241,7 @@ Detail is drawn at export and never changes the ship model, a baseline, a node o
 | --- | --- | --- | --- |
 | Example | the aft Brow's bolts, rims and letters (#349) | ring A's corridor plates (#350) | the spacewalk suit (#348) |
 | Shapes come from | `src/wayfarer/export/ship3d_surface.py`, from the production elements that are there | `src/wayfarer/corridor_fittings.py`, a pure module: kinds, plates, and `RULES` with a reason for every place | the exported figure |
-| Prepared by | `tools/meshopt/ship3d.mjs`: replaces the surface inside its existing nodes, one Draco grid per mesh (16-bit positions, 9-bit normals) | one JSON file; three detail levels per shared plate, state in one small texture | `tools/suit_surface.py`: drops unused colours, crops the sheets, compresses them (UASTC) |
+| Prepared by | `tools/meshopt/ship3d.mjs`: replaces the surface inside its existing nodes, one Draco grid per mesh (16-bit positions, no finer than 0.25 mm, 9-bit normals), no picture coordinates on surfaces without a picture | one JSON file; three detail levels per shared plate, state in one small texture | `tools/suit_surface.py`: drops unused colours, crops the sheets, compresses them (UASTC) |
 | Refused when | a node is lost, a shared point comes apart, or the position error passes its limit | a plate lies on a door, sign, rib, lookout or another plate, or stands further out than the handrail | the figure uses something the converter doesn't know |
 | Without it | the plain export, same nodes | the wall as it was | a browser without compressed textures unpacks them itself (`godot/scripts/eva/suit_surface.gd`) |
 

@@ -3,7 +3,7 @@ extends WfMachine
 ## A safety kit beside a door of a ring. It mends the section behind that door, so it stays in reach while the section is shut: the visitor makes a
 ## practice hole there, finds it by the dust, foams it and lets new air in. The hole and the lost air stay (WfRingLeak).
 
-const PACE_H_S := 1.0 / 30.0
+const PACE_H_S := 1.0 / 20.0
 const LABELS := {"WHOLE": "Practise a leak", "FOAMING": "Foam sets ...", "SEALED": "Let new air in", "REFILLING": "Air flows in ...", "PATCHED": "Send a plate out"}
 const ICONS := {"WHOLE": "alert", "FOAMING": "lap", "SEALED": "run", "REFILLING": "lap", "PATCHED": "part_in"}
 const WALL := "wall "

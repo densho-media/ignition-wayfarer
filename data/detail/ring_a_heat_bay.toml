@@ -1,10 +1,10 @@
 # Detail pack ring_a_heat_bay (docs/MODULES.md): the machine that carries ring A's heat to its rim, in the bay at 165 degrees, open to view behind the bay's clear front.
-# Switched off until the bay is opened (#399). Every value is a PROTOTYPE choice; place of a part = metres along the ring from 165 degrees.
+# In the ship since #399. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 165 degrees.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

@@ -523,7 +523,7 @@ def seal(t, *sfx):
     return [[t, 'damper', x, False] for x in sfx]
 
 
-TOO_LATE_TO_RECONNECT_H = 8.0
+TOO_LATE_TO_RECONNECT_H = 10.0
 PUBLISHED_TOO_LATE_TO_RECONNECT_H = 6.0
 
 

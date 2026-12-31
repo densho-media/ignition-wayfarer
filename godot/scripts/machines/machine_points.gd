@@ -81,6 +81,7 @@ func _take_in(machine: WfMachine) -> void:
 	machine.settle_in(self)
 	if not machine.prepare():
 		return
+	machine.fire_practice = WfFireDrill.in_the_bay_of(machine, host.bay_fronts.at(WfFrames.ring_index(machine.ring), centre_of(mesh)), host.bay_fronts)
 	var sign := WfMachineSign.new(machine)
 	sign.hang_on(mesh, _up_in(mesh))
 	machines.append({"machine": machine, "mesh": mesh, "sign": sign})
@@ -172,7 +173,7 @@ func advance(i: int) -> String:
 	if machine_at(i) is WfSenseRoom:
 		_sheet_of_the_machines = sheet
 		sheet = machines[i - stations.size()]["sheet"]
-	sheet.open_at(machine_at(i))
+	sheet.open_at(machine_at(i).in_charge())
 	return title(i)
 
 func next_label() -> String:
@@ -202,6 +203,12 @@ func update(p: Vector3, zone: String, size: Vector2) -> void:
 		close()
 	if tells != null:
 		tells.update(zone, not is_machine(open))
+
+func pass_time(frame_s: float) -> void:
+	var practices := machines.map(func(q): return q["machine"].fire_practice).filter(func(practice): return practice != null)
+	for practice: WfFireDrill in practices:
+		practice.step(frame_s)
+	live.unwatched_s_per_s = WfFireDrill.PACE_H_S * WfLiveRing.HOUR_S if practices.any(func(practice): return practice.is_on()) else 1.0
 
 func count_line() -> String:
 	var fares := tells.line(host.walk_zone) if tells != null else ""

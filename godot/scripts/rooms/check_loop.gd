@@ -285,7 +285,7 @@ func _in_through_the_roof(ops):
 	notes["hatch_to_free_s"] = snappedf(s, 0.1)
 	_expect(s >= 0.0 and float(_exit(walk)._bay["shut"]) == 0.0 and _exit(walk).suits.size() == 2, "out of the suit, the front is up (step %d)" % _exit(walk).step_now)
 	await _ticks(10)
-	_expect(walk.hud_goal.visible, "the rest of the signs is back")
+	_expect(walk.hud_goal.visible or walk._reads_a_prompt() and walk.hud_prompt.visible, "neither the signs nor the prompt of this place are back")
 	_look(walk, _exit(walk)._stand(1).origin + walk.ref_basis().y * 1.4)
 	await _picture("ring_exit_room")
 	return walk

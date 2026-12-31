@@ -16,6 +16,7 @@ var stops_with := [0]                   # the levers that stop it altogether, fo
 var stands_in := ""                     # a part of the ship at the place of a bay that is not built yet: checks and previews find the panel there
 var sign_faces_x := 0.0                 # -1 or 1 along the ship where the sign does not look towards the middle of the ring
 var live: WfLiveRing
+var fire_practice: WfFireDrill = null    # where its bay can close and be flooded alone
 
 func letter() -> String:
 	return ring.right(1)
@@ -34,6 +35,14 @@ func settle_in(_points: WfMachinePoints) -> void:
 ## Further places on Touch beside the levers: [WfMenuPlace, what it does]. One that ends in leave closes the panel.
 func more_to_touch(_leave: Callable) -> Array:
 	return []
+
+## The panel beside this one, [WfMenuPlace, WfMachine]: a machine's fire practice, and back.
+func turns_to() -> Array:
+	return [WfMenuPlace.make("Practise a fire", "flame"), fire_practice] if fire_practice != null else []
+
+## Whose panel opens in front of it: a bay that is shut for a fire practice shows only that.
+func in_charge() -> WfMachine:
+	return fire_practice if fire_practice != null and fire_practice.is_on() else self
 
 ## What its panel lets the visitor hear, told to the walk's sounds while it is open.
 func sounds(_heard: WfWalkSounds) -> void:

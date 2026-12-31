@@ -147,6 +147,9 @@ func showing_outside() -> bool:
 	return open >= 0 and step == 2 and str(stations[open]["rec"]["show_me"]["kind"]) == "outside"
 
 ## Close when the trainee walks away from the open station.
+func pass_time(_frame_s: float) -> void:
+	pass
+
 func update(p: Vector3, zone: String, size: Vector2) -> void:
 	if open < 0:
 		return

@@ -759,7 +759,7 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   POL-015 selection pending), the out-of-date 55/47 SPACE statuses and the thermal owner conflicts in the plan to report; the drive
   waste heat, loop heat capacity and sunlight inputs for a real thermal clock (40!B11/B13/B15, OPEN); life support waits on the O₂ and water stores, O₂ recovery, Garden yield and ECLSS power (38 S02/S03/
   S05/S10, OPEN); D one fault chain from 39; F light time and detection uncertainty from the
-  Eye workbook. Water, waste and food run as a PROTOTYPE model since #395 (SYS-004); its OPEN list is in `data/ring_provisions.toml` (water recovery of the ship's own membranes first), the water and waste bays wait switched off in the packs `ring_a_water` and `ring_a_waste` (#385) until step 2 opens them (#399), and the farm
+  Eye workbook. Water, waste and food run as a PROTOTYPE model since #395 (SYS-004); its OPEN list is in `data/ring_provisions.toml` (water recovery of the ship's own membranes first), and the farm
   bays need cooling of their own before all their lamps can burn. No library is imported; the first import needs `references/THIRD_PARTY.md` (POL-010/011).
   **Done when:** each milestone has its owner rows, a playable view, checks against the owner values and its OPEN list.
 

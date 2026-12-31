@@ -1,8 +1,13 @@
+// Explore's first look: Ship 3D's file with meshopt instead of Draco. Positions lie on a grid of at least 0.5 mm, so that a small part doesn't pay for
+// a precision nobody sees; a mesh longer than 8 m gets 16,383 steps along its longest side.
+// node encode.mjs <ship3d.glb> <out.glb>
 import { NodeIO } from '@gltf-transform/core';
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { ALL_EXTENSIONS, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { meshopt } from '@gltf-transform/functions';
 import draco3d from 'draco3dgltf';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+
+const FINEST_STEP_M = 0.0005, STEPS_TO_EACH_SIDE = 8191, LARGEST_INT16 = 32767;
 
 const [input, output] = process.argv.slice(2);
 await MeshoptEncoder.ready;
@@ -11,7 +16,35 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
   'meshopt.decoder': MeshoptDecoder,
   'meshopt.encoder': MeshoptEncoder,
 });
+
+function gridOf(positions) {
+  const corners = positions.flatMap((accessor) => [accessor.getMin([]), accessor.getMax([])]);
+  const low = [0, 1, 2].map((axis) => Math.min(...corners.map((corner) => corner[axis])));
+  const high = [0, 1, 2].map((axis) => Math.max(...corners.map((corner) => corner[axis])));
+  const longestHalf = Math.max(...high.map((value, axis) => (value - low[axis]) / 2));
+  return { middle: high.map((value, axis) => (value + low[axis]) / 2), step: Math.max(FINEST_STEP_M, longestHalf / STEPS_TO_EACH_SIDE) };
+}
+
+const onGrid = (accessor, { middle, step }) =>
+  accessor.clone().setArray(Int16Array.from(accessor.getArray(), (value, i) => Math.round((value - middle[i % 3]) / step))).setNormalized(true);
+
+function placeFromGrid(node, { middle, step }) {
+  if (node.listChildren().length) throw new Error(`${node.getName()} carries a mesh and other nodes`);
+  const matrix = node.getMatrix();
+  for (const row of [0, 1, 2]) matrix[12 + row] += middle.reduce((moved, value, axis) => moved + matrix[4 * axis + row] * value, 0);
+  node.setMatrix(matrix.map((value, i) => (i < 12 ? value * step * LARGEST_INT16 : value)));
+}
+
+function putOnGrid(mesh) {
+  const positions = [...new Set(mesh.listPrimitives().map((primitive) => primitive.getAttribute('POSITION')))];
+  const grid = gridOf(positions), packed = new Map(positions.map((accessor) => [accessor, onGrid(accessor, grid)]));
+  for (const primitive of mesh.listPrimitives()) primitive.setAttribute('POSITION', packed.get(primitive.getAttribute('POSITION')));
+  for (const parent of mesh.listParents()) if (parent.propertyType === 'Node') placeFromGrid(parent, grid);
+}
+
 const document = await io.read(input);
 document.getRoot().listExtensionsUsed().find((extension) => extension.extensionName === 'KHR_draco_mesh_compression')?.dispose();
-await document.transform(meshopt({ encoder: MeshoptEncoder }));
+document.getRoot().listMeshes().forEach(putOnGrid);
+document.createExtension(KHRMeshQuantization).setRequired(true);
+await document.transform(meshopt({ encoder: MeshoptEncoder, quantizePosition: 16 }));
 await io.write(output, document);

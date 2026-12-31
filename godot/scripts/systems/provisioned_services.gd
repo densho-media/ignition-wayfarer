@@ -55,10 +55,13 @@ func take_in(st: Dictionary, flows: Dictionary, from: PackedFloat64Array, dt: fl
 	st["pv"] = pv
 
 ## An event as in WfRingProvisions.apply() without its time (["swap", "A"], ["lamps", "A", bed, level] ...), or ["ahead", days]: water, waste
-## and food go on for whole days in the air and with the power of this moment, while the air itself waits.
+## and food go on for whole days in the air and with the power of this moment, while the air itself waits. ["release", "A", kg] lets carbon dioxide
+## into the ring.
 func provide(st: Dictionary, event: Array) -> String:
 	if event[0] == "ahead":
 		_go_ahead(st, float(event[1]))
+	elif event[0] == "release":
+		st["ring"][event[1]]["m_c"] += float(event[2])
 	else:
 		provisions.apply(st, st["pv"], [st["t_s"]] + event)
 	return ""
