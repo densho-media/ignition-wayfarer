@@ -3,12 +3,13 @@
 // Every node's place is written in the fewest digits that give the same single-precision number, which is what a graphics card reads.
 // node encode.mjs <ship3d.glb> <out.glb>
 import { NodeIO } from '@gltf-transform/core';
-import { ALL_EXTENSIONS, KHRMeshQuantization } from '@gltf-transform/extensions';
-import { meshopt } from '@gltf-transform/functions';
+import { ALL_EXTENSIONS, EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { quantize, reorder } from '@gltf-transform/functions';
 import draco3d from 'draco3dgltf';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 
 const FINEST_STEP_M = 0.0005, STEPS_TO_EACH_SIDE = 8191, LARGEST_INT16 = 32767;
+const ALREADY_PLACED_POSITIONS_EXCLUDED = /^(TEXCOORD|JOINTS|WEIGHTS|COLOR)(_\d+)?$/;
 
 const [input, output] = process.argv.slice(2);
 await MeshoptEncoder.ready;
@@ -63,6 +64,7 @@ const document = await io.read(input);
 document.getRoot().listExtensionsUsed().find((extension) => extension.extensionName === 'KHR_draco_mesh_compression')?.dispose();
 document.getRoot().listMeshes().forEach(putOnGrid);
 document.createExtension(KHRMeshQuantization).setRequired(true);
-await document.transform(meshopt({ encoder: MeshoptEncoder, quantizePosition: 16 }));
+await document.transform(reorder({ encoder: MeshoptEncoder, target: 'size' }), quantize({ pattern: ALREADY_PLACED_POSITIONS_EXCLUDED }));
+document.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
 document.getRoot().listNodes().forEach(shortenPlace);
 await io.write(output, document);
