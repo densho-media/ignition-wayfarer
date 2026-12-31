@@ -302,19 +302,19 @@ def corridor(s):
 
 def signs(s):
     """(wall, t0, t1, low, high) of the door plates and lookout plates on the corridor's walls."""
-    out = []; _, section, _ = corridor(s); floor = section['floor_r']
+    out = []; fill, section, _ = corridor(s); floor = section['floor_r']
     for q in route_fitout.corridor_elements(s, RING):
         name = q['name']
-        if f'Door_Plate_{FILL}' not in name and not ('Lookout' in name and circulation.bay(s, RING, FILL)):
-            continue
         x, y, z = q['centre']; t = math.atan2(z, y) % math.tau; half = q['size'][0]/2/floor; high = floor-math.hypot(y, z)
+        if not fill['t0'] < t < fill['t1'] or name.endswith('_Name') and '_Bay_' in name:
+            continue
         out.append((AFT if abs(x-section['clear_u'][0]) < .1 else FORWARD, t-half, t+half, high-q['size'][1]/2, high+q['size'][1]/2))
     return out
 
 
 def wall_places(s):
     """Every place a plate fits, as (wall, angle, height, stand-off, room, panel): three beside each other and four rows between two ribs."""
-    _, section, runs = corridor(s); floor = section['floor_r']; out = []; c = circulation.p(s)['fitout']; taken = signs(s); bay = circulation.bay(s, RING, FILL)
+    _, section, runs = corridor(s); floor = section['floor_r']; out = []; c = circulation.p(s)['fitout']; taken = signs(s); rooms = circulation.openings(s, RING, FILL)
     for room, g in enumerate(runs):
         n = int((g['t1']-g['t0'])*floor/s['route_fitout']['sector_frame_pitch_m'])
         for i in range(n):
@@ -322,7 +322,7 @@ def wall_places(s):
             for wall in (AFT, FORWARD):
                 for column in (0, -1, 1):
                     t = middle+column*COLUMN_PITCH_M/floor; lo, hi = t-PLATE_W_M/2/floor, t+PLATE_W_M/2/floor
-                    if (lo-g['t0'])*floor < DOOR_CLEAR_M or (g['t1']-hi)*floor < DOOR_CLEAR_M or wall == FORWARD and bay and lo < bay[1] and bay[0] < hi:
+                    if (lo-g['t0'])*floor < DOOR_CLEAR_M or (g['t1']-hi)*floor < DOOR_CLEAR_M or wall == FORWARD and any(lo < q['t1'] and q['t0'] < hi for q in rooms):
                         continue
                     for height in (ROW_EYE_M, ROW_HIP_M, ROW_TOP_M, ROW_LOW_M):
                         if any(w == wall and lo < b and a < hi and height-PLATE_H_M/2 < up and low < height+PLATE_H_M/2 for w, a, b, low, up in taken):
@@ -388,11 +388,11 @@ def today(s):
 
 def access(s, plates):
     """What the plates leave free: the way between the walls against the doors' width, the hand's room at the rails, and no plate on a rib, a sign,
-    the lookout or another plate."""
+    in front of a room or on another plate."""
     fill, section, _ = corridor(s); floor = section['floor_r']; reach = proud_m(); faults = []; rail_high = circulation.p(s)['handrail_height_m']; taken = signs(s)
     off = {w: max((p[3] for p in plates if p[0] == w), default=0)+reach for w in (AFT, FORWARD)}; width = section['clear_u'][1]-section['clear_u'][0]
     rail_reach = circulation.HANDRAIL_OFF_WALL_M+circulation.HANDRAIL_RADIUS_M; hand = min(abs(p[2]-rail_high) for p in plates)-PLATE_H_M/2-circulation.HANDRAIL_RADIUS_M
-    bay = circulation.bay(s, RING, FILL); half = PLATE_W_M/2/floor
+    rooms = circulation.openings(s, RING, FILL); half = PLATE_W_M/2/floor
     if max(off.values()) > rail_reach:
         faults.append('plates stand further out than the handrail')
     if width-sum(off.values()) < section['door_width']:
@@ -402,8 +402,8 @@ def access(s, plates):
     for i, (wall, t, height, *_) in enumerate(plates):
         if any(w == wall and t-half < b and a < t+half and height-PLATE_H_M/2 < up and low < height+PLATE_H_M/2 for w, a, b, low, up in taken):
             faults.append(f'plate {i+1} on a sign')
-        if wall == FORWARD and bay and t-half < bay[1] and bay[0] < t+half:
-            faults.append(f'plate {i+1} in the lookout')
+        if wall == FORWARD and any(t-half < q['t1'] and q['t0'] < t+half for q in rooms):
+            faults.append(f'plate {i+1} in front of a room')
         if any(w == wall and abs(a-t)*floor < PLATE_W_M and abs(h-height) < PLATE_H_M for w, a, h, *_ in plates[:i]):
             faults.append(f'plate {i+1} on another plate')
     return dict(faults=faults, way_m=round(width-sum(off.values()), 4), way_at_the_rails_m=round(width-2*rail_reach, 4), door_m=round(section['door_width'], 4),

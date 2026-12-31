@@ -7,6 +7,7 @@ from common import material, mesh, line
 import fitout
 import lookout
 import lookout_bay
+import ring_bay_shells
 import ring_circulation as rc
 import route_fitout
 import rotor_interface as ri
@@ -24,10 +25,11 @@ def ring(c, s, parent, j):
     fit['rail'] = rail_mat
     light_mat = material('EntryLight', (1.0, .93, .80), 12.0)
     tag = 'AB'[j-1]
-    shared = {}; first = next(f for f in rc.fills(s, j) if not lookout.here(s, j, f['fill']))
+    shared = {}; first = rc.fills(s, j)[0]
     if lookout.here(s, j):
         lookout_bay.build(c, s, parent)
-    for f in sorted(rc.fills(s, j), key=lambda f: lookout.here(s, j, f['fill'])):
+    ring_bay_shells.build(c, s, parent, j)
+    for f in rc.fills(s, j):
         vs, fs, cls = rc.liner(s, j, f['fill'])
         obj = mesh(c, f"Ring_{j}_Circ_Corridor_{f['fill']}", vs, fs, mats['floor'], kind='circulation_corridor')
         for k in order[1:]:
@@ -40,8 +42,7 @@ def ring(c, s, parent, j):
         # the interior design language (ring_circulation.fitout), one mesh per class
         for cls, solids in rc.fitout(s, j, f['fill']).items():
             name = f"Ring_{j}_Circ_Fit_{cls.title()}_{f['fill']}"
-            opened = cls == 'frame' and lookout.here(s, j, f['fill'])
-            if cls in shared and not opened:
+            if cls in shared:
                 o = common.tag(bpy.data.objects.new(name, shared[cls]), name, 'circulation_fitout'); c.objects.link(o)
                 o.rotation_euler.x = f['tn']-first['tn']
             else:
@@ -49,7 +50,7 @@ def ring(c, s, parent, j):
                 for q in solids:
                     v, fc = ri.solid(*q); fs += [tuple(len(vs)+i for i in face) for face in fc]; vs += v
                 o = mesh(c, name, vs, fs, fit[cls], kind='circulation_fitout')
-                if not cls.startswith('sector_') and not opened:
+                if not cls.startswith('sector_'):
                     shared[cls] = o.data
             o.parent = parent; o['layer'] = 'ARCHITECTURE'; o['geometry_basis'] = 'PROTOTYPE depiction (route_fitout scheme A grammar)'
         for side, u, ts in rc.handrail_runs(s, f):

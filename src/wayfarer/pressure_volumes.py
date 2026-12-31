@@ -62,6 +62,11 @@ def rooms(s):
         q = lookout.table(s)
         add('Lookout_Deck', lookout.clear_m3(s), 'ROTATING', 'lookout (LOOK-001)',
             f"bay beside the ring corridor, {q['length_m']:g} m along the ring x {lookout.height_m(s):.2f} m high (PROTOTYPE); recliners and ledge not deducted")
+    import ring_bays
+    for ring in (1, 2):
+        for place in ring_bays.opened(s, ring):
+            add(f"{place['object']}_Deck", ring_bays.clear_m3(s, place), 'ROTATING', f"ring bay ({place['name']})",
+                f"ring_bays: {place['length_m']:.2f} m along the ring x {ring_bays.depth_m(s):.2f} m deep x {s['ring_bays']['clear_height_m']:g} m high (PROTOTYPE shell, no equipment)")
     # Hollow rods: the trunk, the human-entry connectors and spine ports, the refuge port, the storeroom port and the crew tubes.
     for q in crew_transfer.stationary(s)+crew_transfer.rotating(s):
         if not q.get('hollow'):

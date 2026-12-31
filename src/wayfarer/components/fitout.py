@@ -72,6 +72,7 @@ def wbox_text(c, q, mat):
     right = ax[1].cross(ax[2])                                  # reads left to right for a viewer facing the face
     m = Matrix.Translation(Vector(q['centre'])+ax[2]*(d/2+.002))@Matrix((right, ax[1], ax[2])).transposed().to_4x4()
     data = bpy.data.curves.new(q['name']+'_Text', 'FONT'); data.body = q['text']; data.align_x = 'CENTER'; data.align_y = 'CENTER'; data.size = letter
+    data.resolution_u = q.get('curve_steps', data.resolution_u)
     tmp = bpy.data.objects.new(data.name, data); c.objects.link(tmp); tmp.matrix_world = m
     me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     bpy.data.objects.remove(tmp, do_unlink=True); bpy.data.curves.remove(data)

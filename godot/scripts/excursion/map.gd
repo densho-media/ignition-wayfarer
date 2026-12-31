@@ -13,8 +13,12 @@ const CREW_INSIDE_PX := 19.0
 const CREW_LEAST_RADIUS_SHARE := 0.68
 const PHONE_SIDE_PX := 112.0
 const NAMES_FIT_FROM_PX := 140.0
+const BAY_INSIDE_PX := 15.0
+const BAY_OPEN := Color(0.62, 0.86, 0.78)
+const BAY_BESIDE := Color(1.0, 1.0, 1.0)
 
 var host: WfExcursion
+var bay_names_drawn: Array = []
 
 func _process(_dt: float) -> void:
 	queue_redraw()
@@ -50,6 +54,7 @@ func _draw() -> void:
 		draw_line(a, b, Color(0.95, 0.75, 0.45), 9.0)
 		if size.x >= NAMES_FIT_FROM_PX:
 			_room_name(to_xy.call(t, R - (24.0 if size.x < 200.0 else 34.0)), "%s%d" % ["AB"[k], s + 1], c, ctr)
+	var room := _draw_open_bays_and_name_the_one_beside(k, ph, ctr, R)
 	var air_layer: bool = k == 0 and host.equipment is WfAirflow and (host.equipment as WfAirflow).ready()
 	for d in c["doors"]:
 		if air_layer:
@@ -84,10 +89,40 @@ func _draw() -> void:
 	var pct := int(100.0 * bins.count(1) / bins.size())
 	if size.x < NAMES_FIT_FROM_PX:
 		_in_the_middle("Ring %s" % "AB"[k], ctr.y - 1.0, 13)
-		_in_the_middle("%d %%" % pct, ctr.y + 13.0, 12)
+		_in_the_middle(room if room != "" else "%d %%" % pct, ctr.y + 13.0, 12)
 		return
 	var cap := "Ring %s · %d %% walked" % ["AB"[k], pct]
 	draw_string(ThemeDB.fallback_font, Vector2(8, size.y - 8), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
+
+func _draw_open_bays_and_name_the_one_beside(ring: int, phase_rad: float, ctr: Vector2, R: float) -> String:
+	bay_names_drawn.clear()
+	if host.equipment != null:
+		return ""
+	var rooms := {}
+	for bay in host.bay_fronts.bays:
+		if bay["ring"] == ring:
+			rooms.get_or_add(bay["map_name"], []).append(bay["rec"]["t_rad"])
+	var beside := str(host.bay_fronts.beside().get("map_name", ""))
+	var names := rooms.keys()
+	if rooms.has(beside):
+		names.erase(beside)
+		names.push_front(beside)
+	var taken: Array[Rect2] = []
+	for room in names:
+		var colour := BAY_BESIDE if room == beside else BAY_OPEN
+		var middle := 0.0
+		for t in rooms[room]:
+			draw_arc(ctr, R - BAY_INSIDE_PX, float(t[0]) + phase_rad + PI, float(t[1]) + phase_rad + PI, 6, colour, 5.0)
+			middle += (float(t[0]) + float(t[1])) * 0.5 / rooms[room].size()
+		if size.x >= NAMES_FIT_FROM_PX:
+			var at := ctr + Vector2(-cos(middle + phase_rad), -sin(middle + phase_rad)) * (R - (22.0 if size.x < 200.0 else 28.0))
+			var place := _name_place(room, at, ctr)
+			if taken.any(func(other: Rect2) -> bool: return other.intersects(place)):
+				continue
+			taken.append(place)
+			bay_names_drawn.append(room)
+			_name_inward(room, at, ctr, colour)
+	return beside
 
 func _in_the_middle(text: String, baseline_y: float, font_px: int) -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(0, baseline_y), text, HORIZONTAL_ALIGNMENT_CENTER, size.x, font_px)
@@ -204,14 +239,24 @@ const SMALL_MAP_ROW_PX := 7.0
 
 ## The rooms by name; the trainings speak of the compartments by their code.
 func _room_name(at: Vector2, sector_id: String, c: Dictionary, ctr: Vector2) -> void:
+	_name_inward(sector_id if host.equipment != null else WfRooms.short_name_of(c, sector_id), at, ctr, Color.WHITE)
+
+func _name_inward(text: String, at: Vector2, ctr: Vector2, colour: Color) -> void:
+	var font := ThemeDB.fallback_font
+	var px := _name_px()
+	draw_string(font, _name_place(text, at, ctr).position + Vector2(0, font.get_ascent(px)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, colour)
+
+func _name_place(text: String, at: Vector2, ctr: Vector2) -> Rect2:
 	var font := ThemeDB.fallback_font
 	var small := size.x < 200.0
-	var text := sector_id if host.equipment != null else WfRooms.short_name_of(c, sector_id)
-	var px := 10 if small else 12
-	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var extent := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name_px())
 	var inward := clampf((ctr.x - at.x) / maxf(size.x * 0.25, 1.0), -1.0, 1.0)
 	var own_row := -SMALL_MAP_ROW_PX * inward if small else 0.0
-	draw_string(font, at + Vector2(width * (inward * (0.45 if small else 0.35) - 0.5), 5 + own_row), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
+	var baseline := at + Vector2(extent.x * (inward * (0.45 if small else 0.35) - 0.5), 5 + own_row)
+	return Rect2(baseline - Vector2(0, font.get_ascent(_name_px())), extent)
+
+func _name_px() -> int:
+	return 10 if size.x < 200.0 else 12
 
 func _learning_points(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
 	if host.learning == null:

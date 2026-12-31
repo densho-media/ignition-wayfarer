@@ -68,7 +68,8 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   something new; Map brings it back. The buttons are those that do something here and now; the view, another place first, Outside, Helm, the film
   sets and docking are behind More. The big amber button is the next step: a ladder at hand, or ring B's opening, is a plain button while the
   tour or a training leads elsewhere, and an open door that shuts by itself has none. A question of the engineer's keeps the buttons from
-  fading. The ring map there is 112 px, shows ring and share walked in its middle, and steps aside off the decks. The trainings keep their
+  fading. The ring map there is 112 px, shows ring and share walked in its middle, beside an open
+  bay the bay's name instead of the share, and steps aside off the decks. The trainings keep their
   larger map. The ring map first appears in a ring.
 - **Once round the ring** the tour's marker leads the shorter way to what has not been walked yet, with the metres still to go.
 - **Training reset (R).** Back to the landing, standing still; labelled and counted. Only on ring A's deck.

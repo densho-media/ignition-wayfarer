@@ -88,6 +88,7 @@ var view_root := Node3D.new()
 var body_vis := Node3D.new()
 var _figure_stands_clear := true
 var automatic_doors: WfAutomaticDoors = null
+var bay_fronts: WfBayFronts = null
 var living_rooms: WfRoomsOfBothRings = null
 var living_rooms_check: WfLivingRoomsCheck = null
 var camera := Camera3D.new()
@@ -154,6 +155,7 @@ var ship_ops: WfShipOps = null   # Deadship DS-2C "Borrowed Air" / DS-3 "Dark Bu
 var ship_ops_check: WfShipOpsCheck = null
 var worker_check: WfWorkerCheck = null
 var lap_check: WfLapCheck = null
+var bays_check: WfBaysCheck = null
 var return_check: WfReturnCheck = null
 var helm_check: WfHelmLookoutCheck = null
 var forward_check: WfForwardCheck = null
@@ -356,6 +358,7 @@ func _ready() -> void:
 		_start_where_left()
 	elif start_mode in ["EVA_AIRLOCK", "TRUNK_STATION"]:
 		_trunk_start(start_mode)
+	bay_fronts.begin()
 	_hud()
 	learning = WfMakingPoints.of(by_name, layer, self, manifest)
 	if deadship_requested():
@@ -467,6 +470,9 @@ func _ready() -> void:
 	elif "--check-lap" in OS.get_cmdline_user_args():
 		lap_check = WfLapCheck.new()
 		lap_check.run(self)
+	elif "--check-bays" in OS.get_cmdline_user_args():
+		bays_check = WfBaysCheck.new()
+		bays_check.run(self)
 	elif "--check-living-rooms" in OS.get_cmdline_user_args():
 		living_rooms_check = WfLivingRoomsCheck.new()
 		living_rooms_check.run(self)
@@ -598,6 +604,7 @@ func _circ_doors(by_name: Dictionary) -> void:
 				push_error("LOCO-003: circulation door %s has no leaf in the package" % d["id"])
 			circ_doors[d["id"]] = {"node": node, "rest": node.position if node != null else Vector3.ZERO, "travel": float(d["travel_m"]),
 				"value": 0.0, "target": 0.0, "collider": null, "rec": d, "ring": k}
+	bay_fronts = WfBayFronts.new(self, by_source)
 
 const SIGN_GROUP := "door_signs"
 const SIGN_FONT_PX := 48
@@ -788,6 +795,7 @@ func _build_world() -> void:
 		var doors := builder.circuit(stages["circuit"]["RING_" + "AB"[k]])
 		for id in doors:
 			circ_doors[id]["collider"] = doors[id]
+	bay_fronts.build(builder)
 	_closure_colliders()
 
 ## Colliders follow the closures: shut (any part not fully open) blocks.
@@ -1596,6 +1604,7 @@ func _step_drums(dt: float) -> void:
 func _step_closures(dt: float) -> void:
 	if automatic_doors != null:
 		automatic_doors.step()
+	bay_fronts.step(dt)
 	if living_rooms != null:
 		living_rooms.step(dt)
 	for name in closures:
@@ -3704,5 +3713,5 @@ func _update_hud() -> void:
 	var g := actor.field_now.length() / 9.80665
 	_tell_about_the_spin(g)
 	_quiet_g = lerpf(_quiet_g, g, minf(1.0, get_process_delta_time() * 1.5))
-	hud_status.text = " · ".join(["Simulation", where(), "%.1f g" % _quiet_g, "ring spin-up shown %d× faster" % int(TIMELAPSE) if ctl.busy() else "",
+	hud_status.text = " · ".join(["Simulation", where(), str(bay_fronts.here().get("name", "")), "%.1f g" % _quiet_g, "ring spin-up shown %d× faster" % int(TIMELAPSE) if ctl.busy() else "",
 		WfSession.flight_line()].filter(func(t): return t != ""))      # WF-9: the ship flies on while the visitor walks

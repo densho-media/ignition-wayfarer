@@ -2123,6 +2123,30 @@ hand check) and a 20 mm debris pane, 0.77 t of glass; sliding shutters close it.
 frame carries its load round the opening. No spoke, tube, tray or radiator moves. The bay takes water and storage fill away and so has less
 shielding: a place to visit, not to sleep. OPEN: hoop strength round the opening, ring balance, shutter drive.
 
+## Ring bays (RING-BAYS)
+
+The table `[ring_bays]` names all 48 places round the two rings, one every 15° and forward of the corridor (`ring_bays.py`,
+`components/ring_bay_shells.py`, all PROTOTYPE, sizes from the checked bay plan `lab/studies/habitat-bays`). A place is `built` (the
+rooms and the lookout), `open` or `closed`. Three rooms are open as clean, lit shells without equipment:
+
+| Room | Place | Clear size |
+| --- | --- | --- |
+| Ring exit | ring A 60° and the first 2.30 m of 75° | two rooms of 1.46 m beside the spoke for stores and a control post, one of 2.30 m with its roof hatch drawn shut |
+| Air bay | ring A 150° | 6.96 m long, 1.73 m deep, 2.40 m high |
+| Navigation room | ring B 90° and 105° | two bays of that size with the web frame between them |
+
+- **Opening a bay.** Set the row's `state` to `open`. The fill, corridor, colliders, handrail, name plates, ring map and air record follow
+  the table; its equipment comes as its own detail pack. `python3 src/wayfarer/ring_bays.py` lists the places and checks them.
+- **Front.** Three leaves slide down from a housing over the opening and latch every 1.10 m. A latch carries 615 N of its 5,000 N when
+  the ship thrusts at 1.5 g with the bay empty (hand check). A bay that is not open shows the same front, shut, with the room's name.
+- **What stays whole.** No web frame, spoke block or inner hoop is cut, and 0.50 m of fill stays forward of a bay. The ring exit's roof hatch
+  leads nowhere yet: the hoop is not cut and flight use stays HOLD.
+- **Mass.** With all bays fitted the two rings would turn 473 t beside the 330 t allowance (`ring_bays.finished_mass`). No budget reads this
+  figure, because the balance and the allowance are the owner's open decisions (O1 to O4 in the study).
+- **Air.** An open bay adds air to its corridor. The trainings' air model does not count it, because it holds with the fronts down; the walk
+  shuts them for a training.
+- **OPEN:** guides, drive, seals and latches of the fronts, air supply, cooling, fire protection, ring balance, the load path round a bay.
+
 ## Film sets
 
 The finished spaces double as film sets (issue 60, PROTOTYPE presentation; `film_sets.py`, `[look.film_sets]`): Garden and mess, Workshop and

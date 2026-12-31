@@ -76,7 +76,7 @@ func _lookout() -> void:
 	var circuit: Dictionary = h.stages["circuit"]["RING_A"]
 	var runs: Array = circuit["segments"].filter(func(q): return q["kind"] == "corridor")
 	var narrow: float = runs.map(func(q): return float(q["u_m"][1])).min()
-	var bay: Dictionary = runs.filter(func(q): return float(q["u_m"][1]) > narrow + 0.5)[0]
+	var bay: Dictionary = runs.filter(func(q): return q.get("room") == "Lookout")[0]
 	var at := func(u: float, t: float) -> Vector3:
 		var a := t + float(circuit["phase_rad"])
 		var r := float(circuit["floor_radius_m"]) - 0.9
