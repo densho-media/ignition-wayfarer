@@ -128,7 +128,7 @@ const DRAWN := {
 const OF_ACTION := {
 	"helm.go": "course", "helm.table": "map", "helm.preview": "look", "helm.pause": "pause", "helm.back": "back", "helm.berth": "berth", "helm.practice": "cold", "helm.use": "tasks",
 	"helm.ops": "more", "helm.throttle_up": "flame", "helm.throttle_down": "flame", "helm.yaw_left": "previous", "helm.yaw_right": "next", "helm.pitch_up": "up", "helm.pitch_down": "down",
-	"helm.warp_up": "speed", "helm.warp_down": "clock", "helm.guide": "pointer", "helm.view": "watch", "helm.skip": "next", "helm.camera": "film",
+	"helm.warp_up": "speed", "helm.warp_down": "clock", "helm.guide": "pointer", "helm.view": "watch", "helm.skip": "next", "helm.onward": "next", "helm.camera": "film",
 	"helm.steer": "stick", "helm.keep": "close", "helm.map": "map", "helm.clear": "clear", "helm.test": "ruler", "helm.reset": "berth", "helm.outside": "outside", "helm.inside": "inside",
 	"exc.use": "hands", "exc.ops": "settings", "exc.view": "look", "exc.jump": "up", "exc.run": "speed", "exc.reset": "again", "exc.map": "ship_map",
 	"exc.next": "next", "exc.guide": "pointer", "exc.eva": "outside", "exc.helm": "helm", "set_view.open": "film",
@@ -141,7 +141,7 @@ const OF_ACTION := {
 	"evaops.fwd": "up", "evaops.back": "down", "evaops.left": "previous", "evaops.right": "next", "evaops.fine": "hands",
 	"evaops.pitch_up": "up", "evaops.pitch_down": "down", "evaops.yaw_left": "previous", "evaops.yaw_right": "next", "evaops.roll_left": "again", "evaops.roll_right": "again",
 	"player.move_forward": "up", "player.move_back": "down", "player.move_left": "previous", "player.move_right": "next",
-	"ui.confirm": "run", "ui.cancel": "close", "ui.assignments": "tasks", "ui.codex": "keys", "touch.right": "hands", "touch.menu": "more", "touch.help": "why",
+	"ui.confirm": "run", "ui.cancel": "close", "ui.assignments": "tasks", "ui.codex": "keys", "touch.right": "hands", "touch.menu": "more", "touch.close": "close", "touch.help": "why",
 }
 
 static var _made := {}
@@ -149,7 +149,7 @@ static var _made := {}
 static func has(name: String) -> bool:
 	return DRAWN.has(name)
 
-const OF_NAME := {"Close": "close", "Close map": "close", "Run": "run", "Normal time": "clock", "Show all": "expand"}
+const OF_NAME := {"Look closer": "look", "Another view": "film", "Why?": "why", "Close why": "close", "Go higher": "ladder", "Next room": "next", "Next stop": "next", "Look around": "look", "Room before": "previous", "Options": "more", "Fly home": "ship", "Choose where to go": "course", "Go on": "run", "Light the engine": "flame", "Turn round": "again", "Close": "close", "Close map": "close", "Run": "run", "Normal time": "clock", "Show all": "expand"}
 
 ## The icon of an action; a button that now does the opposite of its action says so in its name.
 static func of_action(id: String, name := "") -> String:

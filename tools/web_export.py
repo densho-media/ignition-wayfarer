@@ -80,9 +80,9 @@ YARD_WORKER_BUDGET = 200_000
 LIMITATIONS = [
     'REP_PROXY geometry throughout: a display model generated from the parameters, not a measurement source (Draco quantizes '
     'viewer positions to about 1.5 cm).',
-    'Explore Interior is the walk (EXC-001): from the development station into Wayfarer and round either habitat ring. Explore '
-    'Exterior is EVA Operations (EVA-OPS-001), a TRAINING SIMULATION on finite nitrogen; flight EVA stays HOLD (S&E 45 O-07).',
-    'Explore Exterior has touch controls (MOB-002), not yet tested on a real phone; the suit and drone are proxies in the browser package.',
+    'Inside is the walk (EXC-001): from the development station into Wayfarer and round either living ring. '
+    'Outside is EVA Operations (EVA-OPS-001), a TRAINING SIMULATION on finite nitrogen; flight EVA stays HOLD (S&E 45 O-07).',
+    'Outside has touch controls (MOB-002), not yet tested on a real phone; the suit and drone are proxies in the browser package.',
     'The MPFB characters are not in the browser package: a proxy body stands in (presentation only).',
     'The browser build is single-threaded WebGL 2 (Godot Compatibility); the native Godot build stays the gameplay and physics reference.',
     'Key labels in the browser show US key positions (the Web display server cannot map physical keys to the layout).',

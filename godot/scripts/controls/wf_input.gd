@@ -26,12 +26,12 @@ const CONTEXTS := {"ui": "Everywhere", "menu": "Review menu", "walk": "Induction
 	"nav": "Ship Navigator (demonstrator)", "space": "Space Navigator (SPACE view)", "explorer": "Navigator SHOW ME views",
 	"demo": "Demonstrator 01 chapters", "inspector": "Ship inspector", "flight": "First Ignition timeline",
 	"thermal": "Heat balance explorer (timeline)", "life": "Life-support simulator", "lab": "Physics lab", "eva": "EVA drift and tethers",
-	"holo": "Subsystem hologram (M5 / M6)", "excursion": "Explore Interior (the walk)",
-	"evaops": "Explore Exterior (EVA Operations)", "helm": "Helm (fly the ship)"}
+	"holo": "Subsystem hologram (M5 / M6)", "excursion": "Inside (the walk)",
+	"evaops": "Outside (the spacewalk)", "helm": "Helm (fly the ship)"}
 
 # CTRL-001: the two playable experiences. Each names its scene context; an action whose "setup" lists the experience is essential to
 # start it: a fresh keyboard profile has no key for it, and the experience opens the controls setup until the player has chosen one.
-const EXPERIENCES := {"interior": {"name": "Explore Interior", "ctx": "excursion"}, "exterior": {"name": "Explore Exterior", "ctx": "evaops"}}
+const EXPERIENCES := {"interior": {"name": "Walk inside", "ctx": "excursion"}, "exterior": {"name": "Go outside", "ctx": "evaops"}}
 const LINKED := {"nav": ["body", "demo", "explorer"], "body": ["nav", "demo"], "walk": ["demo"], "demo": ["walk", "body", "nav"],
 	"explorer": ["nav"], "flight": ["thermal"], "thermal": ["flight"]}   # contexts whose scenes read input in the same frame
 
@@ -49,8 +49,8 @@ const BASE_ACTIONS := [
 	{"id": "ui.codex", "name": "Control Codex", "ctx": ["ui"], "kind": "press", "required": true, "layout": "logical",
 		"keys": [KEY_F10], "joy": [{"t": "joyb", "b": JOY_BUTTON_BACK}],
 		"what": "Open this list of your controls: rebind, restore defaults, replay lessons."},
-	{"id": "ui.assignments", "name": "Short assignments", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_HOME], "joy": [],
-		"what": "Open the short assignments; during one: go on, see why, start again or end it."},
+	{"id": "ui.assignments", "name": "Short missions", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_HOME], "joy": [],
+		"what": "Open the short missions; during one: go on, see why, start again or end it."},
 	{"id": "ui.guide", "name": "Hide / show guide", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_F1], "joy": [],
 		"what": "Hide or show the review guide's step card and key bar."},
 	{"id": "ui.details", "name": "Guide details", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_TAB], "joy": [],
@@ -897,18 +897,18 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "ui.assignments
 	# MOB-002 Explore Exterior: the left stick translates (shared moves), the right stick turns, buttons for the rest
 	"evaops.fwd": "stick up", "evaops.back": "stick down", "evaops.left": "stick left", "evaops.right": "stick right",
 	"evaops.up": "Up", "evaops.down": "Down", "evaops.pitch_up": "turn stick up", "evaops.pitch_down": "turn stick down",
-	"evaops.yaw_left": "turn stick left", "evaops.yaw_right": "turn stick right", "evaops.roll_left": "More > Roll", "evaops.roll_right": "More > Roll",
-	"evaops.fine": "More > Fine", "evaops.brake": "Brake", "evaops.astronaut": "Astronaut", "evaops.drone": "Drone", "evaops.details": "More > All readings", "evaops.camera": "More > Camera",
-	"evaops.assist": "More > Flying", "evaops.att_hold": "More > Att hold", "evaops.pos_hold": "More > Pos hold", "evaops.grab": "Grab",
+	"evaops.yaw_left": "turn stick left", "evaops.yaw_right": "turn stick right", "evaops.roll_left": "Menu > Roll", "evaops.roll_right": "Menu > Roll",
+	"evaops.fine": "Menu > Fine", "evaops.brake": "Brake", "evaops.astronaut": "Astronaut", "evaops.drone": "Drone", "evaops.details": "Menu > All readings", "evaops.camera": "Menu > Camera",
+	"evaops.assist": "Menu > Flying", "evaops.att_hold": "Menu > Att hold", "evaops.pos_hold": "Menu > Pos hold", "evaops.grab": "Grab",
 	"evaops.tether": "Tether", "evaops.push": "Push off", "evaops.boots": "Boots", "evaops.dock": "Dock", "evaops.autopilot": "Drone mode",
-	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "More > Drift / burn",
-	"evaops.map": "Map", "evaops.go": "Fly there", "evaops.speed": "More > Travel speed", "evaops.fast": "Time", "evaops.guide": "More > Pointer",
-	"evaops.backpack": "More > Backpack", "evaops.next": "Next stop", "evaops.training": "More > Training", "evaops.scenario": "More > First Flight", "evaops.reset": "More > Restart", "evaops.checkpoint": "More > Checkpoint",
-	"evaops.fault": "More > Valve fault", "evaops.exit": "Inside", "evaops.helm": "More > Helm", "exc.helm": "Helm",
+	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "Menu > Drift / burn",
+	"evaops.map": "Map", "evaops.go": "Fly there", "evaops.speed": "Menu > Travel speed", "evaops.fast": "Time", "evaops.guide": "Menu > Pointer",
+	"evaops.backpack": "Menu > Backpack", "evaops.next": "Next stop", "evaops.training": "Menu > Training", "evaops.scenario": "Menu > First Flight", "evaops.reset": "Menu > Restart", "evaops.checkpoint": "Menu > Checkpoint",
+	"evaops.fault": "Menu > Valve fault", "evaops.exit": "Inside", "evaops.helm": "Menu > Helm", "exc.helm": "Helm",
 	"helm.throttle_up": "Engine +", "helm.throttle_down": "Engine −", "helm.yaw_left": "stick left", "helm.yaw_right": "stick right", "helm.pitch_up": "stick up",
-	"helm.pitch_down": "stick down", "helm.warp_up": "Time +", "helm.warp_down": "Time −", "helm.guide": "Autopilot", "helm.go": "Choose where to go", "helm.table": "More > Chart table", "helm.preview": "More > Look ahead",
-	"helm.pause": "Pause", "helm.practice": "More > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "More > Back to last stop", "helm.berth": "To berth", "helm.camera": "More > Camera", "helm.view": "View", "helm.skip": "Skip",
-	"helm.map": "More > Map and readings", "helm.clear": "More > Clear view", "helm.test": "More > Distance test", "helm.reset": "More > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
+	"helm.pitch_down": "stick down", "helm.warp_up": "Time +", "helm.warp_down": "Time −", "helm.guide": "Autopilot", "helm.go": "Choose where to go", "helm.table": "Menu > Chart table", "helm.preview": "Menu > Look ahead",
+	"helm.pause": "Pause", "helm.practice": "Menu > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "Menu > Back to last stop", "helm.berth": "To berth", "helm.camera": "Menu > Camera", "helm.view": "View", "helm.skip": "Skip",
+	"helm.map": "Menu > Map and readings", "helm.clear": "Menu > Clear view", "helm.test": "Menu > Distance test", "helm.reset": "Menu > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
 
 static func describe(d: Dictionary) -> String:
 	match str(d.t):

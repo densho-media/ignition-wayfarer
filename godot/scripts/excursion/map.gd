@@ -56,8 +56,9 @@ func _draw() -> void:
 			_room_name(to_xy.call(t, R - (24.0 if size.x < 200.0 else 34.0)), "%s%d" % ["AB"[k], s + 1], c, ctr)
 	var room := _draw_open_bays_and_name_the_one_beside(k, ph, ctr, R)
 	var air_layer: bool = k == 0 and host.equipment is WfAirflow and (host.equipment as WfAirflow).ready()
+	var only_the_signs_of_the_ship_map: bool = host.tour != null and host.equipment == null
 	for d in c["doors"]:
-		if air_layer:
+		if air_layer or only_the_signs_of_the_ship_map:
 			break                                                   # the air layer marks each bulkhead itself
 		var rec: Dictionary = host.circ_doors[d["id"]]
 		var p: Vector3 = WfLine.g(d["centre_m"]) - Vector3(c["centre_x_m"], 0, 0)
@@ -75,11 +76,12 @@ func _draw() -> void:
 			var at := ctr + Vector2(-cos(a), -sin(a)) * (R + 1.0)
 			draw_colored_polygon(PackedVector2Array([at + Vector2(0, -7), at + Vector2(6, 0), at + Vector2(0, 7), at + Vector2(-6, 0)]), Color(1.0, 0.82, 0.30))
 			draw_string(ThemeDB.fallback_font, at + Vector2(-14, -9), {"bay": "ECLSS", "bench": "bench", "hygiene": "HYG"}.get(id, str(id)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1.0, 0.85, 0.45))
-	else:
+	elif host.tour == null:
 		_learning_points(zone, c, ctr, R)
 	if host.tour != null:
 		_tour(zone, c, ctr, R)
-	_people(zone, c, ctr, R)
+	if not only_the_signs_of_the_ship_map:
+		_people(zone, c, ctr, R)
 	if host.move == "WALK":
 		var pa := host.actor.global_position - Vector3(c["centre_x_m"], 0, 0)
 		var ang := atan2(pa.y, -pa.z)
@@ -292,8 +294,8 @@ func _tour(zone: String, c: Dictionary, ctr: Vector2, R: float) -> void:
 		var p: Vector3 = (cp["p"] as Vector3) - Vector3(c["centre_x_m"], 0, 0)
 		var a := atan2(p.y, -p.z)
 		var at := ctr + Vector2(-cos(a), -sin(a)) * (R + 1.0)
-		var col := WfHabitatTour.COLOR_DONE if t.is_done(cp) else (WfHabitatTour.COLOR_NEXT if i == t.suggested else WfHabitatTour.COLOR_OPEN)
-		draw_colored_polygon(PackedVector2Array([at + Vector2(0, -7), at + Vector2(6, 0), at + Vector2(0, 7), at + Vector2(-6, 0)]), col)
+		var col := WfHabitatTour.COLOR_NEXT if i == t.suggested else WfHabitatTour.COLOR_OPEN
+		draw_circle(at, 5.5, col)
 	if size.x < NAMES_FIT_FROM_PX:
 		return
 	draw_string(ThemeDB.fallback_font, Vector2(8, 16), "%d of %d" % [t.done_count(), t.checkpoints.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 12,

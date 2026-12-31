@@ -119,7 +119,7 @@ CAPTION = {
 
 
 def build(e, d, out, revision, built, page):
-    """The two pages of the dust protection study: what happens when dust comes, and which side of the ship meets it."""
+    """The three pages of the dust protection study: how the ship sees dust, how it stops dust, and which side of the ship meets it."""
     out_dir, side_dir = out / 'protection', out / 'leading-side'
     for folder in (out_dir, side_dir):
         folder.mkdir(parents=True, exist_ok=True)
@@ -315,6 +315,14 @@ DUST-1 and the architecture of DUST-4 (<a href="{REPO}lab/studies/dust-protectio
     (out_dir / 'index.html').write_text(page(SIM_NAME['protection'], 'How Wayfarer protects itself from dust at 0.016 c: the hazard, the layered '
                                              'passive protection on the ship through every flight state, and what still gets through.',
                                              body, 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/'),))
+    watch_dir = out / 'dust-watch'
+    watch_dir.mkdir(exist_ok=True)
+    watch = f'''<header><p class="eyebrow">Simulation · dust protection</p><h1>{SIM_NAME["dust-watch"]}</h1>
+<p class="lead">Telescopes on arms look past the shield. How far ahead they find a piece decides what the ship can still do about it.</p></header>
+{story_front_watch.section(out_dir, '../protection/')}
+<section id="more"><h2>What seeing cannot do</h2><p>Most dust is too small to be seen at all. <a href="../protection/">{SIM_NAME["protection"]}</a></p></section>'''
+    (watch_dir / 'index.html').write_text(page(SIM_NAME['dust-watch'], 'How Wayfarer looks for dust and rocks ahead, and why seeing them early matters most.',
+                                               story_fold.records(watch, keep=('What seeing cannot do',), basis=(), rename={}), 2, revision, built, HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
     side = f'''<header><p class="eyebrow">Simulation · dust protection</p><h1>{SIM_NAME["leading-side"]}</h1>
 <p class="lead">The side of the ship that flies first meets the dust. The ship speeds up bow first and brakes engines first, so both ends need their own protection.</p>
 </header>
@@ -328,4 +336,4 @@ DUST-1 and the architecture of DUST-4 (<a href="{REPO}lab/studies/dust-protectio
     side = story_fold.records(side, keep=(), basis=(), rename={})
     (side_dir / 'index.html').write_text(page(SIM_NAME['leading-side'], 'Turn Wayfarer through a whole flight and see which side meets the dust, and which part guards it.',
                                               side, 2, revision, built, LEADING_SIDE_HEAD, kind='sim', crumb=('Simulations', 'simulations/')))
-    return ['engineering/protection/index.html', 'engineering/leading-side/index.html']
+    return ['engineering/protection/index.html', 'engineering/dust-watch/index.html', 'engineering/leading-side/index.html']

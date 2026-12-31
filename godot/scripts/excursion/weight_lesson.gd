@@ -10,6 +10,7 @@ const MISS_LINE_WIDE_M := 0.03
 const MISS_LABEL_ASIDE_M := -0.22
 const WALKING_M_S := 0.9
 const STEADY_S := 0.6
+const IN_WORDS := [[0.52, "a little more than half"], [0.47, "about half"], [0.36, "well under half"], [0.28, "about a third"], [0.20, "about a quarter"], [0.10, "less than a fifth"], [0.04, "less than a tenth"]]
 const MARK_COLOR := Color(1.0, 0.72, 0.16)
 const TRAIL_COLOR := Color(0.45, 0.80, 1.0)
 
@@ -29,10 +30,10 @@ var fall: WfSpinFall = null
 var tube_marks_m: Array = []
 var beat := ""
 var complete := false
+var why_shown := false
 var spin_rad_s := 0.0
 var floor_radius_m := 0.0
 var standing_g := 0.0
-var standing_at_m := 0.0                 # from the axis to the middle of the visitor's body
 var walked_g := {"with": 0.0, "against": 0.0}
 var climbed_g := {}
 var _t := 0.0
@@ -105,48 +106,54 @@ func use() -> void:
 func ops() -> void:
 	match beat:
 		"landed": _hold_the_ball()
-		"walk", "climb": complete = true
+		"walk", "climb", "climbed": why_shown = not why_shown
 
 func card() -> Dictionary:
 	match beat:
 		"steps_up", "hold":
-			return {"words": "Nothing pulls you down here. The floor turns and pushes your feet round with it. Now I let this ball go. Will it land on the yellow mark?",
+			return {"words": "The turning floor pushes your feet round: that is your weight. I let this ball go. Will it land on the yellow mark?",
 				"use": "Drop the ball" if beat == "hold" and _t > BALL_LEAVES_THE_HAND_AFTER_S else ""}
 		"falling":
 			return {"words": "Watch the mark straight below it."}
 		"landed":
-			return {"words": "It lands %d cm beside the mark. The ball flew straight on, and the floor turned under it." % roundi(fall.lands_beside_m() * 100.0),
-				"use": "Done" if WfAssignments.running("ball") else "Feel it yourself", "ops": "Drop it again", "certainty": "Physics. Ring speed and size: ship design."}
+			return {"words": "%d cm beside the mark. The ball flew straight on, and the floor turned under it." % roundi(fall.lands_beside_m() * 100.0),
+				"use": "Done" if WfAssignments.running("ball") else "Feel it yourself", "ops": "Drop it again"}
 		"walk":
-			var both: bool = walked_g["with"] > 0.0 and walked_g["against"] > 0.0
-			return {"words": "Now you. Walk along the ring, then turn and walk back. %s" % ("Against the spin you are lighter: you cancel some of the turning." if both else "Which way are you lighter?"),
-				"bars": [_bar("Standing", standing_g), _bar("With the spin", walked_g["with"]), _bar("Against it", walked_g["against"])],
-				"certainty": _where_it_is_read(),
-				"use": "Next: the ladder", "ops": "Enough for now"}
+			var why := {"words": "Walk along the ring, then back. Against the spin you cancel some of the turning, so you weigh less.",
+				"bars": [_bar("Standing", standing_g), _bar("With the spin", walked_g["with"]), _bar("Against it", walked_g["against"])]}
+			return _in_one_line(why, "Here you weigh %s." % _share_of_earth(standing_g if standing_g > 0.0 else felt_g(floor_radius_m)), "Go higher")
 		"climb":
-			return {"words": "Climb the ladder and pass the yellow rings. Your weight fades as you near the middle." if host.move != "WALK" else "Now up the ladder in the landing. Three yellow rings mark the way to the middle.",
-				"bars": _climb_bars(), "ops": "Enough for now"}
+			var where := "Now up the ladder." if host.move == "WALK" else "Climb on. You weigh %s." % _share_of_earth(felt_g(_radius_now()))
+			return _in_one_line({"words": "The nearer to the middle, the smaller the circle you turn on, and the less you weigh.", "bars": _climb_bars()}, where, "")
 		"climbed":
-			return {"words": "Half the distance to the middle, half the weight. In the middle you float.",
-				"bars": _climb_bars(), "use": "Got it"}
+			return _in_one_line({"words": "Half the distance to the middle, half the weight.", "bars": _climb_bars()}, "Now %s. In the middle you float." % _share_of_earth(felt_g(_radius_now())), "Got it")
 	return {}
+
+## One line and one button; "Why?" opens the drawing with its sentence.
+func _in_one_line(why: Dictionary, line: String, go_on: String) -> Dictionary:
+	return why.merged({"use": go_on, "ops": "Close why"}) if why_shown else {"words": line, "use": go_on, "ops": "Why?"}
+
+## A weight in everyday words, for instance "about half of what you weigh on Earth".
+func _share_of_earth(g: float) -> String:
+	for step in IN_WORDS:
+		if g >= float(step[0]):
+			return "%s of what you weigh on Earth" % step[1]
+	return "almost nothing"
+
+func _radius_now() -> float:
+	return Vector2(host.actor.global_position.y, host.actor.global_position.z).length()
 
 ## What the assignment brought to light, "" before the ball has landed.
 func seen() -> String:
 	return "The ball landed %d cm beside the mark, not on it." % roundi(fall.lands_beside_m() * 100.0) if fall != null else ""
 
 func _bar(name: String, g: float) -> Array:
-	return [name, g / 0.6, "%.2f g" % g if g > 0.0 else "try it", -1.0]
-
-func _where_it_is_read() -> String:
-	if standing_at_m <= 0.0:
-		return ""
-	return "Read at your middle, %.1f m from the axis. The deck under your feet, %d m out: %.2f g." % [standing_at_m, roundi(floor_radius_m), felt_g(floor_radius_m)]
+	return [name, g / 0.6, "%d %%" % roundi(g * 100.0) if g > 0.0 else "try it", -1.0]
 
 func _climb_bars() -> Array:
 	var bars := [_bar("Deck, %s" % _mark_name(floor_radius_m), felt_g(floor_radius_m))]
 	for m in tube_marks_m:
-		bars.append([_mark_name(m), float(climbed_g.get(m, 0.0)) / 0.6, "%.2f g" % climbed_g[m] if climbed_g.has(m) else "climb", -1.0])
+		bars.append([_mark_name(m), float(climbed_g.get(m, 0.0)) / 0.6, "%d %%" % roundi(climbed_g[m] * 100.0) if climbed_g.has(m) else "climb", -1.0])
 	return bars
 
 func _mark_name(radius_m: float) -> String:
@@ -301,7 +308,6 @@ func _read_the_walk(dt: float) -> void:
 	var radius := Vector2(body.global_position.y, body.global_position.z).length()
 	if body.linear_velocity.length() < 0.1:
 		standing_g = felt_g(radius)
-		standing_at_m = radius
 	for way in ["with", "against"]:
 		var walks := spinward > WALKING_M_S if way == "with" else spinward < -WALKING_M_S
 		_steady_s[way] = _steady_s[way] + dt if walks else 0.0

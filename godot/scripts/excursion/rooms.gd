@@ -8,20 +8,20 @@ const PURPOSES := {"HABITATION": "where the crew sleeps", "WORK_MEDICAL_OPS": "r
 	"LIFE_SUPPORT_GARDEN_COMMON": "plants, air recycling and the shared table"}
 const SECTORS := 3
 
-static func _function_of(circuit: Dictionary, sector_id: String) -> String:
+static func function_of(circuit: Dictionary, sector_id: String) -> String:
 	for q in circuit["compartments"]:
 		if str(q["id"]) == sector_id:
 			return str(q.get("function", ""))
 	return ""
 
 static func name_of(circuit: Dictionary, sector_id: String) -> String:
-	return NAMES.get(_function_of(circuit, sector_id), sector_id)
+	return NAMES.get(function_of(circuit, sector_id), sector_id)
 
 static func short_name_of(circuit: Dictionary, sector_id: String) -> String:
-	return SHORT_NAMES.get(_function_of(circuit, sector_id), sector_id)
+	return SHORT_NAMES.get(function_of(circuit, sector_id), sector_id)
 
 static func purpose_of(circuit: Dictionary, sector_id: String) -> String:
-	return PURPOSES.get(_function_of(circuit, sector_id), "")
+	return PURPOSES.get(function_of(circuit, sector_id), "")
 
 static func with_ring(room: String, ring: int) -> String:
 	return "%s, ring %s" % [room, "AB"[ring]]

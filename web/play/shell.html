@@ -19,9 +19,10 @@ body { color: #d9e0e6; background: #07090c; overflow: hidden; touch-action: none
 #safe { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #canvas:focus { outline: none; }
 #status[hidden] { display: none; }
-#status { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; background: #07090c; padding: 16px; text-align: center; }
+#status { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 16px; text-align: center;
+  background: linear-gradient(rgba(7, 9, 12, 0.35), rgba(7, 9, 12, 0.72) 45%, rgba(7, 9, 12, 0.72)), var(--picture, none) center / cover no-repeat, #07090c; }
 #status h1 { margin: 0; font-size: 18px; letter-spacing: 0.12em; font-weight: 600; }
-#status p { margin: 0; color: #7d8a96; max-width: 520px; }
+#status p { margin: 0; color: #d9e0e6; max-width: 520px; }
 #hint { font-size: 13px; }
 #hint:empty { display: none; }
 #bar { width: min(420px, 100%); height: 6px; background: #26303a; border-radius: 3px; overflow: hidden; }
@@ -32,17 +33,14 @@ body { color: #d9e0e6; background: #07090c; overflow: hidden; touch-action: none
 #retry { min-height: 44px; padding: 0 18px; font: inherit; color: #07090c; background: #e0a040; border: 0; border-radius: 6px; }
 #exit { position: fixed; bottom: 8px; left: 8px; z-index: 2; color: #d9e0e6; background: rgba(12, 16, 21, 0.86); border: 1px solid #26303a;
   border-radius: 4px; padding: 4px 10px; text-decoration: none; font-size: 14px; }
-#exit:hover, #exit:focus-visible, #full:hover, #full:focus-visible { border-color: #e0a040; outline: none; }
-#full { display: none; }
-/* MOB-001 touch-first devices: Exit and full screen at the top left inside the safe area, 44 px targets (the lower corners are the thumbs'). */
-.touch-first #exit, .touch-first #full { top: calc(env(safe-area-inset-top) + 8px); bottom: auto; min-width: 44px; min-height: 44px; box-sizing: border-box;
+#exit:hover, #exit:focus-visible { border-color: #e0a040; outline: none; }
+/* MOB-001 touch-first devices: Exit at the top left inside the safe area, level with the game's Menu (wf_touch.gd CORNER_TOP). */
+.touch-first #exit { top: calc(env(safe-area-inset-top) + 8px); bottom: auto; min-width: 44px; min-height: 44px; box-sizing: border-box;
   align-items: center; justify-content: center; font-size: 14px; padding: 0 12px; }
 .touch-first #exit { display: inline-flex; left: calc(env(safe-area-inset-left) + 8px); }
-.touch-first #full { left: calc(env(safe-area-inset-left) + 100px); }
-#full { position: fixed; z-index: 2; color: #d9e0e6; background: rgba(12, 16, 21, 0.86); border: 1px solid #26303a; border-radius: 4px; font: inherit; }
-#exit, #full { transition: opacity 0.6s; }
-.resting #exit, .resting #full { opacity: 0; }
-.touch-first.resting #exit, .touch-first.resting #full { opacity: 0.25; }
+#exit { transition: opacity 0.6s; }
+.resting #exit { opacity: 0; }
+.touch-first.resting #exit { opacity: 0.7; }
 #going[hidden], #stay[hidden] { display: none; }
 #going { position: fixed; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(320px, calc(100% - 32px)); padding: 14px 16px;
   text-align: center; background: rgba(12, 16, 21, 0.92); border: 1px solid #26303a; border-radius: 6px; pointer-events: none; }
@@ -62,10 +60,9 @@ $GODOT_HEAD_INCLUDE
 <canvas id="canvas">Your browser does not support the canvas element.</canvas>
 <noscript>The Wayfarer experiences need JavaScript and WebGL 2.</noscript>
 <a id="exit" href="../interior/" title="Leave the experience (unloads the engine)">← Exit</a>
-<button id="full" type="button" title="Full screen">Full screen</button>
 <div id="safe"></div>
 <div id="status" role="status">
-  <h1 id="title">EXPLORE INTERIOR</h1>
+  <h1 id="title">WALK INSIDE</h1>
   <p id="detail">Loading the engine and the Wayfarer package…</p>
   <p id="hint"></p>
   <div id="bar"><span></span></div>
@@ -94,15 +91,15 @@ const WAYFARER_SOUND = "sound.js";
   const detail = document.getElementById('detail');
   const bar = document.querySelector('#bar span');
   const EXPERIENCES = {
-    interior: { title: 'EXPLORE INTERIOR', back: '../interior/', hash: '#interior',
+    interior: { title: 'WALK INSIDE', picture: 'interior', back: '../interior/', hash: '#interior',
                 hint: 'Click the view to look around. The text at the top left says what to do next and with which key. Controls (bottom left) shows and changes all keys.',
                 touch: 'Left thumb walks, right thumb looks. Buttons appear when you can use them.' },
-    exterior: { title: 'EXPLORE EXTERIOR', back: '../exterior/', hash: '#exterior',
+    exterior: { title: 'GO OUTSIDE', picture: 'exterior', back: '../exterior/', hash: '#exterior',
                 hint: 'You wear a flight backpack. It can fly you to the next stop, or you steer yourself anywhere. The main keys are on screen; Controls (bottom left) shows and changes all of them.',
-                touch: 'Fly there takes you to the next stop. The left stick flies, the right stick turns. More holds everything else.' },
-    helm: { title: 'FLY THE SHIP', back: '../exterior/', hash: '#helm',
+                touch: 'The button at the lower right takes you to the next stop. The left stick flies, the right stick turns. Menu holds everything else.' },
+    helm: { title: 'FLY THE SHIP', picture: 'fly-ship', back: '../helm/', hash: '#helm',
             hint: 'Choose where to go and the ship flies there by itself; the full stop key speeds up time and the comma key slows it down. Drag with the right mouse button to look around. All keys are on screen.',
-            touch: 'Choose where to go and the ship flies there by itself; Time + speeds up the clock. Drag to look around.' },
+            touch: 'Choose where to go and the ship flies there by itself. The button at the lower right goes on to the next step. Drag to look around.' },
   };
   const touchFirst = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
   document.documentElement.classList.toggle('touch-first', touchFirst);   // one answer for the page and the game, also after the phone turns
@@ -112,6 +109,7 @@ const WAYFARER_SOUND = "sound.js";
     const x = EXPERIENCES[name] || EXPERIENCES.interior;
     experience = name in EXPERIENCES ? name : 'interior';
     document.getElementById('title').textContent = x.title;
+    status.style.setProperty('--picture', `url(../thumbs/${x.picture}-960.webp)`);
     document.getElementById('hint').textContent = touchFirst ? x.touch : x.hint;
     document.title = x.title.replace(/\w\S*/g, w => w[0] + w.slice(1).toLowerCase()) + ' · G.U. Wayfarer 001';
     document.getElementById('exit').href = x.back;
@@ -120,6 +118,7 @@ const WAYFARER_SOUND = "sound.js";
     if (window.wayfarerPlay) window.wayfarerPlay.experience = experience;
   }
   showExperience(experience);
+  addEventListener('hashchange', () => location.reload());     // another start of this page (a link, the back key) begins that one, not the visit on screen
   window.wayfarerScene = showExperience;          // called by the engine when a scene change switches the experience
   window.wayfarerLoadSound = () => {
     if (document.getElementById('sound-maker')) return;
@@ -155,7 +154,7 @@ const WAYFARER_SOUND = "sound.js";
     console.error(err);
     const reason = String(err && err.message || err);
     if (err && err.replaced) stopWith('A newer version of the ship has been published.', 'Open the new version', () => { location.href = EXPERIENCES[experience].back; });
-    else stopWith(reason + '\n\nReload to try again, or go back and open Ship 3D, which needs only WebGL.', 'Reload', () => location.reload());
+    else stopWith(reason + '\n\nReload to try again, or go back and open the ship in 3D, which needs only WebGL.', 'Reload', () => location.reload());
     window.wayfarerPlay = { state: 'failed', error: reason };
   }
   // A page the browser ends for its memory gets no farewell: the mark of the running visit is still there when the tab opens the page again.
@@ -180,7 +179,7 @@ const WAYFARER_SOUND = "sound.js";
   }
   // MOB-001 browser concerns stay in the page (Godot owns the game input): the safe-area insets for the touch layer
   // (window.wayfarerSafe, CSS px), a user-started full screen with an optional landscape lock that may be refused
-  // (window.wayfarerFull, also offered in the game's ? panel), and letting go of the held keys when the page is hidden or loses focus: their key-ups go elsewhere, and Godot would hold them.
+  // (window.wayfarerFull, offered under Menu, Settings), and letting go of the held keys when the page is hidden or loses focus: their key-ups go elsewhere, and Godot would hold them.
   const canvas = document.getElementById('canvas');
   const safeBox = document.getElementById('safe');
   function readSafe() {
@@ -188,26 +187,17 @@ const WAYFARER_SOUND = "sound.js";
     window.wayfarerSafe = ['paddingLeft', 'paddingTop', 'paddingRight', 'paddingBottom'].map(k => parseFloat(cs[k]) || 0);
   }
   readSafe();
-  const full = document.getElementById('full');
   const canFull = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
-  const FULL_SCREEN_OFFER_MS = 20000;
-  let fullOffered = true;
   async function goFull() {
     try {
       const el = document.documentElement;
       await (el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen());
       await screen.orientation?.lock?.('landscape');
     } catch (e) { /* refused or unsupported (iPhone Safari): the game keeps running as it is */ }
-    endFullOffer();
     canvas.focus();
   }
   window.wayfarerCanFull = canFull;
   window.wayfarerFull = goFull;
-  function endFullOffer() { fullOffered = false; showFull(); }
-  const showFull = () => { full.style.display = touchFirst && canFull && fullOffered && !document.fullscreenElement ? 'inline-flex' : 'none'; };
-  showFull();
-  full.addEventListener('click', goFull);
-  document.addEventListener('fullscreenchange', showFull);
   addEventListener('resize', readSafe);
   screen.orientation?.addEventListener?.('change', readSafe);
   const heldKeys = new Map();
@@ -226,7 +216,7 @@ const WAYFARER_SOUND = "sound.js";
   const REST_AFTER_MS = 4000;
   let restTimer = 0;
   function restControls() {
-    if (status.hidden && !document.querySelector('#exit:hover, #exit:focus-visible, #full:hover, #full:focus-visible')) document.documentElement.classList.add('resting');
+    if (status.hidden && !document.querySelector('#exit:hover, #exit:focus-visible')) document.documentElement.classList.add('resting');
     else wakeControls();
   }
   function wakeControls() {
@@ -537,7 +527,6 @@ const WAYFARER_SOUND = "sound.js";
     status.hidden = true;
     if (!leaving) inThisTab(VISIT, 1);
     window.wayfarerPlay = { state: 'running', args, experience, start_ms: Math.round(performance.now() - started) };
-    setTimeout(endFullOffer, FULL_SCREEN_OFFER_MS);
     setTimeout(startFetchingAhead, AHEAD_AFTER_MS);
   }, fail);
 }());

@@ -74,7 +74,8 @@ def select(name, label, options, chosen):
     return f'<label class="fw-pick">{label}<select data-pick="{name}">{rows}</select></label>'
 
 
-def section(folder):
+def section(folder, files=''):
+    """The simulation; `files` is the address of the page that holds its data, seen from this page."""
     response, parts = data(folder)
     steps = ''.join(f'<li><button type="button" data-stage="{i}"><b>{i + 1}</b> {name}</button></li>' for i, name in enumerate(STAGES))
     switches = ''.join(f'<label><input type="checkbox" data-switch="{k}" checked> {esc(text)}</label>' for k, text in SWITCHES)
@@ -82,7 +83,7 @@ def section(folder):
     scenes = ''.join(f'<button type="button" data-scene="{k}" aria-pressed="false">{esc(name)}</button>' for k, name in SCENES)
     study = arms()
     counts, guns, finding = response['counts'], response['guns'], response['finding']
-    return f'''<section class="ign fw" id="watch" aria-label="Dust warning, step by step">
+    return f'''<section class="ign fw" id="watch" data-files="{files}" aria-label="Dust warning, step by step">
   <div class="fw-picks">{select("size", "What comes", COMES, "gram")}{select("speed", "Speed of the ship", SPEEDS, "cruise")}{select("warning", "Seen", WARNINGS, "30000")}</div>
   <ol class="fw-steps" aria-label="Steps">{steps}</ol>
   <div class="stage fw-stage" id="fw-stage">

@@ -10,7 +10,8 @@ const NONE = {}, BEST_ALONE = { [SQUEEZE]: 'L2', [DELIVER]: 'L2' };
 
 askQuestion({
   steps: [
-    { say: () => `Six inventions could make the engine better. Without them, every extra tonne of ship needs ${oneDecimal(lab().extraPerTonne(NONE))} more tonnes of engine and fuel.`, show: () => lab().draw(NONE, { rounds: 2 }) },
+    { where: 'engines', say: 'The engines of this ship need inventions that nobody has made yet. Which ones, and how many?' },
+    { go: 'Make the ship heavier', say: () => `Without inventions, every extra tonne of ship needs ${oneDecimal(lab().extraPerTonne(NONE))} more tonnes of engine and fuel. Six inventions could help.`, show: () => lab().draw(NONE, { rounds: 2 }) },
     { go: 'Add those tonnes', say: 'But the new tonnes need more tonnes too. The ship never stops growing, so nobody can build it.', show: () => lab().draw(NONE) },
     { ...FICTION, ask: 'What if only one works?', go: 'Try the best one',
       say: () => `Squeezing the fuel harder helps most. Even if the fuel always arrives in time, each tonne still needs ${oneDecimal(lab().extraPerTonne(BEST_ALONE))} more.`, show: () => lab().draw(BEST_ALONE) },

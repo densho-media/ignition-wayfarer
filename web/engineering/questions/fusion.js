@@ -8,11 +8,14 @@ const atLeast = times => { const step = 10 ** Math.floor(Math.log10(times)); ret
 const MOST_PASS = 0.1;
 const heatNow = () => [['Heat in the ship', percent(sim().shares().heat)]];
 
+const missTheShip = () => percent(1 - sim().shares().push - sim().shares().heat);
+
 askQuestion({
   steps: [
-    { say: 'The fire in the engine sends its energy out in every direction. Yellow waves are X-rays, and red flashes are heat.',
+    { where: 'engines', say: 'The four engines at the back make the push. Most of the ship’s heat starts there too.' },
+    { go: 'Look inside one engine', say: 'The fire in the engine sends its energy out in every direction. Yellow waves are X-rays, and red flashes are heat.',
       show: () => sim().tell() },
-    { say: () => `The magnets turn ${percent(sim().shares().push)} of the energy into push. But ${percent(sim().shares().heat)} stays in the ship as heat.`,
+    { say: () => `The magnets turn ${percent(sim().shares().push)} of the energy into push. ${missTheShip()} misses the ship and is lost, and ${percent(sim().shares().heat)} stays in the ship as heat.`,
       show: () => sim().tell({ view: 'budget' }) },
     { ask: 'What if more X-rays hit the ship?', go: 'More X-rays', say: 'X-rays heat everything they hit. When all of them hit, the engine glows red.',
       show: () => sim().tell({ hitting: 1 }), facts: heatNow },

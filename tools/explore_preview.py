@@ -113,7 +113,7 @@ def write_parts(site, explore, glb_file, viewer_build):
     runs = explore_parts.node_runs(names, holo['nodes'])
     source_map = tomllib.loads((explore_parts.ROOT / 'data/source_map.toml').read_text())['sources']
     problems = explore_parts.problems(parts, source_map) + [f"part {p['id']}: covers no node of the first-look GLB" for p in parts if p['id'] not in runs]
-    text = json.dumps({'contract': 'WF_EXPLORE_PARTS', 'version': 1, 'evidence': explore_parts.EVIDENCE, 'parts': parts, 'nodes': runs},
+    text = json.dumps({'contract': 'WF_EXPLORE_PARTS', 'version': 1, 'evidence': explore_parts.EVIDENCE, 'first': explore_parts.FIRST_PARTS, 'parts': parts, 'nodes': runs},
                       separators=(',', ':'), ensure_ascii=False)
     parts_file = f"parts-{hashlib.sha256(text.encode()).hexdigest()[:12]}.json"
     (explore / parts_file).write_text(text)

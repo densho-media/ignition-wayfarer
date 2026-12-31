@@ -43,6 +43,7 @@ const APPROACH_SHARE_PER_S := 1.0 / 3.0
 const APPROACH_SLOWEST_WARP := 600.0
 const WAIT_SHOWN_S := 8.0
 const WAIT_SLOWEST_WARP := 1000.0
+const WATCHING_WARP_I := 4
 const STANDING := ["MOORED", "PORT"]
 const SCENES := ["TURN", "BURN", "FLIP", "BRAKE"]
 const LEAVING := ["TOW", "CLEAR", "TURN"]
@@ -81,6 +82,7 @@ var last_port := {}                      # save() of the last time in port, for 
 var why_waiting := ""
 var hit := ""
 var warp_ended := false
+var hurries_on := false                  # the visitor asked for the next part of the flight: the clock runs as fast as it can until that begins
 var scene_hurried := false               # the visitor asked for more speed while the clock ran slower to show a turn, a burn or an arrival
 var wait_until_t := 0.0                  # the clock runs fast to this moment, when the way to a destination opens
 var _wait_warp := 1.0
@@ -1031,6 +1033,8 @@ func command_helm(what: String, value = null) -> String:
 			line = _berth()
 		"skip":
 			line = _skip_ahead()
+		"onward":
+			line = _go_on()
 		"throttle", "yaw", "pitch":
 			line = _take_the_controls(what, float(value))
 		"steer":
@@ -1125,6 +1129,39 @@ func _skip_ahead() -> String:
 	warp_i = 0
 	return "On to the next part: %s." % phase_name().to_lower() if phase != before else "Still waiting. %s" % why_waiting
 
+## What the voyage that ended here was like, from the log: {"days", "turned", "by_hand"}, or {} when its beginning is no longer in it.
+func flown() -> Dictionary:
+	var told := {"days": 0.0, "turned": false, "by_hand": false}
+	var ended_t := t
+	var here := false
+	for i in range(log.size() - 1, -1, -1):
+		var entry: Array = log[i]
+		if entry[1] != "phase":
+			continue
+		if entry[2] in STANDING:
+			if here:
+				return told
+			here = true
+			ended_t = float(entry[0])
+		elif here:
+			told["days"] = (ended_t - float(entry[0])) / DAY_S
+			told["turned"] = told["turned"] or entry[2] == "FLIP"
+			told["by_hand"] = told["by_hand"] or entry[2] == "HAND"
+	return told if here and float(told["days"]) > 0.0 and log[0][1] == "phase" else {}
+
+## The next part of the flight, shown from its beginning. Under way the same steps are flown; only the clock runs faster.
+func _go_on() -> String:
+	paused = false
+	if phase in LEAVING:
+		var line := _skip_ahead()
+		warp_i = WATCHING_WARP_I
+		return line
+	if phase in UNDER_WAY:
+		scene_hurried = true
+		hurries_on = not (phase == "BRAKE" and hurries_on)
+		warp_i = warps().size() - 1
+	return ""
+
 func _back_to_port() -> String:
 	if last_port.is_empty():
 		reset()
@@ -1179,6 +1216,9 @@ func tick(dt: float) -> void:
 		if _scene_entered:
 			var before := met
 			met = minf(prev_t + 0.5 * COMMAND_GRID_S, t)
+			if hurries_on:
+				hurries_on = false
+				warp_i = WATCHING_WARP_I
 			if shows_a_scene():
 				want = met
 			else:
@@ -1187,6 +1227,7 @@ func tick(dt: float) -> void:
 		var each := (Time.get_ticks_usec() - began) / float(steps)
 		step_us = lerpf(step_us, each, 0.1) if step_us > 0.0 else each
 	if warp_ended:
+		hurries_on = false
 		warp_i = 0
 		met = prev_t
 	elif t < want:
@@ -1213,6 +1254,7 @@ func _wait_days(days: int) -> String:
 	return "Waiting %d days for the way to open." % days
 
 func _set_warp(i: int) -> String:
+	hurries_on = false
 	if i > warp_i and shows_a_scene():
 		scene_hurried = true
 	var fastest := warps().size() - 1
@@ -1227,13 +1269,18 @@ func shows_a_scene() -> bool:
 
 ## The most warp at which the picture can still be followed. It moves the clock only: the steps of the flight are the same at any pace.
 func pace_limit() -> float:
-	return _sweep_pace() if scene_hurried else minf(_sweep_pace(), _scene_pace())
+	if scene_hurried:
+		return minf(_sweep_pace(), _approach_pace() if hurries_on else INF)
+	return minf(_sweep_pace(), _scene_pace())
 
 func _scene_pace() -> float:
 	if met < turn_t1 and (met >= turn_t0 or _still_in_the_turn_before(met)):
 		return SWEEP_SHOWN_DEG_S / float(guidance["turn_rate_deg_s"])
 	if phase in ["BURN", "BRAKE"] and met - clear_since < IGNITION_WARP * IGNITION_SHOWN_S:
 		return IGNITION_WARP
+	return _approach_pace()
+
+func _approach_pace() -> float:
 	if phase == "BRAKE" and target_seen_rad() > APPROACH_SEEN_FROM_RAD:
 		return maxf(APPROACH_SLOWEST_WARP, (t_arrive - met) * APPROACH_SHARE_PER_S)
 	return INF

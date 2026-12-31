@@ -33,13 +33,14 @@ function showCrown() {
 
 askQuestion({
   steps: [
-    { ...FICTION, say: 'This is one of the ship’s four engines, cut open from the side. The ship is on the right, and the jet leaves to the left.', show: () => showEngine(null) },
+    { where: 'engines', say: 'Four engines sit at the back of the ship. They push it, and they also stop it.' },
+    { ...FICTION, go: 'Open one engine', say: 'This is one of the ship’s four engines, cut open from the side. The ship is on the right, and the jet leaves to the left.', show: () => showEngine(null) },
     { ...FICTION, say: 'The fuel burns in the pink middle. It is hotter than the inside of the Sun, so it must not touch anything.', show: () => showEngine('reaction') },
     { ...FICTION, say: 'Magnets around it hold the fire in place without touching it. We call them the Fiji lattice.', show: () => showEngine('lattice') },
     { ...FICTION, say: 'More magnets open the back of the engine. Fire and hydrogen rush out as a jet, and that pushes the ship.', show: () => showEngine('nozzle', 'mass') },
     { ...FICTION, say: 'The ship has four of these engines, seen here from behind.', show: showCrown },
     { ...FICTION, ask: 'What if one of the four stops?', go: 'Stop one engine',
-      say: 'The engine across from it stops too, so the ship does not turn. Two engines go on with half of the push.',
+      say: 'The engine across from it stops too, so the ship flies straight. The other two go on, and they can push harder when it is needed.',
       show: () => { showCrown(); sim().trip('N1'); } },
     { ...FICTION, say: 'Inside one engine, magnets hold a small star and let it out on one side only.', show: () => showEngine(null, 'mass') },
   ],

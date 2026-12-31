@@ -8,9 +8,9 @@ const YARD_NAMED_WITHIN_M := 2.0e9
 const ARRIVAL_SHOWN_S := 20.0
 const TONNE_KG := 1000.0
 const SURE_WITHIN_S := 10.0
+const VIEW_NAMED_S := 2.0
 const SHIFT_OVER_SHOWN_S := 45.0
 const FIRST_BUTTON_PX := Vector2(320, 60)
-const FIRST_BUTTON_ON_A_PHONE_SHARE := 0.82
 
 var voyage: WfVoyage
 var desk: WfVoyageDesk
@@ -31,6 +31,7 @@ var _still_away := []
 var _filmed_before_preview := false
 var shift_over := WfMentorCard.new()
 var _shift_over_left_s := 0.0
+var arrival := WfMentorCard.new()
 
 func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 	_helm = helm
@@ -44,6 +45,7 @@ func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 	helm.layer.add_child(desk)
 	_set_up_the_table()
 	helm.layer.add_child(shift_over)
+	helm.layer.add_child(arrival)
 	thumbs = WfHelmThumbs.new(self, helm)
 	_first_button()
 	_offer_practice()
@@ -81,7 +83,7 @@ func _place_first_button() -> void:
 	first.size = FIRST_BUTTON_PX
 	WfVoyageDesk._stand_in_the_middle(first)
 	if WfInput.compact():
-		first.position = Vector2((picture.x - first.size.x) * 0.5, picture.y * FIRST_BUTTON_ON_A_PHONE_SHARE - first.size.y * 0.5)
+		first.visible = false
 		practice.visible = false
 		to_the_table.visible = false
 		return
@@ -177,6 +179,14 @@ func refresh(dt: float, eye: Vector3) -> void:
 		_phase = voyage.phase
 	if WfFirstShift.under_way() and _helm.practice == null and voyage.phase in WfVoyage.UNDER_WAY + ["HAND"]:
 		_end_the_first_shift()
+	if arrival.visible:
+		if voyage.phase != "PORT" or _helm.practice != null or _helm.view_clear or preview != null or menu_open() or _watch().watching():
+			_close_the_arrival()
+		else:
+			var picture := _helm.get_viewport().get_visible_rect().size
+			arrival.place(picture)
+			if WfInput.compact() and not _helm.held_upright():
+				arrival.position.y = picture.y - float(WfInput.touch.safe[3]) - WfHelmExercise.CARD_EDGE_PX - arrival.size.y
 	if shift_over.visible:
 		_shift_over_left_s -= dt
 		if _shift_over_left_s <= 0.0 or _helm.view_clear or _helm.practice != null:
@@ -192,6 +202,32 @@ func _end_the_first_shift() -> void:
 		"%d minutes" % minutes if minutes > 1 else "a minute"], "" if WfInput.compact() else "   ".join([_does("helm.go", "New course"), _does("helm.view", "Watch from"), _does("helm.inside", "Inside")]), "", [])
 	_shift_over_left_s = SHIFT_OVER_SHOWN_S
 	_helm.message_t = 0.0
+	_helm._layout()
+
+## The moment the way ends: what was reached, how, and what can be done from here.
+func _tell_the_arrival() -> void:
+	arrival.show_words(voyage.target_name(), _arrival_words(), "" if WfInput.compact() else "   ".join([_does("helm.outside", "Go outside"), _does("helm.go", "Fly somewhere else")]), "", [])
+	_helm.message_t = 0.0
+	_helm._layout()
+
+func _arrival_words() -> String:
+	var flown := voyage.flown()
+	if flown.is_empty():
+		return "You reached %s." % voyage.target_name()
+	var reached := "You reached %s in %s." % [voyage.target_name(), WfVoyage.days_text(flown["days"])]
+	if voyage.destinations[voyage.port]["region"] == "Kuiper Belt":
+		reached += " The Oort Cloud lies far beyond."
+	return reached + (" You pushed, turned the ship round and braked." if flown["turned"] and not flown["by_hand"] else "")
+
+func arrival_actions() -> Array:
+	return [["helm.outside", "Go outside", "primary"], ["helm.go", "Fly somewhere else", "nav"], ["helm.home", "Fly home", "special"]]
+
+func fly_home() -> void:
+	_close_the_arrival()
+	_set_course("LUNA_YARD")
+
+func _close_the_arrival() -> void:
+	arrival.visible = false
 	_helm._layout()
 
 func _put_the_card_away() -> void:
@@ -232,17 +268,8 @@ func _phase_changed(before: String) -> void:
 		"PORT":
 			_helm.view.ease_by_hand()
 			_helm.aim_at_goal()
-			text = "You have reached %s on %s. %s t of propellant left. Press %s for the next course or %s to look from outside." % [voyage.target_name(),
-				voyage.date_text(), _tonnes(voyage.propellant_left_kg()), _key("helm.go"), _key("helm.outside")]
-			if voyage.destinations[voyage.port]["region"] == "Kuiper Belt":
-				text = "You have reached %s in the Kuiper Belt. %s The Oort Cloud lies far beyond: press %s and look ahead to it." % [voyage.target_name(),
-					voyage.distance_felt(WfVoyage._length3(voyage.sample()["r"][0], voyage.sample()["r"][1], voyage.sample()["r"][2])), _key("helm.go")]
-			if WfInput.compact():
-				text = "%s, %s. %s t of propellant left." % [voyage.target_name(), voyage.date_text(), _tonnes(voyage.propellant_left_kg())]
-				if voyage.destinations[voyage.port]["region"] == "Kuiper Belt":
-					text += " The Oort Cloud lies far beyond."
-			elif voyage.port == "LUNA_YARD":
-				text = "Back at the Moon on %s. Press %s and tugs bring the ship to its berth and fill the tanks." % [voyage.date_text(), _key("helm.berth")]
+			if voyage.port == "LUNA_YARD":
+				text = "Back at the Moon on %s." % voyage.date_text() if WfInput.compact() else "Back at the Moon on %s. Press %s and tugs bring the ship to its berth and fill the tanks." % [voyage.date_text(), _key("helm.berth")]
 		"LOST":
 			text = "The ship hit %s." % voyage.tracks.catalogue.bodies.get(voyage.hit, {"name": "the Sun"})["name"]
 			if not WfInput.compact():
@@ -257,7 +284,12 @@ func _phase_changed(before: String) -> void:
 		"BURN":
 			text = "" if thumbs.short() else "Main engine on: %s in about %s." % [voyage.target_name(), WfVoyage.days_text(voyage.days_left())]
 		"FLIP":
-			text = "" if thumbs.short() else "The ship turns round to brake with the same engine."
+			text = "The engine pushes only forward. To brake, the ship turns round."
+	if voyage.phase == "PORT" and voyage.port != "LUNA_YARD" and preview == null:
+		if _watch().watching():
+			_watch_from(WfDepartureWatch.FOLLOW)
+		_tell_the_arrival()
+		return
 	var done_with_the_last := thumbs.short() and voyage.phase != "TOW"
 	if (text != "" or done_with_the_last) and preview == null:
 		_helm.say(text, ARRIVAL_SHOWN_S if voyage.phase in ["PORT", "LOST"] else _helm.MESSAGE_SHOWN_S)
@@ -381,7 +413,10 @@ func _next_view() -> void:
 		_end_preview()
 	_watch().next_place()
 	_helm.view.cut()
-	_helm.say(_watch().welcome())
+	if WfInput.compact():
+		_helm.say(thumbs.place_words(), VIEW_NAMED_S)
+	else:
+		_helm.say(_watch().welcome())
 
 func watch_from_the_flight() -> void:
 	if _watch().watching():
@@ -389,6 +424,12 @@ func watch_from_the_flight() -> void:
 
 ## Where the one button that moves the visit on stands: [x, y, width, height], or [] when none does.
 func next_button() -> Array:
+	if WfInput.compact() and not menu_open():
+		for shown in WfInput.touch.buttons:
+			if shown["id"] == "helm.onward" and voyage.phase in WfVoyage.STANDING:
+				var at: Rect2 = WfInput.touch._rect(shown)
+				return [at.position.x, at.position.y, at.size.x, at.size.y]
+		return []
 	var button: Button = desk._go if desk.visible else table.keep if table.visible else first
 	var area := button.get_global_rect()
 	return [area.position.x, area.position.y, area.size.x, area.size.y] if button.is_visible_in_tree() and not button.disabled else []
@@ -562,6 +603,16 @@ func _take_the_course_along(id: String) -> void:
 	leave_the_table()
 	var there: String = voyage.destinations[id]["name"]
 	_helm.say("Your course to %s waits here." % there if voyage.phase in WfVoyage.STANDING else "Your course to %s waits under %s." % [there, "New course" if WfInput.compact() else _key("helm.go")])
+
+## The next part of the flight, or the way to a new one.
+func go_on() -> void:
+	if voyage.phase in WfVoyage.STANDING:
+		_next_thing()
+		return
+	var leaves := voyage.phase in WfVoyage.LEAVING
+	_command("onward")
+	if leaves:
+		_helm.view.cut()
 
 ## The one button at the helm: it flies the course that waits, or opens the chart when none does or its way is shut today.
 func _next_thing() -> void:

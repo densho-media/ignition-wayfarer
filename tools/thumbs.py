@@ -71,6 +71,7 @@ PACK = {
     'sim-fortress': ('capture/sim-fortress.png', None, CARD, 'Chrome: engineering/fortress/, Fortress-F at 1.5 G, the 3D view'),
     'sim-fusion': ('capture/sim-fusion.png', (170, 40, 1000, 507), CARD, 'Chrome: engineering/fusion/#engine, stage'),
     'sim-fiji': ('capture/sim-fiji.png', None, CARD, 'Chrome: engineering/fiji-drive/, the engine cutaway with the energy flow, stage'),
+    'sim-dust-watch': ('capture/sim-dust-watch.png', None, CARD, 'Chrome: engineering/dust-watch/, one telescope looking ahead, the 3D view without the words'),
     'sim-protection': ('capture/sim-protection.png', None, CARD, 'Chrome: engineering/protection/, a grain of 1 mg bursting on the front layer, the 3D view without the words'),
     'sim-leading-side': ('capture/sim-leading-side.png', None, CARD, 'Chrome: engineering/leading-side/, the ship speeding up bow first, the side view without the readouts'),
     'sim-mission': ('capture/sim-mission.png', None, CARD, 'Chrome: engineering/mission/, the reference leg braking engine first, stage without the HUD'),
@@ -197,6 +198,8 @@ def capture(site, chrome_bin, only=()):
         shot('sim-mission', 'engineering/mission/', 1600, 900, '!!(window.__mission && window.__mission.ready)',
              "const M = window.__mission; M.seekSpan(M.data.scenarios[0].spans.findIndex(s => s.phase === 'BRAKING')); M.seek(M.state().disp + 6); "
              "document.querySelectorAll('.mr .hud, .mr-tag, .mr-key, .mr-cap').forEach(e => e.style.display = 'none')", '#stage', 2)
+        shot('sim-dust-watch', 'engineering/dust-watch/', 1600, 900, '!!window.__watch', 'window.__watch.begin()', '#fw-stage', 4,
+             then='window.__watch.ready', finish="window.__watch.goTo(1, 0.9); window.__watch.settle();" + hide('.fw-hud, .fw-cap, .fw-aid'))
         shot('sim-protection', 'engineering/protection/', 1600, 900, '!!window.__watch', 'window.__watch.begin()', '#fw-stage', 4,
              then='window.__watch.ready', finish="const w = window.__watch; w.choose('size', 'milligram'); w.choose('warning', '1000'); w.goTo(4, 0.5); w.settle();" + hide('.fw-hud, .fw-cap, .fw-aid'))
         shot('sim-leading-side', 'engineering/leading-side/', 1600, 900, '!!(window.__protection && window.__protection.ready)',

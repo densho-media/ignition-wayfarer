@@ -29,91 +29,86 @@ import visitor_words  # noqa: E402
 # News and the error page stand in front of them and belong to none. `paths` claims site paths (longest prefix wins); `sub` are the
 # sections of a destination or area; `key` and `alias` are the `g` shortcut letters (the earlier module letters stay); `station` is the
 # fictional station label (PROTOTYPE, published in wos.json only).
-# The simulations in the order every list shows them. `title` is the one name of a simulation: cards, sections, the guided tour, page
-# titles and headlines all read it from here; `question` is what its page asks, and the next one of its group follows it (thumbnail names in web/thumbs/, tools/thumbs.py).
+# The simulations in the order every list shows them. `title` is the question its page asks and its one name: cards, sections, the guided tour,
+# page titles and headlines all read it from here; the next one of its group follows it (thumbnail names in web/thumbs/, tools/thumbs.py).
 SIMS = [
-    {'group': 'drive', 'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'title': 'Fusion drive', 'icon': 'atom', 'flagship': True,
-     'question': 'How does fusion push the ship?',
+    {'group': 'drive', 'href': 'engineering/fusion-ignition/', 'thumb': 'sim-fusion-ignition', 'icon': 'atom', 'flagship': True,
+     'title': 'How does fusion push the ship?',
      'line': 'Six chapters from one nuclear reaction to the running engine, and where the drive still fails.', 'meta': '2-D stages at once · 3D engine on request, about 1.2 MB'},
-    {'group': 'drive', 'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'title': 'Fiji Drive', 'icon': 'propulsion',
-     'question': 'What is inside one engine?',
+    {'group': 'drive', 'href': 'engineering/fiji-drive/', 'thumb': 'sim-fiji', 'icon': 'propulsion',
+     'title': 'What is inside one engine?',
      'line': 'Open a Fiji engine, light the four-engine crown and trip one, and see what a harder push costs.', 'meta': 'Drawn live · no model download'},
-    {'group': 'drive', 'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'title': 'Energy budget', 'icon': 'power',
-     'question': 'Where does the heat go?',
+    {'group': 'drive', 'href': 'engineering/fusion/', 'thumb': 'sim-fusion', 'icon': 'power',
+     'title': 'Where does the heat go?',
      'line': 'Where the energy of a fusion burn goes: thrust, neutrons, X-rays or heat.', 'meta': 'Drawn live · no model download'},
-    {'group': 'drive', 'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'title': 'What breaks at start-up', 'icon': 'alert',
-     'question': 'What breaks first?',
+    {'group': 'drive', 'href': 'engineering/ignition/', 'thumb': 'sim-ignition', 'icon': 'alert',
+     'title': 'What breaks first?',
      'line': 'Switch the drive on and see what breaks first.', 'meta': 'Engine parts in 3D · about 0.4 MB'},
-    {'group': 'drive', 'href': 'engineering/first-ignition/', 'thumb': 'sim-first-ignition', 'title': 'First Ignition', 'icon': 'flame',
-     'question': 'Can you stop the drive?',
+    {'group': 'drive', 'href': 'engineering/first-ignition/', 'thumb': 'sim-first-ignition', 'icon': 'flame',
+     'title': 'Can you stop the drive?',
      'line': 'Light the drive from a couch, and try to stop it when it will not shut down.', 'meta': 'First person · 3D · candidate scenario'},
-    {'group': 'crew', 'href': 'engineering/human-g/', 'thumb': 'sim-human-g', 'title': 'Human limits', 'icon': 'body',
-     'question': 'How much push can a body take?',
+    {'group': 'crew', 'href': 'engineering/human-g/', 'thumb': 'sim-human-g', 'icon': 'body',
+     'title': 'How much push can a body take?',
      'line': 'How much acceleration a body can take, and what the seven Burnmods change.', 'meta': 'Drawn live · no model download'},
-    {'group': 'crew', 'href': 'engineering/burn/', 'thumb': 'sim-burn', 'title': 'The Burn', 'icon': 'body',
-     'question': 'What does a hard burn feel like?',
+    {'group': 'crew', 'href': 'engineering/burn/', 'thumb': 'sim-burn', 'icon': 'body',
+     'title': 'What does a hard burn feel like?',
      'line': 'Take a hard burn on a Wayfarer couch, look inside your chest, and fly it again with the first Burnmod.', 'meta': 'First person · 3D · sound optional'},
-    {'group': 'crew', 'href': 'engineering/flight/', 'thumb': 'sim-flight', 'title': 'High-g flight', 'icon': 'flight',
-     'question': 'Can you still fly under a heavy load?',
+    {'group': 'crew', 'href': 'engineering/flight/', 'thumb': 'sim-flight', 'icon': 'flight',
+     'title': 'Can you still fly under a heavy load?',
      'line': 'Fly the ship out of a debris cloud from the couch, and find out whether your body can still decide.', 'meta': 'First person · 3D · sound optional'},
-    {'group': 'crew', 'href': 'engineering/fortress/', 'thumb': 'sim-fortress', 'title': 'Three ships', 'icon': 'ship',
-     'question': 'What bends first when the ship pushes harder?',
+    {'group': 'crew', 'href': 'engineering/fortress/', 'thumb': 'sim-fortress', 'icon': 'ship',
+     'title': 'What bends first when the ship pushes harder?',
      'line': 'Push the released ship, the Fortress variant and the 3 g requirement, and see what gives way first.', 'meta': 'Drawn in 3D from the study numbers'},
-    {'group': 'dust', 'href': 'engineering/dust/', 'thumb': 'sim-dust', 'title': 'Dust impacts', 'icon': 'shield',
-     'question': 'Why is a tiny grain so dangerous?',
+    {'group': 'dust', 'href': 'engineering/dust/', 'thumb': 'sim-dust', 'icon': 'shield',
+     'title': 'Why is a tiny grain so dangerous?',
      'line': 'One grain of dust at 0.016 c, and the shield that has to stop it.', 'meta': 'Drawn live · no model download'},
-    {'group': 'dust', 'href': 'engineering/protection/', 'thumb': 'sim-protection', 'title': 'Dust protection', 'icon': 'shield',
-     'question': 'What happens when dust comes?',
-     'line': 'Send dust at the ship and watch it see, act, break, guide and stop.', 'meta': '3D · about 1.5 MB when started'},
-    {'group': 'dust', 'href': 'engineering/leading-side/', 'thumb': 'sim-leading-side', 'title': 'Leading side', 'icon': 'shield',
-     'question': 'Which side meets the dust?',
+    {'group': 'dust', 'href': 'engineering/dust-watch/', 'thumb': 'sim-dust-watch', 'icon': 'eva',
+     'title': 'How does the ship see dust?',
+     'line': 'Let a piece come from near or far, and see what the ship can still do.', 'meta': '3D · about 1.5 MB when started'},
+    {'group': 'dust', 'href': 'engineering/protection/', 'thumb': 'sim-protection', 'icon': 'shield',
+     'title': 'How does it stop dust?',
+     'line': 'Send dust at the ship and watch its guns, its layers and its shield.', 'meta': '3D · about 1.5 MB when started'},
+    {'group': 'dust', 'href': 'engineering/leading-side/', 'thumb': 'sim-leading-side', 'icon': 'shield',
+     'title': 'Which side meets the dust?',
      'line': 'Turn the ship through a whole flight and see which side takes the dust, and which part guards it.', 'meta': 'Drawn live · no model download'},
-    {'group': 'dust', 'href': 'engineering/mission/', 'thumb': 'sim-mission', 'title': 'The 0.016 c leg', 'icon': 'mission',
-     'question': 'How does the ship travel and stop?',
+    {'group': 'dust', 'href': 'engineering/mission/', 'thumb': 'sim-mission', 'icon': 'mission',
+     'title': 'How does the ship travel and stop?',
      'line': 'Speed up bow first, flip, brake engine first, and see what leads into the dust.', 'meta': 'Drawn live · candidate · about 0.3 MB of data'},
-    {'group': 'design', 'href': 'engineering/build/', 'thumb': 'luna-yard', 'title': 'Visit Luna Yard', 'icon': 'build',
-     'question': 'How is the ship built?',
+    {'group': 'design', 'href': 'engineering/build/', 'thumb': 'luna-yard', 'icon': 'build',
+     'title': 'How is the ship built?',
      'line': 'Ride the Moon lift, cross the harbour and put the ship together, step by step.', 'meta': 'Ship model in 3D'},
-    {'group': 'design', 'href': 'engineering/compare/', 'thumb': 'sim-compare', 'title': 'Compare', 'icon': 'compare',
-     'question': 'What is still missing?',
+    {'group': 'design', 'href': 'engineering/compare/', 'thumb': 'sim-compare', 'icon': 'compare',
+     'title': 'What is still missing?',
      'line': 'What the design has, next to what each problem needs.', 'meta': 'Ship model in 3D'},
-    {'group': 'design', 'href': 'engineering/breakthrough-lab/', 'thumb': 'sim-lab', 'title': 'Breakthrough Lab', 'icon': 'lab',
-     'question': 'Which inventions does the ship need?',
+    {'group': 'design', 'href': 'engineering/breakthrough-lab/', 'thumb': 'sim-lab', 'icon': 'lab',
+     'title': 'Which inventions does the ship need?',
      'line': 'Switch on assumed breakthroughs and see whether the design closes.', 'meta': 'Illustrative scenarios'},
 ]
-SIM_GROUPS = [{'id': 'drive', 'label': 'The drive'}, {'id': 'crew', 'label': 'Crew and acceleration'},
-              {'id': 'dust', 'label': 'Dust and shields'}, {'id': 'design', 'label': 'Building the ship'}]
+SIM_GROUPS = [{'id': 'drive', 'label': 'The engines', 'icon': 'propulsion'}, {'id': 'crew', 'label': 'People under load', 'icon': 'body'},
+              {'id': 'dust', 'label': 'Dust and the way there', 'icon': 'shield'}, {'id': 'design', 'label': 'Building the ship', 'icon': 'build'}]
 SIM_BY_TITLE = {sim['title']: sim for sim in SIMS}
-NEXT_SIM = {sim['title']: after for sim, after in zip(SIMS, SIMS[1:]) if sim['group'] == after['group']}
+NEXT_SIM = {sim['title']: after for sim, after in zip(SIMS, SIMS[1:])}
 SIM_NAME = {sim['href'].split('/')[1]: sim['title'] for sim in SIMS}
 ENGINEERING_AREAS = [
     {'id': 'engineering', 'label': 'Engineering', 'icon': 'engineering', 'key': 'n', 'alias': 'r', 'href': 'engineering/',
      'station': 'Engineering Workstation', 'paths': ['engineering/'],
-     'sub': [{'label': 'How the parts work', 'href': 'engineering/parts/', 'paths': ['engineering/parts/']},
-             {'label': 'Open problems', 'icon': 'alert', 'href': 'engineering/problems/', 'paths': ['engineering/problems/']},
-             {'label': 'Weakest links', 'href': 'engineering/weakest-links/', 'paths': ['engineering/weakest-links/']},
-             {'label': 'Baseline', 'href': 'engineering/baseline/', 'paths': ['engineering/baseline/']},
-             {'label': 'Ship evolution', 'href': 'engineering/evolution/', 'paths': ['engineering/evolution/']},
-             {'label': 'Engine history', 'icon': 'propulsion', 'href': 'engineering/vertex/', 'paths': ['engineering/vertex/']},
-             {'label': 'Lab records', 'icon': 'records', 'href': 'engineering/#tried',
-              'paths': ['engineering/studies/', 'engineering/variants/']}]},
-    {'id': 'status', 'label': 'Ship state', 'icon': 'status', 'key': 't', 'alias': 'y', 'href': 'status/', 'station': 'OPS Console',
-     'paths': ['status/'],
-     'sub': [{'label': 'Benchmark', 'href': 'status/benchmark/', 'paths': ['status/benchmark/']}]},
-    {'id': 'sims', 'label': 'Questions and experiments', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
-     'paths': ['simulations/'] + [sim['href'] for sim in SIMS] + ['labels/'],
-     'groups': SIM_GROUPS,
-     'sub': [{'label': sim['title'], 'href': sim['href'], 'paths': [sim['href']], 'group': sim['group']} for sim in SIMS]},
+     'sub': [{'label': 'How the parts work', 'icon': 'info', 'href': 'engineering/parts/', 'paths': ['engineering/parts/']}]},
+    {'id': 'sims', 'label': 'All questions', 'icon': 'sim', 'key': 'm', 'href': 'simulations/', 'station': 'Simulation Workstation',
+     'paths': ['simulations/'] + [sim['href'] for sim in SIMS],
+     'sub': [{'label': group['label'], 'icon': group['icon'], 'href': f'simulations/#{group["id"]}-simulations', 'paths': []} for group in SIM_GROUPS]},
+    {'id': 'research', 'label': 'Research', 'icon': 'records', 'key': 't', 'alias': 'y', 'href': 'engineering/research/', 'station': 'OPS Console',
+     'paths': ['engineering/research/', 'engineering/problems/', 'engineering/weakest-links/', 'engineering/baseline/', 'engineering/evolution/',
+               'engineering/vertex/', 'engineering/studies/', 'engineering/variants/', 'status/', 'labels/'], 'sub': []},
 ]
 MODULES = [
     {'id': 'ship', 'label': 'Ship', 'icon': 'ship', 'key': 'e', 'alias': 'sa', 'href': 'explore/', 'station': 'Engineering Workstation',
      'paths': ['explore/', 'viewer/'], 'sub': []},
     {'id': 'experience', 'label': 'Experience', 'icon': 'interior', 'key': 'x', 'href': 'experience/', 'station': 'Simulation Workstation',
-     'paths': ['experience/', 'interior/', 'exterior/', 'sets/', 'play/'],
-     'sub': [{'label': 'Inside', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
-             {'label': 'Outside', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']},
-             {'label': 'Fly the ship', 'icon': 'flight', 'href': 'exterior/#helm', 'paths': []},
-             {'label': 'Film sets', 'icon': 'film', 'href': 'sets/', 'paths': ['sets/']}]},
+     'paths': ['experience/', 'interior/', 'exterior/', 'helm/', 'sets/', 'play/'],
+     'sub': [{'label': 'Walk inside', 'icon': 'interior', 'href': 'interior/', 'paths': ['interior/']},
+             {'label': 'Go outside', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']},
+             {'label': 'Fly the ship', 'icon': 'flight', 'href': 'helm/', 'paths': ['helm/']},
+             {'label': 'The rooms', 'icon': 'film', 'href': 'sets/', 'paths': ['sets/']}]},
     {'id': 'engineering', 'label': 'Engineering', 'icon': 'engineering', 'href': 'engineering/', 'station': 'Engineering Workstation',
      'paths': [p for area in ENGINEERING_AREAS for p in area['paths']], 'areas': ENGINEERING_AREAS, 'sub': []},
 ]
@@ -273,7 +268,7 @@ def status(spec=None, register=None):
                        'steep Bow Shield with front layers on seven lances, EYE turrets, engine frame with three outer beams, Stern Shield, Rim Back Cover, Engine Armour, Strike Net and stern Lance '
                        '(data/wayfarer_3d.toml [reconciled]); not canon, no mass booked'),
         'drive': _item('Drive', cfg['drive'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
-        'habitat': _item('Habitat rings', cfg['habitat'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
+        'habitat': _item('Living rings', cfg['habitat'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
         'thermal_load': _item('Thermal load', cfg['thermal_load'], None, cfg['canon_status'], cfg['source_ref'], 'NOM'),
         'ring_rpm': _item('Ring rate', float(h['rpm']), 'rpm', h['canon_status'], h['source_ref'], 'SPEC', '{:.1f}'),
         'spin_gravity': _item('Gravity at the ring floor', round(habitat_ring.floor_gravity_g(s), 3), 'g', 'DERIVED', h['floor_radius']['source_ref'],
@@ -313,7 +308,7 @@ def status(spec=None, register=None):
     by_status = {}
     for r in reg:
         by_status[r['status']] = by_status.get(r['status'], 0) + 1
-    holds = ['Real spacewalks are not cleared yet. Explore Exterior is a training simulation.']
+    holds = ['Real spacewalks are not cleared yet. The spacewalk here is a training simulation.']
     advisories = {'problems': len(reg), 'by_status': by_status, 'holds': holds, 'total': len(reg) + len(holds),
                   'items': [{'id': r['id'], 'title': r['title'], 'status': r['status'], 'level': ADVISORY_LEVEL.get(r['status'], 'caution')}
                             for r in reg]}
@@ -380,7 +375,7 @@ def advisories_list(st, prefix):
 THUMBS = {
     'home': ('MODEL', 'Wayfarer whole against the stars, lit from one side: the Bow Shield on one end, the engines on the other'),
     'home-tall': ('MODEL', 'Wayfarer whole against the stars, for an upright screen'),
-    'ship-side': ('MODEL', 'Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right'),
+    'ship-side': ('MODEL', 'Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two living rings, the hydrogen tanks and the closed Bow Shield on the right'),
     'ship-3d': ('MODEL', 'Wayfarer in the 3D viewer from three-quarter view: the closed Bow Shield in front, the tank farm, the rings and radiators, the Stern Shield behind'),
     'first-look': ('MODEL', 'Wayfarer from low beside the bow: the Bow Shield close in front, the tank farm, rings and radiators running back to the engines'),
     'interior': ('MODEL', 'The garden on ring A: four shelves of tomatoes, lettuce and herbs under grow lights, beside the doorway to the berths'),
@@ -391,15 +386,16 @@ THUMBS = {
     'engines': ('MODEL', 'The four fusion engines from behind, set round the Stern Shield, with the radiators running forward along the spine'),
     'radiators': ('MODEL', 'The radiators along the spine: rows of dark panels on both sides of the white walkway with the name G.U. WAYFARER 001'),
     'fly-ship': ('MODEL', 'The pilot\'s place in the helm room: the console, the wide window with the stars, the ship and the Moon at the sides'),
-    'film-sets': ('MODEL', 'The workshop and care bay as a film set: the treatment table with its patient lights, tool wall and instruments'),
+    'film-sets': ('MODEL', 'The workshop and care bay: the treatment table with its patient lights, tool wall and instruments'),
     'luna-yard': ('MODEL', 'Luna Yard on the Moon: a cargo pod at the foot of the lift, inside a ring of lattice towers under a black sky'),
-    'exterior': ('MODEL', 'The two habitat rings from outside, with the tank farm in front of them and the bulkhead and radiators behind'),
+    'exterior': ('MODEL', 'The two living rings from outside, with the hydrogen tanks in front of them and the bulkhead and radiators behind'),
     'sim-fusion-ignition': ('SIM', 'The Fusion Ignition simulation: the four engines with their field lines and particle paths'),
     'sim-fusion': ('SIM', 'The Energy budget simulation: fuel enters the burn, charged particles leave as exhaust, X-rays and neutrons strike the shield'),
     'sim-fiji': ('SCHEMATIC', 'The Fiji Drive: a schematic cutaway of one Fiji engine with its fusion region, lattice, shield and magnetic nozzle'),
     'sim-ignition': ('SIM', 'The Ignition simulation: the engine cluster at the moment of overload'),
     'sim-mission': ('SIM', 'The 0.016 c leg: Wayfarer braking engine first, the wide cyan plumes leading, turrets out and the stern Lance deployed'),
     'sim-leading-side': ('SIM', 'The leading side simulation: Wayfarer from the side, with the dust coming at the end that flies first'),
+    'sim-dust-watch': ('SIM', 'The dust watch simulation: the telescopes on arms behind the front of Wayfarer look far ahead'),
     'sim-protection': ('SIM', 'The dust protection simulation: a grain bursts on the front layer of Wayfarer and spreads out before it reaches the Bow Shield'),
     'sim-dust': ('SIM', 'The Dust simulation: one grain hitting the shield layer at test speed and at cruise speed'),
     'sim-burn': ('ILLUSTRATIVE', 'The Burn: a chest lying on a burn couch at 6 g in 3D, ribs, lungs with air and blood, heart and vessels'),
@@ -485,7 +481,7 @@ def facts(st, prefix):
     """The ship in numbers: the values a newcomer asks for first, from wos.json; status and sources behind a disclosure."""
     it, adv = st['items'], st['advisories']
     km_s = it['cruise_speed_km_s']['value']
-    tiles = [('length', 'length', 'Length', f'bow shield to engines; the Eiffel Tower is {EIFFEL_TOWER_HEIGHT_M:.0f} m'),
+    tiles = [('length', 'length', 'Length', f'Bow Shield to engines; the Eiffel Tower is {EIFFEL_TOWER_HEIGHT_M:.0f} m'),
              ('crew_rated', 'crew', 'Crew', 'design occupancy'),
              ('target_speed', 'speed', 'Cruise speed', f'c is light speed: {it["cruise_speed_km_s"]["text"]} km/s, '
                                                             f'Earth to Moon in {EARTH_MOON_DISTANCE_KM / km_s:.0f} s'),
@@ -497,7 +493,7 @@ def facts(st, prefix):
         u = DISPLAY_UNIT.get(i['unit'], i['unit']) or ''
         out.append(f'<li>{icon(ic)}<span class="k">{label}</span><span class="v"><b>{esc(i["text"])}</b> {esc(u)}</span>'
                    f'<span class="s">{esc(sub)}</span></li>')
-    out.append(f'<li class="warn"><a href="{prefix}engineering/#problems">{icon("alert")}<span class="k">Open problems</span>'
+    out.append(f'<li class="warn"><a href="{prefix}engineering/problems/">{icon("alert")}<span class="k">Open problems</span>'
                f'<span class="v"><b>{adv["problems"]}</b></span><span class="s">where the design still fails</span></a></li>')
     rows = ''.join(f'<tr><th scope="row">{esc(it[k]["label"])}</th><td class="v">{esc(it[k]["text"])} {esc(it[k]["unit"] or "")}</td>'
                    f'<td>{_status(it[k]["canon_status"])} {_chip(it[k]["class"])}</td><td><code class="src">{esc(it[k]["source_ref"])}</code></td></tr>'
@@ -520,7 +516,7 @@ def value(st, key):
 
 
 def sims_cards(prefix):
-    """The simulations as pictured cards (Simulations module home)."""
+    """The simulations as pictured cards (the page of all questions)."""
     card = lambda x: (f'<li><a class="wos-card" href="{prefix}{x["href"]}">{thumb(prefix, x["thumb"])}<span class="wos-card-b">'
                     f'<strong>{icon(x["icon"])}{esc(x["title"])}</strong><span class="l">{esc(x["line"])}</span>'
                     f'<span class="act">Open {icon("arrow")}</span><span class="meta">{esc(x["meta"])}</span></span></a></li>')
@@ -553,7 +549,7 @@ def journey(prefix, rel):
     dots = ''.join(f'<i data-j="{key(k)}"{" class=cur" if k == i else ""}></i>' for k in range(n))
     prev = f'<a class="jp" href="{prefix}{JOURNEY[i - 1][0]}" aria-label="Previous step: {esc(JOURNEY[i - 1][1])}">{icon("arrow")}</a> ' if i else ''
     nxt = (f'<a class="jn" href="{prefix}{JOURNEY[i + 1][0]}">Next: {esc(JOURNEY[i + 1][1])} {icon("arrow")}</a>' if i + 1 < n
-           else f'<a class="jn" href="{prefix}simulations/">End of the journey: all simulations {icon("arrow")}</a>')
+           else f'<a class="jn" href="{prefix}simulations/">End of the tour: all questions {icon("arrow")}</a>')
     return (f'<aside class="wos-guide wos-journey" data-guide="journey" data-step="{key(i)}" aria-label="Guided tour"><p>{prev}<b>Guided tour, stop {i + 1} of {n}</b> '
             f'<span class="dots" aria-hidden="true">{dots}</span> <span class="jl">{esc(JOURNEY[i][1])}: {esc(JOURNEY[i][2])}.</span> {nxt}</p>'
             '<button type="button" class="secondary" data-wos-dismiss>Hide</button></aside>')
@@ -596,12 +592,10 @@ def sections_sheet(prefix, where, rel):
     groups = []
     for a in areas(module):
         entry = lambda t: f'<li>{_tab(prefix, t, _is_page(t["href"], rel))}</li>'
-        links = ''.join(entry(t) for t in a['sub'] if not t.get('group'))
-        for g in a.get('groups', []):
-            links += f'<li class="wos-secg">{esc(g["label"])}</li>' + ''.join(entry(t) for t in a['sub'] if t.get('group') == g['id'])
+        links = ''.join(entry(t) for t in a['sub'])
         head = (f'<p class="wos-sheet-h"><a href="{prefix}{a["href"]}"{" aria-current=page" if _is_page(a["href"], rel) else ""}>{esc(a["label"])}</a></p>'
                 if module.get('areas') else '')
-        groups.append(f'{head}<ul class="wos-secl">{links}</ul>')
+        groups.append(head + (f'<ul class="wos-secl">{links}</ul>' if links else ''))
     label = f'More in {esc(module["label"])}'
     return (f'<details class="wos-secs"><summary aria-label="{label}" title="{label}">{icon("sections")}<span>{label}</span></summary>'
             f'<div class="wos-sheet" role="group" aria-label="{label}">{"".join(groups)}</div></details>')
@@ -631,7 +625,7 @@ def bar(prefix, rel, page_title='', app=False):
                   f'<p><b>G.U. WAYFARER 001</b> is a fictional spacecraft of the IGNITION universe, designed with real physics. It is a '
                   f'model of an evolving design, not a real or operating ship.</p>'
                   f'<p><a href="{prefix}about/">About the ship and the project</a> · <a href="{prefix}news/">News</a></p>'
-                  f'<p><a href="{prefix}labels/">How sure is this?</a> · <a href="{prefix}status/#system">About this site</a></p>'
+                  f'<p><a href="{prefix}labels/">What is real, what is fiction</a></p>'
                   f'<p><button type="button" class="secondary" data-wos-reset-guides>Show the guidance again</button></p>'
                   f'<details class="wos-more"><summary>Keys</summary><p class="wos-keys">{keys} · <kbd>\\</kbd> full screen · <kbd>Esc</kbd> close</p></details>'
                   f'<p><a href="https://github.com/densho-media/ignition-wayfarer" rel="noopener">Source</a> · '

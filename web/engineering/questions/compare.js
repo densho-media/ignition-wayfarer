@@ -9,7 +9,7 @@ const kilometres = (...groups) => (sim().reachM(groups) / 1000).toFixed(1);
 
 askQuestion({
   steps: [
-    { say: 'We drew the ship first. Then we calculated what its engine would really need, and some of it is still missing.' },
+    { where: 'engines', say: 'We drew the ship first. Then we calculated what its engine would really need, and some of it is still missing.' },
     { ...FICTION, go: 'See the magnets', say: () => `The engine needs huge magnets to hold its fire. The largest ring is ${across('fdp1_nozzle')} metres wide, and nobody has built one like it.`, show: show('P04') },
     { ...FICTION, go: 'See the radiators', say: () => `At the same scale our ship is now tiny. The radiators would have to reach ${kilometres('fdp1_thermal', 'radiators')} kilometres to each side.`, show: show('P07') },
     { ...FICTION, go: 'See the tanks', say: 'So much fuel no longer fits in our tanks. The ship has to grow longer to hold it all.', show: show('P08') },

@@ -19,6 +19,12 @@ const WIDE_WINDOW_PX := 1100.0
 const WORLD_PX := 26.0
 const READING_PX := 24.0
 const GAUGE_PX := 9.0
+const NUMBERS_ROW_PX := 44.0
+const CARD_LEAST_PX := 236.0
+const CARD_LEAST_WITH_NUMBERS_PX := 292.0
+const CARD_MOST_WITH_NUMBERS_PX := 340.0
+const LITTLE_FUEL_SHARE := 0.1
+const MUCH_FUEL_SHARE := 0.4
 const BUTTON_FONT_PX := 14
 const ICON_PX := 17
 const PLAIN := Color("3b3f45")
@@ -41,6 +47,8 @@ var _about_scroll := ScrollContainer.new()
 var _go := Button.new()
 var _look := Button.new()
 var _close := Button.new()
+var _numbers := Button.new()
+var numbers_shown := false
 var _next := 0
 var _redrawn_s := 0.0
 var _laid_out_for := []
@@ -75,6 +83,7 @@ func setup(model: WfVoyage) -> WfVoyageDesk:
 	_button(_look, "Look ahead", func(): look_wanted.emit(chosen), "look")
 	_button(_close, "", func(): closed.emit(), "close")
 	_close.accessibility_name = "Close"
+	_button(_numbers, "Numbers", _show_numbers, "ruler")
 	chart.link_keys(_go)
 	visible = false
 	return self
@@ -134,6 +143,12 @@ func open() -> void:
 	layout()
 	(_rows[chosen]["button"] as Button).grab_focus()
 
+func _show_numbers() -> void:
+	numbers_shown = not numbers_shown
+	_tell()
+	_laid_out_for = []
+	layout()
+
 func close() -> void:
 	visible = false
 
@@ -166,7 +181,9 @@ func _tell() -> void:
 	var plan: Dictionary = plans.get(chosen, {})
 	var days := _days_to_wait()
 	_name.text = d["name"]
-	_region.text = d["region"]
+	_region.text = _in_words(plan) if plan.get("ok", false) else d["region"]
+	_numbers.visible = plan.get("ok", false)
+	_numbers.text = "Hide numbers" if numbers_shown else "Numbers"
 	var world := chart.world_of(chosen)
 	_world.visible = world != ""
 	if _world.visible:
@@ -183,7 +200,16 @@ func _tell() -> void:
 	_about.text = _about_words(d, plan)
 	_card.queue_redraw()
 
+func _in_words(plan: Dictionary) -> String:
+	var share := float(plan["propellant_t"]) / _full_tanks_t()
+	return "%s, uses %s fuel" % [WfVoyage.days_text(plan["days"]), "little" if share < LITTLE_FUEL_SHARE else "much" if share > MUCH_FUEL_SHARE else "some"]
+
+func _full_tanks_t() -> float:
+	return (float(voyage.sc["ship"]["m0_kg"]) - voyage.m_dry) / 1000.0
+
 func _about_words(d: Dictionary, plan: Dictionary) -> String:
+	if plan.get("ok", false) and not numbers_shown:
+		return ""
 	var stops := {"ORBIT": "Stops in an orbit %s from its centre: %s." % [WfFlightModel.dist_text(float(d["radius_m"])), d["why"]],
 		"HOLD": "Stops %s away: %s." % [WfFlightModel.dist_text(float(d["radius_m"])), d["why"]], "POINT": "Stops at %s." % d["why"]}
 	var parts := [plan.get("why", ""), d.get("region_note", ""), voyage.distance_felt(plan["distance_m"]) if d.has("region_note") and plan.has("distance_m") else "", stops[d["kind"]]]
@@ -191,7 +217,7 @@ func _about_words(d: Dictionary, plan: Dictionary) -> String:
 
 func _readings() -> Array:
 	var plan: Dictionary = plans.get(chosen, {})
-	if not plan.get("ok", false):
+	if not plan.get("ok", false) or not numbers_shown:
 		return []
 	return [["clock", WfVoyage.days_text(plan["days"])], ["ruler", WfFlightModel.dist_text(plan["distance_m"])],
 		["speed", "%s km/s" % WfFlightModel._num(roundf(float(plan["peak_m_s"]) / 1000.0))], ["tank", "%s t" % WfFlightModel._num(roundf(plan["propellant_t"]))]]
@@ -209,7 +235,7 @@ func _draw_card() -> void:
 		var at := Vector2(CARD_PAD_PX + (i % 2) * inner * 0.5, top + (i / 2) * READING_PX)
 		WfMenuIcons.put(_card, readings[i][0], at + Vector2(9, READING_PX * 0.5), 18.0, WfMenuLook.QUIET)
 		_card.draw_string(ThemeDB.fallback_font, at + Vector2(24, READING_PX * 0.5 + 5.0), readings[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, WfMenuLook.INK)
-	if plans.get(chosen, {}).get("ok", false):
+	if not readings.is_empty():
 		_draw_the_tanks(Rect2(CARD_PAD_PX, top + 2.0 * READING_PX + 5.0, inner, GAUGE_PX))
 
 ## The orbit it stops in, round the world in the corner of the card.
@@ -232,7 +258,7 @@ func _draw_the_far_shell() -> void:
 
 ## The tanks from empty to full: what stays, and in amber what this way takes.
 func _draw_the_tanks(bar: Rect2) -> void:
-	var full_t := (float(voyage.sc["ship"]["m0_kg"]) - voyage.m_dry) / 1000.0
+	var full_t := _full_tanks_t()
 	var left_t := voyage.propellant_left_kg() / 1000.0
 	var takes_t := float(plans[chosen]["propellant_t"])
 	_card.draw_style_box(WfMenuLook.box(WfMenuLook.SPACE, WfMenuLook.LINE, 4), bar)
@@ -244,12 +270,12 @@ func _draw_the_tanks(bar: Rect2) -> void:
 # where everything stands -----------------------------------------------------------------------------------------------------------------------
 
 func _readings_top() -> float:
-	return CARD_PAD_PX + 2.0 * WORLD_PX + 10.0
+	return CARD_PAD_PX + 2.0 * WORLD_PX + 10.0 + (NUMBERS_ROW_PX + 4.0 if _numbers.visible else 0.0)
 
 func layout() -> void:
 	var picture := get_viewport_rect().size
 	var compact := WfInput.compact()
-	var asked := [picture, compact, WfInput.touch.safe, _readings().size(), _about.text]
+	var asked := [picture, compact, WfInput.touch.safe, _readings().size(), _numbers.visible, _about.text]
 	if asked == _laid_out_for:
 		return
 	var same_window: bool = not _laid_out_for.is_empty() and _laid_out_for[0] == picture
@@ -260,7 +286,7 @@ func layout() -> void:
 	var right := picture.x - float(safe[2]) - EDGE_PX
 	var bottom := picture.y - float(safe[3]) - EDGE_PX
 	if picture.y > picture.x:
-		var tall := clampf(bottom - top - 28.0 - (right - left) - 16.0, 236.0, 320.0)
+		var tall := clampf(bottom - top - 28.0 - (right - left) - 16.0, CARD_LEAST_WITH_NUMBERS_PX if numbers_shown else CARD_LEAST_PX, CARD_MOST_WITH_NUMBERS_PX if numbers_shown else CARD_LEAST_PX)
 		_card.position = Vector2(left, bottom - tall)
 		_card.size = Vector2(right - left, tall)
 		_question.position = Vector2(left, top)
@@ -300,6 +326,9 @@ func _fill_card(compact: bool) -> void:
 	_look.size = _go.size
 	for button in [_go, _look]:
 		_stand_in_the_middle(button)
+	_numbers.position = Vector2(CARD_PAD_PX, CARD_PAD_PX + 2.0 * WORLD_PX + 10.0)
+	_numbers.size = Vector2(minf(inner, 148.0), NUMBERS_ROW_PX)
+	_stand_in_the_middle(_numbers)
 	var about_top := _readings_top() + (READING_PX * ceilf(_readings().size() / 2.0) + 4.0) + (GAUGE_PX + 8.0 if _readings().size() > 1 else 0.0)
 	_about_scroll.position = Vector2(CARD_PAD_PX, about_top)
 	_about_scroll.size = Vector2(inner, buttons_top - about_top - 6.0)

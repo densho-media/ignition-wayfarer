@@ -80,11 +80,11 @@ function render(rel) {
       ['Viewer GLB', `${v.mesh_nodes} mesh nodes · ${v.assemblies} assemblies · ${(v.triangles / 1e6).toFixed(2)} M triangles`, el('code', {}, v.glb_sha256.slice(0, 16))],
     ])),
     section('Experiences', table([
-      ['Ship 3D', link('../viewer/', 'viewer/'), `three.js ${v.three} · ${mb(v.download_bytes)} to load`],
-      p ? ['Explore Interior', link('../interior/', 'interior/'), `the walk (${p.scene.replace('res://scenes/', '')}) · Godot ${p.godot} · ${mb(p.download_bytes)} to load · ${p.variant}`]
-        : ['Explore Interior', '—', 'not in this release'],
-      p ? ['Explore Exterior', link('../exterior/', 'exterior/'), `EVA Operations (${(rel.experiences.exterior?.scene || '').replace('res://scenes/', '')}) · the same engine and package`]
-        : ['Explore Exterior', '—', 'not in this release'],
+      ['More views of the ship', link('../viewer/', 'viewer/'), `three.js ${v.three} · ${mb(v.download_bytes)} to load`],
+      p ? ['Walk inside', link('../interior/', 'interior/'), `the walk (${p.scene.replace('res://scenes/', '')}) · Godot ${p.godot} · ${mb(p.download_bytes)} to load · ${p.variant}`]
+        : ['Walk inside', '—', 'not in this release'],
+      p ? ['Go outside', link('../exterior/', 'exterior/'), `EVA Operations (${(rel.experiences.exterior?.scene || '').replace('res://scenes/', '')}) · the same engine and package`]
+        : ['Go outside', '—', 'not in this release'],
       p && ['Play package', p.package.join(', ')],
       p && ['Play build', `inputs key ${(p.input_key || '—').slice(0, 12)}`],
       p && ['Reduced fidelity', p.reduced_fidelity.join('; ')],

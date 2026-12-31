@@ -37,9 +37,12 @@ func _count(what: String, stick: Vector3, long_enough_s: float, dt: float) -> vo
 		if _done_s[what] >= long_enough_s:
 			learned[what] = true
 
-func line(goal: String, holds: bool, fly_there: String) -> String:
+## Before the first stop the button alone does; flying by hand is offered after it.
+func line(goal: String, holds: bool, stops_seen: int) -> String:
+	if stops_seen == 0 and not learned.has("fly"):
+		return "You are outside, at the airlock hatch. First stop: %s." % goal
 	if not learned.has("fly"):
-		return "%sLeft thumb up: fly to %s." % ["You hold the rail. " if holds else "", goal] + (" Or press %s." % fly_there if fly_there != "" else "")
+		return "%sYou can also fly yourself. Left thumb up: forward." % ("You hold the rail. " if holds else "")
 	if not learned.has("turn"):
 		return "Right thumb: turn. You fly where you look."
 	return "" if learned.has("stop") else "Lift your thumbs and you stop."

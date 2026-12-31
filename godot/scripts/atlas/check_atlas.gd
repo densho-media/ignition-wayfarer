@@ -3,6 +3,7 @@ extends RefCounted
 ## The Atlas as a visitor uses it (-- --check-atlas --with-atlas --tour [--shots=DIR]): walk to its table, pick up every rule and try to break it,
 ## meet the rule of the berths in its bay, open the air unit, and find both kept in the session. Prints one WF_GODOT_ATLAS line and quits.
 
+const PATIENCE_FRAMES := 60 * 90
 const SCENE_FRAMES := 3
 
 var host: WfExcursion
@@ -57,9 +58,16 @@ func _walk_to(i: int) -> bool:
 	await _frames(20)
 	player.ex.face(points.centre(i) - (host.actor.global_position + host.ref_basis().y * host.EYE_UP))
 	await _frames(3)
+	await _let_the_crew_walk_on()
 	_expect(host.use_label() == "Use · " + points.short_offer(i), "at %s Use offers '%s'" % [points.title(i), host.use_label()])
 	notes[points.title(i)] = {"distance_m": snappedf(host.actor.global_position.distance_to(points.centre(i)), 0.01)}
 	return true
+
+func _let_the_crew_walk_on() -> void:
+	for _frame in PATIENCE_FRAMES:
+		if host._walk_target() != "mentor":
+			return
+		await _frames(1)
 
 func _leave_the_lesson() -> void:
 	if host.mentor != null and host.mentor.has_the_word():

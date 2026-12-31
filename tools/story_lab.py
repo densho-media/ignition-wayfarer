@@ -20,10 +20,6 @@ import web_identity
 from wos import SIM_NAME
 
 REPO = 'https://github.com/densho-media/ignition-wayfarer'
-AREAS = [('baseline', 'Engineering Baseline', 'What hard science says: the reference configurations and where they fail.'),
-         ('weakest-links', 'Weakest Links', 'The ranked engineering bottlenecks, with the evidence behind each.'),
-         ('breakthrough-lab', 'Breakthrough Lab', 'Switch on provisional breakthroughs and see what the calculators return.'),
-         ('evolution', 'Ship Evolution', 'How the ship changes, at true scale, as the assumptions change.')]
 CMP = ('departure_t', 'propellant_t', 'thrust_MN', 'peak_g', 'burn_years', 'min_round_trip_years', 'pellet_rate_Hz', 'gain', 'stand_off_m',
        'hot_GW', 'warm_GW', 'hot_km2', 'warm_km2', 'wing_tip_radius_m')
 LABEL = {'departure_t': ('Departure mass', 't', '{:,.0f}'), 'propellant_t': ('Propellant', 't', '{:,.0f}'),
@@ -33,6 +29,10 @@ LABEL = {'departure_t': ('Departure mass', 't', '{:,.0f}'), 'propellant_t': ('Pr
          'stand_off_m': ('Burn stand-off behind the shield', 'm', '{:,.1f}'), 'hot_GW': ('Hot-loop heat', 'GW', '{:,.0f}'),
          'warm_GW': ('Warm-loop heat', 'GW', '{:,.0f}'), 'hot_km2': ('Hot radiator area', 'km²', '{:,.2f}'),
          'warm_km2': ('Warm radiator area', 'km²', '{:,.2f}'), 'wing_tip_radius_m': ('Radiator tip radius', 'km', '{:,.2f}')}
+AREAS = [('baseline', 'What today allows', 'What hard science says: the reference configurations and where they fail.'),
+         ('weakest-links', 'What fails first', 'The ranked engineering bottlenecks, with the evidence behind each.'),
+         ('breakthrough-lab', 'Which inventions the ship needs', 'Switch on provisional breakthroughs and see what the calculators return.'),
+         ('evolution', 'How the ship would grow', 'How the ship changes, at true scale, as the assumptions change.')]
 SCALE = {'wing_tip_radius_m': 1e-3}
 
 
@@ -92,11 +92,6 @@ def principle():
   <li><strong>Declare</strong> the smallest, most precisely defined speculative breakthroughs that would remove them.</li>
   <li><strong>Recalculate</strong> their consequences with the same engineering method, and keep the failures visible.</li>
 </ol>'''
-
-
-def areas_cards():
-    """The cards of these pages on the Engineering start page."""
-    return ''.join(f'<a class="card" href="{k}/"><strong>{esc(t)}</strong><span>{esc(x)}</span></a>' for k, t, x in AREAS)
 
 
 def named(d, nid):
@@ -175,7 +170,7 @@ def baseline_page(d, ship, page, revision, built, out):
     imports = ''.join(f'<tr><td>{esc(m["thread"])}: {esc(m["name"])}</td><td><code>{esc(m["branch"])}</code></td>'
                       f'<td><a href="{REPO}/tree/{m["commit"]}" rel="noopener"><code>{m["commit"][:7]}</code></a></td><td class="num">{m["files"]}</td></tr>'
                       for m in d['imports'])
-    body = f'''<header><p class="eyebrow">Engineering · limits</p><h1>Engineering Baseline</h1>
+    body = f'''<header><p class="eyebrow">Research</p><h1>What today allows</h1>
 <p class="lead">The scientific reference model: established physics, validated calculations, experimentally supported technology and
   justified extrapolations, with their failures left in. It is not a feasible spacecraft. It shows what present knowledge tells us.</p></header>
 {subnav("baseline", "../../")}
@@ -211,7 +206,7 @@ def baseline_page(d, ship, page, revision, built, out):
 <p class="note">{esc(prov.get("method", ""))}</p></section>'''
     body = story_fold.records(body, keep=('The method',), basis=('Configurations', 'What the scientific reference assumes', 'Known failures', 'Provenance'))
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'index.html').write_text(page('Engineering Baseline · Wayfarer engineering', 'The scientific reference configurations of the Wayfarer '
+    (out / 'index.html').write_text(page('What today allows · Wayfarer engineering', 'The scientific reference configurations of the Wayfarer '
                                          'drive, what they assume and where they fail.', body, 2, revision, built, head=LAB_HEAD))
 
 
@@ -266,7 +261,7 @@ def links_page(d, page, revision, built, out):
                    f'<td>{badge("tier", w["tier"], str(w["tier"]))}</td><td>{web_identity.topic_chip(w["id"])}<br>{esc(w["subsystem"])}</td>'
                    f'<td>{badge("conv", w["conventional"], w["conventional"].lower())}</td><td>{badge("spec", w["speculative"], w["speculative"].replace("_", " ").lower())}</td></tr>'
                    for w in d['links'])
-    body = f'''<header><p class="eyebrow">Engineering · limits</p><h1>Weakest Links</h1>
+    body = f'''<header><p class="eyebrow">Research</p><h1>What fails first</h1>
 <p class="lead">What stops a fusion ship like Wayfarer from working today, the hardest problem first.</p></header>
 {subnav("weakest-links", "../../")}
 <ul class="keynums" aria-label="The weakest links in three numbers">
@@ -295,7 +290,7 @@ def links_page(d, page, revision, built, out):
 <p class="note">These belong to our four-engine research drive. The earlier single-nozzle drive has <a href="../problems/">its own list of problems</a>.</p></section>'''
     body = story_fold.records(body, keep=('The weak links',))
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'index.html').write_text(page('Weakest Links · Wayfarer engineering', 'The ranked engineering bottlenecks of the Wayfarer drive, with '
+    (out / 'index.html').write_text(page('What fails first · Wayfarer engineering', 'The ranked engineering bottlenecks of the Wayfarer drive, with '
                                          'their evidence.', body, 2, revision, built, head=LAB_HEAD))
 
 
@@ -524,7 +519,7 @@ def evolution_page(d, ship, page, revision, built, out):
     svgs = ''.join(f'<figure class="figure"><figcaption><strong>{esc(lbl)}</strong> {status_badge(d, c["status"])} · {esc(levels_text(d, c["levels"]))}</figcaption>'
                    f'{envelope_svg(env_of(c), ship, "ship", lbl + " near the hull")}{envelope_svg(env_of(c), ship, "span", lbl + " with the radiator span")}</figure>'
                    for lbl, c in cols)
-    body = f'''<header><p class="eyebrow">Engineering · limits</p><h1>Ship Evolution</h1>
+    body = f'''<header><p class="eyebrow">Research</p><h1>How the ship would grow</h1>
 <p class="lead">How the engine end of the ship grows and shrinks with the technology you assume, drawn to true scale. Where no ship works, nothing is drawn.</p></header>
 {subnav("evolution", "../../")}
 <ul class="keynums" aria-label="The ship with the fewest breakthroughs that close">
@@ -554,7 +549,7 @@ def evolution_page(d, ship, page, revision, built, out):
 <script type="application/json" id="ship-data">{json.dumps(ship)}</script>'''
     body = story_fold.records(body, keep=('Draw a ship',), basis=('Three ships side by side', 'What no drawing shows'))
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'index.html').write_text(page('Ship Evolution · Wayfarer engineering', 'True-scale envelopes of the Wayfarer drive under the hard-science '
+    (out / 'index.html').write_text(page('How the ship would grow · Wayfarer engineering', 'True-scale envelopes of the Wayfarer drive under the hard-science '
                                          'reference and provisional breakthroughs.', body, 2, revision, built, head=LAB_HEAD))
 
 

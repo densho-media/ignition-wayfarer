@@ -11,6 +11,7 @@ const STATION_LAMP_ENERGY := 3.0
 const BAR_SHOWN_S := 3.5
 const BAR_WIDEST_PX := 1180.0
 const BAR_MARGIN_PX := 12.0
+const OPTIONS_WIDEST_ON_A_PHONE_PX := 420.0
 const BAR_FONT_PX := 14
 const BAR_FONT_PHONE_PX := 13
 const BAR_ICON_PX := 18
@@ -46,6 +47,8 @@ var mood_i := 0
 var camera := Camera3D.new()
 var open_button := Button.new()
 var bar := PanelContainer.new()
+var options := HFlowContainer.new()
+var room_name := Label.new()
 var title := Label.new()
 var camera_button: Button
 var mood_button: Button
@@ -154,18 +157,28 @@ func _build_bar() -> void:
 	bar.add_theme_stylebox_override("panel", WfKeyText.dark_panel())
 	bar.visible = false
 	add_child(bar)
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 0)
+	var lines := VBoxContainer.new()
+	lines.add_theme_constant_override("separation", 0)
+	bar.add_child(lines)
+	var rooms := HFlowContainer.new()
+	rooms.visible = not WfInput.compact()
+	var row := options
+	for flow in [rooms, row]:
+		flow.add_theme_constant_override("h_separation", 0)
 	var words := Theme.new()
 	words.default_font_size = BAR_FONT_PHONE_PX if WfInput.compact() else BAR_FONT_PX
-	row.theme = words
-	bar.add_child(row)
-	row.add_child(_button("", "Previous set (up arrow)", func(): show_camera(set_i - 1, 0), "previous"))
+	lines.theme = words
+	lines.add_child(rooms)
+	lines.add_child(row)
+	options.visible = false
+	rooms.add_child(_button("", "Previous set (up arrow)", func(): show_camera(set_i - 1, 0), "previous"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.custom_minimum_size = Vector2(150, 44)
-	row.add_child(title)
-	row.add_child(_button("", "Next set (down arrow)", func(): show_camera(set_i + 1, 0), "next"))
+	rooms.add_child(title)
+	rooms.add_child(_button("", "Next set (down arrow)", func(): show_camera(set_i + 1, 0), "next"))
+	rooms.add_child(_button("Options", "Camera, light, people and pictures", show_options, "more"))
+	rooms.add_child(_button("Leave", "Back to the walk (Esc)", leave, "leave"))
 	camera_button = _button("", "Next camera of this set (left and right arrows)", func(): show_camera(set_i, camera_i + 1), "film")
 	mood_button = _button("", "Next light (1 to %d)" % film.get("moods", []).size(), func(): set_mood(mood_i + 1), "light")
 	people_button = _button("", "Show or hide the people (H)", func(): show_people(not people_shown), "people")
@@ -175,7 +188,19 @@ func _build_bar() -> void:
 	row.add_child(_button("Save", "4K picture (P)", func(): save("plain"), "save"))
 	row.add_child(_button("No background", "4K picture of the set without its walls (T)", func(): save("transparent"), "picture_cut"))
 	row.add_child(_button("Depth", "4K depth picture: white is near (D)", func(): save("depth"), "depth"))
-	row.add_child(_button("Leave", "Back to the walk (Esc)", leave, "leave"))
+	room_name.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
+	room_name.visible = false
+	add_child(room_name)
+
+func show_options() -> void:
+	options.visible = not options.visible
+	_bar_t = BAR_SHOWN_S
+
+## On a phone: arrows between the rooms, one button for everything else, and Close where the menu stands in every game.
+func _touch_state() -> Dictionary:
+	return {"move": "", "look": false, "actions": [["set.next", "Next room", "primary"], ["set.options", "Options", "nav"]], "left": [["set.previous", "Room before"]],
+		"close": ["set.leave", "Close"], "panels": [bar] if bar.visible else [],
+		"local": {"set.next": func(): show_camera(set_i + 1, 0), "set.previous": func(): show_camera(set_i - 1, 0), "set.options": show_options, "set.leave": leave}}
 
 func _nearest_set() -> int:
 	var best := 0
@@ -200,7 +225,7 @@ func enter(i: int) -> void:
 	host.layer.visible = false
 	host.walk_override = Vector3.ZERO
 	host.cmd_override = 0.0
-	WfInput.touch_provider = func(): return {}
+	WfInput.touch_provider = _touch_state
 	WfInput.release_touch()
 	_labels = host.ship.find_children("*", "Label3D", true, false).filter(func(l): return l.visible and not l.has_meta("painted"))
 	for l in _labels:
@@ -260,6 +285,8 @@ func leave() -> void:
 		return
 	active = false
 	bar.visible = false
+	options.visible = false
+	room_name.visible = false
 	WfInput.overlay.corner.modulate.a = 1.0
 	host.camera.current = true
 	host.layer.visible = true
@@ -313,6 +340,7 @@ func show_camera(p_set: int, p_camera: int) -> void:
 	camera.far = 4000.0
 	_light_the_hull(q["frame"] == "ship")
 	title.text = q["name"]
+	room_name.text = q["name"]
 	camera_button.text = "%s  %d/%d" % [c["name"], camera_i + 1, q["cameras"].size()]
 	_bar_t = BAR_SHOWN_S
 
@@ -416,7 +444,9 @@ func _process(dt: float) -> void:
 	_light_the_set()
 	_place_people()
 	_bar_t -= dt
-	bar.visible = _bar_t > 0.0
+	bar.visible = options.visible if WfInput.compact() else _bar_t > 0.0 or options.visible
+	room_name.visible = WfInput.compact()
+	room_name.position = Vector2(BAR_MARGIN_PX, WfInput.touch.text_top())
 	_place_bar(view)
 
 func _under_a_card(rect: Rect2) -> bool:
@@ -430,6 +460,9 @@ func _place_bar(view: Vector2) -> void:
 	var left := controls.get_global_rect().end.x + BAR_MARGIN_PX if WfInput.overlay.controls_button.is_visible_in_tree() else BAR_MARGIN_PX
 	bar.size = Vector2(minf(BAR_WIDEST_PX, view.x - left - BAR_MARGIN_PX), 0.0)
 	bar.position = Vector2(maxf(left, (view.x - bar.size.x) * 0.5), view.y - bar.size.y - BAR_MARGIN_PX)
+	if WfInput.compact():
+		bar.size.x = minf(view.x - 2.0 * BAR_MARGIN_PX, OPTIONS_WIDEST_ON_A_PHONE_PX)
+		bar.position = Vector2(BAR_MARGIN_PX, WfInput.touch.text_top() + room_name.size.y + 8.0)
 
 func _input(e: InputEvent) -> void:
 	var key := e as InputEventKey

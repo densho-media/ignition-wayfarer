@@ -1,5 +1,5 @@
 class_name WfMenuLook
-## The colours and small shared drawing of the drawn menus (WfMenuMap, WfVoyageDesk, WfKeyboardMap, WfStopLine): amber is what is chosen or
+## The colours and small shared drawing of the drawn menus (WfMenuMap, WfVoyageDesk, WfKeyboardMap): amber is what is chosen or
 ## comes next, green is where the ship or the visitor is, grey is shut. A line always joins two things that belong together.
 
 const SPACE := Color("05070b")

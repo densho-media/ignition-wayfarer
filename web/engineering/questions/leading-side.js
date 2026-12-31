@@ -17,8 +17,8 @@ const grains = count => Math.round(count).toLocaleString('en-US');
 
 askQuestion({
   steps: [
-    { say: 'The ship speeds up with its bow in front. It flies into the dust, so the bow meets all of it.', show: () => pose('ACCELERATION') },
-    { say: 'Thin front layers fly ahead of the Bow Shield. A grain bursts on them, and the shield takes the rest.', show: () => pose('COAST', 'bow') },
+    { say: 'The ship speeds up with its bow in front. It flies into the dust, and the Bow Shield with its thin front layers meets all of it.',
+      show: () => pose('ACCELERATION') },
     { say: 'To slow down, the ship turns around. For a few minutes its long side faces the dust, with nothing in front of it.', show: () => pose('FLIP') },
     { ask: 'What could protect the bare side?', go: 'Throw a curtain',
       say: () => `Before the turn the guns throw a thin film, as long as the ship. With the engines off it flies along, and the ship turns behind it. Harmful grains per turn: about ${few(page().data.arms.turn.bare)} today, ${few(page().data.arms.turn.behind)} with this future technology.`,

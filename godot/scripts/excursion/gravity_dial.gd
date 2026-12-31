@@ -47,8 +47,8 @@ func _draw() -> void:
 		draw_arc(c, r, from, from + sweep * part, 48, LOAD, 7.0, true)
 	var needle := Vector2.from_angle(from + sweep * part)
 	draw_line(c + needle * r * 0.62, c + needle * (r + 5.0), INK, 3.0, true)
-	_centred(font, "%.2f g" % g, c.y + 7.0, 20)
-	_centred(font, "%.1f m from axis" % radius_m, c.y + r * 0.72 + 8.0, 12)
+	_centred(font, "%d %%" % roundi(g * 100.0), c.y + 7.0, 20)
+	_centred(font, "of Earth weight", c.y + r * 0.72 + 8.0, 12)
 	if hint != "":
 		_centred(font, hint, size.y - 10.0, 13)
 

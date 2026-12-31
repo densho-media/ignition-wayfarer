@@ -97,69 +97,70 @@ func two_fingers_set_the_distance() -> bool:
 
 # --------------------------------------------------------------------------------------------------------------------------------- buttons
 
+const NEXT_STEP := {"TOW": "Leave the yard", "TURN": "Light the engine", "BURN": "Turn round", "COAST": "Turn round", "FLIP": "Brake", "BRAKE": "Arrive"}
+
 func touch_state() -> Dictionary:
 	if _of.desk.visible:
-		return {"move": "", "look": false, "actions": [], "utility": [["helm.go", "Close"]], "panels": [_of.desk]}
+		return {"move": "", "look": false, "actions": [], "close": ["helm.go", "Close"], "panels": [_of.desk]}
 	if _of.table.visible:
-		return {"move": "", "look": false, "actions": [], "utility": [["helm.table", "Close"]], "panels": [_of.table]}
-	var panels := [_helm.hud, _helm.map, _helm.note, _of.first, _of.practice, readings_button] + ([_of.shift_over] if _of.shift_over.visible else [])
-	var state := {"move": "", "look": true, "actions": [], "utility": [], "panels": panels, "local": {"helm.steer": take_the_controls, "helm.keep": _of.keep_the_voyage}}
+		return {"move": "", "look": false, "actions": [], "close": ["helm.table", "Close"], "panels": [_of.table]}
+	var panels := [_helm.hud, _helm.map, _helm.note, _of.practice, readings_button] + ([_of.shift_over, _of.arrival].filter(func(card): return card.visible))
+	var state := {"move": "", "look": true, "actions": [], "panels": panels,
+		"local": {"helm.steer": take_the_controls, "helm.keep": _of.keep_the_voyage, "helm.onward": _of.go_on, "helm.home": _of.fly_home}}
 	if _of.preview != null:
-		state["actions"] = [["helm.preview", "Back to ship", "primary"], ["helm.go", "Go to", "nav"], ["helm.camera", "Distance", "game"]]
+		state["actions"] = [["helm.go", "Go there", "primary"], ["helm.camera", "Distance", "game"]]
+		state["close"] = ["helm.preview", "Close"]
 		return state
 	if _of.asked_to_be_sure() != "":
 		state["actions"] = [[_of.asked_to_be_sure(), "Yes, do it", "primary"], ["helm.keep", "No, stay", "nav"]]
 		return state
-	state["actions"] = _actions()
-	state["utility"] = [["helm.view", "View"]] + ([["helm.outside", "Outside"]] if WfSession.eva_hold() == "" and not _turning else []) + [["helm.inside", "Inside"]]
-	state["menu"] = _menu()
-	state["menu_spots"] = {"helm.table": "goal"}
+	state["actions"] = _of.arrival_actions() if _of.arrival.visible else _actions()
+	state["menu"] = _menu().filter(func(line): return state["actions"].all(func(shown): return shown[0] != line[0]))
+	if _voyage().phase in WfVoyage.UNDER_WAY + ["TOW", "HAND"]:
+		state["time"] = _clock_buttons()
+	if _voyage().phase in ["CLEAR", "BURN", "COAST", "FLIP", "BRAKE"]:
+		state["left"] = [["helm.steer", "Steer"]]
 	if steering():
 		state.merge({"move": "2d", "stick_hint": "turn the bow", "help": ["Left thumb: turns the ship's bow. Let go and it holds its course."]}, true)
 	return state
 
+func _clock_buttons() -> Array:
+	var voyage := _voyage()
+	return [["helm.warp_down", "Slower", voyage.warp_i > 0 and not _turning], ["helm.pause", "Go on" if voyage.paused else "Pause", true],
+		["helm.warp_up", "Faster", voyage.warp_i < voyage.warps().size() - 1]]
+
 func _actions() -> Array:
 	var voyage := _voyage()
-	var slower := [["helm.warp_down", "Time −", "nav"]] if voyage.warp_i > 0 and not _turning else []
 	if voyage.phase == "LOST":
 		return [["helm.back", "Go back", "primary"]]
 	if voyage.waiting():
 		return [["helm.go", "Stop waiting", "primary"]]
-	if voyage.paused:
-		return [["helm.pause", "Run", "primary"]] + ([["helm.skip", "Skip", "nav"]] if voyage.phase in WfVoyage.LEAVING else [])
-	var zoom := [["helm.camera", _of.camera_button(), "nav"]] if _helm.watch.from_the_yard() else []
+	var second := [["helm.view", "View", "nav"]] + ([["helm.camera", _of.camera_button(), "special"]] if _helm.watch.from_the_yard() else [])
 	if voyage.phase in WfVoyage.STANDING:
-		return ([["helm.berth", "To berth", "nav"]] if voyage.phase == "PORT" and voyage.port == "LUNA_YARD" else []) + slower + zoom
+		return [["helm.onward", next_step(), "primary"]] + ([["helm.berth", "To berth", "nav"]] if voyage.phase == "PORT" and voyage.port == "LUNA_YARD" else second)
 	if voyage.phase == "HAND":
-		return _actions_by_hand(slower) + zoom
-	var faster := [["helm.warp_up", "Time +", "nav" if voyage.phase in WfVoyage.LEAVING else "primary"]] if voyage.warp_i < voyage.warps().size() - 1 else []
-	if voyage.phase in WfVoyage.LEAVING:
-		return [["helm.skip", "Skip", "primary"]] + faster + slower + zoom
-	return faster + slower + [["helm.pause", "Pause", "nav"], ["helm.steer", "Steer", "nav"]] + zoom
+		return _actions_by_hand() + second
+	return [["helm.onward", next_step(), "primary"]] + second
 
-func _actions_by_hand(slower: Array) -> Array:
+func next_step() -> String:
 	var voyage := _voyage()
-	var engine := []
-	if voyage.throttle < 1.0:
-		engine.append(["helm.throttle_up", "Engine +", "game"])
-	if voyage.throttle > 0.0:
-		engine.append(["helm.throttle_down", "Engine −", "game"])
-	var faster := [["helm.warp_up", "Time +", "nav"]] if voyage.warp_i < voyage.warps().size() - 1 or _turning else []
-	return ([["helm.guide", "Autopilot", "primary"]] if voyage.target != "" else [["helm.go", "Go to", "primary"]]) + engine + faster + slower
+	if voyage.phase in WfVoyage.STANDING:
+		return "Fly to %s" % voyage.destinations[voyage.planned]["name"] if voyage.planned != "" else "Choose where to go"
+	return "Turn to %s" % voyage.target_name() if voyage.phase == "CLEAR" else NEXT_STEP[voyage.phase]
+
+func _actions_by_hand() -> Array:
+	var voyage := _voyage()
+	return [["helm.guide", "Autopilot", "primary"] if voyage.target != "" else ["helm.go", "Choose where to go", "primary"],
+		["helm.throttle_up", "Engine +", "special"], ["helm.throttle_down", "Engine −", "special"]]
 
 func _menu() -> Array:
 	var voyage := _voyage()
 	var standing: bool = voyage.phase in WfVoyage.STANDING
-	var menu := [["helm.go", "Where to go" if standing else "New course"], ["helm.table", "Chart table"], ["helm.preview", "Look ahead"], ["helm.map", "Map and readings: %s" % ("on" if map_shown() else "off")],
-		["helm.camera", "Camera"], ["helm.clear", "Clear view"]]
+	var menu := [["helm.table", "Map"]] + ([["helm.outside", "Outside"]] if WfSession.eva_hold() == "" and not _turning else []) + [["helm.inside", "Inside"],
+		["helm.go", "Choose where to go" if standing else "Fly somewhere else"], ["helm.preview", "Look ahead"], ["helm.view", "Watch from another place"],
+		["helm.camera", "Camera"], ["helm.map", "Map and readings: %s" % ("on" if map_shown() else "off")], ["helm.clear", "Clear view"]]
 	if WfCoolingExercise.available():
 		menu.append(["helm.practice", _of.practice_words()])
-	if standing or voyage.phase in WfVoyage.LEAVING and not voyage.paused:
-		menu.append(["helm.pause", "Run" if voyage.paused else "Pause"])
-	if standing:
-		menu.append(["helm.warp_up", "Time +"])
-	if voyage.phase == "CLEAR":
-		menu.append(["helm.steer", "Steer"])
 	if voyage.phase != "LOST" and not voyage.last_port.is_empty() and not standing:
 		menu.append(["helm.back", "Back to last stop"])
 	if voyage.phase != "MOORED":
@@ -183,7 +184,7 @@ func status() -> String:
 	if _of.preview != null:
 		return "Looking ahead to %s\n%s" % [_of.preview_name(), _of.preview_when()]
 	if _helm.watch.watching():
-		return "%s\n%s" % [_place_words(), _phase_words()]
+		return _phase_words()
 	return "\n".join([_phase_words(), _second_line()].filter(func(line): return line != ""))
 
 ## What a command's answer says that the words at the top do not say already.
@@ -196,7 +197,7 @@ func news_in(what: String, answer: String) -> String:
 		return ""
 	return answer
 
-func _place_words() -> String:
+func place_words() -> String:
 	var name: String = WfDepartureWatch.NAMES[_helm.watch.place].to_lower().replace("luna yard", "Luna Yard")
 	return name.left(1).to_upper() + name.substr(1)
 

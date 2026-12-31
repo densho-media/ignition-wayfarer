@@ -460,7 +460,7 @@ if (renderer) {
     const [mainAction, ...furtherLinks] = part.actions.map((action, i) => Object.assign(document.createElement('a'), {
       className: i ? 'explore-textlink' : 'button', href: `../${action.href}`, textContent: action.label,
     }));
-    const inViewer = Object.assign(document.createElement('a'), { className: 'explore-textlink', textContent: 'Show with the tools', href: '../viewer/' });
+    const inViewer = Object.assign(document.createElement('a'), { className: 'explore-textlink', textContent: 'More views of this part', href: '../viewer/' });
     inViewer.addEventListener('pointerdown', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}&tools=1`; });
     inViewer.addEventListener('focus', () => { inViewer.href = `../viewer/#${viewerPose()}&focus=s:${id}&tools=1`; });
     el('part-actions').replaceChildren(mainAction);
@@ -473,16 +473,17 @@ if (renderer) {
     sheetBody.scrollTop = 0;
   }
 
-  function showList() {
-    el('part-buttons').replaceChildren(...parts.parts.map((part) => {
+  function showList(all = false) {
+    const listed = all ? parts.parts : parts.first.map((id) => partById.get(id));
+    el('list-all').hidden = all;
+    el('part-buttons').replaceChildren(...listed.map((part) => {
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'explore-part';
       button.style.setProperty('--part', `rgb(${part.color.map((c) => Math.round(c * 255)).join(' ')})`);
-      button.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="name"></span><span class="eyebrow"></span>';
+      button.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="name"></span>';
       button.querySelector('.name').textContent = part.name;
-      button.querySelector('.eyebrow').textContent = part.eyebrow;
       button.addEventListener('click', () => selectPart(part.id, { from: button }));
       item.append(button);
       return item;
@@ -575,7 +576,8 @@ if (renderer) {
     if (!sheet.hidden && !el('list-view').hidden) closeSheet();
     else openSheet('list', null, { from: partsButton });
   });
-  el('part-list').addEventListener('click', () => { explore.selected = null; setHighlight(null); openSheet('list', null); });
+  el('list-all').addEventListener('click', () => showList(true));
+  el('part-list').addEventListener('click', () => { explore.selected = null; setHighlight(null); openSheet('list', null); showList(true); });
   el('sheet-close').addEventListener('click', closeSheet);
   el('sheet-grip').addEventListener('click', () => setSheetSize(SHEET_SIZES[(SHEET_SIZES.indexOf(sheet.dataset.size) + 1) % SHEET_SIZES.length]));
   let grip = null;

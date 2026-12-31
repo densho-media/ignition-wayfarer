@@ -1,8 +1,9 @@
 class_name WfShipMap
 extends Control
 ## The walk's 3D ship map, opened over the view: both rings' walking circuits, their crew tubes, the trunk, the tour's checkpoints and you,
-## drawn from the rig (circuit points, body lines) in its own small world. Drag turns it, the wheel or a pinch zooms, a tap on a checkpoint
-## shows the way there along the habitat's route and its length; "Guide me there" points the tour at it. While the map is open the body
+## drawn from the rig (circuit points, body lines) in its own small world. Three signs, each named in the legend: you, the next stop and the
+## other stops. Drag turns it, the wheel or a pinch zooms, a tap on a stop shows its name and the way there; "Take me there" points the tour
+## at it. The spacewalk's map (WfExteriorMap) is the same map with another drawing. While the map is open the body
 ## stands still and the ship's own view is not drawn. Display only.
 
 const TUBE_M := 0.35
@@ -12,15 +13,14 @@ const PICK_PX := 48.0
 const HOLOGRAM := preload("res://shaders/map_hologram.gdshader")
 const HULL_TINT := Color(0.30, 0.62, 0.85)
 const HULL_STRENGTH := 0.85
+const HULL_BEHIND_THE_RINGS := 0.12
 const RING_STRENGTH := 0.8
 const HULL_FROM_RADIUS_M := 0.12
 const BACKGROUND := Color(0.012, 0.02, 0.038)
 const WHOLE_SHIP_M := 400.0
-const UPRIGHT_FARTHER := 1.18
+const UPRIGHT_FARTHER := 0.95
 const NAMES_SIZED_FOR_PX := 640.0
-const BESIDE_THE_LIST := 0.13
 const OVER_THE_CAPTION := 0.09
-const NAMES_BESIDE_RING_M := 7.0
 const RINGS_M := 105.0
 const ROOMS_NAMED_WITHIN_M := 170.0
 const RING_COLORS := [Color(0.35, 0.80, 0.95), Color(0.75, 0.62, 1.0)]
@@ -40,21 +40,17 @@ var title := Label.new()
 var caption := Label.new()
 var go := Button.new()
 var close := Button.new()
-var stops := WfStopLine.new()             # the walk's stops: a tap on a station shows the way there
-var stops_button := Button.new()
+var legend := HBoxContainer.new()
 var zoom := Button.new()
-var room_labels: Array = []               # {label, id of its checkpoint}
-var place_labels: Array = []
 var ring_labels: Array = []
-var learning_dots: Array = []
 var ship_drawn := false
+var hull: Array[ShaderMaterial] = []
 var ship_centre := Vector3.ZERO
 var rings_centre := Vector3.ZERO
 var whole_ship := true
-var stops_shown := true
 var selected := -1
-var yaw := 0.35
-var pitch := 0.4
+var yaw := 0.95
+var pitch := 0.25
 var dist := 150.0
 var focus := Vector3.ZERO
 var _drag_from := Vector2.INF
@@ -94,9 +90,9 @@ func _init(h) -> void:
 	view.gui_input.connect(_on_view_input)
 	_build_static()
 	you.mesh = _sphere(PIN_M * 0.75 * mark_scale())
-	you.material_override = _flat(YOU_COLOR)
+	you.material_override = _on_top(YOU_COLOR)
 	root.add_child(you)
-	you_label = _label("You", YOU_COLOR)
+	you_label = _label("You are here", YOU_COLOR)
 	you_label.position = Vector3(0, 3.0 * mark_scale(), 0)
 	you.add_child(you_label)
 	root.add_child(path_node)
@@ -111,11 +107,14 @@ func _is_walk() -> bool:
 func mark_scale() -> float:
 	return 1.0
 
+func marks_made_for_m() -> float:
+	return 130.0
+
 func reach_out() -> Vector2:
 	return Vector2(25.0, 400.0)
 
 func names_all() -> bool:
-	return false
+	return true
 
 func you_are() -> Vector3:
 	return host.actor.global_position
@@ -123,7 +122,7 @@ func you_are() -> Vector3:
 func place_state(cp: Dictionary, way_m: float) -> String:
 	if host.tour.is_done(cp):
 		return "done"
-	return "%d m on the way" % int(round(way_m)) if host.tour._available(cp) else "open after ring B's lap"
+	return "%d m on the way" % int(round(way_m)) if host.tour._available(cp) else "open once you have been on ring B"
 
 func can_guide(i: int) -> bool:
 	var cp: Dictionary = host.tour.checkpoints[i]
@@ -135,6 +134,11 @@ func _flat(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.albedo_color = c
+	return m
+
+func _on_top(c: Color) -> StandardMaterial3D:
+	var m := _flat(c)
+	m.no_depth_test = true
 	return m
 
 func _sphere(r: float) -> SphereMesh:
@@ -196,29 +200,12 @@ func _build_static() -> void:
 		var ring_label := _label("Ring %s" % "AB"[k], RING_COLORS[k])
 		ring_label.position = Vector3(float(c["centre_x_m"]), (float(c["floor_radius_m"]) + 6.0) * (1.0 if k == 0 else -1.0), 0)
 		root.add_child(ring_label)
-		place_labels.append(ring_label)
 		ring_labels.append(ring_label)
 	var board: WfLine = host.lines["BOARD"]
 	_add_line(board.p, TUBE_M * 1.4, TRUNK_COLOR)
-	var trunk_label := _label("Trunk", TRUNK_COLOR)
-	trunk_label.position = (board.p[board.p.size() / 2] as Vector3) + Vector3(0, 4.0, 0)
-	root.add_child(trunk_label)
-	place_labels.append(trunk_label)
 	var xs := [float(t._circuit(0)["centre_x_m"]), float(t._circuit(1)["centre_x_m"])]
 	rings_centre = Vector3((xs[0] + xs[1]) * 0.5, 0, 0)
 	focus = rings_centre
-	_name_the_rooms()
-
-func _name_the_rooms() -> void:
-	for cp in host.tour.checkpoints:
-		if not cp.has("short"):
-			continue
-		var l := _label(cp["short"], Color.WHITE)
-		l.font_size = 34
-		var outside := NAMES_BESIDE_RING_M * (-1.0 if int(cp["ring"]) == 0 else 1.0)
-		l.position = (cp["p"] as Vector3) * Vector3(1.0, 1.12, 1.12) + Vector3(outside, 0, 0)
-		root.add_child(l)
-		room_labels.append({"label": l, "id": cp["id"]})
 
 ## The ship as a see-through hologram from the package's solids, the two rings bright in their colours. Built when the map is first opened.
 func _draw_ship() -> void:
@@ -230,6 +217,8 @@ func _draw_ship() -> void:
 	var bow := -INF
 	for part in WfEvaSolids.parts(solids):
 		var triangles := WfEvaSolids.faces(solids, part, HULL_FROM_RADIUS_M)
+		if triangles.is_empty():
+			continue
 		for v in triangles:
 			aft = minf(aft, v.x)
 			bow = maxf(bow, v.x)
@@ -237,9 +226,8 @@ func _draw_ship() -> void:
 			for k in 2:
 				_add_hologram(_nearest_ring(triangles, k), RING_COLORS[k], RING_STRENGTH)
 		else:
-			_add_hologram(triangles, HULL_TINT, HULL_STRENGTH)
+			hull.append(_add_hologram(triangles, HULL_TINT, HULL_STRENGTH))
 	ship_centre = Vector3((aft + bow) * 0.5, 0, 0)
-	_add_learning_points()
 
 func _nearest_ring(triangles: PackedVector3Array, k: int) -> PackedVector3Array:
 	var out := PackedVector3Array()
@@ -251,9 +239,7 @@ func _nearest_ring(triangles: PackedVector3Array, k: int) -> PackedVector3Array:
 			out.append_array([triangles[i], triangles[i + 1], triangles[i + 2]])
 	return out
 
-func _add_hologram(triangles: PackedVector3Array, tint: Color, strength: float) -> void:
-	if triangles.is_empty():
-		return
+func _add_hologram(triangles: PackedVector3Array, tint: Color, strength: float) -> ShaderMaterial:
 	var mi := MeshInstance3D.new()
 	mi.mesh = WfEvaSolids.mesh(triangles)
 	var m := ShaderMaterial.new()
@@ -262,66 +248,50 @@ func _add_hologram(triangles: PackedVector3Array, tint: Color, strength: float) 
 	m.set_shader_parameter("strength", strength)
 	mi.material_override = m
 	root.add_child(mi)
-
-func _add_learning_points() -> void:
-	if host.learning == null:
-		return
-	for i in host.learning.stations.size():
-		var dot := MeshInstance3D.new()
-		dot.mesh = _sphere(PIN_M * 0.45)
-		dot.material_override = _flat(WfLearning.POINT_COLOR)
-		dot.position = host.learning.centre(i)
-		root.add_child(dot)
-		learning_dots.append(dot)
+	return m
 
 func _show_whole_ship(yes: bool) -> void:
 	whole_ship = yes
 	dist = (WHOLE_SHIP_M if yes else RINGS_M) * (UPRIGHT_FARTHER if size.y > size.x else 1.0)
 	zoom.text = "Show the rings" if yes else "Whole ship"
 	zoom.icon = WfMenuIcons.picture("inside" if yes else "ship")
+	_layout()
 
 ## Marks and names keep their size on the screen while the walk's map zooms from the whole ship into the rings.
 func _size_marks() -> void:
-	var small_screen := clampf(NAMES_SIZED_FOR_PX / maxf(minf(size.x, size.y), 1.0), 1.0, 1.7)
-	var k := clampf(dist / 130.0, 0.35, 3.0) * small_screen
-	you.scale = Vector3.ONE * k
-	for pin in pins:
-		(pin["node"] as Node3D).scale = Vector3.ONE * k
+	for node: Node3D in [you] + pins.map(func(pin): return pin["node"]):
+		node.scale = Vector3.ONE * _same_size_at(node.global_position)
 	var named := dist < ROOMS_NAMED_WITHIN_M
+	for m in hull:
+		m.set_shader_parameter("strength", lerpf(HULL_BEHIND_THE_RINGS, HULL_STRENGTH, clampf(inverse_lerp(RINGS_M, WHOLE_SHIP_M, dist), 0.0, 1.0)))
 	var t = host.tour
-	for dot in learning_dots:
-		dot.scale = Vector3.ONE * k
-		dot.visible = named
-	for l in place_labels:
-		l.scale = Vector3.ONE * k
-		l.visible = named or l in ring_labels
 	for i in ring_labels.size():
+		var k := _same_size_at(ring_labels[i].global_position)
+		ring_labels[i].scale = Vector3.ONE * k
 		ring_labels[i].position.y = (float(t._circuit(i)["floor_radius_m"]) + 9.0 * k) * (1.0 if i == 0 else -1.0)
 	var shown: Dictionary = t.checkpoints[selected if selected >= 0 else t.suggested]
-	for r in room_labels:
-		(r["label"] as Label3D).scale = Vector3.ONE * k
-		(r["label"] as Label3D).visible = named
-		(r["label"] as Label3D).modulate = WfHabitatTour.COLOR_NEXT if r["id"] == shown["id"] else Color.WHITE
 	for pin in pins:
 		(pin["node"] as Node3D).visible = named or t.checkpoints[pin["i"]]["id"] == shown["id"]
-		if t.checkpoints[pin["i"]].has("short"):
-			(pin["label"] as Label3D).visible = not named and t.checkpoints[pin["i"]]["id"] == shown["id"]
 	cam.v_offset = -OVER_THE_CAPTION * dist if WfInput.compact() and size.x > size.y else 0.0
-	cam.h_offset = -BESIDE_THE_LIST * dist if stops.visible and not WfInput.compact() else 0.0
+
+## The scale that gives a mark the same size on the screen however far away it stands, larger on a small screen.
+func _same_size_at(at: Vector3) -> float:
+	var small_screen := clampf(NAMES_SIZED_FOR_PX / maxf(minf(size.x, size.y), 1.0), 1.0, 1.7)
+	return maxf(_depth_m(at), 1.0) / marks_made_for_m() * small_screen
 
 func _build_pins() -> void:
 	var t = host.tour
 	for i in t.checkpoints.size():
 		var cp: Dictionary = t.checkpoints[i]
-		if cp["kind"] == "lap":
+		if cp["kind"] in ["lap", "back"]:
 			continue
 		var node := Node3D.new()
-		node.position = cp["p"]
+		node.position = cp.get("on_the_map", cp["p"])
 		var sphere := MeshInstance3D.new()
 		sphere.mesh = _sphere(PIN_M * mark_scale())
-		sphere.material_override = _flat(WfHabitatTour.COLOR_OPEN)
+		sphere.material_override = _on_top(WfHabitatTour.COLOR_OPEN)
 		node.add_child(sphere)
-		var l := _label(str(cp["title"]), WfHabitatTour.COLOR_OPEN)
+		var l := _label(str(cp.get("short", cp["title"])), WfHabitatTour.COLOR_OPEN)
 		l.position = Vector3(0, (PIN_M + 2.2) * mark_scale(), 0)
 		l.font_size = 44
 		node.add_child(l)
@@ -332,29 +302,13 @@ func _paint_pins() -> void:
 	var t = host.tour
 	for pin in pins:
 		var cp: Dictionary = t.checkpoints[pin["i"]]
-		var c := WfHabitatTour.COLOR_DONE if t.is_done(cp) else (WfHabitatTour.COLOR_NEXT if pin["i"] == (selected if selected >= 0 else t.suggested) else WfHabitatTour.COLOR_OPEN)
-		(pin["sphere"] as MeshInstance3D).material_override = _flat(c)
+		var c := WfHabitatTour.COLOR_NEXT if pin["i"] == (selected if selected >= 0 else t.suggested) else WfHabitatTour.COLOR_OPEN
+		(pin["sphere"] as MeshInstance3D).material_override = _on_top(c)
 		(pin["label"] as Label3D).modulate = c
-		(pin["label"] as Label3D).text = str(cp["title"])
 		(pin["label"] as Label3D).visible = c == WfHabitatTour.COLOR_NEXT or names_all()
-
-func _list_stops() -> void:
-	var t = host.tour
-	var shown: int = selected if selected >= 0 else t.suggested
-	stops.show_stops(range(t.checkpoints.size()).map(func(i):
-		var cp: Dictionary = t.checkpoints[i]
-		return {"title": cp["title"], "icon": WfStopLine.icon_of(cp), "line": TRUNK_COLOR if int(cp["ring"]) < 0 else RING_COLORS[int(cp["ring"])], "done": t.is_done(cp), "shown": i == shown}),
-		host.learning.count_line() if host.learning != null and not host.learning.stations.is_empty() else "")
-
-func _choose_stop(i: int) -> void:
-	selected = i
-	_paint_pins()
-	_update_path()
 
 func _update_path() -> void:
 	var t = host.tour
-	if _is_walk():
-		_list_stops()
 	var i: int = selected if selected >= 0 else t.suggested
 	var finished: bool = t.complete() and selected < 0
 	if finished or i < 0:
@@ -367,7 +321,7 @@ func _update_path() -> void:
 	path_node.mesh = tube_mesh(pts, PATH_M * mark_scale()) if pts.size() >= 2 else null
 	path_node.material_override = _flat(WfHabitatTour.COLOR_NEXT)
 	var state := place_state(cp, WfDeckWay.length_m(pts))
-	caption.text = "%s%s · %s" % [cp["title"], (" · " + str(cp["caption"])) if str(cp["caption"]) != "" else "", state]
+	caption.text = "%s · %s" % [cp["title"], state]
 	go.visible = can_guide(i)
 
 # ---- open, close, camera ---------------------------------------------------------------------------------------------------------------------
@@ -378,8 +332,7 @@ func open() -> void:
 	if _is_walk():
 		if not ship_drawn:
 			_draw_ship()
-		stops_shown = not WfInput.compact()
-		_show_whole_ship(true)
+		_show_whole_ship(false)
 	_layout()
 	_paint_pins()
 	_update_path()
@@ -395,13 +348,14 @@ func _process(dt: float) -> void:
 	you.position = you_are()
 	if _is_walk():
 		focus = ship_centre.lerp(rings_centre, clampf(inverse_lerp(WHOLE_SHIP_M, RINGS_M * 1.4, dist), 0.0, 1.0))
-		_size_marks()
 	_path_t += dt
 	if _path_t > 0.5:
 		_path_t = 0.0
 		_update_path()
 	var b := Basis.from_euler(Vector3(-pitch, yaw, 0))
 	cam.transform = Transform3D(b, focus + b.z * dist)
+	_size_marks()
+	_part_the_labels()
 
 func _on_view_input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch:
@@ -458,91 +412,120 @@ func _pick(at: Vector2) -> void:
 # ---- the panel's own controls ------------------------------------------------------------------------------------------------------------------
 
 func _ui() -> void:
-	title.text = "Ship map · drag to turn, pinch or wheel to zoom, tap a checkpoint for the way there"
-	title.position = Vector2(16, 14)
-	title.add_theme_font_size_override("font_size", 15)
-	title.add_theme_color_override("font_outline_color", Color.BLACK)
-	title.add_theme_constant_override("outline_size", 6)
-	add_child(title)
+	for l in [title, caption]:
+		l.add_theme_color_override("font_outline_color", Color.BLACK)
+		l.add_theme_constant_override("outline_size", 6)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(l)
+	title.text = "Map"
+	title.add_theme_font_size_override("font_size", 20)
+	caption.add_theme_font_size_override("font_size", 17)
+	caption.add_theme_color_override("font_color", WfHabitatTour.COLOR_NEXT)
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	close.text = "Close map"
 	WfMenuLook.dress(close, "close")
 	close.custom_minimum_size = Vector2(130, 48)
 	close.pressed.connect(close_map)
 	add_child(close)
-	caption.add_theme_font_size_override("font_size", 17)
-	caption.add_theme_color_override("font_color", WfHabitatTour.COLOR_NEXT)
-	caption.add_theme_color_override("font_outline_color", Color.BLACK)
-	caption.add_theme_constant_override("outline_size", 6)
-	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(caption)
-	go.text = "Guide me there"
+	go.text = "Take me there"
 	WfMenuLook.dress(go, "walk" if _is_walk() else "flight", true)
-	go.custom_minimum_size = Vector2(180, 48)
-	go.pressed.connect(func():
-		host.tour.choose(selected)
-		selected = -1
-		close_map())
+	go.custom_minimum_size = Vector2(168, 56)
+	go.pressed.connect(_guide_there)
 	add_child(go)
-	if _is_walk():
-		_walk_ui()
-	else:
-		for only_in_the_walk in [stops, zoom, stops_button]:
-			only_in_the_walk.visible = false
-			add_child(only_in_the_walk)
+	WfMenuLook.dress(zoom, "ship")
+	zoom.custom_minimum_size = Vector2(148, 48)
+	zoom.pressed.connect(func(): _show_whole_ship(not whole_ship))
+	zoom.visible = _is_walk()
+	add_child(zoom)
+	_add_legend()
 	resized.connect(_layout)
 	_layout()
 
-func _walk_ui() -> void:
-	stops.chosen.connect(_choose_stop)
-	add_child(stops)
-	WfMenuLook.dress(zoom, "inside")
-	zoom.custom_minimum_size = Vector2(160, 48)
-	zoom.pressed.connect(func(): _show_whole_ship(not whole_ship))
-	add_child(zoom)
-	stops_button.text = "Stops"
-	WfMenuLook.dress(stops_button, "sections")
-	stops_button.custom_minimum_size = Vector2(104, 48)
-	stops_button.pressed.connect(func():
-		stops_shown = not stops_shown
-		_layout())
-	add_child(stops_button)
+func _guide_there() -> void:
+	host.tour.choose(selected)
+	selected = -1
+	close_map()
 
-func _place_walk_ui(s: Vector2, compact: bool) -> void:
-	cam.keep_aspect = Camera3D.KEEP_WIDTH if s.y > s.x else Camera3D.KEEP_HEIGHT
-	stops.visible = stops_shown
-	stops.fit(s.y - ((182.0 if s.y > s.x else 66.0) if compact else 52.0) - (160.0 if compact and s.y > s.x else 10.0 if compact else 130.0))
-	stops_button.visible = compact
-	if compact:
-		title.visible = false
-		if s.y > s.x:
-			zoom.position = Vector2(12, 70)
-			stops_button.position = Vector2(12, 126)
-			stops.position = Vector2(12, 182)
-			caption.position.y = s.y - 150.0
-			return
-		stops.position = Vector2(12, 66)
-		zoom.position = Vector2(s.x - zoom.custom_minimum_size.x - 14.0, s.y - 62.0)
-		stops_button.position = zoom.position - Vector2(stops_button.custom_minimum_size.x + 8.0, 0)
-		go.position = stops_button.position - Vector2(go.custom_minimum_size.x + 8.0, 0)
-		if stops_shown:
-			caption.position.x = stops.position.x + stops.size.x + 12.0
-			caption.size.x = s.x - caption.position.x - 16.0
-		return
-	title.text = "Ship map   drag to turn, wheel to zoom, click a stop for the way there"
-	stops.position = Vector2(16, 52)
-	zoom.position = close.position + Vector2(-zoom.custom_minimum_size.x - 10.0, 0)
-	caption.size.x = s.x - 440.0
+func _add_legend() -> void:
+	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	legend.add_theme_constant_override("separation", 6)
+	for sign_ in [["You", YOU_COLOR], ["Next stop", WfHabitatTour.COLOR_NEXT], ["Stops", WfHabitatTour.COLOR_OPEN]]:
+		var name_ := Label.new()
+		name_.text = sign_[0]
+		name_.add_theme_font_size_override("font_size", 14)
+		var dot := Panel.new()
+		var round_ := StyleBoxFlat.new()
+		round_.bg_color = sign_[1]
+		round_.set_corner_radius_all(6)
+		dot.add_theme_stylebox_override("panel", round_)
+		dot.custom_minimum_size = Vector2(12, 12)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var gap := Control.new()
+		gap.custom_minimum_size.x = 8.0
+		for part in [dot, name_, gap]:
+			part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			legend.add_child(part)
+	add_child(legend)
 
 func _layout() -> void:
 	var s := size if size.x > 0.0 else Vector2(1280, 720)
 	var compact: bool = WfInput.compact()
-	title.text = "Ship map · drag to turn · tap a checkpoint" if compact else "Ship map · drag to turn, pinch or wheel to zoom, tap a checkpoint for the way there"
-	title.size.x = s.x - 160.0
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var top: float = WfInput.touch.text_top() if compact else 14.0
+	cam.keep_aspect = Camera3D.KEEP_WIDTH if s.y > s.x else Camera3D.KEEP_HEIGHT
+	title.position = Vector2(16.0, top)
+	legend.position = Vector2(16.0, top + 32.0)
 	close.visible = not compact
 	close.position = Vector2(s.x - close.custom_minimum_size.x - 14.0, 12.0)
-	caption.position = Vector2(16, s.y - 118.0)
-	caption.size = Vector2(s.x - 220.0 if not compact else s.x - 32.0, 60)
-	go.position = Vector2(s.x - go.custom_minimum_size.x - 14.0, s.y - 66.0) if not compact else Vector2(16, s.y - 62.0)
-	if _is_walk():
-		_place_walk_ui(s, compact)
+	for button: Button in [go, zoom]:
+		button.size = button.get_combined_minimum_size()
+	go.position = Vector2(s.x - go.size.x - 14.0, s.y - go.size.y - 12.0)
+	zoom.position = Vector2(s.x - zoom.size.x - 14.0, go.position.y - zoom.size.y - 8.0)
+	caption.size = Vector2(minf(go.position.x - 32.0, 460.0), 84.0)
+	caption.position = Vector2(16.0, s.y - caption.size.y - 16.0)
+
+# ---- names that make room for each other -----------------------------------------------------------------------------------------------------
+
+var label_boxes: Array[Rect2] = []       # where the names stand on the screen
+
+const LABEL_GAP_PX := 3.0
+const MARK_PX := 8.0
+const LABEL_STEPS := [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7, -8, 8]       # lines up (negative) or down from the label's own place, nearest first
+
+## Labels that would lie on each other move up or down; you and the chosen stop keep their place.
+func _part_the_labels() -> void:
+	var chosen: int = selected if selected >= 0 else host.tour.suggested
+	var first := pins.filter(func(pin): return pin["i"] == chosen)
+	var others := pins.filter(func(pin): return pin["i"] != chosen)
+	label_boxes.clear()
+	for label: Label3D in [you_label] + (first + others).map(func(pin): return pin["label"]) + ring_labels:
+		if not label.is_visible_in_tree() or cam.is_position_behind(label.global_position):
+			continue
+		var px_per_unit := _screen_px_per_m(label.global_position) * label.pixel_size * label.global_basis.get_scale().x
+		var size_px := ThemeDB.fallback_font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size) * px_per_unit
+		var own := Rect2(cam.unproject_position(label.global_position) - size_px * 0.5, size_px).grow(LABEL_GAP_PX)
+		var place := own
+		for spot: Vector2 in _places_for(own, label):
+			place = Rect2(spot.clamp(Vector2.ZERO, (size - own.size).max(Vector2.ZERO)), own.size)
+			if not label_boxes.any(func(box): return box.intersects(place)):
+				break
+		label_boxes.append(place)
+		label.offset = Vector2(place.position.x - own.position.x, own.position.y - place.position.y) / px_per_unit
+
+## Where a name may stand, nearest first: over its mark, beside it, under it, then lines above and below.
+func _places_for(own: Rect2, label: Label3D) -> Array:
+	var places: Array = [own.position]
+	if label not in ring_labels:
+		var mark := cam.unproject_position((label.get_parent() as Node3D).global_position)
+		var beside := Vector2(own.size.x * 0.5 + MARK_PX, 0.0)
+		var under := Vector2(0.0, own.size.y * 0.5 + MARK_PX)
+		for away: Vector2 in [beside, -beside, under, beside + under, under - beside, beside - under, -beside - under]:
+			places.append(mark + away - own.size * 0.5)
+	return places + LABEL_STEPS.map(func(step): return own.position + Vector2(0, step * own.size.y))
+
+func _screen_px_per_m(at: Vector3) -> float:
+	var across := sub.size.x if cam.keep_aspect == Camera3D.KEEP_WIDTH else sub.size.y
+	return across / (2.0 * maxf(_depth_m(at), 0.1) * tan(deg_to_rad(cam.fov) * 0.5))
+
+func _depth_m(at: Vector3) -> float:
+	return -(cam.global_transform.affine_inverse() * at).z

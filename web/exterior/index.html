@@ -18,80 +18,41 @@
     <div class="scene-t">
       <h1 id="way-suit">Go outside</h1>
       <p>Fly round the whole ship with a backpack of small thrusters.</p>
-      <div class="scene-act wos-starts"><button id="start" type="button" disabled>Start</button></div>
-      <p id="size" class="note">The engine and the ship package download when you press Start.</p>
+      <div class="scene-act wos-starts"><button id="start" type="button" disabled>Go outside</button></div>
+      <p class="scene-act" id="what-next" hidden></p>
+      <p id="size" class="note">The game downloads when you press the button.</p>
       <p id="cap" class="note"></p>
-    </div>
-  </section>
-  <section class="scene" id="helm" aria-labelledby="way-helm">
-    <!--wos:scene fly-ship-->
-    <div class="scene-t">
-      <h2 id="way-helm">Fly the ship</h2>
-      <p>Choose a planet, let the tugs pull you out of Luna Yard and watch the engines light.</p>
-      <div class="scene-act wos-starts"><button class="helm-start" type="button" data-start-hash="#helm" disabled>Take the helm</button></div>
-      <p><button id="new-flight" class="secondary" type="button" hidden>Bring the ship back to the Yard</button></p>
     </div>
   </section>
   <div class="mores">
     <div class="more-route" id="route" hidden></div>
-    <details class="more"><summary>Other ways to start</summary>
+    <details class="more"><summary>Other places to start</summary>
       <div class="wos-starts">
         <button class="secondary" type="button" data-start-hash="#exterior-first-flight" disabled>Guided first flight</button>
         <button class="secondary" type="button" data-start-hash="#exterior-walkway" disabled>Magnetic boots on the hull</button>
         <button class="secondary" type="button" data-start-hash="#exterior-hatch" disabled>At the airlock hatch</button>
       </div>
-      <p class="wos-alt"><a href="../interior/">Walk inside instead</a> · <a href="../engineering/build/#visit-surface">Visit Luna Yard</a></p></details>
-    <details class="more" id="short"><summary id="short-title">Short assignments</summary>
-      <p>A few minutes each, in any order. They run on a practice ship, so your own visit waits as you left it.</p>
+</details>
+    <details class="more" id="missions"><summary id="missions-title">Missions outside</summary>
+      <p>A few minutes each, on a practice ship, so your own visit waits as you left it.</p>
       <div class="wos-starts">
         <button class="secondary" type="button" data-start-hash="#exterior-assignment-fixture" disabled>Check a fixture</button>
         <button class="secondary" type="button" data-start-hash="#exterior-assignment-drone" disabled>Bring the drone back</button>
-        <button class="secondary" type="button" data-start-hash="#helm-assignment-cooling" disabled>Find the cold blade</button>
       </div>
-      <p class="wos-alt">Behind them: <a href="../engineering/dust/">Dust impacts</a> · <a href="../engineering/mission/">The 0.016 c leg</a> ·
-        <a href="../engineering/fusion/">Energy budget</a> · <a href="../interior/#short-title">Two more inside</a></p></details>
-    <details class="more" id="distance"><summary id="distance-title">Distance and speed</summary>
-      <p>Set one thing at the helm, see what follows and try again. Five exercises of a minute or two.</p>
-      <div class="wos-starts">
-        <button class="secondary" type="button" data-start-hash="#helm-assignment-burn" disabled>A first burn</button>
-        <button class="secondary" type="button" data-start-hash="#helm-assignment-delay" disabled>Ask the Earth</button>
-        <button class="secondary" type="button" data-start-hash="#helm-assignment-sunlight" disabled>Live on sunlight</button>
-        <button class="secondary" type="button" data-start-hash="#helm-assignment-return" disabled>Come home again</button>
-        <button class="secondary" type="button" data-start-hash="#helm-assignment-dust" disabled>A grain of dust</button>
-      </div>
-      <p class="wos-alt">Behind them: <a href="../engineering/burn/">The Burn</a> · <a href="../engineering/mission/">The 0.016 c leg</a> ·
-        <a href="../engineering/dust/">Dust impacts</a></p></details>
+      <p class="wos-alt">Behind them: <a href="../engineering/dust/"><!--wos:sim dust--></a> · <a href="../interior/#missions">Missions inside</a> ·
+        <a href="../helm/#missions">Missions at the helm</a></p></details>
     <details class="more"><summary id="stops-title">Ten stops round the ship</summary>
   <!--wos:stops--></details>
-    <details class="more"><summary>Controls</summary>
+    <details class="more"><summary>How to fly</summary>
       <ul class="plain">
-        <li><b>Your keys:</b> the moves you chose for the walk inside work here too (forward, back, left, right; flying, they thrust).
-          J and L turn and V switches the magnetic boots; <b>Controls</b> (F10) changes any key. Your choices stay in this browser.</li>
-        <li><b>Magnetic boots:</b> walk forward or back (one boot always stays on the plate), side step and turn on the walkway; the
-          boots key switches the magnets on or off (off releases both boots at once); push off releases them and pushes you off the
-          plate with your legs. The walkway's yellow edge is its end: the boots will not step off it.</li>
-        <li><b>Flight round the ship:</b> <b>Fly there</b> takes you to the next stop, <b>Next stop</b> picks another, <b>Map</b> opens the
-          ship in 3D with you, the stops and the way there. A coast can run eight times faster. Move a stick or press a thrust key
-          and you have the controls back.</li>
-        <li><b>Easy flight:</b> forward goes to the middle of the picture, and you brake by yourself when you let go of the keys. The easy
-          thrusters are assumed eight times as strong as real ones; the <b>Flying</b> key (M) changes to the real, slow kind.</li>
-        <li><b>Flying, the hull and the drone:</b> thrusters, rotation, fine thrust, brake, holds, grab, tether, push off, the drone's
-          release, modes, arms and gripper, and the training keys (guided First Flight, a stage again, checkpoint) are listed with
-          your keys on screen. Right mouse drag looks, the wheel zooms.</li>
-        <li><b>Controls</b> (bottom left, or F10) shows every action with your key and changes any of them at once.</li>
-        <li><b>Inside and out, one session:</b> <b>Inside</b> (touch, top row) or your back-to-the-walk key opens the walk in ring A;
-          its <b>Outside</b> brings you back here. The ship clock keeps running and each side names the part you left by its ship ID.</li>
-        <li><b>Fly the ship:</b> the helm (<b>Take the helm</b> above, or <b>Helm</b> on the top row inside and outside) starts at the Luna Yard. <b>Choose where to go</b>
-          lists the planets, the Kuiper Belt and the way home with the days and propellant each takes. Tugs pull the ship out; the main engine
-          lights only far from the Yard. <b>Time +</b> runs the same flight up to a million times faster and slows by itself when there is something to see, <b>Pause</b> stops it,
-          <b>Steer</b> puts the bow under your left thumb and <b>Autopilot</b> takes it back. Two fingers bring the view nearer; a tap on the words at the top opens the map and the readings. Under <b>More</b>, <b>Look ahead</b> moves only the camera to the destination.
-          <b>View</b> shows the same flight from the helm, the lookout, a drone or the Luna Yard, and <b>Skip</b> goes on to the next part of the departure.
-          Leave for the walk or the hull and the ship flies on at normal time. Outside is held while the engine thrusts or tugs pull. The
-          drive is assumed: no engine today can fly like this.</li>
-        <li><b>Short assignments:</b> the Home key, or <b>?</b> on a phone, opens them all. During one, <b>Task</b> tells you why, starts it again or
-          brings you back to your visit.</li>
-        <li><b>Back and exit:</b> fly back to the hatch and grip its hold to end where you began. <b>← Exit</b> (bottom left) leaves
-          and unloads the engine; your browser's Back button does the same. The “Back to the walk” key goes inside to the walk, in the same session.</li>
+        <li><b>Fly there</b> takes you to the next stop by itself. <b>Next stop</b> goes on, and the <b>Map</b> in the menu lets you choose any of the ten.</li>
+        <li><b>Steer yourself:</b> the left stick flies, the right one turns. On a keyboard your walking keys fly and J and L turn. You brake when you let go.</li>
+        <li><b>Magnetic boots</b> hold you on the steel walkway. One boot always stays on the plate, and they do not step over the yellow edge.</li>
+        <li><b>Drone:</b> it carries lamps, arms and a gripper. <b>Astronaut</b> brings you back into the suit.</li>
+        <li>These easy thrusters are eight times as strong as real ones. <b>Settings</b>, <b>Flying</b> has the real, slow kind.</li>
+        <li><b>Menu</b> (upper right on a phone) opens the map, the missions, the other places, the help and the settings. On a keyboard, Home opens the missions.</li>
+        <li><b>Keyboard:</b> every key is on screen where it is needed. <b>Controls</b> (F10) shows and changes all of them.</li>
+        <li><b>Exit</b> brings you back to this page. The ship keeps your place, and <b>Continue</b> goes on from there.</li>
       </ul></details>
     <details class="more"><summary>About this experience</summary>
       <ul class="plain">
@@ -111,12 +72,6 @@
         <li>Built with the Godot Engine, MIT licence: <a href="../play/GODOT_LICENSE.txt">licence</a>,
           <a href="../play/GODOT_COPYRIGHT.txt">third-party notices</a>.</li>
       </ul></details>
-    <details class="more" id="map-credits"><summary>Credits for the planet maps</summary>
-      <p>The helm and the spacewalk draw the worlds with maps from the free planetarium Stellarium 23.4, made smaller. Mercury, Venus, Io, Europa,
-        Ganymede, Saturn, Tethys and Neptune: Oleg Pluton. Umbriel, Titania, Pluto and Charon: Kexitt; Miranda, Ariel and Oberon: Snowfall;
-        Rhea: FarGetaNik; Ceres and Vesta: USGS and RVS, all processed by Oleg Pluton
-        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Jupiter: James Hastings-Trew, from Cassini data. The Moon: USGS.
-        Enceladus and Dione: NASA, CICLOPS and RVS. Triton: David Seal, NASA/JPL-Caltech.</p></details>
     <div class="more-route" id="engineer" hidden></div>
   </div>
   </div>
@@ -128,6 +83,9 @@ function wosNoPlay(why) {
   document.getElementById('size').textContent = `Not available in this release: ${why}. The ship in 3D and the experiments work here.`;
   for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('.wos-starts').hidden = true; }
 }
+</script>
+<script>
+if (['#helm', '#distance', '#map-credits'].includes(location.hash)) location.replace(`../helm/${{ '#distance': '#missions', '#map-credits': '#map-credits' }[location.hash] ?? ''}`);
 </script>
 <script src="../play/launch.js"></script>
 <script>if (window.wayfarerLaunch) wayfarerLaunch({ hash: '#exterior', touch: true }); else wosNoPlay('the interactive build is not part of this release');</script>

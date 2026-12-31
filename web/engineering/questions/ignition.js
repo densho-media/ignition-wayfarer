@@ -7,19 +7,19 @@ const after = seconds => seconds < 1e-3 ? 'less than a thousandth of a second' :
 
 askQuestion({
   steps: [
-    { say: 'The four engines start at full power, built with what we know today. Something breaks almost at once.' },
-    { say: () => `First the electricity runs out. Lighting the fire empties the ship’s store in ${after(sim().moment('overload', 'POWER'))}.`,
+    { where: 'engines', say: 'Imagine we build the four engines with what we know today and start them at full power. Something breaks almost at once.' },
+    { go: 'Start them', say: () => `Case 1: the electricity runs out. Lighting the fire empties the ship’s store in ${after(sim().moment('overload', 'POWER'))}.`,
       show: () => sim().tell({ scenario: 'overload', event: 'POWER', seconds: 3 }) },
-    { ask: 'What if there is enough electricity?', go: 'Give it more',
-      say: () => `Then the magnets fail. Particles from the fire ruin the first one after ${after(sim().moment('overload', 'QUENCH'))}, and it bursts.`,
+    { ask: 'Now imagine there is enough electricity.', go: 'See case 2',
+      say: () => `Case 2: the magnets fail. Particles from the fire ruin the first one after ${after(sim().moment('overload', 'QUENCH'))}, and it bursts.`,
       show: () => sim().tell({ scenario: 'overload', event: 'QUENCH', seconds: 7 }) },
-    { ask: 'What if the heat has nowhere to go?', go: 'Keep the heat in',
-      say: () => `The whole engine becomes 1,000 degrees hotter in ${after(sim().moment('meltdown', 'MELT'))}. Then its parts soften and flow away.`,
+    { ask: 'Now imagine the magnets hold, but the heat stays in.', go: 'See case 3',
+      say: () => `Case 3: the whole engine becomes 1,000 degrees hotter in ${after(sim().moment('meltdown', 'MELT'))}. Then its parts soften and flow away.`,
       show: () => sim().tell({ scenario: 'meltdown', event: 'SLUMP' }) },
-    { ask: 'What if the fire gives off almost no heat?', go: 'Try a cleaner fire', fiction: true,
-      say: 'Then every part holds. But nobody knows how to make such a clean fire.',
+    { ask: 'Now imagine a fire that gives off almost no heat.', go: 'See case 4', fiction: true,
+      say: 'Case 4: every part holds. But nobody knows how to make such a clean fire.',
       show: () => sim().tell({ scenario: 'design', preset: 'breakthrough', event: 'HOLDS', seconds: 4 }) },
-    { say: 'The electricity runs out first, and then heat destroys the engine in less than the blink of an eye.',
+    { say: 'The electricity breaks first. Mend it and the magnets break, mend them and the heat wins. Only a cleaner fire would spare them all.',
       show: () => sim().tell({ scenario: 'meltdown', event: 'SLUMP', seconds: 3, after: 5 }) },
   ],
   open: async () => {

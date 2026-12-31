@@ -110,6 +110,13 @@
 .vtools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .vtools button:disabled { opacity: 0.45; cursor: default; }
 #vplay { min-width: 96px; }
+.vway { display: flex; gap: 8px; }
+.vway button { min-height: 48px; }
+.vway button[hidden] { display: none; }
+.vway .primary { flex: 1 1 auto; max-width: 420px; }
+.vmore > * + * { margin-top: 12px; }
+.on-visit :is(.modes, .q-labhead, .trace, .build > .note, .step-label) { display: none; }
+.build .stage.visiting:not(.live) { background: #000 url(../thumbs/luna-yard-960.webp) center / cover; }
 #vscrub { flex: 1 1 120px; min-width: 100px; min-height: 38px; accent-color: var(--accent); }
 .visit .caption { position: static; }
 .visit .caption p { margin: 0 0 8px; }

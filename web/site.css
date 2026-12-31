@@ -486,6 +486,8 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .scene-t p { margin: 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; max-width: 46ch; }
 .scene-t p.note { font-size: 14px; color: var(--ink); }
 .scene-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 6px; }
+.scene-act[hidden] { display: none; }
+.scene-t p.note .scene-act { margin-top: 14px; }
 .scene-act :is(.button, button) { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; font-size: 17px; width: auto; }
 .scene-act > a:not(.button), .quiet { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline;
   text-underline-offset: 4px; text-decoration-color: var(--control-edge); }

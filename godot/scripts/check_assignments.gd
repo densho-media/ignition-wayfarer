@@ -75,7 +75,7 @@ func _begin(id: String) -> void:
 	if group != "" and touch.mode == "assignments":
 		await _pick("Distance and speed")
 	elif group == "" and touch.mode != "assignments":
-		await _pick("More assignments")
+		await _pick("More missions")
 	var before := scene
 	WfSession.keeping.emit()
 	var own_now := WfSession.visit()
@@ -89,7 +89,7 @@ func _begin(id: String) -> void:
 	_expect(WfAssignments.running(id) and WfSession.assignments["free"] == own, "%s begins and the own visit waits" % id)
 	_expect(WfSession.clock_s < 5.0 and WfSession.worker.is_empty() and WfSession.flight.phase == "MOORED" and not WfSession.on_shift, "%s begins on a fresh practice ship" % id)
 	var offered := _offered(scene)
-	_expect(offered.has(WfAssignments.PANEL) and not WfAssignments.LEADS_AWAY.any(func(away): return away in offered), "%s offers its panel and no way off (%s)" % [id, offered])
+	_expect(touch._assignments_fit_here() and not WfAssignments.LEADS_AWAY.any(func(away): return away in offered), "%s offers its panel and no way off (%s)" % [id, offered])
 
 func _pick(text: String) -> void:
 	var fresh: Array = touch.panel_buttons.get_children().filter(func(b): return not b.is_queued_for_deletion())

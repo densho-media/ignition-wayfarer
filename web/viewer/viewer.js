@@ -1475,7 +1475,7 @@ async function load() {
   const gltf = await gltfLoader.loadAsync(build?.glb_file || 'model/wayfarer.glb', e => {
     const downloadMb = ((e.lengthComputable && e.total) || total || e.loaded) / 1e6;
     status.textContent = total && e.loaded >= total ? 'Building the ship from its parts…'
-      : `Loading Ship 3D, about ${Math.round(downloadMb)} MB${total ? `… ${Math.round(100 * e.loaded / total)} %` : '…'}`;
+      : `Loading the ship, about ${Math.round(downloadMb)} MB${total ? `… ${Math.round(100 * e.loaded / total)} %` : '…'}`;
   });
   draco.dispose();
   model = gltf.scene;

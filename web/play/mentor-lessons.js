@@ -210,7 +210,7 @@ export const LESSONS = freeze([
     why: 'Push comes from how much you throw times how fast. Power goes with the square of the speed, so fast exhaust is dear in power and cheap in mass.',
     maths: 'Push = 2 × power / exhaust speed. Propellant = m (1 − e^(−Δv / exhaust speed)).',
     claims: [['phys', 'The rocket equation and conservation of energy.'], ['target', '0.016 c is the ship’s target speed.'],
-      ['fic', 'No drive has shown this power or exhaust speed. The ship assumes them. The Fiji Drive page uses an earlier design with slightly different numbers.']],
+      ['fic', 'No drive has shown this power or exhaust speed. The ship assumes them. The page about the engine uses an earlier design with slightly different numbers.']],
     facts: ['jetPower_W', 'exhaustSpeed_m_s', 'departureMass_kg', 'cruiseSpeed_m_s', 'standardGravity_m_s2'],
   },
   {

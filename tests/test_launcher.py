@@ -23,6 +23,8 @@ LAUNCHER = """<!doctype html><title>launcher</title><p id=size></p><p id=cap></p
 <button data-start-hash="#exterior-walkway" disabled>Boots</button><button data-start-hash="#helm" disabled>Helm</button>
 <script>function wosNoPlay(why) { document.title = 'not in this release: ' + why; }</script>
 <script src="../play/launch.js"></script><script>wayfarerLaunch({ hash: '#interior', touch: true });</script>"""
+DOORS = """<!doctype html><title>doors</title><p class="scene-act"><a href="../interior/" data-door="#exterior">Go outside</a></p>
+<script src="../play/launch.js"></script><script>wayfarerDoors(document.querySelectorAll('[data-door]'));</script>"""
 GAME = """<!doctype html><title>game</title><script src="engine-%(release)s.js"></script><script>
 const files = %(loads)s[/helm/.test(location.hash) ? 'helm' : /exterior/.test(location.hash) ? 'exterior' : 'interior'];
 startEngine(files.slice(2));</script>"""
@@ -66,9 +68,10 @@ class LauncherTest(unittest.TestCase):
     def setUpClass(cls):
         cls.root = Path(tempfile.mkdtemp(prefix='wf-launcher-'))
         cls.profile = tempfile.mkdtemp(prefix='wf-launcher-profile-')
-        for folder in ('play', 'interior'):
+        for folder in ('play', 'interior', 'experience'):
             (cls.root / folder).mkdir()
         (cls.root / 'interior/index.html').write_text(LAUNCHER)
+        (cls.root / 'experience/index.html').write_text(DOORS)
         shutil.copy2(ROOT / 'web/play/launch.js', cls.root / 'play/launch.js')
         cls.site = PhoneNetworkSite(cls.root, round_trip_s=ROUND_TRIP_S)
         cls.log = open(os.devnull, 'w')
@@ -90,7 +93,7 @@ class LauncherTest(unittest.TestCase):
         self.page.send('Storage.clearDataForOrigin', {'origin': self.site.url.rstrip('/'), 'storageTypes': 'local_storage'})
         self.mark = len(self.site.requests)
 
-    def open_launcher(self, until="document.getElementById('size').textContent.includes('MB')"):
+    def open_launcher(self, until="document.getElementById('size').textContent.match(/MB|on this device/)"):
         self.page.send('Page.navigate', {'url': self.site.url + 'interior/'})
         self.assertTrue(self.page.wait(until, 20), self.size())
 
@@ -218,9 +221,28 @@ class LauncherTest(unittest.TestCase):
         self.press()
         self.assert_game('walk-a.html', '#interior')
         self.page.js('history.back()')
-        self.assertTrue(self.page.wait("document.getElementById('size')?.textContent.includes('MB')", 20), self.size())
+        self.assertTrue(self.page.wait("document.getElementById('size')?.textContent.match(/MB|on this device/)", 20), self.size())
         self.press('[data-start-hash="#helm"]')
         self.assert_game('walk-a.html', '#helm')
+
+    def open_doors(self):
+        self.page.send('Page.navigate', {'url': self.site.url + 'experience/'})
+        self.assertTrue(self.page.wait("document.title === 'doors' && document.readyState === 'complete'", 20))
+        self.press('[data-door]')
+
+    def test_a_door_asks_once_before_the_first_download_and_then_opens_the_game_directly(self):
+        self.open_doors()
+        self.assertTrue(self.page.wait("document.querySelector('[role=status]')?.textContent.includes('MB')", 20))
+        self.assertEqual([r.name for r in self.play_requests()], ['play/play.json'])
+        self.press('[role=status] button')
+        self.assert_game('walk-a.html', '#exterior')
+        self.open_doors()
+        self.assert_game('walk-a.html', '#exterior')
+
+    def test_a_door_without_the_game_leads_to_its_start_page(self):
+        (self.root / 'play/play.json').unlink()
+        self.open_doors()
+        self.assertTrue(self.page.wait("location.pathname.endsWith('/interior/')", 20))
 
 
 if __name__ == '__main__':

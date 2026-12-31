@@ -583,10 +583,11 @@ function showPart(key, state) {
   ui.dirty = true;
 }
 
+const FILES = $('watch').dataset.files;
 async function start() {
   $('fw-start').disabled = true; $('fw-status').textContent = 'Loading…';
-  [D, M] = await Promise.all(['watch.json', 'front.json'].map(async f => (await fetch(f)).json()));
-  const blob = await (await fetch(M.file)).arrayBuffer(); M.positions = new Float32Array(blob, 0, M.points * 3); M.triangles = new Uint32Array(blob, M.points * 12); geo = new Map(); M.layerGapM = M.layers.at(-1).standoff_m + M.layers.at(-1).travel_m;
+  [D, M] = await Promise.all(['watch.json', 'front.json'].map(async f => (await fetch(FILES + f)).json()));
+  const blob = await (await fetch(FILES + M.file)).arrayBuffer(); M.positions = new Float32Array(blob, 0, M.points * 3); M.triangles = new Uint32Array(blob, M.points * 12); geo = new Map(); M.layerGapM = M.layers.at(-1).standoff_m + M.layers.at(-1).travel_m;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.setClearColor('#05070b');
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, 0.3, 4000), frameOfShip = new THREE.Group(); frameOfShip.rotation.x = -Math.PI / 2; scene.add(frameOfShip);
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;

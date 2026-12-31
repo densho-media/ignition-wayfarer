@@ -11,7 +11,7 @@ import marks
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = 'https://densho-media.github.io/ignition-wayfarer/'
 TITLE_ENDING = 'G.U. Wayfarer 001'
-SHARE_PICTURE = ('share.jpg', 1200, 630, 'G.U. Wayfarer 001 from the side: engines, radiators, two habitat rings, fuel tanks and bow shield')
+SHARE_PICTURE = ('share.jpg', 1200, 630, 'G.U. Wayfarer 001 from the side: engines, radiators, two living rings, tanks and Bow Shield')
 NOT_LISTED = ('404.html', 'play/')
 
 

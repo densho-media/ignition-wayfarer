@@ -626,7 +626,8 @@ and is advanced by `WfSession` every tick (`tick(dt)`: mission time += dt x warp
 commands, never on the warp or the perspective. `sample()` interpolates for presentation; `rel_body()` gives a body relative to the
 ship in float64 (the floating origin); `save()`/`restore()` keep it in the session store at full precision. `scenes/helm.tscn`
 (`scripts/flight/helm.gd`, input context `helm`) is the third perspective (`WfSession.switch("helm")`, `exc.helm`, `evaops.helm`);
-`WfSession.eva_hold()` refuses the spacewalk while the engine thrusts. `solar_view.gd` draws the bodies (Earth and Mars from `godot/textures/planets/`,
+`WfSession.eva_hold()` refuses the spacewalk while the engine thrusts; a start page or a mission that goes outside then does so from a ship at rest and
+puts the voyage back afterwards (`WfAssignments.goes_out_from_a_ship_at_rest`). `solar_view.gd` draws the bodies (Earth and Mars from `godot/textures/planets/`,
 `tools/planet_textures.py`, with `planet.gdshader` and `planet_air.gdshader`), `engine_glow.gd` the four plumes and the hot engine armour with the
 model's thrust (`plume.gdshader`; places from `wf_eva_ops.json` `engines`), `key_symbols.gd` the key signs, `flight_map.gd` the map,
 `helm_thumbs.gd` the helm on a phone: the buttons of the phase, the bow under the left thumb (the ship's own turn rate, its clock at 10x or 30x while
@@ -643,14 +644,12 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | --- | --- | --- |
 | Where do you want to go? (helm) | direction, distance, whether the way is free | `solar_chart.gd`: true directions and orbit order on the day, distances squeezed; the way, the Sun in the way, the tanks |
 | Chart table (helm, More > Chart table; H) | years, fuel, heat and the way of a message for each place, the view ahead | `chart_table.gd` in `scripts/flight/`: people round the same Solar System, `eye_window.gd` the sky ahead as a still, `course_gauges.gd` the four costs, `course_plan.gd` their numbers from the voyage's own estimate; the course waits in `WfVoyage.planned` until the helm flies it |
-| More (helm) | where along the voyage it acts | `course_picture.gd`: Yard, last stop, ship, goal |
-| More (spacewalk) | whom it acts on | `lines_picture.gd`: you, the drone, the ship |
+| Menu (a phone, in every game) | nothing: the same five lines everywhere (Map, Missions, Other places, Help, Settings) | `list_picture.gd`; `game_menu.gd` sorts whatever a scene offers beside its buttons into a line or a group of the settings, and an action it does not know lands in Missions |
 | Help on a phone | where the control is on the screen | `screen_picture.gd`: the real screen, small; settings on lines |
 | Touch welcome | which thumb and button does what | `welcome_picture.gd` |
 | Sound (touch and keyboard) | how each source reaches the ear | `sound_picture.gd` |
 | Short assignments, Distance and speed | where on the ship, how far out | `ship_picture.gd`, `distance_picture.gd` |
 | Controls (F10) | where the key is | `keyboard_picture.gd`; "every context" and small windows keep the list |
-| Stops on the walk's map | the order of the walk and the ring | `stop_line.gd` |
 | A space suit taken apart (suit-up point; any suit stand) | what each layer lies on, and what it keeps out or in | `scripts/suit/suit_picture.gd` round the suit itself (`suit_stage.gd`), with a moving cut through the layer (`suit_section.gd`) |
 | Out of a turning ring | how far out on the ring, and the weight there | `eva/ring_exit/ring_exit_picture.gd`: rim, roof, spoke, still hub, main airlock |
 | Trainings: the air unit, the ECLSS bay | the air and the coolant that pass through the machines | `machines_picture.gd`: the pipes' strokes travel while something flows |

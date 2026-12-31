@@ -24,6 +24,7 @@ var layer: CanvasLayer = null
 var texts := Control.new()
 var marker: MeshInstance3D = null
 var engine_glow: WfEngineGlow = null
+var front_layers: WfFrontLayers
 var still_ship: WfStillShip = null
 var cam_i := 0
 var yaw := 2.4
@@ -60,6 +61,8 @@ func _ready() -> void:
 		if not man.is_empty():                  # the exterior look EVA Operations applies (production layer, fractal shield)
 			WfSession.views.dress(ship, man)
 		_hide_station(ship)
+	front_layers = WfFrontLayers.new(ship, WfSession.manifest())
+	front_layers.move_to(1.0 if _front_layers_are_out() else 0.0)
 	engine_glow = WfEngineGlow.new(WfEvaPkg.load_package().get("engines", {}))
 	add_child(engine_glow)
 	cam = Camera3D.new()
@@ -146,10 +149,12 @@ func park() -> void:
 		voyage_helm.leave_the_table()
 	if still_ship != null:
 		still_ship.off()
+	front_layers.move_to(0.0)
 	for part in _left_behind:
 		part.visible = true
 
 func resume() -> void:
+	front_layers.move_to(1.0 if _front_layers_are_out() else 0.0)
 	clock_reached = WfClockReached.new()
 	for part in _left_behind:
 		part.visible = false
@@ -340,6 +345,7 @@ func _process(dt: float) -> void:
 		message_t -= dt
 	note.text = WfKeySymbols.rich(message, KEY_ICON_PX) if message_t > 0.0 else ""
 	engine_glow.power = _engine_power()
+	front_layers.go_toward(_front_layers_are_out(), dt)
 	if practice != null:
 		practice.refresh()
 	hud.text = hud_text()
@@ -356,6 +362,9 @@ func _process(dt: float) -> void:
 func _what_runs() -> Array:
 	var what := [model, model.warp_i, WfSession.flight_held]
 	return what + [model.paused, model.wait_until_t] if model is WfVoyage else what
+
+func _front_layers_are_out() -> bool:
+	return not (model is WfVoyage and (model.phase in ["MOORED", "TOW"] or model.port == "LUNA_YARD" and model.phase == "PORT"))
 
 func _engine_power() -> float:
 	if practice != null:
@@ -398,6 +407,7 @@ func practice_flight_changed() -> void:
 
 func _show_flight(shown: WfFlightModel) -> void:
 	model = shown
+	front_layers.move_to(1.0 if _front_layers_are_out() else 0.0)
 	solar.model = shown
 	map.follow(shown)
 	map.visible = not view_clear and _map_has_a_place()
@@ -425,7 +435,7 @@ func _arrive() -> void:
 func hud_text() -> String:
 	if test != null:
 		var r := test.record()
-		return "DISTANCE TEST · %s\nSun %s · sector cell %s\nTest marker 400 m ahead: error %.3f mm, frame jump %.3f mm\nNaive float32 frame would be off by %s\nF6 / More > Distance test: next place" % [
+		return "DISTANCE TEST · %s\nSun %s · sector cell %s\nTest marker 400 m ahead: error %.3f mm, frame jump %.3f mm\nNaive float32 frame would be off by %s\nF6 / Menu > Distance test: next place" % [
 			test.label, WfSolarView.dist_text(r["sun_m"]), str(r["cell"]), float(r["max_err_m"]) * 1000.0, float(r["max_jump_m"]) * 1000.0,
 			("%.1f m" % float(r["naive_err_m"])) if float(r["naive_err_m"]) >= 0.1 else ("%.1f mm" % (float(r["naive_err_m"]) * 1000.0))]
 	var warp_note := clock_reached.note(model.warp())
@@ -621,7 +631,7 @@ func touch_state() -> Dictionary:
 	if model == null or not model.ok:
 		return {}
 	if view_clear:
-		return {"move": "", "look": true, "actions": [], "utility": [["helm.clear", "Show all"]], "probe": touch_probe, "panels": []}
+		return {"move": "", "look": true, "actions": [], "close": ["helm.clear", "Show all"], "probe": touch_probe, "panels": []}
 	if practice != null:
 		return practice.touch_state().merged({"probe": touch_probe})
 	if voyage_helm != null:
@@ -630,10 +640,9 @@ func touch_state() -> Dictionary:
 		["helm.throttle_up", "Thr +", "game"], ["helm.throttle_down", "Thr −", "game"],
 		["helm.yaw_right", "Right", "game"], ["helm.yaw_left", "Left", "game"],
 		["helm.guide", "Plan" if model.mode == "GUIDE" else "Guide", "game"]]
-	var util := [["helm.camera", "Cam"], ["helm.clear", "Clear"], ["helm.outside", "Outside"], ["helm.inside", "Inside"]]
-	var menu := [["helm.map", "Map"], ["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],
+	var menu := [["helm.camera", "Camera"], ["helm.clear", "Clear view"], ["helm.outside", "Outside"], ["helm.inside", "Inside"], ["helm.map", "Map"], ["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],
 		["helm.test", "Distance test" if test == null else "Next distance"], ["helm.reset", "New flight"]]
-	return {"move": "", "look": true, "actions": acts, "utility": util, "menu": menu, "probe": touch_probe, "panels": [hud, map, note]}
+	return {"move": "", "look": true, "actions": acts, "menu": menu, "probe": touch_probe, "panels": [hud, map, note]}
 
 func touch_probe() -> Dictionary:
 	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear, "practice": practice.beat if practice != null else "", "chart": voyage_helm != null and voyage_helm.desk.visible, "next": voyage_helm.next_button() if voyage_helm != null else [],

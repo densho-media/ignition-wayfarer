@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Walk inside · G.U. Wayfarer 001</title>
-<meta name="description" content="Stand inside the G.U. Wayfarer 001 as a crew trainee: walk, run and jump in the spin gravity of habitat ring A, or take the full excursion from the docking station.">
+<meta name="description" content="Stand inside the G.U. Wayfarer 001 as a crew trainee: walk, run and jump in the spin gravity of living ring A, or take the full excursion from the docking station.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0A0F15">
 <link rel="stylesheet" href="../site.css">
@@ -18,42 +18,35 @@
     <div class="scene-t">
       <h1 id="inside-title">Walk inside</h1>
       <p>Walk the deck of a turning ring. The spin gives you about half your weight.</p>
-      <div class="scene-act wos-starts"><button id="start" type="button" disabled>Start</button></div>
-      <p id="size" class="note">The engine and the ship package download when you press Start.</p>
+      <div class="scene-act wos-starts"><button id="start" type="button" disabled>Go inside</button></div>
+      <p class="scene-act" id="what-next" hidden></p>
+      <p id="size" class="note">The game downloads when you press the button.</p>
       <p id="cap" class="note"></p>
     </div>
   </section>
   <div class="mores">
     <div class="more-route" id="route" hidden></div>
-    <details class="more"><summary>Other ways to start</summary>
+    <details class="more"><summary>Other places to start</summary>
       <div class="wos-starts">
         <button class="secondary" type="button" data-start-hash="#interior-shift" disabled>First shift: the ring, a spacewalk, the helm</button>
         <button class="secondary" type="button" data-start-hash="#interior-excursion" disabled>Full excursion from the station</button>
-      </div>
-      <p class="wos-alt"><a href="../exterior/">Go outside instead</a> · <a href="../sets/">The rooms as film sets</a></p></details>
-    <details class="more"><summary id="short-title">Short assignments</summary>
-      <p>A few minutes each, in any order. They run on a practice ship, so your own visit waits as you left it.</p>
+      </div></details>
+    <details class="more" id="missions"><summary id="missions-title">Missions inside</summary>
+      <p>A few minutes each, on a practice ship, so your own visit waits as you left it.</p>
       <div class="wos-starts">
         <button class="secondary" type="button" data-start-hash="#interior-assignment-ball" disabled>Drop a ball in spin gravity</button>
         <button class="secondary" type="button" data-start-hash="#interior-assignment-air" disabled>Stop the garden ring's air unit</button>
       </div>
-      <p class="wos-alt">Behind the ball: <a href="../engineering/human-g/">Human limits</a> · <a href="../exterior/#short">Three more outside and at the helm</a></p></details>
-    <details class="more"><summary>Controls</summary>
+      <p class="wos-alt">Behind the ball: <a href="../engineering/human-g/"><!--wos:sim human-g--></a> · <a href="../exterior/#missions">Missions outside</a> ·
+        <a href="../helm/#missions">Missions at the helm</a></p></details>
+    <details class="more"><summary>How to walk</summary>
       <ul class="plain">
-        <li><b>Your keys:</b> W A S D walk, Space jumps and Shift runs from the start. <b>Controls</b> (bottom left, or F10) changes
-          any key; your choices stay in this browser and work outside too.</li>
-        <li><b>On the deck:</b> click the view to look around (Esc frees the cursor) · your move keys walk, relative to the camera ·
-          your run key with forward runs · jump is a push of the legs (no second jump in the air). Use, ship operations, view and the
-          ring map are listed with their keys on screen.</li>
-        <li><b>Controls</b> (bottom left, or F10) shows every action with your key and changes any of them at once: change, add a
-          second key, remove, swap on a conflict, set up again.</li>
-        <li><b>Touch:</b> left thumb walks, right thumb drags to look; the Use, Ops, View and Map buttons appear when they apply. Landscape
-          works best.</li>
-        <li><b>Inside and out, one session:</b> <b>Outside</b> (touch, top row) or your EVA key opens the spacewalk at the hatch; its
-          <b>Inside</b> brings you back. The ship clock keeps running and each side names the part you left by its ship ID.</li>
-        <li><b>Short assignments:</b> the Home key, or <b>?</b> on a phone, opens them all. During one, <b>Task</b> tells you why, starts it again or
-          brings you back to your visit.</li>
-        <li><b>Back and exit:</b> <b>← Exit</b> (bottom left) leaves and unloads the engine; your browser's Back button does the same.</li>
+        <li><b>On a phone:</b> the left thumb walks, the right thumb looks. A button appears where you can use something.</li>
+        <li><b>On a keyboard:</b> W A S D walk, Space jumps, Shift runs. Click the picture to look around with the mouse, Esc frees it.</li>
+        <li><b>The light on the floor</b> leads to the next stop. The <b>Map</b> in the menu shows where you are.</li>
+        <li><b>Menu</b> (upper right on a phone) opens the map, the missions, the other places, the help and the settings. On a keyboard, Home opens the missions.</li>
+        <li><b>Keyboard:</b> every key is on screen where it is needed. <b>Controls</b> (F10) shows and changes all of them.</li>
+        <li><b>Exit</b> brings you back to this page. The ship keeps your place, and <b>Continue</b> goes on from there.</li>
       </ul></details>
     <details class="more"><summary>About this experience</summary>
       <ul class="plain">
@@ -69,7 +62,7 @@
           Safari are not yet verified. On phones the 3-D view renders at a reduced, frame-rate-adaptive resolution.</li>
         <li>Built with the Godot Engine, MIT licence: <a href="../play/GODOT_LICENSE.txt">licence</a>,
           <a href="../play/GODOT_COPYRIGHT.txt">third-party notices</a>.</li>
-        <li>The planets seen from the helm use <a href="../exterior/#map-credits">maps made by others</a>.</li>
+        <li>The planets seen from the helm use <a href="../helm/#map-credits">maps made by others</a>.</li>
       </ul></details>
     <div class="more-route" id="engineer" hidden></div>
   </div>

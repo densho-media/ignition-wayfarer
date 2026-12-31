@@ -19,9 +19,9 @@ const FOLLOW = { share: 0.34, narrowest_deg: 2.5, smallest_m: 1.6, onShip_m: 5 }
 const LOOK = { farthest_m: 2000, fallback_m: 40 };
 const PLACES = { surface: 'the Moon', lift: 'Luna Lift', harbor: 'Luna Harbor', yard: 'Luna Yard' };
 const BASIS = {
-  CANON: ['CANON', 'The place and the process are part of the setting. Layout, sizes and timing here are staged.'],
-  INFERRED: ['INFERRED', 'Worked out from the setting’s supply chain. Layout and timing are staged.'],
-  STAGED: ['SIMULATION', 'Staged for this visit. The setting gives no layout, route or timing.'],
+  CANON: 'The place and the process are part of the setting. Layout, sizes and timing here are staged.',
+  INFERRED: 'Worked out from the setting’s supply chain. Layout and timing are staged.',
+  STAGED: 'Staged for this visit. The setting gives no layout, route or timing.',
 };
 const SCANS = [['pass', 'A sound set'], ['hold', 'A set with a crack'], ['unchecked', 'No scan at all']];
 const HOLDERS = { courier: 'on the tray courier, on the way to the scanner', pallet: 'in the inspection station', setters: 'with the setting machines', ship: 'on the ship' };
@@ -123,11 +123,11 @@ export function createVisit({ trace, onStage, onChange }) {
     return `${count} fixtures in one tray, ${HOLDERS[holder] ?? 'carried to the ship'}.`;
   }
   function caption() {
-    const { number, of, title, text, basis } = state.caption, scan = state.inspection, [mark, meaning] = BASIS[basis];
-    write('vcaption', `<p class="eyebrow">Stop ${number} of ${of} · ${esc(PLACES[state.place])}</p><h3>${esc(title)}</h3><p>${esc(text)}</p>
-      ${scan.active ? `<p class="now"><b>${esc(scan.title)}.</b> ${esc(scan.text)}</p>` : ''}
-      <p class="part"><b>The part you follow:</b> ${esc(partLine())}</p>
-      <details class="basis"><summary>What is known here</summary><p><span class="st st-${mark}">${mark}</span> ${esc(meaning)}</p></details>`);
+    const { number, of, title, text, basis } = state.caption, scan = state.inspection;
+    const [, inShort, inDetail] = /^(.*?[.!?])(?:\s+(.*))?$/s.exec(text);
+    write('vcaption', `<p class="eyebrow">Stop ${number} of ${of} · ${esc(PLACES[state.place])}</p><h3>${esc(title)}</h3><p>${esc(inShort)}</p>
+      ${scan.active ? `<p class="now"><b>${esc(scan.title)}.</b> ${esc(scan.text)}</p>` : ''}`);
+    write('vdetail', `${inDetail ? `<p>${esc(inDetail)}</p>` : ''}<p class="part"><b>The part you follow:</b> ${esc(partLine())}</p><p class="note">${esc(BASIS[basis])}</p>`);
   }
   function scanPanel() {
     const atScan = state.stop === 'inspection' && !state.travelling, refused = !passes() && (state.held || (atScan && ['held', 'refused'].includes(state.inspection.phase)));
@@ -145,7 +145,7 @@ export function createVisit({ trace, onStage, onChange }) {
       const link = trace?.stage.find(s => s.id === 'service')?.link;
       const number = numberOfPiece();
       write('vscan', `<p>${number === null ? 'The fixtures you followed are' : scenario === 'repair' ? `Fixture ${number}, repaired at the Yard, is` : `Fixture ${number}, sound from the first scan, is`} in service on this ship.</p>${link ? `<a class="button" href="${esc(link[0])}">${esc(link[1])}</a>` : ''}
-        ${number === null ? '<a href="#trace-service">See them on the finished ship</a>' : `<a href="../../viewer/${inServiceLink(number, scenario)}">Look closely at fixture ${number} in Ship 3D</a>`}`);
+        ${number === null ? '<a href="#trace-service">See them on the finished ship</a>' : `<a href="../../viewer/${inServiceLink(number, scenario)}">Look closely at fixture ${number} on the ship</a>`}`);
     } else write('vscan', '');
     $('vscan').hidden = !shown.vscan;
   }
@@ -154,8 +154,9 @@ export function createVisit({ trace, onStage, onChange }) {
     scanPanel();
     $('vplay').innerHTML = playing ? '❚❚ Pause' : '▶ Play';
     $('vplay').setAttribute('aria-pressed', String(playing));
-    $('vprev').disabled = progress <= 0;
-    $('vnext').disabled = state.index === stops.length - 1 && progress >= entry(state.index) || state.stop === 'inspection' && stoppedAtGate();
+    $('vprev').hidden = progress <= 0;
+    $('vnext').hidden = state.index === stops.length - 1;
+    $('vnext').disabled = state.stop === 'inspection' && stoppedAtGate();
     $('vfollow').setAttribute('aria-pressed', String(following));
     $('vscrub').value = String(Math.round(progress * SCRUB_STEPS));
     $('vscrub').setAttribute('aria-valuetext', `Stop ${state.index + 1} of ${stops.length}, ${state.caption.title}`);
@@ -347,6 +348,7 @@ export function createVisit({ trace, onStage, onChange }) {
       for (const [id, event, run, capture] of handlers) $(id).addEventListener(event, run, { capture: !!capture, passive: true });
       seek(Number.isFinite(at.progress) ? at.progress : entry(Math.max(0, i)));
       if (cameByLink()) $('stage').scrollIntoView({ block: 'start' });
+      if (at.joinsShift) route.join();
       route.callEngineer();
     },
     close() { for (const [id, event, run, capture] of handlers) $(id).removeEventListener(event, run, { capture: !!capture }); close(); },

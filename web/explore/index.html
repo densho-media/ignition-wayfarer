@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ship · G.U. Wayfarer 001</title>
-<meta name="description" content="The G.U. Wayfarer 001 in 3D in a few megabytes: turn it, tap a part to learn what it does, or open the tools.">
+<meta name="description" content="The G.U. Wayfarer 001 in 3D in a few megabytes: turn it, tap a part to learn what it does, or open more views.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0A0F15">
 <link rel="stylesheet" href="../site.css">
@@ -24,10 +24,10 @@
   <p id="model" class="explore-model" hidden></p>
   <div class="explore-tools" aria-label="View" role="toolbar" data-wos-fade>
     <button type="button" class="explore-tool" id="parts-open" aria-controls="sheet" aria-expanded="false">Parts</button>
-    <button type="button" class="explore-tool" id="tools-open" aria-controls="tools" aria-expanded="false">Tools</button>
+    <button type="button" class="explore-tool" id="tools-open" aria-controls="tools" aria-expanded="false">View</button>
     <div class="explore-more" id="tools" hidden>
-      <button type="button" class="explore-tool" id="reset-view" title="Reset the view (Home)">Reset</button>
-      <a class="explore-tool" id="go-full" href="../viewer/" title="Colours, cut-away, engines, fuel and sizes, at this view">Engineering tools</a>
+      <button type="button" class="explore-tool" id="reset-view" title="Show the whole ship (Home)">Whole</button>
+      <a class="explore-tool" id="go-full" href="../viewer/" title="Colours, open rings, engines, fuel and sizes, at this view">More views</a>
     </div>
   </div>
   <p id="status" class="explore-status" role="status">Loading the ship…</p>
@@ -44,13 +44,14 @@
         <dl class="explore-facts" id="part-facts"></dl>
         <div class="explore-actions" id="part-actions"></div>
         <div class="explore-more-links" id="part-more"></div>
-        <details class="explore-sources"><summary>Sources and maturity</summary><p id="part-subsystem"></p><p id="part-maturity"></p><p id="part-sources"></p></details>
+        <details class="explore-sources"><summary>How sure is this?</summary><p id="part-subsystem"></p><p id="part-maturity"></p><p id="part-sources"></p></details>
         <button type="button" class="explore-textlink" id="part-list">All parts</button>
       </div>
       <div id="list-view" hidden>
         <h2 id="list-title" tabindex="-1">Parts</h2>
         <ul class="explore-parts" id="part-buttons"></ul>
-        <p><a class="explore-textlink" id="list-full" href="../viewer/">Engineering tools, at this view</a></p>
+        <p><button type="button" class="explore-textlink" id="list-all">All parts</button></p>
+        <p><a class="explore-textlink" id="list-full" href="../viewer/">More views of the ship</a></p>
         <p id="cost" class="note">Nothing else loads until you choose: the walk and the spacewalk download their engine when you press Start.</p>
       </div>
     </div>

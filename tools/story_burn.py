@@ -51,7 +51,8 @@ def build(d, out_dir, revision, built, page):
     body = f'''<header><p class="eyebrow">Experience · seven chapters</p><h1>{SIM_NAME["burn"]}</h1>
 <p class="lead">Lie on a Wayfarer burn couch, take a hard burn in the body you have, find the limit, look inside yourself, and fly it again with a Burnmod. Seven chapters, each fitted on top of the last: breathing, the heart, the vessels, the organs, the skeleton, the oxygen in the brain, and the eyes. It is a what-if, not part of the official design.</p></header>
 <section class="burn" id="burn" data-stage="intro" data-view="station">
-  <p id="b-chap" aria-label="Chapters"><span id="b-chapter" class="meta"></span></p>
+  <p id="b-chapter"></p>
+  <details id="b-chap"><summary>Other chapters</summary><div class="b-chapters"></div></details>
   <div class="b-main">
     <div class="b-stage" id="b-stage"><canvas id="b-gl" aria-label="First-person view from a burn couch, or the chest in 3D"></canvas><div id="b-veil" aria-hidden="true"></div>
       <p class="b-tag">Training simulation</p>
