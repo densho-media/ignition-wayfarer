@@ -27,9 +27,11 @@ import story_front_watch
 from wos import SIM_NAME
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src' / 'wayfarer'))
+import engine_collar  # noqa: E402
 import forward_shield as fsh  # noqa: E402
 import front_lances  # noqa: E402
 import reconciled  # noqa: E402
+import stern_shield  # noqa: E402
 
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
@@ -88,7 +90,9 @@ def todays_front(d, s):
     ship.pop('skirt')
     ship.update(brow=dict(ship['brow'], **brow), fwd_lance=lances)
     dome = part_drawings.measures(s)['stern_dome']
-    ship['stern'] = dict(ship['stern'], x=min(x for x, _ in dome), profile=dome)
+    ship['stern'] = {**{k: v for k, v in ship['stern'].items() if k != 'segments'}, 'x': min(x for x, _ in dome), 'profile': dome, 'port_r': stern_shield.port_radius_m(s),
+                     'plates': [[[round(-y, 2), round(z, 2)] for y, z in p['outline']] for p in stern_shield.plates(s)]}
+    ship['armour'] = dict(ship['armour'], x=engine_collar.aft_end_x(s))
     ship['cover'] = dict(x=reconciled.rim_cover_x(s), r=[cover['bands_m'][0], cover['bands_m'][-1]])
     faces, far = ship['net']['faces'], fsh.disruptor_layers(s)[-1]
     front, rim, ring = (next(i for i, name in enumerate(faces) if name.startswith(start)) for start in ('Bow Shield front', 'Bow Shield rim', 'Shield Skirt'))
@@ -214,8 +218,8 @@ def build(e, d, out, revision, built, page):
         ('cover', 'Rim Back Cover', 'CANDIDATE', f'Plates close the back of the Bow Shield rim. When the ship brakes engine first, dust that flies past the Stern Shield meets them. '
          f'They let {values.count(back["rim_back_cover"]["expected"])} grains through per leg; an open back would let through {values.count(back["nothing"]["expected"])}. '
          f'Turret Guards do the same for the arms and hinges of the telescopes.', f'{study["braking"]["cover_mass_t"]:.1f} t. It replaces the separate ring that hung behind the shield.', None, None),
-        ('stern', 'Stern Shield', 'CANDIDATE', f'{len(d["ship"]["stern"]["segments"])} bumper segments on a disc {abs(d["ship"]["stern"]["x"] - d["ship"]["hull"]["aft_x"]):.2f} m behind the '
-         f'Crown, with a port for each engine and one for the Lance. It leads whenever the ship brakes. Every part behind it is its own rear wall, so it adds no back plate.',
+        ('stern', 'Stern Shield', 'CANDIDATE', f'{len(d["ship"]["stern"]["plates"])} plates on a shallow dome {abs(d["ship"]["stern"]["x"] - d["ship"]["hull"]["aft_x"]):.2f} m behind the '
+         f'Crown, cut from the same mould as the front plates, with a framed opening for each engine and one for the Lance. It leads whenever the ship brakes. Every part behind it is its own rear wall, so it adds no back plate.',
          'Joints, heating and plume loads OPEN.', 'dws_stern.webp', 'Stern Shield and Engine Armour'),
         ('armour', 'Engine Armour', 'CANDIDATE', f'The engine fronts cannot have a stand-off: the space ahead of them is the exhaust. So they carry '
          f'{d["ship"]["armour"]["thickness_m"] * 1000:.1f} mm of replaceable plate on a ring that leaves with each engine, with a lip that closes the gap to the port.'

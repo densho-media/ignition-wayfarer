@@ -253,7 +253,7 @@ def build():
                                                       lance_mode_target_hz=LANCE_MODE_TARGET_HZ),
                 fiction_counted=False, deepest_cone_within_length_limit_m=deepest_cone_m(),
                 layer_loss_kg_m2_per_leg={name: exposure.erosion_kg_m2(case) for name, case in CASES.items()},
-                layer_kg_m2={str(x): layer_kg_m2(x) for x in (2.0, 10.0, 12.0, 43.0)}, variants=rows, recommended='F')
+                layer_kg_m2={str(x): layer_kg_m2(x) for x in (2.0, 10.0, 12.0, 43.0)}, variants=rows, recommended='G')
 
 
 def number(x):

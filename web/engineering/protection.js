@@ -367,7 +367,12 @@ function drawAft() {
     }
   };
   seg('cover', [[...g.cover.r, 0, 180], [...g.cover.r, 180, 360]]);
-  seg('stern', g.stern.segments);
+  const sternOn = ui.on.has('stern');
+  for (const plate of g.stern.plates) {
+    ctx.beginPath(); plate.forEach(([y, z], i) => { const [a, b] = at(y, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.closePath();
+    ctx.fillStyle = sternOn ? (ui.hot === 'stern' ? 'rgba(255,230,160,0.75)' : 'rgba(231,200,118,0.42)') : 'rgba(0,0,0,0)'; ctx.fill();
+    ctx.strokeStyle = sternOn ? (ef ? 'rgba(255,127,115,0.55)' : 'rgba(10,15,21,0.9)') : COL.ghost; ctx.lineWidth = 0.7; ctx.setLineDash(sternOn ? [] : [3, 3]); ctx.stroke(); ctx.setLineDash([]);
+  }
   // ports: the engines leave aft through them; the Lance runs out through the central one
   ctx.save(); ctx.globalCompositeOperation = 'destination-out';
   for (const e of g.engines_axis) { const [a, b] = at(e.exit[1], e.exit[2]); ctx.beginPath(); ctx.arc(a, b, g.stern.port_r * k, 0, 2 * Math.PI); ctx.fill(); }
