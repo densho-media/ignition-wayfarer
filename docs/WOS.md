@@ -29,7 +29,7 @@ No count or alert sits in the ship line (#155): the ship state, advisories and t
 one screen), `<!--wos:state-->`, `<!--wos:advisories-->`, `<!--wos:facts-->` (the ship in numbers, on About), `<!--wos:sims-->` (the
 simulation cards), `<!--wos:key-->` (the one link "How sure is this?"), `<!--wos:value <item>-->` (one `wos.json`
 value in running text, its class and status in the title; an unknown reads "not decided yet") and `<!--wos:thumb <name> [band|small]-->` (`small`:
-the 480 px picture at any density). `web_export.verify_site` requires exactly one ship line per page and no unreplaced marker, and the
+the 480 px picture at any density) and `<!--wos:icon <name>-->` (one icon of the family). `web_export.verify_site` requires exactly one ship line per page and no unreplaced marker, and the
 bake refuses a destinations bar that does not hold the three destinations with the page's own marked.
 
 `web/wos.js` (classic script, deferred) adds behaviour only: `g` and a letter opens a destination or an Engineering area (the old letters still work; the shortcuts are the links in the `?` sheet's Keys), `\` toggles full
@@ -250,7 +250,7 @@ technical user; nothing is gated by experience level.
   per icon across the site: destinations and pages (overview, explore the compass, look the eye for the light 3D ship, model3d the cube for
   Ship 3D, interior, eva, sim, engineering, status, records, help), the ship and its facts (ship, length, speed, mission the path to a
   star, crew, habitat, thermal, power, propulsion, navigation, shield), simulations (atom, flame, flight, body, build, compare, lab) and
-  controls (alert, settings, info, lock, arrow, close, back, sections, expand). Two pages on one subject may share its icon; two
+  controls (alert, settings, info, lock, arrow, close, back, sections, expand; on the Ship page's view buttons parts the layers, turn, move, whole). Two pages on one subject may share its icon; two
   subjects never do. An icon always sits next to its word, or carries an accessible
   name where space removes the word (the phone bar keeps both).
 
