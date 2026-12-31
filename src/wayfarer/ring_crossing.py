@@ -17,6 +17,7 @@ import eva_ship
 import forward_shield
 import habitat_ring
 import hull_geometry
+import ring_bays
 import rotor_interface
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,11 +60,15 @@ def spoke(s, c):
     return min(spokes, key=lambda k: abs(math.degrees(k['angle'])-c['spoke_deg']))
 
 
+def roof_hatch(s, c):
+    return ring_bays.roof_hatch(s, c['rotor'])
+
+
 def roof_way(s, c):
     """Where the boots go on the ring's inner hoop: from beside the hatch to the foot of the spoke's forward rail."""
-    k = spoke(s, c); r = k['r1']; start_deg = c['hatch_deg']-math.degrees(c['start_beside_hatch_m']/r)
+    k = spoke(s, c); r = k['r1']; hatch = roof_hatch(s, c); start_deg = hatch['deg']-math.degrees(c['start_beside_hatch_m']/r)
     foot_u = k['u']+k['radius']+c['rail_stand_off_m']+c['body_off_rail_m']
-    return [along_ship(c['hatch_u_m'], r, start_deg), along_ship(foot_u, r, c['spoke_deg'])]
+    return [along_ship(hatch['u_m'], r, start_deg), along_ship(foot_u, r, c['spoke_deg'])]
 
 
 def spoke_rail(s, c):

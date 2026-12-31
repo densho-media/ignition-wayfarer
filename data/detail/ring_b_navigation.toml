@@ -1,10 +1,10 @@
 # Detail pack ring_b_navigation (docs/MODULES.md): the navigation room of ring B, two bays (90 and 105 degrees) with a web frame between them.
-# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice.
+# Every value is a PROTOTYPE choice.
 [pack]
 module = "WF-RING-B"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

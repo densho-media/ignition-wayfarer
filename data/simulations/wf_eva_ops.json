@@ -3388,29 +3388,32 @@
   }
  },
  "ring_exit": {
-  "status": "PROTOTYPE, SIMULATION_ONLY; drawn by the runtime only, the engineering model is unchanged. Emergency and practice: stopping the ring stays the fallback",
+  "status": "PROTOTYPE, SIMULATION_ONLY; the rails are drawn by the runtime only. Emergency and practice: stopping the ring stays the fallback",
   "rotor": "WF.ROTOR.1",
   "centre_x_m": 64.05556247723135,
   "rate_rad_s": 0.41887902047863906,
   "spoke_deg": 60.0,
   "hatch": {
    "p": [
-    0.54,
-    23.15125,
-    -8.01684
+    0.6125,
+    23.13316,
+    -8.06889
    ],
    "out": [
     0.0,
-    -0.94495,
-    0.32722
+    -0.94421,
+    0.32934
    ],
-   "clear_m": 1.35
+   "clear_m": 1.35,
+   "cover": "Ring_1_Bay_075near_Hatch_Cover",
+   "wheel": "Ring_1_Bay_075near_Hatch_Wheel",
+   "slides_rad": 0.0653061224489796
   },
   "roof": [
    [
-    0.54,
-    22.7681,
-    -9.04785
+    0.6125,
+    22.74769,
+    -9.09904
    ],
    [
     1.27,

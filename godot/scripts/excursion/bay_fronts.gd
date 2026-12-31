@@ -1,7 +1,6 @@
 class_name WfBayFronts
 extends RefCounted
-## The fronts of the opened ring bays: parked overhead while the rings turn steadily, down and latched whenever they do not, and for the
-## trainings, whose air model holds with the bays shut. A front waits for whoever stands in its bay. Display only, PROTOTYPE values.
+## The fronts of the opened ring bays: parked overhead while the rings turn steadily, down and latched whenever they do not. A front waits for whoever stands in its bay. Display only, PROTOTYPE values.
 
 const TRAVEL_S := 3.0
 const LATCHED := 1.0
@@ -66,7 +65,7 @@ func all_latched() -> bool:
 	return bays.all(func(bay): return bay["shut"] == LATCHED)
 
 func _wanted_shut() -> bool:
-	return WfExcursion.training_requested() or _host.ctl.ring_state != "ROTATING" or _host.ctl.queue.has("RINGS_SPIN_DOWN")
+	return _host.ctl.ring_state != "ROTATING" or _host.ctl.queue.has("RINGS_SPIN_DOWN")
 
 func _occupied(bay: Dictionary) -> bool:
 	if _host.move == "WALK" and _stands_in(bay, WfFrames.ring_index(_host.walk_zone), _host.actor.global_position, UNDER_THE_FRONT_M):

@@ -208,18 +208,25 @@ def spoke_trays(s, q, ring, assembly, deg, part):
     return out
 
 
+def roof_hatch_keep_out(s, ring):
+    import ring_bays
+    hatch = ring_bays.roof_hatch(s, ring)
+    beside = hatch['frame_m']/2/s['habitat_ring']['frame_inner_radius_m'] if hatch else 0.0
+    return [(hatch['t']-beside, hatch['t']+hatch['slides_rad']+beside)] if hatch and hatch['open'] else []
+
+
 def blankets(s, q, ring, assembly, sgn):
     """Thermal blankets on the frame's inner face (it looks at the axis, the cold tank farm and space): one off-white beta-cloth blanket
-    per 15 deg segment, cut back round every spoke root and crew-tube opening. Lay-up and thermal credit OPEN; depiction only."""
+    per 15 deg segment, cut back round every spoke root and crew-tube opening and along the way of a roof hatch's cover. Lay-up and thermal credit OPEN; depiction only."""
     g = frame(s); b = q['blanket']; out = []
-    keep = [x['angle'] for x in hr.spokes(s) if x['ring'] == ring]
+    clear = b['spoke_clear_m']/g['R0']
+    keep = [(x['angle']-clear, x['angle']+clear) for x in hr.spokes(s) if x['ring'] == ring]+roof_hatch_keep_out(s, ring)
     for k in range(round(math.tau/g['seg'])):
         a0, a1 = g['seg']*k-g['seg']/2, g['seg']*k+g['seg']/2
         pieces = [(a0+b['gap_m']/2/g['R0'], a1-b['gap_m']/2/g['R0'])]
-        for x in keep:
-            cut = b['spoke_clear_m']/g['R0']
-            pieces = [pp for p0, p1 in pieces for pp in ((p0, min(p1, x-cut)), (max(p0, x+cut), p1)) if pp[1]-pp[0] > 1e-4] \
-                if any(p0 < x+cut and x-cut < p1 for p0, p1 in pieces) else pieces
+        for x0, x1 in keep:
+            pieces = [pp for p0, p1 in pieces for pp in ((p0, min(p1, x0)), (max(p0, x1), p1)) if pp[1]-pp[0] > 1e-4] \
+                if any(p0 < x1 and x0 < p1 for p0, p1 in pieces) else pieces
         for i, (p0, p1) in enumerate(pieces):
             u0, u1 = sorted((sgn*b['u_m'][0], sgn*b['u_m'][1]))
             out.append(solid(assembly, 'blankets', f"Prod_Ring{'AB'[ring-1]}_S{k:02}_{'F' if sgn > 0 else 'A'}_Blanket{i}", 'xf_root',

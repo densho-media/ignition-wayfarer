@@ -119,15 +119,15 @@ def co2_rate(reg):
     return dict(value=float(r['value']), unit=r['unit'], source=r['source'], status='STUDY')
 
 
-def volume(s):
+def volume(s, with_bays=True):
     """Ring A's free gas volume, PROTOTYPE: the three sectors' net volume (deck to overhead less the modelled fit-out; the subfloor is
-    not counted) plus ring A's circulation corridor (gross clear cavity, CIRC-001, with the lookout bay), crew tubes excluded. Bounds: the sectors alone
+    not counted) plus ring A's circulation corridor (gross clear cavity, CIRC-001, with the lookout and the opened bays), crew tubes excluded. Bounds: the sectors alone
     with every door shut, and all gross."""
     import pressure_volumes
     import ring_circulation
     rooms = pressure_volumes.rooms(s)
     sectors = {k: q for k, q in rooms.items() if k.startswith('Sector_1_')}
-    corridor = sum(q['gross_m3'] for q in ring_circulation.compartments(s, 1) if q['kind'] == 'corridor')
+    corridor = sum(q['gross_m3'] for q in ring_circulation.compartments(s, 1, with_bays) if q['kind'] == 'corridor')
     net = sum(q['net_m3'] for q in sectors.values())
     gross = sum(q['gross_m3'] for q in sectors.values())
     sector3 = sectors['Sector_1_3']
@@ -138,15 +138,15 @@ def volume(s):
                      '(12!A2:A4, WORKING): a usable-space figure, not the connected gas volume.')
 
 
-def params(s=None, reg=None):
-    """The model's parameters with their statuses: everything step() needs."""
+def params(s=None, reg=None, with_bays=True):
+    """The model's parameters with their statuses: everything step() needs. Without the bays it is the ring of the published cases."""
     if s is None:
         import spec
         s = spec.load()[0]
     if reg is None:
         import life_support
         reg = life_support.load()
-    sv = spec_values(s); rate = co2_rate(reg); vol = volume(s)
+    sv = spec_values(s); rate = co2_rate(reg); vol = volume(s, with_bays)
     P = sv['pressure_kpa']*1000.0; T = PROTOTYPE['temperature_K']['value']; V = vol['value']
     per_person = rate['value']/DAY_S                                   # kg/s
     # k so that the rated crew's generation is held exactly at the target: m_ss/V = G_rated/k and x_ss = target

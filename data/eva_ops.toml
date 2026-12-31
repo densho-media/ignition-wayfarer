@@ -171,13 +171,10 @@ rail = [[2.3, 0.90, 0], [3.3, 0.90, 0], [4.3, 0.90, 0], [5.2, 0.86, 0], [5.9, 0.
         [7.02, 0.86, 58], [6.96, 1.22, 72], [6.76, 1.62, 84], [6.65, 2.1, 90], [6.65, 2.6, 90]]
 
 # The way between a spinning ring's roof hatch and the main airlock with the rings turning (issue 382, PROTOTYPE, SIMULATION_ONLY). Emergency
-# and practice only: stopping the ring stays the fallback for a real rescue. The hatch and everything below, handrails included, is drawn by the
-# runtime only; the engineering model is unchanged. Angles run round the ship axis from +Y towards +Z, on the ring from its own zero.
+# and practice only: stopping the ring stays the fallback for a real rescue. The hatch is the ship's own ([ring_bays]);
+# everything below, handrails included, is drawn by the runtime only. Angles run round the ship axis from +Y towards +Z, on the ring from its own zero.
 [ring_exit]
 rotor = 1                          # habitat ring A
-hatch_deg = 70.9                   # lab/studies/suit-room: roof hatch of the 75 degree bay
-hatch_u_m = 0.54
-hatch_clear_m = 1.35
 start_beside_hatch_m = 1.1         # from the hatch's middle towards the spoke
 spoke_deg = 60.0                   # a structural spoke, without a crew tube beside its foot at the hub
 rail_stand_off_m = 0.12            # the drawn handrail from what it is fixed to

@@ -112,13 +112,13 @@ SOURCES = dict(sector='pressure_volumes.rooms: net (deck to overhead less the mo
 
 # ---------- topology ----------------------------------------------------------------------------------------------------------------------------
 
-def topology(s):
+def topology(s, with_bays=True):
     """Ring A's compartments, connections and boundaries, each with its source and status."""
     import pressure_volumes
     import ring_circulation
     rooms = pressure_volumes.rooms(s)
     nodes = []
-    for c in ring_circulation.compartments(s, 1):
+    for c in ring_circulation.compartments(s, 1, with_bays):
         if c['kind'] == 'sector':
             room = rooms[f"Sector_1_{c['id'][1]}"]
             nodes.append(dict(id=c['id'], kind='sector', V_m3=room['net_m3'], gross_m3=room['gross_m3'], basis='net', status='PROTOTYPE'))
@@ -150,8 +150,9 @@ def cabin_T():
     return cabin_air.PROTOTYPE['temperature_K']['value']
 
 
-def params(s=None, reg=None):
-    """Everything step() needs: the compartments in order, the edges with their flows, the generation rate and the unit."""
+def params(s=None, reg=None, with_bays=True):
+    """Everything step() needs: the compartments in order, the edges with their flows, the generation rate and the unit. Without the bays it is the
+    ring of the published cases."""
     import cabin_air
     if s is None:
         import spec
@@ -159,8 +160,8 @@ def params(s=None, reg=None):
     if reg is None:
         import life_support
         reg = life_support.load()
-    base = cabin_air.params(s, reg)
-    topo = topology(s)
+    base = cabin_air.params(s, reg, with_bays)
+    topo = topology(s, with_bays)
     ids = [n['id'] for n in topo['nodes']]
     edges = []
     for e in topo['edges']:

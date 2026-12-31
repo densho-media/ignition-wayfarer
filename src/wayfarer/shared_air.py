@@ -523,7 +523,11 @@ def seal(t, *sfx):
     return [[t, 'damper', x, False] for x in sfx]
 
 
-def cases():
+TOO_LATE_TO_RECONNECT_H = 8.0
+PUBLISHED_TOO_LATE_TO_RECONNECT_H = 6.0
+
+
+def cases(too_late_h=TOO_LATE_TO_RECONNECT_H):
     """The reference scripts: (name, what it shows, actions [[t_s, kind, *args]]). Ship seconds after the release. The alert comes at
     10 min; unless a case says otherwise the trainee, already in sector 1, contains the spill from 15 min (10 min of work), then acts.
     The trainee operates doors only where they stand and the ECLSS bay only in sector 3 (the walk checks the same)."""
@@ -577,8 +581,8 @@ def cases():
         ('separate_reconnect', '17. Crew separation with a scheduled reconnection: the short way A1-A3 left open (the purge path), sector 2 sealed with partner, B and C (as case 3); at the bay the trainee schedules the ducts\' '
          'reconnection at 4 h (every damper pair open, the fans on; doors untouched), as the gate\'s reconnect at T2',
          sep_open[:k_sep] + [[D + 305.0, 'schedule', 4*H]] + sep_open[k_sep:]),
-        ('separate_late', '18. Crew separation reconnected too late: the reconnection scheduled at 6 h, after the sealed sector passes the CO2 control limit',
-         sep_open[:k_sep] + [[D + 305.0, 'schedule', 6*H]] + sep_open[k_sep:]),
+        ('separate_late', f'18. Crew separation reconnected too late: the reconnection scheduled at {too_late_h:g} h, after the sealed sector passes the CO2 control limit',
+         sep_open[:k_sep] + [[D + 305.0, 'schedule', too_late_h*H]] + sep_open[k_sep:]),
         ('reconnect_refused', '19. Reconnections refused and changing nothing: a time already past, a time off the step grid, a time after the '
          'watch, then the 4 h reconnection; during the watch a cancellation is refused',
          sep_open[:k_sep] + [[D + 301.0, 'schedule', 1800.0], [D + 302.0, 'schedule', 4*H + 5.0], [D + 303.0, 'schedule', 30*H],
@@ -620,10 +624,10 @@ def play(sc, p, actions):
     return r, cps, w0
 
 
-def reference(sc, p):
+def reference(sc, p, too_late_h=TOO_LATE_TO_RECONNECT_H):
     out = []
     scripts = {}
-    for name, what, actions in cases():
+    for name, what, actions in cases(too_late_h):
         if isinstance(actions, str):
             actions = scripts[actions]
         scripts[name] = actions

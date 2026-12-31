@@ -10,6 +10,7 @@ import rotor_interface
 import habitat_ring
 import layout
 import lookout
+import ring_bays
 import drive_manifold
 import radiator_health as rh
 import warm_panels
@@ -327,6 +328,8 @@ def ring_asset(c,s,assets,j):
                 if lookout.here(s,j):
                     # LOOK-001: the skylight's opening through the same hoop.
                     obj=cut(obj,[lookout.hoop_box(s)]);obj['skylights']=1
+                if ring_bays.hoop_cuts(s,j):
+                    obj=cut(obj,ring_bays.hoop_cuts(s,j));obj['roof_hatches']=len(ring_bays.hoop_cuts(s,j))
             obj.parent=parent
             obj['evidence_ref']='ring_architecture';obj['rule_ref']='ring_shielding'
             obj['geometry_basis']='PROTOTYPE display frame; section, spokes and sizing are OPEN (08!A53, OD-016)';obj['geometry_status']='PROTOTYPE'

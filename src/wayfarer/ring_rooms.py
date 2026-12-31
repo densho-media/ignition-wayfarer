@@ -136,10 +136,12 @@ def failures(s, room, q):
     if 'ring_bays' in s:
         import ring_bays
         ship = s['ring_bays']
-        out += [f'{key} is {bay[key]} m here and {ship[key]} m in the ship' for key in ('forward_u_m', 'clear_height_m') if bay[key] != ship[key]]
         if ring_bays.housing(s)[0][1] > bay['equipment_from_u_m']+TOUCH_M:
             out.append('Equipment stands in the way of the front')
         place = next(p for j in (1, 2) for p in ring_bays.places(s, j) if p['id'] == q['place'])
+        for key, in_the_ship in (('forward_u_m', ship['forward_u_m']), ('clear_height_m', ring_bays.clear_height_m(s, place))):
+            if bay[key] != in_the_ship:
+                out.append(f'{key} is {bay[key]} m here and {in_the_ship} m in the ship')
         ends = [(t-math.radians(place['at_deg']))*room.floor_r for t in (place['t0'], place['t1'])]
         if room.span[0] < ends[0]-TOUCH_M or room.span[1] > ends[1]+TOUCH_M:
             out.append(f"{q['place']} runs from {ends[0]:.3f} to {ends[1]:.3f} m")
