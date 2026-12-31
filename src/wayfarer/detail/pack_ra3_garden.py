@@ -3,7 +3,7 @@
 Built in the sector frame (+X axial, +Y radially outward = down in spin, +Z tangential; deck at y 0, the overhead at -2.90 m) into
 WF_DETAIL_RA3_GDN.blend, which WF_HABITAT links at the sector instance (1, 3). The whitebox blocks stay as they are; this pack dresses them:
 four tiers of crops in rows on their trays (crop_rows), cushions on the mess benches, a planked long table with a herb trough and a place setting
-per seat inside its fiddle rail, a mug rail and a cubby shelf on the outer wall above the far bench, daylight
+per seat inside its fiddle rail, twelve equal cups on a rail and twelve equal cubbies on the outer wall above the far bench, daylight
 panels over the table between the overhead frames, pink-white grow-light bars under the Garden rack's lid and trays, and on the ECLSS bay's face (in
 its service recess) a labelled WATER / O2 / CO2 resource board and the five removable unit fronts of the bay's ECLSS string (CO2 removal,
 O2 generation, water processing, Sabatier CO2 reduction, trace contaminant control; eclss_string() sizes them) with a maintenance tag.
@@ -144,32 +144,37 @@ def garden_elements(s):
     out.append(slab('RA3_Trough', 'Mess', 'ra3_trough', ART, 'herb trough held to the table', (hx0, top-hh, zc-hw/2), (hx1, top, zc+hw/2), q['bevel_m']))
     out.append(slab('RA3_Trough_Soil', 'Mess', 'ra3_substrate', ART, 'growing medium', (hx0+.012, top-hh-.004, zc-hw/2+.012), (hx1-.012, top-hh, zc+hw/2-.012)))
     out += crop_rows('RA3_Herbs', 'Mess', ('herb',), (hx0+.02, zc-.01), (hx1-.02, zc+.01), top-hh-.004, 1, q['herbs'], q['herb_m'], 7, edge=.10)
-    seats = q['crew']//2
-    for j in range(q['crew']):
-        side = 1 if j < seats else -1; xs = t['min'][0]+(t['max'][0]-t['min'][0])*(j % seats+.5)/seats; zs = zc+side*q['place_z_m']
+    side_seats = q['seats']//2
+    for j in range(q['seats']):
+        side = 1 if j < side_seats else -1; xs = t['min'][0]+(t['max'][0]-t['min'][0])*(j % side_seats+.5)/side_seats; zs = zc+side*q['place_z_m']
         out.append(slab(f'RA3_Place_Mat_{j+1}', 'Mess', 'ra3_mat', ART, 'grip mat', (xs-.17, top-.003, zs-.10), (xs+.17, top, zs+.10)))
         vs, fs = pd.rod((xs-.03, top-.003, zs), (xs-.03, top-.053, zs), .068, 14)
-        out.append(pd.element(ASM, 'Mess', f'RA3_Bowl_{j+1}', f'ra3_mug_{j+1}', ART, f'bowl in the colour of booth place {j+1}', vs, fs))
+        out.append(pd.element(ASM, 'Mess', f'RA3_Bowl_{j+1}', 'ra3_stoneware', ART, 'bowl', vs, fs))
         vs, fs = pd.rod((xs-.03, top-.053, zs), (xs-.03, top-.054, zs), .058, 14)
         out.append(pd.element(ASM, 'Mess', f'RA3_Bowl_Well_{j+1}', 'ra3_bowl_well', ART, 'bowl inside', vs, fs))
-    # Outer wall above the far bench: a mug rail with one mug per booth place and a cubby shelf.
-    g = q['wall_gap_m']; n = q['crew']; yr = q['mug_rail_y_m']; zr = wall(s, yr)-g-q['mug_r_m']
+    # Outer wall above the far bench: a mug rail and a cubby shelf, one mug and one cubby per place aboard.
+    g = q['wall_gap_m']; n = q['places']; yr = q['mug_rail_y_m']; zr = wall(s, yr)-g-q['mug_r_m']
     x0, x1 = mess['min'][0]+.10, mess['max'][0]-.10
     vs, fs = pd.rod((x0, yr, zr), (x1, yr, zr), q['mug_rail_r_m'])
     out.append(pd.element(ASM, 'Mess', 'RA3_Mug_Rail', 'ra3_table_rail', F, 'mug rail on the outer wall', vs, fs))
     for j in range(n):
         xm = x0+(j+.5)*(x1-x0)/n; ytop = yr+q['mug_rail_r_m']; zm = min(zr, wall(s, ytop)-g-q['mug_r_m'])
         vs, fs = pd.rod((xm, ytop, zm), (xm, ytop+q['mug_h_m'], zm), q['mug_r_m'], 12)
-        out.append(pd.element(ASM, 'Mess', f'RA3_Mug_{j+1}', f'ra3_mug_{j+1}', ART, f'crew mug {j+1} (one colour per booth place)', vs, fs))
-    (sx0, sx1), yf, h, dp = q['shelf_x_m'], q['shelf_y_m'], q['shelf_h_m'], q['shelf_depth_m']; yt = yf-h; zw = wall(s, yt)-g
-    out.append(slab('RA3_Cubby_Floor', 'Mess', 'ra3_shelf', F, 'personal cubby shelf', (sx0, yf-.02, zw-dp), (sx1, yf, zw)))
-    out.append(slab('RA3_Cubby_Top', 'Mess', 'ra3_shelf', F, 'personal cubby shelf top', (sx0, yt, zw-dp), (sx1, yt+.02, zw)))
-    for j in range(n+1):
-        xd = sx0+j*(sx1-sx0)/n; xd = min(max(xd, sx0+.01), sx1-.01)
-        out.append(slab(f'RA3_Cubby_Divider_{j}', 'Mess', 'ra3_shelf', F, 'cubby divider', (xd-.01, yt+.02, zw-dp), (xd+.01, yf-.02, zw)))
-    for j in range(n):
-        xm = sx0+(j+.5)*(sx1-sx0)/n
-        out.append(slab(f'RA3_Cubby_Tab_{j+1}', 'Mess', f'ra3_mug_{j+1}', ART, f'cubby tab, booth place {j+1}', (xm-.03, yf-.05, zw-dp-.004), (xm+.03, yf-.02, zw-dp)))
+        out.append(pd.element(ASM, 'Mess', f'RA3_Mug_{j+1}', 'ra3_stoneware', ART, 'cup, the same for every place', vs, fs))
+    (sx0, sx1), h, dp = q['shelf_x_m'], q['shelf_h_m'], q['shelf_depth_m']; rows = q['cubby_rows']; cols = n//rows; pitch = (sx1-sx0)/cols
+    for row in range(rows):
+        yf = q['shelf_y_m']-row*h; yt = yf-h; zw = wall(s, yt)-g
+        out.append(slab(f'RA3_Cubby_Floor_{row+1}', 'Mess', 'ra3_shelf', F, 'cubby shelf', (sx0, yf-.02, zw-dp), (sx1, yf, zw)))
+        if row == rows-1:
+            out.append(slab('RA3_Cubby_Top', 'Mess', 'ra3_shelf', F, 'cubby shelf top', (sx0, yt, zw-dp), (sx1, yt+.02, zw)))
+        for j in range(cols+1):
+            xd = min(max(sx0+j*pitch, sx0+.01), sx1-.01)
+            out.append(slab(f'RA3_Cubby_Divider_{row+1}_{j}', 'Mess', 'ra3_shelf', F, 'cubby divider', (xd-.01, yt+(.02 if row == rows-1 else 0.0), zw-dp), (xd+.01, yf-.02, zw)))
+        for j in range(cols):
+            place = row*cols+j+1; xm = sx0+(j+.5)*pitch; r = q['cloth_r_m']
+            out.append(slab(f'RA3_Cubby_Tab_{place}', 'Mess', 'ra3_cloth', ART, 'blank cubby tab', (xm-.03, yf-.02, zw-dp-.004), (xm+.03, yf, zw-dp)))
+            vs, fs = pd.rod((xm-pitch*.32, yf-.02-r, zw-dp*.45), (xm+pitch*.32, yf-.02-r, zw-dp*.45), r, 8)
+            out.append(pd.element(ASM, 'Mess', f'RA3_Cubby_Cloth_{place}', 'ra3_cloth', ART, 'rolled table cloth, washed and put back', vs, fs))
     # Daylight panels over the table, in the overhead frame bays clear of the supply diffuser.
     za, zb = q['daylight_z_m']; yo = -2.87
     for k, (a, b) in enumerate(((mess['min'][0]+.05, -.10), (.10, .55)), 1):
@@ -300,7 +305,7 @@ def garden_check(s, els):
             if a['z'][0] < c['z'][1] and c['z'][0] < a['z'][1] and a['y'][0] < c['y'][1] and c['y'][0] < a['y'][1]:
                 fails.append(f"ECLSS {a['id']} and {c['id']} overlap")
     e = eclss_string(s)
-    if e['peak_people'] < e['stress']/2 or e['crew'] < s['detail_packs'][PACK]['params']['crew']:
+    if e['peak_people'] < e['stress']/2 or e['crew'] < s['detail_packs'][PACK]['params']['seats']:
         fails.append(f"ECLSS string carries {e['peak_people']:.1f} people at peak: below half the 41 stress case or the booth crew")
     return fails
 
