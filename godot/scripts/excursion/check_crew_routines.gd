@@ -8,6 +8,7 @@ const HAND_ON_TARGET_M := 0.06
 const BODY_RADIUS_M := 0.17
 const KNEE_M := 0.45
 const CHEST_M := 1.45
+const SEAT_HOLDS_WITHIN_M := 0.50
 const LOOK_EVERY_M := 0.25
 const VISITOR_BESIDE_M := 1.5
 const PAST_THE_VISITOR_RAD := 0.45
@@ -98,6 +99,8 @@ func _clear_ways(m: WfRingCrew.Member) -> void:
 			var n := maxi(1, ceili(way[k].distance_to(way[k + 1]) / LOOK_EVERY_M))
 			for j in n + 1:
 				var place := way[k].lerp(way[k + 1], float(j) / n)
+				if _in_a_seat(m, i, way, place):
+					continue
 				var up := m.body.up_at(m.body.place_of(place))
 				query.transform = Transform3D(Basis(Vector3.RIGHT, up, Vector3.RIGHT.cross(up)), m.body.place_of(place, (KNEE_M + CHEST_M) * 0.5))
 				for hit in h.get_world_3d().direct_space_state.intersect_shape(query, 4):
@@ -105,6 +108,11 @@ func _clear_ways(m: WfRingCrew.Member) -> void:
 	_expect(met.is_empty(), "%s walks into %s" % [m.id, str(met.keys().slice(0, 6))])
 
 # Beside somebody --------------------------------------------------------------------------------------------------------------------------
+
+func _in_a_seat(m: WfRingCrew.Member, leaves: int, way: Array, place: Vector2) -> bool:
+	var from_seat: bool = m.shift.duties[leaves]["sits"] and place.distance_to(way[0]) < SEAT_HOLDS_WITHIN_M
+	var to_seat: bool = m.shift.duties[m.shift.after(leaves)]["sits"] and place.distance_to(way[-1]) < SEAT_HOLDS_WITHIN_M
+	return from_seat or to_seat
 
 func _put_at_work(m: WfRingCrew.Member, duty: int) -> void:
 	for i in m.shift.duties.size() * 2:

@@ -125,7 +125,7 @@ def run(actions, capacity_kg, loaded):
 
 
 def main():
-    cases = {n: a for n, _, a in sa.cases()}
+    cases = {n: a for n, _, a in sa.cases(sa.PUBLISHED_TOO_LATE_TO_RECONNECT_H, sa.PUBLISHED_RECONNECT_H)}
     strategies = {'isolate, restore at 24 h': cases['watch_restore'], 'purge': cases['purge'],
                   'separate, reconnect 4 h': cases['separate_reconnect'], 'isolate, no plan': cases['isolate']}
     out = dict(K=K, NTU=NTU, flow_factor=FLOW_FACTOR, rows={})

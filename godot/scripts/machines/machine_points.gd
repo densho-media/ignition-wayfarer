@@ -109,8 +109,11 @@ func machine_at(i: int) -> WfMachine:
 func rooms() -> Array:
 	return range(stations.size(), stations.size() + machines.size()).filter(func(i): return machine_at(i) is WfSenseRoom)
 
-func is_machine(i: int) -> bool:
+func stands_in_a_bay(i: int) -> bool:
 	return i >= stations.size()
+
+func is_machine(i: int) -> bool:
+	return stands_in_a_bay(i)
 
 func centre(i: int) -> Vector3:
 	return centre_of(machines[i - stations.size()]["mesh"] if is_machine(i) else stations[i]["mesh"])

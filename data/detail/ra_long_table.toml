@@ -1,9 +1,9 @@
-# Detail pack ra_long_table (docs/MODULES.md, issue #388): the long table at ring A's 330 degree place. Off until the bay opens in the ship.
+# Detail pack ra_long_table (docs/MODULES.md, issue #388): the long table at ring A's 330 degree place. In the ship since #401.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

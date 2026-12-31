@@ -1,10 +1,10 @@
 # Detail pack ring_a_atlas (docs/MODULES.md): the Atlas in the bay at 45 degrees of ring A, a long table with one thing to pick up for every rule of the
-# universe, under the map of both rings. Switched off until the opened bays are in the ship. Every value is a PROTOTYPE choice.
+# universe, under the map of both rings. In the ship since #401. Every value is a PROTOTYPE choice.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

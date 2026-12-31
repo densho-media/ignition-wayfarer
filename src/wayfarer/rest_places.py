@@ -1,6 +1,6 @@
 """Where the crew stands, holds on and lies in the quiet cabins, the gym and the clinic of ring A (issue #400). Standard library only.
 
-The duties are written as in crew_routines and its rounds can take them up once the bays are open (#401): a standing place, the way to it from the
+The duties are written as in crew_routines, whose rounds take them up: a standing place, the way to it from the
 corridor, what the hands touch and for how long. Rooms are given as room_frame gives them: u towards the bow, a along the ring. Every contact is read
 off the packs' own elements. A lying place says where head and feet are and what holds the sleeper with spin, under thrust and without either.
 PROTOTYPE duties, times and words.
@@ -30,7 +30,7 @@ def at(name, u=None, h=None, a=None):
 
 
 DUTIES = [
-    dict(id='cabin_door', name='cabin door', role='Fabricator', room='RA15.QUIET', by=[(CORRIDOR_U_M, -1.69), (0.24, -1.69)], stand=(0.34, -2.06), faces=(-1, 0), lasts_s=24.0,
+    dict(id='cabin_door', name='cabin door', role='Engineer', room='RA15.QUIET', by=[(CORRIDOR_U_M, -1.69), (0.24, -1.69)], stand=(0.34, -2.06), faces=(-1, 0), lasts_s=24.0,
          doing='I am sliding the door back and forth and listening to its seal.',
          why='One gap as thin as a finger lets the whole corridor in. Then nobody sleeps.',
          acts=[dict(hand='l', hold='upright_bar', to=at('Door_Pull_1'), radius_m=0.009, from_s=1.0, to_s=22.0),
@@ -39,16 +39,15 @@ DUTIES = [
          doing='I am feeling for the bearing of the flywheel. It should turn without a sound.',
          why='Half a weight makes lazy bones. The wheel pulls back whatever I weigh, so it has to work every day.',
          acts=[dict(hand='l', hold='top', to=at('Flywheel_Base', u=0.38, h=1.0, a=0.86), from_s=1.0, to_s=24.0)]),
-    dict(id='wall_bars', name='wall bars', role='Fabricator', room='RA75.GYM', by=[(CORRIDOR_U_M, -0.625)], stand=(0.80, -0.625), faces=(1, 0), lasts_s=24.0,
-         doing='I am stretching my back. Bending over a bench all day does that.',
+    dict(id='wall_bars', name='wall bars', role='Medic', room='RA75.GYM', by=[(CORRIDOR_U_M, -0.625)], stand=(0.80, -0.625), faces=(1, 0), lasts_s=24.0,
+         doing='I am stretching my back. Bending over a bed all day does that.',
          why='The bars also work when the ring stands still. Then they are a ladder to nowhere, and a good place to hang on.',
          acts=[dict(hand='r', hold='level_bar', to=at('Bars', h=0.60, a=0.16), radius_m=0.018, from_s=1.0, to_s=22.0),
                dict(hand='l', hold='level_bar', to=at('Bars', h=0.60, a=0.84), radius_m=0.018, from_s=1.4, to_s=22.0)]),
     dict(id='bed_straps', name='treatment bed', role='Medic', room='RA90.CLINIC', by=[(CORRIDOR_U_M, 1.06)], stand=(0.27, 1.06), faces=(1, 0), lasts_s=30.0,
          doing='I am checking the straps. All three, before every burn.',
          why='When the engines burn, the aft wall is down. The straps and the side boards carry the patient then.',
-         acts=[dict(hand='l', hold='top', to=at('Bed_Straps', u=0.02, h=1.0, a=0.51), sweep_m=(0.05, 0.0, 0.0), every_s=3.2, from_s=1.0, to_s=28.0),
-               dict(hand='r', hold='top', to=at('Bed_Straps', u=0.02, h=1.0, a=0.045), sweep_m=(0.05, 0.0, 0.0), every_s=2.7, from_s=1.8, to_s=28.0)]),
+         acts=[dict(hand='l', hold='top', to=at('Bed_Straps', u=0.02, h=1.0, a=0.51), sweep_m=(0.05, 0.0, 0.0), every_s=3.2, from_s=1.0, to_s=28.0)]),
     dict(id='cabinet', name='medicine cabinet', role='Medic', room='RA90.CLINIC', by=[(CORRIDOR_U_M, 3.12)], stand=(0.36, 3.12), faces=(1, 0), lasts_s=22.0,
          doing='Counting bandages. Everything in here has its number and its latch.',
          why='We cannot send for more. What is used gets written down.',

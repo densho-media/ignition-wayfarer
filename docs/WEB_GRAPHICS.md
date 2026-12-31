@@ -53,7 +53,7 @@ headers. Budgets in `tools/web_export.py` (raw bytes): start page 76 kB (`index.
 and deploys only `main`.
 
 Ship, the light 3D page (`web/explore/explore.js`, #133 from the #128 study): the viewer's own COAST GLB re-encoded at build time by the
-pinned gltf-transform 4.2.1 `meshopt` (positions on a grid of 0.5 mm or, on meshes longer than 8 m, 16,383 steps; reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
+pinned gltf-transform 4.2.1 `meshopt` (positions on a grid of 0.5 mm or, on meshes longer than 8 m, 16,383 steps; node places in the fewest digits of the same single-precision number; reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
 lockfile) into a file with the same nodes, meshes, materials and triangles (the build compares them), decoded by three.js's 6 kB meshopt
 module (no wasm fetch). Same lights, tone mapping, field of view, framing and `#cam=` bookmarks as the viewer; drive effect nodes hidden as
 with the drive off; the shared 3D controls of every page (`web/viewer/view-controls.js`, docs/WOS.md); render on
@@ -425,7 +425,7 @@ class taken from its valid steps only (`NONE` when there are none).
 ## 12. Known bottlenecks and open evidence
 
 - **No real-hardware frame time** for any experience (TODO P05, P4 S11, FSH, WEB-003/004). Every bottleneck below is a hypothesis.
-- **First look:** 578 draw calls at the whole-ship view since #146 (5,731 before); the CPU gain and the 65 MB of GPU buffers are unmeasured on hardware (#145). 4.10 of 5 MB on the wire since #316 (#349).
+- **First look:** 578 draw calls at the whole-ship view since #146 (5,731 before); the CPU gain and the 65 MB of GPU buffers are unmeasured on hardware (#145). 4.10 of 5 MB on the wire since #316 (#349), 4.91 MB with all of ring A open (#401).
 - **Viewer:** 229 draw submissions for the whole ship since #193 (6,419 before), 77 MB of GPU buffers (56 before), unmeasured on hardware; a running engine in a ghost or hologram style still draws part by part; log depth on every fragment in close views; DPR up to 2; download 10.22 MB of 12 MB (85 %) since #316, which also draws the aft Brow's bolts, rims and letters.
 - **Godot:** lights beyond 8 per mesh are dropped; LDR buffer; no baked light or probes yet; single-threaded physics plus rendering;
   `profile_views.gd` covers the walk only; no frame-time readout in the web build.

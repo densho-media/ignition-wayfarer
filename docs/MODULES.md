@@ -77,11 +77,11 @@ A pack carrying a mass, density or centre-of-mass key is refused. Production det
 | `m7_ra1` | WF-RING-A | M7.RA1 on `WF-RING-A.SECTOR.1.1` | M7, `L4_VISUAL_ACCEPTED` |
 | `ra2_equip` | WF-RING-A | RA2.EQP, RA2.STO, RA2.SVC, RA2.FWB on `WF-RING-A.SECTOR.1.2` | pack, `L4_VISUAL_CANDIDATE` |
 | `ra3_garden` | WF-RING-A | RA3.GDN on `WF-RING-A.SECTOR.1.3` | pack, `L4_VISUAL_CANDIDATE` |
-| `ra_quiet_cabins`, `ra_gym`, `ra_clinic` (switched off, #400) | WF-RING-A | RA15.QUIET, RA75.GYM, RA90.CLINIC on `WF-RING-A.BAY.1.015`, `.075`, `.090` | pack, `L4_VISUAL_CANDIDATE` |
+| `ra_quiet_cabins`, `ra_gym`, `ra_clinic` | WF-RING-A | RA15.QUIET, RA75.GYM, RA90.CLINIC on `WF-RING-A.BAY.1.015`, `.075`, `.090` | pack, `L4_VISUAL_CANDIDATE` |
 | `m8_forward` | WF-FWD | M8.BROW.AFT, M8.CROWN.RIM on `WF-FWD.FORWARD_SHIELD.ORIGIN` | M8, `L4_VISUAL_CANDIDATE` |
-| `ra_galley` | WF-RING-A | RA.GAL on `WF-RING-A.BAY.1.315` | pack, off, `L4_VISUAL_CANDIDATE` |
-| `ra_long_table` | WF-RING-A | RA.TBL on `WF-RING-A.BAY.1.330` | pack, off, `L4_VISUAL_CANDIDATE` |
-| `ra_wash` | WF-RING-A | RA.WSH on `WF-RING-A.BAY.1.345` | pack, off, `L4_VISUAL_CANDIDATE` |
+| `ra_galley` | WF-RING-A | RA.GAL on `WF-RING-A.BAY.1.315` | pack, `L4_VISUAL_CANDIDATE` |
+| `ra_long_table` | WF-RING-A | RA.TBL on `WF-RING-A.BAY.1.330` | pack, `L4_VISUAL_CANDIDATE` |
+| `ra_wash` | WF-RING-A | RA.WSH on `WF-RING-A.BAY.1.345` | pack, `L4_VISUAL_CANDIDATE` |
 | `rad_frame` | WF-THERMAL | RAD.FRAME on `WF-THERMAL.RADIATOR.ORIGIN` (all three blades) | pack, `L4_VISUAL_CANDIDATE` |
 
 **Shared parameters.** A pack owns the parameters only it reads. What several packs read stays in the spec as a read-only dependency,
@@ -288,7 +288,7 @@ way of the front and the grab rail, and few enough newtons on each fixing when t
 `[ring_bays]` is in the ship values it also compares the pack's room sizes with them. Under thrust the aft wall is down, so everything is held on the tracks in
 the deck and the forward wall, and stands or seats take their load from the corridor side.
 
-The rooms so far. In the ship: `ring_a_exit`, `ring_b_navigation` and ring A's machine bays (air, power, balance, heat, safety, water, waste); the others are switched off until their bays open:
+The rooms so far. All of ring A's are in the ship, and `ring_b_navigation`; ring B's others are switched off until their bays open:
 
 | Pack | Rooms | For the walk |
 | --- | --- | --- |
@@ -313,7 +313,7 @@ The rooms so far. In the ship: `ring_a_exit`, `ring_b_navigation` and ring A's m
 are changed by their words. What the opposite turning mirrors, such as the wash room's tray, the builder takes from its parameter `ring`.
 
 `farm_racks.py` builds the racks of both farms and screens that their trays hold at least the bed areas of `data/ring_provisions.toml`; `machine_racks.py`
-holds the frame and name plate the cultures and mushrooms share. The farms take 8,800 to 9,000 triangles, more than the 7,000 a bay planned for Ship 3D.
+holds the frame and name plate the cultures and mushrooms share. The farms take 8,800 to 9,000 triangles, more than the 7,000 a bay planned for Ship 3D; with all of ring A open Ship 3D and the first look still fit their limits (`references/evidence/live_well.json`).
 
 ## Session handoff template
 

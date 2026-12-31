@@ -18,6 +18,12 @@ class RingAlone(unittest.TestCase):
         self.assertGreater(min(r['clean_water_kg'] for r in seen), 0.5*seen[0]['clean_water_kg'])
         self.assertLess(max(abs(v) for v in rp.ledgers(q, pv).values()), 1e-6)
 
+    def test_lit_farms_give_oxygen_without_making_the_ring_too_warm_for_six(self):
+        p, q, pv, seen = ring_alone.swap_and_live(6, 5, with_farms=True)
+        self.assertLess(max(r['celsius'] for r in seen), ring_alone.limits(p)['warmest_c'])
+        self.assertGreater(ring_alone.from_the_farms(q, pv, 6, 5)['oxygen_share'], 0.0)
+        self.assertLess(max(abs(v) for v in rp.ledgers(q, pv).values()), 1e-6)
+
     def test_what_one_stopped_machine_changes(self):
         reading_that_rises = {'air unit': 'co2_share', 'cooling (both loops)': 'celsius', 'power line A': 'celsius', 'waste dryer': 'wet_waste_kg'}
         for machine, reading in reading_that_rises.items():
