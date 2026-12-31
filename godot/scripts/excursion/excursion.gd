@@ -1618,6 +1618,8 @@ func _step_closures(dt: float) -> void:
 	if automatic_doors != null:
 		automatic_doors.step()
 	bay_fronts.step(dt)
+	if learning != null:
+		learning.pass_time(dt)
 	if living_rooms != null:
 		living_rooms.step(dt)
 	if ring_places != null:
@@ -1992,7 +1994,9 @@ func _step_walk(dt: float) -> void:
 	if walk_override != Vector3.INF:
 		d = walk_override
 		run = run_override
-	elif not _at_a_console() and not _held_by_a_place():
+	elif _at_a_console():
+		d = bay_fronts.way_out()
+	elif not _held_by_a_place():
 		var f := WfInput.strength("player.move_forward") - WfInput.strength("player.move_back")
 		var r := WfInput.strength("player.move_right") - WfInput.strength("player.move_left")
 		d -= b.z * f
@@ -3226,11 +3230,17 @@ func _held_by_a_place() -> bool:
 func _in_the_suit_room() -> bool:
 	return airlock_visit is WfSuitRoomVisit and airlock_visit.on_the_way() and airlock_visit.place() != "trunk"
 
-## Somebody at a machine, a table or a suit sees only what that moment needs; the engineer's lessons keep their marker and map.
+## Somebody at a machine, a table or a suit, or about to start with one, sees only what that moment needs; the engineer's lessons keep their marker and map.
 func _busy_with_one_thing() -> bool:
 	if _training():
 		return false
-	return _held_by_a_place() or _in_the_suit_room() or _at_a_console() or _page() != null and (mentor == null or _page() != mentor.card)
+	return _held_by_a_place() or _in_the_suit_room() or _at_a_console() or _reads_a_prompt() or _page() != null and (mentor == null or _page() != mentor.card)
+
+## In front of a machine or in one of the ring's places, before the first press.
+func _reads_a_prompt() -> bool:
+	if _page() != null or not _something_to_do_here() or mentor != null and mentor.has_the_word():
+		return false
+	return _walk_target() == WfRingPlaces.WALK_TARGET or learning != null and learning.is_machine(_learning_in_reach())
 
 ## On a phone a page takes the band between the top row and the touch buttons (WfPagePanel): the goal, prompt and map step aside while
 ## it is open (the page names the step and the next action, the touch buttons the actions) and come back when it closes. The player's
@@ -3242,7 +3252,7 @@ func _page_hud() -> void:
 	var one_thing := _busy_with_one_thing()
 	var hide := WfInput.compact() and _page() != null or one_thing or ending.showing or _tour_sight() != null and _tour_sight().is_open()
 	hud_goal.visible = not hide
-	hud_prompt.visible = not hide or (_held_by_a_place() or _in_the_suit_room()) and _page() == null
+	hud_prompt.visible = not hide or (_held_by_a_place() or _in_the_suit_room() or _reads_a_prompt()) and _page() == null
 	hud_status.modulate.a = 0.0 if one_thing else 1.0
 	if tour_pointer != null:
 		tour_pointer.visible = not one_thing

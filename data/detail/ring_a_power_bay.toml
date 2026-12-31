@@ -1,11 +1,11 @@
 # Detail pack ring_a_power_bay (docs/MODULES.md): the two power lines of ring A and their breakers, in the bay at 105 degrees, open to view behind the bay's clear front.
-# Switched off until the bay is opened (#399). Every value is a PROTOTYPE choice; place of a part = metres along the ring from 105 degrees.
+# In the ship since #399. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 105 degrees.
 # Which load hangs on which line is the ring services' own table (src/wayfarer/ring_services.py); here are only the names on the breakers.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

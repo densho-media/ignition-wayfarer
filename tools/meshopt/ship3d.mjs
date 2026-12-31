@@ -1,5 +1,6 @@
 // Ship 3D's model file: the plain Blender export with the Brow's inspection surface put into its own nodes, Draco 16-bit positions
-// (17-bit on meshes longer than 160 m) and 9-bit normals on one grid per mesh. The result is read back and compared with the export before it is written.
+// (17-bit on meshes longer than 160 m, no finer than 0.25 mm on small ones) and 9-bit normals on one grid per mesh. Surfaces
+// without a picture on them lose their picture coordinates. The result is read back and compared with the export before it is written.
 // node ship3d.mjs <plain.glb> <manifest.json> <out.glb> [surface folder]
 import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
@@ -9,7 +10,7 @@ import { draco, prune } from '@gltf-transform/functions';
 import draco3d from 'draco3dgltf';
 
 const POSITION_BITS = 16, NORMAL_BITS = 9, UV_BITS = 12, FLOATS_PER_VERTEX = 8;
-const ERROR_P99_LIMIT_M = 0.0025, LONG_MESH_M = 160;
+const ERROR_P99_LIMIT_M = 0.0025, LONG_MESH_M = 160, FINEST_STEP_M = 0.00025;
 const positionBits = range => (range > LONG_MESH_M ? POSITION_BITS + 1 : POSITION_BITS);
 const [plainFile, manifestFile, outFile, surfaceFolder] = process.argv.slice(2);
 
@@ -40,7 +41,7 @@ const positionsOf = primitive => primitive.getAttribute('POSITION').getArray();
 function gridOf(mesh) {
   const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
   for (const primitive of mesh.listPrimitives()) positionsOf(primitive).forEach((v, i) => { min[i % 3] = Math.min(min[i % 3], v); max[i % 3] = Math.max(max[i % 3], v); });
-  return { min, range: Math.max(...max.map((v, k) => v - min[k])) };
+  return { min, range: Math.max(...max.map((v, k) => v - min[k]), FINEST_STEP_M * (2 ** POSITION_BITS - 1)) };
 }
 
 function putSurface(document, folder, manifest) {
@@ -79,6 +80,14 @@ function putSurface(document, folder, manifest) {
     replaced.add(id);
   }
   return replaced;
+}
+
+function dropUnusedPictureCoordinates(document) {
+  for (const mesh of document.getRoot().listMeshes()) for (const primitive of mesh.listPrimitives()) {
+    const material = primitive.getMaterial();
+    const hasPicture = material.getBaseColorTexture() || material.getNormalTexture() || material.getMetallicRoughnessTexture() || material.getOcclusionTexture() || material.getEmissiveTexture();
+    if (!hasPicture) primitive.listSemantics().filter(semantic => semantic.startsWith('TEXCOORD')).forEach(semantic => primitive.setAttribute(semantic, null));
+  }
 }
 
 const trianglesOf = primitive => primitive.getIndices().getCount() / 3;
@@ -149,6 +158,7 @@ function compare(source, packed) {
 
 const document = await io.read(plainFile), manifest = JSON.parse(fs.readFileSync(manifestFile));
 const replaced = surfaceFolder ? putSurface(document, surfaceFolder, manifest) : new Set();
+dropUnusedPictureCoordinates(document);
 await document.transform(prune({ keepAttributes: true, keepLeaves: true, keepExtras: true }));
 const source = await io.readBinary(await io.writeBinary(document));
 await document.transform(draco({ quantizePosition: POSITION_BITS, quantizeNormal: NORMAL_BITS, quantizeTexcoord: UV_BITS }));

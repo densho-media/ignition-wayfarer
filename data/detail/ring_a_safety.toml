@@ -1,10 +1,10 @@
 # Detail pack ring_a_safety (docs/MODULES.md): the two safety rooms of ring A at 180 degrees, one on each side of the middle door, with the same kit in each.
-# Switched off until the opened bays are in the ship. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 180 degrees.
+# In the ship since #399. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 180 degrees.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

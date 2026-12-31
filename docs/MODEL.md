@@ -2125,28 +2125,39 @@ shielding: a place to visit, not to sleep. OPEN: hoop strength round the opening
 
 The table `[ring_bays]` names all 48 places round the two rings, one every 15° and forward of the corridor (`ring_bays.py`,
 `components/ring_bay_shells.py`, all PROTOTYPE, sizes from the checked bay plan `lab/studies/habitat-bays`). A place is `built` (the
-rooms and the lookout), `open` or `closed`. Three rooms are open and furnished (packs `ring_a_exit`, `ring_a_air_bay`, `ring_b_navigation`):
+rooms and the lookout), `open` or `closed`. Open and furnished (packs `ring_a_*` and `ring_b_navigation`):
 
 | Room | Place | Clear size |
 | --- | --- | --- |
 | Ring exit | ring A 60° and the first 2.30 m of 75° | two rooms of 1.46 m beside the spoke for stores and a control post, one of 2.30 m, 3.10 m high, with two suit stands under a sliding roof hatch, 1.35 m clear |
-| Air bay | ring A 150° | 6.96 m long, 1.73 m deep, 2.40 m high |
+| Machine bays: power, balance, air, heat, water, waste | ring A 105°, 135°, 150°, 165°, 195°, 210° | 6.96 m long, 1.73 m deep, 2.40 m high each |
+| Safety kit | ring A 180°, one room on each side of the middle door | two half bays with the same leak kit |
 | Navigation room | ring B 90° and 105° | two bays of that size with the web frame between them |
 
 - **Opening a bay.** Set the row's `state` to `open`. The fill, corridor, colliders, handrail, name plates, ring map and air record follow
   the table; its equipment comes as its own detail pack. `python3 src/wayfarer/ring_bays.py` lists the places and checks them.
 - **Front.** Three leaves slide down from a housing over the opening and latch every 1.10 m. A latch carries 615 N of its 5,000 N when
   the ship thrusts at 1.5 g with the bay empty (hand check). A bay that is not open shows the same front, shut, with the room's name.
+- **A bay closes and floods alone (BAY-FIRE).** Every machine bay has a fire practice on its panel (`bay_fire.py`, `data/bay_fire.toml`, PROTOTYPE,
+  hand sizes from the study's one-bay case). Its machine stops and its air duct shuts, the front comes down once nobody stands in the bay, CO₂
+  brings the bay's 27.7 m³ down to 10.5 % oxygen (34.5 kg), it soaks, then the bay is blown out and filled with 88 kg of new air before the front
+  opens: 27 minutes. The rest of ring A runs on without that machine, and the other panels show it. OPEN: gas stores and their place, the real
+  soak time, tightness of a shut front, smoke detection.
+- **Ring A alone.** With ring B empty and dark, ring A keeps six people for 30 days at 23 to 26 °C and 0.15 % CO₂ with a growing clean tank
+  (`ring_alone.py`, `references/evidence/stay_alive.json`, SIMULATION on SYS-003 and SYS-004). Twelve breathe and stay cool too, but their
+  clean tank runs dry after 10 days, because the membranes are sized for ten. One stopped machine, six people: a power line or the cooling
+  makes it too warm in 0.2 h, the air unit reaches the CO₂ limit after 10.9 h, water loses 73 kg of clean water in three days, the dryer leaves
+  29 kg of wet waste. Not in the model: food from the farms still closed, oxygen, leaks, a machine's own heat and mass in the bay.
 - **What stays whole.** No web frame or spoke block is cut, and 0.50 m of fill stays forward of a bay. Only the exit's roof hatch goes through
   ring A's inner hoop, wide enough for a person who cannot help (1.35 m clear, 3.10 m of height below it). A collar carries the hoop round the
   hole: 26 MPa in the collar, 38 MPa in the hoop's remaining 61 % of width, of 200 MPa allowed (`ring_bays.hatch_strength`, hand check without
   joints and fatigue). The cover slides 1.6 m along the roof; cabin air presses it out with 132 kN, 11.0 of 15 kN per latch. Flight use stays HOLD.
 - **Mass.** With all bays fitted the two rings would turn 473 t beside the 330 t allowance (`ring_bays.finished_mass`). No budget reads this
   figure, because the balance and the allowance are the owner's open decisions (O1 to O4 in the study).
-- **Air.** An open bay's air belongs to its corridor half: ring A holds 533.2 m³ with its open bays, 482.1 m³ without them. The ring's live
+- **Air.** An open bay's air belongs to its corridor half: ring A holds 683.5 m³ with its open bays, 482.1 m³ without them. The ring's live
   air, the trainings and their reference cases count it, so a training no longer shuts the fronts. The published studies keep the ring without
   bays (`params(with_bays=False)`) and their results; in the training itself one case moved: a separation reconnected too late now crosses the
-  0.5 % limit between 6 and 8 h, so its script reconnects at 8 h.
+  0.5 % limit between 8 and 10 h, so its script reconnects at 10 h.
 - **Ways on.** From the exit room outside and back (`docs/EVA_OPERATIONS.md` "Out of a turning ring"); at the navigation room's chart table Use
   opens the sky over the ship's own voyage and the course kept there waits at the helm.
 - **OPEN:** guides, drive, seals and latches of the fronts and of the roof hatch, air supply, cooling, fire protection, ring balance, the load path round a bay.
@@ -2447,7 +2458,7 @@ under the utility row.
   side by side and starts over as often as wanted. They run on the practice ship; the visitor's own flight waits unchanged. *A first burn*: 1, 6 or
   24 hours of full thrust on the voyage's own flight model (a training burn, not the ship's First Ignition). *Ask the Earth*: light time from the
   Moon, Mars, Jupiter, Pluto or the Oort point against three invented faults, each with the time the ship's models leave: lithium at its limit after
-  76 s, the ring's cooling 17 minutes, the air unit 10.6 hours. *Live on sunlight*: sunlight at the same places and the solar panels a coasting ship
+  76 s, the ring's cooling 17 minutes, the air unit 10.7 hours. *Live on sunlight*: sunlight at the same places and the solar panels a coasting ship
   would need (ESTIMATE: cells that keep 30 %, the 4.0 MW coast load). *Come home again*: the rocket equation with the ship's masses for the way out
   at 0.8, 1.6, 2.4 or 3.2 % of light speed; home after 11.9 years with 38 % left, after 6.1 years on empty tanks, after 8.1 years at 0.8 % home, or
   not at all. Reserve, food, wear and dust are left out, so none of it shows that the return is feasible; the exhaust speed is a TARGET. *A grain of
@@ -2486,7 +2497,7 @@ under the utility row.
 ## Ring cabin CO₂ in the walk (SYS-001, SYS-002) and the Deadship scrubber tutorial (DS-1)
 
 `src/wayfarer/cabin_air.py` (v2) is ring A's cabin CO₂ as one engineering state, with no game logic: one well-mixed free gas volume
-(PROTOTYPE 533.2 m³ = the three sectors' net volume + ring A's CIRC-001 corridor gross with its open bays, crew tubes excluded), the cabin's 80 kPa
+(PROTOTYPE 683.5 m³ = the three sectors' net volume + ring A's CIRC-001 corridor gross with its open bays, crew tubes excluded), the cabin's 80 kPa
 (BASELINE), the 0.3 % target and 0.5 % control maximum (WORKING), 1.0 kg CO₂ per person-day (41!B15, STUDY), and PROTOTYPE values for
 six occupants, 295 K and a removal unit rated to hold twelve at the target (k ≈ 116 m³/h). The step is the exact solution of
 dm/dt = G − k·m/V. The unit has three independent fields: mode RUNNING / ISOLATED, fan OK / FAILED and the spare fan's place
@@ -2506,8 +2517,8 @@ registry of equipment points): at the sector 3 ECLSS bay (`Prod_RA3_GDN_ECLSS`) 
 the bay shows the readout at a labelled ×60 rate.
 
 **DS-1 "Scrubber"** (`#interior-deadship`, `-- --deadship`; TUTORIAL, unscored) is a scenario on the same model. `data/deadship/
-ds1_scrubber.toml` holds only the scenario: start state, the injected fan fault and how long before the trainee arrives (5 h, so
-the ring starts at the model's 0.313 %), time scales, the bench node (`Prod_RA2_WRK_Tools_Workbench`), eight steps with their completion
+ds1_scrubber.toml` holds only the scenario: start state, the injected fan fault and how long before the trainee arrives (6 h, so
+the ring starts at the model's 0.303 %), time scales, the bench node (`Prod_RA2_WRK_Tools_Workbench`), eight steps with their completion
 conditions on engineering state or player actions, evidence and debrief texts with placeholders filled from the model. It refuses any
 engineering value (`deadship.py`). The export writes `wf_deadship_ds1.json` with the Python reference replay; `WfDeadship`
 (`godot/scripts/deadship/scrubber.gd`) replays it against the runtime model before starting. The trainee recognizes the warning,
@@ -2527,7 +2538,7 @@ upright phone moves below the page's Exit row. A training's equipment points (th
 map's rim.
 
 **Ring A air by compartment (SYS-002, Deadship Phase 2A).** `src/wayfarer/ring_air.py` splits the same CO₂ into ring A's nine pressure
-compartments: sectors A1–A3 at their net volume and the six corridor halves AC1a–AC3b at their gross cavity with the open bays, 533.2 m³ in all (the
+compartments: sectors A1–A3 at their net volume and the six corridor halves AC1a–AC3b at their gross cavity with the open bays, 683.5 m³ in all (the
 SYS-001 volume, nothing counted twice; crew tubes and vestibule outside, their hatches held CLOSED, PROTOTYPE). Connections: the nine
 CIRC doors, one loop round the ring, and one PROTOTYPE intermodule-ventilation duct pair per bulkhead (balanced supply and return,
 0.066 m³/s, with a damper; no ventilation is in canon). An open door exchanges Q = (Cd/3)·W·H·√(g·H·ΔT/T) both ways (Cd 0.6, ΔT 0.5 K,
@@ -2571,7 +2582,7 @@ a timely reconnection (report §36). The package `wf_deadship_ds2.json` carries 
 `godot/scripts/deadship/shared_air.gd` (`WfSharedAir`) mirrors the machine and `check_shared_air.gd` replays all 21 within the
 model's tolerance and plays five strategies through Use and Ops. Tests: `tests/test_shared_air.py` (23).
 
-**Ring services (SYS-003).** `src/wayfarer/ring_services.py` keeps both habitat rings as one well-mixed volume each (533.2 m³ with open bays, SYS-001's
+**Ring services (SYS-003).** `src/wayfarer/ring_services.py` keeps both habitat rings as one well-mixed volume each (533.2 m³, the smaller ring's with its open bays, SYS-001's
 resolution): cabin temperature, water vapour and CO₂. It also models the cooling chain that holds them (a CHX fan over an ε-NTU coil,
 a proportional temperature control valve, two coolant pumps, a heat pump at 0.5 of Carnot into the 320 K cold loop, with normal and
 economy setpoints; the coil's surface temperature is the root of its heat and condensation equations, found to 10⁻¹⁰ K with the heat

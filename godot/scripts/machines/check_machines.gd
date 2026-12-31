@@ -60,9 +60,13 @@ static func _called(machine: WfMachine) -> String:
 func _visit(points: WfMachinePoints, i: int) -> void:
 	var machine := points.machine_at(i)
 	var first_offer := [-1]
+	var saw_the_way := [false]
+	var had_no_prompt := [false]
 	var reached := await player.walk_until(func():
 		_leave_the_lesson()
 		var now := host._learning_in_reach()
+		had_no_prompt[0] = had_no_prompt[0] or not host._reads_a_prompt()
+		saw_the_way[0] = saw_the_way[0] or host.hud_goal.visible and host.hud_status.modulate.a > 0.0
 		if first_offer[0] < 0 and now >= 0 and host.actor.global_position.distance_to(points.centre(i)) < 3.0:
 			first_offer[0] = now
 		return now == i, func(): return points.centre(i), machine.reach_m - SEES_PAST_THE_WALL_M, machine.ring, machine.reach_m - 0.5)
@@ -76,6 +80,8 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 	player.ex.face(points.centre(i) - (host.actor.global_position + host.ref_basis().y * host.EYE_UP))
 	await _frames(3)
 	_expect(host.use_label() == "Use · " + points.short_offer(i), "in front of %s Use offers '%s'" % [machine.name, host.use_label()])
+	_expect(saw_the_way[0] or not had_no_prompt[0], "the way to %s is not shown" % machine.name)
+	_expect(host.hud_prompt.visible and not host.hud_goal.visible and not host.ring_map.visible and host.hud_status.modulate.a == 0.0, "more than the prompt is shown in front of %s" % machine.name)
 	await player.shot("sign " + machine.name, points.centre_of(points.machines[i - points.stations.size()]["mesh"]))
 	_expect(machine.runs(), "%s does not run at the start" % machine.name)
 	var began := Time.get_ticks_usec()
@@ -90,8 +96,52 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 		await _touch(points, machine)
 	await _open(points, machine)
 	await _keys(points, machine)
+	if machine.fire_practice != null:
+		await _practise_a_fire(points, machine)
 	await machine.check_in_the_room(self, points, i)
 	notes[_called(machine)] = {"distance_m": snappedf(host.actor.global_position.distance_to(points.centre(i)), 0.01), "opened_ms": opened_ms, "hours_to_the_limit": _hours_to_the_limit}
+
+## One bay closes, is flooded and opens again; its machine stops and starts with it, on the ring that all panels share, and no other bay closes.
+func _practise_a_fire(points: WfMachinePoints, machine: WfMachine) -> void:
+	var drill := machine.fire_practice
+	var live := points.live
+	var bay := host.bay_fronts.at(WfFrames.ring_index(machine.ring), points.centre(points.stations.size() + points.machines.find_custom(func(one): return one["machine"] == machine)))
+	host.use()
+	_press_place(points, "Practise a fire")
+	_expect(points.sheet.machine == drill and drill._in_the_way() == "", "no fire can be practised beside %s: %s" % [machine.name, drill._in_the_way()])
+	var ran := drill._equipment().filter(func(id): return live.is_on(machine.letter(), id))
+	host.walk_override = Vector3.INF
+	host.use()
+	await _until(drill.is_on)
+	host.walk_override = Vector3.ZERO
+	_expect(drill.is_on() and not machine.runs(), "%s runs on while its bay closes" % machine.name)
+	await _until(func(): return drill.fire.state["phase"] == "FLOODING")
+	_expect(bay["shut"] == WfBayFronts.LATCHED and host.bay_fronts.bays.all(func(one): return one["shut"] == 0.0 or one["id"] == bay["id"]), "not only the bay of %s is shut" % machine.name)
+	for id in ran:
+		live.switch(machine.letter(), id, true)
+	await _until(func(): return drill.fire.state["phase"] == "WAITING")
+	_expect(not machine.runs() and drill.fire.oxygen_share() <= float(drill.fire.p["fire_dies_at_oxygen_share"]) * 1.0001, "a fire could burn on in the bay of %s" % machine.name)
+	await _until(func(): return drill.fire.state["phase"] == "AIRING")
+	await player.shot("fire practice " + machine.name, points.centre(points.open))
+	WfSession.habitat = JSON.parse_string(JSON.stringify(WfSession.habitat))
+	_expect(WfBayFire.load_package(bay["id"]).state["phase"] == "AIRING", "the session does not keep the practice beside %s" % machine.name)
+	WfSession.habitat[WfBayFire.KEPT_AS][bay["id"]] = drill.fire.state
+	points.sheet.leave()
+	host.use()
+	_expect(points.sheet.machine == drill, "a shut bay offers the panel of %s" % machine.name)
+	await _until(func(): return not drill.is_on())
+	_expect(machine.runs() and ran.all(func(id): return live.is_on(machine.letter(), id)), "%s does not start again after the practice" % machine.name)
+	await _until(func(): return bay["shut"] == 0.0)
+	_press_place(points, "Back to the machine")
+	await _until(func(): return machine.people_feel() <= 0.0)
+	points.sheet.leave()
+	notes["practice " + _called(machine)] = {"co2_kg": snappedf(drill.fire.state["co2_kg"], 0.1), "new_air_kg": snappedf(drill.fire.state["new_air_kg"], 0.1), "co2_after": snappedf(live.co2_share(machine.letter()), 0.00001)}
+
+func _press_place(points: WfMachinePoints, named: String) -> void:
+	var at := points.sheet._choices.find_custom(func(place): return place.text == named)
+	_expect(at >= 0, "there is no %s to press" % named)
+	if at >= 0:
+		points.sheet._choices[at].pressed.emit()
 
 ## The walk's Use on doors also says yes to the engineer, whose lessons keep Use for themselves.
 func _leave_the_lesson() -> void:

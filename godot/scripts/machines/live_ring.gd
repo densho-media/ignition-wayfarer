@@ -28,6 +28,7 @@ var model: WfProvisionedServices = null
 var provisions: WfRingProvisions = null
 var log: WfServiceLog = null
 var cabin: WfCabinAir = null
+var unwatched_s_per_s := 1.0             # ship seconds in a second while no panel shows them
 var _saved_as_of := []
 
 func ready() -> bool:

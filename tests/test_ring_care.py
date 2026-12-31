@@ -6,7 +6,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src/wayfarer'))
+import bay_fire
+import ring_bays
 import ring_leak
+import ring_services
 import ring_trim
 import spec
 
@@ -25,8 +28,10 @@ class RingLeak(unittest.TestCase):
         self.assertAlmostEqual(state['gas_kg'], once['gas_kg'], places=9)
 
     def test_time_to_low_oxygen_matches_the_bay_study(self):
-        full = self.p['kits']['180a']['full_kg']
-        self.assertAlmostEqual(ring_leak.seconds_to_oxygen(self.p, full, self.p['low_oxygen_kpa'])/60, 60.1, delta=0.1)
+        minutes = lambda kit: ring_leak.seconds_to_oxygen(self.p, self.p['kits'][kit]['full_kg'], self.p['low_oxygen_kpa'])/60
+        section_without_open_bays, section_with_open_bays = 'B180a', '180a'
+        self.assertAlmostEqual(minutes(section_without_open_bays), 60.1, delta=0.1)
+        self.assertGreater(minutes(section_with_open_bays), 2*minutes(section_without_open_bays))
 
     def test_lost_air_comes_back_only_from_the_store(self):
         for kit in self.p['kits'].values():
@@ -39,6 +44,47 @@ class RingLeak(unittest.TestCase):
         import ring_circulation
         node = next(d for d in ring_circulation.doors(spec.load(ROOT)[0], 1) if d['id'] == 'CIRC.AC2')
         self.assertEqual([self.p['kits'][k]['section'] for k in ('180a', '180b')], node['between'][::-1])
+
+
+class BayFire(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.p = bay_fire.contract()['params']
+        cls.ship = spec.load(ROOT)[0]
+
+    def test_every_open_machine_bay_can_be_flooded_alone(self):
+        opened = {p['id'] for ring in (1, 2) for p in ring_bays.opened(self.ship, ring) if p['kind'] == 'machine'}
+        self.assertEqual(set(self.p['bays']), opened)
+        for bay in self.p['bays'].values():
+            self.assertEqual(sum(key in bay for key in ('equipment', 'line', 'pumps')), 1)
+
+    def test_a_practice_does_not_depend_on_the_time_step(self):
+        for bay in self.p['bays'].values():
+            for until_s in (90.0, 500.0, 1200.0):
+                small = bay_fire.close_and_flood()
+                for _ in range(100):
+                    small = bay_fire.advance(self.p, bay, small, until_s/100)
+                once = bay_fire.advance(self.p, bay, bay_fire.close_and_flood(), until_s)
+                self.assertEqual(small['phase'], once['phase'])
+                for amount in ('co2_kg', 'waited_s', 'new_air_kg'):
+                    self.assertAlmostEqual(small[amount], once[amount], places=9)
+
+    def test_no_fire_burns_in_the_flooded_bay_and_the_study_s_amount_is_enough(self):
+        study_kg = 40.0
+        for bay in self.p['bays'].values():
+            flooded = bay_fire.advance(self.p, bay, bay_fire.close_and_flood(), bay['co2_kg']/self.p['co2_kg_s']+1.0)
+            self.assertEqual(flooded['phase'], 'WAITING')
+            self.assertAlmostEqual(bay_fire.oxygen_share(self.p, bay, flooded), self.p['fire_dies_at_oxygen_share'], places=12)
+            self.assertLess(bay['co2_kg'], study_kg)
+
+    def test_the_carbon_dioxide_left_over_does_not_make_the_ring_s_people_unwell(self):
+        ring = ring_services.params(self.ship)
+        for bay in self.p['bays'].values():
+            done = bay_fire.advance(self.p, bay, bay_fire.close_and_flood(), bay_fire.lasts_s(self.p, bay)+1.0)
+            self.assertEqual(done['phase'], 'OPEN')
+            left_mol = bay_fire.co2_left_kg(self.p, bay, done)/ring_services.M_CO2
+            ring_mol = ring['P_Pa']*ring['V_m3']/(ring_services.R*ring['T0'])
+            self.assertLess(ring['co2_target']+left_mol/ring_mol, ring['co2_max'])
 
 
 class RingTrim(unittest.TestCase):

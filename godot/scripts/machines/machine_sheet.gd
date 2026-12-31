@@ -71,9 +71,13 @@ func _show_the_levers(in_focus: int) -> void:
 		in_focus = stays
 	_pulled = stays
 	var choices := range(_levers.size()).map(func(i): return [_levers[i][0], pull.bind(i)])
-	_show_choices(machine.name, machine.said(), machine.touch_picture(), choices + [[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]] + machine.more_to_touch(leave))
+	_show_choices(machine.name, machine.said(), machine.touch_picture(), choices + [[WfMenuPlace.make("Open it", "part_out"), turn_to.bind(Page.OPEN)]] + machine.more_to_touch(leave) + _panel_beside())
 	_main = choices[_pulled]
 	choose(in_focus)
+
+func _panel_beside() -> Array:
+	var beside := machine.turns_to()
+	return [[beside[0], open_at.bind(beside[1])]] if not beside.is_empty() else []
 
 func _show_the_parts() -> void:
 	var parts := machine.parts()
@@ -140,7 +144,7 @@ func _let_time_pass(dt: float) -> void:
 		return
 	var is_watched := visible and page == Page.TOUCH
 	if not is_watched or not machine.goes_its_own_pace(dt):
-		live.pass_time(dt, machine.pace_h_s() * WfLiveRing.HOUR_S if is_watched else 1.0)
+		live.pass_time(dt, machine.pace_h_s() * WfLiveRing.HOUR_S if is_watched else live.unwatched_s_per_s)
 
 func _unhandled_input(e: InputEvent) -> void:
 	super(e)

@@ -1,0 +1,36 @@
+# Fire practice in the ring's machine bays (issue #399): one bay closes, is flooded with carbon dioxide, waits, gets new air and opens again, while the
+# rest of the ring goes on. Choices for the simulation: everything here is PROTOTYPE unless its source says otherwise. Volumes, pressure and
+# gases come from data/wayfarer_3d.toml through ring_bays and ring_circulation. The size of the ship's stores of gas is OPEN.
+status = "PROTOTYPE"
+
+[gas]
+oxygen_share_a_fire_dies_at = 0.105
+source_of_the_share = "lab/studies/habitat-bays: about 40 kg of carbon dioxide for one bay"
+co2_kg_s = 0.30
+fire_stays_out_after_s = 600.0
+source_of_the_wait = "hot parts must cool below the point where they light again; the time a real fire needs is OPEN"
+
+[new_air]
+kg_s = 0.10
+opens_at_co2_share = 0.02
+source = "20,000 ppm is NASA's limit for one hour (SMAC, JSC 20584); the rest mixes with the ring, where the air unit takes it out"
+
+# What stands still while its bay is shut: equipment of the live ring by its id in ring_services, or one of the two power lines.
+[bays.A105]
+line = "A"
+source = "the fire wall between the two lines keeps the other one alive"
+
+[bays.A135]
+pumps = true
+
+[bays.A150]
+equipment = ["CO2", "TCC"]
+
+[bays.A165]
+equipment = ["P1", "P2", "HP", "CHX"]
+
+[bays.A195]
+equipment = ["WATER"]
+
+[bays.A210]
+equipment = ["DRYER"]

@@ -1,11 +1,11 @@
 # Detail pack ring_a_water (docs/MODULES.md): the water bay of ring A at 195 degrees: used-water tank, pump, membranes, spare membranes, tester and clean tank.
-# Switched off until the opened bays are in the ship. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 195 degrees.
+# In the ship since #399. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 195 degrees.
 # The recovery of the ship's own membranes is OPEN: nothing here is sized from it.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

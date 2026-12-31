@@ -1,0 +1,95 @@
+{
+ "task": "#399: ring A's machine bays joined to one live ring, on the ship of baseline_stay_alive_2026_12_31",
+ "evidence_class": "SW: headless and software-rendered runs in one cloud container with 4 cores. No visitor's device was measured (#144).",
+ "ring_a_alone": {
+  "source": "stay_alive_model.json, src/wayfarer/ring_alone.py, SIMULATION with PROTOTYPE values",
+  "days": 30,
+  "six_people": {
+   "celsius": [
+    22.85,
+    25.71
+   ],
+   "co2_share": [
+    0.001496,
+    0.001508
+   ],
+   "clean_water_kg": [
+    149.7,
+    314.4
+   ]
+  },
+  "twelve_people": {
+   "celsius": [
+    22.85,
+    26.34
+   ],
+   "co2_share": [
+    0.00301,
+    0.003032
+   ],
+   "clean_tank_empty_after_days": 10.4
+  }
+ },
+ "one_machine_stopped": {
+  "power_line_a_too_warm_h": 0.2,
+  "cooling_too_warm_h": 0.2,
+  "air_unit_co2_limit_h": 10.9,
+  "water_clean_kg_after_3_days": [
+   163.9,
+   91.1
+  ],
+  "dryer_wet_waste_kg_after_3_days": 28.9
+ },
+ "fire_practice": {
+  "bay_m3": 27.7,
+  "co2_kg": 34.5,
+  "new_air_kg": 88.3,
+  "minutes": 27,
+  "oxygen_share_at_the_end_of_flooding": 0.105,
+  "checked": "scenes/excursion.tscn -- --check-machines: for each of the six bays only its own front shuts, its machine stops for all panels and starts again, and nobody is shut in"
+ },
+ "native_checks": {
+  "run": 50,
+  "passed": 50
+ },
+ "pipeline": {
+  "result": "PASS",
+  "tests": 810,
+  "parts_changed": 19,
+  "parts_added": 120,
+  "parts_removed": 9,
+  "unexpected": 0
+ },
+ "pictures": "references/evidence/stay-alive/: each machine bay from the corridor, its panel, its parts and one part, and a fire practice, on 1280x720 and 430x932",
+ "site": {
+  "viewer_mb": 10.92,
+  "viewer_mb_before": 11.08,
+  "viewer_limit_mb": 12,
+  "explore_first_look_mb": 4.5,
+  "explore_first_look_mb_before": 4.75,
+  "explore_limit_mb": 5,
+  "start_page_bytes": 72341,
+  "walk_package_mb": 69.28,
+  "walk_package_mb_before": 68.62
+ },
+ "open": [
+  "the gas stores and their place, the real soak time, tightness of a shut front, smoke detection",
+  "oxygen and food: the farms are still closed",
+  "turning mass: 473 t with all bays against 330 t allowed",
+  "frame time and memory on real phones (#144)"
+ ],
+ "lists_of_visible_parts": {
+  "update": "2026-12-31, tools/visibility.py update",
+  "minutes": 32,
+  "fresh_test": {
+   "seed": 399001,
+   "walk_views": 9365,
+   "outside_views": 3000,
+   "parts_missing": 12,
+   "pixels_missing": 39,
+   "worst_part_px": 25,
+   "outside_pixels_missing": 30
+  },
+  "note": "a place that lost a part in this test draws everything now"
+ }
+}

@@ -1,11 +1,11 @@
 # Detail pack ring_a_waste (docs/MODULES.md): the waste bay of ring A at 210 degrees: sealed bin, dryer, cold plate, press and brick store.
-# Switched off until the opened bays are in the ship. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 210 degrees.
+# In the ship since #399. Every value is a PROTOTYPE choice; place of a part = metres along the ring from 210 degrees.
 # Size and use of the pressed bricks are OPEN: the ones here only show what the store is for.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"
