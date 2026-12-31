@@ -208,6 +208,13 @@ class SharedAirTests(unittest.TestCase):
         self.assertEqual(never['watch']['verdict']['result'], 'CO2_LIMIT')
         self.assertFalse(late['watch']['verdict']['degraded'])
 
+    def test_the_opened_bays_air_puts_off_the_limit_and_the_published_ring_keeps_its_result(self):
+        published = sa.params(with_bays=False)
+        self.assertGreater(sum(self.p['V_m3']), sum(published['V_m3']))
+        verdict = lambda params, late_h: sa.play(self.sc, params, next(a for n, _, a in sa.cases(late_h) if n == 'separate_late'))[0].debrief()['watch']['verdict']['result']
+        self.assertEqual(verdict(published, sa.PUBLISHED_TOO_LATE_TO_RECONNECT_H), 'CO2_LIMIT')
+        self.assertEqual(verdict(self.p, sa.PUBLISHED_TOO_LATE_TO_RECONNECT_H), 'STABLE')
+
     def test_the_reconnection_moves_only_remote_equipment(self):
         r = self.runs['separate_reconnect'][0]
         ev = [e for e in r.log if e[1] == 'reconnect']

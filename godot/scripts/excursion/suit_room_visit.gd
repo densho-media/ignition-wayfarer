@@ -8,6 +8,8 @@ enum {TO_THE_ROOM, OPENING, CLIMBING_IN, SHUTTING, CHECKING, SUITED, HOMEWARD, U
 const FACES_IN_S := 0.35
 const SUIT_HIDDEN_FROM := 0.72
 const SEES_WITHIN_M := 12.0
+const LOOKS_AT_A_SUIT_FROM_S := 1.5
+const FACES_IT := 0.995
 
 var room: WfSuitRoom = null
 var step := TO_THE_ROOM
@@ -20,6 +22,7 @@ var _back_open := 0.0
 var _fetching := false
 var _tick_s := 1.0 / 60.0
 var _sees_outside_m := 0.0
+var _greeted := false
 
 func _init(p_host: WfExcursion, passage: Dictionary) -> void:
 	super(p_host, passage)
@@ -43,11 +46,20 @@ func _process(dt: float) -> void:
 	_look_no_further_than_the_walls()
 	if step == TO_THE_ROOM:
 		room.point_out(_nearest_suit() if at_the_suit() else -1)
+		_turn_to_the_suits(dt)
 	elif step in [OPENING, CLIMBING_IN, SHUTTING, CLIMBING_OUT, HANGING_UP]:
 		_face(WfSuitRoomPlan.faces(suit), dt)
 	for i in room.suits.size():
 		room.suits[i].visible = i != suit or not _wears_it()
 		room.suits[i].open_back(_back_open if i == suit else 0.0)
+
+## Whoever floats in would end up facing the bare end wall: the last bit of the way turns the eyes to a suit's open back.
+func _turn_to_the_suits(dt: float) -> void:
+	if not inside():
+		_greeted = false
+	elif not _greeted and host.ls > host.line.length() - LOOKS_AT_A_SUIT_FROM_S:
+		_face(WfSuitRoomPlan.faces(suit), dt)
+		_greeted = at_the_suit() and (-host.look_basis().z).dot(WfSuitRoomPlan.faces(suit)) > FACES_IT
 
 func draw_the_chamber() -> void:
 	if chamber != null:
@@ -264,8 +276,12 @@ func _climb_out() -> void:
 	step = UNSEALING
 	host.branch_to = host.ls
 
+func _trunk_way() -> WfLine:
+	var board: WfLine = host.lines["BOARD"]
+	return WfSuitRoomPlan.trunk_way(board.at(float(board.marks[LINE_ID]))[0], _tick_s)
+
 func _stand_in_the_room() -> void:
-	var way := WfSuitRoomPlan.trunk_way(_tick_s)
+	var way := _trunk_way()
 	_take(way, TO_THE_ROOM, way.length())
 
 ## Somebody who starts anew somewhere else leaves the suit where it hangs.
@@ -276,7 +292,7 @@ func _leave_everything() -> void:
 	_back_open = 0.0
 	cycle.shut_inner()
 	host.branch_to = -1.0
-	host.lines[LINE_ID] = WfSuitRoomPlan.trunk_way(_tick_s)
+	host.lines[LINE_ID] = _trunk_way()
 
 ## Suited in the airlock after a spacewalk that came back through it; otherwise in the middle of the room.
 func arrive(_at_s: float) -> float:

@@ -4,10 +4,12 @@ extends RefCounted
 ## map, and out; then the rings stop: a front waits for the visitor inside, latches behind them and blocks the way. Prints WF_GODOT_BAYS.
 
 const LEG_S := 20.0
+const STEPS_IN_S := 4.0
 const PUSH_TICKS := 90
 const PUSH_REACH_M := 0.12
 const SMOOTH_M := 0.10
-const JUST_INSIDE_M := 0.20             # past the front; further in a furnished bay may hold a table
+const JUST_INSIDE_M := 0.20
+const ACROSS_THE_BAY := [0.5, 0.3, 0.7, 0.15, 0.85]
 const RINGS_STOP_S := 60.0
 
 var h: WfExcursion
@@ -36,8 +38,7 @@ func _visit(bay: Dictionary) -> void:
 	var walls: Array = bay["rec"]["u_m"]
 	var t: Array = bay["rec"]["t_rad"]
 	var middle := (float(t[0]) + float(t[1])) * 0.5
-	await _stand_beside(bay)
-	if not await _walk_to(_at(bay, _just_inside_u(bay), middle), 0.15) or h.bay_fronts.here().get("id", "") != bay["id"]:
+	if not await _walk_in(bay):
 		fails.append("%s cannot be walked into; the visitor stands at %s" % [bay["id"], _place(bay)])
 		return
 	notes["entered"].append("%s %s" % [bay["id"], bay["name"]])
@@ -51,14 +52,24 @@ func _visit(bay: Dictionary) -> void:
 			fails.append("%s: the visitor went through its far wall to u %.2f" % [bay["id"], at.x])
 		if not _on_the_deck():
 			fails.append("%s: the visitor left the deck pushing %s" % [bay["id"], way])
-		if h.bay_fronts.here().is_empty():
+		if h.bay_fronts.here().is_empty() and at.x > float(walls[0]):
 			fails.append("%s: the visitor went through a side wall to %s" % [bay["id"], at])
 			return
-	await _walk_to(_at(bay, _just_inside_u(bay), middle), 0.2)
 	if not await _walk_to(_at(bay, _lane_u(), middle), 0.2):
 		fails.append("%s: no way out again" % bay["id"])
 	if h.max_jump > SMOOTH_M:
 		fails.append("%s: the body jumped %.2f m, %s" % [bay["id"], h.max_jump, h.max_jump_at])
+
+## A furnished room may fill its bay up to the front in the middle, so the way in is where the furniture leaves one.
+func _walk_in(bay: Dictionary) -> bool:
+	var t: Array = bay["rec"]["t_rad"]
+	for share: float in ACROSS_THE_BAY:
+		var beside := lerpf(float(t[0]), float(t[1]), share)
+		await _stand_beside(bay, beside)
+		await _walk_to(_at(bay, _just_inside_u(bay), beside), 0.15, STEPS_IN_S)
+		if h.bay_fronts.here().get("id", "") == bay["id"]:
+			return true
+	return false
 
 func _ring_map_names(ring: String) -> void:
 	h.ring_map.visible = true
@@ -83,8 +94,7 @@ func _named_beside(bay: Dictionary) -> void:
 func _latch(bay: Dictionary) -> void:
 	var t: Array = bay["rec"]["t_rad"]
 	var middle := (float(t[0]) + float(t[1])) * 0.5
-	await _stand_beside(bay)
-	await _walk_to(_at(bay, _just_inside_u(bay), middle), 0.15)
+	await _walk_in(bay)
 	if h.ctl.mode != "COAST" or h.ctl.request("DOCKED").get("refused", false):
 		fails.append("the rings cannot be stopped from %s" % h.ctl.mode)
 		return
@@ -113,9 +123,8 @@ func _latch(bay: Dictionary) -> void:
 	if h.ctl.spin_frac != 0.0 or not h.bay_fronts.all_latched():
 		fails.append("the rings stand still with an open bay")
 
-func _stand_beside(bay: Dictionary) -> void:
-	var t: Array = bay["rec"]["t_rad"]
-	var at := _at(bay, _lane_u(), (float(t[0]) + float(t[1])) * 0.5)
+func _stand_beside(bay: Dictionary, t_rad: float) -> void:
+	var at := _at(bay, _lane_u(), t_rad)
 	var up := (Vector3(at.x, 0, 0) - at).normalized()
 	h.actor.global_transform = Transform3D(Basis(up.cross(Vector3.RIGHT), up, Vector3.RIGHT).orthonormalized(), at)
 	h.actor.linear_velocity = Vector3.ZERO
@@ -149,13 +158,13 @@ func _on_the_deck() -> bool:
 	var r := Vector2(p.y, p.z).length()
 	return r < float(h.stages["circuit"][h.walk_zone]["floor_radius_m"]) and r > float(h.stages["circuit"][h.walk_zone]["floor_radius_m"]) - 1.6
 
-func _walk_to(target: Vector3, within: float) -> bool:
+func _walk_to(target: Vector3, within: float, at_most_s := LEG_S) -> bool:
 	var arrived := func():
 		var d := target - h.actor.global_position
 		d -= h.actor.up_now * d.dot(h.actor.up_now)
 		h.walk_override = d.normalized()
 		return d.length() < within
-	var ok := await _until(arrived, LEG_S)
+	var ok := await _until(arrived, at_most_s)
 	h.walk_override = Vector3.INF
 	return ok
 

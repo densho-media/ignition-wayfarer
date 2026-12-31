@@ -2,7 +2,7 @@ class_name WfInspectionCheck
 extends Node
 ## WF-7 (#91) headless check (-- --check-inspection): one inspection across both perspectives of the ship session, driven through the
 ## touch buttons the visitor has (each press first finds its button in the scene's touch_state, then sends the button's action) and a
-## desktop key for some steps. Walk: at the trunk work station select the inspection, float into the EVA airlock, suit up. Out through the pressure cycle to the station, take the drone.
+## desktop key for some steps. Walk: at the trunk work station select the inspection, through the suit room into a suit and the airlock. Out through the pressure cycle to the station, take the drone.
 ## Exterior: hand over hand to the rail anchor, hand control to the drone and release it, let it fly itself to the selected fixture (a
 ## stick takes over on the way), observe it, take control back, recover the drone by its docking autopilot with a trip inside on the way,
 ## go inside holding the hatch. Walk again: re-entered at the airlock, the result logged at the work station. It asserts that the
@@ -60,20 +60,10 @@ func _run() -> void:
 	var ex := WfExcursionCheck.new()
 	ex.h = h
 	await ex.line_to(float(h.lines["BOARD"].marks[WfAirlockVisit.LINE_ID]))
-	if not await press_walk(h, "Use · into the airlock"):
-		return _end()
 	h.cmd_override = INF                                  # from here the check floats by the visitor's own key
-	Input.action_press("player.move_forward")
-	await _until(func(): return h.airlock_visit.at_the_suit(), 60.0)
-	Input.action_release("player.move_forward")
-	await _ticks(5)
-	if h.use_label() != "Use · suit up":
-		fail("in the airlock, Use offers '%s', not suit up (line %s at %.2f)" % [h.use_label(), h.line.id, h.ls])
-		return _end()
 	var c_out := WfSession.clock_s
-	await key("exc.use")                                  # the desktop key for this one: E suits up
 	# ---- the exterior
-	var ops = await _scene("exterior")
+	var ops = await suited_up_in_the_suit_room(h)
 	if ops == null:
 		return _end()
 	await _ticks(30)
@@ -239,7 +229,7 @@ func _run() -> void:
 			fail("the work station does not show the inspection's result ('%s')" % h.refusal)
 	notes["max_jump_m"] = snappedf(h.max_jump, 0.0001)
 	if h.max_jump > WfExcursionCheck.MAX_JUMP_M:
-		fail("the walker's body jumped %.3f m" % h.max_jump)
+		fail("the walker's body jumped %.3f m, %s" % [h.max_jump, h.max_jump_at])
 	_end()
 
 ## Wait for a perspective's scene to be ready (the session names it), after `old` is gone.
@@ -256,6 +246,29 @@ func _scene(which: String, old = null):
 	return null
 
 ## The walk's Use button, found by its label in the touch controls, then pressed.
+## From the trunk through the suit room into the airlock by the visitor's own actions; null where the way ends early.
+func suited_up_in_the_suit_room(walk):
+	await press_walk(walk, "Use · into the suit room")
+	await _until(func(): return walk.line.id == WfAirlockVisit.LINE_ID, 20.0)
+	await _float_on(func(): return walk.airlock_visit.at_the_suit())
+	await press_walk(walk, "Use · climb into the suit")
+	if await _until(func(): return walk.airlock_visit.page() != null, 40.0) < 0.0:
+		fail("the suit does not close behind the visitor (%s)" % walk.where())
+		return null
+	WfInput.trigger("exc.use")
+	await _until(func(): return walk.airlock_visit.checks.ready_to_go(), 30.0)
+	WfInput.trigger("exc.use")
+	await _ticks(5)
+	await _float_on(func(): return walk.airlock_visit.in_the_airlock())
+	await press_walk(walk, "Use · shut the hatch")
+	return await _scene("exterior", walk)
+
+func _float_on(arrived: Callable) -> void:
+	Input.action_press("player.move_forward")
+	await _until(arrived, 60.0)
+	Input.action_release("player.move_forward")
+	await _ticks(5)
+
 func press_walk(h, label: String) -> bool:
 	var acts: Array = h.touch_state().get("actions", [])
 	var found := false

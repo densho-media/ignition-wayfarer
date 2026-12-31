@@ -17,6 +17,7 @@ PLACE_DEG = 15.0
 FRONT_GAP_M = 0.012
 SHUT_FRONT_PROUD_M = 0.010
 LINTEL_M = 0.10
+LINTEL_SKIN_M = 0.015
 JAMB_M = 0.09
 LIGHT_FROM_END_M = 0.25
 RAIL_OFF_WALL_M = 0.07
@@ -28,8 +29,12 @@ def table(s):
     return s['ring_bays']
 
 
-def ceiling_r(s):
-    return rc.floor_r(s)-table(s)['clear_height_m']
+def clear_height_m(s, place):
+    return table(s)['exit_clear_height_m' if place.get('kind') == 'exit' else 'clear_height_m']
+
+
+def ceiling_r(s, place):
+    return rc.floor_r(s)-clear_height_m(s, place)
 
 
 def corridor_wall_u(s):
@@ -80,7 +85,7 @@ def shut(s, ring):
 
 
 def clear_m3(s, place):
-    return depth_m(s)*habitat_ring.annulus_area_factor(ceiling_r(s), rc.floor_r(s))*(place['t1']-place['t0'])
+    return depth_m(s)*habitat_ring.annulus_area_factor(ceiling_r(s, place), rc.floor_r(s))*(place['t1']-place['t0'])
 
 
 def corridor_opening(s, place):
@@ -131,13 +136,15 @@ def cavities(s, ring, fill):
     out = []
     here = next(f for f in rc.fills(s, ring) if f['fill'] == fill)
     q = table(s) if 'ring_bays' in s else None
-    tunnel = rc.section(s)['tunnel']
+    tunnel, fill_from_r = rc.section(s)['tunnel'], s['habitat_ring']['sector_inner_radius_m']
     for p in opened(s, ring):
         if here['t0'] < p['middle'] < here['t1']:
             d = q['liner_m']
             (_, slot_u), (slot_r, _) = housing(s)
-            out.append(dict(t0=p['t0']-d/rc.floor_r(s), t1=p['t1']+d/rc.floor_r(s), corridor_u=tunnel[0], open_u=corridor_wall_u(s)-d, slot_u=slot_u+0.02,
-                            slot_r=slot_r-0.02, forward_u=q['forward_u_m']+d, top_r=ceiling_r(s)-d, corridor_r=tunnel[2], deck_r=tunnel[3]))
+            fill_above_the_slot_u = slot_u-LINTEL_SKIN_M if ceiling_r(s, p) < slot_r else slot_u+0.02
+            top_r = ceiling_r(s, p)-d
+            out.append(dict(t0=p['t0']-d/rc.floor_r(s), t1=p['t1']+d/rc.floor_r(s), corridor_u=tunnel[0], open_u=corridor_wall_u(s)-d, slot_u=fill_above_the_slot_u,
+                            slot_r=slot_r-0.02, forward_u=q['forward_u_m']+d, top_r=top_r if top_r-fill_from_r > d else fill_from_r, corridor_r=tunnel[2], deck_r=tunnel[3]))
     if lookout.here(s, ring, fill):
         corridor_u, open_u, forward_u, top_r, deck_r, t0, t1 = lookout.cavity(s)
         out.append(dict(t0=t0, t1=t1, corridor_u=corridor_u, open_u=open_u, slot_u=open_u, slot_r=top_r, forward_u=forward_u, top_r=top_r, corridor_r=tunnel[2], deck_r=deck_r))
@@ -157,8 +164,9 @@ def _arc(u, r, t):
     return dict(shape='arc', u=u, r=r, t=t)
 
 
-def _disc(u, height, along, radius, sides=40):
-    return dict(shape='disc', u=u, height=height, along=along, radius=radius, sides=sides)
+def _pierced(u, r, t, hole):
+    """An arc with a round hole (u, angle, radius) along the ring's own radius."""
+    return dict(shape='pierced', u=u, r=r, t=t, hole=hole)
 
 
 def _bands(half, count, gap):
@@ -173,7 +181,7 @@ def shape_of(place):
 
 def parts(s, place):
     """{part: finish, role, solids, kind} of an opened bay's shell about its own middle."""
-    q, floor, top = table(s), rc.floor_r(s), ceiling_r(s)
+    q, floor, top = table(s), rc.floor_r(s), ceiling_r(s, place)
     corridor_top = rc.section(s)['ceiling_r']
     near, far, d = corridor_wall_u(s), q['forward_u_m'], q['liner_m']
     half, end, m = place['length_m']/2/floor, d/floor, 1/floor
@@ -184,10 +192,11 @@ def parts(s, place):
     wall = [_arc((far, far+d), (top-d, floor+d), (-half-end, half+end))]
     wall += [_arc((slot_u, far), (top-d, floor+d), t) for t in ((-half-end, -half), (half, half+end))]
     wall += [_arc((near, slot_u), (slot_r, floor+d), t) for t in ((-half-end, -half), (half, half+end))]
-    lintel = [_arc((slot_u-0.015, slot_u), (slot_r, corridor_top+0.01), (-half, half)), _arc((near-0.03, near), (slot_r, corridor_top+0.004), (-half, half))]
+    lintel = [_arc((slot_u-LINTEL_SKIN_M, slot_u), (min(top, slot_r), corridor_top+0.01), (-half, half)), _arc((near-0.03, near), (slot_r, corridor_top+0.004), (-half, half))]
     panels = [_arc((far-0.012, far), (high(2.24), high(0.16)), t) for t in _bands(half-0.03*m, count, 0.012*m)]
     panels += [_arc((slot_u+0.03, far-0.03), (high(2.24), high(0.16)), t) for t in ((-half, -half+0.012*m), (half-0.012*m, half))]
-    ceiling = [_arc((slot_u, far), (top-d, top), (-half, half))]
+    is_exit = place['kind'] == 'exit'
+    ceiling = [_pierced((slot_u, far), (top-d, top), (-half, half), _hatch_in_bay(s, q['hatch_collar_m'])) if is_exit else _arc((slot_u, far), (top-d, top), (-half, half))]
     deck = [_arc((near, far), (floor, floor+d), (-half, half))]
     skirting = [_arc((far-0.02, far), (high(0.12), floor), (-half, half))]
     skirting += [_arc((slot_u, far-0.02), (high(0.12), floor), t) for t in ((-half, -half+0.02*m), (half-0.02*m, half))]
@@ -212,17 +221,82 @@ def parts(s, place):
            'Tracks': part('frame', 'fixing tracks in the deck and the wall for the bay\'s equipment', tracks),
            'Edge': part('frame', 'guides of the front and frame of the opening', trim), 'Latch_Sockets': part('safety', 'floor sockets of the front\'s latches', sockets),
            'Light': part('light', 'ceiling light', lamps), 'Rail': part('rail', 'grab rail', rails)}
-    if place['kind'] == 'exit':
-        out |= _roof_hatch(s, part)
+    if is_exit:
+        out |= _roof_hatch(s, part, place) | {'Light': part('light', 'ceiling light beside the roof hatch', [_lamp_beside_the_hatch(s, half, (slot_u, far), top)])}
     return out
 
 
-def _roof_hatch(s, part):
-    q, high = table(s), table(s)['clear_height_m']
-    u, r = (housing(s)[0][1]+q['forward_u_m'])/2, q['hatch_clear_m']/2
-    return {'Hatch_Collar': part('safety', 'collar of the roof hatch', [_disc(u, (high-0.025, high), 0.0, r+q['hatch_collar_m'])]),
-            'Hatch': part('cover', 'roof hatch, drawn shut; the hoop behind it is not open yet', [_disc(u, (high-0.07, high-0.025), 0.0, r)]),
-            'Hatch_Wheel': part('rail', 'hand wheel of the roof hatch', [_disc(u, (high-0.11, high-0.07), 0.0, 0.05, 16), _disc(u, (high-0.13, high-0.11), 0.0, 0.17, 24)])}
+# ---------- the roof hatch of a ring exit ----------------------------------------------------------------------------------------------------
+
+def _hatch_in_bay(s, beyond_the_clear_m=0.0):
+    """(u, angle from the bay's middle, radius) of the hatch, or of the ring that stands so far outside its clear opening."""
+    q = table(s)
+    return (housing(s)[0][1]+q['forward_u_m'])/2, q['hatch_from_middle_m']/rc.floor_r(s), q['hatch_clear_m']/2+beyond_the_clear_m
+
+
+def _lamp_beside_the_hatch(s, half, across_u, ceiling):
+    _, off, collar = _hatch_in_bay(s, table(s)['hatch_collar_m'])
+    m = 1/rc.floor_r(s)
+    middle = (off-collar*m-half)/2
+    return _arc((across_u[0]+LIGHT_FROM_END_M, across_u[1]-LIGHT_FROM_END_M), (ceiling, ceiling+0.02), (middle-0.04*m, middle+0.04*m))
+
+
+def roof_hatch(s, ring):
+    """The hatch of a ring's exit, open or not: where its axis stands and how wide it is."""
+    lock = next(p for p in places(s, ring) if p.get('kind') == 'exit') if 'ring_bays' in s else None
+    if lock is None:
+        return None
+    u, off, radius = _hatch_in_bay(s)
+    return dict(open=lock['state'] == 'open', object=lock['object'], u_m=u, t=lock['middle']+off, deg=math.degrees(lock['middle']+off), clear_m=2*radius,
+                frame_m=2*(radius+table(s)['hatch_collar_m']), slides_rad=slides_rad(s))
+
+
+def slides_rad(s):
+    """How far the cover slides along the roof, away from the spoke, until the opening is free."""
+    q = table(s)
+    return (q['hatch_clear_m']+2*q['hatch_collar_m']+q['hatch_cover_lap_m'])/s['habitat_ring']['frame_inner_radius_m']
+
+
+def hoop_cuts(s, ring):
+    """The openings (a, b, radius) through a ring's inner hoop for the roof hatch of its opened exit."""
+    hatch = roof_hatch(s, ring)
+    if not hatch or not hatch['open']:
+        return []
+    r = s['habitat_ring']
+    ends = (r['frame_inner_radius_m']-0.3, r['sector_inner_radius_m']+0.1)
+    return [(*(rc.radial(hatch['u_m'], radius, hatch['t']) for radius in ends), hatch['frame_m']/2)]
+
+
+def hatch_strength(s):
+    """Hand checks, before joints and fatigue: the hoop round the hatch as a portal frame with the collar carrying the bending, as in the bay study, for the
+    finished ring under 1.5 g, the hoop's pull from spin in what is left of its width, and the cover's latches under cabin pressure."""
+    q, r = table(s), s['habitat_ring']
+    ring_kg, wide = finished_mass(s)['turning_kg']/2, q['hatch_clear_m']+2*q['hatch_collar_m']
+    portal = rc.portal_check(s)
+    spoke_N = ring_kg*THRUST_G*habitat_ring.G0/r['spokes_per_ring']
+    moment = portal['shear_flow_N_m']*spoke_N/portal['spoke_load_N']*wide**2/4
+    deep = r['sector_inner_radius_m']-r['frame_inner_radius_m']
+    pull_N = ring_kg*habitat_ring.omega(s)**2*rc.floor_r(s)/math.tau
+    round_hole = 3.0
+    cover_N = s['habitat']['atmosphere']['cabin_pressure_kpa']*1000*math.pi*(q['hatch_clear_m']/2+q['hatch_cover_lap_m'])**2
+    return dict(collar_mpa=moment/(deep*q['hatch_collar_m']**2/6)/1e6, hoop_pull_mpa=round_hole*pull_N/(q['hatch_skin_m']*(r['frame_axial_m']-wide)*2)/1e6,
+                allowable_mpa=portal['allowable_mpa'], cover_N=cover_N, latch_N=cover_N/q['hatch_latches'], hoop_width_left=1-wide/r['frame_axial_m'])
+
+
+def _roof_hatch(s, part, place):
+    q, floor, roof_r = table(s), rc.floor_r(s), s['habitat_ring']['frame_inner_radius_m']
+    u, off, clear = _hatch_in_bay(s)
+    ceiling, roof = clear_height_m(s, place), floor-roof_r
+    outer, lap, rim = clear+q['hatch_collar_m'], clear+q['hatch_cover_lap_m'], roof+0.03
+    pipe = lambda radii, height: dict(shape='pipe', u=u, t=off, radii=radii, height=height)
+    wheel = [pipe((0.0, 0.045), (rim-0.10, rim)), pipe((0.15, 0.18), (rim-0.13, rim-0.10))]
+    wheel += [dict(shape='spoke', u=u, t=off, reach=0.16, height=(rim-0.125, rim-0.105), turn=turn) for turn in (0.0, math.pi/2)]
+    along = off-outer/roof_r, off+slides_rad(s)+lap/roof_r
+    rails = [_arc((u+side*lap-0.02, u+side*lap+0.02), (floor-rim-0.035, roof_r), along) for side in (-1, 1)]
+    return {'Hatch_Collar': part('safety', 'collar of the roof hatch through the ceiling and the inner hoop', [pipe((clear, outer), (ceiling-0.02, rim))]),
+            'Hatch_Rails': part('frame', 'the two rails on the roof on which the cover of the hatch slides aside', rails),
+            'Hatch_Cover': part('cover', 'cover of the roof hatch, shut; it lies on the collar outside and slides along the roof', [pipe((0.0, lap), (rim, rim+0.06))]),
+            'Hatch_Wheel': part('rail', 'hand wheel under the cover of the roof hatch', wheel)}
 
 
 def _latch_angles(s, place):
@@ -319,7 +393,7 @@ def finished_kg(s, place):
 
 def finished_mass(s):
     """Turning mass and imbalance of the finished rings. PROTOTYPE, beside the 330 t allowance: no budget, flight or mass total reads it."""
-    q, r = table(s), (ceiling_r(s)+rc.floor_r(s))/2
+    q, r = table(s), rc.floor_r(s)-table(s)['clear_height_m']/2
     allowance = s['physics']['rotor_sizing']['mass_kg']
     corridors = rc.budget(s)['mass_kg']['total']
     rows = [p for j in (1, 2) for p in places(s, j) if p['state'] != 'built']
@@ -347,9 +421,16 @@ def check(s):
     node = math.radians(r['construction']['node_half_deg'])
     need(q['forward_u_m']+q['liner_m'] <= r['frame_axial_m']/2-r['construction']['inset_m']-q['fill_forward_of_bay_m']+1e-9, 'Less fill is left forward of a bay than it needs')
     need(q['clear_height_m'] >= s['interior']['min_headroom_m'], 'Headroom in a bay')
-    need(ceiling_r(s)-q['liner_m'] > r['sector_inner_radius_m'], 'A bay reaches the inner hoop')
+    need(floor-max(q['clear_height_m'], q['exit_clear_height_m'])-q['liner_m'] > r['sector_inner_radius_m'], 'A bay reaches the inner hoop')
+    hatch_u, hatch_t, frame = _hatch_in_bay(s, q['hatch_collar_m'])
+    need(housing(s)[0][1] <= hatch_u-frame and hatch_u+frame <= q['forward_u_m'], 'The roof hatch does not fit between the front and the forward wall')
+    need(abs(hatch_t)*ceiling_r(s, dict(kind='exit'))+frame <= q['lock_length_m']/2*ceiling_r(s, dict(kind='exit'))/floor, 'The roof hatch reaches past the ring exit\'s ends')
+    need(q['hatch_clear_m'] >= q['limp_suited_person_m'], 'An unconscious person in a suit does not fit through the roof hatch')
+    strength = hatch_strength(s)
+    need(max(strength['collar_mpa'], strength['hoop_pull_mpa']) <= strength['allowable_mpa'], f'The inner hoop is too weak round the roof hatch: {strength}')
+    need(strength['latch_N'] <= q['hatch_latch_rated_N'], f"A latch of the roof hatch carries {strength['latch_N']:.0f} N")
     need(housing(s)[1][0]-0.02 > r['sector_inner_radius_m'], 'The parked front reaches the inner hoop')
-    need(all(leaf['u'][1] < housing(s)[0][1]-0.015 for leaf in front_leaves(s)), 'The parked leaves do not fit into their housing')
+    need(all(leaf['u'][1] < housing(s)[0][1]-LINTEL_SKIN_M for leaf in front_leaves(s)), 'The parked leaves do not fit into their housing')
     longest_latch_N = 0.0
     for j in (1, 2):
         rows = places(s, j)
@@ -363,7 +444,7 @@ def check(s):
             longest_latch_N = max(longest_latch_N, latch_load_N(s, p['length_m']))
     need(longest_latch_N <= q['latch_rated_N'], f'A latch carries {longest_latch_N:.0f} N under thrust')
     return dict(open=[p['id'] for j in (1, 2) for p in opened(s, j)], clear_m3={p['id']: round(clear_m3(s, p), 2) for j in (1, 2) for p in opened(s, j)},
-                latch_load_N=longest_latch_N, housing=housing(s), finished_mass=finished_mass(s)), failures
+                latch_load_N=longest_latch_N, housing=housing(s), hatch=hatch_strength(s), finished_mass=finished_mass(s)), failures
 
 
 if __name__ == '__main__':

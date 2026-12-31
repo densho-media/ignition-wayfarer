@@ -90,6 +90,7 @@ var _figure_stands_clear := true
 var automatic_doors: WfAutomaticDoors = null
 var bay_fronts: WfBayFronts = null
 var living_rooms: WfRoomsOfBothRings = null
+var ring_places: WfRingPlaces = null     # #397: the exit room of ring A and the chart table of ring B
 var living_rooms_check: WfLivingRoomsCheck = null
 var camera := Camera3D.new()
 var lamp := OmniLight3D.new()
@@ -335,6 +336,7 @@ func _ready() -> void:
 		airlock_visit = WfAirlockVisit.of(self)
 		add_child(airlock_visit)
 	living_rooms = WfRoomsOfBothRings.open(self, by_name)
+	ring_places = WfRingPlaces.open(self, by_name)
 	_environment(by_name)
 	field = WfFrameField.new(dyn, "SHIP", "DOCKED")
 	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), "DOCKED")
@@ -359,6 +361,8 @@ func _ready() -> void:
 	elif start_mode in ["EVA_AIRLOCK", "TRUNK_STATION"]:
 		_trunk_start(start_mode)
 	bay_fronts.begin()
+	if ring_places != null:
+		ring_places.arrive()
 	_hud()
 	learning = WfMakingPoints.of(by_name, layer, self, manifest)
 	if deadship_requested():
@@ -521,6 +525,10 @@ func _ready() -> void:
 		var suit_room_check := WfSuitRoomCheck.new()
 		suit_room_check.name = "WfSuitRoomCheck"
 		get_tree().root.add_child.call_deferred(suit_room_check)
+	if "--check-loop" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfLoopCheck") == null:
+		var loop_check := WfLoopCheck.new()
+		loop_check.name = "WfLoopCheck"
+		get_tree().root.add_child.call_deferred(loop_check)
 	if "--check-sound" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfSoundCheck") == null:
 		var sound_check := WfSoundCheck.new()
 		sound_check.name = "WfSoundCheck"
@@ -1108,6 +1116,7 @@ func resume() -> void:
 			airlock_visit.arrive(ls)
 		else:
 			_trunk_at(WfAirlockVisit.LINE_ID, lines[WfAirlockVisit.LINE_ID].length())
+	_come_back_to_the_exit_room()
 	var inspecting := WfInspection.wants_airlock()
 	if inspecting:
 		start_mode = "EVA_AIRLOCK"
@@ -1122,6 +1131,13 @@ func resume() -> void:
 	say(WfInspection.back_inside_line() if inspecting else WfSession.arrival_line())
 	WfInput.begin("interior")
 	print("WF_EXCURSION ready")
+
+func _come_back_to_the_exit_room() -> void:
+	if ring_places == null:
+		return
+	if WfSession.walk.get(WfRingExitRoom.CAME_IN, false) and move != "WALK":
+		_ring_start(0, WfSession.walk)
+	ring_places.arrive()
 
 func _explore_once_the_shift_is_over() -> void:
 	if worker == null or tour != null or WfFirstShift.under_way():
@@ -1346,7 +1362,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	# CTRL-001: dispatch on the action the player's binding names, never on a key.
 	var action: String = WfInput.action_of(e, ["excursion"])
-	if _at_a_console() and not action in ["exc.use", "exc.ops"]:
+	if (_at_a_console() or _held_by_a_place()) and not action in ["exc.use", "exc.ops"]:
 		return
 	if WfAssignments.takes(action):
 		get_viewport().set_input_as_handled()
@@ -1607,6 +1623,8 @@ func _step_closures(dt: float) -> void:
 	bay_fronts.step(dt)
 	if living_rooms != null:
 		living_rooms.step(dt)
+	if ring_places != null:
+		ring_places.step(dt)
 	for name in closures:
 		var c: Dictionary = closures[name]
 		c["value"] = move_toward(c["value"], c["target"], dt / CLOSURE_S)
@@ -1977,7 +1995,7 @@ func _step_walk(dt: float) -> void:
 	if walk_override != Vector3.INF:
 		d = walk_override
 		run = run_override
-	elif not _at_a_console():
+	elif not _at_a_console() and not _held_by_a_place():
 		var f := WfInput.strength("player.move_forward") - WfInput.strength("player.move_back")
 		var r := WfInput.strength("player.move_right") - WfInput.strength("player.move_left")
 		d -= b.z * f
@@ -2056,6 +2074,8 @@ func use() -> String:
 			return "mentor"
 		say(_nothing_here())
 		return ""
+	if _held_by_a_place():
+		return ring_places.use()
 	if deadship != null:
 		var dr := deadship.use()
 		if dr != "":
@@ -2074,6 +2094,8 @@ func use() -> String:
 		return "learn " + learning.advance(ls_i)
 	if w == WfLivingRooms.WALK_TARGET:
 		return living_rooms.use()
+	if w == WfRingPlaces.WALK_TARGET:
+		return ring_places.use()
 	if w == "mentor":
 		mentor.use()
 		return "mentor"
@@ -2190,6 +2212,8 @@ func _walk_target() -> String:
 		return "mentor"
 	if living_rooms != null and living_rooms.use_label() != "":
 		cand[WfLivingRooms.WALK_TARGET] = living_rooms.place_in_reach()
+	if ring_places != null and ring_places.use_label() != "":
+		cand[WfRingPlaces.WALK_TARGET] = ring_places.place_in_reach()
 	for id in cand:
 		var to: Vector3 = (cand[id] as Vector3) - actor.global_position
 		var score := to.length() + (0.0 if to.dot(fwd) > 0.0 or to.length() < 0.6 else 0.8)     # within 0.6 m: at hand whichever way
@@ -2251,6 +2275,8 @@ func ops() -> String:
 		return "back inside"
 	if airlock_visit != null and airlock_visit.ops() != "":
 		return "suit"
+	if ring_places != null and ring_places.ops() != "":
+		return "ring place"
 	if mentor != null and mentor.ops_label() != "":
 		mentor.ops()
 		return "mentor"
@@ -3162,6 +3188,8 @@ static func _without_numbers(text: String) -> String:
 func _page() -> Control:
 	if airlock_visit != null and airlock_visit.suit_view != null:
 		return airlock_visit.suit_view
+	if ring_places != null and ring_places.page() != null:
+		return ring_places.page()
 	if deadship != null and deadship.panel.visible:
 		return deadship.panel
 	if shared_air != null and shared_air.panel.visible:
@@ -3177,7 +3205,20 @@ func _page() -> Control:
 	return airlock_visit.page() if airlock_visit != null else null
 
 func _at_a_console() -> bool:
-	return _page() is WfTrainingConsole
+	return _page() is WfTrainingConsole or _page() is WfChartTable
+
+## In a suit below a ring's roof hatch, or at the chart table: the place moves the body and says what comes next.
+func _held_by_a_place() -> bool:
+	return ring_places != null and ring_places.busy()
+
+func _in_the_suit_room() -> bool:
+	return airlock_visit is WfSuitRoomVisit and airlock_visit.on_the_way() and airlock_visit.place() != "trunk"
+
+## Somebody at a machine, a table or a suit sees only what that moment needs; the engineer's lessons keep their marker and map.
+func _busy_with_one_thing() -> bool:
+	if _training():
+		return false
+	return _held_by_a_place() or _in_the_suit_room() or _at_a_console() or _page() != null and (mentor == null or _page() != mentor.card)
 
 ## On a phone a page takes the band between the top row and the touch buttons (WfPagePanel): the goal, prompt and map step aside while
 ## it is open (the page names the step and the next action, the touch buttons the actions) and come back when it closes. The player's
@@ -3186,9 +3227,13 @@ func _page_hud() -> void:
 	if not _ring_seen and ring_index() >= 0:
 		_ring_seen = true
 		ring_map.visible = true
-	var hide := WfInput.compact() and _page() != null or _at_a_console() or ending.showing
+	var one_thing := _busy_with_one_thing()
+	var hide := WfInput.compact() and _page() != null or one_thing or ending.showing
 	hud_goal.visible = not hide
-	hud_prompt.visible = not hide
+	hud_prompt.visible = not hide or (_held_by_a_place() or _in_the_suit_room()) and _page() == null
+	hud_status.modulate.a = 0.0 if one_thing else 1.0
+	if tour_pointer != null:
+		tour_pointer.visible = not one_thing
 	var hide_map := hide or WfInput.compact() and move != "WALK"
 	if hide_map and ring_map.visible:
 		ring_map.visible = false
@@ -3295,6 +3340,8 @@ func _hold_key(way: float) -> String:
 func _step_text() -> String:
 	if ctl.busy():
 		return "Hold still on the rail until the rings are ready."
+	if _held_by_a_place():
+		return ring_places.step_text()
 	if move == "WALK":
 		if _training() or mentor != null and (mentor.has_the_word() or _walk_target() == "mentor"):
 			return ""
@@ -3447,6 +3494,8 @@ func use_label() -> String:
 		if mentor != null and mentor.use_label() != "":
 			return "Use · " + mentor.use_label()
 		return ""
+	if _held_by_a_place():
+		return ring_places.use_label()
 	if deadship != null and deadship.use_label() != "":
 		return deadship.use_label()
 	if shared_air != null and shared_air.use_label() != "":
@@ -3459,6 +3508,8 @@ func use_label() -> String:
 		return "Use · %s" % (learning.next_label() if learning.open == ls_i else learning.short_offer(ls_i))
 	if w == WfLivingRooms.WALK_TARGET:
 		return living_rooms.use_label()
+	if w == WfRingPlaces.WALK_TARGET:
+		return ring_places.use_label()
 	if w == "mentor":
 		return "Use · " + mentor.use_label() if mentor.use_label() != "" else ""
 	if w == "ladder":
@@ -3480,6 +3531,8 @@ func _touch_controls() -> Dictionary:
 		return {}
 	if ship_map != null and ship_map.visible:
 		return {"move": "", "look": false, "actions": [], "utility": [["exc.map", "Close map"]], "probe": touch_probe, "panels": []}
+	if _page() is WfChartTable:
+		return {"move": "", "look": false, "actions": [], "utility": [["exc.use", "Close"]], "probe": touch_probe, "panels": [_page()]}
 	if _at_a_console():
 		return {"move": "", "look": false, "actions": [], "utility": [], "whole_screen": true, "probe": touch_probe, "panels": [_page()]}
 	var acts := []
@@ -3487,7 +3540,7 @@ func _touch_controls() -> Dictionary:
 	if u != "":
 		acts.append(["exc.use", u, "game" if _can_wait(u) else "primary_game"])
 	var listens := mentor != null and mentor.has_the_word()
-	if move == "WALK" and not _training() and not listens:
+	if move == "WALK" and not _training() and not listens and not _held_by_a_place():
 		acts.append(["exc.jump", "Jump", "game"])
 	elif float_push_label() != "":
 		acts.append(["exc.jump", float_push_label(), "game"])     # WF-6: let go / push off in the trunk
@@ -3505,8 +3558,14 @@ func _touch_controls() -> Dictionary:
 	if ending.showing:
 		return {"move": "1d" if move == "LINE" else "2d", "look": false, "actions": [["exc.use", u, "primary_game"], ["exc.ops", "Back inside", "game"]],
 			"utility": [["exc.eva", "Outside"], ["exc.helm", "Helm"]], "stick_hint": "back inside", "probe": touch_probe, "panels": [ending.card]}
+	if _held_by_a_place():
+		if ring_places.ops_label() != "":
+			acts.append(["exc.ops", ring_places.ops_label(), "game"])
+		return {"move": "", "look": true, "actions": acts, "utility": [], "probe": touch_probe, "panels": [hud_prompt].filter(_can_be_read)}
 	if mentor != null and mentor.ops_label() != "":
 		acts.append(["exc.ops", mentor.ops_label(), "game"])
+	elif ring_places != null and ring_places.ops_label() != "":
+		acts.append(["exc.ops", ring_places.ops_label(), "game"])
 	elif airlock_visit != null and airlock_visit.ops_label() != "":
 		acts.append(["exc.ops", airlock_visit.ops_label(), "game"])
 	elif move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
@@ -3542,7 +3601,7 @@ func touch_probe() -> Dictionary:
 
 ## The one prompt: a passing message, then what to do now, else what the keys do here.
 func _prompt_text() -> String:
-	var step := prompt if prompt != "" else _step_text()
+	var step := prompt if prompt != "" else "" if _something_to_do_here() else _step_text()
 	prompt = ""
 	var actions := _action_lines()
 	if step.contains(key("exc.use")):
@@ -3550,6 +3609,13 @@ func _prompt_text() -> String:
 	if WfInput.compact() and refusal_t > 0.0:
 		return refusal
 	return "\n".join([refusal if refusal_t > 0.0 else "", step, "  ·  ".join(actions)].filter(func(l): return l != ""))
+
+## At a machine, a table or a suit the way to the next stop would hide what a press does here.
+func _something_to_do_here() -> bool:
+	if move != "WALK" or _training() or _held_by_a_place():
+		return false
+	var target := _walk_target()
+	return target in [WfLivingRooms.WALK_TARGET, WfRingPlaces.WALK_TARGET] or target == "" and _learning_in_reach() >= 0
 
 func _action_lines() -> Array:
 	var the_buttons_say_it := WfInput.uses_touch_labels()
@@ -3570,6 +3636,9 @@ func _action_lines() -> Array:
 		if float_push_label() != "":
 			out.append("%s push off" % key("exc.jump"))
 		return out
+	if _held_by_a_place():
+		return [["exc.use", use_now], ["exc.ops", ring_places.ops_label()]].filter(func(act): return act[1] != "") \
+			.map(func(act): return "%s %s" % [key(act[0]), act[1]])
 	var target := _walk_target()
 	var ls_i := _learning_in_reach()
 	if deadship != null and deadship.use_label() != "" or shared_air != null and shared_air.use_label() != "" or ship_ops != null and ship_ops.use_label() != "":
@@ -3579,7 +3648,7 @@ func _action_lines() -> Array:
 	elif target == "mentor":
 		if use_now != "" and not mentor.card.visible:
 			out.append("%s %s" % [key("exc.use"), use_now])
-	elif target == WfLivingRooms.WALK_TARGET:
+	elif target in [WfLivingRooms.WALK_TARGET, WfRingPlaces.WALK_TARGET]:
 		out.append("%s %s" % [key("exc.use"), use_now])
 	elif target == "ladder":
 		out.append("%s climb the ladder" % key("exc.use"))
@@ -3587,7 +3656,7 @@ func _action_lines() -> Array:
 		var shut: bool = circ_doors[target]["target"] < 1.0
 		var which := "door " + target.trim_prefix("CIRC.") if _training() else "the door"
 		out.append("%s %s %s%s" % [key("exc.use"), "open" if shut else "close", which, ": " + _room_behind(target) if shut and not _training() else ""])
-	var ops_now := ""
+	var ops_now := ring_places.ops_label() if ring_places != null else ""
 	if ship_ops != null:
 		ops_now = ship_ops.ops_label()
 	elif shared_air != null:

@@ -1,10 +1,11 @@
 class_name WfSuitRoomPlan
 extends RefCounted
 ## The suit room beside the EVA airlock as data/suit_room.toml lays it out (wf_suit_room.json, PROTOTYPE), in the game's axes: the ways a body
-## takes through it and which of its suits the visitor wears. The room exists only with --with-suit-room.
+## takes through it and which of its suits the visitor wears. Without the room (--without-suit-room) the trunk leads straight into the airlock.
 
 const PART := "suit-room"
 const FILE := "res://generated/wf_suit_room.json"
+const SLOWS_BEFORE_THE_OPENING_M := 0.15
 const STEPS_BETWEEN := 6
 const WORN := "suit_worn"
 
@@ -52,8 +53,13 @@ static func stand(suit: int) -> Transform3D:
 	var front := faces(suit)
 	return Transform3D(Basis(Vector3.RIGHT.cross(front), Vector3.RIGHT, front), soles(suit))
 
-static func trunk_way(dt: float) -> WfLine:
-	return _line(plan()["trunk_passage"]["way"], "hatch", dt)
+## Straight along the trunk from where its rail lets go, then through the passage into the room.
+static func trunk_way(leaves_the_rail: Vector3, dt: float) -> WfLine:
+	var way: Array = plan()["trunk_passage"]["way"]
+	var opening := point(way[0]["at_m"])
+	var before_it := opening + (leaves_the_rail - opening).limit_length(SLOWS_BEFORE_THE_OPENING_M)
+	var along_the_trunk := [leaves_the_rail, before_it].map(func(at: Vector3): return {"at_m": [at.x, -at.z, at.y], "head": way[0]["head"], "phase": "trunk"})
+	return _line(along_the_trunk + way, "hatch", dt)
 
 static func climb_way(suit: int, dt: float) -> WfLine:
 	var middle: Array = [plan()["trunk_passage"]["way"][-1]]

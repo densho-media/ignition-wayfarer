@@ -1,7 +1,7 @@
 {
   "result": "PASS",
   "blender": "5.2.2 LTS",
-  "spec_hash": "2fc866b42d845aae5831faaa6c00ef82ff18c16b12047dc9dbb22d9d31a22f04",
+  "spec_hash": "3fd275f24580a21f2cc54b6c615875de61ff39de96a2f57c0956ef2a9d5c4da9",
   "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
   "configurations": {
     "COAST": {
@@ -116,7 +116,7 @@
         "primary_structure": 147,
         "architecture_assembly": 685,
         "hull_shell": 2,
-        "production_detail": 179,
+        "production_detail": 217,
         "fuel_tank": 13,
         "fuel_transfer_line": 54,
         "fuel_equipment": 19,
@@ -195,7 +195,7 @@
         "ring_fill": 6,
         "lookout_fixture": 14,
         "lookout_window": 4,
-        "ring_bay_fixture": 63,
+        "ring_bay_fixture": 64,
         "ring_bay_front": 18,
         "ring_bay_shut_front": 43,
         "circulation_corridor": 6,
@@ -458,7 +458,7 @@
         "primary_structure": 147,
         "architecture_assembly": 685,
         "hull_shell": 2,
-        "production_detail": 179,
+        "production_detail": 217,
         "fuel_tank": 13,
         "fuel_transfer_line": 54,
         "fuel_equipment": 19,
@@ -537,7 +537,7 @@
         "ring_fill": 6,
         "lookout_fixture": 14,
         "lookout_window": 4,
-        "ring_bay_fixture": 63,
+        "ring_bay_fixture": 64,
         "ring_bay_front": 18,
         "ring_bay_shut_front": 43,
         "circulation_corridor": 6,
@@ -800,7 +800,7 @@
         "primary_structure": 147,
         "architecture_assembly": 685,
         "hull_shell": 2,
-        "production_detail": 179,
+        "production_detail": 217,
         "fuel_tank": 13,
         "fuel_transfer_line": 54,
         "fuel_equipment": 19,
@@ -879,7 +879,7 @@
         "ring_fill": 6,
         "lookout_fixture": 14,
         "lookout_window": 4,
-        "ring_bay_fixture": 63,
+        "ring_bay_fixture": 64,
         "ring_bay_front": 18,
         "ring_bay_shut_front": 43,
         "circulation_corridor": 6,
@@ -1139,7 +1139,7 @@
         "primary_structure": 147,
         "architecture_assembly": 685,
         "hull_shell": 2,
-        "production_detail": 179,
+        "production_detail": 217,
         "fuel_tank": 13,
         "fuel_transfer_line": 54,
         "fuel_equipment": 19,
@@ -1218,7 +1218,7 @@
         "ring_fill": 6,
         "lookout_fixture": 14,
         "lookout_window": 4,
-        "ring_bay_fixture": 63,
+        "ring_bay_fixture": 64,
         "ring_bay_front": 18,
         "ring_bay_shut_front": 43,
         "circulation_corridor": 6,
@@ -1478,7 +1478,7 @@
         "primary_structure": 147,
         "architecture_assembly": 685,
         "hull_shell": 2,
-        "production_detail": 179,
+        "production_detail": 217,
         "fuel_tank": 13,
         "fuel_transfer_line": 54,
         "fuel_equipment": 19,
@@ -1557,7 +1557,7 @@
         "ring_fill": 6,
         "lookout_fixture": 14,
         "lookout_window": 4,
-        "ring_bay_fixture": 63,
+        "ring_bay_fixture": 64,
         "ring_bay_front": 18,
         "ring_bay_shut_front": 43,
         "circulation_corridor": 6,
@@ -1817,7 +1817,7 @@
         "primary_structure": 147,
         "architecture_assembly": 685,
         "hull_shell": 2,
-        "production_detail": 179,
+        "production_detail": 217,
         "fuel_tank": 13,
         "fuel_transfer_line": 54,
         "fuel_equipment": 19,
@@ -1896,7 +1896,7 @@
         "ring_fill": 6,
         "lookout_fixture": 14,
         "lookout_window": 4,
-        "ring_bay_fixture": 63,
+        "ring_bay_fixture": 64,
         "ring_bay_front": 18,
         "ring_bay_shut_front": 43,
         "circulation_corridor": 6,
@@ -2217,6 +2217,30 @@
       "authored": 0,
       "enabled": true
     },
+    "WF_DETAIL_RA_AIR.blend": {
+      "assembly": "RA.AIR",
+      "objects": 10,
+      "authored": 0,
+      "enabled": true
+    },
+    "WF_DETAIL_RA_EXIT_POST.blend": {
+      "assembly": "RA.EXIT.POST",
+      "objects": 5,
+      "authored": 0,
+      "enabled": true
+    },
+    "WF_DETAIL_RA_EXIT_STANDS.blend": {
+      "assembly": "RA.EXIT.STANDS",
+      "objects": 4,
+      "authored": 0,
+      "enabled": true
+    },
+    "WF_DETAIL_RA_EXIT_STORES.blend": {
+      "assembly": "RA.EXIT.STORES",
+      "objects": 4,
+      "authored": 0,
+      "enabled": true
+    },
     "WF_DETAIL_RA_EXT_AFT.blend": {
       "assembly": "RA.EXT.AFT",
       "objects": 8,
@@ -2355,6 +2379,18 @@
       "authored": 0,
       "enabled": true
     },
+    "WF_DETAIL_RB_NAV_CHART.blend": {
+      "assembly": "RB.NAV.CHART",
+      "objects": 7,
+      "authored": 0,
+      "enabled": true
+    },
+    "WF_DETAIL_RB_NAV_WATCH.blend": {
+      "assembly": "RB.NAV.WATCH",
+      "objects": 8,
+      "authored": 0,
+      "enabled": true
+    },
     "WF_DETAIL_RB_SEC.blend": {
       "assembly": "RB.SEC",
       "objects": 4,
@@ -2402,6 +2438,10 @@
         "RA2.SVC",
         "RA2.WRK",
         "RA3.GDN",
+        "RA.AIR",
+        "RA.EXIT.POST",
+        "RA.EXIT.STANDS",
+        "RA.EXIT.STORES",
         "RA.EXT.AFT",
         "RA.EXT.BLANKET.AFT",
         "RA.EXT.BLANKET.FWD",
@@ -2429,6 +2469,8 @@
         "RB.EXT.TRAY180.OUT",
         "RB.EXT.TRAY300.IN",
         "RB.EXT.TRAY300.OUT",
+        "RB.NAV.CHART",
+        "RB.NAV.WATCH",
         "RB.SEC",
         "RB.SPK",
         "RB.XFR"
@@ -2603,7 +2645,7 @@
             "nearest": "Crew_Tube_1_1_Arrest_Rail"
           },
           "zone_5": {
-            "margin_m": 0.1026,
+            "margin_m": 0.1017,
             "nearest": "Prod_RA1_BRT_Berth_2"
           },
           "zone_habitat": {
@@ -2731,7 +2773,7 @@
             "nearest": "Arch_HubSvc_Tray_T103"
           },
           "zone_5": {
-            "margin_m": 0.1026,
+            "margin_m": 0.1017,
             "nearest": "Prod_RB1_BRT_Berth_2"
           }
         },
@@ -5064,6 +5106,53 @@
       ],
       "direct_links": []
     },
+    "detail/WF_DETAIL_RA_AIR.blend": {
+      "generated_objects": 10,
+      "ids": [
+        "RA.AIR.CO2_TRAP",
+        "RA.AIR.FAN",
+        "RA.AIR.FAN_WHEEL",
+        "RA.AIR.FLOWS",
+        "RA.AIR.FRAME",
+        "RA.AIR.LETTERING",
+        "RA.AIR.LETTERING_PLATES",
+        "RA.AIR.OXYGEN_MAKER",
+        "RA.AIR.TRACE_FILTER",
+        "RA.AIR.WATER_MAKER"
+      ],
+      "direct_links": []
+    },
+    "detail/WF_DETAIL_RA_EXIT_POST.blend": {
+      "generated_objects": 5,
+      "ids": [
+        "RA.EXIT.POST.CONSOLE",
+        "RA.EXIT.POST.DRAWINGS",
+        "RA.EXIT.POST.LETTERING",
+        "RA.EXIT.POST.PERCH",
+        "RA.EXIT.POST.SCREENS"
+      ],
+      "direct_links": []
+    },
+    "detail/WF_DETAIL_RA_EXIT_STANDS.blend": {
+      "generated_objects": 4,
+      "ids": [
+        "RA.EXIT.STANDS.LADDER",
+        "RA.EXIT.STANDS.STANDS",
+        "RA.EXIT.STANDS.STEPS",
+        "RA.EXIT.STANDS.TETHER_POINTS"
+      ],
+      "direct_links": []
+    },
+    "detail/WF_DETAIL_RA_EXIT_STORES.blend": {
+      "generated_objects": 4,
+      "ids": [
+        "RA.EXIT.STORES.CONTENTS",
+        "RA.EXIT.STORES.LETTERING",
+        "RA.EXIT.STORES.LOCKERS",
+        "RA.EXIT.STORES.NET"
+      ],
+      "direct_links": []
+    },
     "detail/WF_DETAIL_RA_EXT_AFT.blend": {
       "generated_objects": 8,
       "ids": [
@@ -5271,6 +5360,33 @@
       "generated_objects": 1,
       "ids": [
         "RB.EXT.TRAY300.OUT.TRAYS"
+      ],
+      "direct_links": []
+    },
+    "detail/WF_DETAIL_RB_NAV_CHART.blend": {
+      "generated_objects": 7,
+      "ids": [
+        "RB.NAV.CHART.BAND",
+        "RB.NAV.CHART.CHART_SURFACE",
+        "RB.NAV.CHART.CHART_TABLE",
+        "RB.NAV.CHART.COURSE_LINE",
+        "RB.NAV.CHART.LEDGE",
+        "RB.NAV.CHART.PORTAL",
+        "RB.NAV.CHART.SKY_PANEL"
+      ],
+      "direct_links": []
+    },
+    "detail/WF_DETAIL_RB_NAV_WATCH.blend": {
+      "generated_objects": 8,
+      "ids": [
+        "RB.NAV.WATCH.BAND",
+        "RB.NAV.WATCH.COURSE_LINE",
+        "RB.NAV.WATCH.LEDGE",
+        "RB.NAV.WATCH.PORTAL",
+        "RB.NAV.WATCH.VIEW_AHEAD",
+        "RB.NAV.WATCH.VIEW_AHEAD_RIM",
+        "RB.NAV.WATCH.WATCH_CONSOLE",
+        "RB.NAV.WATCH.WATCH_SEATS"
       ],
       "direct_links": []
     },
@@ -6724,11 +6840,14 @@
       ]
     },
     "subsystems/WF_HABITAT_A.blend": {
-      "generated_objects": 653,
+      "generated_objects": 661,
       "ids": [
         "Arch_ECLSS_A1",
         "Arch_ECLSS_A2",
         "Arch_ECLSS_A3",
+        "Bay_1_060",
+        "Bay_1_075",
+        "Bay_1_150",
         "Crew_Tube_1_1",
         "Crew_Tube_1_1_Arrest_Rail",
         "Crew_Tube_1_1_Arrest_Rail_Brackets",
@@ -7073,8 +7192,9 @@
         "Ring_1_Bay_075near_Front_1",
         "Ring_1_Bay_075near_Front_2",
         "Ring_1_Bay_075near_Front_3",
-        "Ring_1_Bay_075near_Hatch",
         "Ring_1_Bay_075near_Hatch_Collar",
+        "Ring_1_Bay_075near_Hatch_Cover",
+        "Ring_1_Bay_075near_Hatch_Rails",
         "Ring_1_Bay_075near_Hatch_Wheel",
         "Ring_1_Bay_075near_Latch_Sockets",
         "Ring_1_Bay_075near_Light",
@@ -7344,6 +7464,10 @@
         "WF.DETAIL.M7.RA1",
         "WF.DETAIL.M7.SPK",
         "WF.DETAIL.M7.XFR",
+        "WF.DETAIL.RA.AIR",
+        "WF.DETAIL.RA.EXIT.POST",
+        "WF.DETAIL.RA.EXIT.STANDS",
+        "WF.DETAIL.RA.EXIT.STORES",
         "WF.DETAIL.RA.EXT.AFT",
         "WF.DETAIL.RA.EXT.BLANKET.AFT",
         "WF.DETAIL.RA.EXT.BLANKET.FWD",
@@ -7395,6 +7519,10 @@
         "detail/WF_DETAIL_RA2_SVC.blend",
         "detail/WF_DETAIL_RA2_WRK.blend",
         "detail/WF_DETAIL_RA3_GDN.blend",
+        "detail/WF_DETAIL_RA_AIR.blend",
+        "detail/WF_DETAIL_RA_EXIT_POST.blend",
+        "detail/WF_DETAIL_RA_EXIT_STANDS.blend",
+        "detail/WF_DETAIL_RA_EXIT_STORES.blend",
         "detail/WF_DETAIL_RA_EXT_AFT.blend",
         "detail/WF_DETAIL_RA_EXT_BLANKET_AFT.blend",
         "detail/WF_DETAIL_RA_EXT_BLANKET_FWD.blend",
@@ -7408,11 +7536,13 @@
       ]
     },
     "subsystems/WF_HABITAT_B.blend": {
-      "generated_objects": 598,
+      "generated_objects": 602,
       "ids": [
         "Arch_ECLSS_B1",
         "Arch_ECLSS_B2",
         "Arch_ECLSS_B3",
+        "Bay_2_090",
+        "Bay_2_105",
         "Crew_Tube_2_1",
         "Crew_Tube_2_1_Arrest_Rail",
         "Crew_Tube_2_1_Arrest_Rail_Brackets",
@@ -7984,6 +8114,8 @@
         "WF.DETAIL.RB.EXT.TRAY180.OUT",
         "WF.DETAIL.RB.EXT.TRAY300.IN",
         "WF.DETAIL.RB.EXT.TRAY300.OUT",
+        "WF.DETAIL.RB.NAV.CHART",
+        "WF.DETAIL.RB.NAV.WATCH",
         "WF.DETAIL.RB.SEC",
         "WF.DETAIL.RB.SPK",
         "WF.DETAIL.RB.XFR",
@@ -8027,6 +8159,8 @@
         "detail/WF_DETAIL_RB_EXT_TRAY180_OUT.blend",
         "detail/WF_DETAIL_RB_EXT_TRAY300_IN.blend",
         "detail/WF_DETAIL_RB_EXT_TRAY300_OUT.blend",
+        "detail/WF_DETAIL_RB_NAV_CHART.blend",
+        "detail/WF_DETAIL_RB_NAV_WATCH.blend",
         "detail/WF_DETAIL_RB_SEC.blend",
         "detail/WF_DETAIL_RB_SPK.blend",
         "detail/WF_DETAIL_RB_XFR.blend"

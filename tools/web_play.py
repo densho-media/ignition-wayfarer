@@ -71,8 +71,9 @@ ASSIGNMENTS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--',
 FLIGHT_EXERCISES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-flight-exercises', '--tour']
 FIRST_SHIFT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-first-shift', '--shift']
 RING_EXIT_CHECK = ['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--quit-after', '60000', '--', '--check-ring-exit']
-AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--tour']
-SUIT_ROOM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-suit-room', '--with-suit-room', '--tour']
+AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--without-suit-room', '--tour']
+SUIT_ROOM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-suit-room', '--tour']
+LOOP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-loop', '--tour']
 MAKING_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-making', '--with-ring-b-making', '--tour']
 SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
@@ -456,6 +457,10 @@ def suit_room_result(log):
     return marked_result(log, 'WF_GODOT_SUIT_ROOM')
 
 
+def loop_result(log):
+    return marked_result(log, 'WF_GODOT_LOOP')
+
+
 def sound_result(log):
     return marked_result(log, 'WF_GODOT_SOUND')
 
@@ -566,6 +571,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('first_shift_skipped', [], [*FIRST_SHIFT_CHECK, '--straight-through'], first_shift_result, False),
     NativeCheck('ring_exit', [], RING_EXIT_CHECK, ring_exit_result, False),
     NativeCheck('airlock', [], AIRLOCK_CHECK, airlock_result, False),
+    *(NativeCheck(f'loop_{part}', [], [*LOOP_CHECK, f'--only={part}'], loop_result, False) for part in ('touch', 'rooms', 'keys')),
     NativeCheck('suit_room', [], SUIT_ROOM_CHECK, suit_room_result, False),
     NativeCheck('sound', [], SOUND_CHECK, sound_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),

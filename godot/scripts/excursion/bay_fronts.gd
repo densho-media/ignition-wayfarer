@@ -1,7 +1,6 @@
 class_name WfBayFronts
 extends RefCounted
-## The fronts of the opened ring bays: parked overhead while the rings turn steadily, down and latched whenever they do not, and for the
-## trainings, whose air model holds with the bays shut. A front waits for whoever stands in its bay. Display only, PROTOTYPE values.
+## The fronts of the opened ring bays: parked overhead while the rings turn steadily, down and latched whenever they do not. A front waits for whoever stands in its bay, unless the bay is sealed on purpose (WfRingExitRoom). Display only, PROTOTYPE values.
 
 const TRAVEL_S := 3.0
 const LATCHED := 1.0
@@ -26,7 +25,7 @@ func _bay(ring: int, rec: Dictionary, by_source: Dictionary) -> Dictionary:
 			push_error("RING-BAYS: front leaf %s is not in the package" % leaf["name"])
 			continue
 		leaves.append({"node": node, "parked": node.basis, "shut_scale": 1.0 / float(leaf["parked_scale"])})
-	return {"id": rec["id"], "map_name": rec["map_name"], "name": rec["name"], "ring": ring, "rec": rec, "leaves": leaves, "colliders": [], "shut": 0.0}
+	return {"id": rec["id"], "map_name": rec["map_name"], "name": rec["name"], "ring": ring, "rec": rec, "leaves": leaves, "colliders": [], "shut": 0.0, "sealed": false}
 
 func build(builder: WfExcursionBuild) -> void:
 	for bay in bays:
@@ -42,9 +41,12 @@ func begin() -> void:
 
 func step(dt: float) -> void:
 	for bay in bays:
-		var goal := LATCHED if _wanted_shut() and not _occupied(bay) else 0.0
+		var goal := LATCHED if bay["sealed"] or _wanted_shut() and not _occupied(bay) else 0.0
 		if bay["shut"] != goal:
 			set_shut(bay, move_toward(bay["shut"], goal, dt / TRAVEL_S))
+
+func seal(bay: Dictionary, sealed: bool) -> void:
+	bay["sealed"] = sealed
 
 func here() -> Dictionary:
 	if _host.move != "WALK":
@@ -66,7 +68,7 @@ func all_latched() -> bool:
 	return bays.all(func(bay): return bay["shut"] == LATCHED)
 
 func _wanted_shut() -> bool:
-	return WfExcursion.training_requested() or _host.ctl.ring_state != "ROTATING" or _host.ctl.queue.has("RINGS_SPIN_DOWN")
+	return _host.ctl.ring_state != "ROTATING" or _host.ctl.queue.has("RINGS_SPIN_DOWN")
 
 func _occupied(bay: Dictionary) -> bool:
 	if _host.move == "WALK" and _stands_in(bay, WfFrames.ring_index(_host.walk_zone), _host.actor.global_position, UNDER_THE_FRONT_M):

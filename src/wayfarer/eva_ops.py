@@ -28,6 +28,8 @@ import eva_system as ev
 import eva_tour
 import forward_shield
 import front_lances
+import ring_bays
+import ring_circulation
 import ring_crossing
 import spec
 import vertex_cluster
@@ -221,19 +223,32 @@ def brow_inspection(s, space, c, handrail_dx):
 
 def ring_exit(s, c, end, allocation, worn, budget):
     """The way between ring A's roof hatch and the main airlock (src/wayfarer/ring_crossing.py), Godot axes: a knot is `rail point, ahead, away`,
-    the ones on the ring from the ring's centre at its zero angle. The aids are what somebody who let go could still use."""
-    plan = ring_crossing.plan(s, c, ship_axes(end['p']))
+    the ones on the ring from the ring's centre at its index. The aids are what somebody who let go could still use."""
+    plan = ring_crossing.plan(s, c, ship_axes(end['p'])); hatch = ring_crossing.roof_hatch(s, c)
     knots = lambda rows: [' '.join(f'{v:.4f}' for q in row for v in g(q)) for row in rows]
     aid = lambda id_, dv_m_s, axes, kg: dict(id=id_, dv_m_s=round(dv_m_s, 3), push_m_s2=round(axes['+Fz']['max']/kg, 4))
     kg = budget['suited_crew_wet_kg']; land = plan['still'][0]; speed = abs(plan['rate_rad_s'])*(c['hoop_r_m']+c['body_off_rail_m'])
-    return dict(status='PROTOTYPE, SIMULATION_ONLY; drawn by the runtime only, the engineering model is unchanged. Emergency and practice: stopping the ring stays the fallback',
-                rotor=f"WF.ROTOR.{c['rotor']}", centre_x_m=plan['centre_x_m'], rate_rad_s=plan['rate_rad_s'], spoke_deg=c['spoke_deg'],
-                hatch=dict(p=g(ring_crossing.along_ship(c['hatch_u_m'], plan['let_go']['roof_r_m'], c['hatch_deg'])), out=g(ring_crossing.minus(ring_crossing.out(c['hatch_deg']))), clear_m=c['hatch_clear_m']),
+    return dict(status='PROTOTYPE, SIMULATION_ONLY; the rails are drawn by the runtime only. Emergency and practice: stopping the ring stays the fallback',
+                rotor=f"WF.ROTOR.{c['rotor']}", centre_x_m=plan['centre_x_m'], rate_rad_s=plan['rate_rad_s'], spoke_deg=ring_crossing.spoke_stands_deg(s, c),
+                hatch=dict(p=g(ring_crossing.along_ship(hatch['u_m'], plan['let_go']['roof_r_m'], hatch['deg'])), out=g(ring_crossing.minus(ring_crossing.out(hatch['deg']))), clear_m=hatch['clear_m'],
+                           cover=f"{hatch['object']}_Hatch_Cover", wheel=f"{hatch['object']}_Hatch_Wheel", slides_rad=hatch['slides_rad']),
                 roof=[g(p) for p in plan['roof']], ring=knots(plan['ring']), still=knots(plan['still']), step=dict(lands_deg=c['step_lands_deg'], takes_s=c['step_over_s'],
                 arms_take_n=round(kg*speed/c['step_over_s'], 1)), hoop=dict(x_m=land[0][0], r_m=c['hoop_r_m']), body_off_rail_m=c['body_off_rail_m'], strap_m=c['strap_m'], fast_forward=c['fast_forward'],
-                ends_at=end['id'], let_go=plan['let_go'],
+                ends_at=end['id'], room=ring_exit_room(s, c['rotor'], hatch), let_go=plan['let_go'],
                 aids=[aid('JETS', budget['dv_suit_reserve_alone_m_s'], allocation['suit_reserve']['axes'], kg), aid('DRONE', budget['dv_docked_drone_gas_m_s'], allocation['docked']['axes'], budget['docked_kg']),
                       aid('BACKPACK', worn['dv_m_s'], worn['allocation']['axes'], worn['worn_kg'])])
+
+
+def ring_exit_room(s, ring, hatch):
+    """The room under the hatch with the ring at its index: where the feet of its suits stand (detail pack ring_a_exit), which way each one looks, and the deck below the hatch."""
+    room = s['detail_packs']['ring_a_exit']['params']['exit']; floor_r = ring_circulation.floor_r(s)
+    bay_deg = ring_crossing.at_index_deg(s, ring, next(q['at_deg'] for q in ring_bays.places(s, ring) if q['id'] == room['place']))
+
+    def stand(q):
+        turn, deg = math.radians(q['face_deg']), bay_deg+math.degrees((room['middle_m']+q['along_m'])/floor_r)
+        looks = ring_crossing.mix((-math.cos(turn), ring_crossing.AXIS), (-math.sin(turn), ring_crossing.spinward(deg)))
+        return dict(at=g(ring_crossing.along_ship(q['u_m'], floor_r, deg)), looks=g(looks))
+    return dict(place=room['place'], under_the_hatch=g(ring_crossing.along_ship(hatch['u_m'], floor_r, hatch['deg'])), stands=[stand(q) for q in room['stands']])
 
 
 def ship(s):

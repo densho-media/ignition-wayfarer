@@ -1,6 +1,6 @@
 class_name WfSuitRoomCheck
 extends WfAirlockCheck
-## Headless check of the way outside through the suit room (-- --check-suit-room --with-suit-room --tour): from the trunk into the drum by the
+## Headless check of the way outside through the suit room (-- --check-suit-room --tour): from the trunk into the drum by the
 ## touch buttons, into a suit and out again, into it once more, the three checks by Use and by the drawn places, held back by tugs, soles first
 ## into the airlock, the pressure cycle and out to the station, back the same way to the stand and out of the suit. Then a reload in the room,
 ## a direct spacewalk that ends in the room, and the whole way in once more by keys. Prints one WF_GODOT_SUIT_ROOM line and quits.

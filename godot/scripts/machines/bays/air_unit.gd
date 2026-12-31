@@ -1,9 +1,9 @@
 extends WfMachine
-## The air unit of a ring in its life-support bay: the fan, and what the CO2 of the people in the ring does with it and without it. Once both rings
+## The air unit of a ring in its air bay: the fan, and what the CO2 of the people in the ring does with it and without it. Once both rings
 ## have one, each can lend the other its fan or carry all twelve alone (WfRingLending).
 
 const EQUIPMENT := "CO2"
-const IN_BOTH_RINGS := ["Prod_RA3_GDN_ECLSS", "Prod_RB_AIR_Fan"]
+const IN_BOTH_RINGS := ["Prod_RA_AIR_Fan", "Prod_RB_AIR_Fan"]
 
 var lending: WfRingLending = null
 
@@ -11,6 +11,8 @@ func _init() -> void:
 	name = "Air unit"
 	icon = "fan"
 	bay = IN_BOTH_RINGS[0]
+	reach_m = 2.4
+	sign_above_deck_m = 2.09
 
 func settle_in(points: WfMachinePoints) -> void:
 	if WfMachinePoints.shows_closed_bays() or IN_BOTH_RINGS.all(func(one): return points.part(one) != null):

@@ -72,9 +72,11 @@ CHECKS = [
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     dict(name='ring-exit', args=['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--quit-after', '60000', '--', '--check-ring-exit'],
          scene='scenes/eva_ops.tscn', marker='"result":"PASS"'),
-    dict(name='airlock', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-airlock', '--tour'],
+    dict(name='airlock', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-airlock', '--without-suit-room', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
-    dict(name='suit-room', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-suit-room', '--with-suit-room', '--tour'],
+    dict(name='suit-room', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-suit-room', '--tour'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='loop', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '120000', '--', '--check-loop', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # WF-9 (#93): fly while exploring: the runtime flight replays #88, warp leaves it unchanged, the helm's touch buttons fly it, the
     # visitor walks away and goes outside and comes back to the same time and trajectory, reload, the distance test; WF_GODOT_FLIGHT.

@@ -32,7 +32,7 @@ static func add_line(host_: WfExcursion, passage: Dictionary, dt: float) -> void
 	var out := WfEvaPkg.v(WfEvaPkg.load_package()["ship"]["route"]["rail_up"]).normalized()
 	board.marks[LINE_ID] = from_s
 	if WfSuitRoomPlan.on():
-		host_.lines[LINE_ID] = WfSuitRoomPlan.trunk_way(dt)
+		host_.lines[LINE_ID] = WfSuitRoomPlan.trunk_way(node[0], dt)
 		return
 	var port := Vector3.RIGHT * float(passage["x"])
 	var way := WfLine.new()
@@ -137,9 +137,12 @@ func ops() -> String:
 		return "suit view"
 	if ops_label() == "":
 		return ""
-	suit_view = WfSuitView.open_over(host.layer, use)
-	suit_view.closed.connect(func(): suit_view = null)
+	take_the_suit_apart(use)
 	return "take the suit apart"
+
+func take_the_suit_apart(climb_in: Callable) -> void:
+	suit_view = WfSuitView.open_over(host.layer, climb_in)
+	suit_view.closed.connect(func(): suit_view = null)
 
 func ops_label() -> String:
 	var engineer_asks := host.mentor != null and host.mentor.ops_label() != ""

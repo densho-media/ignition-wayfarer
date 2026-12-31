@@ -4,7 +4,7 @@ PROTOTYPE, SIMULATION_ONLY; standard library only. Placements in data/eva_ops.to
     python3 src/wayfarer/ring_crossing.py      # lengths, clearances and the let-go table
 
 Ship frame, metres, +X bow, +Z dorsal; azimuth about the ship axis from +Y towards +Z. The part on the ring is given from the ring's
-centre at its zero angle and turns with it. A knot is (rail point, ahead, away): the body lies along `ahead`, its back towards `away`.
+centre as the ship is modelled, with the ring at its index, and turns with it. A knot is (rail point, ahead, away): the body lies along `ahead`, its back towards `away`.
 """
 import math
 import tomllib
@@ -17,6 +17,7 @@ import eva_ship
 import forward_shield
 import habitat_ring
 import hull_geometry
+import ring_bays
 import rotor_interface
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,15 +60,28 @@ def spoke(s, c):
     return min(spokes, key=lambda k: abs(math.degrees(k['angle'])-c['spoke_deg']))
 
 
+def at_index_deg(s, rotor, ring_deg):
+    return ring_deg+s['prototype']['rotor_phase_deg'][rotor-1]
+
+
+def spoke_stands_deg(s, c):
+    return at_index_deg(s, c['rotor'], c['spoke_deg'])
+
+
+def roof_hatch(s, c):
+    hatch = ring_bays.roof_hatch(s, c['rotor'])
+    return dict(hatch, deg=at_index_deg(s, c['rotor'], hatch['deg']))
+
+
 def roof_way(s, c):
     """Where the boots go on the ring's inner hoop: from beside the hatch to the foot of the spoke's forward rail."""
-    k = spoke(s, c); r = k['r1']; start_deg = c['hatch_deg']-math.degrees(c['start_beside_hatch_m']/r)
+    k = spoke(s, c); r = k['r1']; hatch = roof_hatch(s, c); start_deg = hatch['deg']-math.degrees(c['start_beside_hatch_m']/r)
     foot_u = k['u']+k['radius']+c['rail_stand_off_m']+c['body_off_rail_m']
-    return [along_ship(c['hatch_u_m'], r, start_deg), along_ship(foot_u, r, c['spoke_deg'])]
+    return [along_ship(hatch['u_m'], r, start_deg), along_ship(foot_u, r, spoke_stands_deg(s, c))]
 
 
 def spoke_rail(s, c):
-    k = spoke(s, c); begins_r_m = k['r1']-c['rail_begins_over_roof_m']; a = c['spoke_deg']; u = k['u']+k['radius']+c['rail_stand_off_m']; lean = unit(mix((0.45, AXIS), (-1.0, out(a))))
+    k = spoke(s, c); begins_r_m = k['r1']-c['rail_begins_over_roof_m']; a = spoke_stands_deg(s, c); u = k['u']+k['radius']+c['rail_stand_off_m']; lean = unit(mix((0.45, AXIS), (-1.0, out(a))))
     lean_away = unit(mix((1.0, AXIS), (0.45, out(a)))); straight = (minus(out(a)), AXIS)
     return [(along_ship(u, begins_r_m, a), *straight), (along_ship(u, c['hub_rail_r_m']+2.0, a), *straight),
             (along_ship(c['hub_rail_u_m'], c['hub_rail_r_m'], a), lean, lean_away)]
@@ -179,7 +193,7 @@ def let_go(s, c):
     roof = spoke(s, c)['r1']; rim = habitat_ring.outer(s); shade = forward_shield.shield_radius(s); w = habitat_ring.omega(s); rows = []
     for q in c['let_go']:
         meets = 'ROOF' if q['r_m'] < roof and q['u_m'] < habitat_ring.sweep_half(s) else 'OPEN'; there = flight(s, q['r_m'], roof if meets == 'ROOF' else shade)
-        rows.append(dict(id=q['id'], u_m=q['u_m'], r_m=q['r_m'], deg=c['spoke_deg'], speed_m_s=w*q['r_m'], weight_g=in_g(s, c, q['r_m']), stay_m_s2=w*w*q['r_m'], meets=meets,
+        rows.append(dict(id=q['id'], u_m=q['u_m'], r_m=q['r_m'], deg=spoke_stands_deg(s, c), speed_m_s=w*q['r_m'], weight_g=in_g(s, c, q['r_m']), stay_m_s2=w*w*q['r_m'], meets=meets,
                          after_s=there['after_s'], onto_the_ring_m_s=there['onto_the_ring_m_s'] if meets == 'ROOF' else None))
     return dict(places=rows, shadow_r_m=shade, roof_r_m=roof, rim_r_m=rim)
 

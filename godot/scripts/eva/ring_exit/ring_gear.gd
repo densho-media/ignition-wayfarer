@@ -1,7 +1,7 @@
 class_name WfRingGear
 extends RefCounted
-## What the way out of a turning ring needs and the ship does not have yet, drawn by the runtime only (PROTOTYPE, SIMULATION_ONLY): the hatch in
-## the roof, one handrail on the ring, the still hoop and handrail to the main airlock, and the two tethers on them.
+## What the way out of a turning ring needs and the ship does not have yet, drawn by the runtime only (PROTOTYPE, SIMULATION_ONLY): one
+## handrail on the ring, the still hoop and handrail to the main airlock, and the two tethers on them.
 
 const RAIL_RADIUS_M := 0.022
 const HOLDS_EVERY_M := 3.0
@@ -20,7 +20,6 @@ func _init(spec: Dictionary, ring_rail: WfRingRail, still_rail: WfRingRail) -> v
 	_draw_rail(on_ring, ring_rail, RAIL, 0.0)
 	_draw_rail(still, still_rail, STILL_RAIL, still_rail.long_m * 0.36)
 	_draw_hoop(spec["hoop"])
-	_draw_hatch(spec["hatch"])
 	_draw_roof_line(spec["roof"])
 	for ink in STRAPS:
 		var strap := _rod(Vector3.ZERO, Vector3.UP, STRAP_RADIUS_M, ink)
@@ -69,33 +68,6 @@ func _draw_hoop(hoop: Dictionary) -> void:
 	drawn.material_override = WfShipPaint.glowing(STILL_RAIL, 0.35, 0.5)
 	drawn.transform = Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3.RIGHT * float(hoop["x_m"]))
 	still.add_child(drawn)
-
-func _draw_hatch(hatch: Dictionary) -> void:
-	var out := WfEvaPkg.v(hatch["out"])
-	var frame := Transform3D(Basis(Vector3.RIGHT, out, Vector3.RIGHT.cross(out)), WfEvaPkg.v(hatch["p"]))
-	var half := float(hatch["clear_m"]) * 0.5
-	var lid := MeshInstance3D.new()
-	var plate := CylinderMesh.new()
-	plate.top_radius = half
-	plate.bottom_radius = half + 0.03
-	plate.height = 0.07
-	plate.radial_segments = 48
-	lid.mesh = plate
-	lid.material_override = WfShipPaint.matt(LID)
-	lid.transform = frame.translated_local(Vector3.UP * 0.05)
-	on_ring.add_child(lid)
-	var edge := MeshInstance3D.new()
-	var collar := TorusMesh.new()
-	collar.inner_radius = half + 0.01
-	collar.outer_radius = half + 0.09
-	collar.rings = 48
-	collar.ring_segments = 8
-	edge.mesh = collar
-	edge.material_override = WfShipPaint.glowing(RAIL, 0.25, 0.5)
-	edge.transform = frame.translated_local(Vector3.UP * 0.05)
-	on_ring.add_child(edge)
-	var grip := frame.translated_local(Vector3.UP * 0.16)
-	on_ring.add_child(_rod(grip * Vector3(-0.18, 0, 0), grip * Vector3(0.18, 0, 0), RAIL_RADIUS_M, RAIL))
 
 func _draw_roof_line(way: Array) -> void:
 	on_ring.add_child(_rod(roof_clip(way, 0.0), roof_clip(way, 1.0), RAIL_RADIUS_M * 0.6, RAIL))

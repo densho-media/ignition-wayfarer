@@ -8,7 +8,7 @@ const SHIP_SESSION_KEY = 'wayfarerSession';                  // godot/scripts/se
 const FIRST_ABOARD = 'inspection';
 const NAMES = { luna: 'On the Moon', lift: 'Up Luna Lift', harbor: 'Through Luna Harbor', yard: 'At Luna Yard', inspection: 'Aboard, and your first inspection',
   habitats: 'The habitats', experiments: 'The experiments', flight: 'Flying the ship' };
-export const INSPECTION_LABELS = { select: 'select the inspection at the work station', suit: 'suit up at the EVA airlock', exit: 'go outside',
+export const INSPECTION_LABELS = { select: 'select the inspection at the work station', suit: 'suit up in the suit room', exit: 'go outside',
   handrail: 'reach the handrail anchor', handoff: 'hand control to the drone', observe: 'observe the component with the drone',
   return: 'take control back', recover: 'recover the drone onto the suit', reenter: 're-enter at the airlock' };
 const INSPECTION_STEPS = Object.keys(INSPECTION_LABELS);

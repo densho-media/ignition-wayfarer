@@ -1,10 +1,10 @@
 # Detail pack ring_a_air_bay (docs/MODULES.md): the ring's air unit in the bay at 150 degrees of ring A, open to view behind the bay's clear front.
-# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice; place of a part = metres along the ring from 150 degrees.
+# Every value is a PROTOTYPE choice; place of a part = metres along the ring from 150 degrees.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

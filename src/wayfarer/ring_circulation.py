@@ -159,15 +159,16 @@ def walking_segments(s, j):
 
 # ---------- doors and compartments --------------------------------------------------------------------------------------------------------------
 
-def compartments(s, j):
-    """Pressure compartments of ring j: the sectors and two corridor halves per fill (split at the spoke-node bulkhead)."""
+def compartments(s, j, with_bays=True):
+    """Pressure compartments of ring j: the sectors and two corridor halves per fill (split at the spoke-node bulkhead), each with the air of the
+    bays that open into it unless with_bays is off."""
     out = []
     for q in habitat_ring.sectors(s):
         if q['ring'] == j:
             out.append(dict(id=f"{'AB'[j-1]}{q['index']}", kind='sector', name=q['name'], function=q['function'], gross_m3=q['gross_m3']))
     for f in fills(s, j):
         for half, (t0, t1) in (('a', (f['t0'], f['tn'])), ('b', (f['tn'], f['t1']))):
-            out.append(dict(id=f"{'AB'[j-1]}C{f['fill']}{half}", kind='corridor', fill=f['fill'], t0=t0, t1=t1, gross_m3=cavity_m3(s, t1-t0)+open_air_m3(s, j, t0, t1)))
+            out.append(dict(id=f"{'AB'[j-1]}C{f['fill']}{half}", kind='corridor', fill=f['fill'], t0=t0, t1=t1, gross_m3=cavity_m3(s, t1-t0)+open_air_m3(s, j, t0, t1, with_bays)))
     return out
 
 
@@ -201,9 +202,9 @@ def cavity_m3(s, dt):
     return (u1-u0)*habitat_ring.annulus_area_factor(r0, r1)*dt
 
 
-def open_air_m3(s, j, t0, t1):
-    """Air of the rooms that have no front of their own. A bay's air counts apart: the air model holds with the bays' fronts down (ring_bays)."""
-    return sum(q['clear_m3'] for q in openings_in(s, j, dict(t0=t0, t1=t1)) if not q.get('front'))
+def open_air_m3(s, j, t0, t1, with_bays=True):
+    """Air of the rooms in the corridor's wall. A bay breathes with its corridor, also behind its front, which holds things and not air."""
+    return sum(q['clear_m3'] for q in openings_in(s, j, dict(t0=t0, t1=t1)) if with_bays or not q.get('front'))
 
 
 def corridor_m3(s, j=None):
