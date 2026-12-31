@@ -866,7 +866,7 @@ def helm_leg(page, state, until, button, pick_from_menu, tap_at, centre, scene, 
             tap_at(centre(faster[2]))
         time.sleep(0.6)
     def ran_two_seconds_at_pace(flight):
-        return flight.get('warp', 0) >= 1000 and flight['met_s'] > h0['flight']['met_s'] + 2 * flight['warp']
+        return any(entry[1] == 'warp' and entry[2] >= 1000 and flight['met_s'] > entry[0] + 2 * entry[2] for entry in flight.get('log', []))
     h1 = wait_sess(lambda s_: ran_two_seconds_at_pace(s_.get('flight', {})), 60)
     record_check('helm: Faster runs the mission clock thousands of times faster', h1, flight=(h1 or sess()).get('flight', {}))
     fps = []
