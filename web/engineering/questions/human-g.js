@@ -13,6 +13,7 @@ function hold(lasting_s, lastingWords, body = {}) {
 }
 
 askQuestion({
+  controls: '.who', below: 'Burnmods and limits',
   steps: [
     { where: 'rings', say: 'The crew lives in these two rings. When the engines push, the push goes through every body on board.' },
     { go: 'Look at one person', say: 'Everybody gets heavier. Lying on a couch is the best way to bear it.',

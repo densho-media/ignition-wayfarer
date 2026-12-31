@@ -26,6 +26,7 @@ const steps = [
 ];
 
 askQuestion({
+  controls: '.fw-bar', below: 'switch parts off',
   steps,
   open: async () => {
     if (!sim.ready) await sim.begin();

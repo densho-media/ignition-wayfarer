@@ -9,6 +9,7 @@ const tonnes = t => (Math.round(t / 100) * 100).toLocaleString('en');
 const NONE = {}, BEST_ALONE = { [SQUEEZE]: 'L2', [DELIVER]: 'L2' };
 
 askQuestion({
+  controls: '',
   steps: [
     { where: 'engines', say: 'The engines of this ship need inventions that nobody has made yet. Which ones, and how many?' },
     { go: 'Make the ship heavier', say: () => `Without inventions, every extra tonne of ship needs ${oneDecimal(lab().extraPerTonne(NONE))} more tonnes of engine and fuel. Six inventions could help.`, show: () => lab().draw(NONE, { rounds: 2 }) },

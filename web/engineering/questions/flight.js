@@ -10,6 +10,7 @@ const length = () => Math.round(sim().data.configs.fortress_f.length_m);
 const times = () => sim().data.scenario.plans.emergency;
 
 askQuestion({
+  controls: '.f-setup, #b-actions', below: 'instruments and settings',
   steps: [
     { ...FICTION, say: () => `A cloud of broken metal, shown in red, drifts into your way. The ship reaches it in ${CROSS} seconds.`, show: () => sim().tell({ outside: true, to: TURN - 1, seconds: 8 }) },
     { ...FICTION, go: 'Turn the ship', say: () => `First the ship turns sideways. It is ${length()} metres long, so that takes half a minute.`, show: () => sim().tell({ outside: true, from: TURN, to: PUSH, seconds: 6 }) },

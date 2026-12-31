@@ -16,6 +16,7 @@ const few = count => count >= 0.1 ? count.toFixed(2) : count.toFixed(3);
 const grains = count => Math.round(count).toLocaleString('en-US');
 
 askQuestion({
+  controls: '.dp-bar', below: 'switch layers off',
   steps: [
     { say: 'The ship speeds up with its bow in front. It flies into the dust, and the Bow Shield with its thin front layers meets all of it.',
       show: () => pose('ACCELERATION') },

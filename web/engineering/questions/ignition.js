@@ -6,6 +6,7 @@ const sim = () => window.__ign;
 const after = seconds => seconds < 1e-3 ? 'less than a thousandth of a second' : seconds < 1 ? `${Math.round(1000 * seconds)} thousandths of a second` : `${seconds.toFixed(1)} seconds`;
 
 askQuestion({
+  below: 'what happens when',
   steps: [
     { where: 'engines', say: 'Imagine we build the four engines with what we know today and start them at full power. Something breaks almost at once.' },
     { go: 'Start them', say: () => `Case 1: the electricity runs out. Lighting the fire empties the ship’s store in ${after(sim().moment('overload', 'POWER'))}.`,

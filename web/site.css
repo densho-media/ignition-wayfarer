@@ -340,7 +340,7 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .wos-journey .dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--line-strong); }
 .wos-journey .dots i.seen { background: var(--muted); border-color: var(--muted); }
 .wos-journey .dots i.cur { background: var(--action); border-color: var(--action); }
-.wos-journey .jn { margin-left: auto; font-weight: 600; white-space: nowrap; }
+.wos-journey .jn { margin-left: auto; font-weight: 600; min-width: 0; text-align: right; }
 .wos-journey .jp .wos-i { transform: rotate(180deg); }
 .wos-journey .wos-i { width: 14px; height: 14px; vertical-align: -2px; }
 @media (max-width: 699px) { .wos-journey .jl, .wos-journey .dots { display: none; } .wos-journey button { padding: 4px 10px; } }

@@ -14,7 +14,7 @@
 .q[data-mode="steps"] .q-labhead,
 .q[data-mode="lab"] .q-guide { display: none !important; }
 #q[data-mode="steps"] [data-q="picture"] { position: relative; top: auto; width: 100%; max-width: none; min-height: 0; margin: 0; padding: 0; overflow: hidden;
-  height: max(260px, calc(100dvh - var(--bar-h) - var(--nav-h) - var(--q-words) - 150px)); aspect-ratio: auto; }
+  height: max(260px, calc(100dvh - var(--bar-h) - var(--nav-h) - var(--q-words) - 206px)); aspect-ratio: auto; }
 #q[data-mode="steps"] [data-q="picture"] > canvas { bottom: 0; width: 100%; height: 100%; }
 #q[data-mode="steps"] [data-q="picture"] > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
 #q[data-mode="steps"] .no-names > svg text { display: none; }
@@ -37,7 +37,45 @@ body:has(#q[data-mode="steps"]) .wos-scn { display: none; }
 @media (prefers-reduced-motion: reduce) { .q-where, .q-ship { transition: none; } }
 
 .q-labhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.q-labhead h2 { margin: 0; }
+.q-labhead h2 { margin: 0; font-size: 20px; }
+.q-labhead h2 span { margin-right: 0.5em; color: var(--ink-strong); }
+.q-labhead h2:has(span) { font-weight: 500; color: var(--muted); }
+.wrap.story:has(> .q[data-mode="lab"]) > .q-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.q[data-mode="lab"] + .q-deep > .q-line { display: none; }
+
+/* first-screen.js measures the lab: --lab-picture leaves room for the controls, --lab-panel ends the side panel at the edge of the screen. */
+.q.q-measuring [data-q="picture"] { position: relative !important; top: auto !important; }
+#q.q-fitted[data-mode="lab"] [data-q="picture"] { height: var(--lab-picture); min-height: 0; max-height: none; aspect-ratio: auto; }
+@media (min-width: 1100px) { .q[data-mode="lab"] .ign > .ign-side { max-height: var(--lab-panel); } }
+@media (min-width: 1100px) {
+  .story .q[data-mode="lab"] section.ign.fw { grid-template-columns: auto minmax(0, 1fr); }
+  .q[data-mode="lab"] .fw > .fw-bar { grid-column: 1; }
+  .q[data-mode="lab"] .fw > .fw-scenes { grid-column: 2; }
+  .q[data-mode="lab"] .fw > :not(.fw-bar, .fw-scenes) { grid-column: 1 / -1; }
+  .q[data-mode="lab"] :is(.mr-scn, .mr-line, .presets) { max-width: none; }
+}
+@media (max-width: 760px) {
+  #q.q-fitted[data-mode="lab"] :is(.mr-stage, .dp-stage, .fw-stage) { height: auto; padding-top: var(--lab-picture); }
+  #q.q-fitted[data-mode="lab"] :is(.mr-stage, .dp-stage, .fw-stage) > canvas { height: var(--lab-picture); }
+}
+@media (max-width: 699px) {
+  .q[data-mode="lab"] .ign :is(.cases, .mr-scn), .q[data-mode="lab"] .fw-steps { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .q[data-mode="lab"] .ign :is(.cases, .mr-scn) > *, .q[data-mode="lab"] .fw-steps > * { flex: none; white-space: nowrap; }
+  .q[data-mode="lab"] .fw > :not(.fw-steps, .fw-stage, .fw-bar) { order: 1; }
+  body:has(.wos-scn.below:not([hidden])) .q-labhead h2 { visibility: hidden; }
+  .q[data-mode="lab"] .flight .f-setup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .q[data-mode="lab"] .flight .f-setup select { width: 100%; }
+  .q[data-mode="lab"] .flight .f-setup button { padding-inline: 8px; }
+  .q[data-mode="lab"] .burn { display: flex; flex-direction: column; }
+  .q[data-mode="lab"] .burn > :not(.b-main) { order: 1; }
+  .q[data-mode="lab"] .burn .b-side > :is(#b-actions, #ig-actions, .f-setup) { order: -1; }
+}
+.q-below { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 18px; font: 600 14px var(--sans, inherit); letter-spacing: 0; color: var(--ink-strong);
+  background: var(--surface-3); border: 1px solid var(--accent); border-radius: 20px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6); white-space: nowrap; }
+.q-below::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: -4px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.q-below[hidden], .q[data-mode="steps"] .q-below { display: none; }
+.q-below-page { position: fixed; z-index: 8; left: 50%; bottom: calc(var(--nav-h) + 8px); transform: translateX(-50%); max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
+.q-below-panel { position: sticky; z-index: 2; bottom: 0; align-self: center; margin-top: -52px; max-width: 100%; }
 .q-guide { display: grid; gap: 12px; }
 .q-words { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: var(--q-words); max-width: 46em; }
 .q-words p { margin: 0; }
@@ -80,7 +118,7 @@ body:has(#q[data-mode="steps"]) .wos-scn { display: none; }
 .q-names[hidden] { display: none; }
 .q-names span { position: absolute; left: 0; top: 0; padding: 2px 8px; font-size: 14px; line-height: 1.4; color: var(--ink-strong); background: rgba(5, 7, 11, 0.78); border-radius: 4px; white-space: nowrap; }
 
-.q-deep { margin-top: 28px; border-top: 1px solid var(--line-strong); }
+.q-deep { margin-top: 12px; border-top: 1px solid var(--line-strong); }
 .q-line, .q-numbers > summary { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 0 4px; margin: 0; text-align: left; cursor: pointer; list-style: none;
   font: 600 17px var(--sans, inherit); letter-spacing: 0; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
 .q-line:hover:not(:disabled), .q-numbers > summary:hover { color: var(--ink-strong); background: var(--surface-1); border-color: var(--line); }
@@ -92,11 +130,11 @@ body:has(#q[data-mode="steps"]) .wos-scn { display: none; }
 
 @media (max-width: 699px) {
   .q { --q-words: 158px; }
-  #q[data-mode="steps"] [data-q="picture"] { height: max(240px, calc(100dvh - var(--bar-h) - var(--nav-h) - var(--q-words) - 162px)); }
+  #q[data-mode="steps"] [data-q="picture"] { height: max(240px, calc(100dvh - var(--bar-h) - var(--nav-h) - var(--q-words) - 206px)); }
   .q-poster.sim-dust { object-position: 100% 50%; }
   .q-poster.sim-ignition { object-position: 14% 50%; }
   .q-poster.sim-compare { object-position: 50% 100%; transform: scale(1.14); transform-origin: 50% 100%; }
-  .q-deep { margin-top: 36px; }
+  .q-labhead h2 span { display: none; }
   .q-row { gap: 8px; flex-wrap: nowrap; }
   .q-count { white-space: nowrap; }
   .q-facts dd { font-size: 17px; }

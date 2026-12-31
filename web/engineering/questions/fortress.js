@@ -10,6 +10,7 @@ const timesHarder = g => Math.round(g / normal());
 const braced = () => sim().assess('fortress_f', BRACED_G);
 
 askQuestion({
+  controls: '.fx-view-col > .fx-controls', below: 'what gives way',
   steps: [
     { ...FICTION, say: 'This is the ship at its normal push. Green means that a part has no trouble.', show: () => sim().set('wsi', normal() * 0.8) },
     { ...FICTION, go: 'Push harder', say: 'A stronger engine makes more heat. The radiators, now red, cannot get rid of it any more.', show: () => sim().set('wsi', TOO_HOT_G, true) },

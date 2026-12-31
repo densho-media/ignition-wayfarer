@@ -6,6 +6,7 @@ const sim = () => window.__fi;
 const pushReached = () => `${Math.round(100 * sim().data.thrust_N / sim().data.needed_N)} % of what the ship needs`;
 
 askQuestion({
+  below: 'numbers and layers',
   steps: [
     { where: 'engines', say: 'Four engines at the back push the ship. In each one, tiny grains of fuel burn like small stars.' },
     { go: 'Look into the fire', say: 'Two light atoms meet and join. Two new pieces fly off, faster than anything we can launch today.',

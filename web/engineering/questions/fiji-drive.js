@@ -32,6 +32,7 @@ function showCrown() {
 }
 
 askQuestion({
+  controls: '', below: 'parts and energy flow',
   steps: [
     { where: 'engines', say: 'Four engines sit at the back of the ship. They push it, and they also stop it.' },
     { ...FICTION, go: 'Open one engine', say: 'This is one of the ship’s four engines, cut open from the side. The ship is on the right, and the jet leaves to the left.', show: () => showEngine(null) },
