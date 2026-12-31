@@ -4,7 +4,7 @@ extends RefCounted
 ## --parts=<part> alone, --with-<part>, --without-<part>. Without a word about it a part does what ON_BY_ITSELF says.
 
 const KEPT_VIEWS := "kept-views"
-const ON_BY_ITSELF := ["lists", KEPT_VIEWS, "carried-view", "early-file", "small-shadow", "shut-hatch", "held-picture"]
+const ON_BY_ITSELF := ["lists", KEPT_VIEWS, "carried-view", "early-file", "small-shadow", "shut-hatch", "held-picture", "suit-room"]
 
 static var _asked := {}
 static var _only := ""

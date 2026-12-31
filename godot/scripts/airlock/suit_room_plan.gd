@@ -1,7 +1,7 @@
 class_name WfSuitRoomPlan
 extends RefCounted
 ## The suit room beside the EVA airlock as data/suit_room.toml lays it out (wf_suit_room.json, PROTOTYPE), in the game's axes: the ways a body
-## takes through it and which of its suits the visitor wears. The room exists only with --with-suit-room.
+## takes through it and which of its suits the visitor wears. Without the room (--without-suit-room) the trunk leads straight into the airlock.
 
 const PART := "suit-room"
 const FILE := "res://generated/wf_suit_room.json"

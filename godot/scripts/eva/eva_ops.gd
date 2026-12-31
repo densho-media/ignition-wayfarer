@@ -248,7 +248,12 @@ func _begin() -> void:
 	elif start_kind == "TOUR":
 		start_tour()
 	elif start_kind == WfRingExit.START:
-		ring_exit.start()
+		if WfRingExit.came_through_the_roof():
+			ring_exit.come_out(WfSession.ring_exit["outside"])
+			if WfSession.views.just_left == "interior":
+				arrival.take_over()
+		else:
+			ring_exit.start()
 	elif start_kind == WfAirlockPassage.START:
 		airlock.start(WfSession.airlock.get("outside", {}))
 		if WfSession.views.just_left == "interior":
@@ -1413,7 +1418,10 @@ func do_action(id: String) -> void:
 		"evaops.map":
 			toggle_map()
 		"evaops.next":
-			tour.next_suggestion()
+			if _next_is_the_ring_exit():
+				ring_exit.go_in_from_the_airlock()
+			else:
+				tour.next_suggestion()
 		"evaops.go":
 			_fly_there()
 		"evaops.speed":
@@ -1586,6 +1594,8 @@ func _astronaut_buttons() -> Array:
 		return acts
 	if suit.held and not _rail_goal().is_empty():
 		acts.append(["evaops.go", _go_label(), "primary_game"])
+	if _next_is_the_ring_exit():
+		acts.append(["evaops.next", "To the ring exit", "game"])
 	if suit.held and not scenario.stays_on_the_rail() or not suit.held and not hold.is_empty():
 		acts.append(["evaops.grab", "Release" if suit.held else "Grab", "primary_game"])
 	if suit.boots != null and suit.boots.count() > 0 or scenario.asks_for("evaops.push") and suit.held:
@@ -1601,6 +1611,9 @@ func _astronaut_buttons() -> Array:
 	return acts
 
 const SLOW_ENOUGH_TO_GRAB_M_S := 1.0
+
+func _next_is_the_ring_exit() -> bool:
+	return not (tour.touring and backpack.worn) and ring_exit.can_go_in()
 
 func _drone_buttons() -> Array:
 	if docked:
@@ -2146,7 +2159,7 @@ func start_free(announce: bool) -> void:
 ## Where Explore Exterior begins: the flight round the ship, unless the page or the command line names the walkway or the airlock hatch.
 static func requested_start() -> String:
 	var args := OS.get_cmdline_user_args()
-	if WfRingExit.asked_for():
+	if WfRingExit.asked_for() or WfRingExit.came_through_the_roof():
 		return WfRingExit.START
 	if "--check-eva-ops" in args or "--hatch" in args or "--first-flight" in args or WfWebPage.start_variant() in ["hatch", "first_flight"]:
 		return "HATCH"
@@ -2209,6 +2222,8 @@ func _keep_in_session() -> void:
 		WfSession.airlock = {} if kept.is_empty() else {"outside": kept}
 	if tour != null and tour.touring:
 		WfSession.spacewalk = tour.kept()
+	if ring_exit != null and ring_exit.on() and suit.is_inside_tree() and not ring_exit.record().is_empty():
+		WfSession.ring_exit["outside"] = ring_exit.record()
 
 const PAST_THE_SHIP_M := 500.0
 

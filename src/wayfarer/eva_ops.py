@@ -223,13 +223,13 @@ def brow_inspection(s, space, c, handrail_dx):
 
 def ring_exit(s, c, end, allocation, worn, budget):
     """The way between ring A's roof hatch and the main airlock (src/wayfarer/ring_crossing.py), Godot axes: a knot is `rail point, ahead, away`,
-    the ones on the ring from the ring's centre at its zero angle. The aids are what somebody who let go could still use."""
+    the ones on the ring from the ring's centre at its index. The aids are what somebody who let go could still use."""
     plan = ring_crossing.plan(s, c, ship_axes(end['p'])); hatch = ring_crossing.roof_hatch(s, c)
     knots = lambda rows: [' '.join(f'{v:.4f}' for q in row for v in g(q)) for row in rows]
     aid = lambda id_, dv_m_s, axes, kg: dict(id=id_, dv_m_s=round(dv_m_s, 3), push_m_s2=round(axes['+Fz']['max']/kg, 4))
     kg = budget['suited_crew_wet_kg']; land = plan['still'][0]; speed = abs(plan['rate_rad_s'])*(c['hoop_r_m']+c['body_off_rail_m'])
     return dict(status='PROTOTYPE, SIMULATION_ONLY; the rails are drawn by the runtime only. Emergency and practice: stopping the ring stays the fallback',
-                rotor=f"WF.ROTOR.{c['rotor']}", centre_x_m=plan['centre_x_m'], rate_rad_s=plan['rate_rad_s'], spoke_deg=c['spoke_deg'],
+                rotor=f"WF.ROTOR.{c['rotor']}", centre_x_m=plan['centre_x_m'], rate_rad_s=plan['rate_rad_s'], spoke_deg=ring_crossing.spoke_stands_deg(s, c),
                 hatch=dict(p=g(ring_crossing.along_ship(hatch['u_m'], plan['let_go']['roof_r_m'], hatch['deg'])), out=g(ring_crossing.minus(ring_crossing.out(hatch['deg']))), clear_m=hatch['clear_m'],
                            cover=f"{hatch['object']}_Hatch_Cover", wheel=f"{hatch['object']}_Hatch_Wheel", slides_rad=hatch['slides_rad']),
                 roof=[g(p) for p in plan['roof']], ring=knots(plan['ring']), still=knots(plan['still']), step=dict(lands_deg=c['step_lands_deg'], takes_s=c['step_over_s'],
@@ -240,9 +240,9 @@ def ring_exit(s, c, end, allocation, worn, budget):
 
 
 def ring_exit_room(s, ring, hatch):
-    """The room under the hatch at the ring's zero angle: where the feet of its suits stand (detail pack ring_a_exit), which way each one looks, and the deck below the hatch."""
+    """The room under the hatch with the ring at its index: where the feet of its suits stand (detail pack ring_a_exit), which way each one looks, and the deck below the hatch."""
     room = s['detail_packs']['ring_a_exit']['params']['exit']; floor_r = ring_circulation.floor_r(s)
-    bay_deg = next(q['at_deg'] for q in ring_bays.places(s, ring) if q['id'] == room['place'])
+    bay_deg = ring_crossing.at_index_deg(s, ring, next(q['at_deg'] for q in ring_bays.places(s, ring) if q['id'] == room['place']))
 
     def stand(q):
         turn, deg = math.radians(q['face_deg']), bay_deg+math.degrees((room['middle_m']+q['along_m'])/floor_r)

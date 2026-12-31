@@ -137,9 +137,12 @@ func ops() -> String:
 		return "suit view"
 	if ops_label() == "":
 		return ""
-	suit_view = WfSuitView.open_over(host.layer, use)
-	suit_view.closed.connect(func(): suit_view = null)
+	take_the_suit_apart(use)
 	return "take the suit apart"
+
+func take_the_suit_apart(climb_in: Callable) -> void:
+	suit_view = WfSuitView.open_over(host.layer, climb_in)
+	suit_view.closed.connect(func(): suit_view = null)
 
 func ops_label() -> String:
 	var engineer_asks := host.mentor != null and host.mentor.ops_label() != ""

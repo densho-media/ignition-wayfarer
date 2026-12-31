@@ -1,7 +1,7 @@
 class_name WfRingRail
 extends RefCounted
 ## A handrail from the package's `ring_exit`: at every metre along it the point the hands follow and the body's frame there, z ahead along
-## the rail and y away from it. The one on the ring is given from the ring's centre at its zero angle.
+## the rail and y away from it. The one on the ring is given from the ring's centre with the ring at its index.
 
 var long_m := 0.0
 var points := PackedVector3Array()
