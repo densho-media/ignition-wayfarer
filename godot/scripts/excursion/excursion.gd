@@ -3236,11 +3236,11 @@ func _busy_with_one_thing() -> bool:
 		return false
 	return _held_by_a_place() or _in_the_suit_room() or _at_a_console() or _reads_a_prompt() or _page() != null and (mentor == null or _page() != mentor.card)
 
-## In front of a machine or in one of the ring's places, before the first press.
+## In front of a machine, at the Atlas or in one of the rooms, before the first press.
 func _reads_a_prompt() -> bool:
 	if _page() != null or not _something_to_do_here() or mentor != null and mentor.has_the_word():
 		return false
-	return _walk_target() == WfRingPlaces.WALK_TARGET or learning != null and learning.is_machine(_learning_in_reach())
+	return _walk_target() in [WfLivingRooms.WALK_TARGET, WfRingPlaces.WALK_TARGET] or learning != null and learning.stands_in_a_bay(_learning_in_reach())
 
 ## On a phone a page takes the band between the top row and the touch buttons (WfPagePanel): the goal, prompt and map step aside while
 ## it is open (the page names the step and the next action, the touch buttons the actions) and come back when it closes. The player's

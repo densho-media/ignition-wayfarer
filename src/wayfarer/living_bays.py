@@ -187,6 +187,11 @@ def cradle_loads(q):
                 lock_pin_N=round(q['person_kg']*q['seat_from_pivot_m']*push/q['lock_radius_m']))
 
 
+def pin_stress_mpa(newtons, diameter_m, stands_out_m):
+    """Hand check of a round pin in single shear that stands out between its two holes: (shear, bending), before joints and fatigue."""
+    return newtons/(math.pi*diameter_m**2/4)/1e6, newtons*stands_out_m/2/(math.pi*diameter_m**3/32)/1e6
+
+
 # Places for the crew --------------------------------------------------------------------------------------------------------------------------
 
 BACK_U_M = 0.30
@@ -204,9 +209,9 @@ CREW_PLACES = [
     dict(id='wash_basin', name='wash basin', room=WASH, stand=(0.40, 0.30), faces=(1, 0), lasts_s=22.0, sits=False,
          doing='I am washing my hands. The water leans a little to the side.', why='It falls straight. The floor is what turns.',
          acts=[dict(hand='r', hold='top', to=dict(x=0.98, height_m=0.93, z=0.36), from_s=1.0, to_s=20.0), dict(hand='l', hold='top', to=dict(x=0.98, height_m=0.93, z=0.20), from_s=1.0, to_s=20.0)]),
-    dict(id='wash_folding', name='folding counter', room=WASH, stand=(BACK_U_M, -1.50), faces=(1, 0), lasts_s=30.0, sits=False,
+    dict(id='wash_folding', name='folding counter', room=WASH, stand=(0.40, -1.50), faces=(1, 0), lasts_s=30.0, sits=False,
          doing='I am folding towels while the machine waits.', why='It only spins while the door to the berths is shut. People sleep there.',
-         acts=[dict(hand='r', hold='top', to=dict(x=0.88, height_m=0.99, z=-1.36), sweep_m=(0.04, 0.0, 0.06), every_s=2.8, from_s=1.0, to_s=28.0),
+         acts=[dict(hand='r', hold='top', to=dict(x=0.88, height_m=0.99, z=-1.40), sweep_m=(0.04, 0.0, 0.06), every_s=2.8, from_s=1.0, to_s=28.0),
                dict(hand='l', hold='top', to=dict(x=0.88, height_m=0.99, z=-1.64), sweep_m=(0.04, 0.0, -0.06), every_s=2.8, from_s=1.0, to_s=28.0)]),
 ]
 
@@ -218,7 +223,8 @@ def seats(s):
     for k, along in enumerate(cradle_stations(q), 1):
         for side, faces in ((-1, (1, 0)), (1, (-1, 0))):
             u = q['pivot_u_m']+side*q['seat_from_pivot_m']
-            out.append(dict(id=f"table_{k}_{'corridor' if side < 0 else 'wall'}", name='long table', room=TABLE, stand=(u, along), faces=faces, lasts_s=40.0, sits=True,
+            between_two_seats = along+q['cradle_pitch_m']/2
+            out.append(dict(id=f"table_{k}_{'corridor' if side < 0 else 'wall'}", name='long table', room=TABLE, by=[(u, between_two_seats)], stand=(u, along), faces=faces, lasts_s=40.0, sits=True,
                             doing='I am eating. There are twelve places, and none of them is mine.', why='The table bends with the floor, so every bowl stands level.', acts=[]))
     return out
 
@@ -252,8 +258,9 @@ def direction_in_ship(s, room, along, u, up, side):
 def crew_place(s, duty):
     """A duty in the form crew_routines writes, but for the way on to the next one, which depends on the round it joins."""
     import crew_routines
-    room, (u, along) = duty['room'], duty['stand']
-    lane = crew_routines.lane_x_m(s)
+    room, along = duty['room'], duty['stand'][1]
+    on_the_floor = [*duty.get('by', []), duty['stand']]
+    from_the_lane = [(crew_routines.lane_x_m(s), on_the_floor[0][1]), *on_the_floor]
     acts = []
     for act in duty['acts']:
         hold, mirror, to = crew_routines.HOLDS[act['hold']], 1.0 if act['hand'] == 'r' else -1.0, act['to']
@@ -265,7 +272,7 @@ def crew_place(s, duty):
         acts.append(row)
     return dict(id=duty['id'], name=duty['name'], room=room, lasts_s=duty['lasts_s'], sits=duty['sits'], doing=duty['doing'], why=duty['why'],
                 faces=direction_in_ship(s, room, along, duty['faces'][0], 0.0, duty['faces'][1]),
-                from_passage_m=[in_ship(s, room, lane, 0.0, along), in_ship(s, room, u, 0.0, along)], acts=acts, hands_seen_from_m=list(crew_routines.HANDS_SEEN_FROM_M))
+                from_passage_m=[in_ship(s, room, u, 0.0, beside) for u, beside in from_the_lane], acts=acts, hands_seen_from_m=list(crew_routines.HANDS_SEEN_FROM_M))
 
 
 def _body_to_bay(faces, left, up, ahead):

@@ -1,5 +1,6 @@
 // Explore's first look: Ship 3D's file with meshopt instead of Draco. Positions lie on a grid of at least 0.5 mm, so that a small part doesn't pay for
 // a precision nobody sees; a mesh longer than 8 m gets 16,383 steps along its longest side.
+// Every node's place is written in the fewest digits that give the same single-precision number, which is what a graphics card reads.
 // node encode.mjs <ship3d.glb> <out.glb>
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, KHRMeshQuantization } from '@gltf-transform/extensions';
@@ -42,9 +43,26 @@ function putOnGrid(mesh) {
   for (const parent of mesh.listParents()) if (parent.propertyType === 'Node') placeFromGrid(parent, grid);
 }
 
+const SINGLE_PRECISION_DIGITS = 9;
+
+function shortestInSinglePrecision(value) {
+  for (let digits = 1; digits < SINGLE_PRECISION_DIGITS; digits += 1) {
+    const short = Number(value.toPrecision(digits));
+    if (Math.fround(short) === Math.fround(value)) return short;
+  }
+  return Number(value.toPrecision(SINGLE_PRECISION_DIGITS));
+}
+
+function shortenPlace(node) {
+  node.setTranslation(node.getTranslation().map(shortestInSinglePrecision));
+  node.setRotation(node.getRotation().map(shortestInSinglePrecision));
+  node.setScale(node.getScale().map(shortestInSinglePrecision));
+}
+
 const document = await io.read(input);
 document.getRoot().listExtensionsUsed().find((extension) => extension.extensionName === 'KHR_draco_mesh_compression')?.dispose();
 document.getRoot().listMeshes().forEach(putOnGrid);
 document.createExtension(KHRMeshQuantization).setRequired(true);
 await document.transform(meshopt({ encoder: MeshoptEncoder, quantizePosition: 16 }));
+document.getRoot().listNodes().forEach(shortenPlace);
 await io.write(output, document);

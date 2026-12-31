@@ -167,8 +167,8 @@ close-up, regression check, MODEL/TODO and Model Status update.
   equipment release (no machine list is selected, so a station would be a guess).
   Helm room and lookout (`docs/MODEL.md` HELM-001, LOOK-001): built as PROTOTYPE. Left: helm shell structure, seals, air, cooling, fire
   protection and redundancy; the hoop's strength round the skylight, ring balance, shutter drive; both masses in the budget.
-  Ring bays (`docs/MODEL.md` RING-BAYS): ring exit, air bay and navigation room are open, furnished and joined to the suit room, the way outside
-  and the helm; the other places are named and shut, their packs switched off. Left: the next rooms; drive, seals and latches of the fronts and
+  Ring bays (`docs/MODEL.md` RING-BAYS): all of ring A and ring B's navigation room are open, furnished and joined to one live ring, the crew's rounds,
+  the way outside and the helm; ring B's other places are named and shut, their packs switched off. Left: ring B; drive, seals and latches of the fronts, a hold for their upper leaves under thrust, and
   the roof hatch, joints and fatigue of the collar round it, ring balance and the 473 t against the 330 t allowance.
 
 ## X — After Project FORTRESS: carried-forward objectives (FORTRESS closed by the owner 2026-12-05 17:12Z)
@@ -674,7 +674,7 @@ physical item once, reuse existing envelopes and do not fund components twice. N
   contamination/pressure separation and SP-45's general-storeroom role; verify its aft-down entrance.
   **Done when:** selected equipment, stock, access and utilities fit and their source allocations close. S&E 42 fabrication/mining
   candidates remain studies until actually selected; no full industrial plant implied by the workshop proxy.
-  G01 allocation (2026-10-31): the SP-46 sealed waste point exists; a waste bay with dryer and press is ready but switched off (A 210°, #385), its quarantine and exhaust are not placed;
+  G01 allocation (2026-10-31): the SP-46 sealed waste point exists; a waste bay with dryer and press stands at A 210°, its quarantine and exhaust are not placed;
   spares stock and machine bays, shield repair stock (S29, with I/F12) and SP-49 suit support (after D04) wait here.
 
 - [ ] **G04 — Validate survival/failure coverage. AFTER G02/G03 and relevant F/H/I.** Reconcile S&E 38 requirements, 39 failure scenarios

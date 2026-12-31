@@ -1832,12 +1832,12 @@ record (`references/modules/<pack>.json`); docs/MODULES.md. Every production ass
   On the workbench (S05, 2026-10-31) a contained fabrication cell (`Fab`): a sealed cabinet for the printer or mill with a window and two
   glove ports facing the aisle, ducted to a HEPA / carbon filter box beside it with an ochre cartridge cover, so spares are made without an
   open process in the cabin. Machine, power and stock OPEN (G03).
-- `ra_quiet_cabins`, `ra_gym` and `ra_clinic` (L4_VISUAL_CANDIDATE, #400) are made but switched off: they are not in the ship until
-  the bays at 15°, 75° (second part) and 90° of ring A open. Three cabins with beds on soft mounts behind sealed sliding doors; a gym whose
+- `ra_quiet_cabins`, `ra_gym` and `ra_clinic` (L4_VISUAL_CANDIDATE, #400) furnish the bays at 15°, 75° (second part) and 90° of ring A.
+  Three cabins with beds on soft mounts behind sealed sliding doors; a gym whose
   track is the ring's own deck, with a belt runner, a flywheel, wall bars and latched weight balls; a clinic with a walk-through scanner, a
   treatment bed and a life-size figure that wears the seven Burnmods (fiction) as seven layers. Beds, doors and loose things are held with
   spin, under thrust and without either. `room_frame.py` is the frame they are built in and checks the free floors; `rest_places.py` lists where
-  the crew can stand, hold on and lie, in the form `crew_routines.py` uses.
+  the crew can stand, hold on and lie; `crew_routines.py` leads its rounds through these places.
 - `rb_fitout` (RB1.BRT, RB2.WRK, RB3.GDN, L4_VISUAL_CANDIDATE): ring B's three sectors take ring A's berth, work/medical/ops and
   Garden/mess passes by one definition (ring A's builders and checks, names RB*, berth numbers B1-k), so either ring has places for all.
 - `ra1_berths` (RA1.BRT, L4_VISUAL_CANDIDATE, S8b Z3) on sector instance (1, 1): per berth a mattress, a sleep-restraint strap, a
@@ -1987,10 +1987,9 @@ renders `presentation/circulation_preview.py` (whole ring with the fill cut away
   an internal liner shielded by the fill. Trade-off and conditions: `references/evidence/circ001_tradeoff_2026-10-31.md`. The owner rows
   above still report the conflict until the owner canonizes or rejects it.
 
-## Galley, long table and wash room (LIVING-BAYS, switched off)
+## Galley, long table and wash room (LIVING-BAYS)
 
-Three detail packs furnish ring A's places at 315, 330 and 345 degrees (`ra_galley`, `ra_long_table`, `ra_wash`). All are PROTOTYPE and
-off until those bays open in the ship; until then the ship, its export and the walk are the same as without them.
+Three detail packs furnish ring A's places at 315, 330 and 345 degrees (`ra_galley`, `ra_long_table`, `ra_wash`). All are PROTOTYPE.
 `src/wayfarer/living_bays.py` holds their common frame, the fall in the spinning ring, places for the crew's routines and
 `wf_living_rooms.json`, which the walk reads and which is written only when a pack is on. The packs' numbers stay in their own files.
 
@@ -2003,8 +2002,10 @@ off until those bays open in the ship; until then the ship, its export and the w
 - **Ring B.** `ring_b_survival` repeats the wash room at ring B's 345 degrees. That ring turns the other way, so the same water lands 0.54 m to
   the other side, and the tray and drain are mirrored.
 
-Open: the strength of a bay's shut front as the floor under thrust, the loads of the cradles' pins against a chosen section, and the
-mass of the three rooms in the ship's mass model.
+- **Pins of the cradles.** With both seats taken at 1.5 g a pivot pin carries 1.9 kN and the lock pin up to 6.9 kN. Standing out 20 mm, a pivot pin
+  of 12 mm bends to 113 MPa and a lock pin of 16 mm to 172 MPa (`living_bays.pin_stress_mpa`, hand check without joints and fatigue).
+
+Open: the material of the pins and the measured mass of the three rooms; the ring's mass still counts 1,000 kg for each (RING-BAYS).
 
 ## Ring B route in the M7 grammar (Phase 4 S8a)
 
@@ -2132,6 +2133,10 @@ rooms and the lookout), `open` or `closed`. Open and furnished (packs `ring_a_*`
 | Ring exit | ring A 60° and the first 2.30 m of 75° | two rooms of 1.46 m beside the spoke for stores and a control post, one of 2.30 m, 3.10 m high, with two suit stands under a sliding roof hatch, 1.35 m clear |
 | Machine bays: power, balance, air, heat, water, waste | ring A 105°, 135°, 150°, 165°, 195°, 210° | 6.96 m long, 1.73 m deep, 2.40 m high each |
 | Safety kit | ring A 180°, one room on each side of the middle door | two half bays with the same leak kit |
+| Food: culture bay, leaf and fruit farm, staple farm, mushroom bay | ring A 225°, 255°, 270°, 285° | 6.96 m long, 1.73 m deep, 2.40 m high each |
+| Pantry | ring A 300°, one room on each side of the spoke | two rooms of 1.46 m |
+| Living: galley, long table, wash and laundry, quiet cabins | ring A 315°, 330°, 345°, 15° | 6.96 m long each |
+| Gym, clinic, Atlas | ring A 75° (behind the ring exit), 90°, 45° | the gym is the rest of the exit's place, the others 6.96 m long |
 | Navigation room | ring B 90° and 105° | two bays of that size with the web frame between them |
 
 - **Opening a bay.** Set the row's `state` to `open`. The fill, corridor, colliders, handrail, name plates, ring map and air record follow
@@ -2139,7 +2144,7 @@ rooms and the lookout), `open` or `closed`. Open and furnished (packs `ring_a_*`
 - **Front.** Three leaves slide down from a housing over the opening and latch every 1.10 m. A latch carries 615 N of its 5,000 N when
   the ship thrusts at 1.5 g with the bay empty (hand check). A bay that is not open shows the same front, shut, with the room's name.
 - **A bay closes and floods alone (BAY-FIRE).** Every machine bay has a fire practice on its panel (`bay_fire.py`, `data/bay_fire.toml`, PROTOTYPE,
-  hand sizes from the study's one-bay case). Its machine stops and its air duct shuts, the front comes down once nobody stands in the bay, CO₂
+  hand sizes from the study's one-bay case). Its machine stops, where the ring's power model knows one (not in the culture and mushroom bays), and its air duct shuts, the front comes down once nobody stands in the bay, CO₂
   brings the bay's 27.7 m³ down to 10.5 % oxygen (34.5 kg), it soaks, then the bay is blown out and filled with 88 kg of new air before the front
   opens: 27 minutes. The rest of ring A runs on without that machine, and the other panels show it. OPEN: gas stores and their place, the real
   soak time, tightness of a shut front, smoke detection.
@@ -2147,17 +2152,24 @@ rooms and the lookout), `open` or `closed`. Open and furnished (packs `ring_a_*`
   (`ring_alone.py`, `references/evidence/stay_alive.json`, SIMULATION on SYS-003 and SYS-004). Twelve breathe and stay cool too, but their
   clean tank runs dry after 10 days, because the membranes are sized for ten. One stopped machine, six people: a power line or the cooling
   makes it too warm in 0.2 h, the air unit reaches the CO₂ limit after 10.9 h, water loses 73 kg of clean water in three days, the dryer leaves
-  29 kg of wet waste. Not in the model: food from the farms still closed, oxygen, leaks, a machine's own heat and mass in the bay.
+  29 kg of wet waste. With its farm bays lit and the Garden's lamps at rest the ring holds six people between 23 and 26 °C and up to 77 % humidity;
+  in the first 30 days the farms give 13 % of their calories, 24 % of their oxygen and take 28 % of their CO₂. With twelve people the farm lamps have to
+  rest at times, because the ring reaches 27 °C (`references/evidence/live_well_model.json`). Not in the model: leaks, a machine's own heat and mass in the
+  bay, yields of mushrooms and cultures.
+- **A shut front as the floor under thrust.** Then the front lies below the bay. Held only by its guides at the ends, a leaf of 22 mm would sag
+  0.32 m under its own weight at 1.5 g and 1.6 m with twelve people on it. Held every 1.10 m it sags 1 mm (`ring_bays.front_as_a_floor`, hand check
+  of a sandwich with 2 mm skins). So all three leaves need a hold every 1.10 m, not only the lowest one at the floor; what holds the upper two is OPEN,
+  and until then nobody stands on a front.
 - **What stays whole.** No web frame or spoke block is cut, and 0.50 m of fill stays forward of a bay. Only the exit's roof hatch goes through
   ring A's inner hoop, wide enough for a person who cannot help (1.35 m clear, 3.10 m of height below it). A collar carries the hoop round the
   hole: 26 MPa in the collar, 38 MPa in the hoop's remaining 61 % of width, of 200 MPa allowed (`ring_bays.hatch_strength`, hand check without
   joints and fatigue). The cover slides 1.6 m along the roof; cabin air presses it out with 132 kN, 11.0 of 15 kN per latch. Flight use stays HOLD.
 - **Mass.** With all bays fitted the two rings would turn 473 t beside the 330 t allowance (`ring_bays.finished_mass`). No budget reads this
   figure, because the balance and the allowance are the owner's open decisions (O1 to O4 in the study).
-- **Air.** An open bay's air belongs to its corridor half: ring A holds 683.5 m³ with its open bays, 482.1 m³ without them. The ring's live
+- **Air.** An open bay's air belongs to its corridor half: ring A holds 990.6 m³ with its open bays, 482.1 m³ without them. The ring's live
   air, the trainings and their reference cases count it, so a training no longer shuts the fronts. The published studies keep the ring without
-  bays (`params(with_bays=False)`) and their results; in the training itself one case moved: a separation reconnected too late now crosses the
-  0.5 % limit between 8 and 10 h, so its script reconnects at 10 h.
+  bays (`params(with_bays=False)`) and their results; in the training itself the times moved with the larger volume: four people behind the shut doors
+  cross the 0.5 % limit after 11.4 h, so the timely reconnection is at 5 h and the one that comes too late at 12 h.
 - **Ways on.** From the exit room outside and back (`docs/EVA_OPERATIONS.md` "Out of a turning ring"); at the navigation room's chart table Use
   opens the sky over the ship's own voyage and the course kept there waits at the helm.
 - **OPEN:** guides, drive, seals and latches of the fronts and of the roof hatch, air supply, cooling, fire protection, ring balance, the load path round a bay.
@@ -2497,7 +2509,7 @@ under the utility row.
 ## Ring cabin CO₂ in the walk (SYS-001, SYS-002) and the Deadship scrubber tutorial (DS-1)
 
 `src/wayfarer/cabin_air.py` (v2) is ring A's cabin CO₂ as one engineering state, with no game logic: one well-mixed free gas volume
-(PROTOTYPE 683.5 m³ = the three sectors' net volume + ring A's CIRC-001 corridor gross with its open bays, crew tubes excluded), the cabin's 80 kPa
+(PROTOTYPE 990.6 m³ = the three sectors' net volume + ring A's CIRC-001 corridor gross with its open bays, crew tubes excluded), the cabin's 80 kPa
 (BASELINE), the 0.3 % target and 0.5 % control maximum (WORKING), 1.0 kg CO₂ per person-day (41!B15, STUDY), and PROTOTYPE values for
 six occupants, 295 K and a removal unit rated to hold twelve at the target (k ≈ 116 m³/h). The step is the exact solution of
 dm/dt = G − k·m/V. The unit has three independent fields: mode RUNNING / ISOLATED, fan OK / FAILED and the spare fan's place
@@ -2517,8 +2529,8 @@ registry of equipment points): at the sector 3 ECLSS bay (`Prod_RA3_GDN_ECLSS`) 
 the bay shows the readout at a labelled ×60 rate.
 
 **DS-1 "Scrubber"** (`#interior-deadship`, `-- --deadship`; TUTORIAL, unscored) is a scenario on the same model. `data/deadship/
-ds1_scrubber.toml` holds only the scenario: start state, the injected fan fault and how long before the trainee arrives (6 h, so
-the ring starts at the model's 0.303 %), time scales, the bench node (`Prod_RA2_WRK_Tools_Workbench`), eight steps with their completion
+ds1_scrubber.toml` holds only the scenario: start state, the injected fan fault and how long before the trainee arrives (10 h, so
+the ring starts at the model's 0.326 %), time scales, the bench node (`Prod_RA2_WRK_Tools_Workbench`), eight steps with their completion
 conditions on engineering state or player actions, evidence and debrief texts with placeholders filled from the model. It refuses any
 engineering value (`deadship.py`). The export writes `wf_deadship_ds1.json` with the Python reference replay; `WfDeadship`
 (`godot/scripts/deadship/scrubber.gd`) replays it against the runtime model before starting. The trainee recognizes the warning,
@@ -2538,7 +2550,7 @@ upright phone moves below the page's Exit row. A training's equipment points (th
 map's rim.
 
 **Ring A air by compartment (SYS-002, Deadship Phase 2A).** `src/wayfarer/ring_air.py` splits the same CO₂ into ring A's nine pressure
-compartments: sectors A1–A3 at their net volume and the six corridor halves AC1a–AC3b at their gross cavity with the open bays, 683.5 m³ in all (the
+compartments: sectors A1–A3 at their net volume and the six corridor halves AC1a–AC3b at their gross cavity with the open bays, 990.6 m³ in all (the
 SYS-001 volume, nothing counted twice; crew tubes and vestibule outside, their hatches held CLOSED, PROTOTYPE). Connections: the nine
 CIRC doors, one loop round the ring, and one PROTOTYPE intermodule-ventilation duct pair per bulkhead (balanced supply and return,
 0.066 m³/s, with a damper; no ventilation is in canon). An open door exchanges Q = (Cd/3)·W·H·√(g·H·ΔT/T) both ways (Cd 0.6, ΔT 0.5 K,

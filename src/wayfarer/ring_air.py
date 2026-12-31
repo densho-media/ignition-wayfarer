@@ -540,7 +540,7 @@ def trace_checkpoints(p, dt=PROOF_DT_S, events=None):
     return out
 
 
-def steady(st, p, hours=200.0):
+def steady(st, p, hours=400.0):
     """The state after a long settle (a 1 h exact step repeated): for reports and tests."""
     for _ in range(int(hours)):
         step(st, p, 3600.0)

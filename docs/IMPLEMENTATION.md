@@ -690,9 +690,8 @@ web package's native checks; it visits every file in the folder.
 The rooms at A 15°, A 75° and A 90° have their files too: `quiet_cabins.gd` (its lever slides the cabin's own door and takes the pumps out of the
 sound), `gym.gd` ("Run it yourself" leads into the corridor with the visitor's own weight in view, `WfGymReadout`; the weight is
 `WfFrames.spin_gravity_g` at the body's real speed) and `clinic.gd` (the seven Burnmods, FICTION; its bearable loads are copied from
-`lab/studies/human-acceleration/results/human_g.json`, and the figure in the room shows the same layers as the panel). Their packs are switched
-off, so the three wait at a corridor lamp (`stands_in`, below) until the parts are in the ship. `src/wayfarer/rest_places.py` lists the places there for the crew's
-rounds in the form of `crew_routines.py`, which does not read them yet.
+`lab/studies/human-acceleration/results/human_g.json`, and the figure in the room shows the same layers as the panel). `src/wayfarer/rest_places.py` lists the
+places there for the crew's rounds, which `crew_routines.py` takes up by their id (`in_a_bay`), as it does with those of `living_bays.py`.
 
 A machine whose bay is still closed names a corridor lamp beside it in `stands_in`: visitors see nothing of it, the check and
 `scenes/excursion.tscn -- --tour --closed-bays` find its panel there, and with the bay in the package it moves into it by itself. Cooling
@@ -703,9 +702,10 @@ live ring: lamps go dark with their load, and a sentence says once when it gets 
 **Fire practice (#399).** `WfFireDrill` (`fire_drill.gd`) hangs on every machine of a machine bay named in `data/bay_fire.toml` and is reached from
 its panel. `WfBayFire` (`systems/bay_fire.gd`) repeats `src/wayfarer/bay_fire.py` step by step and is checked against its checkpoints. The machine
 stops through the live ring's own service log, so every other panel shows it; the front is the bay's real front (`WfBayFronts.at`) and waits while
-somebody stands inside. The practice runs on when the visitor walks off (`pass_time`).
+somebody stands inside. The practice runs on when the visitor walks off (`pass_time`). A bay with nothing the ring's power model knows (cultures,
+mushrooms) has an empty `equipment` list: only its front, gas and air play (`stops_something`).
 
-**Only the prompt.** In front of a machine or one of the rooms' places the walk shows its prompt alone: tour hint, way marker, ring map and status
+**Only the prompt.** In front of a machine, at the Atlas or in one of the rooms' places the walk shows its prompt alone: tour hint, way marker, ring map and status
 line step aside (`_reads_a_prompt` in `excursion.gd`) and come back as soon as the visitor walks on.
 
 **Water and waste (#385).** Both panels show SYS-004 as it runs in ring A. At the water bay (A 195°, pack `ring_a_water`) slime grows by days until the
@@ -724,7 +724,7 @@ counts for itself and is compared with that run in the check. A machine with a m
 | `ring_leak.py`, `systems/ring_leak.gd` (`WfRingLeak`), `data/ring_leak.toml` | a 6 mm hole in the section behind the door beside the kit: air lost through it, the pull on the doors, foam that sets, new air from bottles, a plate for good. The machine's `holds_the_door()` keeps the real doors of that section shut from outside for the visitor, the automatic doors and the crew; from inside they open, and time waits before the air is too thin |
 | `ring_trim.py`, `systems/ring_trim.gd` (`WfRingTrim`), `data/ring_trim.toml` | twelve people on one side of the ring, water in three stores, and the wobble that is left. The wobble is taken as linear in the unbalance |
 
-Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md), switched off until the bays are open.
+Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md).
 
 **Food (#387).** `bays/food_*.gd` are the culture bay (A 225°), leaf and fruit farm (255°), staple farm (270°), mushroom bay (285°) and pantry (300°).
 They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. `WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
@@ -777,8 +777,8 @@ places.
 A rule lights up once its own bay is explored, and a bay is explored once a visitor has opened anything in it: a machine, a learning point or the
 Atlas itself. So a bay with a machine needs nothing more. A room without one names an exported part in `stands_at`; Use there shows the rule. The
 bays explored are kept in `WfSession.habitat["atlas"]`; there is no score and nothing is locked. The table and the wall map stand in the detail
-pack `ring_a_atlas`; until it is switched on the Atlas shows only with `--with-atlas`, at the shut wall of its bay. Check: `scenes/excursion.tscn
--- --check-atlas --with-atlas --tour` (WF_GODOT_ATLAS), in the web package's native checks; it picks up every rule in the folder.
+pack `ring_a_atlas`; in a ship without it the Atlas shows only with `--with-atlas`, at the shut wall of its bay. Check: `scenes/excursion.tscn
+-- --check-atlas --tour` (WF_GODOT_ATLAS), in the web package's native checks; it picks up every rule in the folder.
 
 A scene's `touch_state()` may ask for a quieter screen: `help_in_more` moves the Help button under More, and `waits_for_the_first_move` keeps
 the buttons bright until the visitor has moved (`resting_controls.gd` otherwise fades them to a trace after 8 s without a touch).

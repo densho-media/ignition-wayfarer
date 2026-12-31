@@ -19,6 +19,7 @@ const BAY_BESIDE := Color(1.0, 1.0, 1.0)
 
 var host: WfExcursion
 var bay_names_drawn: Array = []
+var _names_drawn_at: Array[Rect2] = []
 
 func _process(_dt: float) -> void:
 	queue_redraw()
@@ -46,6 +47,11 @@ func _draw() -> void:
 	for q in c["segments"]:
 		if q["kind"] == "corridor":
 			draw_arc(ctr, R - 9.0, float(q["t_rad"][0]) + ph + PI, float(q["t_rad"][1]) + ph + PI, 12, Color(0.6, 0.85, 0.95, 0.8), 3.0)
+	_names_drawn_at.clear()
+	bay_names_drawn.clear()
+	var rooms := _open_bays_by_name(k)
+	var room := str(host.bay_fronts.beside().get("map_name", "")) if not rooms.is_empty() else ""
+	_draw_open_bay(room, rooms, ph, ctr, R, BAY_BESIDE)
 	var half := 0.104
 	for s in 3:
 		var t := TAU * s / 3.0
@@ -54,7 +60,9 @@ func _draw() -> void:
 		draw_line(a, b, Color(0.95, 0.75, 0.45), 9.0)
 		if size.x >= NAMES_FIT_FROM_PX:
 			_room_name(to_xy.call(t, R - (24.0 if size.x < 200.0 else 34.0)), "%s%d" % ["AB"[k], s + 1], c, ctr)
-	var room := _draw_open_bays_and_name_the_one_beside(k, ph, ctr, R)
+	for other in rooms:
+		if other != room:
+			_draw_open_bay(other, rooms, ph, ctr, R, BAY_OPEN)
 	var air_layer: bool = k == 0 and host.equipment is WfAirflow and (host.equipment as WfAirflow).ready()
 	var only_the_signs_of_the_ship_map: bool = host.tour != null and host.equipment == null
 	for d in c["doors"]:
@@ -96,35 +104,27 @@ func _draw() -> void:
 	var cap := "Ring %s · %d %% walked" % ["AB"[k], pct]
 	draw_string(ThemeDB.fallback_font, Vector2(8, size.y - 8), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
 
-func _draw_open_bays_and_name_the_one_beside(ring: int, phase_rad: float, ctr: Vector2, R: float) -> String:
-	bay_names_drawn.clear()
-	if host.equipment != null:
-		return ""
+func _open_bays_by_name(ring: int) -> Dictionary:
 	var rooms := {}
+	if host.equipment != null:
+		return rooms
 	for bay in host.bay_fronts.bays:
 		if bay["ring"] == ring:
 			rooms.get_or_add(bay["map_name"], []).append(bay["rec"]["t_rad"])
-	var beside := str(host.bay_fronts.beside().get("map_name", ""))
-	var names := rooms.keys()
-	if rooms.has(beside):
-		names.erase(beside)
-		names.push_front(beside)
-	var taken: Array[Rect2] = []
-	for room in names:
-		var colour := BAY_BESIDE if room == beside else BAY_OPEN
-		var middle := 0.0
-		for t in rooms[room]:
-			draw_arc(ctr, R - BAY_INSIDE_PX, float(t[0]) + phase_rad + PI, float(t[1]) + phase_rad + PI, 6, colour, 5.0)
-			middle += (float(t[0]) + float(t[1])) * 0.5 / rooms[room].size()
-		if size.x >= NAMES_FIT_FROM_PX:
-			var at := ctr + Vector2(-cos(middle + phase_rad), -sin(middle + phase_rad)) * (R - (22.0 if size.x < 200.0 else 28.0))
-			var place := _name_place(room, at, ctr)
-			if taken.any(func(other: Rect2) -> bool: return other.intersects(place)):
-				continue
-			taken.append(place)
-			bay_names_drawn.append(room)
-			_name_inward(room, at, ctr, colour)
-	return beside
+	return rooms
+
+func _draw_open_bay(room: String, rooms: Dictionary, phase_rad: float, ctr: Vector2, R: float, colour: Color) -> void:
+	if not rooms.has(room):
+		return
+	var middle := 0.0
+	for t in rooms[room]:
+		draw_arc(ctr, R - BAY_INSIDE_PX, float(t[0]) + phase_rad + PI, float(t[1]) + phase_rad + PI, 6, colour, 5.0)
+		middle += (float(t[0]) + float(t[1])) * 0.5 / rooms[room].size()
+	if size.x < NAMES_FIT_FROM_PX:
+		return
+	var at := ctr + Vector2(-cos(middle + phase_rad), -sin(middle + phase_rad)) * (R - (22.0 if size.x < 200.0 else 28.0))
+	if _name_where_free(room, at, ctr, colour):
+		bay_names_drawn.append(room)
 
 func _in_the_middle(text: String, baseline_y: float, font_px: int) -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(0, baseline_y), text, HORIZONTAL_ALIGNMENT_CENTER, size.x, font_px)
@@ -241,12 +241,17 @@ const SMALL_MAP_ROW_PX := 7.0
 
 ## The rooms by name; the trainings speak of the compartments by their code.
 func _room_name(at: Vector2, sector_id: String, c: Dictionary, ctr: Vector2) -> void:
-	_name_inward(sector_id if host.equipment != null else WfRooms.short_name_of(c, sector_id), at, ctr, Color.WHITE)
+	_name_where_free(sector_id if host.equipment != null else WfRooms.short_name_of(c, sector_id), at, ctr, Color.WHITE)
 
-func _name_inward(text: String, at: Vector2, ctr: Vector2, colour: Color) -> void:
+func _name_where_free(text: String, at: Vector2, ctr: Vector2, colour: Color) -> bool:
+	var place := _name_place(text, at, ctr)
+	if _names_drawn_at.any(func(other: Rect2) -> bool: return other.intersects(place)):
+		return false
+	_names_drawn_at.append(place)
 	var font := ThemeDB.fallback_font
 	var px := _name_px()
-	draw_string(font, _name_place(text, at, ctr).position + Vector2(0, font.get_ascent(px)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, colour)
+	draw_string(font, place.position + Vector2(0, font.get_ascent(px)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, colour)
+	return true
 
 func _name_place(text: String, at: Vector2, ctr: Vector2) -> Rect2:
 	var font := ThemeDB.fallback_font
