@@ -53,6 +53,6 @@
    "worst_part_px": 8,
    "outside_pixels_missing": 35
   },
-  "note": "the parts found missing in this test were added to the lists afterwards"
+  "note": "a place that lost a part in this test draws everything now"
  }
 }
