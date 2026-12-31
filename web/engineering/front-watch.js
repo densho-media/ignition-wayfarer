@@ -142,7 +142,7 @@ function buildShip(scene) {
   for (const [k, a] of M.lances.axes.entries()) {
     make(M.lances.canisters[Math.min(k, 1)], mats.canister, lancePlace(ship, a), 'lance');
     M.lances.stages.forEach((q, stage) => { const o = make(q.mesh, stage % 2 ? mats.canister : mats.lance, lancePlace(ship, a), 'lance'); o.userData.travel = q.travel_m; P.lanceStages.push(o); });
-    const tip = make(M.lances.tip.mesh, mats.tip, group(ship, 0, y, z), 'lance'); tip.userData.travel = M.lances.tip.travel_m; P.lanceStages.push(tip);
+    const tip = make(M.lances.tip.mesh, mats.tip, lancePlace(ship, a), 'lance'); tip.userData.travel = M.lances.tip.travel_m; P.lanceStages.push(tip);
   }
   P.guns = M.guns.azimuths.map((azimuth, i) => gunOn(ship, mats, azimuth, M.guns.reserve[i]));
   P.eyes = M.telescopes.azimuths.map((azimuth, i) => telescope(ship, mats, azimuth, M.telescopes.reserve[i]));

@@ -219,6 +219,7 @@ func _stop_stills(dir: String) -> void:
 	let_go_for_flight()
 	set_physics_process(false)
 	solar.with_labels = false
+	opening.skip()
 	for i in tour.checkpoints.size():
 		tour.stand_at(i)
 		framed = 1.0
