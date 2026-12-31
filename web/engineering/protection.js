@@ -195,11 +195,11 @@ function drawSide(dt) {
 
   // ---- the protection layers ----
   const st = (key, fn) => { const y = compStyle(key, s, lk); ctx.globalAlpha = y.alpha || 1; fn(y); ctx.globalAlpha = 1; };
-  const br = g.brow, faceLine = (nose, rim) => [[rim, br.radius], [nose, br.cone_r], [nose, -br.cone_r], [rim, -br.radius]];
-  st('bow', y => poly(ctx, T, [...faceLine(br.face_x, br.rim_x), [br.rim_aft_x, -br.radius], [br.rim_aft_x, br.radius]], y.fill ? 'rgba(231,200,118,0.55)' : null, y.stroke, y.lw, y.dash));
+  const br = g.brow, faceLine = nose => br.profile.toReversed().map(([sag, z]) => [nose - sag, z]);
+  st('bow', y => poly(ctx, T, [...faceLine(br.face_x), [br.rim_aft_x, -br.radius], [br.rim_aft_x, br.radius]], y.fill ? 'rgba(231,200,118,0.55)' : null, y.stroke, y.lw, y.dash));
   st('front', y => {
     for (const q of br.layers) {
-      ctx.beginPath(); faceLine(q.x_nose, q.x_rim).forEach(([x, z], i) => { const [a, b] = T.P(x, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); });
+      ctx.beginPath(); faceLine(q.x_nose).forEach(([x, z], i) => { const [a, b] = T.P(x, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); });
       ctx.strokeStyle = y.fill ? COL.passive : COL.ghost; ctx.lineWidth = Math.max(1.5, 0.4 * k); ctx.setLineDash(y.dash || []); ctx.stroke(); ctx.setLineDash([]);
     }
   });
@@ -210,7 +210,7 @@ function drawSide(dt) {
   st('stern', y => {
     for (const sg of [1, -1]) {
       line(ctx, T, g.hub_aft_x, sg * sn.posts.r, sn.x, sg * sn.posts.r, y.fill ? 'rgba(231,200,118,0.6)' : COL.ghost, 1, y.dash);
-      poly(ctx, T, plate(T, sn.x, sg * sn.lance_port_r, sg * sn.rim_r, Math.max(3, 0.8 * k)), y.fill, y.stroke, y.lw, y.dash);
+      const half = sn.profile.filter(([, z]) => z >= sn.lance_port_r), thick = Math.max(3, 0.8 * k) / T.k; poly(ctx, T, [...half.map(([x, z]) => [x, sg * z]), ...half.toReversed().map(([x, z]) => [x + thick, sg * z])], y.fill, y.stroke, y.lw, y.dash);
     }
   });
   // Engine Armour: the plate on each cowl ring (r_in to the lip), seen edge-on

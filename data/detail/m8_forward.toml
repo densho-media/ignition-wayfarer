@@ -25,7 +25,7 @@ zone = "Brow aft face: panel modules between the existing joints, inside the tru
 classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
 # Claimed space in the ship frame (m): the aft-face panels, lane trays, caps and stencils plus 0.05 m (inside the 90 m Brow, aft of its
 # skin; M8.2 trays reach 0.25 m aft of the skin, 3.5 m short of the truss).
-envelope_min = [177.265, -40.65, -40.65]
+envelope_min = [177.071, -40.65, -40.65]
 envelope_max = [186.936, 40.65, 40.65]
 
 [assembly."M8.CROWN.RIM"]

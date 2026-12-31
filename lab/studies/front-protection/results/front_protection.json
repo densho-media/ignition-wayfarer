@@ -39,7 +39,17 @@
     "nose_x_m": 178.0,
     "nose_m2": 172.0,
     "projected_cone_m2": 6190.0,
-    "surface_m2": 6381.0
+    "surface_m2": 6381.0,
+    "faces": [
+     {
+      "area_m2": 172.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 6190.0,
+      "slope_deg": 4.562
+     }
+    ]
    },
    "standoffs_m": [
     2.0
@@ -76,7 +86,17 @@
     "nose_x_m": 178.0,
     "nose_m2": 172.0,
     "projected_cone_m2": 6190.0,
-    "surface_m2": 6381.0
+    "surface_m2": 6381.0,
+    "faces": [
+     {
+      "area_m2": 172.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 6190.0,
+      "slope_deg": 4.562
+     }
+    ]
    },
    "standoffs_m": [
     10.0
@@ -137,7 +157,17 @@
     "nose_x_m": 178.0,
     "nose_m2": 172.0,
     "projected_cone_m2": 6190.0,
-    "surface_m2": 6381.0
+    "surface_m2": 6381.0,
+    "faces": [
+     {
+      "area_m2": 172.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 6190.0,
+      "slope_deg": 4.562
+     }
+    ]
    },
    "standoffs_m": [
     43.0
@@ -198,7 +228,17 @@
     "nose_x_m": 178.0,
     "nose_m2": 172.0,
     "projected_cone_m2": 6190.0,
-    "surface_m2": 6381.0
+    "surface_m2": 6381.0,
+    "faces": [
+     {
+      "area_m2": 172.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 6190.0,
+      "slope_deg": 4.562
+     }
+    ]
    },
    "standoffs_m": [
     10.0
@@ -259,7 +299,17 @@
     "nose_x_m": 178.0,
     "nose_m2": 172.0,
     "projected_cone_m2": 6190.0,
-    "surface_m2": 6381.0
+    "surface_m2": 6381.0,
+    "faces": [
+     {
+      "area_m2": 172.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 6190.0,
+      "slope_deg": 4.562
+     }
+    ]
    },
    "standoffs_m": [
     43.0
@@ -320,7 +370,17 @@
     "nose_x_m": 191.4,
     "nose_m2": 0.0,
     "projected_cone_m2": 6362.0,
-    "surface_m2": 6770.0
+    "surface_m2": 6770.0,
+    "faces": [
+     {
+      "area_m2": 0.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 6362.0,
+      "slope_deg": 20.0
+     }
+    ]
    },
    "standoffs_m": [
     43.0
@@ -381,7 +441,17 @@
     "nose_x_m": 201.0,
     "nose_m2": 0.0,
     "projected_cone_m2": 6362.0,
-    "surface_m2": 7346.0
+    "surface_m2": 7346.0,
+    "faces": [
+     {
+      "area_m2": 0.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 6362.0,
+      "slope_deg": 30.0
+     }
+    ]
    },
    "standoffs_m": [
     43.0
@@ -442,7 +512,17 @@
     "nose_x_m": 220.0,
     "nose_m2": 0.0,
     "projected_cone_m2": 6362.0,
-    "surface_m2": 8997.0
+    "surface_m2": 8997.0,
+    "faces": [
+     {
+      "area_m2": 0.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 6362.0,
+      "slope_deg": 45.0
+     }
+    ]
    },
    "standoffs_m": [
     43.0
@@ -503,7 +583,17 @@
     "nose_x_m": 187.0,
     "nose_m2": 1841.0,
     "projected_cone_m2": 4521.0,
-    "surface_m2": 7061.0
+    "surface_m2": 7061.0,
+    "faces": [
+     {
+      "area_m2": 1841.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 4521.0,
+      "slope_deg": 30.0
+     }
+    ]
    },
    "standoffs_m": [
     43.0
@@ -564,7 +654,17 @@
     "nose_x_m": 187.0,
     "nose_m2": 1841.0,
     "projected_cone_m2": 4521.0,
-    "surface_m2": 7061.0
+    "surface_m2": 7061.0,
+    "faces": [
+     {
+      "area_m2": 1841.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 4521.0,
+      "slope_deg": 30.0
+     }
+    ]
    },
    "standoffs_m": [
     10.0,
@@ -626,7 +726,17 @@
     "nose_x_m": 187.0,
     "nose_m2": 1841.0,
     "projected_cone_m2": 4521.0,
-    "surface_m2": 7061.0
+    "surface_m2": 7061.0,
+    "faces": [
+     {
+      "area_m2": 1841.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 4521.0,
+      "slope_deg": 30.0
+     }
+    ]
    },
    "standoffs_m": [
     2.0,
@@ -681,7 +791,7 @@
   },
   {
    "id": "F",
-   "label": "Chosen: E2 with the near layer on the first lance stage, 12 and 43 m",
+   "label": "E2 with the near layer on the first lance stage, 12 and 43 m",
    "shape": {
     "slope_deg": 30.0,
     "nose_radius_m": 24.2,
@@ -689,7 +799,17 @@
     "nose_x_m": 187.0,
     "nose_m2": 1841.0,
     "projected_cone_m2": 4521.0,
-    "surface_m2": 7061.0
+    "surface_m2": 7061.0,
+    "faces": [
+     {
+      "area_m2": 1841.0,
+      "slope_deg": 0.0
+     },
+     {
+      "area_m2": 4521.0,
+      "slope_deg": 30.0
+     }
+    ]
    },
    "standoffs_m": [
     12.0,
@@ -736,6 +856,116 @@
    },
    "added_dry_t": 38.27,
    "added_propellant_t": 46.66,
+   "stowed_length_m": 390.0,
+   "fits_length_limit": true,
+   "extended_length_m": 430.5,
+   "braking_back_gap_m": 15.51
+  },
+  {
+   "id": "G",
+   "label": "Chosen: F as one shallow dome of the same depth",
+   "shape": {
+    "radius_m": 90.33,
+    "rim_slope_deg": 29.88,
+    "depth_m": 12.01,
+    "nose_x_m": 187.0,
+    "surface_m2": 6815.0,
+    "faces": [
+     {
+      "area_m2": 530.1,
+      "slope_deg": 5.836
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 10.14
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 13.14
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 15.61
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 17.76
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 19.71
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 21.51
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 23.19
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 24.79
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 26.31
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 27.77
+     },
+     {
+      "area_m2": 530.1,
+      "slope_deg": 29.19
+     }
+    ]
+   },
+   "standoffs_m": [
+    12.0,
+    43.0
+   ],
+   "grains_per_leg": {
+    "thin": 0.002214,
+    "expected": 0.09198,
+    "worst": 12410.0,
+    "expected, out of the dust plane": 0.03598
+   },
+   "panel_lost": 0.3891,
+   "sector_lost": 31.59,
+   "lances": {
+    "count": 7,
+    "each": {
+     "length_m": 43.0,
+     "radii_m": [
+      0.88,
+      0.76,
+      0.64,
+      0.52
+     ],
+     "wall_mm": 4.0,
+     "tip_kg": 1243.0,
+     "own_kg": 1884.0,
+     "first_mode_hz": 0.5136,
+     "buckling_margin": 41.06,
+     "stress_margin": 39.88,
+     "tip_sway_m": 0.05345
+    },
+    "mass_t": 13.19,
+    "one_lost": {
+     "holds": true,
+     "first_mode_hz": 0.4833
+    },
+    "surge_1_5_g_extended": true
+   },
+   "mass_t": {
+    "layers": 5.995,
+    "frames": 8.725,
+    "lances": 13.19,
+    "shield_growth": 6.788
+   },
+   "added_dry_t": 34.19,
+   "added_propellant_t": 41.68,
    "stowed_length_m": 390.0,
    "fits_length_limit": true,
    "extended_length_m": 430.5,

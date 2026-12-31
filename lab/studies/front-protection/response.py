@@ -14,7 +14,6 @@ import study
 from study import A, HERE, P, ROOT
 
 SHIP = tomllib.loads((ROOT / 'data' / 'wayfarer_3d.toml').read_text())
-CONE = SHIP['forward_shield']['steep_cone']
 LAYERS_M = SHIP['forward_shield']['front_layers']['extended_standoff_m']
 THIN_WALL_M = 0.005
 STORE_J = 20e6
@@ -124,7 +123,7 @@ def met_per_leg(face, segments, mass_kg):
 
 
 def switched_off(exposure):
-    shape = study.cone_of_depth(CONE['slope_deg'], study.deepest_cone_m()); near, far = sorted(LAYERS_M); front = shape['nose_m2'] + shape['projected_cone_m2']
+    shape = study.dome(SHIP['forward_shield']['dome']['crown_depth_m']); near, far = sorted(LAYERS_M); front = study.front_m2(shape)
     whole = study.grains(exposure, shape, far, 'NOMINAL')
     bare = front * P.events(dict(exposure.face, area_m2=1.0), exposure.segments, P.perforation_energy(THIN_WALL_M, P.K_CRATER['NOMINAL']), 'NOMINAL')
     return dict(all_on=whole, without_guns=whole, without_lance_field=whole, without_telescopes=whole, without_far_layer=study.grains(exposure, shape, near, 'NOMINAL'), without_both_layers=bare,

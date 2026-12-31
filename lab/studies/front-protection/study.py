@@ -25,6 +25,7 @@ RIM_FACE_X_M = 174.9938
 ENGINE_END_X_M = -200.0
 LENGTH_LIMIT_M = 390.0
 TODAY_CONE_DEPTH_M = 3.0
+DOME_BANDS = 12
 TODAY_HUB_RADIUS_M = 7.4
 TODAY_LAYER_STANDOFF_M = 2.0
 TODAY_LANCE_M = 12.0
@@ -91,7 +92,17 @@ def cone(slope_deg, nose_radius_m):
     nose = math.pi * nose_radius_m ** 2
     depth = (SHIELD_RADIUS_M - nose_radius_m) * math.tan(slope)
     return dict(slope_deg=slope_deg, nose_radius_m=nose_radius_m, depth_m=depth, nose_x_m=RIM_FACE_X_M + depth, nose_m2=nose,
-                projected_cone_m2=projected_cone, surface_m2=nose + projected_cone / math.cos(slope))
+                projected_cone_m2=projected_cone, surface_m2=nose + projected_cone / math.cos(slope),
+                faces=[dict(area_m2=nose, slope_deg=0.0), dict(area_m2=projected_cone, slope_deg=slope_deg)])
+
+
+def dome(depth_m):
+    """A shallow part of a sphere without a flat nose, rim fixed at r 45 m, counted in DOME_BANDS bands of equal projected area."""
+    radius_m = (SHIELD_RADIUS_M ** 2 + depth_m ** 2) / (2 * depth_m)
+    front_m2 = math.pi * SHIELD_RADIUS_M ** 2
+    slopes_deg = [math.degrees(math.asin(SHIELD_RADIUS_M * math.sqrt((k + 0.5) / DOME_BANDS) / radius_m)) for k in range(DOME_BANDS)]
+    return dict(radius_m=radius_m, rim_slope_deg=math.degrees(math.asin(SHIELD_RADIUS_M / radius_m)), depth_m=depth_m, nose_x_m=RIM_FACE_X_M + depth_m,
+                surface_m2=2 * math.pi * radius_m * depth_m, faces=[dict(area_m2=front_m2 / DOME_BANDS, slope_deg=slope) for slope in slopes_deg])
 
 
 def cone_of_depth(slope_deg, depth_m):
@@ -106,8 +117,11 @@ TODAY = cone(math.degrees(math.atan(TODAY_CONE_DEPTH_M / (SHIELD_RADIUS_M - TODA
 
 
 def grains(exposure, shape, standoff_m, case):
-    return (shape['nose_m2'] * exposure.per_m2(standoff_m, 0.0, case)
-            + shape['projected_cone_m2'] * exposure.per_m2(standoff_m, shape['slope_deg'], case))
+    return sum(face['area_m2'] * exposure.per_m2(standoff_m, face['slope_deg'], case) for face in shape['faces'])
+
+
+def front_m2(shape):
+    return sum(face['area_m2'] for face in shape['faces'])
 
 
 def layer_kg_m2(standoff_m):
@@ -184,8 +198,7 @@ def loss_case(exposure, shape, standoffs_m, lost_share, case='NOMINAL'):
     whole = grains(exposure, shape, max(standoffs_m), case)
     behind = sorted(standoffs_m)[-2] if len(standoffs_m) > 1 else None
     if behind is None:
-        bare = shape['nose_m2'] + shape['projected_cone_m2']
-        fallback = bare * P.events(dict(exposure.face, area_m2=1.0), exposure.segments, P.perforation_energy(0.005, P.K_CRATER[case]), case)
+        fallback = front_m2(shape) * P.events(dict(exposure.face, area_m2=1.0), exposure.segments, P.perforation_energy(0.005, P.K_CRATER[case]), case)
     else:
         fallback = grains(exposure, shape, behind, case)
     return whole * (1 - lost_share) + fallback * lost_share
@@ -233,7 +246,8 @@ def build():
     rows.append(variant(exposure, 'D30n', 'C with 30 degrees and a flat nose', fitted, [43.0], 7, SMALL_LANCE_RADII_M))
     rows.append(variant(exposure, 'E2', 'D30n with two layers, 10 and 43 m', fitted, [10.0, 43.0], 7, SMALL_LANCE_RADII_M))
     rows.append(variant(exposure, 'E3', 'D30n with three layers, 2, 10 and 43 m', fitted, [2.0, 10.0, 43.0], 7, SMALL_LANCE_RADII_M))
-    rows.append(variant(exposure, 'F', 'Chosen: E2 with the near layer on the first lance stage, 12 and 43 m', fitted, [12.0, 43.0], 7, SMALL_LANCE_RADII_M))
+    rows.append(variant(exposure, 'F', 'E2 with the near layer on the first lance stage, 12 and 43 m', fitted, [12.0, 43.0], 7, SMALL_LANCE_RADII_M))
+    rows.append(variant(exposure, 'G', 'Chosen: F as one shallow dome of the same depth', dome(deepest_cone_m()), [12.0, 43.0], 7, SMALL_LANCE_RADII_M))
     return dict(study='lab/studies/front-protection', leg='mission-replay reference leg', status='ESTIMATE on extrapolated dust rules; a ranking, not a prediction',
                 rule_expected_grains=RULE, loads=dict(axial_g=AXIAL_G, thrust_ramp=THRUST_RAMP, ultimate=ULTIMATE, lateral_g=LATERAL_G, ship_first_modes_hz=SHIP_MODES_HZ,
                                                       lance_mode_target_hz=LANCE_MODE_TARGET_HZ),

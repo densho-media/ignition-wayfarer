@@ -17,6 +17,7 @@ from html import escape as esc
 from pathlib import Path
 
 import front_model
+import part_drawings
 import science_values as values
 import shield_terms
 import spec
@@ -86,6 +87,8 @@ def todays_front(d, s):
     cover = reconciled.config(s)['rim_cover']
     ship.pop('skirt')
     ship.update(brow=dict(ship['brow'], **brow), fwd_lance=lances)
+    dome = part_drawings.measures(s)['stern_dome']
+    ship['stern'] = dict(ship['stern'], x=min(x for x, _ in dome), profile=dome)
     ship['cover'] = dict(x=reconciled.rim_cover_x(s), r=[cover['bands_m'][0], cover['bands_m'][-1]])
     faces, far = ship['net']['faces'], fsh.disruptor_layers(s)[-1]
     front, rim, ring = (next(i for i, name in enumerate(faces) if name.startswith(start)) for start in ('Bow Shield front', 'Bow Shield rim', 'Shield Skirt'))
@@ -206,7 +209,7 @@ def build(e, d, out, revision, built, page):
         ('front', 'Front layers', 'CANDIDATE', f'Two thin sheets on seven lances, {near["standoff_m"]:.0f} m and {far["standoff_m"]:.0f} m ahead of the shield. A grain bursts on the first one it meets, and the '
          f'burst spreads out on the way to the shield. The far sheet carries the plates and the sensor skin. The near sheet is the spare.',
          f'{study["mass_t"]["layers"] + study["mass_t"]["frames"]:.0f} t with frames, and {study["mass_t"]["lances"]:.0f} t for the lances. Stowed whenever the drive pushes harder than today\'s engines do.', None, None),
-        ('bow', 'Bow Shield', 'CANDIDATE', f'A steep cone, {2 * d["ship"]["brow"]["radius"]:.0f} m across, leads whenever the ship flies bow first. It takes the burst that the front layers have spread out. Together they '
+        ('bow', 'Bow Shield', 'CANDIDATE', f'One even dome, {2 * d["ship"]["brow"]["radius"]:.0f} m across, leads whenever the ship flies bow first. It takes the burst that the front layers have spread out. Together they '
          f'stop grains up to about {stopped_kg * 1e6:.1g} mg at cruise.', 'Credited by the extrapolated rules only.', None, None),
         ('cover', 'Rim Back Cover', 'CANDIDATE', f'Plates close the back of the Bow Shield rim. When the ship brakes engine first, dust that flies past the Stern Shield meets them. '
          f'They let {values.count(back["rim_back_cover"]["expected"])} grains through per leg; an open back would let through {values.count(back["nothing"]["expected"])}. '
@@ -274,7 +277,7 @@ def build(e, d, out, revision, built, page):
 <p class="meta">Every count is an estimate on the dust-impacts rules, extrapolated 40 to 480 times above any test speed: a ranking, not a capability. No count here shows
 that the ship survives a mission.</p>'''
 
-    standing = ('The model builds this system: the front layers on their lances, the steep Bow Shield with the Rim Back Cover, the telescope turrets, the Stern Shield, '
+    standing = ('The model builds this system: the front layers on their lances, the domed Bow Shield with the Rim Back Cover, the telescope turrets, the Stern Shield, '
                 'the Engine Armour, the Strike Net and the stern Lance, as in Explore Ship. The front is counted anew for today\'s shape; the stern keeps the counts of an earlier '
                 'study of the same layout. No part of this has been tested at this speed.')
     oq = ''.join(f'<li>{esc(q)}</li>' for q in d['owner_questions'])
