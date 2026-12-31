@@ -112,6 +112,8 @@ func _after_field(state: PhysicsDirectBodyState3D, a_field: Vector3) -> void:
 			var wr := alloc.wrench()
 			delivered_f = wr[0]
 			delivered_t = wr[1]
+	elif alloc != null:
+		alloc.scale(0.0)
 	var m := total_mass()
 	if absf(mass - m) > 0.005:
 		mass = m

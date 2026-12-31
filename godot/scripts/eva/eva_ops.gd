@@ -130,6 +130,9 @@ func _ready() -> void:
 	easy = WfEasyFlight.new(self)
 	stick_view = WfStickView.new(easy.spec)
 	eye = WfEvaEye.new(self)
+	for body: WfEvaBody in [suit, drone]:
+		body.add_child(WfBodyJets.new(body))
+	add_child(WfDriftFrost.new(self))
 	feel = WfContactFeel.new(self)
 	cam = Camera3D.new()
 	cam.near = 0.05
@@ -1288,7 +1291,7 @@ func _orbit(body: Vector3, b: Basis, dist: float, beside := Vector2.ZERO) -> voi
 		d *= UPRIGHT_CAMERA_PULL_BACK
 		beside.x *= UPRIGHT_SHOULDER
 	var turn := Vector2.ZERO if view_is_chosen else _turn_past_obstacles(body, b, d)
-	var back := _camera_offset(b, turn, d)
+	var back := _camera_offset(b, turn, d + eye.gives_way(get_process_delta_time()))
 	var right := (-back).cross(b.y).normalized()
 	var target := body + (right * beside.x + b.y * beside.y) * d
 	if not ray(body, target).is_empty():

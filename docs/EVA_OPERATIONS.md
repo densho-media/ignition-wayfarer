@@ -57,6 +57,16 @@ physics while the other is controlled, and switching control resets nothing. It 
   Science Baseline: the backpack's thrusters give this suit about 0.09 m/s². Assumed for easy flight only: thrusters up to twelve times as
   strong (`thruster_strength`). The gas for a given speed change is the same, so easy flight is not cheaper. All ways fire the same valves;
   nothing is damped unless gas is spent to damp it.
+- **What shows the flight** (display only, PROTOTYPE; it reads the simulation and changes nothing in it).
+  - `eva_jets.gd` draws the gas at every valve that is open now, as strongly as it blows, on the nozzles of the configuration that flies
+    (`eva_body_jets.gd` for the astronaut and the drone). So forward shows jets to the rear, braking shows them ahead, and coasting shows
+    none. Other craft use the same class: `lay_out(places, exhausts)` once, then `open[nozzle]` from 0 to 1 every step. Assumed for the eye:
+    a real cold-gas jet in a vacuum is hardly visible; here it is drawn as sunlit nitrogen frost, and gentle pushes are drawn stronger than
+    they are.
+  - `eva_drift_frost.gd` draws flecks of frost that hang still beside the ship, as Apollo and Shuttle crews saw them round their craft. They pass
+    as short streaks while the astronaut or the drone moves, coasting included, and fade at rest. How many there are is assumed.
+  - The camera falls up to 0.8 m behind a push and comes nearer while braking (`WfEvaEye.gives_way`). With reduced motion neither this nor the
+    frost is shown.
 - **Contact.** The colliders come from the package, never from the visual mesh:
   - the whole hull body, the Bow Shield's front, aft face and rim, its 412 truss members (as capsules) and the Dust Lance;
   - every tank, radiator blade, ring, engine, shield and main structural member as a capsule, disc, torus or box from the shared
