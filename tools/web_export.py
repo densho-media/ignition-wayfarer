@@ -327,6 +327,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     plain_names = explore_parts.plain_names()
     for subsystem in holo['subsystems']:
         subsystem.update(plain_names.get(subsystem['id'], {}))
+    holo['systems'] = explore_parts.main_systems()
     holo_text = json.dumps(holo, separators=(',', ':'))
     holo_file = f'model/holo-{hashlib.sha256(holo_text.encode()).hexdigest()[:12]}.json'
     (viewer / holo_file).write_text(holo_text)
@@ -486,7 +487,7 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
     files = {p.relative_to(site).as_posix(): {'bytes': p.stat().st_size, 'sha256': pipeline.sha256(p)}
              for p in sorted(site.rglob('*')) if p.is_file()}
     size = lambda names: sum(files[n]['bytes'] for n in names)
-    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/view-controls.js', 'viewer/engine-words.js', 'viewer/part-names.js', 'viewer/rooms.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/skin.js', 'viewer/build.json',
+    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/view-controls.js', 'viewer/menus.js', 'viewer/parts-panel.js', 'viewer/engine-words.js', 'viewer/part-names.js', 'viewer/rooms.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/skin.js', 'viewer/build.json',
                     f"viewer/{build['nodes_file']}", f"viewer/{build['shield_file']}", *(f'viewer/{f}' for f in (build['skin']['glsl_file'], build['skin']['grain_file'])),
                     f"viewer/{build['glb_file']}", *[n for n in files if n.startswith('viewer/vendor/') and n.endswith(('.js', '.wasm'))]]
     inspect_files = [f"viewer/{build['engine_file']}", f"viewer/{build['engine_parts_file']}", 'viewer/inspect.js'] if build.get('engine_file') else []

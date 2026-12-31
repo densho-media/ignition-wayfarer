@@ -1312,6 +1312,12 @@ LOOKING_PAST_THE_BOW = ('(() => { const w = window.wayfarer, t = w.controls.targ
 QUARTER_TURN = "for (let i = 0; i < 15; i++) document.getElementById('view').dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}))"
 
 
+def choose_in_menu(page, menu, choice):
+    if page.js(f"document.getElementById('{menu}-menu').hidden"):
+        page.click(*page.centre_of(f'#{menu}-toggle'))
+    page.click(*page.centre_of(choice))
+
+
 def check_view_controls(page, home, record_check):
     """One turning point on the selected part, limits on both ends of the zoom, and a way back to the ship."""
     page.click(640, 400)
@@ -1321,9 +1327,9 @@ def check_view_controls(page, home, record_check):
         seen.append(page.js(PART_ON_SCREEN))
         page.js(QUARTER_TURN)
         page.at_rest()
-    box = page.js("(() => { const r = document.getElementById('pick').getBoundingClientRect(); return [r.right, r.top]; })()")
+    box = page.js("(() => { const r = document.getElementById('pick').getBoundingClientRect(); return [r.left, r.top]; })()")
     drift = max(math.dist(seen[0], p) for p in seen)
-    record_check('viewer: the selected part keeps its place in the free area over a full turn', drift < 3 and all(x > box[0] or y < box[1] for x, y in seen),
+    record_check('viewer: the selected part keeps its place in the free area over a full turn', drift < 3 and all(x < box[0] or y < box[1] for x, y in seen),
                  on_screen=[[round(v) for v in p] for p in seen], drift_px=round(drift, 1))
     press_key(page, 'Escape', 27)
     page.at_rest()
@@ -1544,17 +1550,17 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             pan = page.js(CAMERA)
             record_check('viewer: right drag pans', moved(zoom, pan, 't') > 0.5, target_moved_m=round(moved(zoom, pan, 't'), 2))
             bookmark = page.js('location.hash')
-            page.click(*page.centre_of('[data-view=reset]'))
+            choose_in_menu(page, 'camera', '[data-view=threequarter]')
             page.at_rest()
             reset = page.js(CAMERA)
-            record_check('viewer: Reset restores the whole-ship view', moved(home, reset, 'p') < 0.05 and moved(home, reset, 't') < 0.05)
+            record_check('viewer: Whole ship restores the first view', moved(home, reset, 'p') < 0.05 and moved(home, reset, 't') < 0.05)
             for view in ('side', 'top', 'front'):
-                page.click(*page.centre_of(f'[data-view={view}]'))
+                choose_in_menu(page, 'camera', f'[data-view={view}]')
                 page.at_rest()
                 x, y = page.js(FRAMING)
                 record_check(f'viewer: {view} preset frames the ship', max(x, y) <= 1.0 and max(x, y) >= 0.6, ndc_extent=[round(x, 3), round(y, 3)])
                 page.screenshot(out / f'desktop_{view}.png')
-            page.click(*page.centre_of('[data-view=reset]'))
+            choose_in_menu(page, 'camera', '[data-view=threequarter]')
             page.at_rest()
             picked = None
             for px, py in ((640, 400), (600, 400), (700, 410), (560, 380), (740, 380)):
@@ -1572,7 +1578,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             # WEB-004 appearance: styles, per-assembly states, Hybrid focus, picking policy, colours from the export, reset (web/README.md).
             snap0 = page.js(SNAPSHOT)
             for name in ('subsystem', 'engine', 'hybrid', 'standard'):
-                page.click(*page.centre_of(f'[data-style={name}]'))
+                choose_in_menu(page, 'look', f'[data-style={name}]')
                 ok = page.wait(f"window.wayfarer.style() === '{name}' && window.wayfarer.records.every(r => r.res)", 120)
                 page.frames()
                 styled = page.js(STYLED.replace('{style}', name))
@@ -1591,13 +1597,14 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                        f"&& r.meshes.every(m => m.visible === ('{st}' !== 'HIDDEN')))", 60)
             page.frames()
             page.screenshot(out / 'desktop_assembly_hidden.png')
+            page.click(*page.centre_of('.parts-groups summary'))
             page.click(*page.centre_of('#show-all'))
             shown = page.wait(f"window.wayfarer.records.filter(r => r.assembly === '{first}').every(r => r.res.state !== 'HIDDEN')", 60)
             record_check('viewer: an assembly takes Solid, Hologram, Ghost and Hidden; Show all lifts Hidden', all(states.values()) and shown,
                          assembly=first, states=states)
             page.js("document.querySelector('#assemblies li select').value = ''; document.querySelector('#assemblies li select').dispatchEvent(new Event('change'))")
             page.click(*page.centre_of('#panel-toggle'))
-            page.click(*page.centre_of('[data-style=hybrid]'))
+            choose_in_menu(page, 'look', '[data-style=hybrid]')
             page.wait("window.wayfarer.style() === 'hybrid'", 60)
             hybrid = None
             for px, py in ((640, 400), (600, 400), (700, 410), (560, 380), (740, 380)):
@@ -1614,9 +1621,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
             record_check('viewer: hidden parts never take a pick', hidden_pick['ok'], **details(hidden_pick))
             ghost_pick = page.js(GHOST_PICK, timeout=180)
             record_check('viewer: ghosts never take a pick from a visible subject behind them', ghost_pick['ok'], **details(ghost_pick))
-            page.click(*page.centre_of('#appearance-toggle'))
-            page.click(*page.centre_of('#reset-appearance'))
-            page.click(*page.centre_of('#appearance-toggle'))
+            choose_in_menu(page, 'look', '#reset-appearance')
             page.frames()
             snap1 = page.js(SNAPSHOT)
             record_check('viewer: Reset appearance restores materials, visibility and transforms', snap1 == {**snap0, 'style': 'standard'} and
@@ -2003,8 +2008,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                 record_check('phone: no horizontal overflow', not page.js('document.documentElement.scrollWidth > window.innerWidth'))
                 page.screenshot(out / 'phone_zoomed.png')
                 if build.get('engine_file'):
-                    page.click(*page.centre_of('#tools-toggle'))
-                    page.click(*page.centre_of('#engine-toggle'))
+                    choose_in_menu(page, 'works', '#engine-toggle')
                     page.wait("!!(window.wayfarer.inspect().data())", 120)
                     page.js(f"window.wayfarer.inspect().selectPart('N1', '{ENGINE_COIL}', {{frame: true}})")
                     page.frames()

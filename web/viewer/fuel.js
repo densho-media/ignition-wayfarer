@@ -57,6 +57,7 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
       oe.forEach((e, i) => { tmp.position.set(...e.at); tmp.scale.setScalar(1); tmp.updateMatrix(); ends.setMatrixAt(i, tmp.matrix); });
       ends.visible = false; scene.add(ends);
     }
+    show(!panel.hidden);
     takeEngineState(engines());
     render();
     return true;
@@ -164,6 +165,11 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
   }
   // V0 compatibility: isolate(true) is the aft-train view framed as before
   function isolate(on) { setView(on ? 'whole' : 'ship'); if (on) setTimeout(() => frameIds(aft()), 0); }
+  function close() {
+    if (!data) return;
+    if (view !== 'ship') setView('ship');
+    show(false);
+  }
   function show(on) {
     if (dots) dots.visible = on;
     if (ends) ends.visible = on && view !== 'ship';
@@ -264,7 +270,7 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
     body.append(n);
   }
 
-  const hash = () => data && (state !== 'STANDBY' || view !== 'ship')
+  const hash = () => data && !panel.hidden && (state !== 'STANDBY' || view !== 'ship')
     ? `fuel=${state}${state === 'THROTTLE' && h2 !== null ? '.' + h2 : ''}${view !== 'ship' ? '.' + view : ''}` : '';
   async function openFrom(h, build) {
     const m = /(?:^|[#&])fuel=([A-Z]+)(?:\.([\d.]+))?(?:\.([a-z0-9]+))?/.exec(h);
@@ -277,6 +283,6 @@ export function createFuel({ THREE, scene, byId, records, panel, update, changed
     return true;
   }
   const feeds = id => !!data && aft().has(id);
-  return { load, tick, feeds, follow, setState, setView, isolate, show, hash, openFrom,
+  return { load, tick, feeds, follow, setState, setView, isolate, show, close, hash, openFrom,
            state: () => ({ state, h2, view, isolated: view !== 'ship', dots: dots?.count ?? 0, ends: ends?.count ?? 0, conceptual: dashed.length, data }) };
 }

@@ -27,6 +27,8 @@ import { createViewControls, showHelp } from './view-controls.js';
 import { ENGINE_WORDS, leadingState } from './engine-words.js';
 import { findRooms, roomAround, walkInto } from './rooms.js';
 import { partName } from './part-names.js';
+import { createMenus, icon } from './menus.js';
+import { createPartsPanel } from './parts-panel.js';
 
 const canvas = document.getElementById('view');
 const status = document.getElementById('status');
@@ -45,7 +47,6 @@ const fuelToggle = document.getElementById('fuel-toggle');
 const fixturePanel = document.getElementById('fixture');
 const bladePanel = document.getElementById('blade');
 const bladeToggle = document.getElementById('blade-toggle');
-const legend = document.getElementById('legend');
 const focusBar = document.getElementById('focusbar');
 const sizeToggle = document.getElementById('size-toggle');
 const sizeBox = document.getElementById('size');
@@ -53,17 +54,12 @@ const cutToggle = document.getElementById('cut-toggle');
 const runningChip = document.getElementById('running');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const backToShip = document.getElementById('back-to-ship');
-const toolsToggle = document.getElementById('tools-toggle');
-function showTools(open) {
-  document.getElementById('tools-look').classList.toggle('closed', !open);
-  document.getElementById('tools-views').hidden = !open;
-  toolsToggle.setAttribute('aria-expanded', String(open));
-}
-toolsToggle.addEventListener('click', () => showTools(toolsToggle.getAttribute('aria-expanded') !== 'true'));
-const asksForTools = location.hash.slice(1).split('&').some(part => part && !/^(view|cam)=/.test(part));
-if (asksForTools) showTools(true);
+const lookGroup = document.getElementById('look');
+const modeBar = document.getElementById('mode');
+const DRAWERS = [[panel, panelToggle], [appearancePanel, appearanceToggle], [drivePanel, driveToggle], [enginePanel, engineToggle],
+                 [fuelPanel, fuelToggle], [fixturePanel, null], [bladePanel, bladeToggle]];
+const menus = createMenus(document.getElementById('viewer-tools'));
 const captionHolder = document.getElementById('captions');
-const phoneLayout = matchMedia('(max-width: 640px)');
 
 let renderer;
 try {
@@ -400,6 +396,8 @@ async function update(mutate) {
 
 // A bookmarked group or subsystem that this build no longer has (a later model) is dropped instead of focusing nothing.
 function pruneMissing() {
+  if (state.focus?.kind === 'system') state.focus.parts = holo.systems?.find(system => system.id === state.focus.id)?.parts;
+  if (state.focus?.kind === 'system' && !state.focus.parts) state.focus = null;
   const has = (kind, id) => records.some(r => (kind === 'group' ? r.group : r.sid) === id);
   if (state.focus && ['group', 'subsystem'].includes(state.focus.kind) && !has(state.focus.kind, state.focus.id)) state.focus = null;
   for (const k of [...state.overrides.keys()]) {
@@ -425,6 +423,8 @@ function targetName(kind, id) {
     return /^\d+$/.test(tail) && parts.length ? `${pretty(parts.pop())} ${tail}` : pretty(tail);
   }
   if (kind === 'subsystem') { const s = holo?.subsystems.find(x => x.id === id); return s ? s.plain || s.name : id; }
+  if (kind === 'system') return holo?.systems?.find(system => system.id === id)?.name ?? id;
+  if (kind === 'set') return id;
   return plainName(byId.get(id)) || shieldName(labels[id]?.[0] || id);
 }
 const plainName = r => r && (partName(labels[r.id]?.[0]) || (holo && classOf(r.id).sub?.plain) || pretty(r.assembly));
@@ -440,9 +440,9 @@ function scopeTarget() {
 
 const STYLE_NOTES = {
   standard: 'The ship in its materials.',
-  subsystem: 'Each subsystem in its own colour; the list names them.',
+  subsystem: 'One colour for each system. Parts names them.',
   engine: 'The whole ship as a one-colour hologram, edges drawn.',
-  hybrid: 'Click a part: it stays solid, the rest turns transparent.',
+  hybrid: 'Click a part: it stays solid, the rest turns see-through.',
 };
 
 const CUT_NOTE = 'Ring A, opened. Press a room to look inside.';
@@ -452,9 +452,9 @@ function lightStyle(name) {
   cutToggle.setAttribute('aria-pressed', String(!!cut));
 }
 
-function syncControls() {
+function syncControls({ refit = false } = {}) {
   lightStyle(state.style);
-  document.getElementById('style-note').textContent = cut ? CUT_NOTE : STYLE_NOTES[state.style] || '';
+  document.getElementById('style-note').textContent = cut ? '' : STYLE_NOTES[state.style] || '';
   const look = A.effectiveLook(state);
   for (const b of document.querySelectorAll('[data-look]')) b.setAttribute('aria-pressed', String(b.dataset.look === look));
   for (const b of document.querySelectorAll('[data-ctx]')) b.setAttribute('aria-pressed', String(b.dataset.ctx === state.contextLook));
@@ -463,25 +463,59 @@ function syncControls() {
   document.getElementById('ghost-value').textContent = `${slider.value} %`;
   document.getElementById('outlines').checked = state.outlines;
   for (const sel of list.querySelectorAll('select')) sel.value = state.overrides.get('a:' + sel.dataset.assembly) || '';
-  focusBar.hidden = !state.focus;
   if (state.focus) document.getElementById('focus-name').textContent = targetName(state.focus.kind, state.focus.id);
-  buildLegend();
-  showPick();
+  showOnlyWhatWorks();
+  if (!panel.hidden) partsPanel.render(state.focus);
+  showPick({ refit });
+  focusBar.hidden = !state.focus || !pickBox.hidden || !!openDrawerPanel() || !!size;
+  const waitsForPick = state.style === 'hybrid' && !selected && !state.focus && !openDrawerPanel();
+  modeBar.hidden = !!size || !(cut || waitsForPick);
+  document.getElementById('mode-note').textContent = cut ? CUT_NOTE : STYLE_NOTES.hybrid;
+}
+
+// A control is on screen only while it can change something: a tool that draws its own subject keeps the looks to itself, and
+// the fading settings and the two ways back appear once there is something to fade or to take back.
+function showOnlyWhatWorks() {
+  const toolOwnsLook = !!blade?.active() || state.focus?.kind === 'set';
+  const faded = records.some(r => r.res?.state === 'GHOST');
+  lookGroup.hidden = toolOwnsLook;
+  menus.closeUnusable();
+  appearanceToggle.hidden = toolOwnsLook || !(state.focus || faded);
+  document.getElementById('reset-appearance').hidden = !A.encode(state) && !cut;
+  document.getElementById('show-all').hidden = ![...state.overrides.values()].includes('HIDDEN');
+  for (const row of appearancePanel.querySelectorAll('.only-focus')) row.hidden = !state.focus;
+  for (const row of appearancePanel.querySelectorAll('.only-ghosts')) row.hidden = !faded;
+  if (appearanceToggle.hidden && !appearancePanel.hidden) {
+    appearancePanel.hidden = true;
+    appearanceToggle.setAttribute('aria-expanded', 'false');
+  }
 }
 
 let recordOpen = false;
-let toolsOpen = matchMedia('(min-width: 641px)').matches;
-function showPick() {
-  if (!selected) { pickBox.hidden = true; makeRoom({ refit: false }); return; }
+let toolsOpen = false;
+const pickBody = pickBox.querySelector('.pick-body');
+const SINGLE_OUT = { node: 'Single out', group: 'Single out the group', assembly: 'Single out the assembly', subsystem: 'Single out the subsystem' };
+function shownState(target) {
+  const states = new Set(records.filter(r => A.inFocus({ focus: target }, r)).map(r => r.res?.state));
+  return states.size === 1 ? [...states][0] : null;
+}
+function showPick({ refit = false } = {}) {
+  pickBox.hidden = !selected || !!openDrawerPanel();
+  if (!pickBox.hidden) drawPick();
+  makeRoom({ refit });
+}
+function drawPick() {
   const r = selected;
   const [component, kind, canon, geometry] = labels[r.id] || [r.id, '', '', ''];
-  pickBox.innerHTML = '';
   const sub = holo ? classOf(r.id).sub : null;
-  const title = document.createElement('b');
+  const system = sub && partsPanel.systemOf(sub.id);
+  const title = document.createElement('h2');
   title.textContent = plainName(r) || shieldName(component);
   const line = document.createElement('p');
   line.className = 'pick-line';
   line.textContent = sub?.line || '';
+  const belongs = system ? button(`${system.name} › ${sub.plain}`, () => openParts({ kind: 'subsystem', id: sub.id }), { data: { act: 'system' }, title: 'Show the subsystem this part belongs to' }) : '';
+  if (belongs) { belongs.className = 'parts-back'; belongs.prepend(icon(system.icon)); }
   const record = document.createElement('details');
   record.className = 'pick-record';
   record.open = recordOpen;
@@ -498,7 +532,7 @@ function showPick() {
   scopes.setAttribute('role', 'group');
   scopes.setAttribute('aria-label', 'Apply to');
   scopes.append(chipLabel('Apply to'));
-  for (const [k, label] of [['node', 'This part'], ['group', 'Group'], ['assembly', 'Assembly'], ['subsystem', 'Whole system']]) {
+  for (const [k, label] of [['node', 'This part'], ['group', 'Group'], ['assembly', 'Assembly'], ['subsystem', 'Subsystem']]) {
     if ((k === 'subsystem' && !holo) || (k === 'group' && !r.group)) continue;
     scopes.append(button(label, () => { scope = k; showPick(); }, { pressed: scope === k, data: { scope: k } }));
   }
@@ -511,26 +545,25 @@ function showPick() {
   looks.setAttribute('role', 'group');
   looks.setAttribute('aria-label', 'Show as');
   const focused = state.focus && state.focus.kind === t.kind && state.focus.id === t.id;
+  if (kind === FIXTURE_KIND) actions.append(button('Its history', () => openFixture({ component }), { data: { act: 'history' }, primary: true }));
+  if (BLADE_PART.test(component) && buildInfo?.blade_file) actions.append(button('How it works', () => openBlade(selected), { data: { act: 'blade' }, primary: true }));
   actions.append(
-    button(focused ? 'Show all again' : 'Single out', () => update(s => { s.focus = focused ? null : { kind: t.kind, id: t.id }; }), { data: { act: 'focus' } }),
+    button(focused ? 'Show all again' : SINGLE_OUT[t.kind], () => update(s => { s.focus = focused ? null : { kind: t.kind, id: t.id }; }), { data: { act: 'focus' } }),
     button('Zoom to it', () => glide(frameSelection), { data: { act: 'frame' }, title: 'Zoom to the selection (F)' }));
+  const shown = shownState(t);
   looks.append(chipLabel('Show as'),
     ...['SOLID', 'HOLOGRAM', 'GHOST', 'HIDDEN'].map(st => button({ SOLID: 'Solid', HOLOGRAM: 'Hologram', GHOST: 'Faint', HIDDEN: 'Hidden' }[st],
       () => update(s => { s.overrides.set(t.key, st); if (st === 'HIDDEN' && t.kind === 'node') selected = null; }),
-      { pressed: current === st, data: { act: st.toLowerCase() } })),
-    button('Undo', () => update(s => { s.overrides.delete(t.key); }), { data: { act: 'restore' }, disabled: !current }));
+      { pressed: shown === st, data: { act: st.toLowerCase() } })));
+  if (current) looks.append(button('Undo', () => update(s => { s.overrides.delete(t.key); }), { data: { act: 'restore' } }));
   const tools = document.createElement('details');
   tools.className = 'pick-tools';
   tools.open = toolsOpen;
   tools.addEventListener('toggle', () => { toolsOpen = tools.open; });
   const toolsName = document.createElement('summary');
-  toolsName.textContent = 'Single it out or change its look';
-  tools.append(toolsName, scopes, actions, looks);
-  if (kind === FIXTURE_KIND) actions.append(button('Its history', () => openFixture({ component }), { data: { act: 'history' } }));
-  if (BLADE_PART.test(component) && buildInfo?.blade_file) actions.append(button('How it works', () => openBlade(selected), { data: { act: 'blade' } }));
-  pickBox.append(title, line, waysOn(r, sub), tools, record);
-  pickBox.hidden = false;
-  makeRoom({ refit: false });
+  toolsName.textContent = 'Change its look';
+  tools.append(toolsName, scopes, looks);
+  pickBody.replaceChildren(belongs, title, line, waysOn(r, sub), actions, tools, record);
 }
 
 let roomPlaces = null;
@@ -551,43 +584,44 @@ function chipLabel(text) {
   return label;
 }
 
-function button(text, onClick, { pressed, data = {}, title, disabled } = {}) {
+function button(text, onClick, { pressed, data = {}, title, primary = false } = {}) {
   const b = document.createElement('button');
   b.textContent = text;
   if (pressed !== undefined) b.setAttribute('aria-pressed', String(pressed));
   for (const [k, v] of Object.entries(data)) b.dataset[k] = v;
   if (title) b.title = title;
-  if (disabled) b.disabled = true;
+  if (primary) b.className = 'primary';
   b.addEventListener('click', onClick);
   return b;
 }
 
-// The subsystem legend (Subsystems and Hybrid): each subsystem's overlay colour, node count and maturity; a click focuses it.
-function buildLegend() {
-  const drawerOpen = window.matchMedia('(max-width: 640px)').matches && (!panel.hidden || !appearancePanel.hidden);
-  legend.hidden = !holo || !['subsystem', 'hybrid'].includes(state.style) || drawerOpen;   // a phone shows one panel at a time
-  makeRoom();
-  if (legend.hidden) return;
-  legend.querySelector('#legend-toggle').setAttribute('aria-expanded', String(!legend.classList.contains('collapsed')));
-  const counts = {};
-  for (const r of records) counts[r.sid] = (counts[r.sid] || 0) + 1;
-  const ul = legend.querySelector('ul');
-  ul.innerHTML = '';
-  for (const s of holo.subsystems) {
-    if (!counts[s.id]) continue;
-    const li = document.createElement('li');
-    const on = state.focus?.kind === 'subsystem' && state.focus.id === s.id;
-    const b = button('', () => update(st => { st.focus = on ? null : { kind: 'subsystem', id: s.id }; }), { pressed: on, data: { sid: s.id } });
-    b.title = [s.id === 'CTX' ? '' : `${s.id} ${s.name}`, s.maturity].filter(Boolean).join(' · ') || s.name;
-    const sw = document.createElement('i');
-    sw.style.background = `rgb(${s.color.map(v => Math.round(255 * v)).join(',')})`;
-    const name = document.createElement('span');
-    name.textContent = s.plain || s.name;
-    const n = document.createElement('span');
-    n.className = 'count'; n.textContent = `${counts[s.id].toLocaleString('en-US')} ${counts[s.id] === 1 ? 'part' : 'parts'}`;
-    b.append(sw, name, n);
-    li.append(b); ul.append(li);
-  }
+// ---- the Parts panel: main systems, then the subsystems inside each (parts-panel.js) ------------------------------------------------
+const PART_TOOLS = {
+  S10: [{ name: 'Engines on/off', iconName: 'flame', toggle: driveToggle }, { name: 'Engine parts', iconName: 'propulsion', toggle: engineToggle }],
+  S09: [{ name: 'How a blade works', iconName: 'thermal', toggle: bladeToggle }],
+  S03: [{ name: 'Open rings', iconName: 'habitat', toggle: cutToggle }],
+  S04: [{ name: 'Open rings', iconName: 'habitat', toggle: cutToggle }],
+  ...Object.fromEntries(['S05', 'S06', 'S07'].map(id => [id, [{ name: 'Fuel flow', iconName: 'flow', toggle: fuelToggle }]])),
+};
+const partsPanel = createPartsPanel({
+  body: panel.querySelector('.parts-body'), catalogue: () => holo, choose: singleOut, zoom: () => glide(frameSelection),
+  toolsFor: id => (PART_TOOLS[id] || []).filter(({ toggle }) => !toggle.hidden).map(tool => ({ ...tool, open: () => tool.toggle.click() })),
+});
+const isInCatalogue = focus => ['system', 'subsystem'].includes(focus?.kind);
+async function singleOut(focus) {
+  viewBeforeTool = null;
+  selected = null;
+  hideSize();
+  closeCut();
+  await update(s => { s.focus = focus; });
+  if (state.focus) glide(frameSelection); else wholeShip();
+}
+async function openParts(focus = null) {
+  selected = null;
+  if (panel.hidden) openDrawer(panel);
+  await ensureHolo({ quiet: true });
+  if (focus) await singleOut(focus);
+  else await update(s => { if (!isInCatalogue(s.focus)) s.focus = null; });
 }
 
 // Assembly visibility: each assembly's state (Auto follows style and focus), stable across selection and camera changes.
@@ -644,19 +678,17 @@ const VIEWS = {
   aft:          { dir: [-1, 0, 0],         up: [0, 1, 0] },
 };
 
-const openDrawerPanel = () => [panel, appearancePanel, drivePanel, enginePanel, fuelPanel, fixturePanel, bladePanel].find(p => !p.hidden) || null;
+const openDrawerPanel = () => DRAWERS.map(([drawer]) => drawer).find(drawer => !drawer.hidden) || null;
 
 // The part of the canvas no panel covers: a side panel takes a strip on its side, a phone's sheet takes the bottom.
 let covered = { left: 0, right: 0, top: 0, bottom: 0 };
-const handheld = matchMedia('(max-width: 640px), (max-height: 480px)');
+const handheldSideways = matchMedia('(max-height: 480px) and (min-width: 641px)');
 function measureCovered() {
   const c = canvas.getBoundingClientRect(), found = { left: 0, right: 0, top: 0, bottom: 0 };
-  const bars = handheld.matches ? document.querySelectorAll('.tools') : [];
-  for (const p of [legend.classList.contains('collapsed') ? null : legend, openDrawerPanel(), pickBox, ...bars]) {
+  for (const p of [openDrawerPanel(), pickBox, sizeBox, handheldSideways.matches && document.getElementById('viewer-tools')]) {
     const r = p && !p.hidden && p.getBoundingClientRect();
     if (!r || !r.width) continue;
-    if (p === pickBox && !handheld.matches) found.left = Math.max(found.left, r.right - c.left);
-    else if (r.width > 0.6 * c.width || r.width > 3 * r.height) {
+    if (r.width > 0.6 * c.width || r.width > 3 * r.height) {
       if (r.top + r.bottom < c.top + c.bottom) found.top = Math.max(found.top, r.bottom - c.top);
       else found.bottom = Math.max(found.bottom, c.bottom - r.top);
     }
@@ -698,7 +730,7 @@ function makeRoom({ refit = true } = {}) {
 }
 
 // A camera move the visitor can follow: `move` places the camera at once, then the view travels there from where it was. Touching the ship stops it.
-const GLIDE_MS = 650;
+const GLIDE_MS = 650, SIZE_GLIDE_MS = 3200;
 let flight = null;
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 const orbitAxis = WORLD_UP.clone();
@@ -715,17 +747,17 @@ function setPose(p) {
   camera.updateProjectionMatrix();
   controls.update();
 }
-function glide(move) {
+function glide(move, duration_ms = GLIDE_MS) {
   const from = poseNow();
   move();
   const to = poseNow();
   if (reducedMotion.matches || from.position.distanceTo(to.position) < 0.01) return;
   setPose({ ...from, near: Math.min(from.near, to.near), far: Math.max(from.far, to.far) });
-  flight = { from, to, start: performance.now() };
+  flight = { from, to, start: performance.now(), duration_ms };
 }
 function flyOn(now) {
   if (!flight) return false;
-  const { from, to, start } = flight, t = Math.min(1, (now - start) / GLIDE_MS), k = t * t * (3 - 2 * t);
+  const { from, to, start, duration_ms } = flight, t = Math.min(1, (now - start) / duration_ms), k = t * t * (3 - 2 * t);
   if (t >= 1) { flight = null; setPose(to); return true; }
   const a = from.position.clone().sub(from.target), b = to.position.clone().sub(to.target);
   const distance = Math.exp(THREE.MathUtils.lerp(Math.log(a.length()), Math.log(b.length()), k));
@@ -817,7 +849,7 @@ function frame(viewName = 'threequarter') {
 }
 
 // Frame selection: the focus subject, else the selected part (or its scope), from the current viewing direction.
-const boxOfTarget = t => boxOf(r => A.inFocus({ focus: t }, r) && r.res?.state !== 'HIDDEN');
+const boxOfTarget = t => boxOf(r => A.inFocus({ focus: t }, r) && r.res?.state !== 'HIDDEN' && r.meshes.some(m => m.userData.visible));
 const viewDirection = () => camera.position.clone().sub(controls.target).normalize();
 function frameSelection() {
   const t = state.focus || scopeTarget();
@@ -866,12 +898,12 @@ function goToSpot(ray) {
 }
 const NEAREST_M = controls.minDistance;
 const BLADE_SPOT = new THREE.Vector3(1, 1, 1);
-const shipBounds = () => size ? size.comparison.boxes[size.view].clone().union(box) : box;
+const shipBounds = () => size ? size.comparison.shots[size.view].box.clone().union(box) : box;
 const view = createViewControls({
   THREE, camera, controls, canvas, keysOn: window, bounds: shipBounds, whole: () => chooseView('threequarter'), letGo, goTo: goToSpot,
   surfaceAt: (x, y) => pickHit(x, y)?.point ?? null, changed: () => wake(),
 });
-document.querySelector('.views .tools-name').after(view.modeButtons());
+document.getElementById('viewer-tools').append(view.modeButtons());
 
 // The ship can still leave the picture between its parts: then one button brings it back.
 const partBounds = [];
@@ -996,15 +1028,25 @@ function clearSelection() {
   select(null, { move: false });
 }
 function letGo() {
+  if (menus.close({ refocus: true })) return;
   if (blade?.active()) openDrawer(null);
   else if (inspector?.hasPart()) { inspector.selectPart(inspector.state().engine, null); turnAroundShip(); }
   else if (selected) select(null);
-  else if (state.focus) update(s => { s.focus = null; });
+  else if (state.focus?.kind === 'set') openDrawer(null);
+  else if (state.focus) singleOut(null);
+  else if (openDrawerPanel()) openDrawer(null);
+  else if (size) leaveSize();
+}
+// What the visitor clicks on the ship takes the panel's place, and what was singled out before steps back when the click leaves it.
+function chooseOnShip(record) {
+  if (record && openDrawerPanel()) { viewBeforeTool = null; openDrawer(null); }
+  if (record && state.style !== 'hybrid' && state.focus && !A.inFocus(state, record)) state.focus = null;
+  select(record);
 }
 let down = null;
 // A click is a press and release less than 6 px and 500 ms apart, timed by the events' own timestamps (when the input happened),
 // so a slow frame between the two (software WebGL, a busy phone) does not turn a quick click into a long press.
-canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
+canvas.addEventListener('pointerdown', e => { menus.close(); down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
 canvas.addEventListener('pointerup', e => {
   if (!down || !model) return;
   const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
@@ -1015,13 +1057,10 @@ canvas.addEventListener('pointerup', e => {
   const part = pickPart(e.clientX, e.clientY);
   if (part) { inspector.selectPart(part.engine, part.name); turnAround(inspector.partBox(part.name)); return; }
   if (inspector?.active() && inspector.hasPart()) inspector.selectPart(inspector.state().engine, null);
-  select(pickAt(e.clientX, e.clientY));
+  chooseOnShip(pickAt(e.clientX, e.clientY));
 });
 
-// The legend opens with the Subsystems style and starts collapsed in Hybrid, where the part on screen matters more.
-function setStyleLegend(name) {
-  if (name === 'subsystem') legend.classList.remove('collapsed');
-  if (name === 'hybrid') legend.classList.add('collapsed');
+function chooseStyle(name) {
   closeCut();
   lightStyle(name);
   return painted().then(() => update(s => { s.style = name; }));
@@ -1032,20 +1071,28 @@ const painted = () => document.hidden ? Promise.resolve() : new Promise(done => 
 // ---- page controls -----------------------------------------------------------------------------------------------------------------
 // One drawer at a time, so a phone keeps the ship in view.
 function openDrawer(which) {
-  for (const [p, t] of [[panel, panelToggle], [appearancePanel, appearanceToggle], [drivePanel, driveToggle], [enginePanel, engineToggle], [fuelPanel, fuelToggle], [fixturePanel, null], [bladePanel, bladeToggle]]) {
+  for (const [p, t] of DRAWERS) {
     const open = p === which && p.hidden;
     p.hidden = !open;
     t?.setAttribute('aria-expanded', String(open));
   }
-  if (which && !which.hidden && phoneLayout.matches) legend.classList.add('collapsed');
+  if (openDrawerPanel()) { menus.close(); hideSize(); }
+  if (enginePanel.hidden) inspector?.close();
+  if (fuelPanel.hidden) fuel?.close(); else fuel?.show(true);
   if (fixturePanel.hidden) fixture?.close();
   if (bladePanel.hidden) blade?.close();
   if (!openDrawerPanel()) returnView();
   syncRunning();
-  buildLegend();
+  syncControls({ refit: true });
+  writeHash();
+}
+function closePanel() {
+  if (openDrawerPanel()) openDrawer(null); else select(null);
 }
 async function openTool(open, target, direction) {
   clearSelection();
+  if (cut) await setCut(false);
+  if (state.focus && state.focus.kind !== 'set') await update(s => { s.focus = null; });
   await open();
   if (openDrawerPanel()) visit(target(), direction);
 }
@@ -1054,21 +1101,24 @@ const feedBox = () => boxOf(r => fuel?.feeds(r.id));
 const openDriveTool = () => openTool(() => openDrawer(drivePanel), enginesBox, [-0.8, 0.3, 0.6]);
 const openEngineTool = () => openTool(openEngine, enginesBox, [-0.55, 0.3, 0.8]);
 const openFuelTool = () => openTool(openFuel, feedBox, [-0.35, 0.35, 0.9]);
-panelToggle.addEventListener('click', () => openDrawer(panel));
+panelToggle.addEventListener('click', () => panel.hidden ? openParts() : openDrawer(null));
+for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', closePanel);
 appearanceToggle.addEventListener('click', () => openDrawer(appearancePanel));
 driveToggle.addEventListener('click', openDriveTool);
 engineToggle.addEventListener('click', openEngineTool);
 fuelToggle.addEventListener('click', openFuelTool);
 runningChip.addEventListener('click', () => { schedule = []; setDrive('OFF', Object.keys(driveState.engines)); });
-sizeToggle.addEventListener('click', () => size ? leaveSize() : showSize('ship'));
+sizeToggle.addEventListener('click', () => size ? leaveSize() : showSize('ship', { play: true }));
+document.getElementById('size-close').addEventListener('click', leaveSize);
+document.getElementById('size-play').addEventListener('click', () => showSize('ship', { play: true }));
 for (const b of document.querySelectorAll('[data-size]')) b.addEventListener('click', () => showSize(b.dataset.size));
 cutToggle.addEventListener('click', () => setCut(!cut));
 document.getElementById('show-all').addEventListener('click', showAll);
-document.getElementById('show-all-2').addEventListener('click', showAll);
 document.getElementById('reset-appearance').addEventListener('click', resetAppearance);
-document.getElementById('whole-ship').addEventListener('click', () => update(s => { s.focus = null; }));
+document.getElementById('whole-ship').addEventListener('click', () => singleOut(null));
+document.getElementById('mode-close').addEventListener('click', () => cut ? setCut(false) : chooseStyle('standard'));
 document.getElementById('focus-frame').addEventListener('click', () => glide(frameSelection));
-for (const b of document.querySelectorAll('[data-style]')) b.addEventListener('click', () => setStyleLegend(b.dataset.style));
+for (const b of document.querySelectorAll('[data-style]')) b.addEventListener('click', () => chooseStyle(b.dataset.style));
 for (const b of document.querySelectorAll('[data-look]')) b.addEventListener('click', () => update(s => { s.focusLook = b.dataset.look; }));
 for (const b of document.querySelectorAll('[data-ctx]')) b.addEventListener('click', () => update(s => { s.contextLook = b.dataset.ctx; }));
 document.getElementById('ghost').addEventListener('input', e => {
@@ -1078,11 +1128,8 @@ document.getElementById('ghost').addEventListener('input', e => {
   writeHash();
 });
 document.getElementById('outlines').addEventListener('change', e => { state.outlines = e.target.checked; updateGhosts(); writeHash(); });
-document.getElementById('legend-all').addEventListener('click', () => update(s => { s.focus = null; }));
-document.getElementById('legend-toggle').addEventListener('click', () => { legend.classList.toggle('collapsed'); buildLegend(); });
-if (window.matchMedia('(max-width: 640px)').matches) legend.classList.add('collapsed');
 for (const b of document.querySelectorAll('[data-view]')) {
-  b.addEventListener('click', () => chooseView(b.dataset.view === 'reset' ? 'threequarter' : b.dataset.view));
+  b.addEventListener('click', () => chooseView(b.dataset.view));
 }
 window.addEventListener('keydown', e => {
   if (e.target.closest('input, select') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1090,12 +1137,12 @@ window.addEventListener('keydown', e => {
   if (keys[e.key]) chooseView(keys[e.key]);
   const styles = { s: 'standard', h: 'subsystem', e: 'engine', x: 'hybrid' };
   const k = e.key.toLowerCase();
-  if (styles[k]) setStyleLegend(styles[k]);
+  if (styles[k]) chooseStyle(styles[k]);
   if (k === 'f') glide(frameSelection);
   if (k === 'd' && drive) openDriveTool();
   if (k === 'i' && buildInfo?.engine_file) openEngineTool();
   if (k === 'p' && buildInfo?.fuel_file) openFuelTool();
-  if (k === 'z') size ? leaveSize() : showSize('ship');
+  if (k === 'z') size ? leaveSize() : showSize('ship', { play: true });
   if (k === 'c') setCut(!cut);
 });
 window.addEventListener('resize', () => { resize(); });
@@ -1107,27 +1154,59 @@ function chooseView(name) {
   if (!selected) turnAroundShip();
   glide(() => frame(name));
 }
-async function showSize(view) {
-  const bodyLength = () => fetch('../wos.json').then(r => r.json()).then(ship => ship.items.length).catch(() => null);
-  scaleModel ??= Promise.all([import('./scale.js'), bodyLength()]).then(([m, body]) =>
-    m.createScale({ scene, shipBox: boxOf(r => labels[r.id]?.[1] !== 'vtx_visual_effects'), body, holder: captionHolder }));
+const SIZE_STEPS = ['ship', 'airliner', 'person'];
+const SIZE_HOLD_MS = 2600, SWAY = { period_ms: 36000, angle: THREE.MathUtils.degToRad(14) };
+async function showSize(view, { play = false } = {}) {
+  const shipFacts = () => fetch('../wos.json').then(r => r.json()).then(ship => ship.items).catch(() => ({}));
+  scaleModel ??= Promise.all([import('./scale.js'), shipFacts()]).then(([m, facts]) =>
+    m.createScale({ scene, shipBox: boxOf(r => labels[r.id]?.[1] !== 'vtx_visual_effects'), body: facts.length, crew: facts.crew_rated, holder: captionHolder }));
   const comparison = await scaleModel;
   if (openDrawerPanel()) openDrawer(null);
-  if (cut) setCut(false);
+  menus.close();
+  clearSelection();
+  if (cut) await setCut(false);
   viewBeforeTool = null;
-  size = { view, comparison };
-  comparison.show(true);
+  const entering = !size;
+  const next = play && !reducedMotion.matches ? SIZE_STEPS[SIZE_STEPS.indexOf(view) + 1] ?? null : null;
+  size = { view, comparison, next, arrivedAt: null, swayed: 0, sways: !reducedMotion.matches };
+  comparison.show(view);
   sizeBox.hidden = false;
   sizeToggle.setAttribute('aria-pressed', 'true');
+  document.getElementById('size-note').textContent = comparison.notes[view];
+  document.getElementById('size-play').hidden = !!next || reducedMotion.matches;
   for (const b of document.querySelectorAll('[data-size]')) b.setAttribute('aria-pressed', String(b.dataset.size === view));
-  glide(() => { fitBox(comparison.boxes[view], new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)); bookmark(); });
+  syncControls();
+  const { box: subject, direction } = comparison.shots[view];
+  glide(() => { fitBox(subject, direction, WORLD_UP); bookmark(); }, entering ? GLIDE_MS : SIZE_GLIDE_MS);
 }
+// Once a step has arrived, the view swings slowly round its subject, so that the ship turns behind it; a tour then moves on to the next step.
+function tickSize(now) {
+  if (!size || flight || !size.sways && !size.next) return false;
+  size.arrivedAt ??= now;
+  const since = now - size.arrivedAt;
+  if (size.next && since > SIZE_HOLD_MS) { showSize(size.next, { play: true }); size.next = null; return true; }
+  if (since > SWAY.period_ms) { size.sways = false; return false; }
+  const swing = SWAY.angle * Math.sin(2 * Math.PI * since / SWAY.period_ms);
+  camera.position.sub(controls.target).applyAxisAngle(WORLD_UP, swing - size.swayed).add(controls.target);
+  size.swayed = swing;
+  return true;
+}
+function holdSize() {
+  if (!size) return;
+  size.sways = false;
+  size.next = null;
+  document.getElementById('size-play').hidden = reducedMotion.matches;
+}
+for (const type of ['pointerdown', 'wheel']) canvas.addEventListener(type, holdSize, { capture: true, passive: true });
+canvas.addEventListener('keydown', holdSize);
 function hideSize() {
   if (!size) return;
-  size.comparison.show(false);
+  size.comparison.show(null);
   size = null;
   sizeBox.hidden = true;
   sizeToggle.setAttribute('aria-pressed', 'false');
+  makeRoom({ refit: false });
+  syncControls();
   writeHash();
 }
 // The cut-away is one of the looks: it shows the ship's own materials, and any other look closes it.
@@ -1310,8 +1389,11 @@ function syncDrive() {
   for (const b of drivePanel.querySelectorAll('[data-drive]')) {
     const chosen = [...driveState.chosen].map(e => driveState.engines[e]);
     b.setAttribute('aria-pressed', String(chosen.length > 0 && chosen.every(s => s === b.dataset.drive)));
-    b.disabled = driveState.chosen.size === 0;
   }
+  const anyChosen = driveState.chosen.size > 0;
+  drivePanel.querySelector('.drive-states').hidden = !anyChosen;
+  drivePanel.querySelector('.drive-none').hidden = anyChosen;
+  drivePanel.querySelector('[data-sequence="cluster"]').hidden = Object.values(driveState.engines).every(state => state === 'SUSTAINED');
   for (const b of drivePanel.querySelectorAll('[data-engine]')) {
     const e = b.dataset.engine;
     b.setAttribute('aria-pressed', String(driveState.chosen.has(e)));
@@ -1521,10 +1603,11 @@ async function load() {
   if (/(?:^|[#&])fuel=/.test(openedHash) && await ensureFuel() && await fuel.openFrom(openedHash, build)) openDrawer(fuelPanel);
   if (/(?:^|[#&])fixture=/.test(openedHash)) await openFixture(openedHash);
   if (/(?:^|[#&])blade=/.test(openedHash)) await openBlade(openedHash);
+  if (isInCatalogue(state.focus) && !openDrawerPanel()) openDrawer(panel);
   stats.ready_ms = Math.round(performance.now());
   window.wayfarer = { model, groups, camera, controls, frame, showSize, setCut, build, box, renderer, stats, records, byId, state,   // for inspection and the checks
                       style: () => appliedStyle, select: node => select(node ? byId.get(node.name || node) : null, { move: false }), update, pickAt,
-                      setStyle: setStyleLegend, resetAppearance, showAll, frameSelection,
+                      setStyle: chooseStyle, resetAppearance, showAll, frameSelection,
                       setScope: k => { scope = k; showPick(); }, holo: () => holo, selected: () => selected,
                       recordOf: o => byId.get(nodeOf(o)?.name), srgb, THREE, setDrive, sequence, driveTick, settleDrive, pickPart,
                       drive: () => ({ engines: { ...driveState.engines }, chosen: [...driveState.chosen], schedule: schedule.length,
@@ -1576,6 +1659,7 @@ renderer.setAnimationLoop(() => {
   if (fuel && !window.wayfarer?.frozenFuel && fuel.tick(dt)) wake();
   if (blade?.tick(dt)) wake();
   if (flyOn(now)) wake();
+  if (tickSize(now)) wake();
   if (slideOn(dt)) wake();
   if (controls.update()) wake();
   (size?.comparison || cut)?.captions.place(camera, canvas.clientWidth, canvas.clientHeight);
