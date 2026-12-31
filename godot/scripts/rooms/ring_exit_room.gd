@@ -199,9 +199,11 @@ func _go_on(dt: float) -> void:
 			if cycle.outer >= 1.0:
 				step_now = BELOW_THE_HATCH
 		HATCH_SHUTS:
+			_face(_towards_the_hatch(), dt)
 			if cycle.outer <= 0.0:
 				step_now = AIR_IN
 		AIR_IN:
+			_face(_looks(suit), dt)
 			if cycle.at_cabin_pressure() and cycle.open_inner() == "":
 				_host.bay_fronts.seal(_bay, false)
 				step_now = FRONT_OPENS
@@ -324,7 +326,7 @@ func arrive() -> void:
 	_host.bay_fronts.seal(_bay, true)
 	_host.bay_fronts.set_shut(_bay, WfBayFronts.LATCHED)
 	step_now = HATCH_SHUTS
-	_face(_looks(suit), INF)
+	_face(_towards_the_hatch(), INF)
 	_show_the_suits()
 
 # the suits on their stands ------------------------------------------------------------------------------------------------------------------------

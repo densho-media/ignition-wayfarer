@@ -3211,11 +3211,14 @@ func _at_a_console() -> bool:
 func _held_by_a_place() -> bool:
 	return ring_places != null and ring_places.busy()
 
+func _in_the_suit_room() -> bool:
+	return airlock_visit is WfSuitRoomVisit and airlock_visit.on_the_way() and airlock_visit.place() != "trunk"
+
 ## Somebody at a machine, a table or a suit sees only what that moment needs; the engineer's lessons keep their marker and map.
 func _busy_with_one_thing() -> bool:
 	if _training():
 		return false
-	return _held_by_a_place() or _at_a_console() or _page() != null and (mentor == null or _page() != mentor.card)
+	return _held_by_a_place() or _in_the_suit_room() or _at_a_console() or _page() != null and (mentor == null or _page() != mentor.card)
 
 ## On a phone a page takes the band between the top row and the touch buttons (WfPagePanel): the goal, prompt and map step aside while
 ## it is open (the page names the step and the next action, the touch buttons the actions) and come back when it closes. The player's
@@ -3227,7 +3230,7 @@ func _page_hud() -> void:
 	var one_thing := _busy_with_one_thing()
 	var hide := WfInput.compact() and _page() != null or one_thing or ending.showing
 	hud_goal.visible = not hide
-	hud_prompt.visible = not hide or _held_by_a_place() and not _at_a_console()
+	hud_prompt.visible = not hide or (_held_by_a_place() or _in_the_suit_room()) and _page() == null
 	hud_status.modulate.a = 0.0 if one_thing else 1.0
 	if tour_pointer != null:
 		tour_pointer.visible = not one_thing

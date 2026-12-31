@@ -3,6 +3,7 @@ extends WfSuitRoomCheck
 ## Headless check of the whole loop (-- --check-loop --tour), twice through the visitor's own controls. By the touch buttons and the stick: from
 ## the trunk into the suit room, out, back in through ring A's roof hatch, to the air bay and ring B's chart table, on to the helm. Then by keys
 ## the other way about: out through the ring exit, along the spoke, in through the airlock. Prints one WF_GODOT_LOOP line and quits.
+## With --pictures=DIR and --fixed-fps 60 it keeps a picture of each place, on a phone's screen with --touch.
 
 const STEP_AHEAD_M := 1.0
 const WALKS_AT_MOST_S := 240.0
@@ -11,6 +12,7 @@ const ALONG_A_LINE_AT_MOST_S := 90.0
 const COURSE := "MARS"
 
 var only := ""
+var pictures_dir := ""
 var by_keys := false
 var rail := WfExcursionCheck.new()
 var most_with_air_out_kpa := 0.0
@@ -28,6 +30,9 @@ func _run() -> void:
 	for word in OS.get_cmdline_user_args():
 		if word.begins_with("--only="):
 			only = word.trim_prefix("--only=")
+		elif word.begins_with("--pictures="):
+			pictures_dir = word.trim_prefix("--pictures=")
+	RenderingServer.render_loop_enabled = pictures_dir == ""
 	WfSession.fly("voyage")
 	var walk = await _scene("excursion")
 	if walk == null:
@@ -60,6 +65,21 @@ func _start_in_the_exit_room(walk):
 
 func _exit(walk) -> WfRingExitRoom:
 	return walk.ring_places.exit_room
+
+## Between pictures nothing is drawn, so that a software renderer keeps up.
+func _picture(place: String) -> void:
+	if pictures_dir == "":
+		return
+	RenderingServer.render_loop_enabled = true
+	for i in 8:
+		await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [pictures_dir, place])
+	RenderingServer.render_loop_enabled = false
+
+func _look(walk, at: Vector3) -> void:
+	var view: Vector2 = walk._look_along(at - (walk.actor.global_position + walk.ref_basis().y * walk.EYE_UP))
+	walk.yaw = view.x
+	walk.pitch = view.y
 
 # one press, by finger or by key -------------------------------------------------------------------------------------------------------------------
 
@@ -193,9 +213,14 @@ func _through_the_rooms(walk):
 	return walk
 
 func _out_through_the_suit_room(walk):
+	await _picture("trunk")
 	await _press(walk, "Use · into the suit room")
 	await _until(func(): return walk.line.id == WfAirlockVisit.LINE_ID, 20.0)
 	await _go_until(func(): return _visit(walk).at_the_suit(), 60.0)
+	await _until(func(): return _visit(walk).room.suits.size() == 6, 20.0)
+	await _ticks(120)
+	await _picture("suit_room")
+	await _take_the_suit_apart(walk)
 	await _press(walk, "Use · climb into the suit")
 	await _until(func(): return _visit(walk).page() != null, 40.0)
 	await _pass_the_checks(_visit(walk).checks)
@@ -211,7 +236,18 @@ func _out_through_the_suit_room(walk):
 	await _press(ops, "", "evaops.go")
 	await _until(func(): return ops.hold_id == ops.world.exit_hold["id"] and ops.rail.moving == 0 and ops.rail.goal_x == null, 90.0)
 	await _ticks(10)
+	await _picture("outside")
 	return ops
+
+func _take_the_suit_apart(walk) -> void:
+	await _press(walk, "", "exc.ops")
+	_visit(walk).suit_view.look_at_layer(0)
+	for layers in 3:
+		_visit(walk).suit_view.take_off()
+		await _ticks(40)
+	await _picture("suit_opened")
+	_visit(walk).suit_view.leave()
+	await _ticks(5)
 
 func _pass_the_checks(checks: WfSuitChecks) -> void:
 	for passes in 2:
@@ -220,15 +256,20 @@ func _pass_the_checks(checks: WfSuitChecks) -> void:
 		else:
 			(checks.map.places()[-1] as WfMenuPlace).pressed.emit()
 		await _ticks(5)
+		await _picture("checks_%d" % passes)
 		if passes == 0:
 			_expect(await _until(checks.ready_to_go, 30.0) >= 0.0, "the suit passes its checks")
 
 func _in_through_the_roof(ops):
 	await _press(ops, "To the ring exit", "evaops.next")
 	_expect(ops.ring_exit.on() and not ops.ring_exit.hud.menu.visible, "the way in begins without a menu")
+	await _picture("to_the_ring_exit")
+	await _picture_letting_go(ops.ring_exit)
 	await _press(ops, "Go in", "evaops.go")
 	await _press(ops, "", "evaops.fast")
+	await _picture_the_way_in(ops.ring_exit)
 	_expect(await _until(ops.ring_exit.at_the_roof_hatch, RIDES_AT_MOST_S) >= 0.0, "back on the roof with the hatch open (%s)" % ops.ring_exit.probe())
+	await _picture("roof_hatch")
 	await _press(ops, "Into the ring", "evaops.interact")
 	var walk = await _scene("excursion", ops)
 	if walk == null:
@@ -237,12 +278,32 @@ func _in_through_the_roof(ops):
 	_expect(_exit(walk).busy() and walk.move == "WALK" and walk.walk_zone == "RING_A", "suited below the hatch of ring A (%s, step %d)" % [walk.where(), _exit(walk).step_now])
 	_expect(walk.bay_fronts.here().get("id", "") == _exit(walk)._exit["room"]["place"], "in the exit room (%s)" % walk.bay_fronts.here().get("id", ""))
 	_expect(not walk.hud_goal.visible and walk.hud_prompt.visible, "only what this moment needs is shown")
+	await _picture("back_in_the_exit_room")
 	var s := await _until(func(): return not _exit(walk).busy(), 90.0)
 	notes["hatch_to_free_s"] = snappedf(s, 0.1)
 	_expect(s >= 0.0 and float(_exit(walk)._bay["shut"]) == 0.0 and _exit(walk).suits.size() == 2, "out of the suit, the front is up (step %d)" % _exit(walk).step_now)
 	await _ticks(10)
 	_expect(walk.hud_goal.visible, "the rest of the signs is back")
+	_look(walk, _exit(walk)._stand(1).origin + walk.ref_basis().y * 1.4)
+	await _picture("ring_exit_room")
 	return walk
+
+func _picture_letting_go(way: WfRingExit) -> void:
+	if pictures_dir == "":
+		return
+	way.let_go_at("ROOF_EDGE")
+	await _ticks(150)
+	await _picture("letting_go")
+	way.way_in()
+	await _ticks(5)
+
+func _picture_the_way_in(way: WfRingExit) -> void:
+	if pictures_dir == "":
+		return
+	for picture in [["along_the_tanks", WfRingExit.Stage.STILL], ["waiting_for_the_spoke", WfRingExit.Stage.WAITING], ["along_the_spoke", WfRingExit.Stage.RING]]:
+		await _until(func(): return way.stage == picture[1], RIDES_AT_MOST_S)
+		await _until(func(): return way.stage != picture[1] or way.stage == WfRingExit.Stage.WAITING or way.along_m < way.ring_rail.long_m * 0.6, 12.0)
+		await _picture(picture[0])
 
 func _see_the_air_bay(walk) -> bool:
 	var points: WfMachinePoints = walk.learning
@@ -252,6 +313,7 @@ func _see_the_air_bay(walk) -> bool:
 	await _press(walk, "")
 	_expect(points.open == fan and points.page().visible, "the air unit opens its panel")
 	_expect(not walk.hud_status.is_visible_in_tree() or walk.hud_status.modulate.a == 0.0, "the status line steps aside at a machine")
+	await _picture("air_bay")
 	points.sheet.left.emit()
 	await _ticks(10)
 	return true
@@ -264,6 +326,7 @@ func _choose_a_course(walk) -> void:
 	_expect(table.busy() and walk.touch_state()["panels"] == [table.table], "the chart table opens")
 	table.table.choose(COURSE)
 	await _ticks(5)
+	await _picture("chart_table")
 	table.table.keep.pressed.emit()
 	await _until(func(): return not table.busy(), 5.0)
 	_expect(WfSession.flight.planned == COURSE and not table.busy(), "the course waits at the helm (%s)" % WfSession.flight.planned)
@@ -279,6 +342,7 @@ func _fly_it_from_the_helm(walk):
 		return null
 	var offers: String = helm.voyage_helm.first.text
 	_expect(offers == "Fly to %s" % WfSession.flight.destinations[COURSE]["name"], "the helm offers the chosen course (%s)" % offers)
+	await _picture("helm")
 	await _press_at_the_helm("helm.inside")
 	walk = await _scene("excursion", helm)
 	await _ticks(20)
@@ -342,12 +406,14 @@ func _out_through_the_roof(walk):
 	await _until(func(): return room.page() != null, 40.0)
 	await _pass_the_checks(room.checks)
 	notes["checks_to_open_hatch_s"] = snappedf(await _until(func(): return room.step_now == WfRingExitRoom.BELOW_THE_HATCH, 90.0), 0.1)
+	await _picture("below_the_open_hatch")
 	await _press(walk, "Use · climb out")
 	var ops = await _scene("exterior", walk)
 	if ops == null:
 		return null
 	await _ticks(10)
 	_expect(ops.ring_exit.on() and ops.ring_exit.stage == WfRingExit.Stage.ROOF and not ops.ring_exit.hud.menu.visible, "out on the roof (%s)" % ops.ring_exit.probe())
+	await _picture("out_on_the_roof")
 	return ops
 
 func _reload_on_the_way(ops):

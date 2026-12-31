@@ -136,14 +136,15 @@ def cavities(s, ring, fill):
     out = []
     here = next(f for f in rc.fills(s, ring) if f['fill'] == fill)
     q = table(s) if 'ring_bays' in s else None
-    tunnel = rc.section(s)['tunnel']
+    tunnel, fill_from_r = rc.section(s)['tunnel'], s['habitat_ring']['sector_inner_radius_m']
     for p in opened(s, ring):
         if here['t0'] < p['middle'] < here['t1']:
             d = q['liner_m']
             (_, slot_u), (slot_r, _) = housing(s)
             fill_above_the_slot_u = slot_u-LINTEL_SKIN_M if ceiling_r(s, p) < slot_r else slot_u+0.02
+            top_r = ceiling_r(s, p)-d
             out.append(dict(t0=p['t0']-d/rc.floor_r(s), t1=p['t1']+d/rc.floor_r(s), corridor_u=tunnel[0], open_u=corridor_wall_u(s)-d, slot_u=fill_above_the_slot_u,
-                            slot_r=slot_r-0.02, forward_u=q['forward_u_m']+d, top_r=ceiling_r(s, p)-d, corridor_r=tunnel[2], deck_r=tunnel[3]))
+                            slot_r=slot_r-0.02, forward_u=q['forward_u_m']+d, top_r=top_r if top_r-fill_from_r > d else fill_from_r, corridor_r=tunnel[2], deck_r=tunnel[3]))
     if lookout.here(s, ring, fill):
         corridor_u, open_u, forward_u, top_r, deck_r, t0, t1 = lookout.cavity(s)
         out.append(dict(t0=t0, t1=t1, corridor_u=corridor_u, open_u=open_u, slot_u=open_u, slot_r=top_r, forward_u=forward_u, top_r=top_r, corridor_r=tunnel[2], deck_r=deck_r))
@@ -221,7 +222,7 @@ def parts(s, place):
            'Edge': part('frame', 'guides of the front and frame of the opening', trim), 'Latch_Sockets': part('safety', 'floor sockets of the front\'s latches', sockets),
            'Light': part('light', 'ceiling light', lamps), 'Rail': part('rail', 'grab rail', rails)}
     if is_exit:
-        out |= _roof_hatch(s, part, place)
+        out |= _roof_hatch(s, part, place) | {'Light': part('light', 'ceiling light beside the roof hatch', [_lamp_beside_the_hatch(s, half, (slot_u, far), top)])}
     return out
 
 
@@ -231,6 +232,13 @@ def _hatch_in_bay(s, beyond_the_clear_m=0.0):
     """(u, angle from the bay's middle, radius) of the hatch, or of the ring that stands so far outside its clear opening."""
     q = table(s)
     return (housing(s)[0][1]+q['forward_u_m'])/2, q['hatch_from_middle_m']/rc.floor_r(s), q['hatch_clear_m']/2+beyond_the_clear_m
+
+
+def _lamp_beside_the_hatch(s, half, across_u, ceiling):
+    _, off, collar = _hatch_in_bay(s, table(s)['hatch_collar_m'])
+    m = 1/rc.floor_r(s)
+    middle = (off-collar*m-half)/2
+    return _arc((across_u[0]+LIGHT_FROM_END_M, across_u[1]-LIGHT_FROM_END_M), (ceiling, ceiling+0.02), (middle-0.04*m, middle+0.04*m))
 
 
 def roof_hatch(s, ring):
