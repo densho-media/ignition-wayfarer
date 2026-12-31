@@ -1222,6 +1222,7 @@ async function setCut(on, { move = true } = {}) {
   const opened = await cutModel;
   if (openDrawerPanel()) openDrawer(null);
   hideSize();
+  menus.close();
   cut = opened;
   cut.show(true);
   await update(s => { s.style = 'standard'; s.focus = null; });
