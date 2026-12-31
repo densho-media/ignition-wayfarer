@@ -1,0 +1,58 @@
+{
+ "task": "#397: the first rooms joined to one loop, on the ship of baseline_first_loop_2026_12_31",
+ "evidence_class": "SW: headless and software-rendered runs in one cloud container with 4 cores. No visitor's device was measured (#144).",
+ "loop": {
+  "command": "scenes/excursion.tscn -- --check-loop --tour --only=touch|rooms|keys",
+  "result": "PASS for all three parts, also with --touch at 430x932",
+  "touch_s_of_ship_time": 613.6,
+  "rooms_s_of_ship_time": 488.9,
+  "hatch_to_free_s": 25.4
+ },
+ "native_checks": {
+  "run": 50,
+  "passed": 50
+ },
+ "pipeline": {
+  "result": "PASS",
+  "parts_changed": 23,
+  "parts_added": 13,
+  "parts_removed": 1,
+  "unexpected": 0
+ },
+ "ring_exit": {
+  "height_m": 3.1,
+  "roof_hatch_m": 1.35,
+  "hoop_collar_mpa": 26.1,
+  "hoop_mpa": 37.9,
+  "hoop_allowed_mpa": 200,
+  "hoop_width_left_share": 0.61,
+  "latch_kn": 11.0,
+  "latch_allowed_kn": 15
+ },
+ "open": {
+  "turning_mass_t": 472.8,
+  "turning_mass_allowed_t": 330
+ },
+ "site": {
+  "viewer_mb": 11.08,
+  "viewer_limit_mb": 12,
+  "explore_first_look_mb": 4.75,
+  "explore_limit_mb": 5,
+  "start_page_bytes": 72341,
+  "walk_package_mb": 68.62
+ },
+ "lists_of_visible_parts": {
+  "minutes": 15,
+  "update": "2026-12-31, tools/visibility.py update",
+  "fresh_test": {
+   "seed": 397001,
+   "walk_views": 8680,
+   "outside_views": 3000,
+   "parts_missing": 9,
+   "pixels_missing": 20,
+   "worst_part_px": 8,
+   "outside_pixels_missing": 35
+  },
+  "note": "the parts found missing in this test were added to the lists afterwards"
+ }
+}
