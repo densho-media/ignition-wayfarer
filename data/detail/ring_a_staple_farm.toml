@@ -1,10 +1,10 @@
 # Detail pack ring_a_staple_farm (docs/MODULES.md): the staple farm in the bay at 270 degrees of ring A.
-# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice; place of a part = metres along the ring from the bay's middle.
+# In the ship since #401. Every value is a PROTOTYPE choice; place of a part = metres along the ring from the bay's middle.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

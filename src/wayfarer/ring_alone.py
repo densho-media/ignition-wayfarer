@@ -1,6 +1,6 @@
 """Ring A keeping people alive on its own: ring B stands empty and without any equipment running, both power lines feed ring A, and the six or all
 twelve people live on its air unit, cooling, water and waste bays. Its membranes are sized for ten (ring_provisions strings_people). Then one machine after another stops and the readings that all panels share say what
-its people notice first. It holds no value: rates come from ring_services and ring_provisions, limits from them and from cabin_air. Standard library only.
+its people notice first. With its farm bays lit it also counts the food picked there and the oxygen the plants give. It holds no value: rates come from ring_services and ring_provisions, limits from them and from cabin_air. Standard library only.
 
     python3 src/wayfarer/ring_alone.py references/evidence/stay_alive_model.json
 """
@@ -15,18 +15,35 @@ import ring_services as rs
 STEP_S = 300.0
 SWAP_EVERY_DAYS = 30
 BORNE_ABOVE_WARMEST_K = 8.0      # as WfServiceLog.RANGE_K: hotter, the ring's time waits in the game and the air model is not valid
+FARM_LAMPS = {'farm_leaf': 3, 'farm_fruit': 3, 'farm_potato': 2, 'farm_wheat': 1}      # as WfFoodBeds.LAMPS_AT_FIRST; the Garden's lamps rest
+LAMPS_BACK_BELOW_K = 1.0         # as WfProvisionedServices
 STOPS = {'power line A': [('open', 'A')], 'both power lines': [('open', 'A'), ('open', 'B')], 'cooling (both loops)': [('switch', 'P1'), ('switch', 'P2')],
          'air unit': [('switch', 'CO2')], 'water membranes': [('switch', 'WATER')], 'waste dryer': [('switch', 'DRYER')]}
 
 
-def alone(people):
+def alone(people, with_farms=False):
     base = rs.params()
     doc = rp.load()
-    q, p = rp.params(base, doc, layout='today'), rp.services_params(base, doc, 'today')
+    layout = 'farms' if with_farms else 'today'
+    q, p = rp.params(base, doc, layout=layout), rp.services_params(base, doc, layout)
     st, pv = rs.start(p, {'A': people, 'B': 0}), rp.start(q)
     for equipment in st['ring']['B']['on']:
         rs.set_on(st, 'B', equipment, False)
+    if with_farms:
+        rs.set_on(st, 'A', 'GARDEN', False)
+        for bed, level in FARM_LAMPS.items():
+            light_the_bed(q, pv, bed, level)
+        pv['init']['ring']['A'] = dict(mass=rp.ring_mass(q, pv, 'A'), carbon=rp.plant_carbon(q, pv, 'A'))
     return p, st, q, pv
+
+
+def light_the_bed(q, pv, bed, level):
+    """The bed's lamps at a level, and its plants as much smaller as that light has let them grow."""
+    share = 1.0 if level > len(q['lamp_shares']) else q['lamp_shares'][level-1]
+    rp.set_lamps(q, pv, 'A', bed, level)
+    for planting in pv['ring']['A']['beds'][bed]['plantings']:
+        planting['dry'] *= share
+        planting['water'] *= share
 
 
 def readings(p, st, q, pv):
@@ -44,13 +61,23 @@ def live(p, st, q, pv, days):
     """Days in steps of STEP_S: the first and the last reading, and the highest and the lowest on the way."""
     seen = [readings(p, st, q, pv)]
     for _ in range(int(days*rp.DAY_S/STEP_S)):
+        if 'farm_leaf' in pv['ring']['A']['beds']:
+            rest_the_lamps_in_the_heat(p, st, q, pv)
         rp.step(p, st, q, pv, STEP_S)
         seen.append(readings(p, st, q, pv))
     return seen
 
 
-def swap_and_live(people, days):
-    p, st, q, pv = alone(people)
+def rest_the_lamps_in_the_heat(p, st, q, pv):
+    resting = pv['ring']['A']['beds']['farm_leaf']['level'] == 0
+    rests = st['ring']['A']['T'] > p['T_max']-(LAMPS_BACK_BELOW_K if resting else 0.0)
+    if rests != resting:
+        for bed, level in FARM_LAMPS.items():
+            rp.set_lamps(q, pv, 'A', bed, 0 if rests else level)
+
+
+def swap_and_live(people, days, with_farms=False):
+    p, st, q, pv = alone(people, with_farms)
     seen = []
     while days > 0:
         seen += live(p, st, q, pv, min(days, SWAP_EVERY_DAYS))
@@ -76,6 +103,14 @@ def after_a_stop(people, how, settle_days, days):
     return p, before, seen[:next((i+1 for i, reading in enumerate(seen) if reading['celsius'] > hottest), len(seen))]
 
 
+def from_the_farms(q, pv, people, days):
+    """What the lit farm bays gave over those days, beside what the people used."""
+    counted = pv['acc']['A']
+    picked_J = sum(pv['ring']['A']['fresh'][c['id']]*c['energy_J_kg'] for c in q['crops'])+counted['fresh_J']
+    return dict(calories_picked_share=float(f"{picked_J/(people*q['energy_W']*rp.DAY_S*days):.2g}"), oxygen_share=float(f"{counted['o2_given']/counted['o2_used']:.2g}"),
+                carbon_dioxide_taken_share=float(f"{counted['co2_taken']/counted['co2_made']:.2g}"))
+
+
 def first_h(seen, crossed):
     return next((round(i*STEP_S/3600.0, 1) for i, reading in enumerate(seen) if crossed(reading)), None)
 
@@ -92,6 +127,9 @@ def evidence(days=30, settle_days=2, stopped_days=3):
         p, q, pv, seen = swap_and_live(people, days)
         dry_h = first_h(seen, lambda r: r['clean_water_kg'] < 0.01*seen[0]['clean_water_kg'])
         out[f'{people} people'] = dict({k: _span(seen, k) for k in seen[0]}, days=days, clean_tank_empty_after_days=dry_h and round(dry_h/24, 1), worst_ledger_kg=max(abs(v) for v in rp.ledgers(q, pv).values()))
+    for people in (6, 12):
+        p, q, pv, seen = swap_and_live(people, days, with_farms=True)
+        out[f'{people} people, farms lit'] = dict({k: _span(seen, k) for k in seen[0]}, days=days, **from_the_farms(q, pv, people, days), worst_ledger_kg=max(abs(v) for v in rp.ledgers(q, pv).values()))
     out['limits'] = limits(p)
     out['one machine stopped, 6 people'] = {}
     for name, how in STOPS.items():

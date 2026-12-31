@@ -523,11 +523,13 @@ def seal(t, *sfx):
     return [[t, 'damper', x, False] for x in sfx]
 
 
-TOO_LATE_TO_RECONNECT_H = 10.0
+RECONNECT_H = 5.0
+TOO_LATE_TO_RECONNECT_H = 12.0
+PUBLISHED_RECONNECT_H = 4.0
 PUBLISHED_TOO_LATE_TO_RECONNECT_H = 6.0
 
 
-def cases(too_late_h=TOO_LATE_TO_RECONNECT_H):
+def cases(too_late_h=TOO_LATE_TO_RECONNECT_H, reconnect_h=RECONNECT_H):
     """The reference scripts: (name, what it shows, actions [[t_s, kind, *args]]). Ship seconds after the release. The alert comes at
     10 min; unless a case says otherwise the trainee, already in sector 1, contains the spill from 15 min (10 min of work), then acts.
     The trainee operates doors only where they stand and the ECLSS bay only in sector 3 (the walk checks the same)."""
@@ -579,16 +581,16 @@ def cases(too_late_h=TOO_LATE_TO_RECONNECT_H):
          [[C0, 'contain_start'], [D, 'order', 'A', 'A2']] + walk(A1_TO_A3, D) + seal(at_bay + 10.0, 'A1P', 'A1N') + [[D + 1200.0, 'watch', 'RESTORE']]),
         ('replay', '16. Replay: case 1 again from the exact initial state', 'isolate'),
         ('separate_reconnect', '17. Crew separation with a scheduled reconnection: the short way A1-A3 left open (the purge path), sector 2 sealed with partner, B and C (as case 3); at the bay the trainee schedules the ducts\' '
-         'reconnection at 4 h (every damper pair open, the fans on; doors untouched), as the gate\'s reconnect at T2',
-         sep_open[:k_sep] + [[D + 305.0, 'schedule', 4*H]] + sep_open[k_sep:]),
+         f'reconnection at {reconnect_h:g} h (every damper pair open, the fans on; doors untouched), as the gate\'s reconnect at T2',
+         sep_open[:k_sep] + [[D + 305.0, 'schedule', reconnect_h*H]] + sep_open[k_sep:]),
         ('separate_late', f'18. Crew separation reconnected too late: the reconnection scheduled at {too_late_h:g} h, after the sealed sector passes the CO2 control limit',
          sep_open[:k_sep] + [[D + 305.0, 'schedule', too_late_h*H]] + sep_open[k_sep:]),
         ('reconnect_refused', '19. Reconnections refused and changing nothing: a time already past, a time off the step grid, a time after the '
-         'watch, then the 4 h reconnection; during the watch a cancellation is refused',
-         sep_open[:k_sep] + [[D + 301.0, 'schedule', 1800.0], [D + 302.0, 'schedule', 4*H + 5.0], [D + 303.0, 'schedule', 30*H],
-                             [D + 305.0, 'schedule', 4*H]] + sep_open[k_sep:] + [[D + 1300.0, 'schedule', None]]),
+         f'watch, then the {reconnect_h:g} h reconnection; during the watch a cancellation is refused',
+         sep_open[:k_sep] + [[D + 301.0, 'schedule', 1800.0], [D + 302.0, 'schedule', reconnect_h*H + 5.0], [D + 303.0, 'schedule', 30*H],
+                             [D + 305.0, 'schedule', reconnect_h*H]] + sep_open[k_sep:] + [[D + 1300.0, 'schedule', None]]),
         ('reconnect_cancelled', '20. A scheduled reconnection cancelled before the watch: the sealed sector keeps its crew without CO2 removal',
-         sep_open[:k_sep] + [[D + 305.0, 'schedule', 4*H], [D + 600.0, 'schedule', None]] + sep_open[k_sep:]),
+         sep_open[:k_sep] + [[D + 305.0, 'schedule', reconnect_h*H], [D + 600.0, 'schedule', None]] + sep_open[k_sep:]),
         ('replay_reconnect', '21. Replay: case 17 again from the exact initial state', 'separate_reconnect'),
     ]
 

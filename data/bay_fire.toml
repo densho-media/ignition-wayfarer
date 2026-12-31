@@ -34,3 +34,11 @@ equipment = ["WATER"]
 
 [bays.A210]
 equipment = ["DRYER"]
+
+[bays.A225]
+equipment = []
+source = "the ring's power model has no entry of its own for the culture tanks, so nothing on the live ring has to stop"
+
+[bays.A285]
+equipment = []
+source = "the ring's power model has no entry of its own for the mushroom shelves, so nothing on the live ring has to stop"

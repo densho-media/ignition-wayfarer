@@ -175,16 +175,19 @@ and a medic in ring B. They are roles, never named persons. Each goes round thre
 
 | Role | Duties | Hands on |
 | --- | --- | --- |
-| engineer | air unit, water unit, workshop filter | handle and wrench, handle, filter frame |
-| grower | upper trays, table, berths | seedlings, seated rest, blanket |
+| engineer | air unit, water unit, workshop filter, flywheel, cabin door, bowl rack | handle and wrench, handle, filter frame, flywheel's bearing, door pull, bowls |
+| grower | upper trays, table, berths, folding counter, long table, cutting board, soup pot | seedlings, seated rest, blanket, towels, seated meal, board, ladle |
+| medic of ring A | treatment bed, medicine cabinet, wall bars, wash basin, long table | straps, cabinet doors, bars, tap water, seated meal |
 | fabricator | glove box, parts bins, wash-room door | glove ports, bin labels, door pull |
 | medic | treatment couch, resource board, table | straps, air and water columns, seated rest |
 
 - **One document.** `src/wayfarer/crew_routines.py` writes `wf_crew_routines.json`: standing places, ways and hand contacts read off the
-  fit-out's own elements. Run alone, it prints what stands in the way of a round; `tests/test_crew_routines.py` holds that empty.
+  fit-out's own elements. Duties in the opened bays come from `rest_places.py` and `living_bays.py` by their id. Run alone, it prints what stands in the way of a round; `tests/test_crew_routines.py` holds that empty.
 - **Worked out, not simulated.** `crew_shift.gd` gives place, duty and way for any moment from the person's own time: the ship's clock less
   the time they stood still for the visitor (kept in `WfSession.habitat`). Nobody is stepped while out of sight, and an interruption only
   stops that time, so the round goes on from the same place (rule from #283).
+- **When the rings stop.** Everybody leaves the bays at once and waits in the corridor or in a furnished sector until the rings turn again, so that
+  the fronts can latch (`WfRingCrew._leave_the_bay`).
 - **Figures only for whom one can see.** `ring_crew.gd` draws a figure within 24 m in the visitor's own ring; beyond that the ring's ceiling
   hides the deck. The two crew models (1.1 MB each) load after the walk has opened. The role's colour replaces the blue of the shared
   outfit in the shader (`crew_dress.gdshader`), without another model.
@@ -204,7 +207,7 @@ and a medic in ring B. They are roles, never named persons. Each goes round thre
 | a body swept along every way against the walk's own surfaces, doors apart | touches nothing |
 | settled hands against what they should touch, every duty | within 12 mm |
 | talk, watch the hands, walk along, let go | the round goes on from where it stood still |
-| all four rounds with nobody in sight | about 0.03 ms a frame, no figure processed |
+| all rounds with nobody in sight | about 0.03 ms a frame, no figure processed |
 
 ## Movement design (LOCO-003): why the first walk read as a robot
 

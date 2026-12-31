@@ -53,7 +53,7 @@ func turns_to() -> Array:
 func _in_the_way() -> String:
 	if _fronts.somebody_else_stands_in(_front):
 		return "Somebody is in the bay. In this gas nobody can breathe."
-	if not of_machine().runs():
+	if stops_something() and not of_machine().runs():
 		return "Start the machine again first."
 	if WfRingDials.felt(live, letter()) > 0.0:
 		return "The ring needs good air and cooling first."
@@ -73,6 +73,10 @@ func _close_the_bay() -> void:
 	fire.close_the_bay(_equipment().filter(func(id): return live.is_on(letter(), id)))
 	_fronts.seal(_front, true)
 	_keep_it_stopped()
+
+## Some bays hold nothing that the ring's power model knows, so nothing stands still while they are shut.
+func stops_something() -> bool:
+	return not _equipment().is_empty() or fire.bay.has("line") or fire.bay.has("pumps")
 
 func _equipment() -> Array:
 	return fire.bay.get("equipment", [])
@@ -155,7 +159,7 @@ func people_feel() -> float:
 
 func said() -> String:
 	match _phase():
-		"CLOSING": return "This bay closes and its machine stops. The others go on."
+		"CLOSING": return "This bay closes and its machine stops. The others go on." if stops_something() else "Only this bay closes. The others go on."
 		"FLOODING": return "CO₂ pushes the air out. The fire gets no more oxygen."
 		"WAITING": return "The fire is out. Hot parts must cool, or it starts again."
 		"AIRING": return "New air pushes the CO₂ overboard."
