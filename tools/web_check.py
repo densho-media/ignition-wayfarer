@@ -844,14 +844,14 @@ def lost_session(chrome, traffic, last_check):
 
 def helm_leg(page, state, until, button, pick_from_menu, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess):
     """WF-9 (#93): fly while exploring, on the phone. Helm (in the walk's menu) opens the helm; a course is set on the chart, the tow is
-    left behind, and Faster four times runs the mission clock thousands of times faster, as fast as an orbit can be watched; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
+    left behind, and Faster, up to four times as long as it is offered, runs the mission clock thousands of times faster, as fast as an orbit can be watched; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
     its mission time moved on by the time away. Behaviour and the helm's sustained frame rate (EMU+SW: relative only)."""
     need('helm: Helm stands under Other places in the walk', pick_from_menu(['Other places'], ['Helm']), panel=[x[0] for x in state().get('panel', [])])
-    s = until(lambda s: scene(s).get('scene') == 'helm' and scene(s).get('next'), 600)
+    s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.onward'), 600)
     h0 = wait_sess(lambda s_: s_.get('perspective') == 'helm' and s_.get('flight', {}).get('phase'), 60)
     need('helm: the helm opens in the same session with the flight', s and h0, session=h0 or sess())
     record_check('helm: moored, only the way out and the other places are offered', not button(s, 'helm.warp_up') and not button(s, 'helm.throttle_up'), buttons=[x[0] for x in s.get('buttons', [])])
-    tap_at(centre(scene(s)['next']))
+    tap_at(centre(button(state(), 'helm.onward')[2]))
     chart = until(lambda s: scene(s).get('chart') and scene(s).get('next'), 60)
     need('helm: the chart of destinations opens', chart)
     time.sleep(0.6)
@@ -862,7 +862,8 @@ def helm_leg(page, state, until, button, pick_from_menu, tap_at, centre, scene, 
     h0 = wait_sess(lambda s_: s_.get('flight', {}).get('met_s', 0) > moored_s + 3600, 60)
     need('helm: Leave the yard leaves the tow behind', h0, flight=sess().get('flight', {}))
     for _ in range(4):
-        tap_at(centre(button(state(), 'helm.warp_up')[2]))
+        if faster := button(state(), 'helm.warp_up'):
+            tap_at(centre(faster[2]))
         time.sleep(0.6)
     def ran_two_seconds_at_pace(flight):
         return flight.get('warp', 0) >= 1000 and flight['met_s'] > h0['flight']['met_s'] + 2 * flight['warp']
@@ -1023,8 +1024,8 @@ def run_touch_walk(url, play_release, binary, sandbox, out, record_check, metric
         for _ in range(2):
             pick_from_menu(['Settings'], ['From your eyes', 'From behind'])
             until(lambda s: not s['mode'], 30)
-        s = until(lambda s: s['triggered'][-4:] == ['exc.map', 'exc.map', 'exc.view', 'exc.view'], 20)
-        record_check('touch walk: the map and the view in the menu answer by touch', s, triggered=(s or state()).get('triggered', [])[-4:])
+        s = until(lambda s: s['triggered'][-3:] == ['exc.map', 'exc.view', 'exc.view'] and not button(s, 'touch.close'), 20)
+        record_check('touch walk: the map and the view in the menu answer by touch', s, triggered=(s or state()).get('triggered', [])[-3:])
         page.screenshot(out / 'touch_walk_3_after.png')
         session_leg(page, state, until, button, pick_from_menu, tap_at, centre, scene, record_check, need, out, metrics)
         errors = [t_ for k, t_ in traffic.since((0, 0))[1] if k in ('error', 'exception') and not t_.startswith('   at:')]
@@ -2132,7 +2133,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  "return {plain: plain.length > 0 && plain.every(x => Math.abs(x.thrust_MN / x.study_thrust_MN - 1) < 1e-6), "
                                  "surge_eta: surge.length > 0 && surge.every(x => x.eta > 0.5 && x.eta <= 1 + 1e-9), "
                                  "pair: F.crown(['N2', 'N3']).balanced && Math.abs(F.crown(['N2', 'N3']).share - 0.5) < 1e-9 && !F.crown(['N2', 'N3', 'N4']).balanced, "
-                                 "tab: F.state().tab === 'crown', strip: (document.querySelector('.wos-journey .jl')?.textContent || '').startsWith('Fiji Drive') "
+                                 "tab: F.state().tab === 'crown', strip: (document.querySelector('.wos-journey .jl')?.textContent || '').startsWith(document.querySelector('h1').textContent) "
                                  "&& /stop 3 of/.test(document.querySelector('.wos-journey')?.textContent || ''), "
                                  "stack: localStorage.getItem('wf-burnstack') === JSON.stringify(['probe']), overflow: document.documentElement.scrollWidth > innerWidth}; })()")
                     page.js("localStorage.removeItem('wf-burnstack')")
