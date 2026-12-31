@@ -5,7 +5,6 @@ func _init() -> void:
 	super()
 	ring = "RING_B"
 	bay = "Prod_RB_PANTRY_A_Latches"
-	stands_in = "Ring_2_Circ_Light_3_08"
 	name = "Pantry and spares"
 
 func parts() -> Array:

@@ -39,6 +39,34 @@ equipment = ["DRYER"]
 equipment = []
 source = "the ring's power model has no entry of its own for the culture tanks, so nothing on the live ring has to stop"
 
+[bays.B045]
+equipment = []
+source = "the ring's power model has no entry of its own for the ship brain"
+
+[bays.B135]
+equipment = []
+source = "the ring's power model has no entry of its own for the printers"
+
+[bays.B195]
+equipment = ["P1", "P2", "HP", "CHX"]
+
+[bays.B210]
+equipment = ["CO2", "TCC"]
+
+[bays.B225]
+equipment = []
+source = "as the culture bay of ring A"
+
+[bays.B270]
+equipment = ["WATER"]
+
+[bays.B285]
+line = "B"
+source = "the fire wall between the two lines keeps the other one alive"
+
+[bays.B330]
+pumps = true
+
 [bays.A285]
 equipment = []
 source = "the ring's power model has no entry of its own for the mushroom shelves, so nothing on the live ring has to stop"

@@ -8,4 +8,5 @@ func _init(moves: Callable) -> void:
 	_moves = moves
 
 func _process(dt: float) -> void:
-	_moves.call(dt)
+	if is_instance_valid((get_parent() as WfSenseStage).host):
+		_moves.call(dt)

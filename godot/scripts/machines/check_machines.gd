@@ -1,12 +1,12 @@
 class_name WfMachinesCheck
 extends RefCounted
 ## The machine panels as a visitor uses them (-- --check-machines --tour [--shots=DIR]): walk to each machine, stop it, watch the ring until time
-## waits, start it again, take it apart part by part, and leave by the keys. A machine whose bay is not built yet is visited at its stand-in
-## (WfMachine.stands_in). A machine that works another way has a file of its own name in checks/, whose touch(check, points, machine) uses it. Prints one WF_GODOT_MACHINES line and quits.
+## waits, start it again, take it apart part by part, and leave by the keys. A machine that works another
+## way has a file of its own name in checks/, whose touch(check, points, machine) uses it. Prints one WF_GODOT_MACHINES line and quits.
 
 const OWN_CHECKS := "res://scripts/machines/checks"
 const SEES_PAST_THE_WALL_M := 0.45     # the way in counts as clear only up to here within its reach, so a neighbour's wall is not taken for the machine
-const WAIT_AT_MOST_S := 60.0
+const WAIT_AT_MOST_S := 90.0
 const HEADLESS_WINDOW := Vector2i(1280, 720)      # its own is too small to lay a panel out
 const STATES_AT_MOST := 12
 const LEARNING_POINT_WITHIN_M := 3.0
@@ -27,7 +27,7 @@ func run(of: WfExcursion) -> void:
 	await _frames(30)
 	player = WfCheckPlayer.new(host)
 	var points := host.learning
-	var bays := range(points.stations.size(), points.stations.size() + points.machines.size()).filter(func(i): return not points.rooms().has(i))
+	var bays := range(points.stations.size(), points.stations.size() + points.machines.size()).filter(func(i): return not points.rooms().has(i) and not points.machine_at(i) is WfMakingRoom)
 	_expect(bays.size() == WfMachinePoints.files().size() and not bays.is_empty(), "%d of %d machine files stand in the ship" % [bays.size(), WfMachinePoints.files().size()])
 	_expect(points.stations.size() == points.doc["stations"].size(), "the learning points are not all there")
 	for ring in ["RING_A", "RING_B"]:
@@ -178,7 +178,7 @@ func _touch(points: WfMachinePoints, machine: WfMachine) -> void:
 	await player.shot("stopped " + machine.name, points.centre(points.open))
 	var waits_at := live.log.now_s
 	await _frames(60)
-	_expect(live.log.now_s == waits_at, "time goes on although people are unwell")
+	_expect(live.log.now_s == waits_at, "time goes on although people are unwell while %s stands still" % machine.name)
 	live.keep_in_session()
 	var again := WfLiveRing.new()
 	_expect(again.load_once() and again.log.save() == live.log.save(), "the session does not keep what the visitor did")

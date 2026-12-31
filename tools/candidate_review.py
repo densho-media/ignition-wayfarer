@@ -117,6 +117,9 @@ def site_problems(site, viewer, first_look, release):
     glb = (site / 'explore' / first_look['glb_file']).read_bytes()
     if sha256(glb) != first_look['glb_sha256']:
         problems.append('explore GLB does not match explore/build.json glb_sha256')
+    insides = first_look.get('insides')
+    if insides and sha256((site / 'explore' / insides['file']).read_bytes()) != insides['sha256']:
+        problems.append('the insides of the ring bays do not match explore/build.json')
     if first_look['source_glb'] != viewer['glb_file']:
         problems.append(f'first look encoded {first_look["source_glb"]}, the viewer shows {viewer["glb_file"]}')
     if first_look['model_identity'] != viewer['model_identity']:
@@ -126,6 +129,10 @@ def site_problems(site, viewer, first_look, release):
     if (release.get('model') or {}).get('identity', {}).get('id') != viewer['model_identity']['id']:
         problems.append('release.json names another model identity than the viewer')
     return problems + resolve_addon_paths(site)
+
+
+def embedded(model):
+    return base64.b64encode(gzip.compress(model, compresslevel=9, mtime=0)).decode()
 
 
 def render(template, values):
@@ -145,9 +152,11 @@ def bundle(site, out, against=None, root=ROOT, live_url=LIVE_URL):
     state, css, short_text, text = geometry_state(candidate, released)
     revision = viewer['git_revision']
     glb = (site / 'explore' / first_look['glb_file']).read_bytes()
+    insides = first_look.get('insides')
     manifest = {'contract': 'WF_CANDIDATE_REVIEW', 'version': 1, 'revision': revision, 'dirty': viewer['git_dirty'],
                 'built_utc': viewer['built_utc'], 'release': release.get('release'), 'candidate': candidate, 'released': released,
                 'geometry': state, 'glb': {'sha256': first_look['glb_sha256'], 'bytes': len(glb), 'source': f"explore/{first_look['glb_file']}"},
+                'insides': insides and {'sha256': insides['sha256'], 'bytes': insides['bytes'], 'source': f"explore/{insides['file']}"},
                 'hidden_nodes': first_look['hidden_nodes'], 'views': VIEWS, 'live_url': live_url}
     released_text = (f"{released['id']} at {released['ref']} ({released['revision'][:7]})" if released
                      else 'not compared (built without --against)')
@@ -156,7 +165,8 @@ def bundle(site, out, against=None, root=ROOT, live_url=LIVE_URL):
         'built_utc': html.escape(viewer['built_utc']), 'candidate_id': html.escape(candidate['id']), 'geometry_class': css, 'geometry_short': html.escape(short_text),
         'geometry_text': html.escape(text), 'released_text': html.escape(released_text),
         'importmap': import_map(site), 'manifest': json.dumps(manifest).replace('</', '<\\/'),
-        'glb_base64': base64.b64encode(gzip.compress(glb, compresslevel=9, mtime=0)).decode(), 'review_js': (TEMPLATE_DIR / 'review.js').read_text()})
+        'glb_base64': embedded(glb), 'insides_base64': embedded((site / 'explore' / insides['file']).read_bytes()) if insides else '',
+        'review_js': (TEMPLATE_DIR / 'review.js').read_text()})
     out.mkdir(parents=True, exist_ok=True)
     digest = candidate.get('built_digest') or candidate['digest']
     path = out / f'wayfarer-candidate-{revision[:7]}-{digest}.html'

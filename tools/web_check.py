@@ -1524,6 +1524,12 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              'return [n, window.wayfarer.groups.size]; })()')
             record_check('viewer: every exported mesh node is in the scene', counts[0] == build['glb']['mesh_nodes'], nodes=counts[0],
                          expected=build['glb']['mesh_nodes'])
+            if build.get('insides'):
+                page.js('window.wayfarer.lookInside().then(() => { window.insidesAsked = true; })')
+                page.wait('window.insidesAsked', 60)
+                with_rooms = page.js('(() => { let n = 0; window.wayfarer.model.traverse(o => { if (o.name.startsWith("WF_")) n++; }); return n; })()')
+                expected = build['glb']['mesh_nodes'] + build['insides']['mesh_nodes']
+                record_check('viewer: the insides of the ring bays move into the ship', with_rooms == expected, nodes=with_rooms, expected=expected)
             record_check('viewer: assembly groups present', counts[1] == 14, groups=counts[1])
             x, y = page.js(FRAMING)
             record_check('viewer: whole ship framed on load', max(x, y) <= 1.0 and max(x, y) >= 0.6, ndc_extent=[round(x, 3), round(y, 3)])

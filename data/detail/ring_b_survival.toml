@@ -1,12 +1,12 @@
 # Detail pack ring_b_survival (docs/MODULES.md): ring B's eleven survival bays: exit (60 and 75 degrees), safety (180), heat (195), air (210), culture (225),
 # leaf and fruit farm (255), water (270), power (285), pantry and spares (300), balance (330), wash and laundry (345).
-# Switched off until the opened bays are in the ship (#403). Every value is a PROTOTYPE choice. A room is built by its twin in ring A from ring A's parameters;
+# In the ship since #403. Every value is a PROTOTYPE choice. A room is built by its twin in ring A from ring A's parameters;
 # [params.rooms] holds only what differs, and the finishes are ring A's.
 [pack]
 module = "WF-RING-B"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

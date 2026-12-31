@@ -1,6 +1,6 @@
 class_name WfMakingCheck
 extends RefCounted
-## The making rooms as a visitor uses them (-- --check-making --with-ring-b-making --tour [--shots=DIR]): stand before each room in ring B, open it
+## The making rooms as a visitor uses them (-- --check-making --tour [--shots=DIR]): stand before each room in ring B, open it
 ## with Use, do its work to the end by its own buttons, see its rule and leave. Prints one WF_GODOT_MAKING line and quits.
 
 const HEADLESS_WINDOW := Vector2i(1280, 720)
