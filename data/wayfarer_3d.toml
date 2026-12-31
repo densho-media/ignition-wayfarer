@@ -3564,9 +3564,10 @@ program = { source_ref = "general_storeroom", canon_status = "WORKING", clear_le
 status = "PROTOTYPE"
 unit = "m"
 evidence_ref = "ring_circulation_direction"
-rationale = "A bay is a room beside the ring corridor between two web frames. Its forward edge at 1.41 m keeps half a metre of fill in front of it, and 2.40 m of height leaves the fill under the inner hoop. The block under each structural spoke stays whole, so two short rooms stand beside it. The ring exit's air lock takes the first 2.30 m of the 75 degree place, because two people in suits do not fit into a short room. A front of three leaves slides down from a housing over the opening when the rings stop and latches at the floor, so that nothing leaves a bay under thrust, when the aft wall is down. Machines stand behind clear leaves. A closed bay shows its shut front and its name. The roof hatch of the ring exit is drawn shut and does not open the inner hoop yet. The masses are hand checks for the finished rings; they are reported beside the 330 t allowance and enter no budget until the owner decides. Seals, latches, drives, fire protection, air supply and strength of the frames are OPEN."
+rationale = "A bay is a room beside the ring corridor between two web frames. Its forward edge at 1.41 m keeps half a metre of fill in front of it, and 2.40 m of height leaves the fill under the inner hoop. The block under each structural spoke stays whole, so two short rooms stand beside it. The ring exit's air lock takes the first 2.30 m of the 75 degree place, because two people in suits do not fit into a short room. A front of three leaves slides down from a housing over the opening when the rings stop and latches at the floor, so that nothing leaves a bay under thrust, when the aft wall is down. Machines stand behind clear leaves. A closed bay shows its shut front and its name. The ring exit alone is 3.10 m high: its ceiling lies on the inner hoop, so that two suited people stand up in it and climb out. Its roof hatch is 1.35 m wide, because an unconscious person in a suit needs 1.30 m (lab/studies/suit-room); the hoop is cut for it, a collar carries the hoop's load round the opening, and the cover lies outside and slides along the roof on rails, since a cover that swung inward would hang below head height. The masses are hand checks for the finished rings; they are reported beside the 330 t allowance and enter no budget until the owner decides. Seals, latches, drives, fire protection, air supply and strength of the frames are OPEN."
 forward_u_m = 1.41
 clear_height_m = 2.40
+exit_clear_height_m = 3.10
 liner_m = 0.05
 fill_forward_of_bay_m = 0.50
 lock_length_m = 2.30
@@ -3579,8 +3580,14 @@ front_housing_m = 0.14
 front_kg_m2 = 20.0
 latch_pitch_m = 1.10
 latch_rated_N = 5000.0
-hatch_clear_m = 1.20
+hatch_clear_m = 1.35
 hatch_collar_m = 0.10
+hatch_from_middle_m = 0.25
+hatch_cover_lap_m = 0.05
+hatch_latches = 12
+hatch_latch_rated_N = 15000.0
+hatch_skin_m = 0.003
+limp_suited_person_m = 1.30
 shell_kg_per_m = 202.6
 shell_ends_kg = 239.1
 equipment_kg = { room = 1000.0, machine = 3300.0, farm = 1900.0, exit = 1600.0, half = 400.0, pantry = 1250.0 }

@@ -22,7 +22,7 @@ mode = "RUNNING"
 fan = "OK"
 spare = "BENCH"
 fault = "fault_fan"
-fault_lead_h = 4.5
+fault_lead_h = 5.0
 
 [time]
 # Ship time runs `scale` simulated seconds per real second while playing and `watch_scale` during the stability watch. Only the CO2

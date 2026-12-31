@@ -1,14 +1,16 @@
 class_name WfRingExit
 extends RefCounted
 ## The way out of a turning habitat ring to the main airlock and back, and what happens to somebody who lets go on it (package `ring_exit`,
-## PROTOTYPE, SIMULATION_ONLY). It borrows the spacewalk's ship, suit, camera and session. Only its own start opens it (`--ring-exit`,
-## #exterior-ring-exit), no page links to it yet. The body follows the rails; every speed, weight and flight comes from the frame rules of the
+## PROTOTYPE, SIMULATION_ONLY). It borrows the spacewalk's ship, suit, camera and session. It begins below the roof hatch (WfRingExitRoom), at the
+## equipment station beside the main airlock, or with its own menu (`--ring-exit`, #exterior-ring-exit). The body follows the rails; every speed, weight and flight comes from the frame rules of the
 ## walk (WfFrames), and the ring turns with the session clock as everywhere.
 
 enum Stage {CHOOSING, ROOF, RING, WAITING, STEPPING, STILL, FLYING}
 
 const START := "RING_EXIT"
 const STICK_MOVES := 0.3
+const COVER_SLIDES_S := 4.0
+const CLEAR_OF_THE_COVER_M := 1.6
 const SWING_S := 1.4
 const WALK_CLIP := "eva_mag_walk"
 const STAND_CLIP := "eva_mag_stand"
@@ -57,6 +59,8 @@ var _past_the_rings_m := 0.0
 var felt_m_s2 := Vector3.ZERO            # in the ring's own axes: x forward, y in the direction of the spin, z towards the hub
 var speed_m_s := 0.0                     # in the ship's frame
 var _opened := false
+var _cover: WfRoofHatch = null
+var _cover_goal := 0.0
 var _moved_m_s := 0.0
 var _angle := 0.0
 var _step_s := 0.0
@@ -78,6 +82,9 @@ func _init(o) -> void:
 static func asked_for() -> bool:
 	return "--ring-exit" in OS.get_cmdline_user_args() or "--check-ring-exit" in OS.get_cmdline_user_args() or WfWebPage.start_variant() == "ring-exit"
 
+static func came_through_the_roof() -> bool:
+	return WfSession.ring_exit.has("outside")
+
 func on() -> bool:
 	return _opened
 
@@ -95,19 +102,60 @@ func start() -> void:
 	ops.pointer.visible = false
 	gear.on_ring.visible = true
 	gear.still.visible = true
+	_cover.open(0.0)
+	_cover_goal = 0.0
 	choose()
+
+## Outside through the hatch in the ring's roof, or where a reload left the visitor on the way.
+func come_out(kept: Dictionary) -> void:
+	start()
+	if kept.is_empty():
+		_cover.open(1.0)
+		way_out()
+		return
+	_begin(Stage[kept["stage"]], float(kept["along_m"]), 0.0 if kept["stage"] == "ROOF" else 1.0)
+	homeward = bool(kept["homeward"])
+	tell("Still on your way in." if homeward else "Still on your way out.")
+
+func can_go_in() -> bool:
+	return not spec.is_empty() and not on() and ops.active == "suit" and ops.suit.held and ops.hold_id == spec["ends_at"] and ops.airlock.fits_through_the_hatch() \
+		and not ops.scenario.running and not WfInspection.active() and WfAssignments.under_way() == ""
+
+func go_in_from_the_airlock() -> void:
+	start()
+	way_in()
+
+## Where the visitor hangs, for the session; letting go is practice and is not kept.
+func record() -> Dictionary:
+	match stage:
+		Stage.ROOF, Stage.RING, Stage.STILL:
+			return {"stage": Stage.keys()[stage], "along_m": along_m, "homeward": homeward}
+		Stage.WAITING, Stage.STEPPING:
+			return {"stage": "STILL", "along_m": 0.0, "homeward": homeward} if homeward else {"stage": "RING", "along_m": ring_rail.long_m, "homeward": false}
+	return {}
 
 func _build() -> void:
 	ring_rail = WfRingRail.new(spec["ring"])
 	still_rail = WfRingRail.new(spec["still"])
 	_past_the_rings_m = still_rail.first_beyond(float(spec["let_go"]["rim_r_m"]))
 	gear = WfRingGear.new(spec, ring_rail, still_rail)
+	_cover = WfRoofHatch.of(spec["hatch"], _parts_by_source())
 	_on_ring = ops.rings[spec["rotor"]]["node"] if ops.rings.has(spec["rotor"]) else _bare_ring()
 	_on_ring.add_child(gear.on_ring)
 	ops.add_child(gear.still)
 	hud = WfRingExitHud.new()
 	ops.add_child(hud)
 	hud.setup(self)
+
+func _parts_by_source() -> Dictionary:
+	var hatch: Dictionary = spec["hatch"]
+	var parts := {}
+	if ops.ship == null:
+		return parts
+	for record in WfSession.manifest()["nodes"]:
+		if record.get("source_name", "") in [hatch["cover"], hatch["wheel"]]:
+			parts[record["source_name"]] = ops.ship.find_child(record["node"], true, false)
+	return parts
 
 func _bare_ring() -> Node3D:
 	var pivot := Node3D.new()
@@ -181,6 +229,8 @@ func leave_to_the_spacewalk() -> void:
 	ops.say("At the main airlock. This is the spacewalk's own rail.")
 
 func close() -> void:
+	WfSession.ring_exit = {}
+	_cover.open(0.0)
 	_normal_time()
 	_clear_the_trail()
 	_opened = false
@@ -253,6 +303,9 @@ func step(dt: float) -> void:
 			_follow(stick, dt)
 		Stage.FLYING:
 			_fly(dt)
+	if stage == Stage.ROOF and not homeward and along_m > CLEAR_OF_THE_COVER_M:
+		_cover_goal = 0.0
+	_cover.open(move_toward(_cover.share, _cover_goal, dt / COVER_SLIDES_S))
 	_feel()
 	ops.place_suit(_body)
 	ops.suit.hold_anchor = ops.suit.global_position
@@ -290,7 +343,8 @@ func _walk(stick: float, dt: float) -> void:
 	_moved_m_s = (along_m - was) / dt
 	_body = _on_the_ring(_standing(along_m / _roof_long_m()))
 	if wants < 0.0 and along_m <= 0.0 and homeward:
-		_arrive("Back at the hatch in the roof. The room below it comes later.")
+		_cover_goal = 1.0
+		_arrive("The hatch in the roof slides aside. Down you go, feet first: the floor pulls you.")
 
 func _climb(stick: float, dt: float) -> void:
 	var wants := _wants(stick)
@@ -656,9 +710,23 @@ func takes(id: String) -> bool:
 func at_the_airlock() -> bool:
 	return arrived and stage == Stage.STILL
 
+func at_the_roof_hatch() -> bool:
+	return arrived and stage == Stage.ROOF and _cover.share >= 1.0
+
 func use() -> void:
 	if at_the_airlock():
 		leave_to_the_spacewalk()
+	elif at_the_roof_hatch():
+		climb_into_the_ring()
+
+func climb_into_the_ring() -> void:
+	var suit := int(WfSession.ring_exit.get("suit", 0))
+	var below := WfEvaPkg.v(spec["room"]["under_the_hatch"]) + Vector3.RIGHT * _centre_x()
+	close()
+	ops.airlock.leave_the_record_behind()
+	WfSession.ring_exit = {"suit": suit}
+	WfSession.walk = {"on": "RING_A", "at": [below.x, below.y, below.z], "heading": [1.0, 0.0, 0.0], WfRingExitRoom.CAME_IN: true}
+	WfSession.switch("interior")
 
 func go() -> void:
 	if stage == Stage.FLYING:
@@ -676,6 +744,8 @@ func buttons() -> Array:
 			["evaops.frame", "Suit jets", "special"], ["evaops.help", "Drone", "special"], ["evaops.backpack", "Backpack", "special"]]
 	if at_the_airlock():
 		return [["evaops.interact", "Spacewalk", "primary_game"]]
+	if at_the_roof_hatch():
+		return [["evaops.interact", "Into the ring", "primary_game"]]
 	if arrived:
 		return []
 	var acts := [["evaops.go", "Stop" if goes != 0 else "Go in" if homeward else "Go out", "primary_game"]]

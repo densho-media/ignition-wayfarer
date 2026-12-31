@@ -18,7 +18,7 @@ MARKERS = {'forward_tour': 'WF_GODOT_FORWARD', 'forward_from_a': 'WF_GODOT_FORWA
            'atlas': 'WF_GODOT_ATLAS',
            'mentor_weight': 'WF_GODOT_MENTOR', 'mentor_life': 'WF_GODOT_MENTOR', 'crew_a': 'WF_GODOT_CREW_ROUNDS', 'crew_b': 'WF_GODOT_CREW_ROUNDS',
            'making': 'WF_GODOT_MAKING',
-           'walk': 'WF_GODOT_EXCURSION', 'eva_ops': 'WF_GODOT_EVA_OPS', 'inspection': 'WF_GODOT_INSPECTION', 'worker': 'WF_GODOT_WORKER', 'assignments': 'WF_GODOT_ASSIGNMENTS', 'flight_exercises': 'WF_GODOT_FLIGHT_EXERCISES', 'first_shift': 'WF_GODOT_FIRST_SHIFT', 'first_shift_skipped': 'WF_GODOT_FIRST_SHIFT', 'journey': 'WF_GODOT_JOURNEY', 'airlock': 'WF_GODOT_AIRLOCK', 'suit_room': 'WF_GODOT_SUIT_ROOM', 'ring_exit': 'WF_GODOT_RING_EXIT', 'sound': 'WF_GODOT_SOUND',
+           'walk': 'WF_GODOT_EXCURSION', 'eva_ops': 'WF_GODOT_EVA_OPS', 'inspection': 'WF_GODOT_INSPECTION', 'worker': 'WF_GODOT_WORKER', 'assignments': 'WF_GODOT_ASSIGNMENTS', 'flight_exercises': 'WF_GODOT_FLIGHT_EXERCISES', 'first_shift': 'WF_GODOT_FIRST_SHIFT', 'first_shift_skipped': 'WF_GODOT_FIRST_SHIFT', 'journey': 'WF_GODOT_JOURNEY', 'airlock': 'WF_GODOT_AIRLOCK', 'suit_room': 'WF_GODOT_SUIT_ROOM', **{f'loop_{part}': 'WF_GODOT_LOOP' for part in ('touch', 'rooms', 'keys')}, 'ring_exit': 'WF_GODOT_RING_EXIT', 'sound': 'WF_GODOT_SOUND',
            'flight': 'WF_GODOT_FLIGHT', 'voyage': 'WF_GODOT_VOYAGE', **{f'voyage_ends_{part}': 'WF_GODOT_VOYAGE' for part in range(4)}, 'voyage_helm': 'WF_GODOT_VOYAGE_HELM', 'cooling_practice': 'WF_GODOT_COOLING_PRACTICE', 'departure': 'WF_GODOT_DEPARTURE', 'locomotion': 'WF_GODOT_LOCOMOTION'}
 
 

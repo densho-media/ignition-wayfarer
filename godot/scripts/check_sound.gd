@@ -124,14 +124,7 @@ func _pause() -> void:
 func _through_the_airlock(walk):
 	walk.enter_line("BOARD", float(walk.lines["BOARD"].marks[WfAirlockVisit.LINE_ID]) + 0.8)
 	await _ticks(5)
-	await press_walk(walk, "Use · into the airlock")
-	await _until(func(): return walk.line.id == WfAirlockVisit.LINE_ID, 20.0)
-	Input.action_press("player.move_forward")
-	await _until(func(): return walk.airlock_visit.at_the_suit(), 60.0)
-	Input.action_release("player.move_forward")
-	await _ticks(5)
-	await press_walk(walk, "Use · suit up")
-	var ops = await _scene("exterior", walk)
+	var ops = await suited_up_in_the_suit_room(walk)
 	if ops == null:
 		return null
 	await _until(func(): return ops.airlock.cycle.state() == "CABIN", 30.0)

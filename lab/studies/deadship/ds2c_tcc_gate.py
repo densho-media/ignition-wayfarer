@@ -98,7 +98,7 @@ def step_with_bed(st, p, dt):
 def run(actions, capacity_kg, loaded):
     """A Shared Air script with the given bed, scored as ds2b_reconcile does."""
     sc = sa.load()
-    p = dict(sa.params())
+    p = dict(sa.params(with_bays=False))
     p['tcc_flow'] = ring_air.TRACE['tcc_flow_m3_s']['value']
     b = bed(capacity_kg, loaded)
     p['tcc_k_m3_s'] = round(efficiency(b) / QUANTUM) * QUANTUM * p['tcc_flow']

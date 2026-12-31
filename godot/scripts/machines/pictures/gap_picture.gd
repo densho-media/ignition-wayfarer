@@ -1,7 +1,7 @@
 class_name WfGapPicture
 extends WfMenuPicture
-## Touch at the control post of ring exit B: both rings from the side, with the gap between them. Ring B stands still for whoever stands on it, so all
-## of the turning is seen on ring A. The suited visitor stands on the roof of ring B or looks into the gap.
+## Touch at the control post of a ring exit: both rings from the side, with the gap between them. The visitor's own ring stands still for whoever
+## stands on it, so all of the turning is seen on the other one. The suited visitor stands on the own roof or looks into the gap.
 
 const LEVER_ROOM_PX := 56.0
 const RIBS := 7
@@ -39,12 +39,13 @@ func draw(on: CanvasItem) -> void:
 		_draw_a_ring(on, ring, now_s)
 	on.draw_rect(_gap, Color(WfMenuLook.WARNING, 0.26 if is_in_danger else 0.1))
 	WfMenuLook.write(on, "gap", Vector2(_gap.get_center().x, _gap.end.y + 12.0), WfMenuLook.NAME_PX, WfMenuLook.WARNING)
-	var roof: Rect2 = _rings["B"]
+	var roof: Rect2 = _rings[_exit.letter()]
+	var to_the_gap := 1.0 if _exit.letter() == "B" else -1.0
 	var head := minf(roof.size.x * 0.09, 15.0)
-	var stands := Vector2(roof.get_center().x if not is_in_danger else roof.end.x - head * 1.7, roof.position.y - head * 2.75)
+	var stands := Vector2(roof.get_center().x if not is_in_danger else roof.get_center().x + to_the_gap * (roof.size.x * 0.5 - head * 1.7), roof.position.y - head * 2.75)
 	WfMachineLook.person(on, stands, head, 1.0 if is_in_danger else 0.0)
-	var clip := Vector2(roof.position.x + roof.size.x * 0.2, roof.position.y)
-	on.draw_line(stands + Vector2(-head, head * 2.2), clip, WfMenuLook.CHOSEN, 2.4, true)
+	var clip := Vector2(roof.get_center().x - to_the_gap * roof.size.x * 0.3, roof.position.y)
+	on.draw_line(stands + Vector2(-to_the_gap * head, head * 2.2), clip, WfMenuLook.CHOSEN, 2.4, true)
 	on.draw_circle(clip, 4.0, WfMenuLook.CHOSEN, true, -1.0, true)
 
 func _draw_a_ring(on: CanvasItem, ring: String, now_s: float) -> void:

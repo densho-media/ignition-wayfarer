@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT / 'src/wayfarer'))
 import air_exposure as ax   # noqa: E402
 import ring_air as ra   # noqa: E402
 
-P0 = ra.params()
+P0 = ra.params(with_bays=False)
 IDS = P0['ids']
 N = len(IDS)
 I = {k: i for i, k in enumerate(IDS)}

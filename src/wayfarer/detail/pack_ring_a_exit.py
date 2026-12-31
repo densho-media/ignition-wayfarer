@@ -10,11 +10,14 @@ import ring_rooms
 
 PACK = 'ring_a_exit'
 STORES, POST, STANDS = 'RA.EXIT.STORES', 'RA.EXIT.POST', 'RA.EXIT.STANDS'
+TIE_HEIGHT_M = 2.36
+WALL_PLATE_M = 0.012
 
 
 def params(s, room_name):
     q = pd.params(s, PACK)
-    return dict(q[room_name], bay=q['bay'])
+    room = q[room_name]
+    return dict(room, bay=dict(q['bay'], **room.get('bay', {})))
 
 
 def room_for(s, assembly, q, function):
@@ -119,12 +122,28 @@ class Stand:
         return [self.room.point(*p) for p in corners], pd.BOX_FACES
 
 
+def room_ends(q):
+    first, last = q['along_m']
+    return first+WALL_PLATE_M, last-WALL_PLATE_M
+
+
+def wall_ties(room, stand, q):
+    """The head of each upright held at the nearest wall: the lintel over the front, or the end of the room."""
+    ties = []
+    for across in (-0.24, 0.24):
+        u, h, a = stand.at(across, -0.31, TIE_HEIGHT_M)
+        walls = [(u-q['bay']['equipment_from_u_m'], (q['bay']['equipment_from_u_m'], h, a))]
+        walls += [(abs(a-end), (u, h, end)) for end in room_ends(q)]
+        ties.append(room.rod([(u, h, a), min(walls)[1]], 0.018, 6))
+    return ties
+
+
 def suit_stand(room, name, stand, q):
     bar, step = q['bar_height_m'], q['step_height_m']
     room.add('Stands', f'{name}_frame', 'rx_steel', *[stand.tube((x, -0.31, 0.03), (x, -0.31, 2.38), radius=0.026) for x in (-0.24, 0.24)],
              *[stand.tube((-0.24, -0.31, h), (0.24, -0.31, h)) for h in (0.55, 1.02, 1.62)], *[stand.tube((x, -0.31, h), (x, -0.262, h)) for x in (-0.13, 0.13) for h in (1.02, 1.62)])
     room.add('Stands', f'{name}_pads', 'rx_pad', *[stand.plate((-0.19, 0.19), (-0.262, -0.242), h) for h in ((0.96, 1.08), (1.54, 1.68))], stand.plate((-0.18, 0.18), (-0.16, 0.18), (0.034, 0.044)))
-    room.add('Stands', f'{name}_foot', 'frame_structural', stand.plate((-0.265, 0.265), (-0.332, 0.20), (0.004, 0.034)), *[stand.plate((x-0.025, x+0.025), (-0.332, -0.28), (2.375, 2.40)) for x in (-0.24, 0.24)])
+    room.add('Stands', f'{name}_foot', 'frame_structural', stand.plate((-0.265, 0.265), (-0.332, 0.20), (0.004, 0.034)), *wall_ties(room, stand, q))
     room.add('Stands', f'{name}_clamps', 'safety_orange', *[stand.plate((x-0.02, x+0.02), (-0.10, 0.10), (0.044, 0.075)) for x in (-0.175, 0.175)], stand.tube((-0.24, -0.31, bar), (0.24, -0.31, bar), radius=0.024),
              *[stand.tube((x, -0.31, bar), (x, -0.27, bar+0.03)) for x in (-0.24, 0.24)])
     room.add('Steps', f'{name}_step', 'rx_shelf', stand.plate((-0.17, 0.17), (0.22, 0.22+step), (0.004, 0.030)))
@@ -138,11 +157,10 @@ def ring_exit(s):
     for number, place in enumerate(q['stands'], 1):
         suit_stand(room, f'stand_{number}', Stand(room, q['middle_m'], place), q)
     middle, wall = q['middle_m'], q['bay']['forward_u_m']
-    ladder_a = middle+0.23
-    rungs = (0.35, 0.65, 1.25, 1.55, 1.85)
+    ladder_a, rungs = middle+q['ladder_from_middle_m'], q['rung_heights_m']
     room.add('Ladder', 'rungs', 'safety_orange', *[room.rod([(wall-0.085, h, ladder_a-0.20), (wall-0.085, h, ladder_a+0.20)], 0.016, 8) for h in rungs])
     room.add('Ladder', 'brackets', 'rx_steel', *[room.rod([(wall-0.012, h, a), (wall-0.085, h, a)], 0.012, 6) for h in rungs for a in (ladder_a-0.19, ladder_a+0.19)])
-    ends = (q['along_m'][0]+0.012, q['along_m'][1]-0.012)
+    ends = room_ends(q)
     for name, a in (('spoke_side', ends[0]), ('far_side', ends[1])):
         room.add('Tether_Points', name, 'safety_orange', *[room.hoop(a+(0.05 if a == ends[0] else -0.05), (u, 1.98, 0.0), 'u', 0.04, 0.009, 14, 6) for u in (0.20, 1.10)])
         room.add('Tether_Points', f'{name}_plates', 'rx_steel', *[room.block((u-0.05, u+0.05), (1.93, 2.03), (a-0.012, a+0.012)) for u in (0.20, 1.10)])

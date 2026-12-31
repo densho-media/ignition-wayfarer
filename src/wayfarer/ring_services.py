@@ -156,10 +156,19 @@ SLOTS = {'CO2.FAN': 'FAN_ECLSS', 'CHX.FAN': 'FAN_ECLSS', 'P1.PUMP': 'PUMP_ITCS',
 CONVERTER_SLOTS = {'BC-A': 'CONVERTER', 'BC-B': 'CONVERTER'}
 
 
-def params(s=None, reg=None):
-    """Everything step() needs, from the spec and the life-support registry; the rest is PROTOTYPE above."""
-    import cabin_air
+def ring_air_m3(s, with_bays=True):
+    """The air of one ring. Both rings have one volume here, so of two rings with different bays open it is the smaller."""
     import ring_air
+    import ring_circulation
+    own = sum(n['V_m3'] for n in ring_air.topology(s, False)['nodes'])
+    bays = [sum(a['gross_m3']-b['gross_m3'] for a, b in zip(ring_circulation.compartments(s, j), ring_circulation.compartments(s, j, False))) for j in (1, 2)]
+    return own+(min(bays) if with_bays else 0.0)
+
+
+def params(s=None, reg=None, with_bays=True):
+    """Everything step() needs, from the spec and the life-support registry; the rest is PROTOTYPE above. Without the bays it is the ring of the
+    published cases."""
+    import cabin_air
     if s is None:
         import spec
         s = spec.load()[0]
@@ -167,8 +176,8 @@ def params(s=None, reg=None):
         import life_support
         reg = life_support.load()
     a = s['habitat']['atmosphere']; L = s['thermal']['loops']; st = s['power']['storage']
-    V = sum(n['V_m3'] for n in ring_air.topology(s)['nodes'])
-    base = cabin_air.params(s, reg)
+    V = ring_air_m3(s, with_bays)
+    base = cabin_air.params(s, reg, with_bays)
     pv = {k: v['value'] for k, v in PROTOTYPE.items()}
     return dict(V_m3=V, P_Pa=float(a['cabin_pressure_kpa'])*1000.0, co2_target=float(a['control']['co2_target_fraction']),
                 co2_max=float(a['control']['co2_max_fraction']), rh_min=float(a['control']['rh_min']), rh_max=float(a['control']['rh_max']),

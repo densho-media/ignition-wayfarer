@@ -71,7 +71,7 @@ func _visit_on_deck() -> float:
 		h.use()
 		await _ticks(10)
 		return 0.4
-	if not target in ["", "mentor"] and (target != "ladder" and h.circ_doors[target]["target"] < 1.0 or target == "ladder" and goal != h.walk_zone):
+	if h.circ_doors.has(target) and h.circ_doors[target]["target"] < 1.0 or target == "ladder" and goal != h.walk_zone:
 		_hold(false)
 		await _ticks(10)
 		h.use()

@@ -133,14 +133,8 @@ func _inspection_outside(walk):
 	_expect(WfInspection.target().get("yard_scan", "") == _scan_given(), "the fixture carries what the visitor saw at the Yard (%s)" % WfInspection.target())
 	_expect(WfFirstShift.side_line() == WfAirlockVisit.LINE_ID, "the shift leads to the airlock")
 	await rail.line_to(float(walk.lines["BOARD"].marks[WfAirlockVisit.LINE_ID]))
-	await press_walk(walk, "Use · into the airlock")
 	walk.cmd_override = INF
-	Input.action_press("player.move_forward")
-	await _until(func(): return walk.airlock_visit.at_the_suit(), 60.0)
-	Input.action_release("player.move_forward")
-	await _ticks(5)
-	await press_walk(walk, "Use · suit up")
-	var ops = await _scene("exterior", walk)
+	var ops = await suited_up_in_the_suit_room(walk)
 	if ops == null:
 		return null
 	await _out_of_the_airlock(ops)

@@ -13,6 +13,7 @@ const CHECKS := [
 const OPEN_VALUES := "How much oxygen, pressure and leak this suit really has is still open, so no figures are shown."
 
 var suit := 0
+var leads_to := "To the airlock"
 var back_open := 1.0
 var passed := []
 var _testing := -1
@@ -58,7 +59,7 @@ func go_on() -> void:
 		_lay_out()
 
 func go_on_label() -> String:
-	return "" if testing() else "To the airlock" if ready_to_go() else "Check the suit"
+	return "" if testing() else leads_to if ready_to_go() else "Check the suit"
 
 func explain(check: int) -> void:
 	_shown = check
@@ -83,4 +84,4 @@ func _lay_out() -> void:
 func _words() -> String:
 	if _shown >= 0:
 		return "%s %s" % [CHECKS[_shown]["what"], CHECKS[_shown]["why"]]
-	return "Tight and breathing. The stand lets go." if ready_to_go() else "You are in. Three checks before the airlock. " + OPEN_VALUES
+	return "Tight and breathing. The stand lets go." if ready_to_go() else "You are in. Three checks before you go. " + OPEN_VALUES

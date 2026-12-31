@@ -26,11 +26,15 @@ class Meshes:
     triangles = drawn
 
 
-def ship(parts, moved=(), rings_turn=0.0, **fields):
+def corners(triangles):
+    return [[x for _, *points in triangles for p in points for x in p]]
+
+
+def ship(parts, moved=(), rings_turn=0.0, opened=None, **fields):
     names = sorted(parts)
     fixed = [[i, n, fields.get('role', ''), False, True, [], [*PLACED[:9], *fields.get('at', {}).get(n, (0.0, 0.0, 0.0))], 'R', [*PLACED[:9], *fields.get('at', {}).get(n, (0.0, 0.0, 0.0))]]
              for i, n in enumerate(names)]
-    scene = {'fixed': fixed, 'moved': [['R', [rings_turn]], *moved], 'rest_m': {'R': [10.0, 0.0, 0.0]}}
+    scene = {'fixed': fixed, 'moved': [['R', [rings_turn]], *moved], 'rest_m': {'R': [10.0, 0.0, 0.0]}, 'opened': opened or {}}
     return ship_change.Ship(Meshes(parts), {'nodes': [{'node': n} for n in names]}, scene)
 
 
@@ -75,6 +79,13 @@ class FromGlbObject(unittest.TestCase):
         plain = ship({'A': wall(0, 6)})
         self.assertTrue(self.spots(plain, ship({'A': wall(0, 6)}, role='door')))
         self.assertTrue(self.spots(ship({'A': wall(0, 6)}, [['A', [0.5]]]), ship({'A': wall(0, 6)}, [['A', [0.7]]])))
+
+    def test_a_long_wall_that_the_walk_cuts_open_wider_is_a_change_only_at_the_opening(self):
+        whole = {'A': wall(0, 300)}
+        narrow, wide = ({'A': corners(wall(0, 100) + wall(end, 300))} for end in (101, 102))
+        spots = self.spots(ship(whole, opened=narrow), ship(whole, opened=wide))
+        self.assertTrue(spots)
+        self.assertTrue(all(100.99 < y < 102.01 for _, y, _ in spots))
 
     def test_rings_that_turn_differently_keep_nothing(self):
         self.assertNotEqual(ship_change.compare(ship({'A': wall(0, 6)}), ship({'A': wall(0, 6)}, rings_turn=1.0))['why'], '')

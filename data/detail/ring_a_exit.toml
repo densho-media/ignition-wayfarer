@@ -1,10 +1,10 @@
 # Detail pack ring_a_exit (docs/MODULES.md): the ring exit of ring A at 60 and 75 degrees: stores, control post and the room with two suit stands.
-# Switched off until the opened bays are in the ship (#397). Every value is a PROTOTYPE choice; the exit is SIMULATION_ONLY.
+# Every value is a PROTOTYPE choice; the exit is SIMULATION_ONLY.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"
@@ -30,7 +30,7 @@ envelope_max = [1.411, 0.01, 3.50]
 anchor = "WF-RING-A.BAY.1.075"
 zone = "ring-A bay 75 deg, first 2.30 m, ring exit with two suit stands (bay frame)"
 classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
-envelope_min = [-0.186, -2.62, -3.50]
+envelope_min = [-0.186, -3.12, -3.50]
 envelope_max = [1.411, 0.01, -1.08]
 
 [params.bay]
@@ -59,7 +59,12 @@ middle_m = -2.33
 equipment_kg = 1600.0
 stands = [{ along_m = 0.490, u_m = 0.242, face_deg = -32.2 }, { along_m = -0.695, u_m = 0.775, face_deg = 80.9 }]
 step_height_m = 0.35           # folding step and overhead bar for climbing in with aft down (data of #381)
-bar_height_m = 2.15
+bar_height_m = 2.15            # both bars stay outside the roof hatch's clear opening
+ladder_from_middle_m = 0.25    # under the middle of the hatch's edge
+rung_heights_m = [0.35, 0.65, 1.25, 1.55, 1.85, 2.15, 2.45, 2.75, 3.00]    # the grab rail takes the place of the rung at 0.95 m
+
+[params.exit.bay]
+clear_height_m = 3.10
 
 [materials]
 rx_panel_locker = [0.60, 0.62, 0.62, 0.50, 0.05]

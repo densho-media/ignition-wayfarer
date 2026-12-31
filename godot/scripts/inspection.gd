@@ -11,7 +11,7 @@ extends RefCounted
 
 const STEPS := ["select", "suit", "exit", "handrail", "handoff", "observe", "return", "recover", "reenter"]
 const TAG := "InspectionTag"
-const LABELS := {"select": "select the inspection at the work station", "suit": "suit up at the EVA airlock", "exit": "go outside",
+const LABELS := {"select": "select the inspection at the work station", "suit": "suit up in the suit room", "exit": "go outside",
 	"handrail": "reach the handrail anchor", "handoff": "hand control to the drone", "observe": "observe the component with the drone", "return": "take control back",
 	"recover": "recover the drone onto the suit", "reenter": "re-enter at the airlock"}
 const WORDS_COVER_IT_WITHIN_M := 4.0
@@ -85,7 +85,7 @@ static func select(pkg: Dictionary) -> String:
 	t["yard_scan"] = WfFirstShift.scan_seen(int(pkg["brow_inspection"]["fixture"]))
 	WfSession.inspection = {"target": t}
 	mark("select")
-	return "INSPECTION SELECTED at ship time %s: %s, a visual check by the drone. Suit up at the EVA airlock at the forward end of the trunk." % [
+	return "INSPECTION SELECTED at ship time %s: %s, a visual check by the drone. Suit up in the suit room beside the EVA airlock, forward in the trunk." % [
 		WfSession.clock_text(), known_as(t)]
 
 ## The target in words, with where the visitor has seen it before.
@@ -108,9 +108,9 @@ static func walk_goal(host) -> String:
 	var mv := "%s/%s" % [host.key("player.move_forward"), host.key("player.move_back")]
 	match next_step():
 		"suit" when WfFirstShift.under_way():
-			return "First shift · %s: suit up at the EVA airlock" % t.get("label", "")
+			return "First shift · %s: suit up in the suit room" % t.get("label", "")
 		"suit":
-			return "INSPECTION %s. Float forward along the trunk (%s) to the EVA airlock at its forward end (yellow tag) and press %s: suit up inside it." % [
+			return "INSPECTION %s. Float forward along the trunk (%s) to the suit room beside the EVA airlock (yellow tag) and press %s: climb into a suit there." % [
 				t.get("label", ""), mv, host.key("exc.use")]
 		"exit":
 			return "SUITED for the inspection. In the EVA airlock press %s to go on (the drone waits outside at the station)." % host.key("exc.use")

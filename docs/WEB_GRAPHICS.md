@@ -285,7 +285,7 @@ cp <folder>/wf_seen_parts.json data/visibility/ && python3 tools/visibility.py c
 - For the first open bays (#379), which changed something in every bay of both rings, it took 23 minutes on four cores, after about 7 for the ship
   before (`references/evidence/gfx_411_list_update.json`).
 - `tools/ship_change.py` finds the spots. A wall cut into other triangles, or carried by another part, is no change; a part whose name changed
-  hands its place on the lists to its successor.
+  hands its place on the lists to its successor. The spine and the trunk are cut open by the walk itself: both cut shapes are compared too.
 - It only ever adds parts to a list, so a part the lists missed before stays missed unless the test finds it. A place that loses more than specks (4 pixels) in the closing test, and every place that had no list before,
   draws everything.
 - Eye positions that did not exist before, such as an opened bay, look all round; every other place looks toward the spots, near ones more often.
