@@ -153,9 +153,13 @@ ICONS = {
     'close': '<path d="M6 6l12 12M18 6L6 18"/>',
     'back': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     'sections': '<path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/>',
+    'parts': '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/>',
+    'turn': '<path d="M19.5 14a8 8 0 1 1-1.8-7.4L20.5 9"/><path d="M20.5 4v5h-5"/>',
+    'move': '<path d="M12 3v18M3 12h18M9.5 5.5L12 3l2.5 2.5M9.5 18.5L12 21l2.5-2.5M5.5 9.5L3 12l2.5 2.5M18.5 9.5L21 12l-2.5 2.5"/>',
+    'whole': '<path d="M3.5 5v14M20.5 5v14M6.5 12h11M9 9.5L6.5 12 9 14.5M15 9.5l2.5 2.5-2.5 2.5"/>',
     'expand': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 }
-MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key|sets|stops|journey|scene)(?: ([a-z0-9_ -]+))?-->')
+MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key|sets|stops|journey|scene|icon)(?: ([a-z0-9_ -]+))?-->')
 CLASS_NAMES = {'SPEC': 'Specification', 'NOM': 'Nominal operating condition', 'SIM': 'Simulation state', 'SCENARIO': 'Scenario state',
                'EXAMPLE': 'Illustrative value'}
 CLASS_WORDS = {'SPEC': 'specification', 'NOM': 'operating value', 'SIM': 'simulation', 'SCENARIO': 'scenario', 'EXAMPLE': 'example'}
@@ -676,7 +680,8 @@ def bake(site, st, skip=('play/',)):
                                   'sims': lambda: sims_cards(prefix), 'journey': lambda: journey(prefix, rel), 'sims-count': lambda: str(len(SIMS)), 'thumb': lambda: _thumb_mark(prefix, m.group(2)),
                                   'value': lambda: value(st, m.group(2).strip()), 'sim': lambda: SIM_NAME[m.group(2).strip()],
                                   'labels': site_frame.labels, 'news': lambda: site_frame.news_list(prefix), 'key': lambda: marks.key_line(prefix),
-                                  'scene': lambda: scene_picture(prefix, *m.group(2).split()), 'sets': set_cards.cards, 'stops': stop_cards.cards}[m.group(1)](), text)
+                                  'scene': lambda: scene_picture(prefix, *m.group(2).split()), 'sets': set_cards.cards, 'stops': stop_cards.cards,
+                                  'icon': lambda: icon(m.group(2).strip())}[m.group(1)](), text)
         if out.count('class="wos-bar"') != 1:
             problems.append(f'{rel}: {out.count(chr(60) + "header class=" + chr(34) + "wos-bar")} ship lines (one expected)')
         nav = re.search(r'<nav class="wos-nav" aria-label="Destinations">(.*?)</nav>', out, re.S)
