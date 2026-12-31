@@ -70,6 +70,7 @@ class Ship:
         self.moved = {}
         for name, placed in scene['moved']:
             self.moved.setdefault(name, []).append(placed)
+        self.opened = scene.get('opened', {})
         self.parts, self.exactly = {}, {}
         for index, item, role, always, visible, meshes, placed, frame, exactly in scene['fixed']:
             name = self.names[int(index)]
@@ -78,13 +79,21 @@ class Ship:
             self.parts[name] = {'role': role, 'always': always, 'visible': visible, 'meshes': meshes, 'placed': placed, 'frame': frame}
             self.exactly[name] = exactly
 
+    def drawn(self, name):
+        """[(how it is drawn, corner, corner, corner)] of the part as the ship's file holds it and, where the walk cuts it open, as cut."""
+        out = list(self.glb.triangles(name))
+        for n, numbers in enumerate(self.opened.get(name, ())):
+            points = list(zip(numbers[0::3], numbers[1::3], numbers[2::3]))
+            out += [(f'cut open {n}', *points[i:i + 3]) for i in range(0, len(points), 3)]
+        return out
+
     def surface(self, name, recut):
         """{triangle and how it is drawn: its corners}, in ship metres with every ring at its index position."""
         part = self.parts[name]
         x, rest = self.exactly[name], self.rest_m[part['frame']]
-        kind = json.dumps([part['frame'], part['role'], part['always'], part['visible'], self.moved.get(name), part['meshes'] if recut else None])
+        kind = json.dumps([part['frame'], part['role'], part['always'], part['visible'], self.moved.get(name), part['meshes'] if recut and name not in self.opened else None])
         out = {}
-        for look, *corners in self.glb.triangles(name):
+        for look, *corners in self.drawn(name):
             at = [tuple(x[i] * p[0] + x[3 + i] * p[1] + x[6 + i] * p[2] + x[9 + i] + rest[i] for i in range(3)) for p in corners]
             key = [tuple(round(c / SAME_POINT_M) for c in p) for p in at]
             first = key.index(min(key))
@@ -117,12 +126,15 @@ def _samples(t):
             p = tuple(a[k] + (b[k] - a[k]) * j / max(pieces, 1) for k in range(3))
             inward = min(FROM_THE_RIM_M / (math.dist(p, middle) or 1.0), 0.3)
             yield tuple(p[k] + (middle[k] - p[k]) * inward for k in range(3))
-    steps = max(1, math.ceil(max(math.dist(t[i], t[i - 1]) for i in range(3)) / SAMPLE_M))
-    for i in range(steps):
-        for j in range(steps - i):
-            for third in (1 / 3, 2 / 3) if i + j < steps - 1 else (1 / 3,):
-                u, v = (i + third) / steps, (j + third) / steps
-                yield tuple(t[0][k] + u * (t[1][k] - t[0][k]) + v * (t[2][k] - t[0][k]) for k in range(3))
+    tip = max(range(3), key=lambda i: math.dist(t[i], t[i - 1]) + math.dist(t[i], t[i - 2]))
+    top, left, right = t[tip], t[tip - 2], t[tip - 1]
+    rows = max(1, math.ceil(max(math.dist(top, left), math.dist(top, right)) / SAMPLE_M))
+    for i in range(rows):
+        down = (i + 2 / 3) / rows
+        across = max(1, math.ceil(math.dist(left, right) * down / SAMPLE_M))
+        for j in range(across):
+            aside = (j + 0.5) / across
+            yield tuple(top[k] + down * (left[k] - top[k] + aside * (right[k] - left[k])) for k in range(3))
 
 
 def _edges(t, n):
@@ -191,7 +203,7 @@ def compare(old, new):
         if a is None or b is None:
             return False
         same_mesh[name] = old.glb.drawn(name) == new.glb.drawn(name)
-        return same_mesh[name] and a == b and old.moved.get(name) == new.moved.get(name)
+        return same_mesh[name] and a == b and old.opened.get(name) == new.opened.get(name) and old.moved.get(name) == new.moved.get(name)
 
     changed = [n for n in {**old.parts, **new.parts} if not equal(n)]
     before, after = {}, {}

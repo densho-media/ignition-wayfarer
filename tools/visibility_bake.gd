@@ -293,9 +293,11 @@ func _store(out: Dictionary) -> void:
 
 ## "fixed": every ship part as the walk holds it, in the frame that carries it, with all doors shut and all rings at their index: free of
 ## sines, so equal on every machine. "moved": where the frames and doors go, to be compared with a tolerance.
+## "opened": the shapes cut open for the airlock, which the ship's file does not hold.
 func _write_scene() -> void:
 	var fixed := []
 	var moved := []
+	var opened := {}
 	_pose_scene(0.0, 0.0)
 	for q in parts:
 		if q["index"] < 0:
@@ -309,6 +311,8 @@ func _write_scene() -> void:
 			meshes.append([surfaces, _rounded(mesh.get_aabb().position), _rounded(mesh.get_aabb().size)])
 		var carrier := _carried_by(item)
 		var at: Transform3D = walk.frames[carrier]["node"].global_transform.affine_inverse() * item.global_transform
+		if _whole.has(item) and item.mesh != _whole[item][0]:
+			opened[str(item.name)] = _corners(item.mesh)
 		fixed.append([q["index"], str(item.name), q["role"], q["always"], item.visible, meshes, _placed(at), carrier, _listed(at)])
 	for state in MOVED_STATES:
 		_pose_scene(state[0], state[1])
@@ -322,7 +326,19 @@ func _write_scene() -> void:
 	for id in walk.frames:
 		var at: Vector3 = walk.frames[id]["rest"]
 		rest[id] = [at.x, at.y, at.z]
-	_store({"model_key": WfSeenParts.model_key(walk.manifest), "fixed": fixed, "moved": moved, "rest_m": rest})
+	_store({"model_key": WfSeenParts.model_key(walk.manifest), "fixed": fixed, "moved": moved, "rest_m": rest, "opened": opened})
+
+## x y z of every triangle corner, surface by surface, in the part's own axes.
+static func _corners(mesh: Mesh) -> Array:
+	var surfaces := []
+	for s in mesh.get_surface_count():
+		var arrays := mesh.surface_get_arrays(s)
+		var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var numbers := PackedFloat32Array()
+		for i in (arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else range(at.size())):
+			numbers.append_array([at[i].x, at[i].y, at[i].z])
+		surfaces.append(Array(numbers))
+	return surfaces
 
 func _pose_scene(angle: float, open: float) -> void:
 	for id in walk.frames:
