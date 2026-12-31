@@ -441,14 +441,19 @@ def thumb(prefix, name, sizes='(min-width: 1100px) 25vw, (min-width: 700px) 50vw
             f'height="{h}" alt="{esc(alt)}" {load} decoding="async"><span class="wos-tc tc-{cls}">{chip_label(name, cls)}</span></span>')
 
 
-def scene_picture(prefix, name, when='lazy'):
-    """The picture that fills one screen of a main page (site.css, .scene). It carries no label: the visitor has not chosen anything yet."""
+SCREEN_SIZES = 'max(100vw, 178vh)'
+CARD_SIZES = '(min-width: 1000px) max(34vw, 90vh), max(50vw, 60vh)'
+
+
+def scene_picture(prefix, name, *flags):
+    """The picture that fills one screen of a main page, or one card of a wall (site.css, .scene, .wall). It carries no label: the visitor has not
+    chosen anything yet."""
     name = shown_as(name)
     widths = sorted(int(f.stem.rsplit('-', 1)[1]) for f in THUMBS_DIR.glob(f'{name}-*.webp') if f.stem.rsplit('-', 1)[0] == name)
     sources = ', '.join(f'{prefix}thumbs/{name}-{w}.webp {w}w' for w in widths)
-    load = 'fetchpriority="high"' if when == 'eager' else 'loading="lazy"'
+    load = 'fetchpriority="high"' if 'eager' in flags else '' if 'card' in flags else 'loading="lazy"'
     return (f'<img class="scene-pic" style="background-image:url({stand_ins()[name]})" src="{prefix}thumbs/{name}-{widths[-1]}.webp" srcset="{sources}" '
-            f'sizes="max(100vw, 178vh)" width="1600" height="900" alt="{esc(THUMBS[name][1])}" {load} decoding="async">')
+            f'sizes="{CARD_SIZES if 'card' in flags else SCREEN_SIZES}" width="1600" height="900" alt="{esc(THUMBS[name][1])}" {load} decoding="async">')
 
 
 @functools.cache
