@@ -214,8 +214,8 @@ func _stop_stills(dir: String) -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	hud.shown = false
 	pointer.visible = false
-	suit_vis.visible = false
-	drone_vis.visible = false
+	suit.visible = false
+	drone.visible = false
 	let_go_for_flight()
 	set_physics_process(false)
 	solar.with_labels = false
