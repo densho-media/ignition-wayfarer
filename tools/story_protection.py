@@ -220,7 +220,7 @@ def build(e, d, out, revision, built, page):
          f'Turret Guards do the same for the arms and hinges of the telescopes.', f'{study["braking"]["cover_mass_t"]:.1f} t. It replaces the separate ring that hung behind the shield.', None, None),
         ('stern', 'Stern Shield', 'CANDIDATE', f'{len(d["ship"]["stern"]["plates"])} plates on a shallow dome {abs(d["ship"]["stern"]["x"] - d["ship"]["hull"]["aft_x"]):.2f} m behind the '
          f'Crown, cut from the same mould as the front plates, with a framed opening for each engine and one for the Lance. It leads whenever the ship brakes. Every part behind it is its own rear wall, so it adds no back plate.',
-         'Joints, heating and plume loads OPEN.', 'dws_stern.webp', 'Stern Shield and Engine Armour'),
+         'Joints, heating and plume loads OPEN.', 'ship_stern_plates.webp', 'Stern Shield and Engine Armour'),
         ('armour', 'Engine Armour', 'CANDIDATE', f'The engine fronts cannot have a stand-off: the space ahead of them is the exhaust. So they carry '
          f'{d["ship"]["armour"]["thickness_m"] * 1000:.1f} mm of replaceable plate on a ring that leaves with each engine, with a lip that closes the gap to the port.'
          + (f' The plate starts at r {P["armour_r_in_m"]:g} m, where its hottest band runs at {P["armour_hottest_K"]:,} K, under the 2,400 K ceiling.' if P else ''),
@@ -241,7 +241,7 @@ def build(e, d, out, revision, built, page):
     for key, title, std, what, limit, img, alt in cards:
         if img and not (e['folder'] / 'figures' / img).exists():
             raise RuntimeError(f'protection page: {img} is not among the committed DUST-5 figures')
-        pic = (f'<figure class="dp-crop"><img src="{fig}{img}" alt="{esc(alt)}: model render of the DUST-5 candidate" loading="lazy" width="1600" height="486">'
+        pic = (f'<figure class="dp-crop"><img src="{fig}{img}" alt="{esc(alt)}: model render" loading="lazy" width="1120" height="800">'
                f'</figure>') if img else ''
         lc += (f'<article class="card dp-card" data-comp="{key}"><h3><i class="sw sw-{key}"></i>{esc(title)} {cl(std)}</h3>{pic}<p>{esc(what)}</p>'
                f'<p class="meta">{esc(limit)}</p></article>')
