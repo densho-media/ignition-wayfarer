@@ -310,6 +310,8 @@ func _see_the_air_bay(walk) -> bool:
 	var fan := points.machines.find_custom(func(q): return q["machine"].bay == "Prod_RA_AIR_Fan") + points.stations.size()
 	if not await _walk_to(walk, points.centre(fan), func(): return walk._learning_in_reach() == fan and walk._walk_target() == ""):
 		return false
+	_look(walk, points.centre(fan))
+	await _picture("air_bay_room")
 	await _press(walk, "")
 	_expect(points.open == fan and points.page().visible, "the air unit opens its panel")
 	_expect(not walk.hud_status.is_visible_in_tree() or walk.hud_status.modulate.a == 0.0, "the status line steps aside at a machine")
@@ -322,6 +324,9 @@ func _choose_a_course(walk) -> void:
 	var table: WfNavigationTable = walk.ring_places.navigation
 	if not await _walk_to(walk, table.place_in_reach(), func(): return walk._walk_target() == WfRingPlaces.WALK_TARGET):
 		return
+	_look(walk, table.place_in_reach() + walk.ref_basis().y * 0.8)
+	await _picture("navigation_room")
+	_expect(WfInput.uses_touch_labels() or walk._prompt_text().contains("choose a course"), "the signs say what a press does at the table (%s)" % walk._prompt_text())
 	await _press(walk, "Use · choose a course")
 	_expect(table.busy() and walk.touch_state()["panels"] == [table.table], "the chart table opens")
 	table.table.choose(COURSE)

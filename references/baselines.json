@@ -1,6 +1,6 @@
 {
   "purpose": "Current production geometry baseline for tools/pipeline.py fingerprint diffs. Written only by `tools/workflow.py baseline`.",
-  "current": "references/baseline_ring_bays_2026_12_30",
+  "current": "references/baseline_first_loop_2026_12_31",
   "history": [
     {
       "baseline": "references/baseline_fwd_eye_r30_hex",
@@ -193,6 +193,10 @@
     {
       "baseline": "references/baseline_guns_on_arms_2026_12_29",
       "replaced_utc": "2026-12-30T13:06:23Z"
+    },
+    {
+      "baseline": "references/baseline_ring_bays_2026_12_30",
+      "replaced_utc": "2026-12-31T10:09:49Z"
     }
   ],
   "pruned": "2026-11-06: every history baseline folder was removed from the tree; restore one with `git checkout 9115cc8 -- <baseline>`."

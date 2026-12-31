@@ -3601,7 +3601,7 @@ func touch_probe() -> Dictionary:
 
 ## The one prompt: a passing message, then what to do now, else what the keys do here.
 func _prompt_text() -> String:
-	var step := prompt if prompt != "" else _step_text()
+	var step := prompt if prompt != "" else "" if _something_to_do_here() else _step_text()
 	prompt = ""
 	var actions := _action_lines()
 	if step.contains(key("exc.use")):
@@ -3609,6 +3609,13 @@ func _prompt_text() -> String:
 	if WfInput.compact() and refusal_t > 0.0:
 		return refusal
 	return "\n".join([refusal if refusal_t > 0.0 else "", step, "  ·  ".join(actions)].filter(func(l): return l != ""))
+
+## At a machine, a table or a suit the way to the next stop would hide what a press does here.
+func _something_to_do_here() -> bool:
+	if move != "WALK" or _training() or _held_by_a_place():
+		return false
+	var target := _walk_target()
+	return target in [WfLivingRooms.WALK_TARGET, WfRingPlaces.WALK_TARGET] or target == "" and _learning_in_reach() >= 0
 
 func _action_lines() -> Array:
 	var the_buttons_say_it := WfInput.uses_touch_labels()

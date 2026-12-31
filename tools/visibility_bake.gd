@@ -109,6 +109,8 @@ func _set_doors(value_of: Callable) -> void:
 		walk.hatch[id]["value"] = value_of.call()
 	for bay in _bays():
 		walk.bay_fronts.set_shut(bay, 1.0 - value_of.call())
+	if "ring_places" in walk and walk.ring_places != null:
+		walk.ring_places.exit_room.cover.open(value_of.call())
 
 func _bays() -> Array:
 	return walk.bay_fronts.bays if "bay_fronts" in walk else []
