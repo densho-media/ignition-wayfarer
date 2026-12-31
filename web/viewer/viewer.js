@@ -1186,7 +1186,7 @@ function tickSize(now) {
   const since = now - size.arrivedAt;
   if (size.next && since > SIZE_HOLD_MS) { showSize(size.next, { play: true }); size.next = null; return true; }
   if (since > SWAY.period_ms) { size.sways = false; return false; }
-  const swing = SWAY.angle * Math.sin(2 * Math.PI * since / SWAY.period_ms);
+  const swing = SWAY.angle * (1 - Math.cos(2 * Math.PI * since / SWAY.period_ms)) / 2;
   camera.position.sub(controls.target).applyAxisAngle(WORLD_UP, swing - size.swayed).add(controls.target);
   size.swayed = swing;
   return true;
