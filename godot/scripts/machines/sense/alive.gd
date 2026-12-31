@@ -8,5 +8,6 @@ func _init(moves: Callable) -> void:
 	_moves = moves
 
 func _process(dt: float) -> void:
-	if is_instance_valid((get_parent() as WfSenseStage).host):
+	var walk := (get_parent() as WfSenseStage).host
+	if is_instance_valid(walk) and walk.is_inside_tree():
 		_moves.call(dt)
