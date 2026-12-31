@@ -107,6 +107,8 @@ export function createViewControls({
     const buttons = [['turn', 'Turn'], ['move', 'Move']].map(([mode, name]) => {
       const button = Object.assign(document.createElement('button'), { type: 'button', textContent: name, title: `A drag ${mode}s the view` });
       button.dataset.mode = mode;
+      const icon = document.querySelector(`template[data-icon-of="${mode}"]`);
+      if (icon) button.prepend(icon.content.cloneNode(true));
       button.setAttribute('aria-pressed', String(mode === 'turn'));
       button.addEventListener('click', () => {
         setMode(mode);
