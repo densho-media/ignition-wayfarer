@@ -42,9 +42,10 @@ export function fitFirstScreen(page, picture, { controls, below }) {
   function afterThePicture() {
     const last = [...page.querySelectorAll(controls)].filter(isShown).at(-1), { right, bottom } = box(picture);
     if (!last || box(last).left >= right) return [0];
-    const ends = [Math.max(0, box(last).bottom - bottom)];
+    const captions = box(last).top >= bottom ? box(picture).height - SMALLEST_PICTURE_PX : 0;
+    const ends = [Math.max(0, box(last).bottom - bottom) + captions];
     for (let next = last.nextElementSibling; next; next = next.nextElementSibling) {
-      if (isShown(next) && next !== panel) ends.push(Math.max(ends.at(-1), box(next).bottom - bottom));
+      if (isShown(next) && next !== panel) ends.push(Math.max(ends.at(-1), box(next).bottom - bottom + captions));
     }
     return ends;
   }
@@ -54,6 +55,7 @@ export function fitFirstScreen(page, picture, { controls, below }) {
     page.classList.add('q-measuring');
     page.classList.toggle('q-fitted', !!controls);
     if (controls) {
+      page.style.setProperty('--lab-picture', `${SMALLEST_PICTURE_PX}px`);
       const above = box(picture).top - box(page).top, heights = afterThePicture().map(after => room - above - after);
       const height = phone.matches ? Math.min(heights[0], LARGEST_PHONE_PICTURE_SHARE * room) : heights.findLast(h => h >= GOOD_PICTURE_SHARE * room) ?? heights[0];
       page.style.setProperty('--lab-picture', `${Math.round(Math.max(SMALLEST_PICTURE_PX, height))}px`);
@@ -67,6 +69,7 @@ export function fitFirstScreen(page, picture, { controls, below }) {
   addEventListener('resize', fit);
   addEventListener('scroll', tell, { passive: true });
   panel?.addEventListener('scroll', tell, { passive: true });
+  new ResizeObserver(fit).observe(picture);
   page.addEventListener('click', () => requestAnimationFrame(fit));
   return fit;
 }

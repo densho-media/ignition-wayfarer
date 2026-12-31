@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>All questions · G.U. Wayfarer 001</title>
-<meta name="description" content="Five questions G.U. Wayfarer 001 has to answer, each with an experiment to try and the evidence behind it.">
+<meta name="description" content="The questions G.U. Wayfarer 001 has to answer, each with an experiment to try and the evidence behind it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0A0F15">
 <link rel="stylesheet" href="../site.css">
@@ -12,17 +12,62 @@
 </head>
 <body class="wos" data-kind="scenes">
 <!--wos:bar-->
-<main class="scenes" id="wos-work">
+<main class="scenes wall" id="wos-work">
   <h1 class="sr-only">All questions</h1>
   <section class="scene" id="propulsion" aria-labelledby="propulsion-h">
-    <!--wos:scene engines eager-->
+    <!--wos:scene engines eager card-->
     <div class="scene-t">
       <h2 id="propulsion-h"><!--wos:sim fusion-ignition--></h2>
       <p>Hot fusion gas leaves at the back, and the ship moves forward.</p>
       <p class="scene-act"><a class="button" href="../engineering/fusion-ignition/">Find out</a></p>
     </div>
   </section>
-  <details class="more sq-ev"><summary>What we know, and how sure it is</summary>
+  <section class="scene" id="gravity" aria-labelledby="gravity-h">
+    <!--wos:scene exterior card-->
+    <div class="scene-t">
+      <h2 id="gravity-h"><!--wos:sim human-g--></h2>
+      <p>Turning rings give the crew weight. A hard burn presses them into a couch.</p>
+      <p class="scene-act"><a class="button secondary" href="../engineering/human-g/">Find out</a></p>
+    </div>
+  </section>
+  <section class="scene" id="dust" aria-labelledby="dust-h">
+    <!--wos:scene first-look card-->
+    <div class="scene-t">
+      <h2 id="dust-h"><!--wos:sim dust--></h2>
+      <p>A grain of sand hits like grams of explosive. The shield has to take it.</p>
+      <p class="scene-act"><a class="button secondary" href="../engineering/dust/">Find out</a></p>
+    </div>
+  </section>
+  <section class="scene" id="heat" aria-labelledby="heat-h">
+    <!--wos:scene radiators card-->
+    <div class="scene-t">
+      <h2 id="heat-h"><!--wos:sim fusion--></h2>
+      <p>In space, heat can only leave as light. That is what the long panels are for.</p>
+      <p class="scene-act"><a class="button secondary" href="../engineering/fusion/">Find out</a></p>
+    </div>
+  </section>
+  <section class="scene" id="limits" aria-labelledby="limits-h">
+    <!--wos:scene engineering card-->
+    <div class="scene-t">
+      <h2 id="limits-h"><!--wos:sim breakthrough-lab--></h2>
+      <p>The science does not add up to a finished ship yet. See what stops it.</p>
+      <p class="scene-act"><a class="button secondary" href="../engineering/breakthrough-lab/">Find out</a></p>
+    </div>
+  </section>
+  <section class="scene" id="yard" aria-labelledby="yard-h">
+    <!--wos:scene luna-yard card-->
+    <div class="scene-t">
+      <h2 id="yard-h"><!--wos:sim build--></h2>
+      <p>It is too big to launch from the ground, so it is put together near the Moon.</p>
+      <p class="scene-act"><a class="button secondary" href="../engineering/build/">Find out</a></p>
+    </div>
+  </section>
+  <div class="mores">
+    <details class="more" id="all"><summary id="all-h">All <!--wos:sims-count--> questions</summary>
+      <p>They run in your browser from the study numbers. Changing them never changes the ship.</p>
+      <!--wos:sims--></details>
+    <details class="more" id="evidence"><summary>What we know, and how sure it is</summary>
+      <h3><!--wos:sim fusion-ignition--></h3>
     <p>The drive throws the products of fusion out of the back; the rocket equation then decides how much propellant the ship carries.</p>
       <ul>
         <li><span class="ev ev-target">◇ Target</span> The cruise speed and a full return without refuelling are design targets, not demonstrated capabilities. <a href="../engineering/research/#target-speed">Design target</a></li>
@@ -32,16 +77,7 @@
         <li><span class="ev ev-fic">✦ Fiction</span> The Fiji/Lattice D-³He drive is a declared advance beyond today's engineering. <a href="../engineering/fiji-drive/">The Fiji Drive</a></li>
       </ul>
       <p class="sq-more">More questions: <a href="../engineering/fusion/"><!--wos:sim fusion--></a> · <a href="../engineering/fiji-drive/"><!--wos:sim fiji-drive--></a> · <a href="../engineering/ignition/"><!--wos:sim ignition--></a></p>
-    </details>
-  <section class="scene" id="gravity" aria-labelledby="gravity-h">
-    <!--wos:scene exterior-->
-    <div class="scene-t">
-      <h2 id="gravity-h"><!--wos:sim human-g--></h2>
-      <p>Turning rings give the crew weight. A hard burn presses them into a couch.</p>
-      <p class="scene-act"><a class="button" href="../engineering/human-g/">Find out</a></p>
-    </div>
-  </section>
-  <details class="more sq-ev"><summary>What we know, and how sure it is</summary>
+      <h3><!--wos:sim human-g--></h3>
     <p>Two counter-rotating rings give the crew spin gravity for years; during a hard burn the rings lock and thrust presses everyone into a couch.</p>
       <ul>
         <li><span class="ev ev-phys">● Physics</span> Lying on a couch a person stays conscious through a short hard burn; upright, the blood column rules it out. <a href="../engineering/studies/human-acceleration/">Human acceleration study</a></li>
@@ -51,16 +87,7 @@
         <li><span class="ev ev-fic">✦ Fiction</span> The Burn Stack of seven Burnmods lets a crew work through a hard burn: a proposal, not canon. <a href="../engineering/burn/">The Burn</a></li>
       </ul>
       <p class="sq-more">More questions: <a href="../engineering/burn/"><!--wos:sim burn--></a> · <a href="../engineering/flight/"><!--wos:sim flight--></a> · <a href="../engineering/fortress/"><!--wos:sim fortress--></a></p>
-    </details>
-  <section class="scene" id="dust" aria-labelledby="dust-h">
-    <!--wos:scene first-look-->
-    <div class="scene-t">
-      <h2 id="dust-h"><!--wos:sim dust--></h2>
-      <p>A grain of sand hits like grams of explosive. The shield has to take it.</p>
-      <p class="scene-act"><a class="button" href="../engineering/dust/">Find out</a></p>
-    </div>
-  </section>
-  <details class="more sq-ev"><summary>What we know, and how sure it is</summary>
+      <h3><!--wos:sim dust--></h3>
     <p>At cruise speed a grain of sand carries the energy of grams of explosive, so everything critical has to hide behind the shield.</p>
       <ul>
         <li><span class="ev ev-phys">● Physics</span> Impact energy grows with the square of speed, so a grain that is harmless in orbit is a bomb at cruise. <a href="../engineering/studies/dust-impacts/">Dust impact study</a></li>
@@ -68,16 +95,7 @@
         <li><span class="ev ev-open">○ Open</span> The collision protection envelope is unresolved, and the shield's stack, material and mass are not known. <a href="../engineering/problems/">What if dust hits the engines?</a></li>
       </ul>
       <p class="sq-more">More questions: <a href="../engineering/dust-watch/"><!--wos:sim dust-watch--></a> · <a href="../engineering/protection/"><!--wos:sim protection--></a> · <a href="../engineering/mission/"><!--wos:sim mission--></a></p>
-    </details>
-  <section class="scene" id="heat" aria-labelledby="heat-h">
-    <!--wos:scene radiators-->
-    <div class="scene-t">
-      <h2 id="heat-h"><!--wos:sim fusion--></h2>
-      <p>In space, heat can only leave as light. That is what the long panels are for.</p>
-      <p class="scene-act"><a class="button" href="../engineering/fusion/">Find out</a></p>
-    </div>
-  </section>
-  <details class="more sq-ev"><summary>What we know, and how sure it is</summary>
+      <h3><!--wos:sim fusion--></h3>
     <p>Whatever the drive does not throw out as exhaust becomes heat in the ship, and in vacuum radiators are the only way to get rid of it.</p>
       <ul>
         <li><span class="ev ev-phys">● Physics</span> A radiator rejects heat with the fourth power of its temperature, so hot radiators stay small and cool ones grow fast. <a href="../engineering/studies/graded-thermal-blade/">Graded thermal blade</a></li>
@@ -85,16 +103,7 @@
         <li><span class="ev ev-open">○ Open</span> Waste-heat transport and radiator span are open problems; physical radiator area is never shrunk to fit. <a href="../engineering/weakest-links/#WL-005">Waste heat</a> · <a href="../engineering/problems/">Open problems</a></li>
       </ul>
       <p class="sq-more">More questions: <a href="../engineering/ignition/"><!--wos:sim ignition--></a> · <a href="../engineering/compare/"><!--wos:sim compare--></a></p>
-    </details>
-  <section class="scene" id="limits" aria-labelledby="limits-h">
-    <!--wos:scene engineering-->
-    <div class="scene-t">
-      <h2 id="limits-h"><!--wos:sim breakthrough-lab--></h2>
-      <p>The science does not add up to a finished ship yet. See what stops it.</p>
-      <p class="scene-act"><a class="button" href="../engineering/breakthrough-lab/">Find out</a></p>
-    </div>
-  </section>
-  <details class="more sq-ev"><summary>What we know, and how sure it is</summary>
+      <h3><!--wos:sim breakthrough-lab--></h3>
     <p>The scientific reference ship does not close yet; the weakest links rank what stops it and the Breakthrough Lab shows what would have to change.</p>
       <ul>
         <li><span class="ev ev-phys">● Physics</span> The Engineering Baseline keeps its failed configurations: what present knowledge gives, without lore. <a href="../engineering/baseline/">Engineering Baseline</a></li>
@@ -103,10 +112,6 @@
       </ul>
       <p class="sq-more">More questions: <a href="../engineering/compare/"><!--wos:sim compare--></a> · <a href="../engineering/fortress/"><!--wos:sim fortress--></a> · <a href="../engineering/first-ignition/"><!--wos:sim first-ignition--></a> · <a href="../engineering/build/"><!--wos:sim build--></a></p>
     </details>
-  <div class="mores">
-    <details class="more" id="all"><summary id="all-h">All <!--wos:sims-count--> questions</summary>
-      <p>They run in your browser from the study numbers. Changing them never changes the ship.</p>
-      <!--wos:sims--></details>
     <details class="more" id="glossary"><summary>Glossary</summary>
     <dl class="sq-gloss">
       <dt>c</dt><dd>The speed of light, about 300,000 km/s; 0.01 c is 1 % of it, 3,000 km/s.</dd>

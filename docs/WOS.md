@@ -110,12 +110,12 @@ screen and the rail 76 px of a landscape one. `body.wos[data-kind]` names the wo
 - `app` (Ship, Ship 3D): the canvas fills the workspace below the ship line; panels overlay it inside the workspace, never `position: fixed`
   to the window. Picking uses the canvas rectangle. Full screen hides the shell.
 - `home`: the picture fills the screen, nothing scrolls.
-- `scenes` (Experience, Inside, Outside, Sets, the five questions): one picture per screen (`.scene`), with a heading, one sentence and one
+- `scenes` (Experience, Inside, Outside, Sets): one picture per screen (`.scene`), with a heading, one sentence and one
   button. Experience is a wall instead (`.wall`, owner 2026-12-31): its six experiences stand on the first screen as picture cards, three
-  by two on a wide or a short screen, two by three on an upright one, and the whole card is the link; a phone card leaves out the sentence and grows to the
+  by two on a wide or a short screen, two by three on an upright one (All questions uses the same wall), and the whole card is the link; a phone card leaves out the sentence and grows to the
   full workspace while it asks about the download. On every scenes page what the page knows more about lies in closed folds (`.more`) below. A picture there carries no class chip, since the visitor has not chosen anything yet.
-- `sim` (Fusion Ignition, Ignition, Dust, The Burn, Human limits): on a workstation the width limit goes, the stage takes the remaining height and the side panel docks right;
-  on a terminal the stage is sticky (about 46 % of the height) and every control scrolls beneath it. No control is hidden at any size.
+- `sim` (Fusion Ignition, Ignition, Dust, The Burn, Human limits): on a workstation the width limit goes and the side panel docks right; the stage gives up height
+  for the controls that run it (section 10). No control is hidden at any size.
   A simulation page opens with its question and steps (section 9); this layout is its full lab.
 - `record` (Status, Engineering): long reading pages keep a reading width and scroll. The ship-state table reads as rows on a terminal
   (name and value, then class and status).
@@ -290,3 +290,17 @@ file and its question in `SIMS` (`tools/wos.py`).
 - **Answers come from the simulation**: a number in a step is read from the running model or its data, never typed. A picture that shows something nobody
   can build carries "✦ Fiction".
 - **Nothing moves on by itself.** A step may play a short scene and then rests; with reduced motion it shows the end of the scene.
+
+## 10. The first screen
+
+A visitor may never scroll (owner 2026-12-31), so every page is judged by what stands on its first screen, at 1905 × 959, 1366 × 657 and 390 × 700:
+
+- **The picture and the controls that run it stand together.** The picture gives up height for them, never the other way round. In a full lab
+  `web/engineering/first-screen.js` measures this; a question file names the last control that has to be on the first screen (`controls`) when it is
+  not the row under the picture (`.itools`).
+- **What lies further down is announced.** Either the next line shows at the lower edge (scene pages, question pages, reading pages) or a button says
+  what is there: "More below: numbers and layers" (`below` in a question file). It names things, never only "more", scrolls there when pressed and
+  goes away once the visitor scrolls. No button appears where nothing follows.
+- **A page for choosing shows its choices**: cards for all of them on the first screen, no choice that is only found by scrolling.
+- **Nothing is said twice above the picture**: the question in a lab's head line replaces the page heading; on a phone the bar's title does.
+- Choice strips keep to one row on a phone and scroll sideways, with the next choice cut at the edge.

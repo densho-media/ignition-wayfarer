@@ -1238,7 +1238,7 @@ def open_full_lab(page, address):
 
 
 def check_first_screens(page, record_check, url):
-    """Every simulation page opens with one question, at most three controls above the fold and a full lab one press away."""
+    """Every simulation page opens with one question, at most three controls above the fold and a full lab one press away, whose picture ends on the first screen."""
     seen = {}
     for slug in sorted(path.stem for path in (Path(__file__).resolve().parent.parent / 'web/engineering/questions').glob('*.js')):
         page.send('Page.navigate', {'url': f'{url}engineering/{slug}/'})
@@ -1248,9 +1248,10 @@ def check_first_screens(page, record_check, url):
             return r.width && r.height && r.bottom <= fold && e.checkVisibility({ visibilityProperty: true }); }).filter(e => !e.matches('.q-line, .q-numbers > summary'));
           const first = { question: document.querySelector('h1').textContent, controls: shown.length, overflow: document.documentElement.scrollWidth > innerWidth };
           document.getElementById('q-lab').click();
-          return { ...first, lab: document.getElementById('q').dataset.mode === 'lab' && !document.querySelector('.q-guide').offsetParent }; })()""")
-    record_check('simulations: every page asks one question with at most three controls on the first screen, and the full lab opens', bool(seen) and all(
-        v and v['question'].endswith('?') and v['controls'] <= MOST_FIRST_CONTROLS and v['lab'] and not v['overflow'] for v in seen.values()), pages=seen)
+          const stage = document.querySelector('#q [data-q="picture"]'), picture = (stage.querySelector(':scope > canvas') ?? stage).getBoundingClientRect();
+          return { ...first, pictureFits: picture.top >= 0 && picture.bottom <= fold, lab: document.getElementById('q').dataset.mode === 'lab' && !document.querySelector('.q-guide').offsetParent }; })()""")
+    record_check('simulations: every page asks one question with at most three controls on the first screen, and the full lab opens with its whole picture on the screen', bool(seen) and all(
+        v and v['question'].endswith('?') and v['controls'] <= MOST_FIRST_CONTROLS and v['lab'] and v['pictureFits'] and not v['overflow'] for v in seen.values()), pages=seen)
 
 
 def check_fixture_in_service(page, out, record_check, url):
