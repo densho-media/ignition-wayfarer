@@ -553,14 +553,14 @@ function paintShield() {
   $('lv-eng').value = lv.eng > 0 ? Math.round(1000 * Math.log(lv.eng / 0.5) / Math.log(600)) : 0;
   $('lv-att').value = Math.round(1000 * Math.log(lv.att / 0.05) / Math.log(60));
   const tr = (l, v, note, ok) => `<tr class="${ok ? 'ok' : 'bad'}"><td>${l}</td><td class="num">${v}</td><td>${note}</td></tr>`;
-  const fails = [['brow', 'the Bow Shield'], ['engines', 'the engine fronts'], ['blades', 'the radiator blades'], ['rings', 'the habitat rings'], ['body', 'the body']].filter(([k]) => o[k] > tgt);
+  const fails = [['brow', 'the Bow Shield'], ['engines', 'the engine fronts'], ['blades', 'the radiator blades'], ['rings', 'the living rings'], ['body', 'the body']].filter(([k]) => o[k] > tgt);
   $('s-read').innerHTML = `<p class="first ${fails.length ? 'bad' : 'ok'}">${fails.length ? `Still failing: <b>${fails.map(f => f[1]).join(', ')}</b>.`
     : '<b>Every critical part holds</b> at the 0.1-events target.'}</p>
     <table><thead><tr><th>Over one trip</th><th>Expected</th><th>Target ≤ ${tgt}</th></tr></thead><tbody>
     ${tr('Grains through the Bow Shield layer', CNT(o.brow), `layer at ${sig(lv.brow, 2)} m`, o.brow <= tgt)}
     ${tr('Engine-front breaches', CNT(o.engines), lv.eng > 0 ? `bumper at ${sig(lv.eng, 2)} m: it would sit in the exhaust` : 'bare 5 mm face', o.engines <= tgt)}
     ${tr('Radiator blade punctures', CNT(o.blades), `${lv.att}° attitude`, o.blades <= tgt)}
-    ${tr('Habitat ring breaches', CNT(o.rings), 'in the Bow Shield\'s shadow', o.rings <= tgt)}
+    ${tr('Living ring breaches', CNT(o.rings), 'in the Bow Shield\'s shadow', o.rings <= tgt)}
     ${tr('Body and tank breaches', CNT(o.body), 'in the Bow Shield\'s shadow', o.body <= tgt)}
     ${tr('Driver optics hit', CNT(o.optics), 'sacrificial, replaced in service', true)}
     </tbody></table>

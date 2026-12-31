@@ -19,6 +19,9 @@ const LEAVING_AWAY := Vector3(0.72, 0.24, 0.65)
 const ENGINES_WATCHED_S := 6.0
 const DRIFT_RAD_S := 0.012
 const ARRIVAL_FRAME_M := 250.0
+const ARRIVED_FOV_DEG := 32.0
+const ARRIVED_UPRIGHT_FOV_DEG := 40.0
+const FOV_FOLLOWS_S := 0.9
 const WORLD_ASIDE_RAD := deg_to_rad(32.0)
 const SHIP_ASIDE_RAD := deg_to_rad(11.0)
 const SHIP_ASIDE_ON_A_PHONE_RAD := deg_to_rad(3.0)
@@ -92,9 +95,16 @@ func place(dt: float, camera: Camera3D, by_hand: Dictionary) -> void:
 		wanted = _film_shot()
 	wanted["distance_m"] = wanted.get("distance_m", _distance_for(camera, wanted.get("frame_m", SHIP_FRAME_M)))
 	_blend_s = maxf(0.0, _blend_s - dt)
+	camera.fov = lerpf(camera.fov, _wanted_fov_deg(), 1.0 if calm or _pose.is_empty() else 1.0 - exp(-dt / FOV_FOLLOWS_S))
 	_pose = wanted if _blend_s <= 0.0 or _from.is_empty() else _between(_seen_from_the_ship(_from), wanted, smoothstep(0.0, 1.0, 1.0 - _blend_s / _blend_of_s))
 	camera.position = _pose["focus"] + _pose["away"] * _pose["distance_m"]
 	camera.look_at(_pose["focus"], _pose["up"])
+
+## In orbit the picture is narrower, so the world that was reached is large in it.
+func _wanted_fov_deg() -> float:
+	if _helm.model is WfVoyage and _helm.model.phase == "PORT" and _helm.model.port != "LUNA_YARD" and _helm.voyage_helm.preview == null:
+		return ARRIVED_UPRIGHT_FOV_DEG if _upright() else ARRIVED_FOV_DEG
+	return WfDepartureWatch.FOLLOW_FOV_DEG
 
 func away() -> Vector3:
 	return _pose.get("away", Vector3.BACK)

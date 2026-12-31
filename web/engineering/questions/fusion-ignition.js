@@ -7,8 +7,8 @@ const pushReached = () => `${Math.round(100 * sim().data.thrust_N / sim().data.n
 
 askQuestion({
   steps: [
-    { say: 'Four engines push the ship. In each one, tiny grains of fuel burn like small stars.' },
-    { say: 'Two light atoms meet and join. Two new pieces fly off, faster than anything we can launch today.',
+    { where: 'engines', say: 'Four engines at the back push the ship. In each one, tiny grains of fuel burn like small stars.' },
+    { go: 'Look into the fire', say: 'Two light atoms meet and join. Two new pieces fly off, faster than anything we can launch today.',
       show: () => sim().tell('nucleus', 0.38, 0.72, { seconds: 7 }),
       facts: () => [['Speed of the fast piece', `${sim().kilometresPerSecond(sim().data.products.p.v_c).toLocaleString('en-US')} km/s`]] },
     { say: 'The pieces carry electric charge, so strong magnets can turn them. Here they all leave to the back.',

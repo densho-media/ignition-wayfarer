@@ -53,8 +53,8 @@ it is; only the grouping in `tools/wos.py` `MODULES` (and Engineering's `ENGINEE
 | --- | --- | --- |
 | Home | the ship in one picture, its name, one sentence, three buttons | `/`; the world, the route and the numbers are on `about/` |
 | Ship | look at the spacecraft | `explore/` (the entry: the light 3D ship, Parts and Tools), `viewer/` (every engineering tool, reached through Tools at the same view) |
-| Experience | be aboard | `experience/` (the entry), `interior/`, `exterior/`, `sets/`, `play/` |
-| Engineering | what holds, what breaks, how we know | `engineering/` (the entry: the ship with five named parts), `simulations/` (five questions, then all simulations) and the simulation pages under `engineering/<sim>/`, the records, `status/`, `status/benchmark/` |
+| Experience | be aboard | `experience/` (the entry; its buttons start the three games at once, after a word on the download the first time), `interior/`, `exterior/`, `helm/` (one start page a game: the other starts, the missions, the help), `sets/` (the rooms), `play/` |
+| Engineering | what holds, what breaks, how we know | `engineering/` (the entry: the ship with five named parts), `simulations/` (five questions with a picture, then all of them) and the simulation pages under `engineering/<sim>/`, `engineering/research/` (the way to the records, `status/`, `status/benchmark/`) |
 
 A new simulation, visualization, subsystem view or experience joins a destination (an Engineering area) in `tools/wos.py` (a simulation
 also `SIMS`); it is never an isolated page with its own navigation. A destination needs existing functionality: no empty ones.
@@ -62,7 +62,7 @@ also `SIMS`); it is never an isolated page with its own navigation. A destinatio
 **Ownership (#155).** The shell is one owner's: `tools/wos.py` (registry, ship line, bake), `web/wos.js`, the shell and token parts of
 `web/site.css` and `tools/web_identity.py`. Page-local styling and checks stay with each destination: Home and the scenes in `site.css`
 (the start page may load no other stylesheet), Ship in `web/explore/` and `web/viewer/` with `tools/explore_check.py`, Experience in
-`web/experience/`, `web/interior/`, `web/exterior/`, `web/sets/` and `web/play/` with the `web_check` play parts, Engineering in
+`web/experience/`, `web/interior/`, `web/exterior/`, `web/helm/`, `web/sets/` and `web/play/` with the `web_check` play parts, Engineering in
 `web/simulations/`, `web/status/`, `web/engineering/*` and `tools/story*.py` with the `web_check` pages part. A destination's page styles never restyle the shell's classes (`.wos-*`); a shell change that a page needs
 goes to the shell's owner.
 
@@ -88,7 +88,7 @@ nothing else shows until then. The ship today, Ship state, the open problems and
 are labelled on a picture of the model's own engine geometry, drawn at build time (`tools/engine_picture.py`); three.js and the geometry load only
 when a visitor asks to turn it. The label points on the whole ship are places in the `ship-side` thumbnail, so a new capture keeps its framing.
 
-**Finding things.** The simulations stand in four groups (`wos.SIM_GROUPS`) in the sheet of Engineering. `tools/story_related.py` links every study with its simulations and its neighbours; a new record joins a subject there.
+**Finding things.** The simulations stand in four groups (`wos.SIM_GROUPS`); the sheet of Engineering names the groups, not every page. `tools/story_related.py` links every study with its simulations and its neighbours; a new record joins a subject there.
 
 **Visitor words.** Outside a closed Source fold a page carries plain words and the five marks only. `tools/visitor_words.py` rewrites the built
 pages and fails the site build on a code name, record number, canon, owner or working-status word, a capital G for gravity, or an SVG that does not open.
@@ -175,7 +175,7 @@ technical user; nothing is gated by experience level.
   and generates the stylesheet's part, so the mark stands in front of every such chip. A label opens a short note on a click, and
   `labels/` explains them all; simulation and record pages have the one link "How sure is this?" in their header, which opens the five marks.
   A fictional assumption stays marked ✦ where it is stated.
-- **Names**: a simulation has one name, in `SIMS` of `tools/wos.py`; headings, tab titles, cards, tabs and links read it (`SIM_NAME`, or
+- **Names**: a simulation has one name, the question it asks, in `SIMS` of `tools/wos.py`; headings, tab titles, cards, tabs and links read it (`SIM_NAME`, or
   `<!--wos:sim <slug>-->` in a page).
 - **Narrow screens**: a table wider than its place becomes one card per row, a long one with its first rows and a button for the
   rest; one with several header rows keeps its columns and says "Swipe sideways for more", as a wide diagram does (`web/wos.js`). No text is under 12 px and touch targets are 44 px,
@@ -195,7 +195,7 @@ technical user; nothing is gated by experience level.
 - **The journey** is the one guided path (`JOURNEY` in `tools/wos.py`): a one-line strip under the ship line on each of its pages
   with the step, the step before and after and the visited steps, closed with "Hide" like any guidance and never a second
   navigation. A new step is an existing module page added to that list; the visited marks are kept by page (`data-j`), so a new step
-  never shifts them. The five questions carry no journey strip: its first question leads into the journey's first step.
+  never shifts them. The five questions carry no journey strip: the first of them leads into the journey's first step.
 - **One set of 3D controls** (`web/viewer/view-controls.js`): every 3D page answers the same input: Ship, Ship 3D, Build, Compare, Three
   ships, the fusion drive, The Burn's body, the engine view, Dust impacts and What breaks at start-up. A drag turns, a right drag or two fingers move, the wheel or a pinch zooms within limits,
   a double click goes to that spot; arrow keys turn, Shift with an arrow key moves, + and − zoom, Esc lets go of a part, Home shows the
@@ -236,7 +236,7 @@ technical user; nothing is gated by experience level.
   | `sim-fusion-ignition`, `sim-fusion` | the burn and the coils; the energy paths leaving one burst | the light source at the centre |
   | `sim-fiji` | the engine cut open with the energy flow | unchanged, the reference |
   | `sim-ignition` | one engine with the failed part glowing | the engine only |
-  | `sim-dust`, `sim-protection` | one grain hitting the outer plate; the whole ship behind its shields under dust | the impact; the ship |
+  | `sim-dust`, `sim-dust-watch`, `sim-protection` | one grain hitting the outer plate; the telescopes looking ahead; the whole ship behind its shields under dust | the impact; the front; the ship |
   | `sim-mission` | the ship small with the leg's path behind it, burning engine first | the ship at the left third |
   | `sim-burn`, `sim-human-g`, `sim-flight` | the chest at 6 G; the envelope curve; the view from the couch | one body, one curve, one window |
   | `sim-fortress`, `sim-first-ignition` | the three ships side by side; the running engine from behind | the ships; the engine |
@@ -278,10 +278,12 @@ file and its question in `SIMS` (`tools/wos.py`).
 - **Watch and try** fill the first screen: the question as heading (never the name of the simulation), one large picture, one or two sentences,
   and the button to the next step, always in the same place. The first press needs no setting. A step brings one new idea and changes the picture.
   A "What if" follows from the last answer. The last step says in one sentence what was learned and leads to the next question.
+- **The first picture is the whole ship** with the part in question marked and named (`where` in a step, a key of `PLACES`). The next press moves in on
+  that part and uncovers the simulation, so every page starts from the same ship.
 - **At most three controls** stand on the first screen, the View button included.
 - **One View button** in the picture's corner holds everything that changes only the view, with the same words and order everywhere: Whole, Close,
   Turn and Move, Names, Reset. A page leaves out what its picture cannot do.
-- **Go deeper** is two closed lines: *The full lab* (the whole earlier page with every setting) and *The numbers, and how sure they are*.
+- **Go deeper** is two closed lines: *Go deeper: the full lab* (the whole earlier page with every setting) and *The numbers and the studies*.
   An address `#step-N` opens a step; an address that names a setting opens the full lab, so older links keep working.
 - **Answers come from the simulation**: a number in a step is read from the running model or its data, never typed. A picture that shows something nobody
   can build carries "✦ Fiction".

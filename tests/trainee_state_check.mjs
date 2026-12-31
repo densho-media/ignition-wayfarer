@@ -271,9 +271,9 @@ test('the habitat tour and the ship leaving the Yard move the route on; a moored
 });
 
 test('the place left aboard is found again, and the ship session does nothing for a visitor who has not joined', () => {
-  assert.deepEqual(placeAboard({ perspective: 'interior', walk: { on: 'RING_B' }, on_shift: false }), { href: 'interior/', start: '', where: 'in habitat ring B' });
+  assert.deepEqual(placeAboard({ perspective: 'interior', walk: { on: 'RING_B' }, on_shift: false }), { href: 'interior/', start: '', where: 'in living ring B' });
   assert.equal(placeAboard({ perspective: 'interior', on_shift: true }).start, '#interior-shift');
-  assert.equal(placeAboard({ perspective: 'helm' }).start, '#helm');
+  assert.deepEqual([placeAboard({ perspective: 'helm' }).href, placeAboard({ perspective: 'helm' }).start], ['helm/', '']);
   assert.equal(placeAboard({ perspective: 'constructor' }), null);
   const storage = memoryStorage();
   takeOverSession(visitBy(storage), sessionWith(...Object.keys(INSPECTION_LABELS)));

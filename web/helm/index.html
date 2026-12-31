@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fly the ship · G.U. Wayfarer 001</title>
+<meta name="description" content="Take the helm of G.U. Wayfarer 001: leave Luna Yard, choose a planet and watch the engines light.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0A0F15">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="wos" data-kind="scenes">
+<!--wos:bar-->
+<main class="scenes" id="wos-work">
+  <div class="wos-launch">
+  <section class="scene" aria-labelledby="way-helm">
+    <!--wos:scene fly-ship eager-->
+    <div class="scene-t">
+      <h1 id="way-helm">Fly the ship</h1>
+      <p>Choose a planet, let the tugs pull you out of Luna Yard and watch the engines light.</p>
+      <div class="scene-act wos-starts"><button id="start" type="button" disabled>Take the helm</button></div>
+      <p class="scene-act" id="what-next" hidden></p>
+      <p id="size" class="note">The game downloads when you press the button.</p>
+      <p id="cap" class="note"></p>
+      <p><button id="new-flight" class="secondary" type="button" hidden>Bring the ship back to the Yard</button></p>
+    </div>
+  </section>
+  <div class="mores">
+    <div class="more-route" id="route" hidden></div>
+    <details class="more" id="missions"><summary id="missions-title">Missions at the helm</summary>
+      <p>Set one thing, see what follows and try again. A minute or two each, on a practice ship.</p>
+      <div class="wos-starts">
+        <button class="secondary" type="button" data-start-hash="#helm-assignment-burn" disabled>A first burn</button>
+        <button class="secondary" type="button" data-start-hash="#helm-assignment-delay" disabled>Ask the Earth</button>
+        <button class="secondary" type="button" data-start-hash="#helm-assignment-sunlight" disabled>Live on sunlight</button>
+        <button class="secondary" type="button" data-start-hash="#helm-assignment-return" disabled>Come home again</button>
+        <button class="secondary" type="button" data-start-hash="#helm-assignment-dust" disabled>A grain of dust</button>
+        <button class="secondary" type="button" data-start-hash="#helm-assignment-cooling" disabled>Find the cold blade</button>
+      </div>
+      <p class="wos-alt">Behind them: <a href="../engineering/burn/"><!--wos:sim burn--></a> · <a href="../engineering/mission/"><!--wos:sim mission--></a> ·
+        <a href="../engineering/dust/"><!--wos:sim dust--></a></p></details>
+    <details class="more"><summary>How to fly</summary>
+      <ul class="plain">
+        <li><b>The button at the lower right</b> always goes on to the next step: choose where to go, leave the Yard, start the engines.</li>
+        <li><b>Time:</b> the plus and minus buttons run the same flight up to a million times faster. It slows by itself when there is something to see.</li>
+        <li><b>Steer</b> puts the bow under your thumb, <b>Autopilot</b> takes it back.</li>
+        <li><b>View</b> shows the flight from the helm, the lookout, a drone or Luna Yard. Drag to look around, two fingers bring the view nearer.</li>
+        <li>You can walk inside while the ship flies on. Going outside has to wait while the engine thrusts or tugs pull.</li>
+        <li><b>Menu</b> (upper right on a phone) opens the map, the missions, the other places, the help and the settings. On a keyboard, Home opens the missions.</li>
+        <li><b>Keyboard:</b> every key is on screen where it is needed. <b>Controls</b> (F10) shows and changes all of them.</li>
+        <li><b>Exit</b> brings you back to this page. The ship keeps your place, and <b>Continue</b> goes on from there.</li>
+      </ul></details>
+    <details class="more"><summary>About this experience</summary>
+      <ul class="plain">
+        <li>The planets stand where they stand today, and the days, speeds and propellant are calculated for this ship.</li>
+        <li>The drive is assumed: no engine today can fly like this.</li>
+        <li>Built with the Godot Engine, MIT licence: <a href="../play/GODOT_LICENSE.txt">licence</a>,
+          <a href="../play/GODOT_COPYRIGHT.txt">third-party notices</a>.</li>
+      </ul></details>
+    <details class="more" id="map-credits"><summary>Credits for the planet maps</summary>
+      <p>The helm and the spacewalk draw the worlds with maps from the free planetarium Stellarium 23.4, made smaller. Mercury, Venus, Io, Europa,
+        Ganymede, Saturn, Tethys and Neptune: Oleg Pluton. Umbriel, Titania, Pluto and Charon: Kexitt; Miranda, Ariel and Oberon: Snowfall;
+        Rhea: FarGetaNik; Ceres and Vesta: USGS and RVS, all processed by Oleg Pluton
+        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Jupiter: James Hastings-Trew, from Cassini data. The Moon: USGS.
+        Enceladus and Dione: NASA, CICLOPS and RVS. Triton: David Seal, NASA/JPL-Caltech.</p></details>
+    <div class="more-route" id="engineer" hidden></div>
+  </div>
+  </div>
+</main>
+<script>
+// Without the play package (a build made without Godot) the page says so plainly instead of offering a Start that cannot work.
+function wosNoPlay(why) {
+  const w = document.querySelector('.wos-launch'); w.dataset.av = 'none';
+  document.getElementById('size').textContent = `Not available in this release: ${why}. The ship in 3D and the experiments work here.`;
+  for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('.wos-starts').hidden = true; }
+}
+</script>
+<script src="../play/launch.js"></script>
+<script>if (window.wayfarerLaunch) wayfarerLaunch({ hash: '#helm', touch: true }); else wosNoPlay('the interactive build is not part of this release');</script>
+<script type="module">
+import { showRouteOnStartPage } from '../play/trainee-route.js';
+showRouteOnStartPage({ root: document.getElementById('route'), engineerRoot: document.getElementById('engineer'), page: 'helm/' });
+</script>
+<script src="../wos.js" defer></script>
+</body>
+</html>

@@ -75,6 +75,11 @@ def carrier_name(stage_index):
     return f'Front_Carrier_{stage_index}'
 
 
+def carrier_travels_m(s):
+    """How far each carrier frame of the packaged ship goes from pulled in to extended, by component ID."""
+    return {f"WF.FORWARD.LANCE.CARRIER.{q['index']}": round(q['travel_m'], 4) for q in stages(s)} if active(s) else {}
+
+
 def layer_stage(s, layer):
     return stages(s)[layers_table(s)['carried_by_stage'][layer['index']-1]-1]
 

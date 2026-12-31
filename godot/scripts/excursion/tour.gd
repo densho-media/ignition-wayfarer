@@ -1,8 +1,8 @@
 class_name WfHabitatTour
 extends RefCounted
-## The Habitat Tour (`--tour`, #interior-tour): checkpoints round ring A, up its crew tube into the trunk, across to ring B, round ring B and
-## back to ring A, so a visitor walks the whole habitat. Each checkpoint lights up where it stands, ticks off when reached and may be
-## reached in any order; the pointer leads to the suggested one along the walk's own route (deck, landing well, crew tube, trunk). Places
+## The Habitat Tour (`--tour`, #interior-tour): the rooms of ring A, once round it, up its crew tube into the trunk, across to ring B and
+## back, so a visitor sees every kind of place once. A room counts once the visitor has looked closer (WfStopSight), the others once done;
+## any order counts, and the pointer leads to the suggested one along the walk's own route (deck, landing well, crew tube, trunk). Places
 ## and captions come from the rig's circulation stage (sector deck boxes, compartment functions, landing wells, trunk junctions); every
 ## number shown is measured on the body. Presentation and progress only: the motion is the walk's. SIMULATION_ONLY.
 
@@ -18,6 +18,7 @@ const COLOR_DONE := Color(0.35, 0.90, 0.55)
 
 var host                                # WfExcursion
 var checkpoints: Array = []             # {id, title, caption, kind, zone, ring, p (index pose), marker, done_s}
+var sight: WfStopSight
 var suggested := 0
 var guide_on := true
 var walked_m := 0.0
@@ -28,9 +29,9 @@ var _last_pos := Vector3.INF
 func _init(h) -> void:
 	host = h
 	started_s = WfSession.clock_s
-	for k in 2:
-		_ring_checkpoints(k)
-	_insert_route_checkpoints()
+	sight = WfStopSight.new(host)
+	_ring_checkpoints(0)
+	_add_route_checkpoints()
 	for cp in checkpoints:
 		cp["marker"] = _beacon(cp)
 	_refresh()
@@ -73,22 +74,23 @@ func take_up(was: Dictionary) -> void:
 func _circuit(k: int) -> Dictionary:
 	return host.stages["circuit"]["RING_" + "AB"[k]]
 
-## Each sector's checkpoint stands on the walking circuit nearest its deck boxes' centre, in the order the walk meets them from the landing.
+## Each sector's checkpoint stands on the walking circuit nearest its deck boxes' centre, in the order the walk meets them; the landing's own last.
 func _ring_checkpoints(k: int) -> void:
 	var c := _circuit(k)
 	var zone := "RING_" + "AB"[k]
 	var landing := int(c["landing_sector"])
 	var order := []
 	for i in 3:
-		order.append((landing - 1 + i) % 3 + 1)
+		order.append((landing + i) % 3 + 1)
 	for sec in order:
 		var middle := WfDeckWay.room_middle(host, k, sec)
 		if middle == Vector3.INF:
 			continue
 		var sid := "%s%d" % ["AB"[k], sec]
-		checkpoints.append({"id": "SECTOR_" + sid, "title": WfRooms.with_ring(WfRooms.name_of(c, sid), k), "short": WfRooms.short_name_of(c, sid),
+		checkpoints.append({"id": "SECTOR_" + sid, "title": WfRooms.name_of(c, sid), "function": WfRooms.function_of(c, sid), "short": WfRooms.short_name_of(c, sid),
 			"caption": WfRooms.purpose_of(c, sid), "kind": "point", "zone": zone, "ring": k, "p": middle})
-	checkpoints.append({"id": "LAP_" + "AB"[k], "title": "Once round ring %s" % "AB"[k], "caption": "through every room and corridor",
+	checkpoints.append({"id": "LAP_" + "AB"[k], "title": "Once round ring %s" % "AB"[k],
+		"caption": "%d m on foot, and never uphill. In a ring, down is always away from the middle" % roundi(TAU * float(c["floor_radius_m"])),
 		"kind": "lap", "zone": zone, "ring": k, "p": _landing(k)})
 
 func _landing(k: int) -> Vector3:
@@ -99,24 +101,17 @@ func _junction(k: int) -> Vector3:
 	var key := "RING_" + "AB"[k]
 	return b.at(float(b.marks[key]) if b.marks.has(key) else b.length())[0]
 
-## Between the rings: ring A's crew tube up to the drum, the trunk, then ring B's deck; after ring B, back on ring A's deck.
-func _insert_route_checkpoints() -> void:
-	var ring_b_at := 0
-	for i in checkpoints.size():
-		if checkpoints[i]["ring"] == 1:
-			ring_b_at = i
-			break
-	var between := [
-		{"id": "TUBE_A", "title": "Ring A's crew tube", "caption": "climb toward the middle: you get lighter with every rung", "kind": "drum",
-			"zone": "ACCESS_A", "ring": 0, "p": _landing(0)},
-		{"id": "TRUNK", "title": "The trunk", "caption": "nothing turns here, so you float", "kind": "trunk", "zone": "SHIP",
+## Ring A's crew tube up to the drum, the trunk, ring B's deck, then back on ring A's deck.
+func _add_route_checkpoints() -> void:
+	checkpoints.append_array([
+		{"id": "TUBE_A", "title": "Ring A's crew tube", "short": "Crew tube", "caption": "you got lighter with every rung. Near the middle you turn on a small circle", "kind": "drum",
+			"zone": "ACCESS_A", "ring": 0, "p": _landing(0), "on_the_map": _landing(0) * Vector3(1.0, 0.5, 0.5)},
+		{"id": "TRUNK", "title": "The trunk", "short": "Trunk", "caption": "nothing turns here, so nothing presses you to a floor", "kind": "trunk", "zone": "SHIP",
 			"ring": -1, "p": _junction(0)},
-		{"id": "DECK_B", "title": "Ring B's deck", "caption": "down ring B's crew tube", "kind": "deck", "zone": "RING_B",
-			"ring": 1, "p": _landing(1)}]
-	for j in between.size():
-		checkpoints.insert(ring_b_at + j, between[j])
-	checkpoints.append({"id": "BACK_A", "title": "Back on ring A", "caption": "the whole habitat, walked", "kind": "back", "zone": "RING_A",
-		"ring": 0, "p": _landing(0)})
+		{"id": "DECK_B", "title": "Ring B's deck", "short": "Deck of ring B", "caption": "it turns the other way, so the two rings do not twist the ship", "kind": "deck", "zone": "RING_B",
+			"ring": 1, "p": _landing(1)},
+		{"id": "BACK_A", "title": "Back on ring A", "caption": "the whole habitat, seen", "kind": "back", "zone": "RING_A",
+			"ring": 0, "p": _landing(0)}])
 
 # ---- beacons ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -195,7 +190,12 @@ func _refresh() -> void:
 			_paint(cp, COLOR_NEXT, 0.55)
 		else:
 			_paint(cp, COLOR_OPEN, 0.30)
-		(cp["marker"] as Node3D).visible = guide_on and not is_done(cp) and _available(cp) and cp["kind"] in ["point", "deck", "back", "trunk"]
+	_light_the_next_beacon()
+
+func _light_the_next_beacon() -> void:
+	for i in checkpoints.size():
+		var cp: Dictionary = checkpoints[i]
+		(cp["marker"] as Node3D).visible = guide_on and i == suggested and not is_done(cp) and cp["kind"] in ["point", "deck", "back", "trunk"] and not stands_at(cp)
 
 # ---- progress --------------------------------------------------------------------------------------------------------------------------------
 
@@ -217,7 +217,7 @@ func _first_open_from(i: int) -> int:
 
 func _available(cp: Dictionary) -> bool:
 	if cp["kind"] == "back":
-		return _by_id("LAP_B") != null and is_done(_by_id("LAP_B"))
+		return is_done(_by_id("DECK_B"))
 	return true
 
 func _by_id(id: String):
@@ -238,7 +238,7 @@ func _reached(cp: Dictionary) -> bool:
 	var zone := current_zone()
 	match str(cp["kind"]):
 		"point":
-			return zone == cp["zone"] and host.actor.global_position.distance_to(cp["p"]) <= REACH_M
+			return stands_at(cp) and not sight.has_something(cp)
 		"lap":
 			return bool(host.progress[cp["zone"]]["circuit"])
 		"drum":
@@ -251,36 +251,38 @@ func _reached(cp: Dictionary) -> bool:
 			return zone == "RING_A" and _available(cp)
 	return false
 
+func stands_at(cp: Dictionary) -> bool:
+	return current_zone() == cp["zone"] and host.actor.global_position.distance_to(cp["p"]) <= REACH_M
+
+func tick_off(cp: Dictionary) -> void:
+	cp["done_s"] = snappedf(WfSession.clock_s, 0.01)
+	host._log("tour", {"checkpoint": cp["id"], "clock_s": cp["done_s"]})
+	if complete():
+		finished_s = WfSession.clock_s
+		host.say(summary())
+	_refresh()
+
 func step() -> void:
+	sight.step()
+	_light_the_next_beacon()
 	var p: Vector3 = host.actor.global_position
 	if _last_pos != Vector3.INF and finished_s < 0.0:
 		var d := p.distance_to(_last_pos)
 		if d < 1.0:                                          # a reset or a frame jump is no walking
 			walked_m += d
 	_last_pos = p
-	var changed := false
 	for cp in checkpoints:
 		if not is_done(cp) and _reached(cp):
-			cp["done_s"] = snappedf(WfSession.clock_s, 0.01)
-			changed = true
-			host._log("tour", {"checkpoint": cp["id"], "clock_s": cp["done_s"]})
-			if complete():
-				finished_s = WfSession.clock_s
-				host.say(summary())
-			elif walked_m > SETS_OUT_M:
-				host.say("[x] " + _done_line(cp) + ("" if WfInput.compact() else " · %d of %d done" % [done_count(), checkpoints.size()]))
-	if changed:
-		_refresh()
-
-func _done_line(cp: Dictionary) -> String:
-	return "%s: %s" % [cp["title"], cp["caption"]] if cp["kind"] in ["point", "trunk"] else str(cp["title"])
+			tick_off(cp)
+			if not complete() and walked_m > SETS_OUT_M:
+				host.say("%s: %s." % [cp["title"], cp["caption"]])
 
 func summary() -> String:
 	return "Tour complete. %s" % how_far()
 
 func how_far() -> String:
 	var t := maxf(finished_s - started_s, 0.0)
-	return "Both rings, %.0f m on foot and hand over hand in %d min %02d s." % [walked_m, int(t / 60.0), int(fmod(t, 60.0))]
+	return "You saw both rings: %.0f m on foot and hand over hand in %d min %02d s." % [walked_m, int(t / 60.0), int(fmod(t, 60.0))]
 
 func next_suggestion() -> void:
 	suggested = _first_open_from(suggested + 1)
@@ -304,7 +306,7 @@ func wants_ring(k: int) -> bool:
 ## The next place to head for on the way to the suggested checkpoint: the checkpoint itself in its own zone, else the exit of this zone
 ## towards it (the landing well off a deck, the drum's port or the landing well on a crew tube, the ring's junction in the trunk).
 func waypoint() -> Dictionary:
-	if complete():
+	if complete() or sight.is_open() or not sight.at_hand().is_empty():
 		return {}
 	var cp: Dictionary = checkpoints[suggested]
 	var here := current_zone()
@@ -356,7 +358,7 @@ func header() -> String:
 	if complete():
 		return "Tour complete"
 	if WfInput.compact():
-		return "Next: %s · %d of %d done" % [checkpoints[suggested]["title"], done_count(), checkpoints.size()]
+		return "Next: %s" % checkpoints[suggested]["title"]
 	return "%d of %d done · Next: %s" % [done_count(), checkpoints.size(), checkpoints[suggested]["title"]]
 
 func goal_text() -> String:

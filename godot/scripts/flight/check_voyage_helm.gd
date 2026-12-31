@@ -26,7 +26,7 @@ func _run() -> void:
 	voyage = WfSession.flight
 	expect(voyage.phase == "MOORED" and helm.voyage_helm.yard.visible, "the voyage starts moored in the drawn Yard")
 	expect(helm.solar.shown.has("MOON") and helm.solar.shown["MOON"]["ang_rad"] > deg_to_rad(10.0), "the Moon stands large beside the Yard")
-	expect(helm.voyage_helm.first.is_visible_in_tree() and helm.voyage_helm.first in helm.touch_state()["panels"], "one big button asks where to go")
+	expect(helm.touch_state()["actions"][0] == ["helm.onward", "Choose where to go", "primary"], "one big button asks where to go")
 	await _press(helm, "helm.throttle_up", false)
 	expect(helm.message.contains("Choose where to go first"), "throttle before leaving says what comes first (%s)" % helm.message)
 	_clock_that_falls_behind()
@@ -74,7 +74,7 @@ func _run() -> void:
 	await _until(func(): return voyage.phase == "PORT", 90.0)
 	expect(voyage.phase == "PORT" and voyage.port == "MARS" and voyage.warp() == 1.0, "the ship reaches Mars and time runs normally (%s)" % voyage.phase)
 	await _ticks(10)
-	expect(helm.message.contains("Mars"), "the arrival is announced")
+	expect(helm.voyage_helm.arrival.visible and helm.voyage_helm.arrival_actions()[2][0] == "helm.home", "the arrival is announced and offers the way home")
 	expect(helm.solar.shown.has("MARS") and helm.solar.shown["MARS"]["ang_rad"] > deg_to_rad(5.0), "Mars is a large disc from its orbit")
 	expect(not helm.voyage_helm.yard.visible, "the Yard stayed behind")
 	notes["arrival"] = {"date": voyage.date_text(), "days": voyage.met / 86400.0, "propellant_left_t": voyage.propellant_left_kg() / 1000.0}
@@ -202,7 +202,7 @@ func _bow() -> Vector3:
 
 func _offered(helm) -> Array:
 	var state: Dictionary = helm.touch_state()
-	return (state.get("actions", []) + state.get("utility", []) + state.get("menu", [])).map(func(entry): return entry[0])
+	return (["actions", "left", "time", "menu"].reduce(func(all, group): return all + state.get(group, []), [state["close"]] if "close" in state else [])).map(func(entry): return entry[0])
 
 func _press(helm, id: String, must_have_button := true) -> void:
 	if must_have_button:

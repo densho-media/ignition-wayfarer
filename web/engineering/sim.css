@@ -24,7 +24,6 @@
 .flight .f-setup select { width: 100%; }
 
 /* Rows of choices above the picture stay one line high on a phone and scroll sideways. */
-.burn #b-chap { margin: 0; }
 @media (min-width: 1100px) {
   .ign-modes button { min-height: 44px; padding: 4px 12px; }
   .ign .stage { height: max(360px, calc(100dvh - var(--bar-h) - 320px)); }
@@ -34,10 +33,10 @@
 @media (max-width: 699px) {
   .ign-modes button { min-height: 44px; justify-content: center; }
   .ign-modes button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ign .cases, .mr .mr-scn, .dp .dp-states, .dp .dp-bar, .dp .dp-bar > span, .burn #b-chap, .compare .pairs, .fx .fx-ships {
+  .ign .cases, .mr .mr-scn, .dp .dp-states, .dp .dp-bar, .dp .dp-bar > span, .compare .pairs, .fx .fx-ships {
     display: flex; flex-wrap: nowrap; }
-  .ign .cases, .mr .mr-scn, .dp .dp-states, .dp .dp-bar, .burn #b-chap, .compare .pairs, .fx .fx-ships { overflow-x: auto; scrollbar-width: none; }
-  .ign .cases > *, .mr .mr-scn > *, .dp .dp-states > *, .dp .dp-bar > *, .dp .dp-bar button, .burn #b-chap > *, .compare .pairs > *, .fx .fx-ships > * {
+  .ign .cases, .mr .mr-scn, .dp .dp-states, .dp .dp-bar, .compare .pairs, .fx .fx-ships { overflow-x: auto; scrollbar-width: none; }
+  .ign .cases > *, .mr .mr-scn > *, .dp .dp-states > *, .dp .dp-bar > *, .dp .dp-bar button, .compare .pairs > *, .fx .fx-ships > * {
     flex: none; white-space: nowrap; }
   .mr .itools { order: -1; }
   .mr .mr-scn { order: -2; }

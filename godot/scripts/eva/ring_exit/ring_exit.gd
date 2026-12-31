@@ -741,7 +741,7 @@ func buttons() -> Array:
 		return []
 	if stage == Stage.FLYING:
 		return [["evaops.reset", "Again", "primary_game"], ["evaops.camera", "From outside" if from_the_ring else "From the ring", "game"],
-			["evaops.frame", "Suit jets", "game"], ["evaops.help", "Drone", "game"], ["evaops.backpack", "Backpack", "game"]]
+			["evaops.frame", "Suit jets", "special"], ["evaops.help", "Drone", "special"], ["evaops.backpack", "Backpack", "special"]]
 	if at_the_airlock():
 		return [["evaops.interact", "Spacewalk", "primary_game"]]
 	if at_the_roof_hatch():
@@ -755,8 +755,8 @@ func buttons() -> Array:
 
 func touch_state() -> Dictionary:
 	if stage == Stage.CHOOSING:
-		return {"move": "", "look": false, "actions": [], "utility": [], "whole_screen": true, "panels": [hud.menu], "probe": probe}
-	return {"move": "" if stage == Stage.FLYING else "2d", "look": true, "actions": buttons(), "utility": [["evaops.map", "Menu"]], "panels": [], "probe": probe,
+		return {"move": "", "look": false, "actions": [], "whole_screen": true, "panels": [hud.menu], "probe": probe}
+	return {"move": "" if stage == Stage.FLYING else "2d", "look": true, "actions": buttons(), "menu": [["evaops.map", "Map"], ["evaops.exit", "Inside"]], "panels": [], "probe": probe,
 		"stick_hint": "in / out"}
 
 func probe() -> Dictionary:

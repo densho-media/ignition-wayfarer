@@ -15,8 +15,8 @@ SIDE_SMALL = '../thumbs/ship-side-960.webp'
 SIDE_WIDTH, SIDE_HEIGHT = 1920, 640
 SIDE_SHIP_PIXELS = 1720        # from the engine exits to the bow of the shield in the ship-side picture
 AIRLINER_LENGTH_M = 71
-SIDE_LABELS = (('engines', 'Engines', 235, 245), ('radiators', 'Radiators', 700, 260), ('rings', 'Turning rings', 1245, 225), ('tanks', 'Tanks', 1480, 235),
-               ('shield', 'Shield', 1740, 190))
+SIDE_LABELS = (('engines', 'Engines', 235, 245), ('radiators', 'Radiators', 700, 260), ('rings', 'Living rings', 1245, 225), ('tanks', 'Hydrogen tanks', 1480, 235),
+               ('shield', 'Bow Shield', 1740, 190))
 
 
 def _airliner(x, y, length):

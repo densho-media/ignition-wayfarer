@@ -329,6 +329,8 @@ func _refresh_compact() -> void:
 	mid.position = Vector2(x0, sz.y - 10.0 - mid.get_combined_minimum_size().y)
 
 func _brief_card() -> String:
+	if ops.opening.is_on():
+		return "This is the Wayfarer. You are outside, at its airlock hatch."
 	if WfAssignments.under_way() != "" or ops.airlock.has_a_card() or WfInspection.active():
 		return _card()
 	if ops.scenario.running:
@@ -339,7 +341,7 @@ func _brief_card() -> String:
 		return ops.tour.card()
 	if ops.tour.travelling or ops.active != "suit" or not ops.easy.flies(ops.suit_ctl):
 		return ""
-	return ops.coach.line(ops.tour.checkpoints[ops.tour.suggested]["title"], ops.suit.held, ops.key("evaops.go"))
+	return ops.coach.line(ops.tour.checkpoints[ops.tour.suggested]["title"], ops.suit.held, ops.tour.done_count())
 
 const NITROGEN_WORTH_A_LOOK := 0.4
 

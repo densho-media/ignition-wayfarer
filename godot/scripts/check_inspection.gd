@@ -271,12 +271,14 @@ func _float_on(arrived: Callable) -> void:
 
 func press_walk(h, label: String) -> bool:
 	var acts: Array = h.touch_state().get("actions", [])
+	var on_the_button := label.trim_prefix("Use · ")
+	on_the_button = on_the_button.left(1).to_upper() + on_the_button.substr(1)
 	var found := false
 	for a in acts:
-		if a[0] == "exc.use" and a[1] == label:
+		if a[0] == "exc.use" and a[1] == on_the_button:
 			found = true
 	if not found:
-		fail("no touch button '%s' (buttons %s)" % [label, acts.map(func(a): return a[1])])
+		fail("no touch button '%s' (buttons %s)" % [on_the_button, acts.map(func(a): return a[1])])
 		return false
 	WfInput.trigger("exc.use")
 	await _ticks(3)

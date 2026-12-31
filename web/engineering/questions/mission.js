@@ -14,7 +14,7 @@ askQuestion({
     { ...FICTION, go: 'Switch the engines off', say: 'Now the ship just glides. In space there is no air, so nothing slows it down.', show: () => sim().tell({ from: OFF - 0.5, to: GLIDE, seconds: 4 }) },
     { ...FICTION, go: 'Turn around', say: 'The ship has no other brake than its engines. So it turns around and flies on backwards.', show: () => sim().tell({ from: TURN, to: TURNED + 12, seconds: 8 }) },
     { ...FICTION, go: 'Brake', say: () => `The engines push again, now against the flight. After ${days('BRAKING')} more days the ship stands still.`, show: () => sim().tell({ from: BRAKE + 10, to: STOP, seconds: 8 }) },
-    { ...FICTION, ask: 'What if an engine fails while braking?', go: 'Stop one engine', say: 'The engine across from it stops too, so the ship flies straight. The other two push twice as hard, and the ship still stops in time.',
+    { ...FICTION, ask: 'What if an engine fails while braking?', go: 'Stop one engine', say: 'The engine across from it stops too, so the ship flies straight. The other two go on, and here they push twice as hard, so the ship still stops in time.',
       show: () => sim().tell({ scenario: 'engine_out', from: BEFORE_THE_FAILURE, to: FAILED, seconds: 5, engines: true }) },
     { ...FICTION, say: 'The ship pushes, glides, turns around and then brakes with the same engines.', show: () => sim().tell({ from: START, to: STOP, seconds: 14 }) },
   ],

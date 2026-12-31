@@ -614,7 +614,7 @@ function show(view) {
 }
 function chapter(id) {
   C = CH[id] || CH.breath; RUN.g = C.g; RUN.theta = D.postures[C.posture].theta_deg; RUN.onset = C.onset || 0.5; ui.results = {}; colCache.clear();
-  $('#b-chapter').textContent = `Chapter ${C.n} of 7 · ${C.title}`; $$('#b-chap button').forEach(b => b.setAttribute('aria-pressed', String(b.value === C.mod)));
+  $('#b-chapter').textContent = `Chapter ${C.n} of 7: ${C.title}`; $('#b-chap').open = false; $$('#b-chap button').forEach(b => b.setAttribute('aria-pressed', String(b.value === C.mod)));
   ui.anat.mod = 0;
   if ($('#q')?.dataset.mode !== 'steps') try { history.replaceState(null, '', C.n > 1 ? `#${C.mod}` : location.pathname); } catch { /* file preview */ }
   intro();
@@ -665,7 +665,7 @@ async function boot() {
   $$('#a-layers input').forEach(i => { i.onchange = () => anatomy.show(i.value, i.checked); });
   $('#a-cut').oninput = e => { ui.anat.cut = +e.target.value; }; $('#a-explode').oninput = e => { ui.anat.explode = +e.target.value; };
   $$('#a-views button').forEach(b => { b.onclick = () => { anatomy.view(b.value, controls); const c = b.value === 'slice' ? 0.85 : 0; ui.anat.cut = c; $('#a-cut').value = c; }; });
-  $('#b-chap').insertAdjacentHTML('afterbegin', Object.values(CH).map(c => `<button class="secondary" value="${c.mod}" aria-pressed="false">${c.n} ${c.name || c.chipAfter}</button>`).join(' ') + ' ');
+  $('.b-chapters').innerHTML = Object.values(CH).map(c => `<button class="secondary" value="${c.mod}" aria-pressed="false">${c.n}. ${c.title[0].toUpperCase()}${c.title.slice(1)}</button>`).join('');
   $$('#b-chap button').forEach(b => { b.onclick = () => chapter(b.value); });
   addEventListener('resize', resize); resize(); chapter(location.hash.slice(1)); drawScreen(station, null);
   ui.last = performance.now(); ui.raf = requestAnimationFrame(frame);

@@ -7,11 +7,11 @@ extends CanvasLayer
 ## The stick sets hold actions through WfInput.set_virtual (the physics reads WfInput.strength, so it never moves a body that has no
 ## floor or rail to act on); a button sends WfInput.trigger(id), which reaches the same scene handler as the bound key with the same
 ## checks; looking goes through WfInput.add_look to the scene that takes it. The scene says what can be used now through
-## WfInput.touch_provider ({move: "" | "1d" | "2d", actions: [[id, label, role]], utility: [[id, label]], look: bool}).
-## MOB-002 (Explore Exterior) adds, all optional: turn: [left, right, up, down] hold ids for a second stick under the right thumb
-## (the right thumb then turns; "Right thumb" under More switches it to looking), menu: [[id, label]] behind a More button,
-## help: [lines] for the help panel, help_in_more: the Help button stands under More, waits_for_the_first_move: the buttons stay bright, and the role "hold" for a button held like a key (Up, Down, Brake). whole_screen: a menu of the scene fills
-## the screen and brings its own buttons, so these step aside.
+## WfInput.touch_provider: move "" | "1d" | "2d", look, turn [left, right, up, down] hold ids for a second stick under the right thumb,
+## actions [[id, label, role]], left [[id, label]], time [[id, label, can be pressed]], close [id, label], menu [[id, label]], help [lines].
+## Every control has one place in every game: Exit (the page's) upper left, Menu upper right, the main action (role primary or
+## primary_game) lower right, at most one second action above it, special and held ones (roles special, hold) in a row beside them.
+## Whatever else the scene offers stands in the menu (WfGameMenu). whole_screen: a menu of the scene fills the screen and brings its own buttons.
 ## On a touch-first device (coarse pointer, no fine pointer, or -- --touch) the 2-D interface is scaled to CSS pixels, the 3-D
 ## quality adapts to the frame time (wf_quality.gd, #124), and a touch welcome replaces the keyboard first launch. A desktop browser
 ## draws the interface at its screen's pixel ratio, enlarged with a window larger than DESKTOP_DESIGN_CSS_PX.
@@ -31,7 +31,14 @@ const MOUSE_AFTER_TOUCH_MS := 700   # a real mouse click this soon after a touch
 const PAGE_FOOT_PX := 48.0     # the page's Exit link and the Controls button in the lower left corner, except on a touch-first device
 const SCENE_SETTLED_FRAMES := 3
 const ASSIGNMENT_MODES := ["assignments", "distance", "assignment", "reason"]
-const PAGE_ROW := Vector2(232.0, 58.0)    # the web page's Exit and Full screen buttons over the canvas (shell.html, top left)
+const PAGE_ROW := Vector2(100.0, 58.0)    # the web page's Exit button over the canvas (shell.html, top left)
+const CORNER_TOP := 8.0        # as the page's Exit, so Exit and Menu stand level
+const CORNER_TARGET := 44.0
+const MAIN_WIDTH := 132.0
+const SECOND_WIDTH := 104.0
+const MAIN_ROLES := ["primary", "primary_game"]
+const BESIDE_ROLES := ["hold", "special"]
+const TIME_SLOT := Vector2(58.0, 48.0)
 const NARROW_PX := 640.0
 const DESKTOP_DESIGN_CSS_PX := Vector2(1280.0, 800.0)
 const DESKTOP_ZOOM_MAX := 2.0
@@ -40,7 +47,7 @@ var I: Node
 var primary := false           # touch-first device: compact layout, CSS-pixel UI, mobile 3-D resolution
 var dpr := 1.0
 var desktop_density := 1.0
-var util_without_room: Array = []   # utility actions the row has no space for: the More or help panel offers them
+var without_room: Array = []        # actions that found no place on the screen: the menu offers them
 var safe := [0.0, 0.0, 0.0, 0.0]    # left, top, right, bottom insets in UI px (CSS env(safe-area-inset-*), from the web shell)
 var claims := {}               # touch index -> {kind: stick | look | button | gui | none, id, at, start, node}
 var emulated := ""             # classification of the finger Godot emulates the mouse from: its mouse events are swallowed unless gui
@@ -74,7 +81,6 @@ var log: Array = []            # [kind, detail] for the checks
 var root := Control.new()
 var pad := Control.new()       # draws the stick and the look hint
 var actions_box := Control.new()
-var util_box := Control.new()
 var buttons: Array = []        # [{node, id, role, label}]
 var signature := ""
 var panel := WfMenuSheet.new()
@@ -108,9 +114,8 @@ func _ready() -> void:
 	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pad.draw.connect(_draw_pad)
 	root.add_child(pad)
-	for b in [actions_box, util_box]:
-		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		root.add_child(b)
+	actions_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(actions_box)
 	hint.add_theme_font_size_override("font_size", 13)
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.55))
 	hint.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -430,20 +435,19 @@ func _button_at(p: Vector2) -> Dictionary:
 	if not shown or arriving():
 		return {}
 	for b in buttons:
-		if (b.node as Control).is_visible_in_tree() and _rect(b).has_point(p):
+		if b.role != "still" and (b.node as Control).is_visible_in_tree() and _rect(b).has_point(p):
 			return b
 	return {}
 
-## The top of the utility row (Map, ?): under the page's Exit row on an upright phone. A scene places its corner panel under util_top + TARGET.
-func util_top(vs: Vector2) -> float:
-	return float(safe[1]) + EDGE + (56.0 if primary and narrow() else 0.0)
+func corner_top() -> float:
+	return float(safe[1]) + CORNER_TOP
 
 func narrow() -> bool:
 	return _size().x < NARROW_PX
 
-## The y a compact scene's text starts at: under the page's Exit row and, on an upright phone, under the utility row too.
+## The y a compact scene's text starts at: under Exit and Menu.
 func text_top() -> float:
-	return util_top(_size()) + TARGET + GAP if narrow() else float(safe[1]) + PAGE_ROW.y + 6.0
+	return float(safe[1]) + PAGE_ROW.y + 6.0
 
 const MARKER_ROOM_PX := 120.0
 
@@ -458,7 +462,7 @@ func marker_area() -> Rect2:
 	for r: Rect2 in occupied():
 		var centre := r.get_center()
 		if not narrow() and centre.x > vs.x * 0.6:
-			if r.end.y > util_top(vs) + TARGET + 1.0:
+			if r.end.y > corner_top() + CORNER_TARGET + 1.0:
 				right = minf(right, r.position.x - GAP)
 		elif centre.y < vs.y * 0.5:
 			top = maxf(top, r.end.y + GAP)
@@ -525,6 +529,8 @@ func _fire(b: Dictionary) -> void:
 		open_help()
 	elif id == "touch.menu":
 		_open("menu")
+	elif id == "touch.close":
+		_fire({"id": state["close"][0]})
 	elif id == WfAssignments.PANEL:
 		open_assignments()
 	elif id == "touch.right":
@@ -535,9 +541,6 @@ func _fire(b: Dictionary) -> void:
 		(state.local[id] as Callable).call()          # a display toggle of the scene (not a registry action: no simulation effect)
 	else:
 		I.trigger(id)
-
-func _help_is_under_more() -> bool:
-	return state.has("menu") and state.get("help_in_more", false)
 
 func _press_look(b: Dictionary, down: bool) -> void:
 	if b.has("node") and is_instance_valid(b.node):
@@ -571,8 +574,8 @@ func _process(dt: float) -> void:
 
 func _refresh(force: bool, for_the_welcome := false) -> void:
 	var want: bool = visible_controls() and not state.is_empty() and not state.get("whole_screen", false) and (for_the_welcome or not welcome_due())
-	var sig := "%s|%s|%s|%s|%s|%s|%s|%s" % [want, state.get("actions", []), state.get("utility", []), _size(), safe, right_look,
-		state.has("menu"), _help_is_under_more()]
+	var offered: Array = ["actions", "left", "time", "close"].map(func(row): return state.get(row, []))
+	var sig := str([want, offered, _size(), safe, right_look, _turn_on()])
 	if sig == signature and not force:
 		pad.queue_redraw()
 		return
@@ -581,97 +584,85 @@ func _refresh(force: bool, for_the_welcome := false) -> void:
 	for b in buttons:
 		(b.node as Node).queue_free()
 	buttons = []
+	without_room = []
 	if want:
-		var vs := _size()
-		# utility row: top right, right to left (Help always last on the right)
-		var x: float = vs.x - safe[2] - EDGE
-		var util_y := util_top(vs)
-		var util: Array = state.get("utility", []).duplicate()
-		if state.has("menu"):
-			util.append(["touch.menu", "More"])
-		if not _help_is_under_more():
-			util.append(["touch.help", "Help", "util"])
-		util.reverse()
-		util_without_room.clear()
-		var row_left: float = float(safe[0]) + (EDGE if narrow() else PAGE_ROW.x)
-		for u in util:
-			var bn := _make_button(str(u[1]), "util", str(u[0]))
-			if x - bn.size.x < row_left:
-				bn.visible = false
-				bn.queue_free()
-				util_without_room.push_front(u)
-				continue
-			bn.position = Vector2(x - bn.size.x, util_y)
-			x -= bn.size.x + GAP
-			buttons.append({"node": bn, "id": u[0], "role": "util", "label": u[1]})
-		# actions: bottom right, a column of rows from the bottom up; the primary action largest and nearest the thumb
-		var acts: Array = state.get("actions", [])
-		if state.get("turn", []).size() == 4:
-			if narrow():
-				_rows_above_sticks(acts)
-			else:
-				_columns(acts, util_y + TARGET + GAP)
-			pad.queue_redraw()
-			return
-		var y: float = vs.y - safe[3] - EDGE
-		var row_x: float = vs.x - safe[2] - EDGE
-		var row_h := 0.0
-		var max_w := vs.x * (1.0 - ZONE) - EDGE
-		for a in acts:
-			var role := str(a[2]) if a.size() > 2 else "game"
-			var bn := _make_button(str(a[1]), role, str(a[0]))
-			if vs.x - safe[2] - EDGE - row_x + bn.size.x > max_w and row_h > 0.0:
-				y -= row_h + GAP
-				row_x = vs.x - safe[2] - EDGE
-				row_h = 0.0
-			bn.position = Vector2(row_x - bn.size.x, y - bn.size.y)
-			row_x -= bn.size.x + GAP
-			row_h = maxf(row_h, bn.size.y)
-			buttons.append({"node": bn, "id": a[0], "role": role, "label": a[1]})
+		_place_corner()
+		_place_actions(state.get("actions", []))
+		_place_left_and_time()
 	pad.queue_redraw()
 
-## MOB-002 layout with a turn stick: the actions stand in columns at the right edge, bottom up (a column ends under the utility row),
-## and the turn stick rests left of them, where the right thumb lands.
-func _columns(acts: Array, top_y: float) -> void:
-	var vs := _size()
-	var bottom: float = vs.y - safe[3] - EDGE
-	var col_x: float = vs.x - safe[2] - EDGE
-	var y := bottom
-	var col_w := 0.0
-	var left := col_x
-	for a in acts:
-		var role := str(a[2]) if a.size() > 2 else "game"
-		var bn := _make_button(str(a[1]), role, str(a[0]))
-		if y - bn.size.y < top_y and col_w > 0.0:
-			col_x -= col_w + GAP
-			y = bottom
-			col_w = 0.0
-		bn.position = Vector2(col_x - bn.size.x, y - bn.size.y)
-		y -= bn.size.y + GAP
-		col_w = maxf(col_w, bn.size.x)
-		left = minf(left, col_x - bn.size.x)
-		buttons.append({"node": bn, "id": a[0], "role": role, "label": a[1]})
-	rstick_rest = Vector2(maxf(vs.x * 0.5 + STICK_R, left - GAP - STICK_R * 1.5), bottom - STICK_R * 1.4)
+func _add_button(id: String, label: String, role: String, at_least := 0.0) -> Button:
+	var bn := _make_button(label, role, id)
+	bn.size.x = maxf(bn.size.x, at_least)
+	buttons.append({"node": bn, "id": id, "role": role, "label": label})
+	return bn
 
-## An upright phone with two sticks: the sticks rest in the lower corners and the actions stand in rows above them.
-func _rows_above_sticks(acts: Array) -> void:
-	var vs := _size()
-	var right: float = vs.x - safe[2] - EDGE
-	rstick_rest = Vector2(right - STICK_R * 1.4, _fixed_base().y)
-	var y: float = rstick_rest.y - STICK_R - GAP * 2.0
+func _place_corner() -> void:
+	var bn := _add_button("touch.close", str(state["close"][1]), "corner") if state.has("close") else _add_button("touch.menu", "Menu", "corner")
+	bn.position = Vector2(_size().x - safe[2] - CORNER_TOP - bn.size.x, corner_top())
+
+## The main action's lower edge: above the turn stick on an upright phone, in the corner otherwise.
+func _main_bottom() -> float:
+	var foot: float = _size().y - safe[3] - EDGE
+	return foot - STICK_R * 2.4 - GAP * 2.0 if state.has("turn") and narrow() else foot
+
+func _place_actions(acts: Array) -> void:
+	var role_of := func(a): return str(a[2]) if a.size() > 2 else "game"
+	var beside := acts.filter(func(a): return role_of.call(a) in BESIDE_ROLES)
+	var main := acts.filter(func(a): return role_of.call(a) in MAIN_ROLES)
+	var second := main.slice(1) + acts.filter(func(a): return not role_of.call(a) in MAIN_ROLES + BESIDE_ROLES)
+	without_room = second.slice(1).map(func(a): return [a[0], a[1]])
+	var right: float = _size().x - safe[2] - EDGE
+	var main_top := _main_bottom() - TARGET - 8.0
+	var left := right - MAIN_WIDTH
+	if not main.is_empty():
+		var bn := _add_button(main[0][0], main[0][1], role_of.call(main[0]), MAIN_WIDTH)
+		bn.position = Vector2(right - bn.size.x, main_top)
+		left = right - bn.size.x
+	if not second.is_empty():
+		var bn := _add_button(second[0][0], second[0][1], "game" if role_of.call(second[0]) in MAIN_ROLES else role_of.call(second[0]), SECOND_WIDTH)
+		bn.position = Vector2(right - bn.size.x, main_top - GAP - bn.size.y)
+		left = minf(left, bn.position.x)
+	_rest_the_turn_stick()
+	_place_beside(beside, left - GAP, main_top + 8.0)
+
+func _rest_the_turn_stick() -> void:
+	var from_the_edge := STICK_R * 1.4 if narrow() else MAIN_WIDTH + GAP + STICK_R * 1.5
+	rstick_rest = Vector2(_size().x - safe[2] - EDGE - from_the_edge, _fixed_base().y)
+
+func _place_beside(acts: Array, right: float, main_row_top: float) -> void:
+	var y := main_row_top
+	if state.has("turn") and not narrow():
+		y = rstick_rest.y - STICK_R - GAP * 2.0 - TARGET
 	var x := right
-	var row_h := 0.0
 	for a in acts:
-		var role := str(a[2]) if a.size() > 2 else "game"
-		var bn := _make_button(str(a[1]), role, str(a[0]))
-		if x - bn.size.x < safe[0] + EDGE and row_h > 0.0:
-			y -= row_h + GAP
+		var bn := _add_button(a[0], a[1], a[2])
+		if x - bn.size.x < safe[0] + EDGE:
 			x = right
-			row_h = 0.0
-		bn.position = Vector2(x - bn.size.x, y - bn.size.y)
+			y -= TARGET + GAP
+		bn.position = Vector2(x - bn.size.x, y)
 		x -= bn.size.x + GAP
-		row_h = maxf(row_h, bn.size.y)
-		buttons.append({"node": bn, "id": a[0], "role": role, "label": a[1]})
+
+func _place_left_and_time() -> void:
+	var foot: float = _size().y - safe[3] - EDGE
+	var x: float = safe[0] + EDGE
+	for a in state.get("left", []):
+		var bn := _add_button(a[0], a[1], "game", SECOND_WIDTH)
+		bn.position = Vector2(x, foot - bn.size.y)
+		x += bn.size.x + GAP
+	var steps: Array = state.get("time", [])
+	var wide := steps.size() * (TIME_SLOT.x + 4.0) - 4.0
+	var at := Vector2(safe[0] + EDGE, foot - STICK_R * 2.4 - GAP * 2.0 - TIME_SLOT.y) if narrow() else Vector2((_size().x - wide) * 0.5, foot - TIME_SLOT.y)
+	for step in steps:
+		var bn := _make_button(step[1], "util", step[0])
+		bn.size = TIME_SLOT
+		bn.position = at
+		at.x += TIME_SLOT.x + 4.0
+		if step[2]:
+			buttons.append({"node": bn, "id": step[0], "role": "util", "label": step[1]})
+		else:
+			bn.modulate.a = 0.35
+			buttons.append({"node": bn, "id": "", "role": "still", "label": step[1]})
 
 const BUTTON_ICON_PX := 21.0
 const BUTTON_PAD_PX := Vector2(9.0, 5.0)
@@ -683,9 +674,12 @@ func _make_button(text: String, role: String, id: String) -> Button:
 	bn.mouse_filter = Control.MOUSE_FILTER_IGNORE     # fingers are hit-tested here by touch index (multitouch), never by mouse emulation
 	var big := role in ["primary", "primary_game"]
 	var icon_px := BUTTON_ICON_PX + (3.0 if big else 0.0)
-	bn.draw.connect(func(): WfMenuIcons.put(bn, WfMenuIcons.of_action(id, text), Vector2(bn.size.x * 0.5, BUTTON_PAD_PX.y + icon_px * 0.5), icon_px, WfReviewGuide.C_TITLE))
+	if role == "corner":
+		icon_px = 0.0
+	else:
+		bn.draw.connect(func(): WfMenuIcons.put(bn, WfMenuIcons.of_action(id, text), Vector2(bn.size.x * 0.5, BUTTON_PAD_PX.y + icon_px * 0.5), icon_px, WfReviewGuide.C_TITLE))
 	bn.add_theme_font_size_override("font_size", 14 if big else 13)
-	var c: Color = WfReviewGuide.C_NEXT if big else (Color("5F5E5A") if role == "util" else (Color("3A8FD6") if role == "hold" else WfReviewGuide.C_NOW))
+	var c: Color = WfReviewGuide.C_NEXT if big else (Color("5F5E5A") if role in ["util", "corner"] else (Color("3A8FD6") if role == "hold" else WfReviewGuide.C_NOW))
 	var bg := Color(0.07, 0.08, 0.09, 0.78)
 	for st in ["normal", "hover", "pressed", "disabled"]:
 		var look := WfReviewGuide._box(bg, c, 10, 0)
@@ -697,8 +691,8 @@ func _make_button(text: String, role: String, id: String) -> Button:
 	for ink in ["font_color", "font_hover_color"]:
 		bn.add_theme_color_override(ink, WfReviewGuide.C_TITLE)
 	root.add_child(bn)
-	var h := TARGET + (8.0 if big else 0.0)
-	bn.size = Vector2(maxf(bn.get_combined_minimum_size().x + 4.0, TARGET if role == "util" else 72.0), h)
+	var h := CORNER_TARGET if role == "corner" else TARGET + (8.0 if big else 0.0)
+	bn.size = Vector2(maxf(bn.get_combined_minimum_size().x + 4.0, TARGET if role in ["util", "corner"] else 72.0), h)
 	return bn
 
 func _draw_pad() -> void:
@@ -739,7 +733,7 @@ const LOOK_HINT_FONT_PX := 14
 func _draw_look_hint(vs: Vector2) -> void:
 	var over_buttons := vs.y
 	for b in buttons:
-		if b.role != "util":
+		if b.role in MAIN_ROLES + ["game", "game_nav", "nav"]:
 			over_buttons = minf(over_buttons, _rect(b).position.y)
 	if over_buttons == vs.y:
 		return
@@ -772,11 +766,11 @@ func _switch(text: String, f: Callable, icon: String, spot: String, is_on: bool)
 
 ## Every control on the screen now: what it is called, where it stands and what it does.
 func _screen_now() -> Array:
-	var out := buttons.map(func(b): return {"id": b.id, "name": b.label, "rect": _rect(b), "icon": WfMenuIcons.of_action(str(b.id), str(b.label)), "what": _what_it_does(str(b.id))})
+	var out := buttons.filter(func(b): return b.role != "still").map(func(b): return {"id": b.id, "name": b.label, "rect": _rect(b), "icon": WfMenuIcons.of_action(str(b.id), str(b.label)), "what": _what_it_does(str(b.id))})
 	var vs := _size()
 	var stick_px := Vector2.ONE * STICK_R
 	if _turn_on():
-		out.push_front({"id": "rstick", "name": "Right thumb", "rect": Rect2(rstick_rest - stick_px, 2.0 * stick_px), "icon": "again", "what": "Turns you. Under More it can look around instead."})
+		out.push_front({"id": "rstick", "name": "Right thumb", "rect": Rect2(rstick_rest - stick_px, 2.0 * stick_px), "icon": "again", "what": "Turns you. Under Settings it can look around instead."})
 	elif I.look_wanted():
 		out.push_front({"id": "look", "name": "Drag", "rect": Rect2(vs * Vector2(0.46, 0.32), vs * Vector2(0.4, 0.3)), "icon": "look", "what": "Drag anywhere here to look around."})
 	if str(state.get("move", "")) != "":
@@ -793,8 +787,8 @@ static func _sentence(words: String) -> String:
 	return words.left(1).to_upper() + words.substr(1)
 
 func _what_it_does(id: String) -> String:
-	if id in ["touch.menu", "touch.help"]:
-		return {"touch.menu": "Everything else you can do here.", "touch.help": "This help and your settings."}[id]
+	if id in ["touch.menu", "touch.close"]:
+		return {"touch.menu": "Map, missions, other places, help and settings.", "touch.close": "Back to the game."}[id]
 	var what: String = HELP.get(id, I.action(id).get("what", ""))
 	for place_name in ["Helm: ", "EVA Operations: ", "Habitat Tour: "]:
 		what = what.trim_prefix(place_name)
@@ -848,12 +842,12 @@ const DISTANCE_SPOT := "RAM_FACE"
 
 func _list_the_assignments(group := "") -> void:
 	var far: bool = group == WfAssignments.DISTANCE
-	panel.begin("Distance and speed" if far else "Short assignments", WfAssignments.list_words(group), WfDistancePicture.new() if far else WfShipPicture.new())
+	panel.begin("Distance and speed" if far else "Short missions", WfAssignments.list_words(group), WfDistancePicture.new() if far else WfShipPicture.new())
 	for job in WfAssignments.offered(group):
 		_panel_button((WfMenuPlace.DONE if WfAssignments.times_done(job["id"]) > 0 else "") + job["title"], _answered.bind(WfAssignments.begin.bind(job["id"])),
 			job["icon"], job["at"], WfMenuPlace.Tone.PLAIN, job["asks"])
 	if group != "":
-		_panel_button("More assignments", _open.bind("assignments"), "ship")
+		_panel_button("More missions", _open.bind("assignments"), "ship")
 	elif not WfAssignments.offered(WfAssignments.DISTANCE).is_empty():
 		_panel_button("Distance and speed", _open.bind(WfAssignments.DISTANCE), "distance", DISTANCE_SPOT, WfMenuPlace.Tone.PLAIN, "Five questions about the way ahead")
 	if WfAssignments.under_way() == "":
@@ -902,21 +896,14 @@ func finish_welcome(pref: String) -> void:
 
 ## [the control it speaks of, icon, name, what it does]
 func _welcome_rows() -> Array:
-	var rest := [["touch.menu", "more", "More", "Everything else."], ["touch.help", "why", "Help", "This help and your settings."]]
-	if _help_is_under_more():
-		rest = [["touch.menu", "more", "More", "Everything else, and help."]]
+	var rest := [["touch.menu", "more", "Menu", "Map, missions, other places, help and settings."]]
 	if I.context == "helm":
-		return [["look", "look", "Drag", "Look around the ship. Two fingers bring it nearer."], ["helm.view", "watch", "View", "Watch from the lookout, a drone or the Yard."]] + rest
+		return [["look", "look", "Drag", "Look around the ship. Two fingers bring it nearer."], ["helm.onward", "course", "Lower right", "The next step of the flight."]] + rest
 	if I.experience == "exterior":
 		return [["stick", "flight", "Left thumb", "Fly forward, back and sideways. On magnetic boots it walks."], ["rstick", "again", "Right thumb", "Turn."],
-			["evaops.go", "course", "Fly there", "Takes you to the next stop by itself."]] + rest
+			["evaops.go", "course", "Lower right", "What comes next, by itself."]] + rest
 	return [["stick", "walk", "Left thumb", "Walk or climb."], ["look", "look", "Right thumb", "Look around."],
-		["exc.jump", "hands", "Buttons", "Appear when you can use them."]] + rest
-
-const HELP_LINES := [["thumbs", "hands", "Your thumbs"], ["senses", "look", "See and hear"], ["learn", "lessons", "Find out more"]]
-const OUTSIDE_LINES := [["you", "outside", "You"], ["drone", "drone", "The drone"], ["ship", "ship", "The ship and the task"]]
-const OUTSIDE_SHIP := ["evaops.helm", "evaops.frame", "evaops.scenario", "evaops.training", "evaops.reset", "evaops.checkpoint"]
-const OUTSIDE_DRONE := ["evaops.help", "evaops.fault", "evaops.drone", "evaops.dock", "evaops.arms", "evaops.gripper", "evaops.autopilot"]
+		["exc.jump", "hands", "Lower right", "What you can do right here."]] + rest
 
 func _show_panel() -> void:
 	panel.visible = true
@@ -928,39 +915,134 @@ func _show_panel() -> void:
 				_show_the_assignment(mode == "reason")
 			_hand_the_keyboard_the_first_button()
 		"welcome":
-			panel.begin("Your controls", "Hold the phone sideways for the widest view." if narrow() else "", WfWelcomePicture.new(_size(), seen_screen, _welcome_rows()))
+			panel.begin("Your controls", "Turn your phone for a wider view." if narrow() else "", WfWelcomePicture.new(_size(), seen_screen, _welcome_rows()))
 			_panel_button("Start", finish_welcome.bind("SUGGESTED"), "run", "", WfMenuPlace.Tone.MAIN)
 			_panel_button("Start with sound", _start_with_sound, "sound")
 		"help":
 			_show_help()
 		"sound":
 			show_sound_on(panel, _press_sound_row)
+			_back_to("settings")
 			_close_button()
 		"menu":
-			_show_more()
+			_show_menu()
+		"missions":
+			_show_missions()
+		"places":
+			_list("Other places", WfGameMenu.of_group(_offered(), "places"), "menu")
+		"settings":
+			_show_settings()
+		"view":
+			_list("View", WfGameMenu.of_group(_offered(), "view"), "settings")
+		"more":
+			_show_more_settings()
+		"controls":
+			_show_your_controls()
+		"flying", "suit", "drone", "practice":
+			_list(WfGameMenu.EXPERT_GROUPS.filter(func(group): return group[0] == mode)[0][2], WfGameMenu.of_group(_offered(), mode), "more")
 	_layout_panel.call_deferred()
 
-func _show_help() -> void:
-	var screen := WfScreenPicture.new(_size(), seen_screen, HELP_LINES, help_picked)
-	screen.tell_picked = func(i: int): help_picked = i
-	panel.begin("Your screen", "Press a control on the small screen to see what it does." if not seen_screen.is_empty() else "", screen)
-	_panel_button("Look speed: ×%.2f" % I.touch_look, _cycle_look, "look", "thumbs")
-	_panel_button("Stick: %s" % I.touch_stick, _cycle_stick, "stick", "thumbs")
-	_panel_button("Touch controls: %s" % I.touch_controls, _cycle_controls, "hands", "thumbs")
-	_switch("Tips: %s" % ("on" if I.preference != "EXPERIENCED" else "off"), _cycle_tips, "tips", "thumbs", I.preference != "EXPERIENCED")
-	_panel_button("Graphics: %s" % I.quality.setting_label(), func(): I.quality.next_setting(); _show_panel(), "picture", "senses")
-	_switch("Sound: %s" % WfSound.value_text("on"), _open.bind("sound"), "sound" if WfSound.on else "silent", "senses", WfSound.on)
-	if bool(_js("!!window.wayfarerCanFull && !document.fullscreenElement", false)):
-		_panel_button("Full screen", func(): close_panel(); _js("window.wayfarerFull()", null), "expand", "senses")
+## What the scene offers beside its buttons, and what found no room on the screen.
+func _offered() -> Array:
+	var ids := {}
+	var out := []
+	for item in without_room + state.get("menu", []):
+		if not ids.has(item[0]):
+			ids[item[0]] = true
+			out.append(item)
+	return out
+
+func _show_menu() -> void:
+	panel.begin("Menu", "", WfListPicture.new())
+	var map := WfGameMenu.of_group(_offered(), "map")
+	var way := {"map": _menu_pick.bind(map[0][0]) if not map.is_empty() else Callable(), "missions": _open.bind("missions") if _has_missions() else Callable(),
+		"places": _open.bind("places") if not WfGameMenu.of_group(_offered(), "places").is_empty() else Callable(), "help": open_help, "settings": _open.bind("settings")}
+	for line in WfGameMenu.LINES:
+		var goes: Callable = way[line[0]]
+		var place := _panel_button(line[2], goes if goes.is_valid() else Callable(self, "_stay"), line[1], line[0], WfMenuPlace.Tone.PLAIN,
+			line[3] if goes.is_valid() else "End the mission first" if line[0] == "places" and WfAssignments.under_way() != "" else "Not here")
+		if not goes.is_valid():
+			place.disabled = true
+			place.modulate.a = 0.45
+	_close_button()
+
+func _stay() -> void:
+	pass
+
+func _has_missions() -> bool:
+	return _assignments_fit_here() or not WfGameMenu.of_group(_offered(), WfGameMenu.WHAT_ELSE).is_empty()
+
+func _back_to(where: String) -> void:
+	_panel_button("Back", _open.bind(where), "previous")
+
+func _list(head: String, items: Array, back: String) -> void:
+	panel.begin(head, "", WfListPicture.new())
+	_add_choices(items)
+	_back_to(back)
+	_close_button()
+
+func _add_choices(items: Array) -> void:
+	for item in items:
+		var words := str(item[1])
+		var value := words.get_slice(WfMenuPlace.VALUE_AFTER, 1) if words.contains(WfMenuPlace.VALUE_AFTER) else ""
+		_panel_button(words, _menu_pick.bind(str(item[0])), WfMenuIcons.of_action(str(item[0]), words), "list",
+			{"on": WfMenuPlace.Tone.ON, "off": WfMenuPlace.Tone.OFF}.get(value, WfMenuPlace.Tone.PLAIN))
+
+func _show_missions() -> void:
+	var here := WfGameMenu.of_group(_offered(), WfGameMenu.WHAT_ELSE)
+	panel.begin("Missions", "", WfListPicture.new())
+	_add_choices(here)
 	if _assignments_fit_here():
-		_panel_button("Short assignments", open_assignments, "tasks", "learn")
-	if state.has("menu"):
-		_panel_button("More actions", _open.bind("menu"), "more", "learn")
-	else:
-		for u in util_without_room:
-			_panel_button(str(u[1]), _menu_pick.bind(str(u[0])), WfMenuIcons.of_action(str(u[0])), "learn")
-	_panel_button("Replay lessons", func(): I.replay_lessons(); _show_panel(), "lessons", "learn")
-	_panel_button("Keyboard and controller", func(): close_panel(); I.overlay.open_codex(), "keys", "learn")
+		_panel_button("Short missions" if WfAssignments.under_way() == "" else "Your mission", open_assignments, "tasks", "list", WfMenuPlace.Tone.PLAIN,
+			"A few minutes each" if WfAssignments.under_way() == "" else WfAssignments.title())
+	_back_to("menu")
+	_close_button()
+
+func _show_help() -> void:
+	var screen := WfScreenPicture.new(_size(), seen_screen, [["learn", "lessons", "Once more"]], help_picked)
+	screen.tell_picked = func(i: int): help_picked = i
+	panel.begin("Help", "Press a control on the small screen to see what it does." if not seen_screen.is_empty() else "", screen)
+	_panel_button("Show the first tips again", func(): I.replay_lessons(); close_panel(), "lessons", "learn")
+	_back_to("menu")
+	_close_button()
+
+func _show_settings() -> void:
+	panel.begin("Settings", "", WfListPicture.new())
+	var views := WfGameMenu.of_group(_offered(), "view")
+	if views.size() == 1:
+		_add_choices(views)
+	elif not views.is_empty():
+		_panel_button("View", _open.bind("view"), "film", "list")
+	_switch("Sound: %s" % WfSound.value_text("on"), _open.bind("sound"), "sound" if WfSound.on else "silent", "list", WfSound.on)
+	_panel_button("Graphics: %s" % I.quality.setting_label(), func(): I.quality.next_setting(); _show_panel(), "picture", "list")
+	_panel_button("Look speed: ×%.2f" % I.touch_look, _cycle_look, "look", "list")
+	_switch("Tips: %s" % ("on" if I.preference != "EXPERIENCED" else "off"), _cycle_tips, "tips", "list", I.preference != "EXPERIENCED")
+	if bool(_js("!!window.wayfarerCanFull && !document.fullscreenElement", false)):
+		_panel_button("Full screen", func(): close_panel(); _js("window.wayfarerFull()", null), "expand", "list")
+	_panel_button("More settings", _open.bind("more" if _expert_groups().size() > 1 else "controls"), "more", "list")
+	_back_to("menu")
+	_close_button()
+
+func _expert_groups() -> Array:
+	return WfGameMenu.EXPERT_GROUPS.filter(func(group): return group[0] == "controls" or not WfGameMenu.of_group(_offered(), group[0]).is_empty())
+
+func _show_more_settings() -> void:
+	panel.begin("More settings", "", WfListPicture.new())
+	for group in _expert_groups():
+		_panel_button(group[2], _open.bind(group[0]), group[1], "list")
+	_back_to("settings")
+	_close_button()
+
+func _show_your_controls() -> void:
+	panel.begin("Your controls", "", WfListPicture.new())
+	_panel_button("Stick: %s" % I.touch_stick, _cycle_stick, "stick", "list")
+	_panel_button("Touch controls: %s" % I.touch_controls, _cycle_controls, "hands", "list")
+	if state.get("turn", []).size() == 4:
+		_add_choices([["touch.right", "Right thumb: %s" % ("looks" if right_look else "turns")]])
+	_add_choices(WfGameMenu.of_group(_offered(), "controls"))
+	if not primary or not Input.get_connected_joypads().is_empty():
+		_panel_button("Keyboard and controller", func(): close_panel(); I.overlay.open_codex(), "keys", "list")
+	_back_to("more" if _expert_groups().size() > 1 else "settings")
 	_close_button()
 
 ## The same sound map serves a finger here and the keyboard in the control overlay.
@@ -975,24 +1057,7 @@ static func show_sound_on(sheet: WfMenuSheet, press: Callable) -> void:
 		place.pressed.connect(press.bind(id))
 		sheet.add(place)
 
-func _show_more() -> void:
-	var items: Array = util_without_room + state.get("menu", [])
-	if _help_is_under_more():
-		items.push_front(["touch.help", "Help and settings"])
-	if state.get("turn", []).size() == 4:
-		items.append(["touch.right", "Right thumb: %s" % ("looks" if right_look else "turns")])
-	var flight := WfSession.flight as WfVoyage
-	var at_the_helm: bool = I.context == "helm" and flight != null
-	panel.begin("More", "", WfCoursePicture.new(flight) if at_the_helm else WfLinesPicture.new(state.get("menu_lines", OUTSIDE_LINES)))
-	for m in items:
-		var id := str(m[0])
-		var spot: String = WfCoursePicture.SPOT_OF.get(id, "") if at_the_helm else "ship" if id in OUTSIDE_SHIP else "drone" if id in OUTSIDE_DRONE else "you"
-		spot = state.get("menu_spots", {}).get(id, spot)
-		var value := str(m[1]).get_slice(WfMenuPlace.VALUE_AFTER, 1) if str(m[1]).contains(WfMenuPlace.VALUE_AFTER) else ""
-		_panel_button(str(m[1]), _menu_pick.bind(id), WfMenuIcons.of_action(id, str(m[1])), spot, {"on": WfMenuPlace.Tone.ON, "off": WfMenuPlace.Tone.OFF}.get(value, WfMenuPlace.Tone.PLAIN))
-	_close_button()
-
-## A More item: close the panel (the scene runs again), then the action reaches the scene like its key.
+## A line of the menu: close the panel (the scene runs again), then the action reaches the scene like its key.
 func _menu_pick(id: String) -> void:
 	close_panel()
 	_fire({"id": id})

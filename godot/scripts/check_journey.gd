@@ -7,7 +7,7 @@ extends WfInspectionCheck
 
 const SAME_PLACE_M := 1.5
 const FLIGHT_STEP_S := 60.0
-const SEEN := "SECTOR_B2"
+const SEEN := "SECTOR_A2"
 
 var voyage: WfVoyage
 
@@ -104,7 +104,7 @@ func _leave_the_yard(walk) -> void:
 	_expect(voyage.phase == "MOORED" and WfSession.flight == voyage, "the followed ship is still moored at the Yard")
 	WfInput.trigger("helm.clear")
 	await _ticks(3)
-	_expect(not helm.hud.visible and not helm.map.visible and helm.touch_state()["utility"].size() == 1, "one press clears the view at the helm")
+	_expect(not helm.hud.visible and not helm.map.visible and helm.touch_state()["close"][0] == "helm.clear", "one press clears the view at the helm")
 	WfInput.trigger("helm.clear")
 	await _ticks(3)
 	_expect(helm.hud.visible, "the same press brings the panels back")

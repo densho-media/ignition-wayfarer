@@ -79,6 +79,7 @@ var rail: WfRailGrip
 var airlock: WfAirlockPassage
 var ring_exit: WfRingExit
 var arrival := WfViewCarry.new()
+var opening: WfOpeningPicture
 var drone_station: WfDroneStation
 var easy: WfEasyFlight
 var stick_view: WfStickView
@@ -247,6 +248,8 @@ func _begin() -> void:
 		start_walkway(false)
 	elif start_kind == "TOUR":
 		start_tour()
+		tour.wait_before_the_hatch()
+		opening.begin()
 	elif start_kind == WfRingExit.START:
 		if WfRingExit.came_through_the_roof():
 			ring_exit.come_out(WfSession.ring_exit["outside"])
@@ -368,6 +371,8 @@ func _guidance() -> void:
 	pointer.host = self
 	pointer.camera = cam
 	layer.add_child(pointer)
+	opening = WfOpeningPicture.new(self)
+	layer.add_child(opening)
 
 ## The suit and drone visuals: the exported canonical GLBs when the package carries them, else labelled proxies of the same size.
 func _visual(paths: Array) -> Node3D:
@@ -1222,6 +1227,7 @@ func _camera() -> void:
 	_place_the_camera()
 	airlock.ease_the_view(cam, get_process_delta_time())
 	arrival.ease(cam, get_process_delta_time())
+	opening.look(cam, get_process_delta_time())
 
 func _place_the_camera() -> void:
 	var lk := WfInput.take_look()
@@ -1530,16 +1536,18 @@ func do_action(id: String) -> void:
 # --------------------------------------------------------------------------------------------------------------------------- touch
 ## MOB-002 touch controls now (wf_touch.gd draws and routes them; every button sends the same registry action as its key, so the
 ## same checks apply): the left stick translates (or walks on the boots), the right stick turns, the buttons are the actions that can
-## act here, and More holds the rest of the keyboard list. Display and routing only: no physics input differs from a key press.
+## act here, and the menu holds the rest of the keyboard list. Display and routing only: no physics input differs from a key press.
 func touch_state() -> Dictionary:
 	if pkg.is_empty():
 		return {}
 	if ring_exit.on():
 		return ring_exit.touch_state()
 	if map_is_open():
-		return {"move": "", "look": false, "actions": [], "utility": [["evaops.map", "Close map"]], "probe": touch_probe}
+		return {"move": "", "look": false, "actions": [], "close": ["evaops.map", "Close"], "probe": touch_probe, "panels": [ship_map.go]}
 	if airlock.inside():
 		return airlock.touch_state()
+	if opening.is_on():
+		return {"move": "", "look": false, "actions": [], "probe": touch_probe}
 	var c := _ctl()
 	var acts := _buttons_now()
 	var util := _switches_now()
@@ -1547,16 +1555,16 @@ func touch_state() -> Dictionary:
 	var menu := _more_buttons(c).filter(func(b): return b[0] not in shown)
 	var help := [
 		"Left thumb: fly forward, back and sideways; on magnetic boots it walks.",
-		"Right thumb: turn; on the boots it turns your feet. More switches it to looking around.",
-		"Lift your thumb and you stop by yourself. Real flight, without that help, is under More.",
+		"Right thumb: turn; on the boots it turns your feet. Settings can switch it to looking around.",
+		"Lift your thumb and you stop by yourself. Real flight, without that help, is under Settings.",
 		"Buttons appear only when they can act: Grab near a hold, Release while holding on."]
 	return {"move": "2d", "look": true, "turn": ["evaops.yaw_left", "evaops.yaw_right", "evaops.pitch_up", "evaops.pitch_down"],
-		"actions": acts, "utility": util, "menu": menu, "help": help, "help_in_more": true, "waits_for_the_first_move": not hud.begun, "probe": touch_probe, "panels": hud.panels(),
-		"local": {"evaops.vertical": func(): shows_vertical_buttons = not shows_vertical_buttons}}
+		"actions": acts, "menu": util + menu, "help": help, "waits_for_the_first_move": not hud.begun, "probe": touch_probe, "panels": hud.panels(),
+		"local": {"evaops.vertical": func(): shows_vertical_buttons = not shows_vertical_buttons, "evaops.look_around": tour.look_around}}
 
 func _buttons_now() -> Array:
 	var c := _ctl()
-	var acts := _astronaut_buttons() if active == "suit" else _drone_buttons()
+	var acts := _astronaut_buttons() if active == "suit" else _drone_buttons() + [["evaops.astronaut", "Astronaut", "game"]]
 	if drone_station.use_label() != "" and drone_station.in_reach():
 		acts.append(["evaops.dock", drone_station.use_label(), "game"])
 	elif not drone_parked and (active == "drone" or _wants_the_dock_button()):
@@ -1579,7 +1587,7 @@ func _switches_now() -> Array:
 
 const SEES_THE_RACK_WITHIN_M := 5.0
 
-## What the astronaut can do at this place now, the next thing first. Everything else stands under More.
+## What the astronaut can do at this place now, the next thing first. Everything else stands in the menu.
 func _astronaut_buttons() -> Array:
 	var acts := []
 	var flying_the_tour := tour.touring and backpack.worn
@@ -1587,6 +1595,7 @@ func _astronaut_buttons() -> Array:
 	if flying_the_tour:
 		if tour.viewing >= 0 and not tour.complete():
 			acts.append(["evaops.next", "Next stop", "primary_game"])
+			acts.append(["evaops.look_around", "Look around", "game"])
 		elif not tour.resting():
 			acts.append(["evaops.go", _go_label(), "primary_game"])
 		if not suit.held and not hold.is_empty() and not tour.travelling and suit.linear_velocity.length() < SLOW_ENOUGH_TO_GRAB_M_S:
@@ -1597,7 +1606,7 @@ func _astronaut_buttons() -> Array:
 	if _next_is_the_ring_exit():
 		acts.append(["evaops.next", "To the ring exit", "game"])
 	if suit.held and not scenario.stays_on_the_rail() or not suit.held and not hold.is_empty():
-		acts.append(["evaops.grab", "Release" if suit.held else "Grab", "primary_game"])
+		acts.append(["evaops.grab", "Release" if suit.held else "Grab", "game"])
 	if suit.boots != null and suit.boots.count() > 0 or scenario.asks_for("evaops.push") and suit.held:
 		acts.append(["evaops.push", "Push off", "game"])
 	if suit.boots != null and (suit.boots.armed or not suit.held and easy.over_the_walkway()):
@@ -1624,9 +1633,9 @@ func _drone_buttons() -> Array:
 	if dops.mode == WfDroneOps.Mode.TO_SITE or WfInspection.sends_the_drone(self):
 		acts.append(["evaops.go", _go_label(), "primary_game" if acts.is_empty() else "game"])
 	if dops.arms_deployed or scenario.asks_for("evaops.arms") or drone.global_position.distance_to(world.station["rack"]) < SEES_THE_RACK_WITHIN_M:
-		acts.append(["evaops.arms", "Arms in" if dops.arms_deployed else "Arms out", "game"])
+		acts.append(["evaops.arms", "Arms in" if dops.arms_deployed else "Arms out", "special"])
 	if dops.arms_ready():
-		acts.append(["evaops.gripper", "Let go" if dops.holding != null else "Grip", "game"])
+		acts.append(["evaops.gripper", "Let go" if dops.holding != null else "Grip", "special"])
 	return acts
 
 func _wants_the_dock_button() -> bool:
@@ -1650,7 +1659,7 @@ func _use_label() -> String:
 	return "Check" if suit.held and _holds_fixture() else ""
 
 func _more_buttons(c: WfEvaControl) -> Array:
-	var menu := [["evaops.map", "Map"], ["evaops.exit", "Go inside"]]
+	var menu := [["evaops.map", "Map"], ["evaops.exit", "Inside"]]
 	if tour.touring and backpack.worn:
 		menu.append_array([["evaops.go", "Fly there"], ["evaops.next", "Another stop"],
 			["evaops.fast", "Long stretches: %s" % ("fast" if tour.time_runs_fast else "normal time")]])
@@ -1664,7 +1673,7 @@ func _more_buttons(c: WfEvaControl) -> Array:
 		["evaops.details", "All readings: %s" % ("on" if hud.shows_details else "off")],
 		["evaops.camera", "Camera: next view"],
 		["evaops.vertical", "Up and Down buttons: %s" % ("on" if shows_vertical_buttons else "off")],
-		["evaops.helm", "Go to the helm"],
+		["evaops.helm", "Helm"],
 		["evaops.backpack", "Flight backpack: put back" if backpack.worn else "Flight backpack: put on"],
 		["evaops.speed", "Travel speed: %.1f m/s" % tour.speed_m_s()],
 		["evaops.guide", "Pointer and stops: %s" % ("on" if tour.guide_on else "off")],
@@ -1720,7 +1729,7 @@ func _steer_the(body: String) -> void:
 func _ctl() -> WfEvaControl:
 	return suit_ctl if active == "suit" or docked or drone_parked else drone_ctl
 
-## The words a touch screen shows for an action at this moment: its button, or its line under More.
+## The words a touch screen shows for an action at this moment: its button, or its line in the menu.
 func _name_on_the_screen(id: String) -> String:
 	if id == "evaops.interact" and airlock.use_label() != "":
 		return airlock.use_label()
@@ -1731,7 +1740,7 @@ func _name_on_the_screen(id: String) -> String:
 			return button[1]
 	for line in _more_buttons(_ctl()):
 		if line[0] == id:
-			return "More > " + str(line[1]).get_slice(":", 0)
+			return "Menu > " + str(line[1]).get_slice(":", 0)
 	return ""
 
 func key(id: String) -> String:
@@ -2183,7 +2192,7 @@ func start_tour() -> void:
 func _look_toward_the_first_waypoint() -> void:
 	cam_dist = FLYING_VIEW_M
 	eye.look_toward((tour.way[tour.leg] as Vector3) - suit.global_position, suit_frame().basis)
-	view_is_chosen = true
+	view_is_chosen = false
 
 func _view_from_outside_the_hatch() -> void:
 	cam_yaw = 0.0

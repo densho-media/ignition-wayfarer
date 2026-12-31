@@ -151,12 +151,14 @@ function leaveTrace() {
 
 // ---- the visit to Luna Yard (#180) ----------------------------------------------------------------------------------------------------
 const yardModule = () => (opening ??= import('./build-yard.js').catch(err => { opening = null; throw err; }));
+const FIRST_SHIFT = '#first-shift';
 let visitWanted = false, playOnArrival = false;
 function showMode() {
   $('seqview').hidden = visitWanted;
   $('visit').hidden = !visitWanted;
   $('load').hidden = visitWanted;
   stage.classList.toggle('visiting', visitWanted);
+  document.body.classList.toggle('on-visit', visitWanted);
   placeViewRow();
   canvas.setAttribute('aria-label', visitWanted ? 'The visit to Luna Yard' : 'The ship as built up to the selected step');
   if (renderer) layout();
@@ -577,8 +579,11 @@ async function init() {
   select(fromHash(), false);
   if (stageHash() >= 0) trace(stageHash(), false);
   traceMarks();
+  const startShift = () => { openVisit({ joinsShift: true }, false); retryOrStart(); };
   if (visitStop()) openVisit(visitAt(), false);
-  for (const b of document.querySelectorAll('.modes button')) b.addEventListener('click', () => { if (b.dataset.mode === 'visit') openVisit({}, true); else if (visitWanted) endVisit(); });
+  for (const b of document.querySelectorAll('.modes button')) b.addEventListener('click', () => {
+    if (b.dataset.mode === 'visit') { openVisit({}, true); retryOrStart(); } else if (visitWanted) endVisit();
+  });
   $('vload').addEventListener('click', () => { playOnArrival = true; openVisit({}, true); retryOrStart(); });
   $('vleave').addEventListener('click', endVisit);
   for (const li of document.querySelectorAll('#tstages .tstage')) li.querySelector('button').addEventListener('click', () =>
@@ -616,7 +621,7 @@ async function init() {
   $('load').addEventListener('click', retryOrStart);
   window.addEventListener('resize', () => { if (!renderer) return; layout(); if (visit) visit.refresh(); else if (loaded && !visitWanted) show(false); wake(); });
   document.addEventListener('visibilitychange', wake);
-  window.addEventListener('hashchange', () => { if (visitStop()) openVisit(visitAt(), false); else if (stageHash() >= 0) trace(stageHash(), false); else if (!location.hash.startsWith('#trace')) select(fromHash(), false); });
+  window.addEventListener('hashchange', () => { if (location.hash === FIRST_SHIFT) startShift(); else if (visitStop()) openVisit(visitAt(), false); else if (stageHash() >= 0) trace(stageHash(), false); else if (!location.hash.startsWith('#trace')) select(fromHash(), false); });
   window.addEventListener('pagehide', () => {
     if (loaded) remember(location.hash);
     loaded = false;
@@ -627,6 +632,7 @@ async function init() {
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   window.buildSeq = { ready: false, listed: true, start, visit: () => visit?.report() ?? null };
   const returned = ['back_forward', 'reload'].includes(performance.getEntriesByType('navigation')[0]?.type);
-  if (returned && history.state?.live) start();
+  if (location.hash === FIRST_SHIFT) startShift();
+  else if (returned && history.state?.live) start();
 }
 init().catch(err => { $('caption').textContent = `The build sequence could not load: ${err.message || err}`; });

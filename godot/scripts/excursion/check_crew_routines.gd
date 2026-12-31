@@ -35,6 +35,7 @@ func run(host: WfExcursion) -> void:
 			rings = [WfFrames.ring_index("RING_" + a.trim_prefix("--ring="))]
 	RenderingServer.render_loop_enabled = shots_dir == ""
 	h.mentor.kept["met"] = true
+	WfExcursionCheck.count_rooms_as_seen(h.tour)
 	await _ticks(30)
 	if h.mentor.crew == null or h.mentor.engineer == null:
 		_fail("the crew is not in the walk")

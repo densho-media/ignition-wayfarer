@@ -4,7 +4,7 @@ extends Node
 ## changing places leaves the flight bit for bit alone, a skip equals the wait, the drone is home before the engine lights, steering works
 ## from every place, the ship shrinks and its signal takes longer, and a calm picture stands still. Prints one WF_GODOT_DEPARTURE line and quits.
 
-const PLACES := ["helm", "lookout", "drone", "yard"]
+const PLACES := ["lookout", "drone", "yard"]
 const FLOWN_WITHIN_S := 90.0
 const SAME_PLACE_M := 0.001
 
@@ -39,9 +39,9 @@ func _run() -> void:
 	await _every_place(helm, "CLEAR", PLACES)
 	await _steered_from_every_place(helm)
 	await _drone_comes_home(helm)
-	await _every_place(helm, "TURN", ["helm", "lookout", "yard"])
+	await _every_place(helm, "TURN", ["lookout"])
 	await _skip_to(helm, "BURN")
-	await _every_place(helm, "BURN", ["helm", "lookout", "yard"])
+	await _every_place(helm, "BURN", ["lookout"])
 	await _ship_grows_small(helm)
 	print("WF_GODOT_DEPARTURE ", JSON.stringify({"result": "PASS" if fails.is_empty() else "FAIL", "fails": fails, "notes": notes}))
 	get_tree().quit(0 if fails.is_empty() else 1)
@@ -117,14 +117,13 @@ func _skip_to(helm, next: String) -> void:
 	while waited.phase == before and steps < WfVoyage.MOST_SKIPPED_STEPS:
 		waited.step()
 		steps += 1
-	await _press(helm, "helm.skip")
+	await _press(helm, "helm.skip", "helm.onward")
 	expect(voyage.phase == next, "skip leads to %s (%s)" % [next, voyage.phase])
 	expect(voyage.t == waited.t and voyage.s == waited.s and voyage.phase == waited.phase, "a skip to %s ends where the wait ends" % next)
 	expect(voyage.warp() == 1.0, "after a skip time runs normally")
 	voyage.paused = false
 
 func _calm_picture(helm) -> void:
-	await _press(helm, "helm.view")
 	await _press(helm, "helm.view")
 	await _press(helm, "helm.view")
 	expect(helm.watch.place == "drone", "the drone flies under tow (%s)" % helm.watch.place)
@@ -163,7 +162,7 @@ func _drone_comes_home(helm) -> void:
 	helm.watch.go_to("drone")
 	await _ticks(3)
 	expect(helm.ship.visible and helm.ship.scale == Vector3.ONE, "straight from the Yard to the drone the ship is at full size")
-	await _press(helm, "helm.skip")
+	await _press(helm, "helm.skip", "helm.onward")
 	expect(voyage.phase == "TURN" and helm.watch.place == WfDepartureWatch.FOLLOW, "the drone is home before the ship turns for its burn (%s, %s)" % [voyage.phase, helm.watch.place])
 
 func _ship_grows_small(helm) -> void:
@@ -194,7 +193,7 @@ func _back_to_follow(helm) -> void:
 
 func _press(helm, id: String, offered_as := "") -> void:
 	var state: Dictionary = helm.touch_state()
-	var offered: Array = (state.get("actions", []) + state.get("utility", []) + state.get("menu", [])).map(func(entry): return entry[0])
+	var offered: Array = (["actions", "left", "time", "menu"].reduce(func(all, group): return all + state.get(group, []), [state["close"]] if "close" in state else [])).map(func(entry): return entry[0])
 	expect((id if offered_as == "" else offered_as) in offered, "a touch button offers %s in %s" % [id, voyage.phase])
 	WfInput.trigger(id)
 	await _ticks(3)

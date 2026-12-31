@@ -7,7 +7,7 @@ const tonnes = t => (Math.round(t / 100) * 100).toLocaleString('en');
 
 askQuestion({
   steps: [
-    { say: 'This ship is far too big to launch from the ground. It is put together in space, near the Moon.' },
+    { where: 'ship', say: 'This ship is far too big to launch from the ground. It is put together in space, near the Moon.' },
     { go: 'Start with the frame', say: 'First comes the frame, a long backbone with beams around it. Every other part hangs on it.', show: () => sim().tell(['P1']) },
     { go: 'Add the engines', say: 'The engines go on while the back is still open. Later nobody could get them in.', show: () => sim().tell(['P2', 'P3']) },
     { go: 'Add the radiators', say: 'The large blades are radiators. They send the heat of the engines away into space.', show: () => sim().tell(['P4', 'P5']) },

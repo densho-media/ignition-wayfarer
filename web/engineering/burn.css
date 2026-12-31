@@ -47,5 +47,10 @@
 .burn .b-anat .lever { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; font-size: 13px; } .burn .b-anat .lever input { width: 100%; }
 .burn #a-views { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; } .burn #a-views button { min-height: 32px; padding: 4px 10px; font-size: 13px; }
 
-.burn #b-chap { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0 0 8px; } .burn #b-chap button { min-height: 30px; padding: 3px 12px; font-size: 13px; } .burn #b-chap button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink-strong); }
-@media (pointer: coarse) { .burn #b-chap button, .burn #a-views button, .burn .b-set button { min-height: 44px; } }
+.burn #b-chapter { margin: 0 0 4px; }
+.burn #b-chap { margin: 0 0 8px; }
+.burn #b-chap summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; color: var(--accent); }
+.burn .b-chapters { display: grid; gap: 6px; }
+.burn .b-chapters button { min-height: 44px; padding: 6px 12px; font-size: 14px; text-align: left; }
+.burn .b-chapters button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink-strong); }
+@media (pointer: coarse) { .burn #a-views button, .burn .b-set button { min-height: 44px; } }

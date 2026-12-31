@@ -1233,6 +1233,34 @@
      "digest": "410aa091f528"
     }
    }
+  },
+  "sim-dust-watch": {
+   "class": "SIM",
+   "alt": "The dust watch simulation: the telescopes on arms behind the front of Wayfarer look far ahead",
+   "method": "Chrome: engineering/dust-watch/, one telescope looking ahead, the 3D view without the words",
+   "source_size": [
+    1545,
+    612
+   ],
+   "files": {
+    "sim-dust-watch-480.webp": {
+     "bytes": 2878,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-dust-watch-960.webp": {
+     "bytes": 7236,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "ec72fc7"
   }
  }
 }

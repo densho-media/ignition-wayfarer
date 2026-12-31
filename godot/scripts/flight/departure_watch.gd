@@ -51,7 +51,10 @@ func from_the_yard() -> bool:
 	return place == "yard"
 
 func offered() -> Array:
-	return ORDER.filter(func(name): return name != "drone" or drone_may_fly())
+	return ORDER.filter(func(name): return name != "helm" and (name != "drone" or drone_may_fly()) and (name != "yard" or _yard_is_near()))
+
+func _yard_is_near() -> bool:
+	return _helm.voyage_helm.yard_pose()["far_m"] < WfVoyageHelm.YARD_SEEN_WITHIN_M
 
 ## The drone keeps to the rule of the spacewalk: engine off, and home before the ship turns for a burn.
 func drone_may_fly() -> bool:

@@ -1,7 +1,8 @@
-// WEB-002 click-to-load launcher, shared by interior/, exterior/ and sets/ (play/ itself redirects to ../explore/).
+// WEB-002 click-to-load launcher, shared by experience/, interior/, exterior/, helm/ and sets/ (play/ itself redirects to ../explore/).
 // Before a press the page fetches only play.json; both experiences live in one content-named package, and the hash picks the start
 // (shell.html, godot/scripts/web_page.gd).
 //   wayfarerLaunch({ hash: '' | '#exterior', touch: true | false }); the page's own address #interior-room-a1 starts the walk in that room
+//   wayfarerDoors(links); a link with data-door="#interior" starts that game from the page it stands on, and leads to the start page where the game cannot run
 const PLAY_DIR = '../play/';
 const RELEASE_TRUSTED_MS = 60000;
 const PAGES_CACHE_LIFETIME_MS = 600000;
@@ -15,7 +16,9 @@ function wayfarerLaunch({ hash = '', touch }) {
   let opening = false;
   size.setAttribute('role', 'status');
 
-  const showSize = () => release.current().then(play => { if (!opening) size.textContent = downloadNote(play); }, showProblem);
+  const showSize = () => release.current().then(play => {
+    if (!opening) size.textContent = isDownloaded() ? 'Already on this device: it starts at once.' : downloadNote(play);
+  }, showProblem);
   function showProblem(problem) {
     if (problem.notInRelease && window.wosNoPlay) { console.info('play package:', problem.message); wosNoPlay('the interactive build is not part of this release'); }
     else if (!opening) size.textContent = `The ship package could not be reached (${problem.message}). Check your connection, then press a start button again.`;
@@ -35,11 +38,53 @@ function wayfarerLaunch({ hash = '', touch }) {
     button.disabled = notes.blocked;
     if (notes.blocked) { button.dataset.blocked = '1'; continue; }
     button.addEventListener('pointerdown', () => release.current().then(play => fetch(PLAY_DIR + play.entry)).catch(() => {}));
-    button.addEventListener('click', () => open(startHash));
+    button.addEventListener('click', () => open(button.dataset.goOn || startHash));
   }
   addEventListener('pageshow', e => { if (e.persisted) showSize(); });
   showSize();
   offerNewFlight(document.getElementById('new-flight'));
+}
+
+function wayfarerDoors(links) {
+  if (capabilityNotes(true).blocked) return;
+  const release = releaseLookup();
+  for (const link of links) link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    knock(link, release);
+  });
+}
+
+function knock(link, release) {
+  const row = link.closest('.scene-act');
+  if (row.dataset.busy) return;
+  const words = Object.assign(document.createElement('p'), { className: 'note', role: 'status' });
+  const settle = () => { words.remove(); delete row.dataset.busy; row.hidden = false; };
+  const enter = async () => {
+    words.textContent = 'Opening…';
+    try {
+      const entry = await servedEntry(release, link.dataset.door);
+      location.assign(PLAY_DIR + entry + link.dataset.door);
+    } catch (problem) {
+      if (problem.notInRelease) { location.assign(link.href); return; }
+      settle();
+      row.after(Object.assign(words, { textContent: 'The game could not be reached. Check your connection, then try again.' }));
+      setTimeout(() => words.remove(), 8000);
+    }
+  };
+  row.dataset.busy = 'yes';
+  row.after(words);
+  if (isDownloaded()) { enter(); return; }
+  release.current().then(play => {
+    const answer = (label, look, act) => Object.assign(document.createElement('button'), { type: 'button', className: look, textContent: label, onclick: act });
+    const answers = Object.assign(document.createElement('span'), { className: 'scene-act' });
+    const agree = answer('Download and start', '', () => { answers.remove(); enter(); });
+    answers.append(agree, answer('Not now', 'secondary', () => { settle(); link.focus(); }));
+    words.replaceChildren(`The game downloads once, ${downloadSize(play)}. After that it starts at once.`, answers);
+    row.hidden = true;
+    agree.focus({ preventScroll: true });
+  }, () => location.assign(link.href));
+  addEventListener('pageshow', event => { if (event.persisted) settle(); }, { once: true });
 }
 
 function releaseLookup() {
@@ -97,22 +142,22 @@ function prefetch(file) {
 
 const experienceOf = startHash => /helm/.test(startHash) ? 'helm' : /exterior/.test(startHash) ? 'exterior' : 'interior';
 
-function downloadNote(play) {
-  const mb = Object.values(play.bytes).reduce((a, b) => a + b, 0) / 1e6;
-  return `${mb.toFixed(0)} MB download when you press Start, once: later visits and the other experience reuse it.`;
-}
+const isDownloaded = () => LAST_START.read().files.length > 0;
+
+const downloadSize = play => `${(Object.values(play.bytes).reduce((a, b) => a + b, 0) / 1e6).toFixed(0)} MB`;
+
+const downloadNote = play => `The first start downloads ${downloadSize(play)}, once for all three games.`;
 
 function capabilityNotes(touch) {
   const gl = document.createElement('canvas').getContext('webgl2');
   const touchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches;
   const notes = [];
   if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
-  else notes.push('This browser did not provide WebGL 2, which the engine needs. Ship 3D may still work.');
+  else notes.push('This browser did not provide WebGL 2, which the game needs. The ship in 3D may still work.');
   if (!window.WebAssembly?.validate) notes.push('WebAssembly is unavailable.');
   if (touchOnly) notes.push(touch
-    ? 'Touch device: the game shows touch controls. It needs a recent phone and the download above; Ship 3D is the lighter choice.'
-    : 'Touch device: this experience is flown with a keyboard (thrusters on 12 keys); it has no touch controls yet. Explore Interior and '
-      + 'Ship 3D work with touch.');
+    ? ''
+    : 'This game needs a keyboard. The walk inside works with touch.');
   return { blocked: !gl, text: notes.join(' ') };
 }
 

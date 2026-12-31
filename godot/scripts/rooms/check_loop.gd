@@ -85,7 +85,7 @@ func _look(walk, at: Vector3) -> void:
 
 func _press(scene, label: String, id := "exc.use") -> bool:
 	var offers: Array = scene.touch_state().get("actions", []) + scene.touch_state().get("utility", []) + scene.touch_state().get("menu", [])
-	if not offers.any(func(act): return act[0] == id and (label == "" or act[1] == label)):
+	if not offers.any(func(act): return act[0] == id and (label == "" or act[1] in [label, WfExcursion._on_a_button(label)])):
 		fail("nothing offers '%s' (%s)" % [label, offers.map(func(act): return act[1])])
 		return false
 	if by_keys:
@@ -137,8 +137,10 @@ func _over_the_deck(walk, to: Vector3) -> Vector3:
 	return (to - walk.actor.global_position).slide(up)
 
 func _up_to_the_trunk(walk, k: int) -> bool:
-	if not await _walk_to(walk, WfDeckWay.ladder_foot(walk, k), func(): return walk.use_label() == WfExcursion.LADDER_LABEL):
-		return false
+	while walk.use_label() != WfExcursion.LADDER_LABEL:
+		if not await _walk_to(walk, WfDeckWay.ladder_foot(walk, k), func(): return walk.use_label() == WfExcursion.LADDER_LABEL or walk._walk_target() == "sight"):
+			return false
+		await _look_at_the_room_first(walk)
 	await _press(walk, WfExcursion.LADDER_LABEL)
 	var tube: WfLine = walk.lines["ACCESS_" + "AB"[k]]
 	walk.yaw = walk._look_along(-tube.tangent(walk.ls)).x
@@ -319,6 +321,11 @@ func _see_the_air_bay(walk) -> bool:
 	points.sheet.left.emit()
 	await _ticks(10)
 	return true
+
+func _look_at_the_room_first(walk) -> void:
+	if walk._walk_target() == "sight":
+		await _press(walk, "Look closer")
+		await _press(walk, "Next stop")
 
 func _choose_a_course(walk) -> void:
 	var table: WfNavigationTable = walk.ring_places.navigation

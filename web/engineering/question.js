@@ -2,6 +2,7 @@
 //
 // A step is { say, show, ask, go, facts, fiction }. `say` is the sentence and `show` sets the picture. `ask` is the "What if" that leads to the
 // step and `go` the words on its button (without them the button says Next). `facts` are the few values that matter now, as [name, value] pairs.
+// `where` opens a page with the whole ship and one part marked (a key of PLACES); the simulation is not needed for it.
 // `fiction` marks a picture that shows something nobody can build. `say` and `facts` may be functions; they run after `show`.
 const $ = id => document.getElementById(id);
 const STEP_ADDRESS = /^#step-(\d+)$/;
@@ -56,12 +57,38 @@ export function partNames(picture, shown = false) {
   return { place, button };
 }
 
+// Places on the ship-side picture in shares of its width and height, engines on the left and the front on the right.
+const PLACES = { ship: null, engines: ['Engines', 0.105, 0.45, 0.085], rings: ['Living rings', 0.64, 0.45, 0.075], shield: ['Bow Shield', 0.915, 0.45, 0.08] };
+const SHIP_FROM_THE_SIDE = width => new URL(`../thumbs/ship-side-${width}.webp`, import.meta.url).href;
+
+/** The first picture of a page: the whole ship with one part marked. Going on moves in on the part and uncovers the simulation. */
+function wholeShip(picture) {
+  const ring = element('span', { className: 'q-ring' }), name = element('b', { className: 'q-ring-name' });
+  const ship = element('div', { className: 'q-ship' }, element('img', { alt: '', width: 1920, height: 640, decoding: 'async' }), ring, name);
+  const cover = element('div', { className: 'q-where', hidden: true }, ship);
+  picture.append(cover);
+  return place => {
+    if (place === undefined) { cover.classList.add('moved-in'); return; }
+    const image = ship.firstChild, part = PLACES[place];
+    if (!image.src) { image.srcset = `${SHIP_FROM_THE_SIDE(960)} 960w, ${SHIP_FROM_THE_SIDE(1920)} 1920w`; image.sizes = '(min-width: 1240px) 1240px, 100vw'; image.src = SHIP_FROM_THE_SIDE(960); }
+    image.alt = `The whole ship from the side${part ? `, ${part[0]} marked` : ''}`;
+    ring.hidden = name.hidden = !part;
+    if (part) {
+      name.textContent = part[0];
+      for (const [property, share] of [['--x', part[1]], ['--y', part[2]], ['--r', part[3]]]) ship.style.setProperty(property, `${100 * share}%`);
+    }
+    cover.hidden = false;
+    cover.classList.remove('moved-in');
+  };
+}
+
 /** Runs the steps of a page. `open` makes the picture ready; with `opensAtOnce` it runs with the page, else on the first Next.
     `lab` runs when the full lab opens after a step was shown, so that the picture leaves that step. */
 export function askQuestion({ steps, open = async () => {}, opensAtOnce = false, lab = () => {} }) {
   const page = $('q'), picture = page.querySelector('[data-q="picture"]'), say = $('q-say'), ask = $('q-ask'), go = $('q-go'), back = $('q-back');
   const fiction = element('span', { className: 'q-fiction', textContent: '✦ Fiction', hidden: true }), facts = element('dl', { className: 'q-facts', hidden: true });
   picture.append(element('div', { className: 'q-over' }, facts, fiction));
+  const lookAtTheShip = wholeShip(picture);
   let at = 0, opening = null;
   const ready = () => opening ??= Promise.resolve(open()).catch(error => { opening = null; throw error; });
 
@@ -78,12 +105,14 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
     facts.hidden = !values.length;
     facts.replaceChildren(...values.map(([name, value]) => element('div', {}, element('dt', { textContent: name }), element('dd', { textContent: value }))));
     page.dataset.step = at + 1;
+    page.toggleAttribute('data-where', 'where' in step);
+    lookAtTheShip(step.where);
   }
   async function show(to) {
     go.disabled = back.disabled = true;
     const slow = setTimeout(() => { go.textContent = 'Loading…'; }, 150);
     try {
-      await ready();
+      if (steps[to].where) { if (opensAtOnce) ready().catch(() => {}); } else await ready();
       at = to;
       await steps[at].show?.();
       history.replaceState(null, '', at ? `#step-${at + 1}` : location.pathname);

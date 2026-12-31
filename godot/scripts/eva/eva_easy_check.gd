@@ -242,6 +242,8 @@ func _step_again() -> void:
 		{"stage": stage, "held": ops.suit.held, "points": points, "with_cartridge": with_cartridge})
 
 func _labels_apart() -> void:
+	if DisplayServer.get_name() == "headless":
+		ops.get_tree().root.size = WfMachinesCheck.HEADLESS_WINDOW
 	ops.toggle_map()
 	var overlaps := 0
 	var looks := 0

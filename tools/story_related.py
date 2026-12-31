@@ -22,7 +22,7 @@ SUBJECTS = {
         'studies/fortress-flight', 'studies/burn-campaign', 'studies/fortress-manoeuvre', 'studies/fortress-sprint', 'studies/fortress-s',
         'studies/fortress-envelopes', 'studies/fortress-architecture', 'studies/fortress-topology', 'studies/fortress-qualification', 'studies/fortress-wsi',
         'variants/fortress')),
-    'Dust and shields': (('dust', 'protection', 'mission'), (
+    'Dust and shields': (('dust', 'dust-watch', 'protection', 'mission'), (
         'studies/dust-impacts', 'studies/dust-shield-validity', 'studies/directional-protection', 'studies/dust-protection-system',
         'studies/dust-protection-engine-thermal', 'studies/dpa-integration', 'variants/whole-ship-dust-protection', 'variants/brow-eye-closure',
         'variants/eye-lance-modes', 'studies/mission-replay', 'studies/four-burn-mission')),
@@ -69,6 +69,6 @@ def connect(engineering):
         lists = ''.join(f'<p>{subject}:</p><ul>{links(engineering, records, "../")}</ul>' for subject, records in subjects.items())
         exercise = AT_THE_HELM.get(simulation)
         if exercise:
-            insert(engineering / simulation / 'index.html', f'<p class="wos-alt">Try it at the helm: <a href="../../exterior/#distance">{exercise}</a></p>')
+            insert(engineering / simulation / 'index.html', f'<p class="wos-alt">Try it at the helm: <a href="../../helm/#missions">{exercise}</a></p>')
         insert(engineering / simulation / 'index.html', f'<nav class="related" aria-label="Studies behind this simulation"><details class="fold">'
                f'<summary><h2>The studies behind this simulation</h2></summary><div class="fold-body">{lists}</div></details></nav>')

@@ -2724,9 +2724,9 @@ change which input triggers an action, never forces, speeds, propellant or permi
   stop") and the HUDs use no such symbols.
 - **HUD size and layout.** The interface is drawn in CSS pixels on every screen (`wf_touch.gd ui_density`), enlarged up to 2x with a
   desktop window larger than 1280 x 800; HUD text is 15 px or more (14 on a phone) on dark panels (`WfKeyText.dark_panel`). The
-  spacewalk shows speed, nitrogen, contact, next stop and the main keys; `evaops.details` (0, or More) shows every reading and key. On a
-  phone the text, the two sticks and the buttons have separate areas, world markers stay between them (`marker_area`), a utility button
-  without room moves into More, and one start screen explains the touch controls. In the spacewalk only the
+  spacewalk shows speed, nitrogen, contact, next stop and the main keys; `evaops.details` (0, or Settings on a phone) shows every reading and key. On a
+  phone the text, the two sticks and the buttons have separate areas, world markers stay between them (`marker_area`), one button at the lower right does the next
+  step and everything else stands in the Menu, and one start screen explains the touch controls. In the spacewalk only the
   next step's line and the buttons that can act now stand on a phone; the rest, Help too, is under More.
 - **Cameras.** The walk's camera widens its field of view on an upright phone. The spacewalk camera swings past a part of the ship that comes between it and the astronaut until the visitor turns it; from then on only the visitor does. The helm's camera puts Mars to the right of the ship.
 - **Keyboard layouts.** Movement binds the key position (physical keycode), so a chosen key stays put on QWERTY, QWERTZ or AZERTY, and

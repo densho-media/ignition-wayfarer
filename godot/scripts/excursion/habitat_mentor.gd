@@ -15,6 +15,7 @@ const COMES_FROM_M := 5.6                # round the ring, behind the corridor d
 const GREETS_WITHIN_M := 3.2
 const TALKS_WITHIN_M := 2.4
 const LEFT_BEHIND_M := 11.0
+const TRIES_THE_WALK_WITHIN_M := 26.0
 const VOICE_WITHIN_M := 6.0
 const GREETING_FACE_M := 1.35
 const LEVER_FOUND_M := 1.0
@@ -226,7 +227,7 @@ func _teach(dt: float) -> void:
 
 func _wandered_off() -> bool:
 	if topic == "weight" and lesson().beat in ["walk", "climb", "climbed"]:
-		return not (host.move == "WALK" and host.walk_zone == "RING_A" or host.move == "LINE" and host.line.id == "ACCESS_A")
+		return not (host.move == "WALK" and host.walk_zone == "RING_A" and engineer.between_m(host.actor.global_position, _stand_of(topic)["at"]) < TRIES_THE_WALK_WITHIN_M or host.move == "LINE" and host.line.id == "ACCESS_A")
 	return not (host.move == "WALK" and host.walk_zone == "RING_A" and engineer.between_m(host.actor.global_position, _stand_of(topic)["at"]) < LEFT_BEHIND_M)
 
 ## The topic whose lever or equipment the visitor stands at with nothing going on.

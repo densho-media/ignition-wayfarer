@@ -11,7 +11,7 @@ import story_fold
 
 SIMULATION = re.compile(r'<section (?:class="(?:ign|burn|build|compare)[ "]|id="builder")')
 STAGE = re.compile(r'\bclass="(?:[^"]* )?(?:stage|[a-z]+-stage)[ "]')
-NUMBERS = 'The numbers, and how sure they are'
+NUMBERS = 'The numbers and the studies'
 
 
 def simulation_span(body):
@@ -62,9 +62,9 @@ def arrange(body, simulation, following, up):
     before, picture, after = body[:start], body[start:end], body[end:]
     header = re.search(r'<header>(.*?)</header>', before, re.S)
     introduction = re.sub(r'<p class="eyebrow">.*?</p>|<h1>.*?</h1>', '', header[1], flags=re.S)
-    onward = (f'<a class="button" id="q-onward" href="{up}{following["href"]}" hidden>Next: {following["question"]}</a>' if following else
+    onward = (f'<a class="button" id="q-onward" href="{up}{following["href"]}" hidden>Next question: {following["title"]}</a>' if following else
               f'<a class="button" id="q-onward" href="{up}simulations/" hidden>Choose another question</a>')
-    return f'''<header class="q-head"><h1>{simulation["question"]}</h1></header>
+    return f'''<header class="q-head"><h1>{simulation["title"]}</h1></header>
 <div class="q" id="q" data-mode="steps">
 <div class="q-labhead"><h2>The full lab</h2><button type="button" class="secondary" id="q-steps">Back to the steps</button></div>
 {with_poster(mark_picture(picture), simulation['thumb'], up)}
@@ -74,7 +74,7 @@ def arrange(body, simulation, following, up):
 </div>
 </div>
 <div class="q-deep" id="q-deep">
-<button type="button" class="q-line" id="q-lab" aria-expanded="false" aria-controls="q">The full lab</button>
+<button type="button" class="q-line" id="q-lab" aria-expanded="false" aria-controls="q">Go deeper: the full lab</button>
 <details class="q-numbers" id="numbers"><summary>{NUMBERS}</summary><div class="q-numbers-in">
 <section class="sim-about">{introduction}{before[header.end():]}</section>
 {after}</div></details>

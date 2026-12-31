@@ -14,6 +14,11 @@ const MAX_JUMP_M := 0.05              # a frame change or a line handover moves 
 
 var shots := ""                       # -- --shots=<dir>: a still at each milestone (needs a display, e.g. xvfb-run)
 
+static func count_rooms_as_seen(tour: WfHabitatTour) -> void:
+	for cp in tour.checkpoints:
+		if cp["kind"] == "point":
+			cp["done_s"] = 1.0
+
 func run(host: WfExcursion) -> void:
 	h = host
 	t0 = Time.get_ticks_msec()
@@ -278,6 +283,7 @@ func _walk_to(target: Vector3, tol: float, limit_s: float, k: int) -> bool:
 
 ## UJ-013: at each learning station first reached, Use steps WHAT, WHY, SHOW ME and closes, and the station counts as learned.
 func _learn_here() -> void:
+	await _look_at_the_stop()
 	var i := h._learning_in_reach()
 	if i < 0 or i >= h.learning.stations.size() or h.learning.done.has(h.learning.stations[i]["rec"]["id"]) or h._walk_target() != "":
 		return
@@ -298,8 +304,27 @@ func _learn_here() -> void:
 	if got != want or h.learning.open != -1 or h.view_out != seen_from_outside:
 		fail("learning station %s: Use gave %s, want %s, then closed" % [h.learning.stations[i]["rec"]["id"], got, want])
 
+## A room of the tour counts once its picture was looked at: Use opens it, Ops shows the other view, Use goes on.
+func _look_at_the_stop() -> void:
+	if h.tour == null or h.tour.sight.at_hand().is_empty():
+		return
+	var stop: Dictionary = h.tour.sight.at_hand()
+	h.walk_override = Vector3.ZERO
+	var first := h.use()
+	await _ticks(2)
+	var seen_from: Dictionary = h._remote_camera()
+	h.ops()
+	await _ticks(2)
+	if first != "sight" or seen_from.is_empty() or h._remote_camera() == seen_from or not h.tour.is_done(stop):
+		fail("tour: Use at %s shows its room from two places (%s, %s)" % [stop["title"], first, seen_from])
+	h.use()
+	await _ticks(2)
+	if h.tour.sight.is_open():
+		fail("tour: the picture of %s closes" % stop["title"])
+
 var pushed := false
 func _doors_ahead(k: int) -> void:
+	await _look_at_the_stop()
 	var id := h._door_in_reach()
 	if id == "" or pushed and h.circ_doors[id]["target"] >= 1.0:
 		return

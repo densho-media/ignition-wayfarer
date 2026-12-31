@@ -113,8 +113,7 @@ func touch_state() -> Dictionary:
 	if now["ops"] != "":
 		actions.append(["helm.ops", now["ops"], "nav"])
 	var camera_button := [] if has_the_camera() else [["helm.camera", "Cam"]]
-	return {"move": "", "look": not has_the_camera(), "actions": actions, "utility": camera_button + [["helm.clear", "Clear"], ["helm.inside", "Inside"]],
-		"menu": _menu(), "panels": [card, _helm.hud]}
+	return {"move": "", "look": not has_the_camera(), "actions": actions, "menu": camera_button + [["helm.clear", "Clear view"], ["helm.inside", "Inside"]] + _menu(), "panels": [card, _helm.hud]}
 
 func _menu() -> Array:
 	return [["helm.reset", "Start again"], ["helm.practice", "End practice"]]

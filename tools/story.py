@@ -370,14 +370,19 @@ def tag(status):
     return f'<span class="st st-{s or "NONE"}">{esc(status)}</span>'
 
 
-def page(title, description, body, depth, revision, built, head='', kind='record', crumb=('Engineering', 'engineering/')):
+def page(title, description, body, depth, revision, built, head='', kind='record', crumb=('Research', 'engineering/research/')):
+    """A finished page. Only pages of Research name their revision and say how sure each statement is; the others keep one quiet way to it."""
     up = '../' * depth
     fold_css, fold_js = story_fold.assets(body, up)
     name = title.split(' · ')[0]
     breadcrumb = '' if name == crumb[0] else (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{up}{crumb[1]}">{crumb[0]}</a> › '
                                              f'<span aria-current="page">{esc(name)}</span></nav>\n')
     simulation = SIM_BY_TITLE[name] if crumb[0] == 'Simulations' else None
-    body = body.replace('</header>', marks.key_line(up) + '\n</header>', 1)
+    is_research = crumb[0] == 'Research'
+    if is_research:
+        body = body.replace('</header>', marks.key_line(up) + '\n</header>', 1)
+    source = (f'<span>Generated from <a href="{REPO}/tree/{revision}" rel="noopener"><code>{revision[:7]}</code></a> · {built}</span>\n'
+              f'  <a href="{REPO}" rel="noopener">Source</a>' if is_research else f'<a href="{up}labels/">What is real, what is fiction</a>')
     if simulation:
         slug = simulation['href'].split('/')[1]
         breadcrumb = ''
@@ -404,11 +409,10 @@ def page(title, description, body, depth, revision, built, head='', kind='record
 <main class="wrap story" id="wos-work">
 {breadcrumb}{body}
 <footer>
-  <span>Generated from <a href="{REPO}/tree/{revision}" rel="noopener"><code>{revision[:7]}</code></a> · {built}</span>
-  <a href="{up}viewer/">Ship 3D</a>
-  <a href="{up}simulations/">Questions and experiments</a>
-  <a href="{up}status/">Ship state</a>
-  <a href="{REPO}" rel="noopener">Source</a>
+  {source}
+  <a href="{up}explore/">The ship</a>
+  <a href="{up}simulations/">All questions</a>
+  <a href="{up}engineering/research/">Research</a>
 </footer>
 </main>
 <script src="{up}wos.js" defer></script>{fold_js}
@@ -654,17 +658,19 @@ BUILD_ORIGINS = {'local': 'made at Luna Yard from lunar stock delivered through 
 
 # The visit's controls (#180); web/engineering/build-yard.js fills the captions, the scan, the stops and the trainee's route, with or without the 3D view.
 BUILD_VISIT = '''<div class="visit" id="visit" hidden>
-    <div class="vtools" role="toolbar" aria-label="The visit"><button type="button" id="vprev" aria-label="Previous stop">◀</button>
-      <button type="button" id="vplay" aria-pressed="false">▶ Play</button><button type="button" id="vnext" aria-label="Next stop">▶</button>
-      <input type="range" id="vscrub" min="0" max="1000" value="0" aria-label="Place in the visit"></div>
-    <div id="vroute" hidden></div>
-    <div class="vscan" id="vscan" hidden></div>
     <article class="caption" id="vcaption" aria-live="polite">Loading the visit…</article>
-    <div id="vengineer"></div>
-    <div class="vtools"><button type="button" id="vfollow" aria-pressed="false">Follow the part</button>
-      <button type="button" id="vreset">Start over</button><button type="button" id="vleave">Leave the visit</button></div>
-    <p class="note vhint">Drag or pinch the picture to look around on your own at any stop.</p>
-    <details class="fold"><summary>All stops</summary><ol class="vstops" id="vstops"></ol></details>
+    <div class="vscan" id="vscan" hidden></div>
+    <div class="vway"><button type="button" class="secondary" id="vprev">Back</button><button type="button" class="primary" id="vnext">Next</button></div>
+    <details class="fold vmore" id="vmore"><summary>More</summary>
+      <div id="vdetail"></div>
+      <div class="vtools" role="toolbar" aria-label="The visit"><button type="button" id="vplay" aria-pressed="false">▶ Play</button>
+        <input type="range" id="vscrub" min="0" max="1000" value="0" aria-label="Place in the visit"></div>
+      <div class="vtools"><button type="button" id="vfollow" aria-pressed="false">Follow the part</button>
+        <button type="button" id="vreset">Start over</button><button type="button" id="vleave">Leave the visit</button></div>
+      <p class="note vhint">Drag or pinch the picture to look around on your own at any stop.</p>
+      <div id="vroute" hidden></div>
+      <div id="vengineer"></div>
+      <h3>All stops</h3><ol class="vstops" id="vstops"></ol></details>
   </div>'''
 
 
@@ -769,7 +775,7 @@ def build_page(e, seq, out_dir, revision, built):
     <article class="caption" id="caption" aria-live="polite"></article>
   </div>
   <p class="note">The ship is put together in microgravity in the order its load paths allow: first the spine everything hangs from, then the
-    drive at the open aft end, the radiators, the habitat rings, the tank farm and the shield that closes the bow, and last the insides and the
+    drive at the open aft end, the radiators, the living rings, the hydrogen tanks and the shield that closes the bow, and last the insides and the
     propellant, in {len(seq["phases"])} phases.</p>
   </div>
   {build_trace(seq)}
@@ -1349,7 +1355,7 @@ def vertex_page(spec, engine, out_dir, revision, built):
 <p class="note">{esc(spec["propulsion_representation"]["authority"])}</p>"""
     crown = story_fold.inner(fiji_crown_section(spec))[1]
     crown = ''.join(t for tag_name, t in story_fold.children(crown) if tag_name != 'h2')
-    body = f"""<header><p class="eyebrow">Engineering · propulsion</p><h1>How the drive became four engines</h1>
+    body = f"""<header><p class="eyebrow">Research</p><h1>How the drive became four engines</h1>
 {lead}
   <p><a class="go" href="../../viewer/#drive=SUSTAINED">See the engines firing in 3D</a> · <a href="../ignition/">{SIM_NAME["ignition"]}</a> ·
   <a href="../breakthrough-lab/">Breakthrough Lab</a></p></header>
@@ -1387,10 +1393,10 @@ VERTEX_PARTS = {       # section id: (folder, title, the answer in one sentence)
 
 def engine_page(engine, out_dir, revision, built):
     title, answer = story_engine.TITLES['parts'], 'Ten groups of parts work together. Pick a label, or turn the engine in 3D.'
-    body = f"""<header><p class="eyebrow">Engineering · {esc(SIM_NAME["fiji-drive"])}</p><h1>{esc(title)}</h1>
+    body = f"""<header><p class="eyebrow">Research · one engine</p><h1>{esc(title)}</h1>
 <p class="lead">{esc(answer)}</p></header>
 {story_engine.anatomy_page(engine)}
-<p><a class="go" href="../../fiji-drive/">See the {esc(SIM_NAME["fiji-drive"])} fire</a> · <a href="../">How the drive became four engines</a></p>"""
+<p><a class="go" href="../../fiji-drive/">See the four engines fire</a> · <a href="../">How the drive became four engines</a></p>"""
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / 'index.html').write_text(page(f'{title} · Wayfarer engineering', answer, body, 3, revision, built, story_engine.HEAD))
     return 'engineering/vertex/anatomy/index.html'
@@ -2792,6 +2798,9 @@ def targets_section(spec, revision):
 </section>'''
 
 
+RESEARCH_ANCHORS = 'state targets target-speed target-acceleration records goal constraints tried about-site follow'
+
+
 def main_page(site, spec, engine, entries, dropped, problem, revision, built, play=True, lab2=None, seq=None, vertex=False):
     import story_lab
     n = ship_numbers(spec)
@@ -2861,46 +2870,48 @@ def main_page(site, spec, engine, entries, dropped, problem, revision, built, pl
     crew = spec["crew"]["rated_occupancy"]["value"]
     cruise = spec["mission"]["target_speed"]["value"]
     unknowns = sum(len(v) for v in open_items.values())
-    e2 = story_lab.areas_cards() if lab2 else ''
     ring = {'rpm': spec['habitat']['rpm'], 'floor_m': n['floor_r'], 'outer_m': spec['habitat']['outer_radius']['value'], 'g': n['spin_g'],
             'ship_m': sh['length']['value'], 'reach_m': engine['reach_m']}
     mission = {'mass': t(m['departure_mass_kg']), 'thrust': f'{b["peak_thrust_N"] / 1e6:.1f} MN',
                'push': f'{b["accel_g"][0]:.2f}–{b["peak_thrust_N"] * m["mass_ratio_per_burn"] ** m["burns"] / m["departure_mass_kg"] / G0:.2f} g'}
     walk = ('../interior/', 'Walk inside a ring') if play else ('../viewer/#view=threequarter&cut=1', 'The rings in 3D')
     body = f'''<header class="how-head">
-  <h1>How the ship works</h1>
-  <p class="lead">Choose a part of the ship.</p>
+  <h1>Engineering</h1>
+  <p class="lead">How the ship works. Choose a part, or a question.</p>
 </header>
 {story_how.parts(engine, ring, mission, walk)}
-<p class="scene-act how-go"><a class="button" href="../simulations/">Five questions to try</a><a class="quiet" href="parts/">Six more parts explained</a></p>
+<p class="scene-act how-go"><a class="button" href="../simulations/">Choose a question</a><a class="quiet" href="parts/">Six more parts explained</a></p>
 
 <div class="deeper">
 {story_fold.fold("The ship today", f"""
   <p>G.U. Wayfarer 001 is a fictional fusion ship that we design as if it had to fly: {sh["length"]["value"]:.0f} m long, as long as five airliners, and built
-    for a crew of {crew}. It has a cone-shaped shield in front, two turning habitat rings, a tank farm, three radiator blades and four engines.</p>
+    for a crew of {crew}. It has a cone-shaped shield in front, two turning living rings, long hydrogen tanks, three radiator blades and four engines.</p>
   <ul class="keynums" aria-label="The ship in three numbers">
     <li><b>{mission["mass"]}</b>at departure, most of it propellant for the way out and back</li>
     <li><b>{mission["thrust"]}</b>of thrust from four engines</li>
     <li><b>{mission["push"]}</b>of push, rising as the tanks empty</li>
   </ul>
-  <p class="wos-alt"><a href="../viewer/#view=threequarter">Ship 3D</a>{play_links}</p>""", "ship", heading="h2")}
+  <p class="wos-alt"><a href="../explore/">See it in 3D</a>{play_links}</p>""", "ship", heading="h2")}
+</div>
+<p class="how-research"><a class="quiet" href="research/" data-anchors="{RESEARCH_ANCHORS}">Research: the studies, the numbers and what is still open</a></p>'''
+    research = f'''<header><h1>Research</h1>
+<p class="lead">For readers who want the numbers, the studies and what is still open.</p></header>
+<section class="cards" aria-label="Ways into the research">
+  <a class="card" href="problems/" data-anchors="problems"><strong>{len(prob["register"])} open problems</strong><span>What stands between this design and a drive that would work.</span></a>
+  <a class="card" href="#tried"><strong>Studies and other designs</strong><span>What we calculated, and the forms of the ship we did not choose.</span></a>
+  {'<a class="card" href="weakest-links/"><strong>What fails first</strong><span>The weakest links, ranked, each with its evidence.</span></a>' if lab2 else ''}
+  {'<a class="card" href="baseline/"><strong>What today allows</strong><span>The ship that present knowledge gives, without any fiction.</span></a>' if lab2 else ''}
+  {'<a class="card" href="evolution/"><strong>How the ship would grow</strong><span>Its size and mass with each invention, side by side.</span></a>' if lab2 else ''}
+  {'<a class="card" href="vertex/" data-anchors="vertex"><strong>How the drive became four engines</strong><span>Ten questions put to the engine before this one.</span></a>' if vertex else ''}
+  <a class="card" href="../status/"><strong>Ship state</strong><span>What is decided, what is open, and which release this is.</span></a>
+  <a class="card" href="../status/benchmark/"><strong>Speed test</strong><span>How fast the games run on your device.</span></a>
+  <a class="card" href="../labels/"><strong>What the labels mean</strong><span>Five marks say how far to trust a statement.</span></a>
+</section>
+<div class="deeper">
 {story_fold.fold("Ship state", """  <p>The state the ship's model is built in. Design values, not live telemetry.</p>
   <!--wos:state-->
   <p class="wos-alt"><a href="../status/#advisories">Advisories</a> · <a href="../status/#look">One ship in every program</a> · <a href="../status/#system">This release</a></p>""", "state", heading="h2")}
-{story_fold.fold(f'{len(prob["register"])} open problems', f"""
-  <p>{len(prob["register"])} problems stand between this design and a drive that would work. They are the honest part of the project.</p>
-  <p><a class="go" href="problems/" data-anchors="problems">See the {len(prob["register"])} open problems</a></p>""", heading="h2")}
 {story_fold.fold("Two design targets: speed and push", targets_section(spec, revision), heading="h2")}
-{story_fold.fold("How it is built, and what is still missing", f"""<div class="cards">
-  {'<a class="card" href="build/" data-anchors="build"><strong>How it is built</strong><span>The ship put together step by step, from the spine to the first burn.</span></a>' if seq else ''}
-  {'<a class="card" href="compare/" data-anchors="compare"><strong>What it has, what it needs</strong><span>Today next to what each open problem asks for, in 3D at one scale.</span></a>' if prob.get("compare") else ''}
-  {'<a class="card" href="vertex/" data-anchors="vertex"><strong>Vertex engine history</strong><span>Ten questions put to one engine, and why the drive changed.</span></a>' if vertex else ''}
-  {e2}
-  <a class="card" href="../simulations/#all" data-anchors="dust ignition e2"><strong>All experiments</strong><span>Everything you can switch on, fly or break, with pictures.</span></a>
-</div>""", "simulations", heading="h2")}
-</div>
-
-<section id="records" class="deeper"><h2>Records</h2>
 {story_fold.fold("How the mission works", f"""
   <p>The mission is four burns: accelerate out, brake at the destination, accelerate home, and brake home. That adds up to {total_dv / C:.3f} c
     of speed change, almost exactly the drive's exhaust velocity of {ve_c:.4f} c. The rocket equation then says the departing ship must be
@@ -2937,10 +2948,16 @@ def main_page(site, spec, engine, entries, dropped, problem, revision, built, pl
     <li><a href="{REPO}/blob/{revision}/docs/MODEL.md" rel="noopener">A description of the current model</a>.</li>
     <li><a href="{REPO}/blob/{revision}/lab/README.md" rel="noopener">The index of variants and studies</a>.</li>
     <li><a href="{REPO}/commits/main" rel="noopener">The history</a>.</li></ul>""", "follow", basis=True)}
-</section>'''
-    (site / 'engineering/index.html').write_text(page('Engineering', 'What the fusion ship G.U. Wayfarer 001 must do, what is drawn '
-                                                      'so far and where the design still fails.', body, 1, revision, built,
-                                                      '\n<link rel="stylesheet" href="engine.css">' + ('\n<link rel="stylesheet" href="lab.css">' if lab2 else ''),))
+</div>'''
+    (site / 'engineering/index.html').write_text(page('Engineering', 'How the fusion ship G.U. Wayfarer 001 works: choose a part or a question.', body, 1, revision, built,
+                                                      '\n<link rel="stylesheet" href="engine.css">', crumb=('Engineering', 'engineering/')))
+    (site / 'engineering/research').mkdir(parents=True, exist_ok=True)
+    (site / 'engineering/research/index.html').write_text(page('Research', 'The studies, numbers, open problems and other designs behind G.U. Wayfarer 001.', one_folder_deeper(research), 2,
+                                                               revision, built, '\n<link rel="stylesheet" href="../lab.css">' if lab2 else ''))
+
+
+def one_folder_deeper(markup):
+    return re.sub(r'(href|src)="(?!https?:|#|/)', r'\1="../', markup)
 
 
 BLADE_VIEWS = {'P06': ('blade=3.alone.heat', 'See the heat path in a radiator blade'), 'P07': ('blade=3.S3.heat.shut3', 'Shut off a radiator section and see')}
@@ -2976,7 +2993,7 @@ def problems_page(entry, data, spec, out_dir, revision, built):
         return (f'<article class="problem topic {(web_identity.topic(r["id"]) or ("",))[0]}" id="{r["id"]}"><h3>{esc(question)} {web_identity.topic_chip(r["id"])}</h3>'
                 f'<p>{esc(line)}</p>{blade}{story_fold.fold("The numbers", numbers + f"""<p><a href="{link}#{r["id"]}">The full record</a>{three}</p>""", basis=True)}</article>')
 
-    body = f'''<header><p class="eyebrow">Engineering</p><h1>{len(data["register"])} open problems</h1>
+    body = f'''<header><p class="eyebrow">Research</p><h1>{len(data["register"])} open problems</h1>
 <p class="lead">Where the fusion drive fails, or where nobody knows yet. They were mapped on an earlier drive with one large nozzle. The
   four-engine Fiji Drive the ship shows today answers several of them only with declared fiction.</p>
 {f'<p><a class="go" href="{compare}">Compare in 3D: what it has, what it needs</a></p>' if compare else ''}</header>
@@ -2989,7 +3006,7 @@ def problems_page(entry, data, spec, out_dir, revision, built):
                                              body, 2, revision, built))
 
 
-PLAIN_PAGES = ('.', 'parts', 'problems', 'fusion-ignition', 'fusion', 'fiji-drive', 'ignition', 'dust', 'protection', 'leading-side', 'mission', 'burn', 'human-g', 'flight',
+PLAIN_PAGES = ('.', 'parts', 'problems', 'fusion-ignition', 'fusion', 'fiji-drive', 'ignition', 'dust', 'dust-watch', 'protection', 'leading-side', 'mission', 'burn', 'human-g', 'flight',
                'fortress', 'first-ignition', 'build', 'compare', 'breakthrough-lab')
 
 
@@ -3009,7 +3026,7 @@ def build(root, site, revision=None, built=None, play=True):
     entries, dropped = lab_entries()
     problem = lab2 = seq = None
     ignition = dust = fusion = False
-    pages = ['engineering/index.html']
+    pages = ['engineering/index.html', 'engineering/research/index.html']
     import study_inputs
     point = study_inputs.fingerprint()
     for e in entries:

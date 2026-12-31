@@ -455,8 +455,7 @@ func touch_state() -> Dictionary:
 		acts.append(["evaops.go", other_label(), "game"])
 	elif not ops._rail_goal().is_empty():
 		acts.append(["evaops.go", ops._go_label(), "primary_game" if not homeward or not hands_clear_of_the_hatch() else "game"])
-	return {"move": "2d", "look": true, "actions": acts, "utility": [["evaops.map", "Map"], ["evaops.exit", "Inside"]],
-		"menu": [["evaops.details", "All readings: %s" % ("on" if ops.hud.shows_details else "off")], ["evaops.camera", "Camera: next view"],
+	return {"move": "2d", "look": true, "actions": acts, "menu": [["evaops.map", "Map"], ["evaops.exit", "Inside"], ["evaops.details", "All readings: %s" % ("on" if ops.hud.shows_details else "off")], ["evaops.camera", "Camera: next view"],
 			["evaops.checkpoint", "Back to checkpoint"], ["evaops.reset", "Refill and start again"]],
 		"help": ["Left thumb: forward and back move your hands along the rail.", "Right thumb: look around.",
 			"The hatches wait for the pressure: the outer one opens only in vacuum, the inner one only at cabin pressure."],

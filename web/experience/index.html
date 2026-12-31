@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Experience · G.U. Wayfarer 001</title>
-<meta name="description" content="Walk inside G.U. Wayfarer 001, float round the outside, take the helm, or look round the rooms as film sets.">
+<meta name="description" content="Walk inside G.U. Wayfarer 001, float round the outside, take the helm, or look round the rooms.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2633'/%3E%3Ccircle cx='8' cy='8' r='4.6' fill='%238C83C5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23D99AC9'/%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23D8EAFF'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#05070B">
 <link rel="stylesheet" href="../site.css">
@@ -18,15 +18,15 @@
     <div class="scene-t">
       <h2 id="inside-h">Walk inside</h2>
       <p>Stand in a turning ring, where the spin gives you half your weight.</p>
-      <p class="scene-act"><a class="button" href="../interior/" id="go-interior">Go inside</a></p>
+      <p class="scene-act"><a class="button" href="../interior/" id="go-interior" data-door="#interior">Go inside</a><a href="../interior/#missions">Missions inside</a></p>
     </div>
   </section>
   <section class="scene" aria-labelledby="outside-h">
     <!--wos:scene exterior-->
     <div class="scene-t">
-      <h2 id="outside-h">Float outside</h2>
+      <h2 id="outside-h">Go outside</h2>
       <p>Fly round the whole ship with a backpack of small thrusters.</p>
-      <p class="scene-act"><a class="button" href="../exterior/" id="go-exterior">Go outside</a></p>
+      <p class="scene-act"><a class="button" href="../exterior/" id="go-exterior" data-door="#exterior">Go outside</a><a href="../exterior/#missions">Missions outside</a></p>
     </div>
   </section>
   <section class="scene" aria-labelledby="helm-h">
@@ -34,14 +34,14 @@
     <div class="scene-t">
       <h2 id="helm-h">Fly the ship</h2>
       <p>Leave the yard above the Moon and set course for a planet.</p>
-      <p class="scene-act"><a class="button" href="../exterior/#helm" id="go-helm">Take the helm</a></p>
+      <p class="scene-act"><a class="button" href="../helm/" id="go-helm" data-door="#helm">Take the helm</a><a href="../helm/#missions">Missions at the helm</a></p>
     </div>
   </section>
   <section class="scene" aria-labelledby="sets-h">
     <!--wos:scene film-sets-->
     <div class="scene-t">
-      <h2 id="sets-h">Look round the rooms</h2>
-      <p>Every room as a film set, with its own cameras and light.</p>
+      <h2 id="sets-h">The rooms</h2>
+      <p>Look round every room, with its own cameras and light.</p>
       <p class="scene-act"><a class="button" href="../sets/" id="go-sets">See the rooms</a></p>
     </div>
   </section>
@@ -50,7 +50,7 @@
     <div class="scene-t">
       <h2 id="shift-h">Work a first shift</h2>
       <p>From the Moon to the helm in about 25 minutes. Skip any part you like.</p>
-      <p class="scene-act"><a class="button" href="../engineering/build/#visit-surface" id="go-yard">Start your first shift</a></p>
+      <p class="scene-act"><a class="button" href="../engineering/build/#first-shift" id="go-yard">Start your first shift</a></p>
     </div>
   </section>
   <section class="ride" id="ride" aria-labelledby="ride-h">
@@ -65,7 +65,7 @@ try {
   const { mode, at } = JSON.parse(localStorage.getItem('wayfarer-trainee')), door = document.getElementById('go-yard');
   if (mode === 'apprentice') {
     door.textContent = 'Continue your first shift';
-    door.href = { inspection: '../interior/', habitats: '../interior/', experiments: '../exterior/', flight: '../exterior/' }[at] ?? door.href;
+    door.href = { inspection: '../interior/', habitats: '../interior/', experiments: '../exterior/', flight: '../helm/' }[at] ?? door.href;
   }
 } catch { /* no first shift is kept in this browser */ }
 const ride = document.getElementById('ride-film');
@@ -74,6 +74,12 @@ new IntersectionObserver((entries, near) => {
   if (!entries.at(-1).isIntersecting) return;
   ride.poster = ride.dataset.poster; near.disconnect();
 }, { rootMargin: '600px' }).observe(ride);
+</script>
+<script src="../play/launch.js"></script>
+<script>if (window.wayfarerLaunch) wayfarerDoors(document.querySelectorAll('[data-door]'));</script>
+<script type="module">
+import { showPlaceOnDoors } from '../play/trainee-route.js';
+showPlaceOnDoors(document.querySelectorAll('[data-door]'));
 </script>
 <script src="../wos.js" defer></script>
 </body>

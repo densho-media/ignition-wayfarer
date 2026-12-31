@@ -4,7 +4,7 @@ class_name WfRestingControls
 
 const REST_AFTER_S := 8.0
 const FADE_S := 0.6
-const TOUCH_TRACE := 0.45      # a thumb finds its button again without looking
+const TOUCH_TRACE := 0.7      # a thumb finds its button again without looking
 
 static var opacity := 1.0
 

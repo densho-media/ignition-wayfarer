@@ -38,7 +38,6 @@ var airlock := {}                       # suited in or beyond the EVA airlock: i
 var ring_exit := {}                    # out on or beyond a ring's roof (WfRingExit): the suit worn and where the visitor hangs
 var on_shift := false                   # the walk is the crew shift, not the free tour
 var first_shift := {}                   # the optional first shift from ring A to free flight (WfFirstShift): when it began and ended
-var held_inside := ""                   # why the page's spacewalk opened as the walk instead
 var practice := {}                      # the cooling exercise at the helm (WfCoolingExercise): how often it was done and, while it waits, its own flight
 var assignments := {}                   # the short assignments (WfAssignments): the one under way, the visit set aside for it, how often each was done
 var flight_waits := false               # the mission clock stands: the next burn would start with the visitor outside
@@ -253,6 +252,9 @@ func switch(to: String) -> void:
 	if WfAssignments.under_way() != "":
 		WfInput.touch.open_assignments()
 		return
+	if WfAssignments.goes_out_from_a_ship_at_rest():
+		leave_for(to, WfAssignments._back_to_the_voyage)
+		return
 	leave_for(to)
 
 ## Opens the scene of `to`, also the present one anew; `take_up` puts another visit in place once the old scene can write nothing more.
@@ -296,11 +298,6 @@ func _open_scene(to: String, take_up: Callable) -> void:
 		views.change(_switch_from, to, SCENES[to], another_visit)
 	else:
 		get_tree().change_scene_to_file(SCENES[to])
-
-## The page asked for the spacewalk while eva_hold() forbids it: the walk opens and says why.
-func open_inside_instead() -> void:
-	held_inside = eva_hold()
-	switch("interior")
 
 ## Time warp belongs to the helm: a person walking or outside lives at 1x, whether they left the helm or opened another start.
 func _run_at_ship_time() -> void:

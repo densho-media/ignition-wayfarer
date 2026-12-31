@@ -3748,8 +3748,8 @@
   "stops": [
    {
     "id": "TANKS",
-    "title": "Propellant tanks",
-    "caption": "13 tanks, each 95 m long, stand round the hull with the return propellant.",
+    "title": "Fuel and hydrogen tanks",
+    "caption": "13 tanks, each 95 m long, hold the fuel and hydrogen for the way there and back.",
     "node": 122,
     "p": [
      144.85616,
@@ -3764,8 +3764,8 @@
    },
    {
     "id": "EYE",
-    "title": "Bow Shield rim and EYE telescopes",
-    "caption": "Four telescopes sit behind the rim, folded away from the dust.",
+    "title": "Telescopes",
+    "caption": "Four telescopes sit behind the rim of the Bow Shield, folded away from the dust.",
     "node": 123,
     "p": [
      162.3938,
@@ -3780,7 +3780,7 @@
    },
    {
     "id": "RAM_FACE",
-    "title": "Bow Shield front and Dust Lance",
+    "title": "Bow Shield",
     "caption": "The 90 m wide shield meets the dust first. In flight nobody goes here.",
     "node": 124,
     "p": [
@@ -3796,7 +3796,7 @@
    },
    {
     "id": "DOCK",
-    "title": "Primary docking port",
+    "title": "Docking port",
     "caption": "Visiting craft dock here, in a lane kept open between the tanks.",
     "node": 125,
     "p": [
@@ -3812,7 +3812,7 @@
    },
    {
     "id": "RINGS",
-    "title": "Habitat rings",
+    "title": "Living rings",
     "caption": "Two rings turn 4 times a minute in opposite directions. The rim passes at 13 m/s: stay outside.",
     "node": 126,
     "p": [
@@ -3828,7 +3828,7 @@
    },
    {
     "id": "RADIATORS",
-    "title": "Radiator blades",
+    "title": "Radiators",
     "caption": "Three blades, 172 m long, give off the drive's heat.",
     "node": 127,
     "p": [
@@ -3844,7 +3844,7 @@
    },
    {
     "id": "ENGINES",
-    "title": "Fiji Drive engines",
+    "title": "Engines",
     "caption": "Four engines stand in a ring at the stern. The drive is off, but the engine armour still glows from the last burn.",
     "node": 128,
     "p": [
@@ -3860,7 +3860,7 @@
    },
    {
     "id": "STERN",
-    "title": "Stern Shield and engine exits",
+    "title": "Stern Shield",
     "caption": "The Stern Shield protects the engines when the ship flies tail first to brake.",
     "node": 129,
     "p": [
@@ -3892,7 +3892,7 @@
    },
    {
     "id": "HOME",
-    "title": "EVA hatch",
+    "title": "Airlock hatch",
     "caption": "Back at the hatch you came out of.",
     "node": 120,
     "p": [

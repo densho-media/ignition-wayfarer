@@ -6,8 +6,6 @@ const THINNEST_M := 0.35
 const DRAWN_FROM_RADIUS_M := 0.2
 const SHIELD_LINE_M := 1.3
 const SHADES := [[-1.0, 0.42], [-0.35, 1.2], [1.0, 0.34]]
-const TINTS := {"structure": Color(0.50, 0.52, 0.56), "tank": Color(0.60, 0.64, 0.70), "radiator": Color(0.52, 0.30, 0.20), "ring": Color(0.34, 0.66, 0.50),
-	"shield": Color(0.42, 0.55, 0.78), "drive": Color(0.62, 0.30, 0.30)}
 
 static var _mesh: ArrayMesh = null
 static var _reach_m := Rect2()
@@ -43,24 +41,30 @@ static func _make(pkg: Dictionary) -> void:
 		return
 	var solids: Dictionary = pkg["ship"]["solids"]
 	var shapes := []
+	for tank in pkg["tank_names"]:
+		var from := WfEvaPkg.v(tank["a"])
+		var to := WfEvaPkg.v(tank["b"])
+		shapes.append([maxf(from.z, to.z), WfShipColours.of_tank(tank), _band(Vector2(from.x, from.y), Vector2(to.x, to.y), float(tank["radius_m"]))])
 	for part in solids["tubes"]:
+		if part == "tank":
+			continue
 		for kind in solids["tubes"][part]:
 			for row in solids["tubes"][part][kind]:
 				var n: PackedFloat64Array = WfEvaSolids._numbers(row)
 				if n[6] >= DRAWN_FROM_RADIUS_M:
-					shapes.append([maxf(n[2], n[5]), part, _band(Vector2(n[0], n[1]), Vector2(n[3], n[4]), maxf(n[6], THINNEST_M))])
+					shapes.append([maxf(n[2], n[5]), WfShipColours.of(part), _band(Vector2(n[0], n[1]), Vector2(n[3], n[4]), maxf(n[6], THINNEST_M))])
 	for disc in solids["discs"]:
-		shapes.append([0.0, disc["part"], _band(Vector2(disc["x"][0], 0), Vector2(disc["x"][1], 0), float(disc["r"][1]))])
+		shapes.append([0.0, WfShipColours.of(disc["part"]), _band(Vector2(disc["x"][0], 0), Vector2(disc["x"][1], 0), float(disc["r"][1]))])
 	for box in solids["boxes"]:
-		shapes.append([float(box["centre"][2]), box["part"], _box(box)])
+		shapes.append([float(box["centre"][2]), WfShipColours.of(box["part"]), _box(box)])
 	shapes.sort_custom(func(a, b): return a[0] < b[0])
 	var shield: Dictionary = pkg["ship"]["shield"]
 	var stern := shapes.reduce(func(least, s): return minf(least, _least_x(s[2])), INF) as float
-	shapes.push_front([0.0, "structure", _band(Vector2(stern, 0), Vector2(shield["spine_end_x"], 0), float(shield["hub_r"]))])
+	shapes.push_front([0.0, WfShipColours.of("structure"), _band(Vector2(stern, 0), Vector2(shield["spine_end_x"], 0), float(shield["hub_r"]))])
 	var made := SurfaceTool.new()
 	made.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for shape in shapes:
-		_add(made, shape[2], TINTS.get(shape[1], TINTS["structure"]))
+		_add(made, shape[2], shape[1])
 	_add_shield(made, shield)
 	made.commit(_mesh)
 	var box := _mesh.get_aabb()
@@ -122,4 +126,4 @@ static func _add_shield(made: SurfaceTool, shield: Dictionary) -> void:
 			var a := Vector2(profile[i][1], side * float(profile[i][0]))
 			var b := Vector2(profile[i + 1][1], side * float(profile[i + 1][0]))
 			var thick := Vector2(SHIELD_LINE_M, 0)
-			_add_strip(made, a - thick, a, b, b - thick, TINTS["shield"], TINTS["shield"])
+			_add_strip(made, a - thick, a, b, b - thick, WfShipColours.of("shield"), WfShipColours.of("shield"))

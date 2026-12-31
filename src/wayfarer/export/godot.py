@@ -31,6 +31,7 @@ import forward_shield
 import radiator_health
 import rotor_interface
 import ship_skin
+import front_lances
 
 TIMELINE = 'wf_first_ignition_timeline.json'
 EXCLUDED = {'scale_reference', 'sim_proxy', 'magnetic_field', 'plasma', 'optical_beam'}
@@ -698,6 +699,7 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
                  'hero': dict(look.runtime_hero(s), finishes=dict(sorted(hero_finishes.items()))),
                  'skin': ship_skin.runtime(s, ship_materials),
                  'film_sets': film_sets.runtime(s),
+                 'front_layers': {'status': 'PROTOTYPE', 'travel_m': front_lances.carrier_travels_m(s)},
                  # FUT-003 step 2 in the runtime: the flight timeline's First Ignition look (hero_preview.dress), applied at run time.
                  'exterior': dict(look.runtime_exterior(s, radiator_health.configuration_state(s, 'FIRST_IGNITION')['thermal_state']),
                      grammar=look.runtime_grammar(s),

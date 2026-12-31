@@ -12,7 +12,7 @@ const PUSH_PEAK_S := 0.09
 const PUSH_OVER_S := 0.8
 const TANK_SKIN_M := 1.5
 const NAMES := {"SHIP_TANK": "a tank", "SHIP_SHIELD": "the Bow Shield", "SHIP_DRIVE": "a drive engine", "SHIP_STRUCTURE": "the ship's frame",
-	"SHIP_RADIATOR": "a radiator", "SHIP_RING": "a habitat ring", "HULL_COLLAR": "the hull", "BROW_FRONT": "the Bow Shield", "BROW_AFT": "the Bow Shield",
+	"SHIP_RADIATOR": "a radiator", "SHIP_RING": "a living ring", "HULL_COLLAR": "the hull", "BROW_FRONT": "the Bow Shield", "BROW_AFT": "the Bow Shield",
 	"BROW_RIM": "the Bow Shield's rim", "BROW_TRUSS": "the frame behind the Bow Shield", "DUST_LANCE": "the Dust Lance",
 	"AIRLOCK_EVA_FITTING": "the airlock", "SUIT_ROOM_HULL": "the suit room", "EVA_STATION_RACK": "the equipment station", "Drone": "the drone"}
 

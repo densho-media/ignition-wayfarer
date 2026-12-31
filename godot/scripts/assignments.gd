@@ -112,6 +112,22 @@ static func _give_back() -> void:
 	WfSession.take_up_visit(all["free"])
 	WfSession.assignments = {"done": all.get("done", {})}
 
+# A spacewalk while the visitor's own ship is under power --------------------------------------------------------------------------------------
+
+## The page's start buttons outside open the spacewalk also when the visitor's voyage has its engine on: it goes out from a ship at rest,
+## and the voyage waits whole until the visitor goes inside or opens another start.
+static func go_out_from_a_ship_at_rest() -> void:
+	var spacewalk := WfSession.spacewalk
+	WfSession.assignments["free"] = WfSession.visit().merged({"perspective": "interior"}, true)
+	WfSession.take_up_visit({"spacewalk": spacewalk})
+
+static func goes_out_from_a_ship_at_rest() -> bool:
+	return under_way() == "" and WfSession.assignments.has("free")
+
+static func _back_to_the_voyage() -> void:
+	WfSession.assignments["free"]["spacewalk"] = WfSession.spacewalk
+	_give_back()
+
 static func _practice_visit(id: String) -> Dictionary:
 	match id:
 		"air": return {"walk": _beside_the_levers()}
@@ -131,6 +147,8 @@ static func _beside_the_levers() -> Dictionary:
 ## The page or the command line opened the ship: the assignment it names begins, or goes on after a reload; without one the visit goes on.
 static func opened_by_the_page(left_from: String) -> void:
 	var asked := _requested()
+	if goes_out_from_a_ship_at_rest():
+		_back_to_the_voyage()
 	if asked == under_way() and (asked == "" or WfWebPage.reloaded() and not finished()):
 		return
 	if asked == "":
@@ -182,7 +200,6 @@ static func on_screen(state: Dictionary) -> Dictionary:
 	if under_way() == "" or state.is_empty():
 		return state
 	var stays := func(row): return not row[0] in LEADS_AWAY
-	state["utility"] = state.get("utility", []).filter(stays) + [[PANEL, "Task"]]
 	if state.has("menu"):
 		state["menu"] = state["menu"].filter(stays)
 	return state
@@ -196,6 +213,8 @@ static func goal_line() -> String:
 	return "%s · %s   %s" % [title(), "done" if finished() else of(under_way())["asks"], "[" + WfInput.label(PANEL) + "]"]
 
 static func arrival_line() -> String:
+	if goes_out_from_a_ship_at_rest():
+		return "Your voyage waits with its engine on. This spacewalk goes out from a ship at rest."
 	return "%s. This is a practice ship; your own visit waits." % title() if under_way() != "" else "Your own visit goes on where you left it."
 
 static func list_words(of_group := "") -> String:

@@ -12,7 +12,8 @@ const pull = (day, pair) => ({ day, order: Z => sim().act(Z, 'force', pair) });
 
 askQuestion({
   steps: [
-    { ...FICTION, say: 'You lie in the pilot’s couch, just before the very first start of the drive. The screen shows the four engines.', show: () => sim().tell({}) },
+    { where: 'engines', say: 'The four engines at the back will burn for the first time. You have to start them, and to stop them again.' },
+    { ...FICTION, go: 'Take the couch', say: 'You lie in the pilot’s couch, just before the very first start of the drive. The screen shows the four engines.', show: () => sim().tell({}) },
     { ...FICTION, go: 'Light the drive', say: 'All four engines push harder than planned, and they do not calm down. The computer says that all is well.',
       show: () => sim().tell({ to: 4 * HOUR, plan: [light] }) },
     { ...FICTION, ask: 'What if you tell the computer to stop?', go: 'Order the stop', say: 'Nothing happens. The order runs through the same broken part that says all is well.',

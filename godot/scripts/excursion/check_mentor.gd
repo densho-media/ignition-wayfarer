@@ -123,6 +123,7 @@ func _life() -> void:
 	var body := m.engineer
 	m.kept["done"]["weight"] = true
 	body.figure.socket("sole_l")
+	WfExcursionCheck.count_rooms_as_seen(h.tour)
 	m.kept["met"] = true
 	await walker._walk_to(WfLine.g(h.stages["circuit"]["RING_A"]["landing_m"][1]), 0.3)
 	await _until(func(): return m.crew.member("engineer").on_shift, 150.0, "the engineer back at work")

@@ -21,6 +21,7 @@ var _grids: Array = []
 var _items := {}
 var _layers := {}
 var _hidden := {}
+var _pushed_out := {}                     # the front layers and what stands behind them: seen from the helm once they are out
 
 static func model_key(manifest: Dictionary) -> String:
 	var names := PackedStringArray()
@@ -73,6 +74,7 @@ func forget_the_ship() -> void:
 	_items = {}
 	_layers = {}
 	_hidden = {}
+	_pushed_out = {}
 	shown_list = EVERYTHING
 
 func attach(ship: Node, manifest: Dictionary) -> void:
@@ -84,6 +86,8 @@ func attach(ship: Node, manifest: Dictionary) -> void:
 	for i in manifest["nodes"].size():
 		if _listed(int(_spec["managed_list"]), i):
 			index[str(manifest["nodes"][i]["node"])] = i
+			if "Assembly_FORWARD_SHIELD" in manifest["nodes"][i]["lineage"]:
+				_pushed_out[i] = true
 	for item: GeometryInstance3D in ship.find_children("WF_*", "GeometryInstance3D", true, false):
 		var i: int = index.get(str(item.name).get_slice(".", 0), -1)
 		if i >= 0:
@@ -127,7 +131,7 @@ func show_only(list: int) -> void:
 		return
 	shown_list = list
 	for part: int in _items:
-		var seen := list == EVERYTHING or _listed(list, part)
+		var seen := list == EVERYTHING or _listed(list, part) or list == int(_spec["outside_list"]) and _pushed_out.has(part)
 		if seen == not _hidden.has(part):
 			continue
 		parts_moved += 1

@@ -11,6 +11,7 @@ const ROOM_VIEW_S := 2.0
 const ROOM_VIEW_FADE_S := 0.8
 const ROOM_VIEW_DISTANCE := 1.35
 const ROOM_VIEW_LIFT_DEG := 9.0
+const OVER_THE_HEAD_DEG := 13.0
 const ROOM_VIEW_WIDER_DEG := 12.0
 const ENOUGH_ROOM_M := 1.5
 const SIDESTEPS_DEG := [0.0, 12.0, -12.0, 24.0, -24.0, 36.0, -36.0, 48.0, -48.0, 62.0, -62.0, 76.0, -76.0]
@@ -123,7 +124,7 @@ func follow(space: PhysicsDirectSpaceState3D, body: RID, at: Vector3, look: Basi
 	_room_view_left_s = maxf(_room_view_left_s - dt, 0.0)
 	wide = smoothstep(0.0, ROOM_VIEW_FADE_S, _room_view_left_s)
 	var reach := distance * lerpf(1.0, ROOM_VIEW_DISTANCE, wide)
-	var room_lift := deg_to_rad(ROOM_VIEW_LIFT_DEG) * wide
+	var room_lift := deg_to_rad(OVER_THE_HEAD_DEG + ROOM_VIEW_LIFT_DEG * wide)
 
 	var side := look.x - up * look.x.dot(up)
 	side = side.normalized() if side.length() > 0.1 else look.x

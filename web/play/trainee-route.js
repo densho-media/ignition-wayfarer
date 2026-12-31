@@ -13,18 +13,19 @@ export const INSPECTION_LABELS = { select: 'select the inspection at the work st
   return: 'take control back', recover: 'recover the drone onto the suit', reenter: 're-enter at the airlock' };
 const INSPECTION_STEPS = Object.keys(INSPECTION_LABELS);
 const EXPERIMENTS = {
-  dust: ['Dust impacts', 'What hits the Bow Shield, in front of the fixtures you can inspect'],
-  fusion: ['Energy budget', 'Where the energy goes when the engine burns'],
-  'fiji-drive': ['Fiji Drive', 'The four engines you fly with'],
+  dust: ['Why is a tiny grain so dangerous?', 'What hits the Bow Shield, in front of the fixtures you can inspect'],
+  fusion: ['Where does the heat go?', 'Where the energy goes when the engine burns'],
+  'fiji-drive': ['What is inside one engine?', 'The four engines you fly with'],
 };
 const { suggests: SUGGESTED } = CHECKPOINTS.find(c => c.id === 'experiments');
 const HABITAT_STOPS = CHECKPOINTS.find(c => c.id === 'habitats').stops;
 const ABOARD = {
   interior: { href: 'interior/', start: '', where: 'inside the ship' },
   exterior: { href: 'exterior/', start: '', where: 'outside, beside the ship' },
-  helm: { href: 'exterior/', start: '#helm', where: 'at the helm' },
+  helm: { href: 'helm/', start: '', where: 'at the helm' },
 };
-const WALK_PLACES = { RING_A: 'in habitat ring A', RING_B: 'in habitat ring B', RAIL: 'in the trunk', HELM: 'in the helm room' };
+const WHAT_NEXT = { 'interior/': ['exterior/', 'Go outside'], 'exterior/': ['helm/', 'Fly the ship'], 'helm/': ['engineering/fusion-ignition/', 'How does fusion push the ship?'] };
+const WALK_PLACES = { RING_A: 'in living ring A', RING_B: 'in living ring B', RAIL: 'in the trunk', HELM: 'in the helm room' };
 
 const order = id => CHECKPOINTS.findIndex(c => c.id === id);
 const isLunar = id => order(id) >= 0 && order(id) < order(FIRST_ABOARD);
@@ -161,8 +162,9 @@ export function createVisitRoute({ root, engineerRoot, siteRoot, goToStage, paus
     const { yard } = trainee.state;
     if (seen && (seen.fixture !== yard?.fixture || seen.scan !== yard?.scan)) trainee.witness(seen.fixture, seen.scan);
   }
+  function join() { trainee.followRoute(); arriveAtStage(trainee, stage); rememberTheScan(); }
   const refresh = panel(root, draw, {
-    join() { trainee.followRoute(); arriveAtStage(trainee, stage); rememberTheScan(); },
+    join,
     leave: () => trainee.exploreFreely(),
     skip() {
       trainee.skip();
@@ -174,6 +176,7 @@ export function createVisitRoute({ root, engineerRoot, siteRoot, goToStage, paus
 
   return {
     resumeAt: stageToResume(trainee),
+    join() { join(); refresh(); },
     arrive(next) {
       const before = stage && shownPlace();
       stage = next;
@@ -203,19 +206,36 @@ function inspectionWords(stepsDone, remembered, yard) {
 const inspectionList = stepsDone => `<details><summary>The inspection, step by step</summary><ol>${INSPECTION_STEPS.map(step =>
   `<li>${INSPECTION_LABELS[step]}${stepsDone.includes(step) ? ' <b>✓ done</b>' : ''}</li>`).join('')}</ol></details>`;
 
-function putForward(startHash) {
-  const main = document.getElementById('start');
-  const forward = startHash ? document.querySelector(`[data-start-hash="${startHash}"]`) : main;
-  for (const start of [main, ...document.querySelectorAll('[data-start-hash]')]) {
-    start.classList.toggle('secondary', start !== forward);
-    start.style.order = start === forward && forward !== main ? -1 : '';
-    start.style.gridColumn = start === forward ? '1 / -1' : '';
+// The first button of a start page goes on where the visitor left the ship, or begins the next part of the first shift.
+function putForward(startHash, isKept) {
+  const main = document.getElementById('start'), inThisRoom = location.hash.includes('-room-');
+  main.dataset.usualLabel ??= main.textContent;
+  if (startHash && !inThisRoom) main.dataset.goOn = startHash; else delete main.dataset.goOn;
+  main.textContent = isKept ? 'Continue' : startHash ? 'Start your shift' : main.dataset.usualLabel;
+}
+
+function suggestNext(page, siteRoot, isKept) {
+  const row = document.getElementById('what-next');
+  if (!row) return;
+  const [href, label] = WHAT_NEXT[page];
+  row.hidden = !isKept;
+  row.innerHTML = isKept ? `<a href="${siteRoot}${href}">Next: ${label}</a>` : '';
+}
+
+// On the Experience page: the picture of the place the visitor left offers to go on from there.
+export function showPlaceOnDoors(doors, session = shipSession()) {
+  const left = placeAboard(session);
+  if (!left) return;
+  for (const door of doors) {
+    if (!door.getAttribute('href').endsWith(left.href)) continue;
+    door.textContent = 'Continue';
+    if (left.start) door.dataset.door = left.start;
   }
 }
 
 function habitatWords(seen) {
   const start = 'Walk both rings and see where the crew lives and works.';
-  return seen.length ? `You have seen ${seen.length} of ${HABITAT_STOPS.length} places in the rings. The tour goes on from there.` : `${start} The habitat tour below shows the way.`;
+  return seen.length ? `You have seen ${seen.length} of ${HABITAT_STOPS.length} places in the rings. The tour goes on from there.` : `${start} The tour shows the way.`;
 }
 const flightWords = (flown, inspected, ship = inspected ? 'the ship you inspected' : 'the ship') => (flown
   ? `First shift complete: ${ship} flies free. It is yours now, set any course. Two trips beside the shift are open too.`
@@ -236,16 +256,18 @@ export function showRouteOnStartPage({ root, engineerRoot, page, siteRoot = '../
   }
   function drawFree() {
     const left = placeAboard(session);
-    putForward(left?.href === page ? left.start : '');
+    const isKept = left?.href === page;
+    putForward(isKept ? left.start : '', isKept);
+    suggestNext(page, siteRoot, isKept);
     engineerRoot.hidden = true;
-    return left ? placeKept(left) + (left.href === page ? '<p>The first button goes on from there.</p>' : actions(link(siteRoot + left.href, 'Back to it'))) : '';
+    return left && !isKept ? placeKept(left) + actions(link(siteRoot + left.href, 'Back to it')) : '';
   }
   function draw() {
     if (trainee.state.mode === 'free' && justLeft) return `<p class="route-at" tabindex="-1">You left the route. It keeps your place.</p>${actions(button('join', 'Take it up again'))}`;
     if (!isTrainee(trainee)) return drawFree();
     const { at, stops, outcomes } = trainee.state, there = next(), isHere = there.href === page;
     const stepsDone = inspectionStepsDone(session);
-    putForward(isHere ? there.start : '');
+    putForward(isHere ? there.start : '', isHere && placeAboard(session)?.href === page);
     engineerRoot.hidden = !isHere;
     const words = { inspection: inspectionWords(stepsDone, stops[at], trainee.state.yard), habitats: habitatWords(habitatPlacesSeen(session)),
       experiments: 'Three to try. Each one leads back to your shift.', flight: flightWords(outcomes.flight === 'done', outcomes[FIRST_ABOARD] === 'done') }[at] ?? '';

@@ -202,19 +202,19 @@ function burst(p) {
 }
 function spawnPhoton(x0, y0, ang, v, life) { parts.push({ k: 'ph', x: x0, y: y0, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, life, ph: rnd(0, 6) }); }
 
-// Engine geometry (aft to the right): ship, shield, injectors, burn, coils, nozzle field lines, exhaust.
+// Engine geometry (aft to the left, as in every side view of the ship): ship, shield, injectors, burn, coils, nozzle field lines, exhaust.
 function geo() {
-  const cx = W * 0.42, cy = H * 0.5, rh = Math.min(H * 0.32, W * 0.2);
-  return { cx, cy, rh, shieldX: W * 0.2, coils: [[W * 0.33, cy - rh, W * 0.33, cy + rh], [W * 0.51, cy - rh * 0.95, W * 0.51, cy + rh * 0.95], [W * 0.6, cy - rh * 0.7, W * 0.6, cy + rh * 0.7]] };
+  const cx = W * 0.58, cy = H * 0.5, rh = Math.min(H * 0.32, W * 0.2);
+  return { cx, cy, rh, shieldX: W * 0.8, coils: [[W * 0.67, cy - rh, W * 0.67, cy + rh], [W * 0.49, cy - rh * 0.95, W * 0.49, cy + rh * 0.95], [W * 0.4, cy - rh * 0.7, W * 0.4, cy + rh * 0.7]] };
 }
 const hardwarePoint = g => {
   const u = Math.random();
-  if (u < 0.35) return [g.shieldX + 4, g.cy + rnd(-g.rh * 1.2, g.rh * 1.2)];
+  if (u < 0.35) return [g.shieldX - 4, g.cy + rnd(-g.rh * 1.2, g.rh * 1.2)];
   const c = g.coils[Math.floor(rnd(0, g.coils.length))];
   return [c[0] + rnd(-6, 6), Math.random() < 0.5 ? c[1] : c[3]];
 };
 function fieldLine(g, s, t) {      // s in [-1, 1] picks the line, t in [0, 1] goes from the burn to the exit
-  const x = g.cx + t * (W - g.cx + 40), spread = s * (0.25 + 1.6 * t * t) * g.rh;
+  const x = g.cx - t * (g.cx + 40), spread = s * (0.25 + 1.6 * t * t) * g.rh;
   return [x, g.cy + spread];
 }
 function spawnEngine(dt) {
@@ -238,13 +238,13 @@ function spawnEngine(dt) {
       else { a = rnd(0, 2 * Math.PI); life = 3; }
       parts.push({ k: 'n', x: g.cx, y: g.cy, vx: Math.cos(a) * 300, vy: Math.sin(a) * 300, life, hit: hit ? [hx, hy] : null });
     } else if (r.injector_loss > 0) {
-      flashes.push({ x: g.shieldX - 14, y: g.cy + rnd(-g.rh, g.rh), life: 0.4, c: COL.heat });
+      flashes.push({ x: g.shieldX + 14, y: g.cy + rnd(-g.rh, g.rh), life: 0.4, c: COL.heat });
     }
   }
   // fuel stream into the burn, in the mix's proportions
   if (Math.random() < dt * 30) {
     const d = D.axes.d_share[S.d];
-    parts.push({ k: 'fuel', sp: Math.random() < d ? 'D' : 'He3', x: g.shieldX + 8, y: g.cy + rnd(-g.rh * 0.25, g.rh * 0.25), life: 0.9 });
+    parts.push({ k: 'fuel', sp: Math.random() < d ? 'D' : 'He3', x: g.shieldX - 8, y: g.cy + rnd(-g.rh * 0.25, g.rh * 0.25), life: 0.9 });
   }
 }
 function update(dt) {
@@ -330,9 +330,9 @@ function drawEngine() {
     ctx.stroke();
   }
   // ship side and shield
-  ctx.fillStyle = '#1A222B'; ctx.fillRect(0, g.cy - g.rh * 1.5, g.shieldX - 26, g.rh * 3);
+  ctx.fillStyle = '#1A222B'; ctx.fillRect(g.shieldX + 26, g.cy - g.rh * 1.5, W - g.shieldX - 26, g.rh * 3);
   const shipY = g.cy - g.rh * 1.5 - 12;                           // inside the hull block when the title lines need the room
-  label(10, shipY < 64 ? shipY + 26 : shipY, 'ship (forward)', COL.muted);
+  label(W - 10, shipY < 64 ? shipY + 26 : shipY, 'ship (forward)', COL.muted, 'right');
   ctx.fillStyle = mix(COL.hw, COL.heat, heatLvl * 0.8); ctx.fillRect(g.shieldX - 6, g.cy - g.rh * 1.3, 12, g.rh * 2.6);
   label(g.shieldX, g.cy + g.rh * 1.3 + 12, 'shield', COL.muted, 'center');
   // coils
@@ -346,7 +346,7 @@ function drawEngine() {
   grd.addColorStop(0, '#FFFFFF'); grd.addColorStop(0.3, COL.alpha); grd.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(g.cx, g.cy, g.rh * 0.45, 0, 2 * Math.PI); ctx.fill();
   label(g.cx, g.cy + g.rh * 0.55, 'burn', COL.ink, 'center');
-  label(W - 10, g.cy - g.rh * 1.25, 'exhaust → thrust', COL.thrust, 'right');
+  label(10, g.cy - g.rh * 1.25, 'exhaust, the push', COL.thrust);
   // particles
   for (const p of parts) {
     if (p.k === 'ex') { const [x, y] = fieldLine(g, p.s, p.t); dot(x, y, p.sp === 'alpha' ? 3.2 : 2.4, p.aimed ? COL[p.sp] : COL.muted); }
@@ -355,7 +355,7 @@ function drawEngine() {
     else if (p.k === 'n') dot(p.x, p.y, 3, COL.n, true);
   }
   for (const f of flashes) { ctx.globalAlpha = Math.min(1, f.life / 0.4); dot(f.x, f.y, 5, f.c); ctx.globalAlpha = 1; }
-  label(12, 18, 'Engine (aft is to the right)', COL.ink, 'left', 13);
+  label(12, 18, 'Engine (aft is to the left)', COL.ink, 'left', 13);
   if (W < 520) {
     label(12, 36, `X-rays hitting hardware: ${Math.round(100 * S.x)} %`, COL.muted, 'left', 11);
     label(12, 52, `heat in the ship: ${pc(R.heat)}`, COL.muted, 'left', 11);
@@ -457,8 +457,8 @@ function drawPlainBudget() {
 }
 function nameTheEngine() {
   const g = geo();
-  placeNames([{ name: 'Ship', x: g.shieldX * 0.4, y: g.cy }, { name: 'Shield', x: g.shieldX, y: g.cy - g.rh * 1.1 }, { name: 'Fire', x: g.cx, y: g.cy - g.rh * 0.4 },
-    { name: 'Magnets', x: g.coils[1][0], y: g.coils[1][1] - 6 }, { name: 'Exhaust', x: W * 0.85, y: g.cy }].slice(S.view === 'engine' ? 0 : 5));
+  placeNames([{ name: 'Ship', x: g.shieldX + (W - g.shieldX) * 0.6, y: g.cy }, { name: 'Shield', x: g.shieldX, y: g.cy - g.rh * 1.1 }, { name: 'Fire', x: g.cx, y: g.cy - g.rh * 0.4 },
+    { name: 'Magnets', x: g.coils[1][0], y: g.coils[1][1] - 6 }, { name: 'Exhaust', x: W * 0.15, y: g.cy }].slice(S.view === 'engine' ? 0 : 5));
 }
 function tell({ view = 'engine', hitting = D.constants.photon_exposure_ref } = {}) {
   plain = true; parts.length = 0;

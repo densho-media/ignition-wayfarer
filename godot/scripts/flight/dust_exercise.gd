@@ -5,20 +5,24 @@ extends WfFlightExercise
 
 const SHOWN_FOR_S := 4.2
 const HITS_AT_SHARE := 0.5
-const STRIKES := Vector3(178.0, 6.0, 9.0)
+const STRIKES := Vector3(230.2, 5.0, 7.0)
 const COMES_FROM_M := 26.0
-const EYE := Vector3(214.0, 17.0, 33.0)
-const EYE_ON_AN_UPRIGHT_PHONE := Vector3(232.0, 22.0, 46.0)
-const LOOKS_AT := Vector3(182.0, 2.0, 5.0)
-const TRAIL_M := 5.0
-const TRAIL_RADIUS_M := 0.05
-const LARGEST_FLASH_M := 3.2
+const EYE := Vector3(292.0, 22.0, 62.0)
+const EYE_ON_AN_UPRIGHT_PHONE := Vector3(322.0, 40.0, 98.0)
+const LOOKS_AT := Vector3(222.0, -10.0, 0.0)
+const TRAIL_M := 9.0
+const TRAIL_RADIUS_M := 0.16
+const SMALLEST_FLASH_M := 1.6
+const LARGEST_FLASH_M := 6.5
+const LAMP_SHINES_FROM := Vector3(0.62, 0.5, 0.86)
+const LAMP_ENERGY := 1.6
 const FLASH_FADES_SHARE := 0.42
 const FLASH_COLOR := Color(1.0, 0.93, 0.82)
 
 var _grain := MeshInstance3D.new()
 var _flash := MeshInstance3D.new()
 var _light := OmniLight3D.new()
+var _lamp := DirectionalLight3D.new()
 var _flash_surface := StandardMaterial3D.new()
 
 func _init() -> void:
@@ -46,6 +50,9 @@ func _init() -> void:
 	for shown: Node3D in [_grain, _flash, _light]:
 		shown.visible = false
 		add_child(shown)
+	_lamp.light_energy = LAMP_ENERGY
+	WfHeroLook.aim(_lamp, LAMP_SHINES_FROM.normalized())
+	add_child(_lamp)
 
 func _options() -> int:
 	return (numbers["impacts"] as Array).size()
@@ -91,7 +98,7 @@ func _show_the_flash(since: float) -> void:
 
 ## A hot cloud of the same density grows with the third root of its energy.
 func _flash_m() -> float:
-	return LARGEST_FLASH_M * pow(float(_impact()["energy_j"]) / _most_energy_j(), 1.0 / 3.0)
+	return lerpf(SMALLEST_FLASH_M, LARGEST_FLASH_M, pow(float(_impact()["energy_j"]) / _most_energy_j(), 1.0 / 3.0))
 
 func _most_energy_j() -> float:
 	return (numbers["impacts"] as Array).back()["energy_j"]
@@ -112,26 +119,23 @@ static func _height(metres: float) -> String:
 
 func _card_ask() -> Dictionary:
 	return {"words": "A grain of dust, as wide as a hair and a millionth of a gram, meets the Bow Shield. How fast? Set now: %s%s." % [_speed(), ", our cruise" if option == _options() - 1 else ""],
-		"use": "Let it hit", "ops": "Other speed", "bars": _bars_of_the_tries(), "certainty": "Slow motion. Grain and flash are drawn larger than life."}
+		"use": "Let it hit", "ops": "Other speed", "bars": _bars_of_the_tries(), "certainty": "Slow motion. The drone lights the shield. Grain and flash are drawn larger than life."}
 
 func _card_run() -> Dictionary:
 	return {"words": "It comes at %s." % _speed() if run_share() < HITS_AT_SHARE else "Hit.", "use": "Skip ahead"}
 
 func _card_result() -> Dictionary:
 	var tested: bool = _impact(int(_this_try()["option"]))["within_tests"]
-	return super().merged({"certainty": "Physics: the energy. Model: the rule. It called 15 of 22 walls that held failed, and one of 11 that failed safe. Our own shield has never been tested." if tested
-		else "Physics: the energy. Open: the wall. No shield like this has been tested at this speed."})
+	return super().merged({"certainty": "Our own shield has never been tested." if tested
+		else "The energy is known physics. How the wall holds is open."})
 
 func _result_words() -> String:
 	var which := int(_this_try()["option"])
 	var hit := _impact(which)
 	var fell := "At %s it hits like 1 kg dropped from %s." % [_speed(which), _height(hit["one_kg_dropped_m"])]
 	if hit["within_tests"]:
-		return fell + " Shields are tested at such speeds. The rule from those tests says ours stops a grain %s million times heavier." % short_number(float(hit["rule_stops_kg"]) / float(numbers["grain_kg"]) / 1e6)
-	var open := " Does the shield hold? Nobody knows: the tests end at %s." % _km_s(numbers["tests_end_m_s"])
-	if which < _options() - 1:
-		return fell + open
-	return fell + open + " Rules stretched this far let through from less than one grain to about %s on one way to the Oort region." % grouped(snappedf(numbers["through_per_leg_between"][1], 1000.0))
+		return fell + " By the rule from tests at such speeds, ours stops a grain %s million times heavier." % short_number(float(hit["rule_stops_kg"]) / float(numbers["grain_kg"]) / 1e6)
+	return fell + " Does the shield hold? Nobody knows: the tests end at %s." % _km_s(numbers["tests_end_m_s"])
 
 func _bar(did: Dictionary) -> Array:
 	var hit := _impact(int(did["option"]))

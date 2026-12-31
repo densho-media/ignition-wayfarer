@@ -10,7 +10,8 @@ const heavy = () => IN_WORDS[load()] ?? load();
 
 askQuestion({
   steps: [
-    { say: 'You lie in a couch while the engines push gently. The screen shows how heavy you feel.', show: () => sim().tell({ to: 2, seconds: 2 }) },
+    { where: 'rings', say: 'The crew lives in these two rings. When the engines push hard, everybody lies down there on a couch.' },
+    { go: 'Lie down', say: 'You lie in a couch while the engines push gently. The screen shows how heavy you feel.', show: () => sim().tell({ to: 2, seconds: 2 }) },
     { go: 'Push hard', say: () => `Now you weigh ${heavy()} times as much as on Earth. You can see and think, but you cannot lift your arm.`, show: () => sim().tell({ from: 3, to: 20, seconds: 5 }) },
     { say: () => `Every breath gets harder. After ${minutes()} minutes you are too tired to do your job.`, show: () => sim().tell({ from: 20, to: sim().workTime() + 15, seconds: 7 }) },
     { go: 'Look inside', say: 'This is your chest, lying down. The push presses the back of the lungs shut, so less air gets into your blood.', show: () => sim().tellInside({ load: load() }) },
@@ -19,7 +20,7 @@ askQuestion({
     { go: 'Push hard again', fiction: true, say: () => `The same push, but now you can work for ${minutes(true)} minutes. Then it is the heart that gets tired.`,
       show: () => sim().tell({ from: 20, to: sim().workTime(true) - 30, seconds: 7, rebuilt: true }) },
     { say: 'A hard burn feels like a great weight on your chest, and your breath gives out first.', show: () => { sim().tellInside({ load: load() }); sim().look(true); } },
-  ].map(step => ({ ...step, show: () => { sim().look(false); step.show(); } })),
+  ].map(step => ({ ...step, show: step.show && (() => { sim().look(false); step.show(); }) })),
   open: () => until(() => sim()?.ready),
   opensAtOnce: true,
   lab: () => sim().tellFreely(),

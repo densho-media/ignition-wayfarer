@@ -707,6 +707,6 @@ ref = "WF-7"
 status = "SIMULATION"
 origin = "local"
 chain = "Crew and drones inspect installed parts in operation."
-part = "Fixture 25 of this set is in service behind the Bow Shield. On an Explore Interior shift a drone observes it from behind, and the visit to Luna Yard ends with a close look at it in Ship 3D."
+part = "Fixture 25 of this set is in service behind the Bow Shield. On a walk inside a drone observes it from behind, and the visit to Luna Yard ends with a close look at it on the ship."
 link = ["../../interior/", "Go aboard and inspect a part"]
 view = "ship"

@@ -106,4 +106,4 @@ def build(spec, out_dir, revision, built, page):
 {''.join(section(spec, q) for q in parts)}
 {story_fold.fold('Where the numbers come from', f'<ul class="plain">{sources}</ul>', 'sources', basis=True)}'''
     (out_dir / 'index.html').write_text(page('How the parts work · Wayfarer engineering', 'How the push, the cold fuel, the storm refuge, the turning, the repairs and the heat '
-                                             'shield of the Wayfarer work, with a drawing each.', body, 2, revision, built, HEAD))
+                                             'shield of the Wayfarer work, with a drawing each.', body, 2, revision, built, HEAD, crumb=('Engineering', 'engineering/')))

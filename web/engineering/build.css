@@ -110,6 +110,13 @@
 .vtools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .vtools button:disabled { opacity: 0.45; cursor: default; }
 #vplay { min-width: 96px; }
+.vway { display: flex; gap: 8px; }
+.vway button { min-height: 48px; }
+.vway button[hidden] { display: none; }
+.vway .primary { flex: 1 1 auto; max-width: 420px; }
+.vmore > * + * { margin-top: 12px; }
+.on-visit :is(.modes, .q-labhead, .trace, .build > .note, .step-label) { display: none; }
+.build .stage.visiting:not(.live) { background: #000 url(../thumbs/luna-yard-960.webp) center / cover; }
 #vscrub { flex: 1 1 120px; min-width: 100px; min-height: 38px; accent-color: var(--accent); }
 .visit .caption { position: static; }
 .visit .caption p { margin: 0 0 8px; }
@@ -134,5 +141,8 @@
   .build .stage.visiting { height: 52svh; min-height: 260px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .build .stage.visiting { height: calc(100svh - 130px); min-height: 200px; }
+  .on-visit .build { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+  .build .stage.visiting, .on-visit .visit { height: calc(100svh - 130px); min-height: 200px; }
+  .on-visit .visit { overflow-y: auto; overscroll-behavior: contain; align-content: start; }
+  .on-visit .vway { position: sticky; bottom: 0; background: var(--bg); padding-top: 6px; }
 }

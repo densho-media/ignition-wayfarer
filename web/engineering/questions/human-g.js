@@ -14,7 +14,8 @@ function hold(lasting_s, lastingWords, body = {}) {
 
 askQuestion({
   steps: [
-    { say: 'When the engines push, everybody on board gets heavier. Lying on a couch is the best way to bear it.',
+    { where: 'rings', say: 'The crew lives in these two rings. When the engines push, the push goes through every body on board.' },
+    { go: 'Look at one person', say: 'Everybody gets heavier. Lying on a couch is the best way to bear it.',
       show: () => sim().tell({ g: 1, lasting_s: 0 }) },
     { ...hold(MINUTE, '1 minute'), say: () => `A healthy person on a couch can still work at ${times(sim().longest(MINUTE))} their weight. But only for about a minute.` },
     { ...hold(DAY, '1 day'), ask: 'What if the push lasts a day?', go: 'Hold it for a day',

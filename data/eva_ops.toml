@@ -255,49 +255,49 @@ rim_lane_r_m = 54.0                # ... and round the Bow Shield's rim
 # look is the point the view turns to, given the same way.
 [[tour.stop]]
 id = "TANKS"
-title = "Propellant tanks"
+title = "Fuel and hydrogen tanks"
 from = "hatch"
 at = { x_m = 44.0, r_m = 46.0, az_deg = 50.0 }
 look = { x_m = -10.0, r_m = 12.0, az_deg = 50.0 }
 [[tour.stop]]
 id = "EYE"
-title = "Bow Shield rim and EYE telescopes"
+title = "Telescopes"
 from = "shield_rim"
 at = { x_m = -9.0, r_m = 52.0, az_deg = 45.0 }
 look = { x_m = -2.0, r_m = 40.0, az_deg = 45.0 }
 [[tour.stop]]
 id = "RAM_FACE"
-title = "Bow Shield front and Dust Lance"
+title = "Bow Shield"
 from = "shield_face"
 at = { x_m = 24.0, r_m = 38.0, az_deg = 90.0 }
 look = { x_m = 0.0, r_m = 8.0, az_deg = 90.0 }
 [[tour.stop]]
 id = "DOCK"
-title = "Primary docking port"
+title = "Docking port"
 from = "dock"
 at = { x_m = 0.0, r_m = 22.0, az_deg = 210.0 }
 look = { x_m = 0.0, r_m = 6.0, az_deg = 195.0 }
 [[tour.stop]]
 id = "RINGS"
-title = "Habitat rings"
+title = "Living rings"
 from = "ring_a"
 at = { x_m = -26.0, r_m = 48.0, az_deg = 200.0 }
 look = { x_m = 4.0, r_m = 14.0, az_deg = 200.0 }
 [[tour.stop]]
 id = "RADIATORS"
-title = "Radiator blades"
+title = "Radiators"
 from = "blade_front"
 at = { x_m = -45.0, r_m = 46.0, az_deg = 210.0 }
 look = { x_m = -70.0, r_m = 24.0, az_deg = 235.0 }
 [[tour.stop]]
 id = "ENGINES"
-title = "Fiji Drive engines"
+title = "Engines"
 from = "engine_exit"
 at = { x_m = 18.0, r_m = 46.0, az_deg = 225.0 }
 look = { x_m = 8.0, r_m = 22.0, az_deg = 225.0 }
 [[tour.stop]]
 id = "STERN"
-title = "Stern Shield and engine exits"
+title = "Stern Shield"
 from = "engine_exit"
 at = { x_m = -4.0, r_m = 54.0, az_deg = 75.0 }
 look = { x_m = 10.0, r_m = 10.0, az_deg = 75.0 }
@@ -309,7 +309,7 @@ at = { x_m = -86.0, r_m = 22.0, az_deg = 90.0 }
 look = { x_m = 0.0, r_m = 16.0, az_deg = 90.0 }
 [[tour.stop]]
 id = "HOME"
-title = "EVA hatch"
+title = "Airlock hatch"
 from = "hatch"
 at = { x_m = 0.0, r_m = 9.0, az_deg = 50.0 }
 look = { x_m = 0.0, r_m = 6.0, az_deg = 50.0 }

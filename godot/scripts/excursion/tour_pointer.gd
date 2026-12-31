@@ -59,7 +59,7 @@ func _draw() -> void:
 		var d := 11.0
 		var pts := PackedVector2Array([sp + Vector2(0, -d), sp + Vector2(d, 0), sp + Vector2(0, d), sp + Vector2(-d, 0)])
 		draw_polyline(pts + PackedVector2Array([pts[0]]), COLOR, 3.0, true)
-		_text(font, sp + Vector2(0, d + 18), text, fs, COLOR, obstacles)
+		_text(font, sp - Vector2(0, d + 14), text, fs, COLOR, obstacles)
 		return
 	var ctr := inner.get_center()
 	var dir := sp - ctr

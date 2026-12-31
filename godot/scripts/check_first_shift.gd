@@ -42,7 +42,7 @@ func _straight_through(walk) -> void:
 		return
 	await _set_course(helm)
 	await _ticks(5)
-	await press_helm(helm, "helm.skip")
+	await press_helm(helm, "helm.onward")
 	await _ends_in_free_flight(helm)
 
 func _guided(walk) -> void:
@@ -59,7 +59,7 @@ func _guided(walk) -> void:
 	_expect(helm.message.contains("last part of your first shift"), "the helm says what is left (%s)" % helm.message)
 	await _set_course(helm)
 	await _until(func(): return false, TOW_WATCHED_S)
-	await press_helm(helm, "helm.skip")
+	await press_helm(helm, "helm.onward")
 	await _ends_in_free_flight(helm)
 
 func _on_ring_a(walk):
@@ -222,7 +222,7 @@ func press_helm(helm, id: String) -> void:
 	for row in ["actions", "utility", "menu"]:
 		offered.append_array(state.get(row, []).map(func(a): return a[0]))
 	_expect(id in offered, "the helm offers %s (%s)" % [id, offered])
-	WfInput.trigger(id)
+	state.get("local", {}).get(id, WfInput.trigger.bind(id)).call()
 	await _ticks(3)
 
 static func _scan_given() -> String:

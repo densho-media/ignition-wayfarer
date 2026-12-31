@@ -45,8 +45,8 @@ def captions(s):
     tanks = fuel_storage.tanks(s); blade = thermal_geometry.blade_of(s); shield = forward_shield.stations(s)
     rim_speed = habitat_ring.omega(s)*habitat_ring.outer(s); rpm = habitat_ring.omega(s)*60/(2*math.pi)
     return dict(
-        TANKS=f"{len(tanks)} tanks, each {tanks[0]['length']:.0f} m long, stand round the hull with the return propellant.",
-        EYE='Four telescopes sit behind the rim, folded away from the dust.',
+        TANKS=f"{len(tanks)} tanks, each {tanks[0]['length']:.0f} m long, hold the fuel and hydrogen for the way there and back.",
+        EYE='Four telescopes sit behind the rim of the Bow Shield, folded away from the dust.',
         RAM_FACE=f"The {2*shield['shield_r']:.0f} m wide shield meets the dust first. In flight nobody goes here.",
         DOCK='Visiting craft dock here, in a lane kept open between the tanks.',
         RINGS=f'Two rings turn {rpm:.0f} times a minute in opposite directions. The rim passes at {rim_speed:.0f} m/s: stay outside.',

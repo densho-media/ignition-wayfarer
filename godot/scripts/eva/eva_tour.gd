@@ -17,8 +17,9 @@ const FACING_COS := 0.985
 const SPEED_WHILE_TURNING_M_S := 0.12
 const CORNER_GAS_FACTOR := 1.8
 const HATCH_SLOW_RADIUS_M := 12.0
-const ARRIVE_M := 0.5
-const ARRIVE_SPEED_M_S := 0.05
+const ARRIVE_M := 2.5
+const ARRIVE_SPEED_M_S := 0.35
+const HOOP_HIDDEN_WITHIN_M := 14.0
 const FAST_STOP_SHORT_M := 5.0
 const FAST_AGAIN_AFTER_S := 4.0
 const FAST_STEP_S := 1.0 / 30.0
@@ -164,7 +165,15 @@ func _refresh() -> void:
 		label.modulate = c
 		label.visible = not WfInput.compact()
 		label.text = ("%s · done" % cp["title"]) if is_done(cp) else str(cp["title"])
-		root.visible = touring and guide_on and viewing < 0 and (cp["kind"] != "home" or i == suggested)
+	_show_the_hoops()
+
+## A small screen shows only the ring of the next stop; the ring at hand leaves the picture to the ship.
+func _show_the_hoops() -> void:
+	for i in checkpoints.size():
+		var cp: Dictionary = checkpoints[i]
+		if cp.has("marker"):
+			(cp["marker"] as Node3D).visible = touring and guide_on and viewing < 0 and (i == suggested or cp["kind"] != "home" and not WfInput.compact()) \
+				and host.suit.global_position.distance_to(cp["p"]) > HOOP_HIDDEN_WITHIN_M
 
 func is_done(cp: Dictionary) -> bool:
 	return float(cp.get("done_s", -1.0)) >= 0.0
@@ -403,7 +412,8 @@ func toggle_travel() -> bool:
 	_refresh()
 	host.suit_ctl.hold_pos = false
 	host.suit_ctl.mode = WfEvaControl.Mode.ASSIST
-	host.say("Flying to %s. Your %s take over at any time." % [checkpoints[suggested]["title"], WfInput.movers()])
+	host.say("Flying to: %s. The yellow ring marks the place." % checkpoints[suggested]["title"] if done_count() == 0 else
+		"Flying to: %s. Your %s take over at any time." % [checkpoints[suggested]["title"], WfInput.movers()])
 	return true
 
 func stop_travel() -> void:
@@ -525,11 +535,23 @@ func stand_at(i: int) -> void:
 	host.suit_ctl.hold_pos = false
 	_look_at_stop(i)
 
+## The round starts where the astronaut floats free before the open hatch, both in the picture.
+func wait_before_the_hatch() -> void:
+	var hatch: Dictionary = checkpoints[-1]
+	host.place_suit(Transform3D(_facing_the_part(hatch), hatch["p"]))
+	host.eye.look_toward((hatch["look"] as Vector3) - (hatch["p"] as Vector3), host.suit_frame().basis)
+	_plan()
+
 ## The stop's name and what it is for stay on the card until the visitor flies on.
 func _look_at_stop(i: int) -> void:
 	viewing = i
 	if suggested == i and not complete():
 		suggested = _first_open_from(i)
+	_refresh()
+
+## The visitor stays and looks for themselves; from here on flying by hand is offered.
+func look_around() -> void:
+	viewing = -1
 	_refresh()
 
 func _tick_home(dt: float) -> void:
@@ -547,6 +569,7 @@ func step(dt: float) -> void:
 		flown_m += p.distance_to(_last_pos)
 	_last_pos = p
 	_tick_stops(p)
+	_show_the_hoops()
 	_tick_home(dt)
 	if viewing >= 0 and p.distance_to(checkpoints[viewing]["p"]) > float(spec["reach_m"]) + STILL_AT_THE_STOP_M:
 		viewing = -1

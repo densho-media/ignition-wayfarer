@@ -129,6 +129,8 @@ func _run() -> void:
 	if ops == null:
 		return _end()
 	await _ticks(60)
+	ops.opening.skip()
+	await _ticks(2)
 	if ops.solar == null or not ops.solar.shown.has("MARS"):
 		fail("outside, the solar view is missing")
 	else:
