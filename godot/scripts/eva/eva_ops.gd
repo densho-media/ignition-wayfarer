@@ -75,6 +75,7 @@ var rings := {}                      # rotor id -> {node, axis, rad_per_s}: the 
 var tour: WfExteriorTour
 var engine_glow: WfEngineGlow
 var pointer: WfFlightPointer
+var thing_marks: WfThingMarks
 var rail: WfRailGrip
 var airlock: WfAirlockPassage
 var ring_exit: WfRingExit
@@ -371,8 +372,13 @@ func _guidance() -> void:
 	pointer.host = self
 	pointer.camera = cam
 	layer.add_child(pointer)
+	thing_marks = WfThingMarks.over(layer, WfThingsOutside.new(self), cam, marks_obstacles)
 	opening = WfOpeningPicture.new(self)
 	layer.add_child(opening)
+
+func marks_obstacles() -> Array:
+	return hud.panels().filter(func(panel): return panel.is_visible_in_tree()).map(func(panel): return panel.get_global_rect()) + [pointer.text_box] \
+		+ (WfInput.touch.occupied() if WfInput.touch != null else [])
 
 ## The suit and drone visuals: the exported canonical GLBs when the package carries them, else labelled proxies of the same size.
 func _visual(paths: Array) -> Node3D:
@@ -1947,6 +1953,7 @@ func interact() -> void:
 			return
 		if not tgt.is_empty():
 			scenario_event("inspect:" + tgt["id"])
+			thing_marks.used()
 			say("Inspection recorded: %s." % tgt["label"])
 		else:
 			say("Nothing to inspect here: point the sensor nose at a fixture within 2.5 m.", false)
@@ -1956,6 +1963,7 @@ func interact() -> void:
 	if suit.held and _holds_fixture():
 		say("Fixture %s checked: post and target flange intact (visual check; no load test)." % hold_id)
 		scenario_event("maintain:" + hold_id)
+		thing_marks.used()
 		return
 	scenario_event("ack")
 

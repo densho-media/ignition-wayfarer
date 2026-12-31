@@ -44,6 +44,12 @@ movement, touch or key, and any of these brings them back; never while the keybo
 open. The game does the same (`godot/scripts/controls/resting_controls.gd`, and Exit in `web/play/shell.html`): its Controls, Sound and
 Set view buttons fade out, its touch buttons to a trace after 8 s, so that a thumb still finds them.
 
+**What can be used** in the walk and the spacewalk carries one kind of mark (`godot/scripts/guide/`, owner 2026-12-31): a blue dot on up to
+six things in sight, the icon and name of the one the visitor looks at, a yellow ring round the thing Use works now, and an empty dot
+once it was tried. `WfThingsAboard` and `WfThingsOutside` are the one list of such things; it is gathered from what the scenes already
+offer, so a new machine, room, learning point, crew member or stop gets its mark by being there. The marks rest while the visitor reads,
+talks, looks at a map or has turned the guide off. Doors, the rings' openings and the next stop keep their own signs; the helm has none, because everything there is a button.
+
 ## 2. Destinations
 
 Primary navigation follows what a visitor wants to do, not how the files are organized. Every URL of the earlier shells stays where

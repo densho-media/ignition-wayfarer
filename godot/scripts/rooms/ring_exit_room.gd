@@ -9,6 +9,7 @@ enum {FREE, OPENING, CLIMBING_IN, SHUTTING, CHECKING, SEALING, AIR_OUT, HATCH_OP
 const CAME_IN := "from_the_roof"
 const RING := 0
 const REACH_M := 1.35
+const CHEST_ABOVE_DECK_M := 1.3
 const HANGS_WITHIN_M := 14.0
 const STEPS_IN_FROM_M := 0.72
 const CLIMBS_S := 1.8
@@ -90,6 +91,9 @@ func busy() -> bool:
 
 func page() -> Control:
 	return checks if checks != null and checks.visible else null
+
+func place_of_the_suits() -> Vector3:
+	return _deck_at(_nearest_suit()) + _up(_deck_at(_nearest_suit())) * CHEST_ABOVE_DECK_M
 
 func place_in_reach() -> Vector3:
 	return _deck_at(_nearest_suit())

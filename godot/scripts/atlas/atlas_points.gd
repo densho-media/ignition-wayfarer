@@ -78,6 +78,21 @@ func in_reach(p: Vector3, zone: String) -> int:
 			return i
 	return -1
 
+func all_count() -> int:
+	return super() + places.size()
+
+func id_of(i: int) -> String:
+	return str(_place(i)["title"]) if is_of_the_atlas(i) else super(i)
+
+func ring_of(i: int) -> String:
+	return _place(i)["ring"] if is_of_the_atlas(i) else super(i)
+
+func icon_of(i: int) -> String:
+	return "map" if is_of_the_atlas(i) else super(i)
+
+func kind_of(i: int) -> String:
+	return "room" if is_of_the_atlas(i) else super(i)
+
 func title(i: int) -> String:
 	return _place(i)["title"] if is_of_the_atlas(i) else super(i)
 
