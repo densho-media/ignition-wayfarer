@@ -1,0 +1,50 @@
+{
+ "task": "#401: all of ring A open, on the ship of baseline_live_well_2026_12_31",
+ "evidence_class": "SW: headless and software-rendered runs in one cloud container with 4 cores. No visitor's device was measured (#144).",
+ "model": "live_well_model.json: src/wayfarer/ring_alone.py, SIMULATION with PROTOTYPE values; six and twelve people for 30 days on ring A alone, with the farm bays lit",
+ "walked": "scenes/excursion.tscn -- --check-bays, --check-lap, --check-crew-routines, --check-machines, --check-living-rooms, --check-atlas: every bay is entered on foot, every panel of ring A opened, taken apart and left, and the crew works in the new rooms",
+ "native_checks": {
+  "run": 51,
+  "passed": 51
+ },
+ "pipeline": {
+  "result": "PASS",
+  "tests": 811,
+  "parts_changed": 33,
+  "parts_added": 221,
+  "parts_removed": 17,
+  "unexpected": 0
+ },
+ "pictures": "references/evidence/live-well/: each new room from the corridor, and its panel, its parts and one part or what can be tried in it, on 1280x720 and 430x932",
+ "site": {
+  "viewer_mb": 11.75,
+  "viewer_mb_before": 10.92,
+  "viewer_limit_mb": 12,
+  "explore_first_look_mb": 4.91,
+  "explore_first_look_mb_before": 4.5,
+  "explore_limit_mb": 5,
+  "start_page_bytes": 72536,
+  "walk_package_mb": 70.66,
+  "walk_package_mb_before": 69.28
+ },
+ "open": [
+  "ring B's rooms do not fit as they are: Ship 3D has 0.25 MB left of 12, the first look 0.09 MB of 5",
+  "what holds the two upper leaves of a front under thrust",
+  "turning mass: 473 t with all bays against 330 t allowed",
+  "yields of the mushroom and culture bays",
+  "frame time and memory on real phones (#144)"
+ ],
+ "lists_of_visible_parts": {
+  "update": "2026-12-31, tools/visibility.py update",
+  "fresh_test": {
+   "seed": 401001,
+   "walk_views": 11290,
+   "outside_views": 3000,
+   "parts_missing": 22,
+   "pixels_missing": 205,
+   "worst_part_px": 104,
+   "outside_pixels_missing": 36
+  },
+  "note": "the missing parts were added to the lists afterwards; ring A room 72, the only place that lost 4 pixels or more, draws everything now. The changed lists were not drawn again, the kept-view and living-room checks pass with them"
+ }
+}
