@@ -240,7 +240,7 @@ turns, and what happens to somebody who lets go. Emergency and practice only, SI
   Staying beside the rim would take 5.3 m/s² all the time; the strongest aid gives 0.1. That is why nobody gets in through the rim.
 - Checks: `scenes/excursion.tscn -- --check-loop --tour` (`rooms/check_loop.gd`, `WF_GODOT_LOOP`) goes the whole loop: by touch from the trunk
   through the suit room out, in through the roof, to the air bay, the chart table and the helm; by keys the other way about. `--only=touch|rooms|keys`
-  plays a part. `scenes/eva_ops.tscn -- --check-ring-exit` (`WF_GODOT_RING_EXIT`) covers the way and the flights, and `RingExit` in `tests/test_eva_ops.py`.
+  plays a part; `--pictures=<folder>` with `--fixed-fps 60` keeps a picture of every place, with `--touch` as a phone shows it. `scenes/eva_ops.tscn -- --check-ring-exit` (`WF_GODOT_RING_EXIT`) covers the way and the flights, and `RingExit` in `tests/test_eva_ops.py`.
 
 ## Experience
 
