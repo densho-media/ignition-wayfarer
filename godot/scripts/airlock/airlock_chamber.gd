@@ -275,6 +275,16 @@ func _draw_air() -> void:
 		add_child(pivot)
 		_tags.append(pivot)
 
+func open_leaf_stands_between(a: Vector3, b: Vector3) -> bool:
+	var to_the_hinge := _outer_leaf.global_transform.affine_inverse()
+	var from := to_the_hinge * a
+	var to := to_the_hinge * b
+	if from.y * to.y >= 0.0:
+		return false
+	var crossing := from.lerp(to, from.y / (from.y - to.y))
+	var radius := _m("outer_leaf_radius_m")
+	return crossing.distance_to(Vector3(radius, 0, 0)) < radius
+
 func _show(dt: float) -> void:
 	_inner_leaf.basis = _upright() * Basis(Vector3.BACK, deg_to_rad(LEAF_SWING_DEG) * _eased(cycle.inner))
 	_outer_leaf.basis = _upright() * Basis(Vector3.BACK, -deg_to_rad(LEAF_SWING_DEG) * _eased(cycle.outer))

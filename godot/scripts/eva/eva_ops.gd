@@ -95,6 +95,7 @@ var hand_reach: WfHandReach = null
 var drone_sockets := {}
 var ship_map: WfShipMap
 var flight_goal := WfFlightGoal.new(self)
+var way_in := WfWayIn.new(self)
 var solar: WfSolarView = null                  # WF-9 (#93): the solar system around the ship from the session's flight
 
 func _ready() -> void:
@@ -1053,6 +1054,7 @@ func _physics_process(dt: float) -> void:
 	hazard_now["drone"] = world.hazard_at(drone.global_position, float(pkg["rules"]["hazard_margin_m"]), op) if not docked and not drone_parked else {}
 	scenario.step(dt)
 	flight_goal.step()
+	way_in.step(dt)
 	tour.step(dt)
 	if transport.has_a_card():
 		transport.pace(dt)
@@ -1456,7 +1458,13 @@ const ENDS_TRAVEL := ["evaops.assist", "evaops.att_hold", "evaops.pos_hold", "ev
 func do_action(id: String) -> void:
 	if ring_exit.takes(id) or WfAssignments.takes(id):
 		return
+	if id == "evaops.go" and way_in.on:
+		way_in.stop_and_hold()
+		return
 	if airlock.takes(id) or transport.takes(id):
+		return
+	if id == "evaops.exit" and flight_goal.can_go_in():
+		way_in.begin()
 		return
 	if id == "evaops.dock" and drone_station.use():
 		return
@@ -1649,6 +1657,8 @@ func _astronaut_buttons() -> Array:
 	var acts := []
 	var flying_the_tour := tour.touring and backpack.worn
 	var hold := world.hold_near(suit.global_position, float(pkg["rules"]["reach_m"]) + (0.0 if suit.held else 0.6))
+	if way_in.on:
+		return [["evaops.go", "Stop", "game"]]
 	if flight_goal.can_go_in():
 		return [["evaops.exit", "Go inside", "primary_game"]]
 	if flying_the_tour:
@@ -1819,6 +1829,8 @@ func key(id: String) -> String:
 const NO_BREAK_SPACE := "\u00a0"
 
 func _go_label() -> String:
+	if way_in.on:
+		return "Stop"
 	if flight_goal.puts_the_backpack_on():
 		return "Put on backpack"
 	if active == "suit" and airlock.go_label() != "":
@@ -2135,6 +2147,7 @@ func _checkpoint() -> void:
 		"parked": drone_station.waits_for_the_astronaut(), "airlock": airlock.record() if airlock.inside() else {}}
 
 func to_checkpoint() -> void:
+	way_in.stop()
 	if not training:
 		say("Operational rules: no restarts.", false)
 		return
@@ -2191,6 +2204,7 @@ func refill() -> void:
 	world.station["cartridges"] = int(pkg["station"]["cartridges"])
 
 func start_free(announce: bool) -> void:
+	way_in.stop()
 	for c in cartridges:
 		var cc: WfCartridge = c
 		if cc.body != null:

@@ -593,7 +593,7 @@ func waypoint() -> Dictionary:
 		if WfInspection.active():
 			return WfInspection.waypoint(host)
 		return host.scenario.waypoint_of_the_drone() if host.active == "drone" and not host.scenario.running else host.scenario.waypoint()
-	if resting() or viewing >= 0 or way.size() < 2:
+	if resting() or viewing >= 0 or way.size() < 2 or host.way_in.on or host.airlock.inside():
 		return {}
 	var c := cost()
 	return {"p": way[leg], "label": str(checkpoints[suggested]["title"]), "distance_m": remaining_m(),

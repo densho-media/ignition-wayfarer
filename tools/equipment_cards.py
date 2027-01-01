@@ -26,7 +26,7 @@ MACHINES = [
      'moves': 'Flies on fans while nothing has weight', 'home': 'Beside the storeroom, in the part of the ship that does not turn',
      'today': 'Astrobee and Int-Ball2 already fly inside the International Space Station.'},
     {'id': 'dr-iva-02', 'slug': 'house-rover', 'name': 'House rover', 'place': 'Inside', 'tasks': ('carry', 'crew'),
-     'line': 'Drives through a crew ring and brings small things where they are needed.',
+     'line': 'Drives through a crew ring and brings what is needed.',
      'jobs': (('drive', 'Drives along the floor of the ring'), ('arm_pick', 'Picks up a box and swaps used cartridges'), (None, 'Helps with the plants in the garden')),
      'moves': 'Drives on four wheels, held by a guide in the floor', 'home': 'One in the floor of each crew ring',
      'today': 'Robots have learned such housework on the International Space Station. None has driven in a turning ring yet.'},
@@ -37,7 +37,7 @@ MACHINES = [
      'moves': 'Crawls on tracks', 'home': 'In the ducts of both gardens, and beside the storeroom',
      'today': 'We know of nothing like it that has flown in space.'},
     {'id': 'dr-eva-01', 'slug': 'shield-crawler', 'name': 'Shield crawler', 'place': 'Outside', 'tasks': ('repair', 'inspect', 'carry'),
-     'line': 'Rides on rails behind the Bow Shield and looks after the panels and telescopes there.',
+     'line': 'Rides behind the Bow Shield and cares for panels and telescopes.',
      'jobs': (('traverse', 'Rides along the back of the shield'), ('periscope', 'Raises a camera to look over the beams'),
               ('oru_exchange', 'Swaps a worn part for a new one')),
      'moves': 'Rides on two rails, always behind the shield and never in front of it', 'home': 'Four docks behind the Bow Shield',
@@ -70,11 +70,18 @@ MACHINES = [
      'moves': 'Stays in one place and turns in its joints', 'home': 'At the end of the hull, in front of the engines',
      'today': 'Canadarm2 and Dextre have worked on the International Space Station for many years.'},
     {'id': 'eva-companion', 'slug': 'companion-drone', 'name': 'Companion drone', 'place': 'Outside', 'tasks': ('crew', 'inspect', 'repair', 'carry'),
-     'line': 'Rides on the back of the spacesuit, and flies ahead to look and to lend a hand.',
+     'line': 'Rides on the spacesuit and flies ahead to look or to help.',
      'jobs': ((None, 'Moves the astronaut with its small gas jets'), (None, 'Flies off alone to look at a spot or to light it'),
-              (None, 'Holds and hands over tools with its two arms')),
-     'moves': 'Flies on small jets of cold nitrogen gas', 'home': 'On the back of a spacesuit',
+              (None, 'Holds and hands over tools with its two arms'),
+              (None, 'Brings full nitrogen bottles to an astronaut outside and takes the empty ones home')),
+     'moves': 'Flies on small jets of cold nitrogen gas', 'home': 'On the back of a spacesuit, or in its socket beside the main airlock',
      'today': 'Astronauts flew with gas jets on their backs in 1984. A helper with arms is new.', 'go': ('../exterior/', 'Go outside')},
+    {'id': 'transport-drone', 'slug': 'transport-drone', 'name': 'Transport drone', 'place': 'Outside', 'tasks': ('crew', 'carry'),
+     'line': 'An open platform that carries an astronaut along the ship.',
+     'jobs': ((None, 'Comes when it is called and locks the boots to its deck'), (None, 'Flies round the ship and lets the astronaut off at the chosen place'),
+              (None, 'Has room behind the rider for repair parts')),
+     'moves': 'Flies on 24 jets of cold nitrogen gas, while the engines rest', 'home': 'On a tank near the main airlock, where it also fills up',
+     'today': 'Astronauts have stood on the end of robot arms, held by their boots. A flying platform is new.', 'go': ('../exterior/', 'Go outside')},
 ]
 NOT_DECIDED = 'How strong and how fast it is, and how long it runs on one charge.'
 
@@ -88,11 +95,39 @@ def _fleet():
 
 
 @functools.cache
+def _fleet_robot(ident):
+    body = _fleet()[ident.upper()]
+    return {'size_m': body['size_m'], 'size_term': 'Size, folded', 'on_board': f'{body["active"] + body["reserve"]} on board',
+            'count': _count_words(body['active'], body['reserve']), 'not_decided': NOT_DECIDED,
+            'record': f'{ident.upper()} in [drones] of data/wayfarer_3d.toml and data/drone_bodies.toml; forms and sizes are PROTOTYPE, every performance value is OPEN'}
+
+
+@functools.cache
 def _companion():
     import eva_system
     body = tomllib.loads((ROOT / 'data/eva_drone.toml').read_text())['body']
     height_m = max(z for _, z in body['form']['profile_m'])
-    return {'size_m': (body['length_m'], 2 * body['half_width_nose_m'], height_m), 'mass_kg': eva_system.budget()['drone_wet_kg']}
+    return {'size_m': (body['length_m'], 2 * body['half_width_nose_m'], height_m), 'size_term': 'Size, folded', 'on_board': '1 per spacesuit',
+            'count': 'One for each spacesuit on a walk', 'weight': f'{eva_system.budget()["drone_wet_kg"]:.0f} kg with its gas',
+            'not_decided': 'How long its battery lasts at work, and how much nitrogen the ship can spare for refills.',
+            'record': 'data/eva_drone.toml, docs/WAYFARER_EVA_SYSTEM.md; the refill is [refill] of data/eva_ops.toml, PROTOTYPE'}
+
+
+@functools.cache
+def _transport():
+    spec = tomllib.loads((ROOT / 'data/eva_ops.toml').read_text())['transport']
+    width_m, _, length_m = spec['deck_m']
+    return {'size_m': (length_m, width_m), 'size_term': 'Size of its deck', 'on_board': '1 on board', 'count': 'One',
+            'weight': f'about {sum(spec["dry_parts_kg"].values()):.0f} kg without its gas',
+            'not_decided': 'How much nitrogen the ship can spare for its flights, and which repair parts it will carry.',
+            'record': '[transport] of data/eva_ops.toml, docs/EVA_OPERATIONS.md; PROTOTYPE, its weights are estimates'}
+
+
+OWN_RECORDS = {'eva-companion': _companion, 'transport-drone': _transport}
+
+
+def _body(q):
+    return OWN_RECORDS[q['id']]() if q['id'] in OWN_RECORDS else _fleet_robot(q['id'])
 
 
 def _count_words(active, reserve):
@@ -104,14 +139,9 @@ def _size_words(size_m):
 
 
 def _facts(q):
-    if q['id'] == 'eva-companion':
-        body = _companion()
-        size, count, weight = _size_words(body['size_m']), 'One for each spacesuit on a walk', (f'{body["mass_kg"]:.0f} kg with its gas',)
-    else:
-        body = _fleet()[q['id'].upper()]
-        size, count, weight = _size_words(body['size_m']), _count_words(body['active'], body['reserve']), ()
-    rows = [('How many', count), ('Size, folded', size), *(('Weight', w) for w in weight), ('How it moves', q['moves']), ('Where it lives', q['home']),
-            ('Today', q['today']), ('Not decided yet', NOT_DECIDED if not weight else 'How long its battery lasts at work.')]
+    body = _body(q)
+    rows = [('How many', body['count']), (body['size_term'], _size_words(body['size_m'])), *([('Weight', body['weight'])] if 'weight' in body else []),
+            ('How it moves', q['moves']), ('Where it lives', q['home']), ('Today', q['today']), ('Not decided yet', body['not_decided'])]
     return ''.join(f'<div><dt>{term}</dt><dd>{html.escape(text)}</dd></div>' for term, text in rows)
 
 
@@ -121,17 +151,10 @@ def _picture(q, sizes, alt=''):
             f'alt="{html.escape(alt)}" decoding="async"')
 
 
-def _on_board(q):
-    if q['id'] == 'eva-companion':
-        return 'one for each spacesuit'
-    body = _fleet()[q['id'].upper()]
-    return f'{body["active"] + body["reserve"]} on board'
-
-
 def _card(q):
     return (f'<li class="robot" data-tasks="{" ".join(q["tasks"])}"><a href="#{q["slug"]}">'
             f'{_picture(q, "(min-width: 1200px) 20vw, (min-width: 900px) 25vw, 50vw")}>'
-            f'<span class="robot-t"><b>{q["name"]}</b><span>{html.escape(q["line"])}</span><small>{q["place"]} · {_on_board(q)}</small></span></a></li>')
+            f'<span class="robot-t"><b>{q["name"]}</b><span>{html.escape(q["line"])}</span><small>{q["place"]} · {_body(q)['on_board']}</small></span></a></li>')
 
 
 def _job(action, words, icon):
@@ -142,9 +165,7 @@ def _job(action, words, icon):
 
 def _source(q):
     import story_fold
-    record = ('data/eva_drone.toml, docs/WAYFARER_EVA_SYSTEM.md' if q['id'] == 'eva-companion' else
-              f'{q["id"].upper()} in [drones] of data/wayfarer_3d.toml and data/drone_bodies.toml; forms and sizes are PROTOTYPE, every performance value is OPEN')
-    return story_fold.fold('Source', f'<p>{html.escape(record)}.</p>', basis=True)
+    return story_fold.fold('Source', f'<p>{html.escape(_body(q)['record'])}.</p>', basis=True)
 
 
 def _window(q, before, after, icon):

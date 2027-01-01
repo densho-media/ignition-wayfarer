@@ -21,7 +21,7 @@ func puts_the_backpack_on() -> bool:
 	return needs_the_backpack() and ops.active == "suit" and ops.rail.goal_x == null and ops.backpack.refusal() == ""
 
 func can_go_in() -> bool:
-	return leads() and not WfMapGoal.is_outside() and ops.active == "suit" and not ops.tour.travelling \
+	return leads() and not ops.way_in.on and not WfMapGoal.is_outside() and ops.active == "suit" and not ops.tour.travelling \
 		and ops.suit.global_position.distance_to(ops.tour.checkpoints[stop_of(HATCH_STOP)]["p"]) < AT_THE_HATCH_M
 
 func step() -> void:
@@ -50,15 +50,17 @@ func waypoint() -> Dictionary:
 	return {"p": ops.world.station["rack"], "label": "Flight backpack"} if needs_the_backpack() else {}
 
 func has_words() -> bool:
-	return leads() and (needs_the_backpack() or not WfMapGoal.is_outside() and not ops.tour.travelling)
+	return ops.way_in.on and not ops.airlock.inside() or leads() and (needs_the_backpack() or not WfMapGoal.is_outside() and not ops.tour.travelling)
 
 func words() -> String:
+	if ops.way_in.on:
+		return ops.way_in.words()
 	var title := WfShipPlaces.title_in_full(WfMapGoal.place())
 	if needs_the_backpack():
 		if puts_the_backpack_on():
 			return "TO: %s\n%s puts on the flight backpack beside you, then flies you there." % [title.to_upper(), ops.key("evaops.go")]
 		return "TO: %s\nFirst to the flight backpack at the station beside the hatch." % title.to_upper()
 	if can_go_in():
-		return "TO: %s\n%s takes you inside, out of the suit." % [title.to_upper(), ops.key("evaops.exit")]
+		return "TO: %s\n%s takes you in through the airlock." % [title.to_upper(), ops.key("evaops.exit")]
 	return "TO: %s\nBack to the airlock hatch%s, then %s takes you inside." % [title.to_upper(),
 		": %s flies you there" % ops.key("evaops.go") if ops.backpack.worn else "", ops.key("evaops.exit")]

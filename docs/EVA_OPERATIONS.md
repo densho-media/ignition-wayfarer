@@ -224,7 +224,10 @@ the hatch is too narrow with it on the back. Back inside, Shut hatch also lets t
 - A checkpoint is set at cabin pressure and in vacuum. A reload in the same tab goes on at the same place on the rail, with the same pressure.
 - Motion cues: hands on the rail, wall tags that stream while air moves and hang still in vacuum (calm with reduced motion), a gauge, the rim
   light of each hatch and a line of text for every state.
-- The direct starts (Explore Exterior, the walkway, the hatch, F9) are unchanged and keep the solid fitting.
+- **One press in** (`ship_map/way_in.gd`). With a place inside picked on the map, "Go inside" within 6 m of the hatch brings the astronaut in the
+  way they came out: to the rail, backpack into its frame, drone into its socket, hand over hand into the airlock, hatch, air, suit room, out of
+  the suit. About a minute and a half; Stop hands it back at any point. F8 away from the hatch stays the instant shortcut.
+- The direct starts (Explore Exterior, the walkway, the hatch, F9) keep the solid fitting until that press opens the hatch for them.
 - All of it is PROTOTYPE and SIMULATION_ONLY. The 12 s cycle is a training pace. The SP-11 lock's size, doors and cycle stay OPEN, and the
   chamber is drawn by the runtime, not built in the vehicle.
 - Check: `scenes/excursion.tscn -- --check-airlock --without-suit-room --tour` (`check_airlock.gd`, `WF_GODOT_AIRLOCK`).
