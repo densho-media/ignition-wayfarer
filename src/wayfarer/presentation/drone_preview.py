@@ -7,7 +7,7 @@ Opens the saved assets/drones/WF_DRONE_<ID>.blend files in memory (never saves):
 scale post (the suited instructor if assets/characters/WF_EVA_INSTRUCTOR.blend exists); `classes` renders each class stowed on its
 review stand and at a working keyframe of its main action; `closeups` the GU-SIF dock, tool changer and recovery fittings. Labels name
 classes and functions, never performance values (all OPEN). `cards` are the wordless pictures of the Equipment page, each machine at work on a
-near-black ground (tools/equipment_cards.py packs them).
+near-black ground (tools/equipment_cards.py packs them); --transport <file of godot/scripts/review/equipment_models.gd> draws only the transport drone.
 """
 import argparse
 import math
@@ -18,7 +18,7 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT/'src/wayfarer'), str(ROOT/'src/wayfarer/build')]
+sys.path[:0] = [str(ROOT/'src/wayfarer'), str(ROOT/'src/wayfarer/build'), str(ROOT/'src/wayfarer/export')]
 import drone_bodies as db
 from drone_bodies_render import apply_pose, camera, label, note, render_setup, shoot   # noqa: E402  (shared render helpers)
 
@@ -27,6 +27,8 @@ CARD_FILL = .74
 CARD_ACTION = MAIN | {'DR-FIX-01': ('capture', 3.0), 'DR-FIX-02': ('capture', 4.0)}
 CARD_VIEW_DEG = {'DR-IVA-01': (-38, 16), 'DR-IVA-02': (-42, 22), 'DR-IVA-03': (-38, 24), 'DR-EVA-01': (-48, 24), 'DR-EVA-02': (-40, 22),
                  'DR-EVA-03': (-46, 22), 'DR-EVA-04': (-46, 20), 'DR-FIX-01': (-60, 12), 'DR-FIX-02': (-60, 12)}
+
+TRANSPORT_VIEW_DEG, TRANSPORT_FILL = (-46, 20), 1.02
 
 
 def ident(cid):
@@ -118,10 +120,14 @@ def floor(size=12, z=-0.17):
 def main():
     argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
     ap = argparse.ArgumentParser(); ap.add_argument('--out', type=Path, required=True); ap.add_argument('--views', nargs='*', default=['lineup', 'classes', 'closeups'])
-    ap.add_argument('--only', nargs='*'); ap.add_argument('--quality', default='draft'); ap.add_argument('--size', nargs=2, type=int, default=[1280, 800])
+    ap.add_argument('--only', nargs='*'); ap.add_argument('--transport', type=Path); ap.add_argument('--quality', default='draft'); ap.add_argument('--size', nargs=2, type=int, default=[1280, 800])
     args = ap.parse_args(argv); out = args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
     s, d = db.load(ROOT); B = db.bodies(s, d); order = args.only or list(B)
     body = lambda b: {q['part'] for q in b.shapes if not q['part'].startswith('FIXTURE')}
+    if args.transport:
+        from equipment_gltf import import_transport
+        clear(); render_setup(args.size, args.quality); card_light(); import_transport(args.transport)
+        camera((0, 0, 0), 9, *TRANSPORT_VIEW_DEG, lens=60); frame_machine(TRANSPORT_FILL); shoot(out/'transport-drone.png'); return
     if 'lineup' in args.views:
         for name, group in (('drone_lineup_mobile', [c for c in order if not c.startswith('DR-FIX')]), ('drone_lineup_fixed', [c for c in order if c.startswith('DR-FIX')])):
             if not group:
