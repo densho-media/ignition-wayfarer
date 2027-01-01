@@ -288,7 +288,7 @@ way of the front and the grab rail, and few enough newtons on each fixing when t
 `[ring_bays]` is in the ship values it also compares the pack's room sizes with them. Under thrust the aft wall is down, so everything is held on the tracks in
 the deck and the forward wall, and stands or seats take their load from the corridor side.
 
-The rooms so far. All of ring A's are in the ship, and `ring_b_navigation`; ring B's others are switched off until their bays open:
+The rooms so far. All of them are in the ship:
 
 | Pack | Rooms | For the walk |
 | --- | --- | --- |

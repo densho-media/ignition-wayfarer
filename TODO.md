@@ -167,8 +167,8 @@ close-up, regression check, MODEL/TODO and Model Status update.
   equipment release (no machine list is selected, so a station would be a guess).
   Helm room and lookout (`docs/MODEL.md` HELM-001, LOOK-001): built as PROTOTYPE. Left: helm shell structure, seals, air, cooling, fire
   protection and redundancy; the hoop's strength round the skylight, ring balance, shutter drive; both masses in the budget.
-  Ring bays (`docs/MODEL.md` RING-BAYS): all of ring A and ring B's navigation room are open, furnished and joined to one live ring, the crew's rounds,
-  the way outside and the helm; ring B's other places are named and shut, their packs switched off. Left: ring B; drive, seals and latches of the fronts, a hold for their upper leaves under thrust, and
+  Ring bays (`docs/MODEL.md` RING-BAYS): every bay of both rings is open, furnished and joined to one live ring, the crew's rounds,
+  the way outside and the helm. Left: duties of the crew in ring B's new bays; drive, seals and latches of the fronts, a hold for their upper leaves under thrust, and
   the roof hatch, joints and fatigue of the collar round it, ring balance and the 473 t against the 330 t allowance.
 
 ## X — After Project FORTRESS: carried-forward objectives (FORTRESS closed by the owner 2026-12-05 17:12Z)

@@ -1,4 +1,4 @@
-// Explore's first look: Ship 3D's file with meshopt instead of Draco. Positions lie on a grid of at least 1 mm, so that a small part doesn't pay for
+// Explore's first look: Ship 3D's file with meshopt instead of Draco. Positions lie on a grid of at least 0.5 mm, so that a small part doesn't pay for
 // a precision nobody sees; a mesh longer than 8 m gets 16,383 steps along its longest side.
 // Every node's place is written in the fewest digits that give the same single-precision number, which is what a graphics card reads.
 // node encode.mjs <ship3d.glb> <out.glb>
@@ -8,7 +8,7 @@ import { quantize, reorder } from '@gltf-transform/functions';
 import draco3d from 'draco3dgltf';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 
-const FINEST_STEP_M = 0.001, STEPS_TO_EACH_SIDE = 8191, LARGEST_INT16 = 32767;
+const FINEST_STEP_M = 0.0005, STEPS_TO_EACH_SIDE = 8191, LARGEST_INT16 = 32767;
 const ALREADY_PLACED_POSITIONS_EXCLUDED = /^(TEXCOORD|JOINTS|WEIGHTS|COLOR)(_\d+)?$/;
 
 const [input, output] = process.argv.slice(2);

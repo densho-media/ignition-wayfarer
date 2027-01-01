@@ -1,18 +1,19 @@
 // Ship 3D's model file: the plain Blender export with the Brow's inspection surface put into its own nodes, Draco 16-bit positions
 // (17-bit on meshes longer than 160 m, no finer than 0.25 mm on small ones) and 9-bit normals on one grid per mesh. Surfaces
-// without a picture on them lose their picture coordinates. The result is read back and compared with the export before it is written.
-// node ship3d.mjs <plain.glb> <manifest.json> <out.glb> [surface folder]
+// without a picture on them lose their picture coordinates. The insides of the ring bays go into a file of their own, which a page loads when
+// a visitor comes near a ring. Each file is read back and compared with its share of the export before it is written.
+// node ship3d.mjs <plain.glb> <manifest.json> <out.glb> <insides.json> <insides.glb> [surface folder]
 import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { draco, prune } from '@gltf-transform/functions';
+import { cloneDocument, draco, prune } from '@gltf-transform/functions';
 import draco3d from 'draco3dgltf';
 
 const POSITION_BITS = 16, NORMAL_BITS = 9, UV_BITS = 12, FLOATS_PER_VERTEX = 8;
 const ERROR_P99_LIMIT_M = 0.0025, LONG_MESH_M = 160, FINEST_STEP_M = 0.00025;
 const positionBits = range => (range > LONG_MESH_M ? POSITION_BITS + 1 : POSITION_BITS);
-const [plainFile, manifestFile, outFile, surfaceFolder] = process.argv.slice(2);
+const [plainFile, manifestFile, outFile, insidesListFile, insidesFile, surfaceFolder] = process.argv.slice(2);
 
 const gridOfPositions = new WeakMap();
 const encoder = await draco3d.createEncoderModule();
@@ -156,14 +157,34 @@ function compare(source, packed) {
   return { problems, p99_mm: +(p99 * 1000).toFixed(3), worst_mm: +(errors.at(-1) * 1000).toFixed(3), shared, triangles };
 }
 
-const document = await io.read(plainFile), manifest = JSON.parse(fs.readFileSync(manifestFile));
+async function shareOf(document, isWanted) {
+  const share = cloneDocument(document), root = share.getRoot();
+  root.listNodes().filter(node => node.getMesh() && !isWanted(node.getName())).forEach(node => node.dispose());
+  await share.transform(prune({ keepAttributes: true, keepLeaves: true, keepExtras: true }));
+  return share;
+}
+
+function withoutEmptyGroups(document) {
+  const holdsAMesh = node => !!node.getMesh() || node.listChildren().some(holdsAMesh);
+  document.getRoot().listNodes().filter(node => !holdsAMesh(node)).forEach(node => node.dispose());
+  return document;
+}
+
+async function pack(document) {
+  const source = await io.readBinary(await io.writeBinary(document));
+  await document.transform(draco({ quantizePosition: POSITION_BITS, quantizeNormal: NORMAL_BITS, quantizeTexcoord: UV_BITS }));
+  for (const mesh of document.getRoot().listMeshes()) for (const primitive of mesh.listPrimitives()) gridOfPositions.set(positionsOf(primitive), gridOf(mesh));
+  const bytes = await io.writeBinary(document);
+  return { bytes, report: { bytes: bytes.length, ...compare(source, await io.readBinary(bytes)) } };
+}
+
+const document = await io.read(plainFile), manifest = JSON.parse(fs.readFileSync(manifestFile)), insides = new Set(JSON.parse(fs.readFileSync(insidesListFile)));
 const replaced = surfaceFolder ? putSurface(document, surfaceFolder, manifest) : new Set();
 dropUnusedPictureCoordinates(document);
-await document.transform(prune({ keepAttributes: true, keepLeaves: true, keepExtras: true }));
-const source = await io.readBinary(await io.writeBinary(document));
-await document.transform(draco({ quantizePosition: POSITION_BITS, quantizeNormal: NORMAL_BITS, quantizeTexcoord: UV_BITS }));
-for (const mesh of document.getRoot().listMeshes()) for (const primitive of mesh.listPrimitives()) gridOfPositions.set(positionsOf(primitive), gridOf(mesh));
-const bytes = await io.writeBinary(document), report = { bytes: bytes.length, replaced: [...replaced], ...compare(source, await io.readBinary(bytes)) };
-console.log(JSON.stringify(report));
-if (report.problems.length) process.exit(1);
-fs.writeFileSync(outFile, bytes);
+const ship = await pack(await shareOf(document, name => !insides.has(name)));
+const rooms = insides.size ? await pack(withoutEmptyGroups(await shareOf(document, name => insides.has(name)))) : null;
+const problems = [...ship.report.problems, ...(rooms?.report.problems ?? []).map(problem => `insides: ${problem}`)];
+console.log(JSON.stringify({ ...ship.report, problems, replaced: [...replaced], insides: rooms?.report ?? null }));
+if (problems.length) process.exit(1);
+fs.writeFileSync(outFile, ship.bytes);
+if (rooms) fs.writeFileSync(insidesFile, rooms.bytes);

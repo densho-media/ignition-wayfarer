@@ -2128,7 +2128,7 @@ shielding: a place to visit, not to sleep. OPEN: hoop strength round the opening
 
 The table `[ring_bays]` names all 48 places round the two rings, one every 15° and forward of the corridor (`ring_bays.py`,
 `components/ring_bay_shells.py`, all PROTOTYPE, sizes from the checked bay plan `lab/studies/habitat-bays`). A place is `built` (the
-rooms and the lookout), `open` or `closed`. Open and furnished (packs `ring_a_*` and `ring_b_navigation`):
+rooms and the lookout), `open` or `closed`. All are open and furnished (packs `ring_a_*` and `ring_b_*`):
 
 | Room | Place | Clear size |
 | --- | --- | --- |
@@ -2140,6 +2140,9 @@ rooms and the lookout), `open` or `closed`. Open and furnished (packs `ring_a_*`
 | Living: galley, long table, wash and laundry, quiet cabins | ring A 315°, 330°, 345°, 15° | 6.96 m long each |
 | Gym, clinic, Atlas | ring A 75° (behind the ring exit), 90°, 45° | the gym is the rest of the exit's place, the others 6.96 m long |
 | Navigation room | ring B 90° and 105° | two bays of that size with the web frame between them |
+| Ring B's own rooms: robocrat dock, signal room, ship brain, spin lab | ring B 15°, 30°, 45°, 75° (behind the ring exit) | 6.96 m long; the spin lab is the rest of the exit's place |
+| Making: fabrication bay, lattice lab, drone dock, burn deck | ring B 135°, 150°, 165°, 315° | 6.96 m long each |
+| Staying alive in ring B: ring exit, leak kits, heat, air, cultures, leaf farm, water, power, pantry, balance, wash | ring B 60°, 180°, 195°, 210°, 225°, 255°, 270°, 285°, 300°, 330°, 345° | as their twins in ring A |
 
 - **Opening a bay.** Set the row's `state` to `open`. The fill, corridor, colliders, handrail, name plates, ring map and air record follow
   the table; its equipment comes as its own detail pack. `python3 src/wayfarer/ring_bays.py` lists the places and checks them.
@@ -2148,16 +2151,23 @@ rooms and the lookout), `open` or `closed`. Open and furnished (packs `ring_a_*`
 - **A bay closes and floods alone (BAY-FIRE).** Every machine bay has a fire practice on its panel (`bay_fire.py`, `data/bay_fire.toml`, PROTOTYPE,
   hand sizes from the study's one-bay case). Its machine stops, where the ring's power model knows one (not in the culture and mushroom bays), and its air duct shuts, the front comes down once nobody stands in the bay, CO₂
   brings the bay's 27.7 m³ down to 10.5 % oxygen (34.5 kg), it soaks, then the bay is blown out and filled with 88 kg of new air before the front
-  opens: 27 minutes. The rest of ring A runs on without that machine, and the other panels show it. OPEN: gas stores and their place, the real
+  opens: 27 minutes. The rest of the ring runs on without that machine, and the other panels show it. OPEN: gas stores and their place, the real
   soak time, tightness of a shut front, smoke detection.
-- **Ring A alone.** With ring B empty and dark, ring A keeps six people for 30 days at 23 to 26 °C and 0.15 % CO₂ with a growing clean tank
+- **One ring alone.** With ring B empty and dark, ring A keeps six people for 30 days at 23 to 26 °C and 0.15 % CO₂ with a growing clean tank
   (`ring_alone.py`, `references/evidence/stay_alive.json`, SIMULATION on SYS-003 and SYS-004). Twelve breathe and stay cool too, but their
   clean tank runs dry after 10 days, because the membranes are sized for ten. One stopped machine, six people: a power line or the cooling
   makes it too warm in 0.2 h, the air unit reaches the CO₂ limit after 10.9 h, water loses 73 kg of clean water in three days, the dryer leaves
   29 kg of wet waste. With its farm bays lit and the Garden's lamps at rest the ring holds six people between 23 and 26 °C and up to 77 % humidity;
   in the first 30 days the farms give 13 % of their calories, 24 % of their oxygen and take 28 % of their CO₂. With twelve people the farm lamps have to
-  rest at times, because the ring reaches 27 °C (`references/evidence/live_well_model.json`). Not in the model: leaks, a machine's own heat and mass in the
+  rest at times, because the ring reaches 27 °C (`references/evidence/live_well_model.json`). Ring B keeps six people just as well with ring A dark
+  (22.9 to 25.2 °C, 0.15 % CO₂, `references/evidence/working_ring_model.json`), and twelve for 10 days on its clean water. It has no waste bay and no staple farm:
+  288 kg of wet waste wait after 30 days, and its farm gives six people 4 % of their calories and 11 % of their oxygen. At either air unit a visitor shuts the
+  other ring down and sees this on the live ring. Not in the model: leaks, a machine's own heat and mass in the
   bay, yields of mushrooms and cultures.
+- **Two rings matched (`ring_match.py`, `data/ring_trim.toml`, PROTOTYPE).** Fitted out, ring B's bays weigh 1.75 t more than ring A's. Turning against each other at 4 rpm the
+  rings then leave 0.53 MN·m·s, 10.6 times the allowed rest, and the ship would turn 14° an hour about its long axis (roll inertia of the departure state, `mass_model.py`).
+  1,704 kg of water more in ring A, or ring B 0.029 rpm slower, closes it. The ship's own pumps do it with water; at the balance bays a visitor tries both ways. The mass outside the
+  bays is taken as the same in both rings; where the water comes from and the ring motor's rate are OPEN.
 - **A shut front as the floor under thrust.** Then the front lies below the bay. Held only by its guides at the ends, a leaf of 22 mm would sag
   0.32 m under its own weight at 1.5 g and 1.6 m with twelve people on it. Held every 1.10 m it sags 1 mm (`ring_bays.front_as_a_floor`, hand check
   of a sandwich with 2 mm skins). So all three leaves need a hold every 1.10 m, not only the lowest one at the floor; what holds the upper two is OPEN,
@@ -2168,7 +2178,7 @@ rooms and the lookout), `open` or `closed`. Open and furnished (packs `ring_a_*`
   joints and fatigue). The cover slides 1.6 m along the roof; cabin air presses it out with 132 kN, 11.0 of 15 kN per latch. Flight use stays HOLD.
 - **Mass.** With all bays fitted the two rings would turn 473 t beside the 330 t allowance (`ring_bays.finished_mass`). No budget reads this
   figure, because the balance and the allowance are the owner's open decisions (O1 to O4 in the study).
-- **Air.** An open bay's air belongs to its corridor half: ring A holds 990.6 m³ with its open bays, 482.1 m³ without them. The ring's live
+- **Air.** An open bay's air belongs to its corridor half: either ring holds 990.6 m³ with its open bays, 482.1 m³ without them. The ring's live
   air, the trainings and their reference cases count it, so a training no longer shuts the fronts. The published studies keep the ring without
   bays (`params(with_bays=False)`) and their results; in the training itself the times moved with the larger volume: four people behind the shut doors
   cross the 0.5 % limit after 11.4 h, so the timely reconnection is at 5 h and the one that comes too late at 12 h.

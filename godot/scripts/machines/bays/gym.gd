@@ -22,7 +22,6 @@ func _init() -> void:
 	name = "Gym"
 	icon = "runner"
 	bay = "Prod_RA75_GYM_Run_Board"
-	stands_in = "Ring_1_Circ_Light_1_12"
 
 func settle_in(points: WfMachinePoints) -> void:
 	_host = points.host
