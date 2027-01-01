@@ -46,6 +46,14 @@ func _is_asked_for(machine: WfMachine) -> bool:
 			return part == machine.ring or machine.get_script().resource_path.get_file().contains(part)
 	return true
 
+## On a phone a message takes the goal line's place, and the marker leads on.
+func _shows_the_way() -> bool:
+	return host.hud_status.modulate.a > 0.0 and (host.hud_goal.visible or WfInput.compact() and host.tour_pointer.visible)
+
+## On a phone the button carries the prompt's words.
+func _shows_the_prompt() -> bool:
+	return host.hud_prompt.visible or WfInput.compact()
+
 func _go_into(ring: String) -> void:
 	if host.walk_zone == ring:
 		return
@@ -66,7 +74,7 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 		_leave_the_lesson()
 		var now := host._learning_in_reach()
 		had_no_prompt[0] = had_no_prompt[0] or not host._reads_a_prompt()
-		saw_the_way[0] = saw_the_way[0] or host.hud_goal.visible and host.hud_status.modulate.a > 0.0
+		saw_the_way[0] = saw_the_way[0] or _shows_the_way()
 		if first_offer[0] < 0 and now >= 0 and host.actor.global_position.distance_to(points.centre(i)) < 3.0:
 			first_offer[0] = now
 		return now == i, func(): return points.centre(i), machine.reach_m - SEES_PAST_THE_WALL_M, machine.ring, machine.reach_m - 0.5)
@@ -81,7 +89,7 @@ func _visit(points: WfMachinePoints, i: int) -> void:
 	await _frames(3)
 	_expect(host.use_label() == "Use · " + points.short_offer(i), "in front of %s Use offers '%s'" % [machine.name, host.use_label()])
 	_expect(saw_the_way[0] or not had_no_prompt[0], "the way to %s is not shown" % machine.name)
-	_expect(host.hud_prompt.visible and not host.hud_goal.visible and not host.ring_map.visible and host.hud_status.modulate.a == 0.0, "more than the prompt is shown in front of %s" % machine.name)
+	_expect(_shows_the_prompt() and not host.hud_goal.visible and not host.ring_map.visible and host.hud_status.modulate.a == 0.0, "more than the prompt is shown in front of %s" % machine.name)
 	await player.shot("sign " + machine.name, points.centre_of(points.machines[i - points.stations.size()]["mesh"]))
 	_expect(machine.runs(), "%s does not run at the start" % machine.name)
 	var began := Time.get_ticks_usec()

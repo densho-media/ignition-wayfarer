@@ -702,6 +702,29 @@
     "cooling practice"
    ]
   },
+  "by_touch": {
+   "upright_430x932": [
+    "machines of ring A",
+    "machines of ring B",
+    "sense rooms",
+    "making",
+    "Atlas",
+    "living rooms",
+    "the loop out through a ring exit",
+    "the loop's rooms"
+   ],
+   "wide_window": [
+    "sense rooms",
+    "making",
+    "Atlas",
+    "living rooms",
+    "ring exit",
+    "airlock",
+    "suit room"
+   ],
+   "result": "PASS",
+   "note": "the same native checks with --touch; the upright size is set in the check's own window; a phone sideways (844x390) was looked at in pictures"
+  },
   "trainings": {
    "passed": 17,
    "failed": 0,
