@@ -222,6 +222,7 @@ export function createBlade({ renderer, scene, records, labels, panel, holder, v
     wake();
   }
   const shut = k => show({ shut: k, section: k ?? now.section, show: 'heat', view: now.view === 'cut' ? 'alone' : now.view }, { move: now.view === 'cut' || now.show === 'service' });
+  const isAtStart = () => Object.keys(START).every(k => now[k] === START[k]);
   const reset = () => show({ ...START }, { move: true });
 
   // ---- the panel ---------------------------------------------------------------------------------------------------------------------------
@@ -275,7 +276,7 @@ export function createBlade({ renderer, scene, records, labels, panel, holder, v
       row('Section', ...data.sections.map((s, k) => button(s.id, () => show({ section: k }, { move: now.view === 'cut' || now.show === 'service' }), { pressed: k === now.section, name: s.id }))));
     const actions = element('div', '', { className: 'chips' });
     actions.append(isShut ? button(`Open ${id} again`, () => shut(null), { name: 'valve', primary: true }) : button(`Shut off ${id}`, () => shut(now.section), { name: 'valve', primary: true }),
-      button('Start over', reset, { name: 'reset' }));
+      ...(isAtStart() ? [] : [button('Start over', reset, { name: 'reset' })]));
     body.append(actions);
     const result = now.shut === null ? null : shutResult();
     if (result) body.append(result);
