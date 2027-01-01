@@ -1,7 +1,7 @@
 {
   "result": "PASS",
   "blender": "5.2.2 LTS",
-  "spec_hash": "82986d5710928047252ac3ff3a7e000d443a154102507f86fba8e0d1c5e76e77",
+  "spec_hash": "0dad6b3acf86f64a12d2a5e6addf983afbbd3f67421882e91bd91b2bbf4ecbf1",
   "source_map_hash": "fc3d72d053f9141c26c8248844df7159101221c41e998ab051243dc008137806",
   "configurations": {
     "COAST": {
@@ -77,20 +77,20 @@
           -6.5
         ],
         "max_m": [
-          186.99380493164062,
+          186.98826599121094,
           6.5,
           6.5
         ],
         "size_m": [
-          360.23760986328125,
+          360.23207092285156,
           13.0,
           13.0
         ]
       },
-      "shield_nose_growth_m": 9.0,
+      "shield_nose_growth_m": 8.994467327189668,
       "deployed_bounds": {
         "min_m": [
-          -200.01478576660156,
+          -200.05535888671875,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -100,7 +100,7 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085906982422,
+          390.0491638183594,
           90.00859832763672,
           90.0085334777832
         ]
@@ -141,10 +141,10 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "protection_segment": 22,
-        "protection_frame": 146,
-        "engine_armour": 12,
-        "strike_net_tile": 6,
+        "protection_segment": 25,
+        "protection_frame": 154,
+        "engine_armour": 16,
+        "strike_net_tile": 5,
         "stern_lance": 5,
         "power_storage": 4,
         "vtx_structure": 7,
@@ -418,20 +418,20 @@
           -6.5
         ],
         "max_m": [
-          186.99380493164062,
+          186.98826599121094,
           6.5,
           6.5
         ],
         "size_m": [
-          360.23760986328125,
+          360.23207092285156,
           13.0,
           13.0
         ]
       },
-      "shield_nose_growth_m": 9.0,
+      "shield_nose_growth_m": 8.994467327189668,
       "deployed_bounds": {
         "min_m": [
-          -200.01478576660156,
+          -200.05535888671875,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -441,7 +441,7 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085906982422,
+          390.0491638183594,
           90.00859832763672,
           90.0085334777832
         ]
@@ -482,10 +482,10 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "protection_segment": 22,
-        "protection_frame": 146,
-        "engine_armour": 12,
-        "strike_net_tile": 6,
+        "protection_segment": 25,
+        "protection_frame": 154,
+        "engine_armour": 16,
+        "strike_net_tile": 5,
         "stern_lance": 5,
         "power_storage": 4,
         "vtx_structure": 7,
@@ -759,20 +759,20 @@
           -6.5
         ],
         "max_m": [
-          186.99380493164062,
+          186.98826599121094,
           6.5,
           6.5
         ],
         "size_m": [
-          360.23760986328125,
+          360.23207092285156,
           13.0,
           13.0
         ]
       },
-      "shield_nose_growth_m": 9.0,
+      "shield_nose_growth_m": 8.994467327189668,
       "deployed_bounds": {
         "min_m": [
-          -200.01478576660156,
+          -200.05535888671875,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -782,7 +782,7 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085906982422,
+          390.0491638183594,
           90.00859832763672,
           90.0085334777832
         ]
@@ -823,10 +823,10 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "protection_segment": 22,
-        "protection_frame": 146,
-        "engine_armour": 12,
-        "strike_net_tile": 6,
+        "protection_segment": 25,
+        "protection_frame": 154,
+        "engine_armour": 16,
+        "strike_net_tile": 5,
         "stern_lance": 5,
         "power_storage": 4,
         "vtx_structure": 7,
@@ -1097,20 +1097,20 @@
           -6.5
         ],
         "max_m": [
-          186.99380493164062,
+          186.98826599121094,
           6.5,
           6.5
         ],
         "size_m": [
-          360.23760986328125,
+          360.23207092285156,
           13.0,
           13.0
         ]
       },
-      "shield_nose_growth_m": 9.0,
+      "shield_nose_growth_m": 8.994467327189668,
       "deployed_bounds": {
         "min_m": [
-          -200.01478576660156,
+          -200.05535888671875,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -1120,7 +1120,7 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085906982422,
+          390.0491638183594,
           90.00859832763672,
           90.0085334777832
         ]
@@ -1161,10 +1161,10 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "protection_segment": 22,
-        "protection_frame": 146,
-        "engine_armour": 12,
-        "strike_net_tile": 6,
+        "protection_segment": 25,
+        "protection_frame": 154,
+        "engine_armour": 16,
+        "strike_net_tile": 5,
         "stern_lance": 5,
         "power_storage": 4,
         "vtx_structure": 7,
@@ -1435,20 +1435,20 @@
           -6.5
         ],
         "max_m": [
-          186.99380493164062,
+          186.98826599121094,
           6.5,
           6.5
         ],
         "size_m": [
-          360.23760986328125,
+          360.23207092285156,
           13.0,
           13.0
         ]
       },
-      "shield_nose_growth_m": 9.0,
+      "shield_nose_growth_m": 8.994467327189668,
       "deployed_bounds": {
         "min_m": [
-          -200.01478576660156,
+          -200.05535888671875,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -1458,7 +1458,7 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085906982422,
+          390.0491638183594,
           90.00859832763672,
           90.0085334777832
         ]
@@ -1499,10 +1499,10 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "protection_segment": 22,
-        "protection_frame": 146,
-        "engine_armour": 12,
-        "strike_net_tile": 6,
+        "protection_segment": 25,
+        "protection_frame": 154,
+        "engine_armour": 16,
+        "strike_net_tile": 5,
         "stern_lance": 5,
         "power_storage": 4,
         "vtx_structure": 7,
@@ -1773,20 +1773,20 @@
           -6.5
         ],
         "max_m": [
-          186.99380493164062,
+          186.98826599121094,
           6.5,
           6.5
         ],
         "size_m": [
-          360.23760986328125,
+          360.23207092285156,
           13.0,
           13.0
         ]
       },
-      "shield_nose_growth_m": 9.0,
+      "shield_nose_growth_m": 8.994467327189668,
       "deployed_bounds": {
         "min_m": [
-          -200.01478576660156,
+          -200.05535888671875,
           -45.00429916381836,
           -45.004234313964844
         ],
@@ -1796,7 +1796,7 @@
           45.00429916381836
         ],
         "size_m": [
-          390.0085906982422,
+          390.0491638183594,
           90.00859832763672,
           90.0085334777832
         ]
@@ -1837,10 +1837,10 @@
         "fps_pump": 2,
         "fps_injector": 8,
         "body_equipment": 6,
-        "protection_segment": 22,
-        "protection_frame": 146,
-        "engine_armour": 12,
-        "strike_net_tile": 6,
+        "protection_segment": 25,
+        "protection_frame": 154,
+        "engine_armour": 16,
+        "strike_net_tile": 5,
         "stern_lance": 5,
         "power_storage": 4,
         "vtx_structure": 7,
@@ -3347,8 +3347,8 @@
     },
     "ec1_protection": {
       "outer_radius_m": 45.001,
-      "aft_x_m": -199.95,
-      "fore_x_m": 187.034
+      "aft_x_m": -200.055,
+      "fore_x_m": 184.397
     },
     "outer_frame": {
       "outer_radius_m": 40.886,
@@ -3395,15 +3395,15 @@
   },
   "forward_shield": {
     "measured_shield_radius_m": 45.0,
-    "shield_face_x_m": 186.9938,
+    "shield_face_x_m": 186.9883,
     "measured_crown_depth_m": 12.0,
     "lance_tip_x_m": 189.9938,
     "overall_length_m": 367.9876,
-    "layer_front_x_m": 188.8938,
+    "layer_front_x_m": 188.8913,
     "x_order": {
       "Lance tip": 189.994,
-      "layer front": 188.894,
-      "shield face": 186.994,
+      "layer front": 188.891,
+      "shield face": 186.988,
       "truss aft (rim girder)": 171.394,
       "ring B sweep front": 72.191
     },
@@ -11119,20 +11119,24 @@
       ]
     },
     "subsystems/WF_SHIELDING.blend": {
-      "generated_objects": 119,
+      "generated_objects": 129,
       "ids": [
         "EA_N1_ARMOUR",
         "EA_N1_FACING",
-        "EA_N1_LIP",
+        "EA_N1_RIM",
+        "EA_N1_THROAT",
         "EA_N2_ARMOUR",
         "EA_N2_FACING",
-        "EA_N2_LIP",
+        "EA_N2_RIM",
+        "EA_N2_THROAT",
         "EA_N3_ARMOUR",
         "EA_N3_FACING",
-        "EA_N3_LIP",
+        "EA_N3_RIM",
+        "EA_N3_THROAT",
         "EA_N4_ARMOUR",
         "EA_N4_FACING",
-        "EA_N4_LIP",
+        "EA_N4_RIM",
+        "EA_N4_THROAT",
         "RC_Gun_Guard_01_Pylon",
         "RC_Gun_Guard_02_Pylon",
         "RC_Gun_Guard_03_Pylon",
@@ -11193,26 +11197,37 @@
         "RC_Turret_Guard_03_Pylon",
         "RC_Turret_Guard_04_Pylon",
         "Reactor_Shadow_Shield_Envelope",
-        "SB_HUB_0",
-        "SB_HUB_1",
+        "SB_Brace_0",
+        "SB_Brace_1",
+        "SB_Brace_2",
+        "SB_Brace_3",
+        "SB_Edge_Guard",
         "SB_Hoop_r12.6_0",
+        "SB_Hoop_r12.6_1",
+        "SB_Hoop_r12.6_2",
+        "SB_Hoop_r12.6_3",
         "SB_Hoop_r18.6_0",
         "SB_Hoop_r18.6_1",
         "SB_Hoop_r18.6_2",
         "SB_Hoop_r18.6_3",
-        "SB_Hoop_r18.6_4",
         "SB_Hoop_r24.6_0",
         "SB_Hoop_r24.6_1",
         "SB_Hoop_r24.6_2",
         "SB_Hoop_r24.6_3",
-        "SB_Hoop_r24.6_4",
         "SB_Hoop_r30.8_0",
         "SB_Hoop_r30.8_1",
         "SB_Hoop_r30.8_2",
         "SB_Hoop_r30.8_3",
-        "SB_Hoop_r30.8_4",
         "SB_Hoop_r37.6_0",
         "SB_Hoop_r6.5_0",
+        "SB_Lance_Collar",
+        "SB_Plates_0",
+        "SB_Plates_1",
+        "SB_Plates_2",
+        "SB_Port_Frame_1",
+        "SB_Port_Frame_2",
+        "SB_Port_Frame_3",
+        "SB_Port_Frame_4",
         "SB_Post_0",
         "SB_Post_1",
         "SB_Post_2",
@@ -11225,16 +11240,11 @@
         "SB_Spoke_1",
         "SB_Spoke_2",
         "SB_Spoke_3",
-        "SB_WEB_2",
-        "SB_WEB_3",
-        "SB_WEB_4",
-        "SB_WEB_5",
         "SN_Bow_Shield_front",
         "SN_Bow_Shield_rim",
         "SN_Engine_Armour",
         "SN_Rim_Back_Cover",
-        "SN_Stern_Shield_HUB",
-        "SN_Stern_Shield_WEB",
+        "SN_Stern_Shield",
         "Stern_Lance_Stage_1",
         "Stern_Lance_Stage_2",
         "Stern_Lance_Stage_3",

@@ -81,6 +81,9 @@ def fix_normals(obj):
 def hub_plate(c, s, mat):
     """The skin disc inside the body radius: top and aft faces with a hole for every EYE well and the Dust Lance."""
     st = fsh.stations(s); p = fsh.prototype(s)
+    if fsh.dome(s):
+        obj = mesh(c, 'Shield_Hub_Plate', *fsh.hub_skin_mesh(s), mat, kind='shield_hub'); obj['wells'] = 0
+        return obj
     loops = [circle(st['hub_r'], SKIN_SEGMENTS)]
     for w in fsh.wells(s):
         if fsh.in_hub(s, w):
@@ -93,7 +96,13 @@ def hub_plate(c, s, mat):
 
 
 def disruptor_layer_mesh(c, s, layer, mat):
-    """One layer: the flat hub disc (EYE ports and Lance hole) and the conical annulus (12 Crown ports), merged into one mesh."""
+    """One layer: on the dome one curved sheet open at the seven lances; else the flat hub disc (EYE ports and Lance hole) and the conical annulus
+    (12 Crown ports), merged into one mesh."""
+    if fsh.dome(s):
+        vertices, faces, omitted = fsh.disruptor_mesh(s, layer); obj = mesh(c, layer['name'], vertices, faces, mat, kind='disruptor_layer')
+        cut(obj, [((st_x-1.0, q['y'], q['z']), (st_x+1.0, q['y'], q['z']), q['radius']) for q in fsh.lance_holes(s, layer)[1:] for st_x in (fsh.layer_x(s, layer, math.hypot(q['y'], q['z']))[0],)])
+        obj['ports'] = len(fsh.lance_holes(s, layer)); obj['omitted_cone_quads'] = omitted
+        return obj
     flat = fsh.disruptor_flat(s, layer)
     v0, f0 = plate_mesh(flat['loops'], flat['x_front'], flat['x_aft'])
     v1, f1, omitted = fsh.disruptor_mesh(s, layer)
@@ -126,11 +135,11 @@ def field_zone_mesh(c, s, mat):
 
 
 def damage_cell(c, cell, mat, segments=3):
-    vertices = []
+    vertices = []; middle = (cell['r0']+cell['r1'])/2
     for i in range(segments+1):
         a = cell['a0']+(cell['a1']-cell['a0'])*i/segments
-        vertices += [(cell['x_r1'], cell['r1']*math.cos(a), cell['r1']*math.sin(a)), (cell['x_r0'], cell['r0']*math.cos(a), cell['r0']*math.sin(a))]   # on the conical face
-    faces = [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(segments)]
+        vertices += [(cell['x_r1'], cell['r1']*math.cos(a), cell['r1']*math.sin(a)), (cell['x_mid'], middle*math.cos(a), middle*math.sin(a)), (cell['x_r0'], cell['r0']*math.cos(a), cell['r0']*math.sin(a))]
+    faces = [(3*i+k, 3*i+3+k, 3*i+4+k, 3*i+1+k) for i in range(segments) for k in (0, 1)]
     obj = mesh(c, f"Shield_Damage_Cell_{cell['ring']:02}_{cell['sector']:02}", vertices, faces, mat, kind='damage_cell')
     obj.hide_viewport = obj.hide_render = True      # saved neutral: no damage shown; the hide drivers follow damage_state and repair_state
     return obj
@@ -258,7 +267,7 @@ def eye_hardware(c, s, well_mat):
 
 
 def forward_shield(c, s):
-    st = fsh.stations(s); p = fsh.prototype(s); fd = s['forward_defense']; steep = fsh.steep_cone(s) is not None; disp = s['forward_shield']['display']
+    st = fsh.stations(s); p = fsh.prototype(s); fd = s['forward_defense']; steep = fsh.dome(s) is not None; disp = s['forward_shield']['display']
     CLASSES.clear(); CLASSES.update(fsh.design_classes(s))
     skin = material('Shield', (.48, .43, .28)); structure = material('Structure', (.30, .40, .48)); well = material('EyeWell', (.13, .20, .24))
     lance_mat = material('DustLance', (.70, .66, .58)); field_mat = material('DiversionField', (.12, .62, .83), 1.2, alpha=disp['field_zone_alpha'])
@@ -266,10 +275,10 @@ def forward_shield(c, s):
     damage_mat = material('ShieldDamage', (1.0, .28, .10), 1.5)
     housing = material('CrownHousing', (.26, .29, .33)); carriage_mat = material('CrownCarriage', (.58, .38, .22))
     emitter_mat = material('CrownEmitter', (.95, .32, .30), .6); shutter_mat = material('CrownShutter', (.40, .42, .47))
-    # --- skin: the conical annulus outside the body radius (12 Crown windows), and the flat hub plate with the well and Lance holes ---
+    # --- skin: outside and inside the body radius ---
     vs, fs_, omitted = fsh.shield_skin_mesh(s)
     obj = mesh(c, 'Shield_Skin', vs, fs_, skin, kind='shield_skin')
-    mark(obj, 'WORKING', 'shield_profile', 'shield_skin', f"[PHYSICS_LOCKED] Radius 45 m = WORKING 90 m diameter / 2; the face is flat to r {st['cone_r']:g} m then a cone sweeping aft by {p['crown_depth_m']:g} m; 0.10 m skin is a display thickness (stack OPEN).")
+    mark(obj, 'WORKING', 'shield_profile', 'shield_skin', f"[PHYSICS_LOCKED] Radius 45 m = WORKING 90 m diameter / 2; the face is one even dome {p['crown_depth_m']:g} m deep; 0.10 m skin is a display thickness (stack OPEN).")
     obj['windows'] = len(fsh.crown_skin_windows(s)); obj['omitted_quads'] = omitted
     if steep:
         front_drawing.neck(c, s, mark, skin, structure)
@@ -277,12 +286,12 @@ def forward_shield(c, s):
     outer = [w for w in fsh.wells(s) if not fsh.in_hub(s, w)]
     if outer:          # outer Eye layout: the wells open the cone (study layout, forward_defense.eye_layout)
         cut(obj, [((st['truss_aft_hub']-4.0, w['y'], w['z']), (st['face']+1.0, w['y'], w['z']), w['radius']) for w in outer]); obj['cone_wells'] = len(outer)
-    mark(hub_plate(c, s, skin), 'WORKING', 'bow_form', 'shield_hub', '[ENGINEERING_FLEXIBLE] Flat skin inside the body radius, open at the four EYE wells and the Dust Lance root.')
+    mark(hub_plate(c, s, skin), 'WORKING', 'bow_form', 'shield_hub', '[ENGINEERING_FLEXIBLE] Skin inside the body radius, open round the middle Dust Lance.')
     R = st['shield_r']; ri = st['rim_inner_r']
     obj = loft(c, 'Shield_Rim', [(fsh.truss_aft_at(s, R), R), (fsh.skin_aft_at(s, R), R), (fsh.skin_aft_at(s, ri), ri), (fsh.truss_aft_at(s, ri), ri), (fsh.truss_aft_at(s, R), R)],
                structure, caps=False, segments=SKIN_SEGMENTS, kind='shield_rim')
     mark(obj, 'OPEN', 'bow_form', 'shield_rim', '[ENGINEERING_FLEXIBLE] Rim girder r 44.5-45 m over the full truss depth; it is the Crown housing outer wall. Final rim/truss geometry OPEN (14!G12).')
-    # --- conical truss ---
+    # --- truss ---
     t = fsh.truss(s)
     x0, x1, ro, ri_ = t['hub_ring']
     mark(loft(c, 'Shield_Truss_Hub_Ring', [(x0, ro), (x1, ro), (x1, ri_), (x0, ri_), (x0, ro)], structure, caps=False, segments=SKIN_SEGMENTS, kind='shield_truss'), 'OPEN', 'bow_form', 'shield_truss',
@@ -292,7 +301,7 @@ def forward_shield(c, s):
             if f"Truss_Spoke_{sp['index']:02}_{label}" in t['removed']:
                 continue          # replaced by the outer-Eye alternate truss (forward_defense.eye_layout)
             mark(line(c, f"Truss_Spoke_{sp['index']:02}_{label}", pts, t['member_radius'], structure, kind='shield_truss'), 'OPEN', 'bow_form', 'shield_truss',
-                 '[ENGINEERING_FLEXIBLE] Conical two-chord truss member; sizing and FEA OPEN (14!G26).')
+                 '[ENGINEERING_FLEXIBLE] Two-chord truss member; sizing and FEA OPEN (14!G26).')
     for k, r in enumerate(t['rings']):
         if f"Truss_Ring_{k+1:02}" in t['removed']:
             continue
@@ -396,7 +405,7 @@ def forward_shield(c, s):
         obj['engineering_status'] = 'OPEN: Dust Lance length, taper, material and tip life (OD-017)'
         mark(loft(c, 'Dust_Lance_Tip_Cartridge', [(L['cone_end'], L['tip_r']), (L['x1'], L['tip_r'])], lance_mat, kind='dust_lance_tip'), 'WORKING', 'mec_lance_tip', 'dust_lance_tip',
              'Replaceable instrumented sacrificial tip (MEC-016); lifetime OPEN.')
-    # --- full-area sacrificial disruptor: conical layer(s) with EYE, Lance and Crown ports, carried on posts at truss nodes ---
+    # --- full-area sacrificial disruptor: layer(s) with EYE, Lance and Crown ports, carried on posts at truss nodes ---
     bumper_on = fsh.bumper(s) is not None
     backing_mat = material('DisruptorBacking', (.52, .49, .38), alpha=disp['disruptor_alpha']) if bumper_on else layer_mat
     for layer in fsh.disruptor_layers(s):

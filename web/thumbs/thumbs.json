@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "9513f520",
+ "git_revision": "38a88a5",
  "thumbs": {
   "home": {
    "class": "MODEL",
@@ -12,7 +12,7 @@
    ],
    "files": {
     "home-960.webp": {
-     "bytes": 17852,
+     "bytes": 18312,
      "quality": 78,
      "size": [
       960,
@@ -20,7 +20,7 @@
      ]
     },
     "home-1920.webp": {
-     "bytes": 48552,
+     "bytes": 49818,
      "quality": 78,
      "size": [
       1920,
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -41,8 +41,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -56,7 +56,7 @@
    ],
    "files": {
     "home-tall-480.webp": {
-     "bytes": 7692,
+     "bytes": 7762,
      "quality": 78,
      "size": [
       480,
@@ -64,7 +64,7 @@
      ]
     },
     "home-tall-960.webp": {
-     "bytes": 22290,
+     "bytes": 22936,
      "quality": 78,
      "size": [
       960,
@@ -72,7 +72,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -85,8 +85,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -100,7 +100,7 @@
    ],
    "files": {
     "ship-side-960.webp": {
-     "bytes": 33770,
+     "bytes": 33158,
      "quality": 78,
      "size": [
       960,
@@ -108,7 +108,7 @@
      ]
     },
     "ship-side-1920.webp": {
-     "bytes": 101222,
+     "bytes": 100862,
      "quality": 78,
      "size": [
       1920,
@@ -116,7 +116,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -129,8 +129,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -144,7 +144,7 @@
    ],
    "files": {
     "ship-3d-480.webp": {
-     "bytes": 12836,
+     "bytes": 12696,
      "quality": 78,
      "size": [
       480,
@@ -152,7 +152,7 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 39278,
+     "bytes": 38828,
      "quality": 78,
      "size": [
       960,
@@ -160,7 +160,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -173,8 +173,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -188,7 +188,7 @@
    ],
    "files": {
     "first-look-480.webp": {
-     "bytes": 9662,
+     "bytes": 9436,
      "quality": 78,
      "size": [
       480,
@@ -196,7 +196,7 @@
      ]
     },
     "first-look-960.webp": {
-     "bytes": 32276,
+     "bytes": 32902,
      "quality": 78,
      "size": [
       960,
@@ -204,7 +204,7 @@
      ]
     },
     "first-look-1920.webp": {
-     "bytes": 93512,
+     "bytes": 94432,
      "quality": 78,
      "size": [
       1920,
@@ -212,7 +212,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -225,8 +225,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -264,7 +264,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -277,8 +277,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -308,7 +308,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -321,8 +321,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    },
    "figure": "e8f5ff75da42"
@@ -337,7 +337,7 @@
    ],
    "files": {
     "aboard-outside-360.webp": {
-     "bytes": 9826,
+     "bytes": 9874,
      "quality": 78,
      "size": [
       360,
@@ -345,7 +345,7 @@
      ]
     },
     "aboard-outside-600.webp": {
-     "bytes": 10788,
+     "bytes": 10908,
      "quality": 36,
      "size": [
       600,
@@ -353,7 +353,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -366,8 +366,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    },
    "figure": "e8f5ff75da42"
@@ -382,7 +382,7 @@
    ],
    "files": {
     "engines-480.webp": {
-     "bytes": 22724,
+     "bytes": 19578,
      "quality": 78,
      "size": [
       480,
@@ -390,23 +390,23 @@
      ]
     },
     "engines-960.webp": {
-     "bytes": 61910,
-     "quality": 72,
+     "bytes": 61524,
+     "quality": 78,
      "size": [
       960,
       540
      ]
     },
     "engines-1920.webp": {
-     "bytes": 109982,
-     "quality": 36,
+     "bytes": 116290,
+     "quality": 48,
      "size": [
       1920,
       1080
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -419,8 +419,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -434,7 +434,7 @@
    ],
    "files": {
     "radiators-480.webp": {
-     "bytes": 25718,
+     "bytes": 25796,
      "quality": 78,
      "size": [
       480,
@@ -442,7 +442,7 @@
      ]
     },
     "radiators-960.webp": {
-     "bytes": 66662,
+     "bytes": 66660,
      "quality": 66,
      "size": [
       960,
@@ -450,7 +450,7 @@
      ]
     },
     "radiators-1920.webp": {
-     "bytes": 133956,
+     "bytes": 134046,
      "quality": 36,
      "size": [
       1920,
@@ -458,7 +458,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -471,8 +471,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -486,7 +486,7 @@
    ],
    "files": {
     "fly-ship-480.webp": {
-     "bytes": 11800,
+     "bytes": 11528,
      "quality": 78,
      "size": [
       480,
@@ -494,7 +494,7 @@
      ]
     },
     "fly-ship-960.webp": {
-     "bytes": 30726,
+     "bytes": 30342,
      "quality": 78,
      "size": [
       960,
@@ -502,7 +502,7 @@
      ]
     },
     "fly-ship-1920.webp": {
-     "bytes": 80624,
+     "bytes": 79784,
      "quality": 78,
      "size": [
       1920,
@@ -510,7 +510,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -523,8 +523,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -562,7 +562,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -575,8 +575,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -590,7 +590,7 @@
    ],
    "files": {
     "luna-yard-480.webp": {
-     "bytes": 13930,
+     "bytes": 13938,
      "quality": 78,
      "size": [
       480,
@@ -598,7 +598,7 @@
      ]
     },
     "luna-yard-960.webp": {
-     "bytes": 35202,
+     "bytes": 35206,
      "quality": 78,
      "size": [
       960,
@@ -606,7 +606,7 @@
      ]
     },
     "luna-yard-1920.webp": {
-     "bytes": 71452,
+     "bytes": 71542,
      "quality": 78,
      "size": [
       1920,
@@ -614,7 +614,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -627,8 +627,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -642,7 +642,7 @@
    ],
    "files": {
     "exterior-480.webp": {
-     "bytes": 24122,
+     "bytes": 24076,
      "quality": 78,
      "size": [
       480,
@@ -650,7 +650,7 @@
      ]
     },
     "exterior-960.webp": {
-     "bytes": 61718,
+     "bytes": 61666,
      "quality": 72,
      "size": [
       960,
@@ -658,7 +658,7 @@
      ]
     },
     "exterior-1920.webp": {
-     "bytes": 119394,
+     "bytes": 119318,
      "quality": 42,
      "size": [
       1920,
@@ -666,7 +666,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -679,8 +679,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -694,7 +694,7 @@
    ],
    "files": {
     "sim-fusion-ignition-480.webp": {
-     "bytes": 6792,
+     "bytes": 6208,
      "quality": 78,
      "size": [
       480,
@@ -702,7 +702,7 @@
      ]
     },
     "sim-fusion-ignition-960.webp": {
-     "bytes": 17276,
+     "bytes": 15792,
      "quality": 78,
      "size": [
       960,
@@ -710,7 +710,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-dust": {
    "class": "SIM",
@@ -722,7 +722,7 @@
    ],
    "files": {
     "sim-dust-480.webp": {
-     "bytes": 4254,
+     "bytes": 4170,
      "quality": 78,
      "size": [
       480,
@@ -730,7 +730,7 @@
      ]
     },
     "sim-dust-960.webp": {
-     "bytes": 11502,
+     "bytes": 11232,
      "quality": 78,
      "size": [
       960,
@@ -738,7 +738,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-human-g": {
    "class": "SIM",
@@ -766,7 +766,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-burn": {
    "class": "ILLUSTRATIVE",
@@ -778,7 +778,7 @@
    ],
    "files": {
     "sim-burn-480.webp": {
-     "bytes": 10196,
+     "bytes": 10236,
      "quality": 78,
      "size": [
       480,
@@ -786,7 +786,7 @@
      ]
     },
     "sim-burn-960.webp": {
-     "bytes": 24408,
+     "bytes": 24438,
      "quality": 78,
      "size": [
       960,
@@ -794,7 +794,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-flight": {
    "class": "SIM",
@@ -806,7 +806,7 @@
    ],
    "files": {
     "sim-flight-480.webp": {
-     "bytes": 12344,
+     "bytes": 12396,
      "quality": 78,
      "size": [
       480,
@@ -814,7 +814,7 @@
      ]
     },
     "sim-flight-960.webp": {
-     "bytes": 32918,
+     "bytes": 32926,
      "quality": 78,
      "size": [
       960,
@@ -822,7 +822,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "figure": "e8f5ff75da42"
   },
   "sim-first-ignition": {
@@ -835,7 +835,7 @@
    ],
    "files": {
     "sim-first-ignition-480.webp": {
-     "bytes": 11812,
+     "bytes": 11890,
      "quality": 78,
      "size": [
       480,
@@ -843,7 +843,7 @@
      ]
     },
     "sim-first-ignition-960.webp": {
-     "bytes": 23436,
+     "bytes": 23304,
      "quality": 78,
      "size": [
       960,
@@ -851,7 +851,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "figure": "e8f5ff75da42"
   },
   "sim-fortress": {
@@ -880,7 +880,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-fusion": {
    "class": "SIM",
@@ -892,7 +892,7 @@
    ],
    "files": {
     "sim-fusion-480.webp": {
-     "bytes": 4644,
+     "bytes": 4690,
      "quality": 78,
      "size": [
       480,
@@ -900,7 +900,7 @@
      ]
     },
     "sim-fusion-960.webp": {
-     "bytes": 9962,
+     "bytes": 9928,
      "quality": 78,
      "size": [
       960,
@@ -908,7 +908,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-fiji": {
    "class": "SCHEMATIC",
@@ -920,7 +920,7 @@
    ],
    "files": {
     "sim-fiji-480.webp": {
-     "bytes": 7444,
+     "bytes": 7504,
      "quality": 78,
      "size": [
       480,
@@ -928,7 +928,7 @@
      ]
     },
     "sim-fiji-960.webp": {
-     "bytes": 15432,
+     "bytes": 15434,
      "quality": 78,
      "size": [
       960,
@@ -936,7 +936,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-dust-watch": {
    "class": "SIM",
@@ -948,7 +948,7 @@
    ],
    "files": {
     "sim-dust-watch-480.webp": {
-     "bytes": 2884,
+     "bytes": 2846,
      "quality": 78,
      "size": [
       480,
@@ -956,7 +956,7 @@
      ]
     },
     "sim-dust-watch-960.webp": {
-     "bytes": 7094,
+     "bytes": 7244,
      "quality": 78,
      "size": [
       960,
@@ -964,7 +964,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-protection": {
    "class": "SIM",
@@ -976,7 +976,7 @@
    ],
    "files": {
     "sim-protection-480.webp": {
-     "bytes": 9414,
+     "bytes": 9780,
      "quality": 78,
      "size": [
       480,
@@ -984,7 +984,7 @@
      ]
     },
     "sim-protection-960.webp": {
-     "bytes": 26972,
+     "bytes": 28416,
      "quality": 78,
      "size": [
       960,
@@ -992,7 +992,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-leading-side": {
    "class": "SIM",
@@ -1004,7 +1004,7 @@
    ],
    "files": {
     "sim-leading-side-480.webp": {
-     "bytes": 2510,
+     "bytes": 2534,
      "quality": 78,
      "size": [
       480,
@@ -1012,7 +1012,7 @@
      ]
     },
     "sim-leading-side-960.webp": {
-     "bytes": 5544,
+     "bytes": 5702,
      "quality": 78,
      "size": [
       960,
@@ -1020,7 +1020,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-mission": {
    "class": "SIM",
@@ -1032,7 +1032,7 @@
    ],
    "files": {
     "sim-mission-480.webp": {
-     "bytes": 3576,
+     "bytes": 3632,
      "quality": 78,
      "size": [
       480,
@@ -1040,7 +1040,7 @@
      ]
     },
     "sim-mission-960.webp": {
-     "bytes": 9040,
+     "bytes": 9138,
      "quality": 78,
      "size": [
       960,
@@ -1048,7 +1048,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-ignition": {
    "class": "SIM",
@@ -1060,7 +1060,7 @@
    ],
    "files": {
     "sim-ignition-480.webp": {
-     "bytes": 17600,
+     "bytes": 17468,
      "quality": 78,
      "size": [
       480,
@@ -1068,7 +1068,7 @@
      ]
     },
     "sim-ignition-960.webp": {
-     "bytes": 52098,
+     "bytes": 51968,
      "quality": 78,
      "size": [
       960,
@@ -1076,7 +1076,7 @@
      ]
     }
    },
-   "revision": "9513f520"
+   "revision": "38a88a5"
   },
   "sim-build": {
    "class": "MODEL",
@@ -1088,7 +1088,7 @@
    ],
    "files": {
     "sim-build-480.webp": {
-     "bytes": 3572,
+     "bytes": 3580,
      "quality": 78,
      "size": [
       480,
@@ -1096,7 +1096,7 @@
      ]
     },
     "sim-build-960.webp": {
-     "bytes": 7930,
+     "bytes": 7900,
      "quality": 78,
      "size": [
       960,
@@ -1104,7 +1104,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1117,8 +1117,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -1132,7 +1132,7 @@
    ],
    "files": {
     "sim-compare-480.webp": {
-     "bytes": 6454,
+     "bytes": 6444,
      "quality": 78,
      "size": [
       480,
@@ -1140,7 +1140,7 @@
      ]
     },
     "sim-compare-960.webp": {
-     "bytes": 14022,
+     "bytes": 14026,
      "quality": 78,
      "size": [
       960,
@@ -1148,7 +1148,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1161,8 +1161,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -1176,7 +1176,7 @@
    ],
    "files": {
     "sim-lab-480.webp": {
-     "bytes": 12600,
+     "bytes": 10040,
      "quality": 78,
      "size": [
       480,
@@ -1184,7 +1184,7 @@
      ]
     },
     "sim-lab-960.webp": {
-     "bytes": 38002,
+     "bytes": 30628,
      "quality": 78,
      "size": [
       960,
@@ -1192,7 +1192,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1205,8 +1205,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -1220,7 +1220,7 @@
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 7022,
+     "bytes": 6828,
      "quality": 78,
      "size": [
       480,
@@ -1228,7 +1228,7 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 22046,
+     "bytes": 21802,
      "quality": 78,
      "size": [
       960,
@@ -1236,7 +1236,7 @@
      ]
     },
     "engineering-1920.webp": {
-     "bytes": 77626,
+     "bytes": 78310,
      "quality": 78,
      "size": [
       1920,
@@ -1244,7 +1244,7 @@
      ]
     }
    },
-   "revision": "9513f520",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1257,8 +1257,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_working_ring_2026_12_31",
-     "digest": "6704211d8f34"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   }

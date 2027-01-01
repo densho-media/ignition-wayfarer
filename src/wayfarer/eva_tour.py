@@ -10,6 +10,7 @@ import functools
 import heapq
 import math
 
+import engine_collar
 import eva_ship
 import forward_shield
 import habitat_ring
@@ -36,7 +37,7 @@ def places(s):
     fittings = {f['name']: f['x'] for f in hull_geometry.service_fittings(s)}; shield = forward_shield.stations(s)
     return dict(hatch=fittings['Airlock_EVA'], dock=fittings['Dock_Primary'], shield_rim=shield['truss_aft'], shield_face=shield['face'],
                 ring_a=habitat_ring.centers(s)[0], blade_front=thermal_geometry.blade_of(s)['front_x_m'],
-                engine_exit=reconciled.config(s)['engine_armour']['cowl_x_m'])
+                engine_exit=engine_collar.aft_end_x(s))
 
 
 def captions(s):

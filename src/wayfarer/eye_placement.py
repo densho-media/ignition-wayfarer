@@ -22,7 +22,7 @@ def variant(s, r):
     v = copy.deepcopy(s)
     if 'reconciled' in v:
         v['reconciled']['eye_mount'] = 'WELL'
-    v['forward_shield'].pop('steep_cone', None)
+    v['forward_shield'].pop('dome', None)
     v['forward_defense']['eye_wells']['centre_radius_m'] = float(r)
     if not math.isclose(r, s['forward_defense']['eye_wells']['centre_radius_m']):
         v['forward_defense']['eye_wells']['study'] = f'FWD-V2 r{r:g}'

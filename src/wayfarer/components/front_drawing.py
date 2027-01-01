@@ -1,4 +1,4 @@
-"""Draws the front protection of the steep Bow Shield (issues 90, 91, 95 and 96): neck, lances, carried layers with their closed plates, the arms with the
+"""Draws the front protection of the domed Bow Shield (issues 90, 91, 95 and 96): neck, lances, carried layers with their closed plates, the arms with the
 dust guns and the plate magazine. Equal parts share one mesh."""
 import math
 import bpy
@@ -44,6 +44,11 @@ def open_lance_holes(s, obj):
     cut(obj, [((st['truss_aft_hub'], q['y'], q['z']), (st['face']+1.0, q['y'], q['z']), q['radius']) for q in fsh.canister_keepouts(s)])
 
 
+def lance_places(s):
+    """The two places a lance can stand, by the slope of the face under it: (name, radius)."""
+    return ('Middle', 0.0), ('Outer', s['forward_shield']['lance_set']['outer_radius_m'])
+
+
 def lances(c, s, mark, lance_mat, tube_mat, structure):
     """Returns the driven carriers by stage index."""
     carriers = {}
@@ -51,12 +56,12 @@ def lances(c, s, mark, lance_mat, tube_mat, structure):
         frame = empty(c, front_lances.carrier_name(q['index']), ident=f"WF.FORWARD.LANCE.CARRIER.{q['index']}", kind='front_carrier')
         frame.empty_display_type = 'PLAIN_AXES'; frame.empty_display_size = 1.0
         carriers[q['index']] = mark(frame, 'OPEN', 'dust_lance', 'front_carrier', '[ENGINEERING_FLEXIBLE] Moves one stage of all seven lances with what it carries (lance_extend).')
-    canister = shared_mesh('Lance_Canister_Mesh', *front_lances.canister_mesh(s), tube_mat)
+    canisters = {r: shared_mesh(f'Lance_Canister_{place_}_Mesh', *front_lances.canister_mesh(s, r), tube_mat) for place_, r in lance_places(s)}
     stages = [(q, shared_mesh(f"Lance_Stage_{q['index']}_Mesh", *front_lances.stage_mesh(s, q), lance_mat if q['index'] % 2 else tube_mat)) for q in front_lances.stages(s)]
     tip = shared_mesh('Lance_Tip_Mesh', *front_lances.tip_mesh(s), material('BrowPanelFixture', (.78, .60, .24)))
     for a in front_lances.axes(s):
-        at = (0.0, a['y'], a['z']); name = f"Dust_Lance_{a['index']:02}"
-        mark(place(c, f'{name}_Canister', canister, 'lance_canister', None, at), 'OPEN', 'dust_lance', 'lance_canister', '[ENGINEERING_FLEXIBLE] Fixed canister and flared base of one Dust Lance; the four stages stow in it.')
+        at = (-a['set_back_m'], a['y'], a['z']); name = f"Dust_Lance_{a['index']:02}"
+        mark(place(c, f'{name}_Canister', canisters[a['r']], 'lance_canister', None, at, a['azimuth']), 'OPEN', 'dust_lance', 'lance_canister', '[ENGINEERING_FLEXIBLE] Fixed canister and flared base of one Dust Lance; the four stages stow in it.')
         for q, data in stages:
             mark(place(c, f"{name}_Stage_{q['index']}", data, 'dust_lance', carriers[q['index']], at), 'BASELINE', 'dust_lance', 'dust_lance', LANCE_NOTE)
         mark(place(c, f'{name}_Tip', tip, 'dust_lance_tip', carriers[stages[-1][0]['index']], at), 'WORKING', 'mec_lance_tip', 'dust_lance_tip', 'Replaceable instrumented sacrificial tip (MEC-016); lifetime OPEN.')
@@ -141,7 +146,7 @@ def front_plates(c, s, mark, carriers, plate_mat):
     count = {k: sum(p['sector'] == k for p in front_facing.plates(s)) for k in (0, 1)}; far = layers[-1]
     plate_note = '[ENGINEERING_FLEXIBLE] Replaceable hexagon plates that close the whole face; each is held by locks at its back and comes out alone. Stack OPEN (Eye 40!E33, OD-014).'
     for layer in layers:
-        i = layer['index']; carrier = carriers[front_lances.layer_stage(s, layer)['index']]; at = (layer['front_hub'], 0.0, 0.0); collar = shared_mesh(f'Lance_Collar_{i}_Mesh', *front_facing.collar_mesh(s, layer), material('BrowPanelFixture', (.78, .60, .24)))
+        i = layer['index']; carrier = carriers[front_lances.layer_stage(s, layer)['index']]; at = (layer['front_hub'], 0.0, 0.0); collars = {r: shared_mesh(f'Lance_Collar_{i}_{place_}_Mesh', *front_facing.collar_mesh(s, layer, r), material('BrowPanelFixture', (.78, .60, .24))) for place_, r in lance_places(s)}
         for k in range(7):
             turn = (k-1)*math.pi/3 if k else 0.0; obj = place(c, f'Front_Plates_{i}_{k}', sixth if k else middle, 'bumper_plate', carrier, at, turn); mark(obj, 'WORKING', 'eye_disruptor_layer', 'bumper_plate', plate_note)
             obj['plate_count'] = count[1 if k else 0]; obj['component_id'] = f'WF.FORWARD.PLATES.{i}.{k}'
@@ -152,14 +157,14 @@ def front_plates(c, s, mark, carriers, plate_mat):
                 obj = place(c, f'Rim_Guard_{i}_{k}', guard, 'rim_guard', carrier, at, turn); obj['component_id'] = f'WF.FORWARD.RIM_GUARD.{i}.{k}'
                 mark(obj, 'OPEN', 'eye_disruptor_layer', 'rim_guard', '[ENGINEERING_FLEXIBLE] Edge guard over the trimmed rim plates; ends inside r 45. Material and fixing OPEN.')
         for q in front_lances.axes(s):
-            mark(place(c, f"Lance_Collar_{i}_{q['index']}", collar, 'front_layer_frame', carrier, (layer['front_hub'], q['y'], q['z'])), 'OPEN', 'eye_disruptor_layer', 'front_layer_frame', '[ENGINEERING_FLEXIBLE] Collar round a lance where it passes through a plate.')
+            mark(place(c, f"Lance_Collar_{i}_{q['index']}", collars[q['r']], 'front_layer_frame', carrier, (layer['front_hub']-q['sag_m'], q['y'], q['z']), q['azimuth']), 'OPEN', 'eye_disruptor_layer', 'front_layer_frame', '[ENGINEERING_FLEXIBLE] Collar round a lance where it passes through a plate.')
 
 
 def plate_magazine_racks(c, s, mark, plate_mat, structure):
     """Three racks of spare front plates on the back of the Rim Back Cover (issue 96)."""
     stack = shared_mesh('Plate_Stack_Mesh', *plate_magazine.stack_mesh(s), plate_mat, 5.0); frame = shared_mesh('Plate_Rack_Mesh', *plate_magazine.frame_mesh(s), structure); lid = shared_mesh('Plate_Rack_Lid_Mesh', *plate_magazine.lid_mesh(s), material('ProtectionPanel', (.36, .34, .31)))
     for r in plate_magazine.racks(s):
-        for part, data, text in (('Plates', stack, 'Spare front plates, all of the one whole shape; they are trimmed on board for the bend and the rim.'), ('Frame', frame, 'Open frame of the plate magazine; a drone takes the plates out from behind.'),
+        for part, data, text in (('Plates', stack, 'Spare front plates, all of the one whole shape; they are trimmed on board for the other two sizes and the rim.'), ('Frame', frame, 'Open frame of the plate magazine; a drone takes the plates out from behind.'),
                                  ('Lid', lid, 'Guard behind the spare plates against dust while braking.')):
             obj = mark(place(c, f"Plate_Rack_{r['index']}_{part}", data, 'plate_magazine', None, (r['x'], r['y'], r['z']), r['azimuth']), 'WORKING', 'regenerative_shield', 'plate_magazine', f'[ENGINEERING_FLEXIBLE] {text}')
             obj['component_id'] = f"WF.FORWARD.PLATE_MAGAZINE.{r['index']}.{part.upper()}"; obj['plate_count'] = s['forward_shield']['plate_magazine']['plates_per_rack'] if part == 'Plates' else 0

@@ -1,21 +1,21 @@
 {
  "study": "lab/studies/front-protection",
- "inputs_hash": "e1b3dc8c17373b8d",
+ "inputs_hash": "c70dfb586270981d",
  "dust": "expected (NOMINAL)",
  "fiction_counted": false,
  "layer_standoff_m": 43.0,
  "rows": {
   "rule, HIGH damage": {
-   "stopped_at_cruise_kg": 2.1752e-07,
-   "grains_per_leg": 258.06
+   "stopped_at_cruise_kg": 2.1865e-07,
+   "grains_per_leg": 269.06
   },
   "rule, as published": {
-   "stopped_at_cruise_kg": 3.3662e-06,
-   "grains_per_leg": 0.10667
+   "stopped_at_cruise_kg": 3.3838e-06,
+   "grains_per_leg": 0.11147
   },
   "rule, LOW damage": {
-   "stopped_at_cruise_kg": 3.0296e-05,
-   "grains_per_leg": 0.0052444
+   "stopped_at_cruise_kg": 3.0454e-05,
+   "grains_per_leg": 0.0054754
   },
   "rule at 7 km/s, then same momentum": {
    "stopped_at_cruise_kg": 1.5282e-05,

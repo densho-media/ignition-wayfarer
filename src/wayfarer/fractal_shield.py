@@ -36,7 +36,7 @@ FAR_M = 1000.0
 def params(s):
     """The pattern parameters with the ram face's per-plate value jitter and repairs."""
     X = s['production']['exterior']
-    drawn_plates = dict(plate_side_m=front_facing.lattice(s)['side']) if forward_shield.steep_cone(s) else {}
+    drawn_plates = dict(plate_side_m=front_facing.lattice(s)['side']) if forward_shield.dome(s) else {}
     return dict(X['fractal_shield'], **drawn_plates, jitter=X['ram_face']['jitter'], repair_share=X['ram_face']['repair_share'],
                 repair_value=X['ram_face']['repair_value'], **{k: X['ram_face'][k] for k in ('pit_cell_m', 'pit_share', 'pit_radius_m', 'pit_value')},
                 ram_materials=list(X['ram_face']['ram_materials']),
@@ -62,7 +62,8 @@ def interfaces(s):
     lance_r = max(forward_shield.lance_radius_at(s, forward_shield.stations(s)['face'])+forward_shield.clearance(s),
                   forward_shield.lance_hole_radius(s, layer))+c
     return dict(well_q=q, well_qz=qz, well_r=well_r, well_hex=well_hex, lance_r=lance_r, rim_r=forward_shield.shield_radius(s)-p['rim_closeout_m'],
-                turned=1.0 if forward_shield.steep_cone(s) else 0.0, **_crown_keepouts(s, c))
+                turned=1.0 if forward_shield.dome(s) else 0.0,
+                dome_r=forward_shield.dome_radius_m(s) if forward_shield.dome(s) else 0.0, **_crown_keepouts(s, c))
 
 
 def _crown_keepouts(s, c):
@@ -179,6 +180,8 @@ def plate_sample(u, y, z, fw):
         c = _line(-e, u['fs_gap'], fw)
         return dict(value=1.0+c*(u['fs_gap_value']-1.0), height=-2*u['fs_relief']*_vgroove(-e, u['fs_gap'], fw), region='collar_seam' if c > .5 else 'closeout', level=-1)
     a = u['fs_side']; h0 = a*SQRT3/2
+    if u['fs_dome_r'] > 0.0:
+        flat = 2.0/(1.0+math.sqrt(1.0-(y*y+z*z)/u['fs_dome_r']**2)); y, z = flat*y, flat*z
     if u['fs_turned']:
         y, z = z, y
     q, rr, ly, lz = plate_of(y, z, a)
@@ -263,8 +266,8 @@ def screen(s):
            ('Lance root inside the collar', u['fs_lance_r']-p['closeout_m'] >= forward_shield.lance_radius_at(s, forward_shield.stations(s)['face']),
             f"keep-out r {u['fs_lance_r']:.3f} m"),
            ('wells and Lance keep-outs inside the flat hub' if not forward_shield.eye_layout_active(s) else 'EYE keep-outs clear of the Crown keep-outs',
-            *((math.hypot(u['fs_well_q'], u['fs_well_qz'])+u['fs_well_r'] < forward_shield.cone_start_radius(s),
-               f"{math.hypot(u['fs_well_q'], u['fs_well_qz'])+u['fs_well_r']:.3f} m < {forward_shield.cone_start_radius(s)} m") if not forward_shield.eye_layout_active(s) else
+            *((math.hypot(u['fs_well_q'], u['fs_well_qz'])+u['fs_well_r'] < (forward_shield.cone_start_radius(s) or forward_shield.shield_radius(s)),
+               f"{math.hypot(u['fs_well_q'], u['fs_well_qz'])+u['fs_well_r']:.3f} m") if not forward_shield.eye_layout_active(s) else
               (math.hypot(u['fs_well_q'], u['fs_well_qz'])+eye_keepout_corner(u) < u['fs_crown_rm']-u['fs_crown_hr'],
                f"{math.hypot(u['fs_well_q'], u['fs_well_qz'])+eye_keepout_corner(u):.3f} m < {u['fs_crown_rm']-u['fs_crown_hr']:.3f} m")))]
     probes = []
@@ -289,7 +292,7 @@ def screen(s):
 
 
 def area_shares(s, n=240, extent=None):
-    """Region shares over a square of the cone (default: two plates either side of r 25 m) at a close footprint: the read of the pattern."""
+    """Region shares over a square of the face (default: two plates either side of r 25 m) at a close footprint: the read of the pattern."""
     u = uniforms(s); half = extent or 2*u['fs_side']; counts = {}
     for i in range(n):
         for j in range(n):

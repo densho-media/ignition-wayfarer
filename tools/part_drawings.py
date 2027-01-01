@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src' / 'wayfarer'))
+import engine_collar  # noqa: E402
 import front_arms  # noqa: E402
 import forward_shield as fsh  # noqa: E402
 import front_lances  # noqa: E402
@@ -20,6 +21,7 @@ import habitat_ring  # noqa: E402
 import layout  # noqa: E402
 import radiator_zones  # noqa: E402
 import reconciled  # noqa: E402
+import stern_shield  # noqa: E402
 
 WIDTH, HEIGHT = 400, 176
 COLOURS = {'heat': '#ff9a62', 'layer': '#8fc3c7', 'dust': '#ffffff', 'hydrogen': '#689af6', 'helium-3': '#c595f1', 'deuterium': '#27c6bf',
@@ -132,36 +134,38 @@ class Side:
         return rect(self.x(x0), self.y(z1), (x1 - x0) * self.k, (z1 - z0) * self.k, fill, radius, extra)
 
 
+def dome_radii(outer_m, steps=12):
+    return [outer_m * k / steps for k in range(-steps, steps + 1)]
+
+
 def measures(spec):
     """The ship's own dimensions the drawings use, in metres."""
     front = fsh.stations(spec)
     layers = [{'nose_x': fsh.layer_x(spec, q, 0.0)[1] + front_lances.layer_travel_m(spec, q),
                'rim_x': fsh.layer_x(spec, q, front['shield_r'])[1] + front_lances.layer_travel_m(spec, q)} for q in fsh.disruptor_layers(spec)]
     origins, ring = layout.origins(spec), spec['habitat']
-    armour = next(p for p in reconciled.engine_armour(spec) if p['kind'] == 'ARMOUR')
+    engine_x = engine_collar.aft_end_x(spec); engine = reconciled.engine_axes(spec)[0]
     frame = reconciled.config(spec)['outer_frame']
     foils = radiator_zones.layers(spec)
-    return {'front': front, 'layers': layers, 'spine_r': spec['radiators']['root_radius']['value'], 'blade_r': spec['radiators']['outer_radius']['value'],
+    return {'front': front, 'front_dome': [(fsh.dome_sag_m(spec, r), r) for r in dome_radii(front['shield_r'])], 'layers': layers, 'spine_r': spec['radiators']['root_radius']['value'], 'blade_r': spec['radiators']['outer_radius']['value'],
             'blade_aft_x': origins['RADIATOR_AFT'], 'blade_front_x': origins['RADIATOR_FRONT'], 'cool_front_x': origins['RADIATOR_ZONE_FRONT'],
             'chamfer_m': spec['fiji_crown']['root']['chamfer_axial_m'], 'ring_x': origins['RING_A'], 'ring_r': ring['outer_radius']['value'],
             'floor_r': ring['floor_radius']['value'], 'ring_step_m': habitat_ring.plane_spacing_m(spec),
-            'engine_x': armour['x'], 'engine_r': armour['r1'], 'engine_z': abs(armour['centre'][2]),
+            'engine_x': engine_x, 'engine_r': engine_collar.rim_radius_m(spec), 'engine_z': abs(reconciled.engine_axis_at(engine, engine_x)[1]),
             'foils': foils, 'beam_r': frame['end_cover_centre_r_m'], 'beam_end_x': frame['bow_end_x_m'],
             'blade_deg': [30.0, 150.0, 270.0], 'tanks': fuel_storage.tanks(spec),
-            'stern_x': reconciled.config(spec)['stern_shield']['x_m'], 'stern_r': reconciled.config(spec)['stern_shield']['bands_m'][-1],
+            'stern_dome': [(stern_shield.x_at(spec, r), r) for r in dome_radii(stern_shield.outer_radius_m(spec))],
             'cover_x': reconciled.rim_cover_x(spec), 'cover_r': reconciled.config(spec)['rim_cover']['bands_m'],
             'lances_z': sorted({round(a['z'], 2) for a in front_lances.axes(spec)}), 'lance_tip_x': front['lance_tip_extended']}
 
 
 def shield_outline(m):
     front = m['front']
-    return [(front['truss_aft'], front['shield_r']), (front['rim_face'], front['shield_r']), (front['face'], front['cone_r']), (front['face'], -front['cone_r']),
-            (front['rim_face'], -front['shield_r']), (front['truss_aft'], -front['shield_r'])]
+    return [(front['truss_aft'], front['shield_r']), *((front['face'] - sag, r) for sag, r in reversed(m['front_dome'])), (front['truss_aft'], -front['shield_r'])]
 
 
 def layer_outline(m, layer):
-    front = m['front']
-    return [(layer['rim_x'], front['shield_r']), (layer['nose_x'], front['cone_r']), (layer['nose_x'], -front['cone_r']), (layer['rim_x'], -front['shield_r'])]
+    return [(layer['nose_x'] - sag, r) for sag, r in m['front_dome']]
 
 
 def front_end(side, m, lances=True, layers=True, shield='shield'):
@@ -250,7 +254,7 @@ def bow_shield(spec):
     glance = moved(arrow(slope[0] + 62, slope[1], slope[0] + 6, slope[1], 'heat', 2, 7), 60, 0, 1.0, 0.8) + shown(arrow(slope[0] + 4, slope[1] - 3, slope[0] - 24, slope[1] - 26, 'heat', 2, 7), 1.8)
     drawing = (behind + front_end(side, m, lances=False, layers=False) + grown(spread, nose_x + 92, y, 0.2, 1.0) + shown(hit, 1.2) + glance
                + badge(1, nose_x + 112, y) + badge(2, side.x(180.5), side.y(0), 1.4) + badge(3, side.x(118), side.y(0), 2.2))
-    return drawing, 'Side view: the cloud that is left of a dust grain spreads over the front of the cone, some of it glances off the slope, and the ship behind stays untouched.', [
+    return drawing, 'Side view: the cloud that is left of a dust grain spreads over the dome, some of it glances off its slope, and the ship behind stays untouched.', [
         ('Cloud', 'all that is left of a grain', 0), ('Cone', 'takes it, the slope turns some aside', 1.4), ('Ship', 'stays safe behind', 2.2)]
 
 
@@ -337,7 +341,7 @@ def braking_shields(spec):
     def small(x, y, turn):
         side = Side(spec, scale, 0, 0, 0)
         body = ship(side, m, hot='#6a4a3c', tank=lambda _: 'structure', shield=colour if turn == 180 else 'shield')
-        stern = side.box(m['stern_x'] - 4, m['stern_x'] + 4, -m['stern_r'], m['stern_r'], colour)
+        stern = line(side.at(m['stern_dome']), colour, 3)
         return f'<g transform="translate({x} {y}) rotate({turn})">{body}{stern if turn == 180 else ""}</g>'
 
     dust = ''.join(dot(x, y, 1.8, 'dust') for x, y in ((384, 30), (352, 44), (390, 56), (336, 22), (384, 106), (366, 114), (320, 62), (346, 84), (392, 88), (304, 36)))

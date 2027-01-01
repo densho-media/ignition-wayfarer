@@ -1895,13 +1895,13 @@
   }
  },
  "counts": {
-  "all_on": 0.08799,
-  "without_guns": 0.08799,
-  "without_lance_field": 0.08799,
-  "without_telescopes": 0.08799,
-  "without_far_layer": 180.5,
+  "all_on": 0.09198,
+  "without_guns": 0.09198,
+  "without_lance_field": 0.09198,
+  "without_telescopes": 0.09198,
+  "without_far_layer": 189.1,
   "without_both_layers": 127200.0,
-  "one_panel_lost": 0.3715
+  "one_panel_lost": 0.3891
  },
  "hole": {
   "grain|slow": 0.003855,
