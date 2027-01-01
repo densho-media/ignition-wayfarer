@@ -27,7 +27,6 @@ STERN_SHIELD_EDGE_M = 37.6
 RIM_SKIN_AFT_X_M = 174.8938
 RIM_AFT_X_M = 171.3938
 OLD_RING_X_M = 155.0
-STERN_SHIELD_X_M = -186.0
 THIN_WALL_M = 0.005
 EDGE_FRAME_KG_M = 0.45
 STERN_SHEET_KG_M2 = 0.3538
@@ -51,16 +50,21 @@ def annulus(r0, r1):
     return math.pi * (r1 * r1 - r0 * r0)
 
 
-def skin_aft_x_m(radius_m, slope_deg):
-    return RIM_SKIN_AFT_X_M + (SHIELD_RADIUS_M - radius_m) * math.tan(math.radians(slope_deg))
+def dome_x_m(radius_m, dome_radius_m, rim_radius_m, rim_x_m):
+    return rim_x_m + math.sqrt(dome_radius_m ** 2 - radius_m ** 2) - math.sqrt(dome_radius_m ** 2 - rim_radius_m ** 2)
 
 
-def through_sheet(segs, sheet_x_m, slope_deg, case):
+def skin_aft_x_m(radius_m):
+    depth_m = SHIP['forward_shield']['dome']['crown_depth_m']
+    return dome_x_m(radius_m, (SHIELD_RADIUS_M ** 2 + depth_m ** 2) / (2 * depth_m), SHIELD_RADIUS_M, RIM_SKIN_AFT_X_M)
+
+
+def through_sheet(segs, sheet_x_m, case, skin_x_m=skin_aft_x_m):
     """Grains that pass a thin sheet at sheet_x_m and still harm the skin ahead of it, summed over the band the Stern Shield leaves open."""
     total = 0.0; width = (SHIELD_RADIUS_M - STERN_SHIELD_EDGE_M) / STEPS
     for k in range(STEPS):
         r0 = STERN_SHIELD_EDGE_M + k * width
-        gap_m = skin_aft_x_m(r0 + width / 2, slope_deg) - sheet_x_m
+        gap_m = skin_x_m(r0 + width / 2) - sheet_x_m
         total += P.events(facing_aft(annulus(r0, r0 + width)), segs, P.bumper_defeat_energy(gap_m, case), case)
     return total
 
@@ -83,15 +87,15 @@ def cover_mass_t():
 
 
 def run():
-    segs = segments(); band = annulus(STERN_SHIELD_EDGE_M, SHIELD_RADIUS_M); slope = SHIP['forward_shield']['steep_cone']['slope_deg']
+    segs = segments(); band = annulus(STERN_SHIELD_EDGE_M, SHIELD_RADIUS_M)
     cover_x = RIM_AFT_X_M - COVER['aft_of_rim_m']; opening = COVER['beam_openings']
     openings_m2 = len(opening['azimuths_deg']) * math.pi * opening['radius_m'] ** 2
     layouts = {
         'nothing': lambda c: P.events(facing_aft(band), segs, P.perforation_energy(THIN_WALL_M, P.K_CRATER[c]), c),
-        'cover_on_the_old_flat_shield': lambda c: through_sheet(segs, cover_x, 3.0 / 37.6 * 45, c),
-        'rim_back_cover': lambda c: through_sheet(segs, cover_x, slope, c),
-        'old_ring': lambda c: through_sheet(segs, OLD_RING_X_M, slope, c),
-        'stern_shield_to_45_m': lambda c: through_sheet(segs, STERN_SHIELD_X_M, slope, c),
+        'cover_on_the_old_flat_shield': lambda c: through_sheet(segs, cover_x, c, lambda r: RIM_SKIN_AFT_X_M + (SHIELD_RADIUS_M - r) * math.tan(math.radians(3.0 / 37.6 * 45))),
+        'rim_back_cover': lambda c: through_sheet(segs, cover_x, c),
+        'old_ring': lambda c: through_sheet(segs, OLD_RING_X_M, c),
+        'stern_shield_to_45_m': lambda c: through_sheet(segs, SHIP['reconciled']['stern_shield']['apex_x_m'], c),
         'beam_openings_left_bare': lambda c: P.events(facing_aft(openings_m2), segs, P.perforation_energy(THIN_WALL_M, P.K_CRATER[c]), c),
         'turret_sleeves': lambda c: P.events(facing_aft(turret_area_m2()), segs, P.perforation_energy(GUARD['plate_thickness_m'], P.K_CRATER[c]), c),
         'turret_lids': lambda c: P.events(facing_aft(lid_area_m2()), segs, P.perforation_energy(TURRET['lid_thickness_m'], P.K_CRATER[c]), c),
@@ -100,7 +104,7 @@ def run():
     counts = {name: {label: count(case) for label, case in CASES.items()} for name, count in layouts.items()}
     armour = P.armour_thickness(facing_aft(band), segs, 'NOMINAL')
     stern = P.TARGET - counts['old_ring']['expected'] + counts['rim_back_cover']['expected'] + counts['turret_sleeves']['expected'] + counts['turret_lids']['expected']
-    return dict(band_m2=band, cover_x_m=cover_x, gap_m=[skin_aft_x_m(r, slope) - cover_x for r in (SHIELD_RADIUS_M, STERN_SHIELD_EDGE_M)], counts=counts,
+    return dict(band_m2=band, cover_x_m=cover_x, gap_m=[skin_aft_x_m(r) - cover_x for r in (SHIELD_RADIUS_M, STERN_SHIELD_EDGE_M)], counts=counts,
                 cover_mass_t=cover_mass_t(), turret_sleeve_mass_t=math.pi / 2 * turret_area_m2() * 2 * GUARD['plate_thickness_m'] * P.RHO_BUMPER / 1e3,
                 solid_armour=dict(thickness_m=armour['t_m'], mass_t=armour['mass_t']), old_ring_mass_t=OLD_RING_M2 * (STERN_SHEET_KG_M2 + PANEL_EDGE_M_PER_M2 * EDGE_FRAME_KG_M) / 1e3 + OLD_RING_STRUTS_AND_HOOPS_T,
                 whole_stern_expected=stern, rule_per_region=P.TARGET)

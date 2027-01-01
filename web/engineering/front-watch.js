@@ -19,7 +19,7 @@ const CLOUD_ANGLE = Math.PI / 6;
 const BREACH_M = 7;
 const BREACH_RADIUS_M = 34;
 const TURN_FILM_X = 262;
-const FRONT_SLOPE = Math.tan(Math.PI / 6);
+const sagAt = r => M.shield.dome_radius_m - Math.sqrt(M.shield.dome_radius_m ** 2 - r * r), slopeAt = r => r / Math.sqrt(M.shield.dome_radius_m ** 2 - r * r);
 const COLOUR = { shield: '#8b9299', frame: '#6d7782', layer: '#4b535c', plate: '#757d85', skin: '#2f7480', lance: '#aeb8c2', canister: '#59636e', tip: '#c89b4a', gun: '#56616c',
   mirror: '#dfe6ec', dark: '#0c0f13', eye: '#4d5a63', gold: '#d5bd85', copper: '#b06d38', hull: '#4a545f', fresh: '#aab3bb', film: '#cfe6ff', blade: '#8a4a32', mark: '#d9772f' };
 
@@ -100,6 +100,7 @@ function tube(parent, x0, x1, radius, mat, part) {
   const g = new THREE.CylinderGeometry(radius, radius, x1 - x0, 40, 1, true); g.rotateZ(Math.PI / 2);
   const o = new THREE.Mesh(g, mat); o.position.x = (x0 + x1) / 2; o.userData.part = part; parent.add(o); return o;
 }
+const lancePlace = (parent, a) => { const g = group(parent, a.x, a.y, a.z); g.rotation.x = a.turn; return g; };
 function flatSheet(loops, x, mat, parent, part) {
   const shape = new THREE.Shape(loops[0].map(p => new THREE.Vector2(...p)));
   shape.holes = loops.slice(1).map(l => new THREE.Path(l.map(p => new THREE.Vector2(...p))));
@@ -118,7 +119,7 @@ function buildShip(scene) {
     .map(([k, extra]) => [k, material(COLOUR[k], extra)]));
   const ship = group(scene), s = M.shield, P = { ship, mats };
   make(s.skin, mats.shield, ship, 'shield'); make(s.rim, mats.frame, ship, 'shield'); make(s.truss, mats.frame, ship, 'shield');
-  flatSheet([circle(s.nose.radius), ...M.lances.axes.map(a => circle(1.05, 32, ...a))], s.nose.x, mats.shield, ship, 'shield');
+  make(s.hub, mats.shield, ship, 'shield');
   tube(ship, s.neck[0], s.neck[1], s.neck[2], mats.hull, 'shield'); tube(ship, 60, s.neck[0], s.neck[2], mats.hull, null);
   flatSheet([circle(s.cover.r[1]), circle(s.cover.r[0]), ...s.cover.openings.map(([y, z, r]) => circle(r, 32, y, z).filter(p => Math.hypot(...p) > s.cover.r[0] + 0.05))], s.cover.x, mats.frame, ship, 'shield');
 
@@ -130,7 +131,7 @@ function buildShip(scene) {
       if (k + 1 === q.struck_sixth) make(q.struck_rest, mats.plate, faces, 'layer'); else turned(q.sixth, mats.plate, 'layer', k);
       if (q.skin_sixth) turned(q.skin_sixth, mats.skin, 'skin', k); turned(q.rim, mats.frame, 'layer', k);
     }
-    for (const [y, z] of M.lances.axes) make(q.lance_collar, mats.canister, group(faces, 0, y, z), 'layer');
+    for (const [k, a] of M.lances.axes.entries()) make(q.lance_collars[Math.min(k, 1)], mats.canister, lancePlace(faces, { ...a, x: a.collar_x }), 'layer');
     make(q.rings, mats.frame, f, 'layer'); make(q.collars, mats.canister, f, 'layer');
     for (let k = 0; k < 12; k++) { const b = make(q.beam, mats.frame, f, 'layer'); b.rotation.x = Math.PI / 12 + k * Math.PI / 6; }
     if (q.struck_sixth) { P.panel = plateOn(g, mats.plate.clone()); P.fresh = plateOn(g, mats.fresh); P.fresh.visible = false; }
@@ -138,10 +139,10 @@ function buildShip(scene) {
   });
   P.magazine = magazineOn(ship, mats);
   P.lanceStages = [];
-  for (const [y, z] of M.lances.axes) {
-    make(M.lances.canister, mats.canister, group(ship, 0, y, z), 'lance');
-    M.lances.stages.forEach((q, k) => { const o = make(q.mesh, k % 2 ? mats.canister : mats.lance, group(ship, 0, y, z), 'lance'); o.userData.travel = q.travel_m; P.lanceStages.push(o); });
-    const tip = make(M.lances.tip.mesh, mats.tip, group(ship, 0, y, z), 'lance'); tip.userData.travel = M.lances.tip.travel_m; P.lanceStages.push(tip);
+  for (const [k, a] of M.lances.axes.entries()) {
+    make(M.lances.canisters[Math.min(k, 1)], mats.canister, lancePlace(ship, a), 'lance');
+    M.lances.stages.forEach((q, stage) => { const o = make(q.mesh, stage % 2 ? mats.canister : mats.lance, lancePlace(ship, a), 'lance'); o.userData.travel = q.travel_m; P.lanceStages.push(o); });
+    const tip = make(M.lances.tip.mesh, mats.tip, lancePlace(ship, a), 'lance'); tip.userData.travel = M.lances.tip.travel_m; P.lanceStages.push(tip);
   }
   P.guns = M.guns.azimuths.map((azimuth, i) => gunOn(ship, mats, azimuth, M.guns.reserve[i]));
   P.eyes = M.telescopes.azimuths.map((azimuth, i) => telescope(ship, mats, azimuth, M.telescopes.reserve[i]));
@@ -198,13 +199,14 @@ function telescope(ship, mats, azimuth, reserve) {
 function wholeShip(ship, mats) {
   const w = M.whole, g = group(ship), jets = [], solid = (geometry, mat, x, y, z) => { const o = new THREE.Mesh(geometry, mat); o.position.set(x, y, z); g.add(o); return o; };
   const rod = (x0, x1, r, r1 = r) => new THREE.CylinderGeometry(r1, r, x1 - x0, 32).rotateZ(-Math.PI / 2);
-  solid(rod(w.stern_x + 6, 60, w.spine_r), mats.hull, (w.stern_x + 66) / 2, 0, 0);
+  const hullAftX = w.stern_dome[0][0] + 9;
+  solid(rod(hullAftX, 60, w.spine_r), mats.hull, (hullAftX + 60) / 2, 0, 0);
   for (const deg of w.blades_deg) for (const [x0, x1, mat] of [[w.blade_x[0], w.blade_x[1], mats.blade], [w.blade_x[1] + 2, w.blade_x[2], mats.canister]]) {
     const turn = group(g); turn.rotation.x = THREE.MathUtils.degToRad(deg); const o = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, w.blade_r - w.spine_r, 0.7), mat); o.position.set((x0 + x1) / 2, (w.blade_r + w.spine_r) / 2, 0); turn.add(o);
   }
   for (const x of w.ring_x) solid(new THREE.TorusGeometry(w.ring_r - 2, 2, 10, 64).rotateY(Math.PI / 2), mats.eye, x, 0, 0);
   for (const t of w.tanks) solid(rod(t.x[0], t.x[1], t.r), mats.lance, (t.x[0] + t.x[1]) / 2, t.y, t.z);
-  solid(new THREE.RingGeometry(w.spine_r, w.stern_r, 64).rotateY(Math.PI / 2), mats.shield, w.stern_x, 0, 0);
+  solid(new THREE.LatheGeometry(w.stern_dome.map(([x, r]) => new THREE.Vector2(r, x)), 64).rotateZ(-Math.PI / 2), mats.shield, 0, 0, 0);
   for (const y of [1, -1]) for (const z of [1, -1]) {
     solid(rod(w.engine_x, w.engine_x + 38, w.engine_r, w.engine_r * 0.72), mats.canister, w.engine_x + 19, y * w.engine_z, z * w.engine_z);
     const jet = solid(new THREE.CylinderGeometry(w.engine_r * 0.8, 46, 230, 32, 1, true).rotateZ(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#a9d8ff', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }), w.engine_x - 115, y * w.engine_z, z * w.engine_z); jets.push(jet);
@@ -247,15 +249,15 @@ function buildEffects(scene, ship) {
   E.breach = new THREE.Group(); ship.add(E.breach);
   E.breach.add(new THREE.Mesh(tornDisc(BREACH_M, 0), new THREE.MeshBasicMaterial({ color: '#000000', side: THREE.DoubleSide })), new THREE.Mesh(tornDisc(BREACH_M * 1.35, -0.12), new THREE.MeshBasicMaterial({ color: '#ff6a3c', side: THREE.DoubleSide })));
   E.field = new THREE.Group(); ship.add(E.field);
-  const base = M.shield.nose.x + 2, tip = E.hitX + 6;
-  for (const [y, z] of M.lances.axes) for (let k = 0; k < 6; k++) {
+  const base = M.shield.nose_x + 2, tip = E.hitX + 6;
+  for (const { y, z } of M.lances.axes) for (let k = 0; k < 6; k++) {
     const a = k * Math.PI / 3, points = Array.from({ length: 25 }, (_, i) => { const u = Math.PI * i / 24, r = 9 * Math.sin(u); return new THREE.Vector3(base + (tip - base) * i / 24, y + r * Math.cos(a), z + r * Math.sin(a)); });
     const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineDashedMaterial({ color: '#a394ff', dashSize: 1.6, gapSize: 1.2, transparent: true, opacity: 0 })); l.computeLineDistances(); E.field.add(l);
   }
   E.curtain = filmOf(scene); E.sideSparks = Array.from({ length: 60 }, () => { const s = glow('#ffe2b0', 11), film = D.arms.curtain; s.position.set(TURN_FILM_X + 1, (Math.random() - 0.5) * film.across_m[0], (Math.random() - 0.5) * film.across_m[1]); s.userData.at = Math.random(); s.visible = false; scene.add(s); return s; });
   E.outposts = [-70, 0, 70].map((y, i) => { const s = scoutOf(scene, parts.mats); s.group.position.set(470 + 24 * (i % 2), y, 40 - 30 * i); s.group.scale.setScalar(7); s.group.visible = false; for (const p of s.petals) p.rotation.z = -Math.PI / 2;
     const link = new THREE.Line(new THREE.BufferGeometry().setFromPoints([s.group.position, new THREE.Vector3(-150, 0, 48)]), new THREE.LineBasicMaterial({ color: '#59e7ef', transparent: true, opacity: 0.7 })); link.visible = false; scene.add(link); return { scout: s, link }; });
-  E.sparks = Array.from({ length: 70 }, () => { const s = glow('#ffe2b0', 9), a = Math.random() * 6.283, r = 6 + 36 * Math.sqrt(Math.random()); s.position.set(E.hitX - Math.max(0, r - M.shield.nose.radius) * Math.tan(Math.PI / 6) + 3, r * Math.cos(a), r * Math.sin(a)); s.userData.at = Math.random(); ship.add(s); return s; });
+  E.sparks = Array.from({ length: 70 }, () => { const s = glow('#ffe2b0', 9), a = Math.random() * 6.283, r = 6 + 36 * Math.sqrt(Math.random()); s.position.set(E.hitX - sagAt(r) + 3, r * Math.cos(a), r * Math.sin(a)); s.userData.at = Math.random(); ship.add(s); return s; });
   const stars = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 900 }, () => new THREE.Vector3().randomDirection().multiplyScalar(1500)));
   scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: '#9fb0c4', size: 1.4, sizeAttenuation: false })));
   return E;
@@ -340,11 +342,11 @@ function poseStory() {
   ship3dCamera(k, u, q);
   paint(k, u, q);
 }
-const outwardAt = ({ y, z }) => { const r = Math.hypot(y, z); return new THREE.Vector3(1, y / r * FRONT_SLOPE, z / r * FRONT_SLOPE).normalize(); };
+const outwardAt = ({ y, z }) => { const r = Math.hypot(y, z); return new THREE.Vector3(1, y / r * slopeAt(r), z / r * slopeAt(r)).normalize(); };
 // The hole goes through the near layer and the shield behind it, on the sloped front where the spread burst lands.
 function poseBreach(breach) {
   const hit = M.hit, hitRadius = Math.hypot(hit.y, hit.z), y = hit.y / hitRadius, z = hit.z / hitRadius, near = M.layers[0];
-  const surfaceX = hit.shield_x + (on.layers ? near.standoff_m + near.travel_m : 0) - (BREACH_RADIUS_M - hitRadius) * FRONT_SLOPE;
+  const surfaceX = hit.shield_x + (on.layers ? near.standoff_m + near.travel_m : 0) - (sagAt(BREACH_RADIUS_M) - sagAt(hitRadius));
   const outward = outwardAt(hit);
   breach.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), outward);
   breach.position.set(surfaceX, y * BREACH_RADIUS_M, z * BREACH_RADIUS_M).addScaledVector(outward, 0.6);
@@ -559,7 +561,7 @@ function tell(next, [fromStage, fromShare], [toStage, toShare], rate) {
 }
 function tellFreely() { ui.rate = 1; ui.stopAt = null; }
 const NAMED_PARTS = [['Bow Shield', () => [M.shield.rim_x, -34, -28]], ['Front layer', () => [three.effects.hitX - 14, -24, 26]],
-  ['Lances', () => [M.shield.nose.x + 14, 0, 0]], ['Dust gun', () => PART_VIEW.gun()[0]], ['Telescope', () => PART_VIEW.eye()[0]]];
+  ['Lances', () => [M.shield.nose_x + 14, 0, 0]], ['Dust gun', () => PART_VIEW.gun()[0]], ['Telescope', () => PART_VIEW.eye()[0]]];
 function namedParts() {
   const w = stage.clientWidth, h = stage.clientHeight; three.camera.updateMatrixWorld();
   return ui.part || ui.scene ? [] : NAMED_PARTS.map(([name, at]) => { const p = parts.ship.localToWorld(new THREE.Vector3(...at())).project(three.camera); return { name, x: p.z < 1 ? (p.x + 1) / 2 * w : -1, y: (1 - p.y) / 2 * h }; });

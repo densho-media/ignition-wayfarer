@@ -33,7 +33,7 @@ PARTS = [
     ('scout', 'Scout', 'sees', 'Flies far ahead of the ship, opens its dust film and reports each hit by laser. Six are parked in the rim.', 'FT-FP-02', [('parked', 'Folded'), ('flying', 'Measuring')]),
     ('gun', 'Dust gun', 'acts early', 'One of four on arms beside the shield. It can turn to every side and has three tools: a thin curtain for grains too small to see, light for small pieces, and a hammer for a rock.', 'FT-FP-04',
      [('parked', 'Parked'), ('ready', 'Ready'), ('curtain', 'Curtain'), ('light', 'Light'), ('hammer', 'Hammer'), ('folded', 'No power: springs back')]),
-    ('layer', 'Front layer', 'breaks', '301 thin plates, closed from edge to edge, 43 m ahead. A grain bursts on them, and the burst spreads out before it lands. A second layer 12 m ahead is the spare.', None, []),
+    ('layer', 'Front layer', 'breaks', '349 thin plates, closed from edge to edge, 43 m ahead. A grain bursts on them, and the burst spreads out before it lands. A second layer 12 m ahead is the spare.', None, []),
     ('magazine', 'Plate magazine', 'stores', 'Sixty new plates in three racks behind the Bow Shield. Drones take one when a plate is broken.', 'FT-FP-07', [('closed', 'Closed'), ('open', 'Open')]),
     ('skin', 'Sensor skin', 'feels', 'Fine lines across the front layer. A hit cuts some of them, which gives its place and size.', 'FT-FP-03', []),
     ('lance', 'Lances', 'guide', 'Seven telescoping poles with a strong base and a tip that can be replaced. They hold the front layers and guide charged gas aside. Whole grains they cannot move.',
@@ -41,7 +41,7 @@ PARTS = [
     ('shield', 'Bow Shield', 'stops', 'The last wall. It takes what is left, spread thin.', None, []),
 ]
 REAL = {'layer': dict(today='Two-wall shields stop grains on spacecraft, tested to about 10 km/s.', leap='The same idea at 4,800 km/s, with a gap of 43 m.',
-                      cost='About 38 t for layers, frames, lances and the steeper shield, and 47 t of propellant for them.', failure='One missing plate raises the harmful grains per leg from {all_on} to {one_panel_lost}.'),
+                      cost='About 34 t for layers, frames, lances and the domed shield, and 42 t of propellant for them.', failure='One missing plate raises the harmful grains per leg from {all_on} to {one_panel_lost}.'),
         'shield': dict(today='Walls take thin, hot gas well.', leap='No test has reached this speed. The rule we count with is carried far beyond them.',
                        cost='It is the heaviest part of the front.', failure='A piece of a gram or more would break through.')}
 

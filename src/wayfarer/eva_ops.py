@@ -275,7 +275,7 @@ def ring_exit_room(s, ring, hatch):
 def ship(s):
     """Brow, truss, body and hull route in Godot axes from the shared formulas."""
     st = forward_shield.stations(s); p = forward_shield.prototype(s); R = st['shield_r']
-    prof = [0.0, st['hub_opening_r'], st['cone_r']]+[st['cone_r']+(R-st['cone_r'])*k/8 for k in range(1, 9)]
+    prof = [R*k/15 for k in range(16)]
     face = [[round(r, 4), round(forward_shield.face_x_at(s, r), 4), round(forward_shield.skin_aft_at(s, r), 4)] for r in prof]
     member_r = forward_shield.truss(s)['member_radius']; segs = [[g(m['a']), g(m['b'])] for m in eva_ship.bow_truss(s)]
     fixtures = [g(p) for grips in forward_shield.brow_panel_fixture_grips(s).values() for p in grips]

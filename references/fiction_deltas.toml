@@ -322,9 +322,9 @@ status = "PROPOSED (depends on the author's First Ignition decision)"
 [[row]]
 id = "SB-FP1"
 kind = "BASELINE"
-title = "Front layers on lances and a steep Bow Shield: a grain bursts on a thin sheet and spreads over the gap before the shield takes it"
+title = "Front layers on lances and a domed Bow Shield: a grain bursts on a thin sheet and spreads over the gap before the shield takes it"
 evidence = "EXTRAPOLATION"
-where = "lab/studies/front-protection/results/front_protection.json:variants F"
+where = "lab/studies/front-protection/results/front_protection.json:variants G"
 check = "lab/studies/dust-shield-validity/tests/test_validity.py"
 maturity = "M4"
 

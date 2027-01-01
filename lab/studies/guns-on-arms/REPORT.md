@@ -6,9 +6,9 @@ All values are first estimates. Two numbers stay apart: what stands without any 
 
 | Case, expected dust | Harmful grains |
 | --- | --- |
-| One leg, both front layers out | 0.088 |
-| One leg, layers pulled in to 1.85 m | 7,040 |
-| One leg with one whole plate missing all the time | 0.70 |
+| One leg, both front layers out | 0.092 |
+| One leg, layers pulled in to 1.85 m | 7,240 |
+| One leg with one whole plate missing all the time | 0.71 |
 | One turn of 300 s, bare side of the ship | 0.35 |
 
 Closing the front did not change the first number. It was counted as a closed layer before, too.
@@ -44,12 +44,12 @@ Light against every tiny grain would need 13 TW without a pause, a sixteenth of 
 
 ## Closed plates
 
-- 301 plates cover one layer in 13 shapes. A whole plate has 21.5 m2 and 13.3 kg: two carbon skins of 0.07 mm and a filling of 6 kg/m3.
+- 349 plates cover one layer. 288 are whole hexagons from one mould, cut to three sizes; the rest are cut for a lance or the edge. A whole plate has 20.9 m2 and 12.9 kg: two carbon skins of 0.07 mm and a filling of 6 kg/m3.
 - A hole is 1 cm wide for the smallest harmful grains, 2 cm for 1 g and 3 cm for 10 g. From about 20 g the whole plate breaks. That is expected
   once in 60,000 legs, so an exchange after a hit is very rare. An exchange because of wear is normal.
-- Expected dust removes 2.6 % of the layer per leg. The worst dust would remove 3.8 whole layers; 60 spares are a fifth of one layer. In that
+- Expected dust removes 2.6 % of the layer per leg. The worst dust would remove 3.8 whole layers; 60 spares are a sixth of one layer. In that
   case the workshop has to make new plates (fiction), or the ship leaves the region.
-- The layers stay out during an exchange. The place is open for about 13 minutes. All open places together may add up to 3 plate days per leg
+- The layers stay out during an exchange. The place is open for about 13 minutes. All open places together may add up to 2 plate days per leg
   before the rule of 0.1 grains is used up.
 - The locks carry the plate easily under 1.5 g. A piece of 1 g pushes far harder: the plate then breaks out at its locks and the frame stays whole.
 

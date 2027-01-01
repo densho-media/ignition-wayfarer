@@ -36,6 +36,7 @@ uniform float fs_crown_hr;
 uniform float fs_crown_hw;
 uniform float fs_rim_r;         // rim closeout radius
 uniform float fs_turned;        // 1: the lattice stands on a corner, like the drawn front plates
+uniform float fs_dome_r;        // radius of the sphere the face is a cap of, m; 0 on a flat or conical face
 
 const float FS_SQRT3 = 1.7320508;
 const float FS_PI = 3.14159265;
@@ -100,6 +101,7 @@ void fs_plates(vec2 p, float fw, out float value, out float height) {
 		height = -2.0 * fs_relief * fs_vgroove(-e, fs_gap, fw);
 		return;
 	}
+	p *= fs_dome_r > 0.0 ? 2.0 / (1.0 + sqrt(max(0.0, 1.0 - dot(p, p) / (fs_dome_r * fs_dome_r)))) : 1.0;
 	p = fs_turned > 0.5 ? p.yx : p;
 	float a = fs_side;
 	float h0 = a * FS_SQRT3 * 0.5;

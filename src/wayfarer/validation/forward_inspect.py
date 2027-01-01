@@ -148,7 +148,7 @@ def check_saved(s, ctx):
     expected = {'shield_skin': 1, 'shield_hub': 1, 'shield_rim': 1, 'eye_well': len(fsh.wells(s)), 'dust_lance': 1, 'dust_lance_tip': 1, 'shield_spine_column': 1, 'shield_mount': 2*len(fsh.mount_struts(s)),     # bevelled curves evaluate as two instances each
                 'sector_keel': 2*len(keels), 'sector_tie': 2*len(ties), 'sector_frame': 4, 'disruptor_layer': len(layers), 'disruptor_post': 2*len(posts),
                 'crown_shutter': n_bays, 'crown_carriage': n_bays, 'crown_emitter': n_bays, 'crown_launcher': n_bays}
-    steep = fsh.steep_cone(s) is not None
+    steep = fsh.dome(s) is not None
     if steep:
         import front_lances
         n_guns = len(front_arms.guns(s))
@@ -171,26 +171,27 @@ def check_saved(s, ctx):
             assert o.get('kind') in classes, f"{o.name}: kind {o.get('kind')} has no design class"
             assert o.get('design_class') == classes[o['kind']], f"{o.name}: design_class {o.get('design_class')} != {classes[o['kind']]}"
     # Shield: measured radius, conical profile, face and Lance tip against the stations. Every skin vertex lies on the face or its 0.10 m aft sheet.
-    skin = pts('shield_skin', 'shield_rim')
+    skin = pts('shield_skin', 'shield_rim'); hub = pts('shield_hub')
     measured_r = max(radius(v) for v in skin); face_x = max(v.x for v in pts('shield_skin', 'shield_hub')); tip_x = max(v.x for v in pts('dust_lance_tip'))
     assert abs(measured_r-st['shield_r']) <= 1e-3, ('Measured shield radius', measured_r)
-    assert abs(face_x-st['face']) <= 1e-3 and abs(tip_x-st['lance_tip']) <= 1e-3, (face_x, tip_x)
+    assert abs(face_x-(fsh.face_x_at(s, p['lance_base_radius_m']) if steep else st['face'])) <= 1e-3 and abs(tip_x-st['lance_tip']) <= 1e-3, (face_x, tip_x)
     skin_pts = pts('shield_skin')
     # Outer Eye layout: the well cuts leave vertices on the faceted sheets between profile rings (chord sag), held to a sag band instead.
     outer = [w for w in fsh.wells(s) if not fsh.in_hub(s, w)]
     at_canister = lambda v: any(math.hypot(v.y-q['y'], v.z-q['z']) <= q['radius']+1e-3 for q in fsh.canister_keepouts(s))
     at_well = lambda v, extra=0.0: any(math.hypot(v.y-w['y'], v.z-w['z']) <= w['radius']+extra+1e-3 for w in outer)
-    sag = st['shield_r']*(1-math.cos(math.pi/96))*abs(fsh.face_x_at(s, st['shield_r'])-fsh.face_x_at(s, st['cone_r']))/max(st['shield_r']-st['cone_r'], 1e-9)+1e-4
+    sag = fsh.DOME_SHEET_STEP_M**2/8/fsh.dome_radius_m(s)+st['shield_r']*(1-math.cos(math.pi/96))*st['shield_r']/fsh.dome_radius_m(s)+1e-4 if steep else \
+        st['shield_r']*(1-math.cos(math.pi/96))*abs(fsh.face_x_at(s, st['shield_r'])-fsh.face_x_at(s, st['cone_r']))/max(st['shield_r']-st['cone_r'], 1e-9)+1e-4
     worst = max((min(abs(v.x-fsh.face_x_at(s, radius(v))), abs(v.x-fsh.skin_aft_at(s, radius(v)))) for v in skin_pts if not at_well(v) and not at_canister(v)), default=0.0)
-    assert worst <= 1e-4, ('Skin vertex off the conical profile', worst)       # float32 vertices at X ~ 112 m resolve ~8e-6 m
+    assert worst <= 1e-4, ('Skin vertex off the face profile', worst)       # float32 vertices at X ~ 112 m resolve ~8e-6 m
     cut_pts = [v for v in skin_pts if at_well(v)]
     assert all(fsh.skin_aft_at(s, radius(v))-sag <= v.x <= fsh.face_x_at(s, radius(v))+sag for v in cut_pts), 'A cone well cut leaves the skin band'
     for w in outer:
         assert not [v for v in skin_pts if math.hypot(v.y-w['y'], v.z-w['z']) < w['radius']*CUT_FLAT-1e-3], f"Cone well {w['index']} is not open in the skin"
     rim_face_x = max(v.x for v in skin_pts if radius(v) >= st['shield_r']-1e-4)
-    measured_depth = face_x-rim_face_x
+    measured_depth = st['face']-rim_face_x
     assert abs(rim_face_x-st['rim_face']) <= 1e-3 and abs(measured_depth-p['crown_depth_m']) <= 1e-3, ('Measured crown depth', measured_depth)
-    assert len([v for v in skin_pts if radius(v) < st['cone_r']-1e-4 and abs(v.x-st['face']) > 1e-4 and abs(v.x-st['skin_aft']) > 1e-4]) == 0, 'The hub stays flat'
+    assert all(min(abs(v.x-fsh.face_x_at(s, radius(v))), abs(v.x-fsh.skin_aft_at(s, radius(v)))) <= 1e-4 for v in hub), 'The skin inside the body radius follows the same face'
     overall = tip_x-ctx['body_min_x']
     import architecture                  # WSI-1.1: over the envelope only as the declared DEV-12
     declared = not architecture.undeclared(s, 'spec.length_envelope', architecture.length_envelope(s))
@@ -268,14 +269,14 @@ def check_saved(s, ctx):
         lv = [v for r in kinds['disruptor_layer'] if r['name'] == layer['name'] for v in r['vs']]
         assert abs(max(radius(v) for v in lv)-layer['outer_r']) <= 1e-3, ('Layer outer radius', max(radius(v) for v in lv))
         port_r = fsh.eye_port_outer_radius(s, layer)          # a hexagonal port's cut reaches its corners
-        assert all(layer_x_ok(s, layer, v) for v in lv if not at_well(v, port_r-fsh.prototype(s)['well_diameter_m']/2)), f"{layer['name']}: a vertex is off the conical layer surface"
+        at_lance = lambda v: any(math.hypot(v.y-q['y'], v.z-q['z']) <= q['radius']+1e-3 for q in fsh.lance_holes(s, layer)[1:])
+        assert all(layer_x_ok(s, layer, v) for v in lv if not at_lance(v) and not at_well(v, port_r-fsh.prototype(s)['well_diameter_m']/2)), f"{layer['name']}: a vertex is off the layer surface"
         assert min(v.x-fsh.face_x_at(s, radius(v)) for v in lv) >= layer['standoff']-1e-4-sag, 'Layer lies ahead of the face by its standoff'
         assert max(v.x for v in lv) < tip_x, 'Layer centre lies behind the Lance tip'
         for q in fsh.eye_ports(s, layer):
             hub_port = math.hypot(q['y'], q['z'])+q['radius'] < st['cone_r']
             assert min(math.hypot(v.y-q['y'], v.z-q['z']) for v in lv if radius(v) < st['cone_r']+1e-6 or not hub_port) >= q['radius']*(1.0 if hub_port else CUT_FLAT)-1e-3, f"EYE port {q['index']} is not open"
-        flat = [v for v in lv if radius(v) < st['cone_r']-1e-3]
-        assert min(radius(v) for v in flat) >= fsh.lance_hole_radius(s, layer)-1e-3, 'Lance hole'
+        assert min(radius(v) for v in lv) >= fsh.lance_hole_radius(s, layer)-1e-3, 'Lance hole'
         for w in fsh.crown_ports(s):
             inside = [v for v in lv if w['r0']+1e-3 < radius(v) < w['r1']-1e-3 and abs(((math.atan2(v.z, v.y)-w['azimuth']+math.pi) % (2*math.pi))-math.pi) < w['half_angle']-1e-5]
             assert not inside, f"Crown port {w['index']} is not open in {layer['name']}"
@@ -325,7 +326,7 @@ def door_names(s, bay_index):
 
 
 def layer_x_ok(s, layer, v):
-    """A layer vertex lies on its aft or front sheet at its own radius (the flat hub counts as the cone's inner part)."""
+    """A layer vertex lies on its aft or front sheet at its own radius."""
     aft, front = fsh.layer_x(s, layer, radius(v))
     return min(abs(v.x-aft), abs(v.x-front)) <= 1e-4
 
@@ -342,14 +343,14 @@ def check_state(s, name, values, ray_vector=Vector((1, 0, 0))):
     assert shown == want, f'{name}: damage cells shown {len(shown)}, expected {len(want)}'
     # Field zone: shown exactly when the state's field is on (the presets follow forward_defense.field_states), between the Brow face and the Lance tip.
     zone = [v for r in rec if r['kind'] == 'field_display' for v in r['vs']]
-    on = values['field_on'] > 0 and values['field_strength'] > 0 and (fsh.steep_cone(s) is None or values['lance_extend'] >= 1)
+    on = values['field_on'] > 0 and values['field_strength'] > 0 and (fsh.dome(s) is None or values['lance_extend'] >= 1)
     assert bool(zone) == on, f'{name}: field zone shown = {bool(zone)}, field_on = {values["field_on"]}'
     if zone:
         z = fsh.field_zone(s); scale = min(1.0, max(0.0, values['field_strength']))
         assert min(v.x for v in zone) >= st['face']-1e-3 and max(v.x for v in zone) <= st['lance_tip_extended']+1e-3, f'{name}: field zone leaves [face, Lance tip]'
         assert abs(max(radius(v) for v in zone)-z['max_r']*scale) <= 1e-3*max(scale, 1e-3)+1e-6 and z['aspect'] > 1.0, f'{name}: field zone radius'
     crown_pts = [v for r in rec if r['kind'] in CROWN_KINDS for v in r['vs']]
-    mats = world_matrices(); deps = bpy.context.evaluated_depsgraph_get(); steep = fsh.steep_cone(s) is not None
+    mats = world_matrices(); deps = bpy.context.evaluated_depsgraph_get(); steep = fsh.dome(s) is not None
     if steep:
         return check_steep_state(s, name, values, worst, rows, rec, on, check_arms(s, name, values, mats, deps))
     for r in rows:
