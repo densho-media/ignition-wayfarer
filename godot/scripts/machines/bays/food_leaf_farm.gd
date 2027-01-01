@@ -7,7 +7,6 @@ func _init() -> void:
 	name = "Leaf and fruit farm"
 	icon = "leaf"
 	bay = "Prod_RA_LEAF_Control_Board"
-	stands_in = "Ring_1_Circ_Light_3_02"
 
 func prepare() -> bool:
 	WfFoodBeds.join(live, letter())

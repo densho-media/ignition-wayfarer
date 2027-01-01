@@ -671,7 +671,7 @@ extends `WfMachine` and gives:
 
 | | What to fill in |
 | --- | --- |
-| Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon`; `stands_in` while the bay is not built |
+| Where | `bay` (the exported part, by its Blender name), `ring`, `reach_m`, `name`, `icon` |
 | See | `runs()`, `in_ink()`, `out_ink()`: the lit sign over the bay (`WfMachineSign`) turns and carries both colours, or stands still and red |
 | Touch | `throw_the_lever()` and `lever_name()`, or `levers()` for several; `dial()` (where the needle stands, good up to, bad from) and `also()` (other dials of the ring), from `WfRingDials` where they are shared; `said()` (one short sentence a state); `state_now()` when more than `runs()` changes the levers |
 | Open | `parts()`: name, icon, one sentence, the colour handed to the next part, and a function that draws the scene with the part and without it, and `opened_says()`: what is study value and what is OPEN (`air_reasons.gd`; people, fans, molecules and drops are in `machine_look.gd`) |
@@ -693,9 +693,7 @@ sound), `gym.gd` ("Run it yourself" leads into the corridor with the visitor's o
 `lab/studies/human-acceleration/results/human_g.json`, and the figure in the room shows the same layers as the panel). `src/wayfarer/rest_places.py` lists the
 places there for the crew's rounds, which `crew_routines.py` takes up by their id (`in_a_bay`), as it does with those of `living_bays.py`.
 
-A machine whose bay is still closed names a corridor lamp beside it in `stands_in`: visitors see nothing of it, the check and
-`scenes/excursion.tscn -- --tour --closed-bays` find its panel there, and with the bay in the package it moves into it by itself. Cooling
-(A 165°, pack `ring_a_heat_bay`) and power (A 105°, pack `ring_a_power_bay`) waited that way until #399 opened their bays. `WfRingTells` is what the walk itself notices of the
+Every machine stands in its own open bay since #403; the check fails when the part a machine names in `bay` is not in the package. `WfRingTells` is what the walk itself notices of the
 live ring: lamps go dark with their load, and a sentence says once when it gets warm or stale. The power panel cuts a line with the service log's
 `open` and `reset`; its load switches act in both rings, because both hang on the same two lines.
 
@@ -723,6 +721,7 @@ counts for itself and is compared with that run in the check. A machine with a m
 | --- | --- |
 | `ring_leak.py`, `systems/ring_leak.gd` (`WfRingLeak`), `data/ring_leak.toml` | a 6 mm hole in the section behind the door beside the kit: air lost through it, the pull on the doors, foam that sets, new air from bottles, a plate for good. The machine's `holds_the_door()` keeps the real doors of that section shut from outside for the visitor, the automatic doors and the crew; from inside they open, and time waits before the air is too thin |
 | `ring_trim.py`, `systems/ring_trim.gd` (`WfRingTrim`), `data/ring_trim.toml` | twelve people on one side of the ring, water in three stores, and the wobble that is left. The wobble is taken as linear in the unbalance |
+| `ring_match.py`, `systems/ring_match.gd` (`WfRingMatch`), `[match]` in `data/ring_trim.toml` | the two rings against each other: the heavier ring's extra momentum turns the ship until water in the lighter ring or a slower heavier ring takes it away. One state for the balance bays of both rings; without a visitor the pumps keep them matched |
 
 Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md).
 
@@ -737,15 +736,15 @@ all calories take about 15 bays of potatoes, all oxygen about 10. The Garden get
 number: what mushrooms and cultures yield.
 
 **Ring B's bays and one ring helping the other (#390).** Files ending in `_b` (and `safety_kit_ring_b_a/b`) extend ring A's machine by path: they set `ring`,
-`bay` and `stands_in` and add one part of their own to Open, the reason why ring B has it too (`twin_reasons.gd`). `ring_exit_a.gd` and `ring_exit_b.gd` show the
-gap between the rings, whose rims pass each other at twice the rim speed. Ring B's bays are the pack `ring_b_survival`, switched off.
+`bay` and add one part of their own to Open, the reason why ring B has it too (`twin_reasons.gd`). `ring_exit_a.gd` and `ring_exit_b.gd` show the
+gap between the rings, whose rims pass each other at twice the rim speed. Ring B's bays are the pack `ring_b_survival`, in the ship since #403.
 
 | Story, in both air bays (`WfRingLending`, kept in `WfSession.habitat["rings_helping"]`) | What happens in the one live state |
 | --- | --- |
 | Lend a fan | the other ring's fan breaks and CO₂ rises there; this ring's own fan goes over, all twelve follow it, and the broken one is mended for the way home |
 | Shut a ring down | all twelve gather in one ring, the other's bays stop; the panel counts how long the water lasts by running provisions ahead on a copy |
 
-The stories appear once both air bays are in the ship, or with `--closed-bays`. `ring_trim.py` writes both rings, each with its own turning and places;
+The stories appear because both air bays are in the ship. `ring_trim.py` writes both rings, each with its own turning and places;
 the food machines take a ring and `WfFoodBeds` adds the calories of every ring whose farms run. Check one ring or machine alone with
 `--check-machines --machines=RING_B` or part of a file name.
 
@@ -787,16 +786,15 @@ the buttons bright until the visitor has moved (`resting_controls.gd` otherwise 
 (`OF_ACTION`), on the touch buttons, the small screen, the keyboard and the menus alike. `menu_look.gd` holds the colours: amber is chosen or
 next, green is where you are, grey is shut. One-question dialogs (setup, a key already in use) stay dialogs.
 
-**Making rooms (#402, trial, off by default).** Fabrication bay (135°), lattice lab (150°), drone dock (165°) and burn deck (315°) of ring B are
-machine panels whose page follows a piece of work instead of a lever. With `--with-ring-b-making` the walk puts them at their bays, or at the shut
-fronts while the bays are closed (`WfMakingPoints`). A room is one file in `scripts/making/rooms/` that extends `WfMakingRoom`: `choices()` (what can be
+**Making rooms (#402).** Fabrication bay (135°), lattice lab (150°), drone dock (165°) and burn deck (315°) of ring B are
+machine panels whose page follows a piece of work instead of a lever. The walk puts them at their bays (`WfMakingPoints`). A room is one file in `scripts/making/rooms/` that extends `WfMakingRoom`: `choices()` (what can be
 done now, one of them the next step), `said()`, `pass_seconds()`, `touch_picture()` and `rule()`, the one sentence it teaches with its picture. They
 are practice pieces of their own and change nothing in `WfLiveRing`. Opening one marks its bay as explored in the Atlas.
 
 - Numbers: `data/ring_b_making.toml` (PROTOTYPE). `src/wayfarer/ring_b_making.py` adds the lattice law, the drone's shapes, the ring's weight and the
   thrust load from their owners and writes `data/simulations/wf_ring_b_making.json`; rerun it after one of them changes.
-- Furniture: the detail pack `ring_b_making`, switched off until #403 opens the bays.
-- Check: `scenes/excursion.tscn -- --check-making --with-ring-b-making --tour` (`check_making.gd`, `WF_GODOT_MAKING`).
+- Furniture: the detail pack `ring_b_making`.
+- Check: `scenes/excursion.tscn -- --check-making --tour` (`check_making.gd`, `WF_GODOT_MAKING`).
 
 **Voyage (#202).** `WfSession.fly("voyage")` starts the flight (`"training"`, the #88 scenario, only with `--training` for check `flight`); `WfVoyage` (`scripts/flight/voyage.gd`) extends `WfFlightModel` with the
 phases MOORED, TOW, CLEAR, TURN, BURN, COAST, FLIP, BRAKE, PORT and LOST and reads `generated/wf_voyage_v1.json` (copied like the training

@@ -1,0 +1,311 @@
+{
+ "schema": "WF_RING_ALONE",
+ "status": "SIMULATION, PROTOTYPE values",
+ "question": "Can either ring keep its people alive on its own, and what do the others show when one machine of ring A stops?",
+ "6 people": {
+  "celsius": [
+   22.85,
+   25.71
+  ],
+  "humidity": [
+   0.3728,
+   0.42
+  ],
+  "co2_share": [
+   0.001496,
+   0.00151
+  ],
+  "clean_water_kg": [
+   149.7,
+   314.2
+  ],
+  "wet_waste_kg": [
+   0.0,
+   2.681
+  ],
+  "days": 30,
+  "clean_tank_empty_after_days": null,
+  "worst_ledger_kg": 5.078788944956614e-09
+ },
+ "12 people": {
+  "celsius": [
+   22.85,
+   26.34
+  ],
+  "humidity": [
+   0.3755,
+   0.42
+  ],
+  "co2_share": [
+   0.00301,
+   0.003032
+  ],
+  "clean_water_kg": [
+   0.07433,
+   149.8
+  ],
+  "wet_waste_kg": [
+   0.0,
+   2.702
+  ],
+  "days": 30,
+  "clean_tank_empty_after_days": 10.4,
+  "worst_ledger_kg": 1.2415739547577687e-09
+ },
+ "6 people, farms lit": {
+  "celsius": [
+   22.85,
+   25.06
+  ],
+  "humidity": [
+   0.42,
+   0.7676
+  ],
+  "co2_share": [
+   0.0009744,
+   0.001505
+  ],
+  "clean_water_kg": [
+   124.4,
+   276.1
+  ],
+  "wet_waste_kg": [
+   0.0,
+   53.78
+  ],
+  "days": 30,
+  "calories_picked_share": 0.13,
+  "oxygen_share": 0.24,
+  "carbon_dioxide_taken_share": 0.28,
+  "worst_ledger_kg": 6.834284249634948e-10
+ },
+ "12 people, farms lit": {
+  "celsius": [
+   22.85,
+   27.06
+  ],
+  "humidity": [
+   0.42,
+   0.775
+  ],
+  "co2_share": [
+   0.002518,
+   0.00301
+  ],
+  "clean_water_kg": [
+   0.07433,
+   149.8
+  ],
+  "wet_waste_kg": [
+   0.0,
+   56.49
+  ],
+  "days": 30,
+  "calories_picked_share": 0.062,
+  "oxygen_share": 0.11,
+  "carbon_dioxide_taken_share": 0.13,
+  "worst_ledger_kg": 3.5436187317827716e-09
+ },
+ "ring B, 6 people": {
+  "celsius": [
+   22.85,
+   25.15
+  ],
+  "humidity": [
+   0.3777,
+   0.42
+  ],
+  "co2_share": [
+   0.001493,
+   0.001509
+  ],
+  "clean_water_kg": [
+   149.7,
+   227.1
+  ],
+  "wet_waste_kg": [
+   0.0,
+   287.9
+  ],
+  "days": 30,
+  "clean_tank_empty_after_days": null,
+  "worst_ledger_kg": 5.078788944956614e-09
+ },
+ "ring B, 12 people": {
+  "celsius": [
+   22.85,
+   25.84
+  ],
+  "humidity": [
+   0.3783,
+   0.42
+  ],
+  "co2_share": [
+   0.00301,
+   0.003027
+  ],
+  "clean_water_kg": [
+   0.07433,
+   149.8
+  ],
+  "wet_waste_kg": [
+   0.0,
+   486.5
+  ],
+  "days": 30,
+  "clean_tank_empty_after_days": 10.4,
+  "worst_ledger_kg": 1.2415739547577687e-09
+ },
+ "ring B, 6 people, farms lit": {
+  "celsius": [
+   22.85,
+   23.45
+  ],
+  "humidity": [
+   0.384,
+   0.6104
+  ],
+  "co2_share": [
+   0.001169,
+   0.001505
+  ],
+  "clean_water_kg": [
+   122.1,
+   149.8
+  ],
+  "wet_waste_kg": [
+   0.0,
+   320.8
+  ],
+  "days": 30,
+  "calories_picked_share": 0.037,
+  "oxygen_share": 0.11,
+  "carbon_dioxide_taken_share": 0.12,
+  "worst_ledger_kg": 6.355094228638336e-10
+ },
+ "ring B, 12 people, farms lit": {
+  "celsius": [
+   22.85,
+   23.54
+  ],
+  "humidity": [
+   0.4038,
+   0.6202
+  ],
+  "co2_share": [
+   0.002676,
+   0.00301
+  ],
+  "clean_water_kg": [
+   0.07433,
+   149.8
+  ],
+  "wet_waste_kg": [
+   0.0,
+   528.8
+  ],
+  "days": 30,
+  "calories_picked_share": 0.018,
+  "oxygen_share": 0.053,
+  "carbon_dioxide_taken_share": 0.062,
+  "worst_ledger_kg": 2.7309852157486603e-09
+ },
+ "limits": {
+  "warmest_c": 27.0,
+  "hottest_borne_c": 35.0,
+  "co2_share": 0.005,
+  "headache_co2_share": 0.01
+ },
+ "one machine stopped, 6 people": {
+  "power line A": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 1.2,
+   "hours_to_too_warm": 0.2,
+   "hours_to_unbearable_heat": 1.2,
+   "clean_water_kg": [
+    163.7,
+    161.8
+   ],
+   "wet_waste_kg": [
+    0.0,
+    0.3
+   ]
+  },
+  "both power lines": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 8.2,
+   "hours_to_too_warm": 0.8,
+   "hours_to_unbearable_heat": 8.2,
+   "clean_water_kg": [
+    163.7,
+    155.0
+   ],
+   "wet_waste_kg": [
+    0.0,
+    2.0
+   ]
+  },
+  "cooling (both loops)": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 0.9,
+   "hours_to_too_warm": 0.2,
+   "hours_to_unbearable_heat": 0.9,
+   "clean_water_kg": [
+    163.7,
+    163.0
+   ],
+   "wet_waste_kg": [
+    0.0,
+    0.0
+   ]
+  },
+  "air unit": {
+   "hours_to_the_co2_limit": 20.1,
+   "hours_to_headaches": 48.6,
+   "hours_shown": 72.0,
+   "hours_to_too_warm": null,
+   "hours_to_unbearable_heat": null,
+   "clean_water_kg": [
+    163.7,
+    187.5
+   ],
+   "wet_waste_kg": [
+    0.0,
+    0.0
+   ]
+  },
+  "water membranes": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 72.0,
+   "hours_to_too_warm": null,
+   "hours_to_unbearable_heat": null,
+   "clean_water_kg": [
+    163.7,
+    90.9
+   ],
+   "wet_waste_kg": [
+    0.0,
+    0.0
+   ]
+  },
+  "waste dryer": {
+   "hours_to_the_co2_limit": null,
+   "hours_to_headaches": null,
+   "hours_shown": 72.0,
+   "hours_to_too_warm": null,
+   "hours_to_unbearable_heat": null,
+   "clean_water_kg": [
+    163.7,
+    174.0
+   ],
+   "wet_waste_kg": [
+    0.0,
+    28.9
+   ]
+  }
+ }
+}

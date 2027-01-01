@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT/'src/wayfarer'))
 import bay_fire
 import ring_bays
 import ring_leak
+import ring_match
 import ring_services
 import ring_trim
 import spec
@@ -28,10 +29,14 @@ class RingLeak(unittest.TestCase):
         self.assertAlmostEqual(state['gas_kg'], once['gas_kg'], places=9)
 
     def test_time_to_low_oxygen_matches_the_bay_study(self):
-        minutes = lambda kit: ring_leak.seconds_to_oxygen(self.p, self.p['kits'][kit]['full_kg'], self.p['low_oxygen_kpa'])/60
-        section_without_open_bays, section_with_open_bays = 'B180a', '180a'
-        self.assertAlmostEqual(minutes(section_without_open_bays), 60.1, delta=0.1)
-        self.assertGreater(minutes(section_with_open_bays), 2*minutes(section_without_open_bays))
+        import ring_circulation
+        ship = spec.load(ROOT)[0]
+        minutes = lambda full_kg: ring_leak.seconds_to_oxygen(self.p, full_kg, self.p['low_oxygen_kpa'])/60
+        for ring, kit in ((1, '180a'), (2, 'B180a')):
+            section = next(c for c in ring_circulation.compartments(ship, ring, with_bays=False) if c['id'] == self.p['kits'][kit]['section'])
+            bays_shut_kg = section['gross_m3']*ring_circulation.gas_density(ship)
+            self.assertAlmostEqual(minutes(bays_shut_kg), 60.1, delta=0.1)
+            self.assertGreater(minutes(self.p['kits'][kit]['full_kg']), 2*minutes(bays_shut_kg))
 
     def test_lost_air_comes_back_only_from_the_store(self):
         for kit in self.p['kits'].values():
@@ -110,6 +115,18 @@ class RingTrim(unittest.TestCase):
         trimmed = ring_trim.trim(self.p, crowd, 1e6)
         self.assertLess(math.hypot(*ring_trim.imbalance_kg_m(self.p, trimmed)), 1e-6)
         self.assertAlmostEqual(sum(max(0.0, kg-self.p['tank_kg']) for kg in trimmed['kg']), 568.5, delta=0.1)
+
+
+
+class RingMatch(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.p = ring_match.contract()['params']
+
+    def test_water_or_speed_leaves_less_momentum_than_the_ship_allows(self):
+        self.assertGreater(ring_match.left_over_n_m_s(self.p, ring_match.UNMATCHED), self.p['allowed_residual_N_m_s'])
+        for way in ring_match.WAYS:
+            self.assertLess(abs(ring_match.left_over_n_m_s(self.p, ring_match.matched(self.p, way))), 1e-6*self.p['allowed_residual_N_m_s'], way)
 
 
 if __name__ == '__main__':

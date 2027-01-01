@@ -11,7 +11,6 @@ func _init() -> void:
 	name = "Staple farm"
 	icon = "grain"
 	bay = "Prod_RA_STAPLE_Control_Board"
-	stands_in = "Ring_1_Circ_Light_3_04"
 
 func prepare() -> bool:
 	WfFoodBeds.join(live)
