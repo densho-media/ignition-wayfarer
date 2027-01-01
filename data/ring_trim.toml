@@ -45,3 +45,8 @@ angle_deg = 90.0
 [[people.place_in_ring_b]]
 name = "Harvest. All twelve are in the Garden."
 angle_deg = 240.0
+
+# Two rings that turn against each other leave the ship still only while both carry the same momentum (issue #403).
+[match]
+ring_motor_rpm_per_h = 0.12
+source = "slow enough that nobody in the ring feels it; the ring motor's own rate is OPEN"

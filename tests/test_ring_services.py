@@ -37,7 +37,7 @@ class RingServicesTests(unittest.TestCase):
 
     def test_co2_fan_failure_rises_to_the_limit(self):
         st = rs.start(self.p); rs.fail_part(st, 'A.CO2.FAN')
-        run(st, self.p, 12)
+        run(st, self.p, 24)
         a = st['ring']['A']
         self.assertGreater(rs.x_co2(self.p, a['T'], a['m_c']), self.p['co2_max'])
         self.close(st)

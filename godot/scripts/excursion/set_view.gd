@@ -453,11 +453,11 @@ func _under_a_card(rect: Rect2) -> bool:
 	var card := host._page()
 	return card != null and card.get_global_rect().intersects(rect)
 
-## Along the lower edge, right of the page's Exit link and the Controls button where those stand there.
+## Along the lower edge, right of the page's Exit link and the corner buttons where those stand there.
 func _place_bar(view: Vector2) -> void:
 	var controls := WfInput.overlay.corner as Control
 	controls.modulate.a = 1.0 if bar.visible else 0.0
-	var left := controls.get_global_rect().end.x + BAR_MARGIN_PX if WfInput.overlay.controls_button.is_visible_in_tree() else BAR_MARGIN_PX
+	var left := controls.get_global_rect().end.x + BAR_MARGIN_PX if WfInput.overlay.sound_button.is_visible_in_tree() else BAR_MARGIN_PX
 	bar.size = Vector2(minf(BAR_WIDEST_PX, view.x - left - BAR_MARGIN_PX), 0.0)
 	bar.position = Vector2(maxf(left, (view.x - bar.size.x) * 0.5), view.y - bar.size.y - BAR_MARGIN_PX)
 	if WfInput.compact():

@@ -23,9 +23,15 @@ const BEARINGS_A_FRAME := 5
 const BEARINGS_A_FRAME_CRAMPED := 13
 const CRAMPED_ROOM_M := 0.8
 const TIGHT_FORGOTTEN_M := 0.4
+const BODY_HIDES_M := 0.35
+const HIDDEN_THING_COST := 1.0
+const AIM_BESIDE_THE_BODY := 0.5
 const TURN_RATE := 7.0
 const TURN_RATE_CRAMPED := 18.0
 
+var thing_to_see := Vector3.INF
+var _thing_in_view := 0.0
+var _thing_last_seen := Vector3.ZERO
 var pivot := Vector3.INF
 var place := Transform3D.IDENTITY
 var room_m := 0.0
@@ -78,6 +84,9 @@ static func _bearing(look: Basis, up: Vector3, sidestep: float, lift: float) -> 
 static func _worth(room: float, sidestep: float, lift: float) -> float:
 	return minf(room, ENOUGH_ROOM_M) + 0.15 * room - TURN_COST * (absf(sidestep) + absf(lift))
 
+func _body_hides_the_thing(eye: Vector3) -> bool:
+	return thing_to_see != Vector3.INF and pivot.distance_to(Geometry3D.get_closest_point_to_segment(pivot, eye, thing_to_see)) < BODY_HIDES_M
+
 ## Looks round the body a few bearings a frame (rays, cheap beside the ball's sweep) and keeps the one with the most room for the least turn away
 ## from the view, over the shoulder where that has room too.
 func _search(space: PhysicsDirectSpaceState3D, body: RID, look: Basis, up: Vector3, side: Vector3, reach: float, room_lift: float, bearings: int) -> void:
@@ -86,7 +95,11 @@ func _search(space: PhysicsDirectSpaceState3D, body: RID, look: Basis, up: Vecto
 		var lift := deg_to_rad(LIFTS_DEG[_look_at / SIDESTEPS_DEG.size()])
 		var travel := _bearing(look, up, sidestep, lift + room_lift) * reach
 		for over_shoulder: float in SHOULDERS:
-			var worth: float = _worth(_ray(space, pivot + side * over_shoulder * _shoulder_room[over_shoulder], travel, body), sidestep, lift) + float(SHOULDERS[over_shoulder]) * _shoulder_room[over_shoulder]
+			var start: Vector3 = pivot + side * over_shoulder * _shoulder_room[over_shoulder]
+			var room := _ray(space, start, travel, body)
+			var worth: float = _worth(room, sidestep, lift) + float(SHOULDERS[over_shoulder]) * _shoulder_room[over_shoulder]
+			if _body_hides_the_thing(start + travel.normalized() * room):
+				worth -= HIDDEN_THING_COST
 			if _tight.has([_look_at, over_shoulder]):
 				worth -= ENOUGH_ROOM_M
 			if absf(sidestep - _want_sidestep) < 0.01 and absf(lift - _want_lift) < 0.01:
@@ -147,6 +160,11 @@ func follow(space: PhysicsDirectSpaceState3D, body: RID, at: Vector3, look: Basi
 	var aim := from - look.z * AIM_AHEAD_M
 	if absf(_sidestep) > 0.02 or absf(_lift) > 0.02:
 		aim = aim.lerp(pivot, clampf((absf(_sidestep) + absf(_lift)) / deg_to_rad(60.0), 0.0, 1.0))
+	if thing_to_see != Vector3.INF:
+		_thing_last_seen = thing_to_see
+	_thing_in_view = lerpf(_thing_in_view, 1.0 if thing_to_see != Vector3.INF else 0.0, 1.0 if fresh else 1.0 - exp(-dt * TURN_RATE))
+	if _thing_in_view > 0.01:
+		aim = aim.lerp(pivot.lerp(_thing_last_seen, AIM_BESIDE_THE_BODY), _thing_in_view)
 	var to := aim - eye
 	if to.length() < 0.05 or absf(to.normalized().dot(up)) > 0.995:
 		place = Transform3D(look, eye)

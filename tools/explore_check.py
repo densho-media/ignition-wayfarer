@@ -172,8 +172,9 @@ def run_profile(name, profile, url, site, chrome, traffic, out, record):
     parity = page.js('(() => { let nodes = 0, triangles = 0; window.wayfarerExplore.model.traverse(o => { if (o.name.startsWith("WF_")) nodes++; '
                      'if (o.isMesh) triangles += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position?.count ?? 0) / 3; }); '
                      'return [nodes, triangles]; })()')
-    record(f'{name}: every exported mesh node and triangle of Explore Ship', parity == [viewer['glb']['mesh_nodes'], viewer['triangles']],
-           first_look=parity, viewer=[viewer['glb']['mesh_nodes'], viewer['triangles']])
+    rooms = json.loads((site / 'explore/build.json').read_text()).get('insides')
+    expected = [viewer['glb']['mesh_nodes'], viewer['triangles'] - (rooms['parity']['triangles'] if rooms else 0)]
+    record(f'{name}: every exported mesh node and triangle of Explore Ship', parity == expected, first_look=parity, viewer=expected)
     components = page.js('(() => { const batched = new Map(); let mapped = 0, merged = 0; window.wayfarerExplore.model.traverse(o => { '
                          'if (o.userData.batchedTriangles) batched.set(o.name, o.userData.batchedTriangles); }); '
                          'for (const b of window.wayfarerExplore.batches) { const { nodes, firstTriangle } = b.userData.components; merged += b.geometry.index.count / 3; '

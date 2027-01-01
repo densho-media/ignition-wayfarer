@@ -9,11 +9,11 @@ remaining phases.
 
 Every page except the Godot launch page (`play/`, its own check contract until Phase 4) sits under one **ship line**, baked into the
 HTML at build time by `tools/wos.py` from a single registry, so it works without JavaScript and never shifts the layout. Issue 84
-(2026-12-27) gave it one row and **three destinations**, Ship, Experience and Engineering:
+(2026-12-27) gave it one row of destinations; since Equipment joined them (owner 2026-12-31) there are **four**: Ship, Experience, Equipment and Engineering:
 
 | Layer | Where | What it holds |
 | --- | --- | --- |
-| Primary | the destinations bar (`<nav class="wos-nav" aria-label="Destinations">`), on every page but the home page, whose three buttons are the same choice | Ship, Experience, Engineering: one icon and a short name each, the current one marked with an amber edge and `aria-current` |
+| Primary | the destinations bar (`<nav class="wos-nav" aria-label="Destinations">`), on every page but the home page, whose four buttons are the same choice | Ship, Experience, Equipment, Engineering: one icon and a short name each, the current one marked with an amber edge and `aria-current` |
 | Pages of a destination | one button, "More in …" (`.wos-secs`), the same on every screen; there is no second row | Experience: Inside, Outside, Sets. Engineering: its areas (questions and experiments, Engineering, Ship state) with their sections, the current page marked |
 | Contextual | the ship line (back arrow, on a phone the page title); inside the workspace | the parent page and where you are; actions on the current object |
 | Utility | the `?` sheet at the end of the ship line | About, News, How sure is this?, About this site, "Show the guidance again", then Keys behind a disclosure |
@@ -30,7 +30,7 @@ one screen), `<!--wos:state-->`, `<!--wos:advisories-->`, `<!--wos:facts-->` (th
 simulation cards), `<!--wos:key-->` (the one link "How sure is this?"), `<!--wos:value <item>-->` (one `wos.json`
 value in running text, its class and status in the title; an unknown reads "not decided yet") and `<!--wos:thumb <name> [band|small]-->` (`small`:
 the 480 px picture at any density) and `<!--wos:icon <name>-->` (one icon of the family). `web_export.verify_site` requires exactly one ship line per page and no unreplaced marker, and the
-bake refuses a destinations bar that does not hold the three destinations with the page's own marked.
+bake refuses a destinations bar that does not hold every destination of the registry with the page's own marked.
 
 `web/wos.js` (classic script, deferred) adds behaviour only: `g` and a letter opens a destination or an Engineering area (the old letters still work; the shortcuts are the links in the `?` sheet's Keys), `\` toggles full
 screen, Esc closes any open sheet or leaves full screen, and only one ship-line sheet is open at a time. An open sheet is a history
@@ -51,9 +51,10 @@ it is; only the grouping in `tools/wos.py` `MODULES` (and Engineering's `ENGINEE
 
 | Destination | Intention | Pages |
 | --- | --- | --- |
-| Home | the ship in one picture, its name, one sentence, three buttons | `/`; the world, the route and the numbers are on `about/` |
+| Home | the ship in one picture, its name, one sentence, four buttons | `/`; the world, the route and the numbers are on `about/` |
 | Ship | look at the spacecraft | `explore/` (the entry: the light 3D ship, Parts and Tools), `viewer/` (every engineering tool, reached through Tools at the same view) |
 | Experience | be aboard | `experience/` (the entry; its buttons start the three games at once, after a word on the download the first time), `interior/`, `exterior/`, `helm/` (one start page a game: the other starts, the missions, the help), `sets/` (the rooms), `play/` |
+| Equipment | meet the machines | `equipment/`: every drone and robot of the ship as a card, a filter by task, and one window a machine (its address is `#<name>`) with its jobs, facts and a 3D model that plays each job on request; the cards share the first screen's height, so every machine shows without scrolling |
 | Engineering | what holds, what breaks, how we know | `engineering/` (the entry: the ship with five named parts), `simulations/` (five questions with a picture, then all of them) and the simulation pages under `engineering/<sim>/`, `engineering/research/` (the way to the records, `status/`, `status/benchmark/`) |
 
 A new simulation, visualization, subsystem view or experience joins a destination (an Engineering area) in `tools/wos.py` (a simulation
@@ -100,7 +101,7 @@ Width, height, orientation and pointer choose the profile; never the feature set
 
 | Profile | Screen | Shell |
 | --- | --- | --- |
-| Workstation | 1100 px wide or more | one ship line on top: vessel mark, the three destinations, scenario chip, the pages of the destination, `?` |
+| Workstation | 1100 px wide or more | one ship line on top: vessel mark, the four destinations, scenario chip, the pages of the destination, `?` |
 | Compact | 700 to 1099 px | same, the vessel name dropped under 900 px |
 | Personal terminal | under 700 px wide, or under 500 px high | top: back arrow and title (the vessel mark at a destination's root), the pages of the destination, `?`; the destinations in a 64 px bottom bar (a 76 px left rail on a short landscape screen); sheets rise from the bottom above the bar (dock right, at most 45 % of the width, in landscape) over a dimmed page |
 
@@ -111,7 +112,12 @@ screen and the rail 76 px of a landscape one. `body.wos[data-kind]` names the wo
   to the window. Picking uses the canvas rectangle. Full screen hides the shell.
 - `home`: the picture fills the screen, nothing scrolls.
 - `scenes` (Experience, Inside, Outside, Sets, the five questions): one picture per screen (`.scene`), with a heading, one sentence and one
-  button; what the page knows more about lies in closed folds (`.more`) below. A picture there carries no class chip, since the visitor has not chosen anything yet.
+  button. Experience is a wall instead (`.wall`, owner 2026-12-31): its six experiences stand on the first screen as picture cards, three
+  by two on a wide or a short screen, two by three on an upright one, and the whole card is the link; a phone card leaves out the sentence and grows to the
+  full workspace while it asks about the download. On every scenes page what the page knows more about lies in closed folds (`.more`) below. A picture there carries no class chip, since the visitor has not chosen anything yet.
+- Equipment (`web/equipment/`) is baked from `MACHINES` in `tools/equipment_cards.py` through `<!--wos:equipment-->`: a machine joins with one entry, its
+  picture (`presentation/drone_preview.py --views cards`, packed by `tools/equipment_cards.py <dir>`) and its model (`export/equipment_gltf.py`, 40 to 320 kB,
+  loaded only when someone turns the machine or plays a job). Counts and sizes come from `[drones]`, the robots' geometry and `data/eva_drone.toml`; the page is written in plain words.
 - `sim` (Fusion Ignition, Ignition, Dust, The Burn, Human limits): on a workstation the width limit goes, the stage takes the remaining height and the side panel docks right;
   on a terminal the stage is sticky (about 46 % of the height) and every control scrolls beneath it. No control is hidden at any size.
   A simulation page opens with its question and steps (section 9); this layout is its full lab.
@@ -148,7 +154,7 @@ until canon gives one (no fabricated telemetry).
 - `tools/web_check.py` (main part): start page loads only `index.html`, `site.css`, `wos.js`, `release.json` and `thumbs/*.webp`; the
   vessel mark returns home; viewer picks use the canvas rectangle.
 - The viewport matrix (ultrawide 2560 × 1080, desktop 1920 × 1080, laptop 1366 × 768, tablet 1180 × 820 and 820 × 1180, phone
-  390 × 844 and 844 × 390): no horizontal overflow, the ship line in view, all three destinations reachable, the same controls on every
+  390 × 844 and 844 × 390): no horizontal overflow, the ship line in view, all four destinations reachable, the same controls on every
   profile, 44 px shell targets with touch. It and an axe-core WCAG 2.1 A/AA pass ran by hand in Phase 1 (no violations on the
   Overview, System, Records, Dust and Aboard pages at 1366 × 768 and 390 × 844); WOS-2 in TODO O makes both a `web_check` part.
 
@@ -167,7 +173,7 @@ technical user; nothing is gated by experience level.
   `tools/home_ignition_film.sh`). Colours are grey bodies at the model's temperatures; the times are compressed (OPEN). With reduced motion
   the button shows the glowing picture without the film's movement. Old anchors of the
   earlier scroll story lead to the page that holds the subject now (`MOVED_TO` in `web/index.html`).
-- **About** holds the world, the route and the ship in numbers; **Experience** ends with the one-minute ride film (`web/ride/`), which plays on request only.
+- **About** holds the world, the route and the ship in numbers; the last card of **Experience** opens the one-minute ride film (`web/ride/`) over the page, on request only.
 - **Marks.** Evidence marks pair a glyph with a word, never colour alone: ● established physics, ◐ modeled
   result, ◇ design target, ○ unresolved, ✦ fictional. Every page shares one set: the classes `ev ev-phys`, `ev-model`,
   `ev-target`, `ev-open`, `ev-fic` take their colour and border style from `site.css`. Records keep their finer words (SPECULATIVE, CALCULATED

@@ -43,6 +43,8 @@ import web_play
 import wos
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src/wayfarer'))
 import blade_inspection
+import habitat_ring
+import production_detail
 import representation
 import fuel_system
 import ship_skin
@@ -75,6 +77,8 @@ VIEWER_BUDGET = 12_000_000
 PLAY_BUDGET = 90_000_000
 # Explore Ship's engine part inspection (Vertex Engine 1.1), fetched only when someone opens it: the part records and their meshes.
 INSPECT_BUDGET = 600_000
+# The insides of the ring bays, fetched only when a visitor comes near a ring or looks into it.
+INSIDES_BUDGET = 3_000_000
 # The suited workers of the Luna Yard visit (164 kB on 2026-12-25), fetched only when someone opens the visit.
 YARD_WORKER_BUDGET = 200_000
 LIMITATIONS = [
@@ -90,6 +94,9 @@ LIMITATIONS = [
     'by CI (see docs/wayfarer-web-experience-plan.md).',
     'GitHub Pages caches each file for 10 minutes; engine, pack and model files are content-named so a new release never mixes files.',
 ]
+INSIDES = 'insides.glb'
+INSIDES_NEAR_M = 45.0            # a camera this far from a ring's floor asks for them, a flight or two of the wheel before it could look into a bay
+BAY_ANCHOR = re.compile(r'WF-RING-[AB]\.BAY\.')
 SKIP = {'README.md', 'play/shell.html'}      # in the repository, not the site (the shell is a Godot export input)
 ALLOWED_EXTENSIONS = {'KHR_draco_mesh_compression', 'KHR_materials_emissive_strength'}
 
@@ -157,9 +164,21 @@ def slim_glb(path):
     return n, len(text)
 
 
-def encode_ship3d(root, work, log, surface=True):
+def bay_insides(s, manifest):
+    """The nodes a visitor sees only from inside a ring: the fit-out packs that stand in the bays."""
+    in_a_bay = {assembly for assembly, record in production_detail.pack_assemblies(s).items() if BAY_ANCHOR.match(record['anchor'])}
+    return sorted(r['node'] for r in manifest['nodes'] if r.get('assembly') in in_a_bay)
+
+
+def ring_places(s):
+    """The circles the bays lie on, in the runtime frame, and how near a camera has to come before it could look into one."""
+    return dict(x_m=habitat_ring.centers(s), radius_m=habitat_ring.floor(s), near_m=INSIDES_NEAR_M)
+
+
+def encode_ship3d(root, work, log, insides=(), surface=True):
     """work/wayfarer.glb, the plain export, as Ship 3D's Draco file with the Brow's inspection surface (surface=False: the same encoding of
-    the export alone). ship3d.mjs compares the result with the export; its report comes back, and the plain file stays if it finds a problem."""
+    the export alone), and the nodes of `insides` as work/insides.glb. ship3d.mjs compares both with the export; its report comes back, and the
+    plain file stays if it finds a problem."""
     drawn = []
     if surface:
         code = pipeline.subprocess_runner(pipeline.blender(root / 'src/wayfarer/export/ship3d_surface.py', root, work / 'ship3d_surface'),
@@ -167,8 +186,9 @@ def encode_ship3d(root, work, log, surface=True):
         if code:
             return {'problems': [f'ship3d_surface.py: exit {code}', *pipeline.failure_tail(log)]}
         drawn = [work / 'ship3d_surface']
-    encoded = work / 'ship3d.glb'
-    done = subprocess.run(['node', explore_preview.encoder(CACHE) / 'ship3d.mjs', work / 'wayfarer.glb', work / 'manifest.json', encoded, *drawn],
+    encoded, listed = work / 'ship3d.glb', work / 'insides.json'
+    listed.write_text(json.dumps(list(insides)))
+    done = subprocess.run(['node', explore_preview.encoder(CACHE) / 'ship3d.mjs', work / 'wayfarer.glb', work / 'manifest.json', encoded, listed, work / INSIDES, *drawn],
                           capture_output=True, text=True)
     lines = done.stdout.strip().splitlines()
     report = json.loads(lines[-1]) if lines and lines[-1].startswith('{') else {'problems': [done.stderr[-2000:]]}
@@ -177,8 +197,8 @@ def encode_ship3d(root, work, log, surface=True):
     return report
 
 
-def check_glb(path, manifest):
-    """Header, JSON chunk, extensions, node identities and assembly groups against the export manifest."""
+def check_glb(path, manifest, nodes=None):
+    """Header, JSON chunk, extensions, node identities and assembly groups against the export manifest, or against the `nodes` of it the file holds."""
     data = path.read_bytes()
     magic, version, length = struct.unpack('<4sII', data[:12])
     chunk_length, chunk_type = struct.unpack('<II', data[12:20])
@@ -189,12 +209,13 @@ def check_glb(path, manifest):
     gltf = json.loads(data[20:20 + chunk_length])
     names = [n.get('name', '') for n in gltf.get('nodes', [])]
     meshes = {n for n in names if n.startswith('WF_')}
-    expected = {r['node'] for r in manifest['nodes']}
+    whole = nodes is None
+    expected = {r['node'] for r in manifest['nodes']} if whole else set(nodes)
     groups = sorted({n.split('.')[0] for n in names if n.startswith('Assembly_')})
     unknown = set(gltf.get('extensionsRequired', [])) - ALLOWED_EXTENSIONS
     if meshes != expected:
         problems.append(f'mesh nodes differ from the manifest: {len(meshes - expected)} extra, {len(expected - meshes)} missing')
-    if groups != sorted(g for g in manifest['groups'] if g.startswith('Assembly_')):
+    if whole and groups != sorted(g for g in manifest['groups'] if g.startswith('Assembly_')):
         problems.append(f'assembly groups differ from the manifest: {groups}')
     if unknown:
         problems.append(f'required extensions the viewer does not load: {sorted(unknown)}')
@@ -286,13 +307,20 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     if code:
         return {'result': 'FAIL', 'step': 'export', 'log': str(log), 'tail': pipeline.failure_tail(log)}
     manifest = json.loads((work / 'manifest.json').read_text())
-    ship3d = encode_ship3d(root, work, log) if draco else None
+    spec = load_spec(root)[0]
+    insides = bay_insides(spec, manifest) if draco else []
+    ship3d = encode_ship3d(root, work, log, insides) if draco else None
     if ship3d and ship3d['problems']:
         return {'result': 'FAIL', 'step': 'ship3d-model', 'problems': ship3d['problems'], 'log': str(log)}
     slim = slim_glb(work / 'wayfarer.glb')
-    glb = check_glb(work / 'wayfarer.glb', manifest)
-    if not glb['ok']:
-        return {'result': 'FAIL', 'step': 'check-glb', 'problems': glb['problems'], 'run_dir': str(run_dir)}
+    glb = check_glb(work / 'wayfarer.glb', manifest, sorted({r['node'] for r in manifest['nodes']} - set(insides)) if insides else None)
+    rooms = None
+    if insides:
+        slim_glb(work / INSIDES)
+        rooms = check_glb(work / INSIDES, manifest, insides)
+    problems = glb['problems'] + [f'{INSIDES}: {problem}' for problem in (rooms or {'problems': []})['problems']]
+    if problems:
+        return {'result': 'FAIL', 'step': 'check-glb', 'problems': problems, 'run_dir': str(run_dir)}
     for src in sorted((root / 'web').rglob('*')):
         rel = src.relative_to(root / 'web').as_posix()
         if src.is_file() and rel not in SKIP:
@@ -315,6 +343,10 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     glb_sha = pipeline.sha256(work / 'wayfarer.glb')
     glb_file = f'model/wayfarer-{glb_sha[:12]}.glb'
     shutil.copy2(work / 'wayfarer.glb', viewer / glb_file)
+    if rooms:
+        rooms = {'file': f"model/insides-{pipeline.sha256(work / INSIDES)[:12]}.glb", 'sha256': pipeline.sha256(work / INSIDES), 'rings': ring_places(spec),
+                 **{k: rooms[k] for k in ('bytes', 'mesh_nodes', 'meshes', 'materials')}}
+        shutil.copy2(work / INSIDES, viewer / rooms['file'])
     # The pick labels: node -> component, kind and statuses (the manifest's records without placements and lights).
     # GFX-WSI11: kinds and statuses as indices into one table ({"table": [...], "nodes": {node: [component, k, c, g]}}; viewer.js expands it).
     rows = {r['node']: [r['component_id'], r['kind'], r['canon_status'], r['geometry_status']] for r in manifest['nodes']}
@@ -342,7 +374,6 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
     # Vertex drive states (owner brief 2026-11-14): the one shared effect definition's opacities per named state and engine, keyed by
     # the GLB nodes that carry each effect object (vertex_cluster.effect_states); none when the Fiji representation is active.
     drive_file = engine_file = geometry_file = None
-    spec = load_spec(root)[0]
     if vertex_cluster.cluster_active(spec):
         effects = vertex_cluster.effect_states(spec)
         effects['nodes'] = {}
@@ -414,7 +445,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
              'three': THREE['version'], 'draco': draco, 'ship3d': ship3d, 'spec_hash': manifest['spec_hash'], 'source_map_hash': manifest['source_map_hash'],
              'coordinates': manifest['coordinates'], 'bounds_runtime_m': manifest['bounds_runtime_m'], 'triangles': manifest['triangles'],
              'glb': {**{k: glb[k] for k in ('bytes', 'nodes', 'mesh_nodes', 'meshes', 'materials', 'extensions_required')}, 'json_chunk_bytes': {'export': slim[0], 'browser': slim[1]}},
-             'glb_sha256': glb_sha, 'glb_file': glb_file, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'hero': hero, 'drive_file': drive_file,
+             'glb_sha256': glb_sha, 'glb_file': glb_file, 'insides': rooms, 'nodes_file': nodes_file, 'holo_file': holo_file, 'shield_file': shield_file, 'hero': hero, 'drive_file': drive_file,
              'engine_file': engine_file, 'engine_parts_file': geometry_file, 'fuel_file': fuel_file, 'blade_file': blade_file,
              'shield': shield, 'skin': skin, 'pipeline': built, 'model_identity': site_identity(root, built, release_build)}
     (viewer / 'build.json').write_text(json.dumps(build, indent=2) + '\n')
@@ -451,6 +482,7 @@ def _assemble(root, run_dir, work, site, built, revision, dirty, draco, with_pla
               'start_page_bytes': release['experiences']['start']['download_bytes'],
               'viewer_mb': round(release['experiences']['viewer']['download_bytes'] / 1e6, 2),
               'explore_wire_mb': round(first_look['wire_gzip_bytes'] / 1e6, 2),
+              'insides': rooms and {'viewer_mb': round(rooms['bytes'] / 1e6, 2), 'explore_wire_mb': round(first_look['record']['wire']['insides_gzip_bytes'] / 1e6, 2)},
               'play': play and {'mb': round(release['experiences']['play']['download_bytes'] / 1e6, 2), 'entry': play['entry'],
                                 'native_reference': play['native_reference'], 'native_zip': play['native_zip'],
                                 'input_key': play['input_key'],
@@ -487,7 +519,7 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
     files = {p.relative_to(site).as_posix(): {'bytes': p.stat().st_size, 'sha256': pipeline.sha256(p)}
              for p in sorted(site.rglob('*')) if p.is_file()}
     size = lambda names: sum(files[n]['bytes'] for n in names)
-    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/view-controls.js', 'viewer/menus.js', 'viewer/parts-panel.js', 'viewer/engine-words.js', 'viewer/part-names.js', 'viewer/rooms.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/skin.js', 'viewer/build.json',
+    viewer_files = ['site.css', 'wos.js', 'viewer/index.html', 'viewer/viewer.css', 'viewer/viewer.js', 'viewer/view-controls.js', 'viewer/menus.js', 'viewer/parts-panel.js', 'viewer/engine-words.js', 'viewer/part-names.js', 'viewer/rooms.js', 'viewer/bay-insides.js', 'viewer/appearance.js', 'viewer/shield.js', 'viewer/hero-look.js', 'viewer/skin.js', 'viewer/build.json',
                     f"viewer/{build['nodes_file']}", f"viewer/{build['shield_file']}", *(f'viewer/{f}' for f in (build['skin']['glsl_file'], build['skin']['grain_file'])),
                     f"viewer/{build['glb_file']}", *[n for n in files if n.startswith('viewer/vendor/') and n.endswith(('.js', '.wasm'))]]
     inspect_files = [f"viewer/{build['engine_file']}", f"viewer/{build['engine_parts_file']}", 'viewer/inspect.js'] if build.get('engine_file') else []
@@ -512,9 +544,10 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
             **({'explore': {'entry': 'explore/', 'download_bytes': size(first_look['loads']), 'wire_gzip_bytes': first_look['wire_gzip_bytes'],
                             'wire_budget_bytes': explore_preview.WIRE_BUDGET_BYTES, 'loads': first_look['loads'],
                             'glb_file': f"explore/{first_look['record']['glb_file']}", 'glb_sha256': first_look['record']['glb_sha256'],
-                            'parity': first_look['record']['parity']}} if first_look else {}),
+                            'insides': first_look['record']['insides'], 'parity': first_look['record']['parity']}} if first_look else {}),
             'viewer': {'entry': 'viewer/', 'download_bytes': size(viewer_files), 'three': THREE['version'],
                        'glb_file': f"viewer/{build['glb_file']}", 'glb_sha256': build['glb_sha256'],
+                       **({'insides': {'loads': [f"viewer/{build['insides']['file']}"], 'download_bytes': size([f"viewer/{build['insides']['file']}"])}} if build['insides'] else {}),
                        'mesh_nodes': build['glb']['mesh_nodes'], 'assemblies': 14, 'triangles': build['triangles'],
                        # The engine part inspection loads only when someone opens it, so it is counted apart from the first view.
                        **({'inspection': {'loads': inspect_files, 'download_bytes': size(inspect_files)}} if build.get('engine_file') else {})},
@@ -615,6 +648,9 @@ def verify_site(site, release, release_build=False):
     worker = release['files'].get(YARD_WORKER)
     if worker and worker['bytes'] > YARD_WORKER_BUDGET:
         problems.append(f'{YARD_WORKER}: {worker["bytes"]} bytes, over its {YARD_WORKER_BUDGET} budget')
+    insides = ex.get('viewer', {}).get('insides')
+    if insides and insides['download_bytes'] > INSIDES_BUDGET:
+        problems.append(f'the insides of the ring bays download {insides["download_bytes"]} bytes, over their {INSIDES_BUDGET} budget')
     if inspection and inspection['download_bytes'] > INSPECT_BUDGET:
         problems.append(f'engine inspection downloads {inspection["download_bytes"]} bytes, over its {INSPECT_BUDGET} budget')
     start = (site / 'index.html').read_text().replace('three.js', '').replace('<script src="wos.js" defer>', '')

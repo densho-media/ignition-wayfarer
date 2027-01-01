@@ -20,6 +20,7 @@ import * as A from './appearance.js';
 import { patchShield } from './shield.js';
 import { loadSkin, patchSkins } from './skin.js';
 import { createBatches, createEdges } from './batch.js';
+import { createInsides, moveIn } from './bay-insides.js';
 import { CARD_ORDER, dressCards, isCard, tintedCard } from './cards.js';
 import { createDepth } from './depth.js';
 import { volumePlume } from './plume.js';
@@ -200,7 +201,7 @@ function holoMaterial(rgb, engine, role) {
 }
 
 // The parts that look the same are drawn together (batch.js); a mesh keeps the material it is shown with, for the pick box and the checks.
-let batches = null;
+let batches = [];                         // the ship's, and one more for the insides of the ring bays once they are here
 const moving = new Set();                // the meshes whose transform changes (the drive's effects)
 const batchedHolo = new Map();           // engine or subsystem blending -> the material whose tint and energy come from each part
 function batchedHoloMaterial(engine) {
@@ -220,7 +221,7 @@ const IN_THE_SHIP = new Set(['parts_batch', 'holo_edges', HERO_SKY]);
 const shipAlone = () => !cut && !inspector?.active() && ![...moving].some(m => m.visible)
   && scene.children.every(o => !o.visible || o === model || o.isLight || IN_THE_SHIP.has(o.name));
 function draw() {
-  if (!batches) { renderer.render(scene, camera); return; }
+  if (!batches.length) { renderer.render(scene, camera); return; }
   const everything = scene.children;
   const drawnParts = shipAlone() ? stillParts : null;
   const outlines = outlineLines.filter(l => together.has(l.parent));       // an outline belongs to its mesh, which is not visited here
@@ -229,21 +230,22 @@ function draw() {
   try { depth ? depth.render(drawnParts) : renderer.render(scene, camera); } finally { scene.children = everything; }
 }
 function drawTogether() {
-  if (!batches) return;
+  if (!batches.length) return;
   const tints = new Set(records.filter(r => r.res.state === 'HOLOGRAM').map(r => r.res.tint));
   // Layers count nearest first, so two blendings, or a running engine's effect among the rest, need each part drawn on its own.
   const effects = new Set([...moving].filter(m => m.visible).map(m => m.renderOrder));
   const oneBlending = tints.size < 2;
   const color = new Map();
   const tintOf = m => { if (!color.has(m)) color.set(m, m.uniforms.tint.value.clone().multiplyScalar(m.uniforms.energy.value)); return color.get(m); };
-  together = batches.assign(mesh => {
+  const lookOf = mesh => {
     const { material, renderOrder } = mesh;
     if (material.isMeshStandardMaterial) return material.transparent ? null : { material, renderOrder };
     if (effects.has(renderOrder)) return null;
     if (renderOrder === 2) return { material, renderOrder, nearestFirst: true };
     if (renderOrder !== 1 || !oneBlending) return null;
     return { material: batchedHoloMaterial(material.uniforms.engine.value > 0.5), renderOrder, nearestFirst: true, color: tintOf(material) };
-  });
+  };
+  together = new Set(batches.flatMap(own => [...own.assign(lookOf)]));
   alone = records.flatMap(r => r.meshes).filter(m => m.visible && !together.has(m));
 }
 
@@ -366,6 +368,7 @@ function needsHolo() {
   return state.style !== 'standard' || state.focus || state.overrides.size > 0;
 }
 
+const classify = parts => { for (const r of parts) { r.sid = classOf(r.id).sid; r.group = holo.groups?.[r.id] || ''; } };
 async function ensureHolo({ quiet = false } = {}) {
   if (holo) return true;
   holoLoading ??= (async () => {
@@ -378,7 +381,7 @@ async function ensureHolo({ quiet = false } = {}) {
       return false;
     }
     holo = data;
-    for (const r of records) { r.sid = classOf(r.id).sid; r.group = holo.groups?.[r.id] || ''; }
+    classify(records);
     return true;
   })();
   return holoLoading;
@@ -390,6 +393,7 @@ async function update(mutate) {
   if (needsHolo() && !(await ensureHolo())) {
     Object.assign(state, A.initialState());
   }
+  if (needsHolo() && !insides.here()) await lookInside();
   if (holo) pruneMissing();
   applyAppearance();
 }
@@ -929,6 +933,7 @@ function bookmark() {
   writeHash();
   for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', 'false');
 }
+const namesAnInside = hash => (hash.match(/WF_[0-9a-f]{16}/g) || []).some(id => labels[id] && !byId.has(id));
 function openBookmark(hash = location.hash) {
   const view = /view=(\w+)/.exec(hash);
   const cam = /cam=([-\d.,e]+)/.exec(hash);
@@ -1218,6 +1223,7 @@ async function setCut(on, { move = true } = {}) {
     if (!openDrawerPanel()) returnView();
     return;
   }
+  await lookInside();
   cutModel ??= import('./cutaway.js').then(m => m.createCutaway({ renderer, scene, loader: gltfLoader, records, labels, holder: captionHolder, visit, changed: wake }));
   const opened = await cutModel;
   if (openDrawerPanel()) openDrawer(null);
@@ -1528,18 +1534,70 @@ function keepStill() {
   for (const ids of Object.values(drive?.nodes || {})) for (const id of ids) byId.get(id)?.node?.traverse(o => moves.add(o));
   model.updateMatrixWorld(true);
   model.traverse(o => { o.matrixAutoUpdate = moves.has(o); if (moves.has(o) && o.isMesh) moving.add(o); });
+  drawTheseTogether(records);
+}
+function drawTheseTogether(parts) {
   const tightSpheres = new Map();   // the loader's own spheres enclose the box, so a disc's sphere reaches far past its rim
   const tightSphere = geometry => {
     if (!tightSpheres.has(geometry)) { geometry.computeBoundingSphere(); tightSpheres.set(geometry, geometry.boundingSphere); }
     return tightSpheres.get(geometry);
   };
-  for (const r of records) for (const mesh of r.meshes) {
+  for (const r of parts) for (const mesh of r.meshes) {
     mesh.geometry.boundingBox ?? mesh.geometry.computeBoundingBox();
     const part = { box: mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld), sphere: tightSphere(mesh.geometry).clone().applyMatrix4(mesh.matrixWorld) };
     partBounds.push(part);
     if (!moving.has(mesh)) stillParts.push(part);
   }
-  batches = createBatches({ scene, meshes: records.flatMap(r => r.meshes), moves: mesh => moving.has(mesh) });
+  batches.push(createBatches({ scene, meshes: parts.flatMap(r => r.meshes), moves: mesh => moving.has(mesh) }));
+}
+
+// The meshes under `root` as records, dressed as the ship is; the records made here come back.
+function takeRecords(root) {
+  const made = [];
+  root.traverse(o => {
+    if (o.name.startsWith('Assembly_') && !groups.has(o.name)) groups.set(o.name, o);
+    if (!o.isMesh) return;
+    for (const m of [].concat(o.material)) m.side = THREE.DoubleSide;   // the export turns back-face culling off
+    o.userData.material = o.material;
+    o.userData.visible = o.visible;
+    const node = nodeOf(o);
+    const id = node ? node.name : o.name;
+    if (!byId.has(id)) {
+      const r = { node, id, assembly: assemblyOf(o), group: '', sid: 'CTX', meshes: [], res: null };
+      byId.set(id, r);
+      records.push(r);
+      made.push(r);
+    }
+    byId.get(id).meshes.push(o);
+  });
+  return made;
+}
+
+// The insides of the ring bays (bay-insides.js): fetched when the camera comes near a ring, and for every look that sees through the hull.
+let insides = createInsides({ insides: null }), skinPattern = null;
+const loadModel = async (file, onProgress) => {
+  const draco = new DRACOLoader().setDecoderPath('vendor/three/draco/');
+  try { return await new GLTFLoader().setDRACOLoader(draco).loadAsync(file, onProgress); } finally { draco.dispose(); }
+};
+async function lookInside() {
+  if (insides.here()) return;
+  status.hidden = false;
+  status.textContent = 'Loading the rooms of the rings…';
+  await insides.ask();
+  status.hidden = true;
+}
+function takeInsides(gltf) {
+  const made = takeRecords(gltf.scene);
+  patchSkins(gltf.scene, skinPattern);
+  dressCards(gltf.scene, THREE);
+  moveIn(gltf.scene, model);
+  model.updateMatrixWorld(true);
+  for (const r of made) for (const mesh of r.meshes) mesh.matrixAutoUpdate = false;
+  if (holo) classify(made);
+  drawTheseTogether(made);
+  buildPanel();
+  applyAppearance();
+  wake();
 }
 
 let buildInfo = null;
@@ -1551,37 +1609,21 @@ async function load() {
   // nodes.json keeps kinds and statuses as indices into one table (web_export.py): expand to node -> [component, kind, canon, geometry].
   const nodes = packed.table ? Object.fromEntries(Object.entries(packed.nodes).map(([k, [c, ...i]]) => [k, [c, ...i.map(j => packed.table[j])]])) : packed;
   labels = nodes;
-  const draco = new DRACOLoader().setDecoderPath('vendor/three/draco/');
-  gltfLoader = new GLTFLoader().setDRACOLoader(draco);
+  gltfLoader = new GLTFLoader();
   // Pages serves the GLB gzip-compressed: e.total is the compressed size, e.loaded counts unpacked bytes.
   const total = build?.glb?.bytes;
-  const gltf = await gltfLoader.loadAsync(build?.glb_file || 'model/wayfarer.glb', e => {
+  const gltf = await loadModel(build?.glb_file || 'model/wayfarer.glb', e => {
     const downloadMb = ((e.lengthComputable && e.total) || total || e.loaded) / 1e6;
     status.textContent = total && e.loaded >= total ? 'Building the ship from its parts…'
       : `Loading the ship, about ${Math.round(downloadMb)} MB${total ? `… ${Math.round(100 * e.loaded / total)} %` : '…'}`;
   });
-  draco.dispose();
   model = gltf.scene;
-  model.traverse(o => {
-    if (o.name.startsWith('Assembly_') && !groups.has(o.name)) groups.set(o.name, o);
-    if (o.isMesh) {
-      for (const m of [].concat(o.material)) m.side = THREE.DoubleSide;   // the export turns back-face culling off
-      o.userData.material = o.material;
-      o.userData.visible = o.visible;
-      const node = nodeOf(o);
-      const id = node ? node.name : o.name;
-      if (!byId.has(id)) {
-        const r = { node, id, assembly: assemblyOf(o), group: '', sid: 'CTX', meshes: [], res: null };
-        byId.set(id, r);
-        records.push(r);
-      }
-      byId.get(id).meshes.push(o);
-    }
-  });
+  takeRecords(model);
   // The fractal shielding on the Brow's ram faces (shield.js); a missing pattern file leaves the exported finishes.
   const glsl = build?.shield_file ? await fetch(build.shield_file).then(r => r.ok ? r.text() : null).catch(() => null) : null;
   stats.shield_materials = patchShield(model, build?.shield, glsl);
-  stats.skin_materials = patchSkins(model, await loadSkin(THREE, build?.skin));
+  skinPattern = await loadSkin(THREE, build?.skin);
+  stats.skin_materials = patchSkins(model, skinPattern);
   dressCards(model, THREE);
   scene.add(model);
   box = new THREE.Box3().setFromObject(model);
@@ -1589,9 +1631,11 @@ async function load() {
   buildPanel();
   await loadDrive(build);
   keepStill();
+  insides = createInsides({ insides: build?.insides, fetchModel: loadModel, take: takeInsides });
   engineToggle.hidden = !build?.engine_file;
   fuelToggle.hidden = !build?.fuel_file;
   bladeToggle.hidden = !build?.blade_file;
+  if (namesAnInside(openedHash)) await insides.ask();
   const asked = openBookmark(openedHash);
   status.hidden = true;
   document.getElementById('still').remove();
@@ -1608,7 +1652,7 @@ async function load() {
   stats.ready_ms = Math.round(performance.now());
   window.wayfarer = { model, groups, camera, controls, frame, showSize, setCut, build, box, renderer, stats, records, byId, state,   // for inspection and the checks
                       style: () => appliedStyle, select: node => select(node ? byId.get(node.name || node) : null, { move: false }), update, pickAt,
-                      setStyle: chooseStyle, resetAppearance, showAll, frameSelection,
+                      setStyle: chooseStyle, lookInside, insidesAreHere: () => insides.here(), resetAppearance, showAll, frameSelection,
                       setScope: k => { scope = k; showPick(); }, holo: () => holo, selected: () => selected,
                       recordOf: o => byId.get(nodeOf(o)?.name), srgb, THREE, setDrive, sequence, driveTick, settleDrive, pickPart,
                       drive: () => ({ engines: { ...driveState.engines }, chosen: [...driveState.chosen], schedule: schedule.length,
@@ -1648,7 +1692,7 @@ function measure(paused) {
 }
 
 // Leaving releases the GPU context at once instead of waiting for garbage collection; a page restored from the back-forward cache reloads.
-window.addEventListener('pagehide', () => { renderer.setAnimationLoop(null); batches?.dispose(); wire?.dispose(); renderer.dispose(); renderer.forceContextLoss(); });
+window.addEventListener('pagehide', () => { renderer.setAnimationLoop(null); for (const own of batches) own.dispose(); wire?.dispose(); renderer.dispose(); renderer.forceContextLoss(); });
 window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 
 resize();
@@ -1663,6 +1707,7 @@ renderer.setAnimationLoop(() => {
   if (tickSize(now)) wake();
   if (slideOn(dt)) wake();
   if (controls.update()) wake();
+  insides.near(camera.position);
   (size?.comparison || cut)?.captions.place(camera, canvas.clientWidth, canvas.clientHeight);
   fixture?.place(camera, canvas.clientWidth, canvas.clientHeight);
   blade?.place(camera, canvas.clientWidth, canvas.clientHeight);

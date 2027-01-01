@@ -578,6 +578,7 @@ func _codex_groups() -> Array:
 		return groups
 	var exp: String = I.experience
 	var ess := []
+	var same := []
 	var rest := []
 	var ui := []
 	for i in I.ACTIONS.size():
@@ -588,12 +589,16 @@ func _codex_groups() -> Array:
 			ui.append(i)
 		elif exp != "" and exp in a.get("setup", []):
 			ess.append(i)
+		elif a.has("share") or not I.sharers_of(a.id).is_empty():
+			same.append(i)
 		else:
 			rest.append(i)
 	if not ess.is_empty():
 		groups.append(["NEEDED TO MOVE · " + str(I.EXPERIENCES[exp].name).to_upper(), ess])
+	if not same.is_empty():
+		groups.append(["THE SAME INSIDE, OUTSIDE AND AT THE HELM", same])
 	if not rest.is_empty():
-		groups.append([str(I.CONTEXTS.get(I.context, I.context)).to_upper(), rest])
+		groups.append(["ONLY HERE · " + str(I.CONTEXTS.get(I.context, I.context)).to_upper(), rest])
 	groups.append(["EVERYWHERE", ui])
 	return groups
 
@@ -781,6 +786,9 @@ const PREF_TEXT := {"PERSONAL": "Personal Induction: you choose the input for ea
 func _hint(key: String, what: String, role := "now") -> void:
 	hints.add_child(WfReviewGuide.chip(key, what, role))
 
+func _stands_beside_a_map() -> bool:
+	return get_tree().get_nodes_in_group(WfCornerMap.GROUP).any(func(map): return map.is_visible_in_tree())
+
 func _show() -> void:
 	if not is_inside_tree():
 		return
@@ -788,9 +796,9 @@ func _show() -> void:
 	dim.visible = modal
 	sheet.visible = state == "sound" or state == "codex" and _keyboard_fits()
 	panel.visible = modal and not sheet.visible
-	controls_button.visible = not modal and I.experience != "" and not I.compact()
+	sound_button.visible = not modal and I.experience != "" and not I.compact()
+	controls_button.visible = sound_button.visible and not _stands_beside_a_map()
 	controls_button.text = "Controls  %s" % I.label("ui.codex")
-	sound_button.visible = controls_button.visible
 	sound_button.text = "Sound: %s" % WfSound.value_text("on")
 	for c in buttons.get_children() + hints.get_children() + hints2.get_children():
 		c.queue_free()
@@ -861,7 +869,7 @@ func _show_setup(a: Dictionary) -> void:
 	title.text = "CONFIGURE YOUR CONTROLS\n%s · %d of %d" % [I.EXPERIENCES[setup_exp].name, setup_done.size() + 1, setup_done.size() + queue.size() + 1]
 	var have: bool = I.has_keyboard(I.bindings.get(current, []))
 	body.text = "Which key would you like to use to %s?\n%s%s\nPress it now; nothing is timed.%s" % [a.get("ask", str(a.name).to_lower()), a.what,
-		"\nThe same key works in both experiences." if not I.sharers_of(current).is_empty() else "",
+		"\nThe same key works in every experience." if not I.sharers_of(current).is_empty() else "",
 		("\nYour saved key from an earlier visit: %s." % I.label(current, true)) if have else ""]
 	if not I.persistent() or not I.storage_ok:
 		body2.visible = true

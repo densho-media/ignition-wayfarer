@@ -16,6 +16,8 @@ var view: WfHelmCamera = null
 var watch: WfDepartureWatch = null
 var solar: WfSolarView = null
 var map: WfFlightMap = null
+var ship_map: WfShipMap = null
+var corner_map: WfCornerMap = null
 var hud: Label = null
 var note: RichTextLabel = null
 var keys: RichTextLabel = null
@@ -101,6 +103,7 @@ func _ready() -> void:
 	solar.refresh()
 	aim_at_goal()
 	WfInput.context = "helm"
+	WfInput.begin("helm")
 	WfInput.touch_provider = touch_state
 	tree_exiting.connect(func(): WfInput.touch_provider = Callable(); WfInput.release_touch())
 	WfWebPage.scene("helm")
@@ -160,6 +163,7 @@ func resume() -> void:
 		part.visible = false
 	cam.make_current()
 	WfInput.context = "helm"
+	WfInput.begin("helm")
 	WfInput.touch_provider = touch_state
 	WfWebPage.scene("helm")
 	WfSession.enter("helm", ship, func(): return null)
@@ -195,6 +199,12 @@ func _hud() -> void:
 	map = WfVoyageMap.new() if model is WfVoyage else WfFlightMap.new()
 	map.setup(model)
 	texts.add_child(map)
+	var guide := WfHelmMapGuide.new(self)
+	corner_map = WfCornerMap.new(guide)
+	corner_map.wants_open.connect(toggle_ship_map)
+	texts.add_child(corner_map)
+	ship_map = WfShipMap.new(self, guide)
+	layer.add_child.call_deferred(ship_map)
 	_layout()
 	get_viewport().size_changed.connect(_layout)
 
@@ -231,6 +241,8 @@ func _layout() -> void:
 	hud.position = Vector2(left, WfInput.touch.text_top() if compact else EDGE_PX)
 	hud.custom_minimum_size.x = minf(wide, 420.0) if not compact else status_width()
 	hud.size = Vector2(hud.custom_minimum_size.x, 0)
+	corner_map.visible = not view_clear
+	corner_map.place(_corner_map_place(vs))
 	var side := clampf(minf(vs.x, vs.y) * 0.34, 120.0, 300.0) if vs.y >= 500.0 else 120.0
 	map.size = Vector2(side, side)
 	map.position = Vector2(left, vs.y - side - (EDGE_PX if compact else PAGE_BUTTONS_PX))
@@ -244,9 +256,20 @@ func _layout() -> void:
 		voyage_helm.desk.layout()
 		voyage_helm.table.layout()
 
+func _corner_map_place(screen: Vector2) -> Vector2:
+	var compact: bool = WfInput.compact()
+	return Vector2(screen.x - EDGE_PX - WfCornerMap.size_here().x - (float(WfInput.touch.safe[2]) if compact else 0.0),
+		WfInput.touch.text_top() if compact else EDGE_PX)
+
+func toggle_ship_map() -> void:
+	if ship_map.visible:
+		ship_map.close_map()
+	else:
+		ship_map.open()
+
 func status_width() -> float:
 	var vs := get_viewport().get_visible_rect().size
-	return minf(vs.x - hud.position.x - EDGE_PX, INF if WfInput.touch.narrow() else vs.x * WfHelmThumbs.STATUS_WIDEST_SHARE)
+	return minf(corner_map.position.x - hud.position.x - EDGE_PX, INF if WfInput.touch.narrow() else vs.x * WfHelmThumbs.STATUS_WIDEST_SHARE)
 
 func _place_bottom_texts() -> void:
 	var vs := get_viewport().get_visible_rect().size
@@ -352,7 +375,7 @@ func _process(dt: float) -> void:
 	hud.size.y = 0.0
 	if voyage_helm != null:
 		voyage_helm.thumbs.fit_the_status()
-	texts.visible = not (voyage_helm != null and voyage_helm.menu_open())
+	texts.visible = not (voyage_helm != null and voyage_helm.menu_open()) and not ship_map.visible
 	if keys.visible and _keys_text() != _keys_shown:
 		_layout()
 	_place_bottom_texts()
@@ -477,6 +500,12 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not WfInput.pressed(e):
 		return
 	var action: String = WfInput.action_of(e, ["helm"])
+	if action == "helm.ship_map" and not (voyage_helm != null and voyage_helm.menu_open()):
+		toggle_ship_map()
+		get_viewport().set_input_as_handled()
+		return
+	if ship_map.visible:
+		return
 	if WfAssignments.takes(action):
 		get_viewport().set_input_as_handled()
 		return
@@ -630,6 +659,8 @@ func next_test() -> void:
 func touch_state() -> Dictionary:
 	if model == null or not model.ok:
 		return {}
+	if ship_map != null and ship_map.visible:
+		return {"move": "", "look": false, "actions": [], "close": ["helm.ship_map", "Close"], "probe": touch_probe, "panels": ship_map.touch_panels()}
 	if view_clear:
 		return {"move": "", "look": true, "actions": [], "close": ["helm.clear", "Show all"], "probe": touch_probe, "panels": []}
 	if practice != null:
@@ -642,7 +673,7 @@ func touch_state() -> Dictionary:
 		["helm.guide", "Plan" if model.mode == "GUIDE" else "Guide", "game"]]
 	var menu := [["helm.camera", "Camera"], ["helm.clear", "Clear view"], ["helm.outside", "Outside"], ["helm.inside", "Inside"], ["helm.map", "Map"], ["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],
 		["helm.test", "Distance test" if test == null else "Next distance"], ["helm.reset", "New flight"]]
-	return {"move": "", "look": true, "actions": acts, "menu": menu, "probe": touch_probe, "panels": [hud, map, note]}
+	return {"move": "", "look": true, "actions": acts, "menu": menu, "probe": touch_probe, "panels": [hud, map, note, corner_map]}
 
 func touch_probe() -> Dictionary:
 	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear, "practice": practice.beat if practice != null else "", "chart": voyage_helm != null and voyage_helm.desk.visible, "next": voyage_helm.next_button() if voyage_helm != null else [],

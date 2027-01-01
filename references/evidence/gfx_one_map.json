@@ -1,0 +1,51 @@
+{
+ "task": "One hologram map in the walk, the spacewalk and the helm",
+ "class": "SW",
+ "machine": "cloud container, llvmpipe software renderer, 1280 x 720, 3D at half scale, Godot 4.7.2 native Compatibility",
+ "note": "Relative numbers only, never device performance. Same start view, 40 drawn frames each.",
+ "before": "ba5c953",
+ "performance": {
+  "walk_start_view": {
+   "before": {
+    "frame_ms_median": 303.4,
+    "frame_ms_p90": 335.1,
+    "draw_calls_median": 720,
+    "video_mb": 133.0
+   },
+   "after": {
+    "frame_ms_median": 316.1,
+    "frame_ms_p90": 362.4,
+    "draw_calls_median": 666,
+    "video_mb": 134.1
+   }
+  },
+  "walk_map_open": {
+   "before": {
+    "frame_ms_median": 140.7,
+    "frame_ms_p90": 154.8,
+    "draw_calls_median": 132
+   },
+   "after": {
+    "frame_ms_median": 159.4,
+    "frame_ms_p90": 186.3,
+    "draw_calls_median": 119
+   }
+  },
+  "spacewalk_start_view": {
+   "before": {
+    "frame_ms_median": 1103.5,
+    "frame_ms_p90": 1329.6,
+    "draw_calls_median": 7452,
+    "video_mb": 130.3
+   },
+   "after": {
+    "frame_ms_median": 1113.6,
+    "frame_ms_p90": 1292.2,
+    "draw_calls_median": 7456,
+    "video_mb": 131.9
+   }
+  }
+ },
+ "visual_quality": "One see-through ship with the visitor on it replaces the flat ring map in the walk, no map in the corner in the spacewalk, and a sky map only at the helm.",
+ "verdict": "Start views differ by 1 to 4 % at p90 spreads of about 10 to 20 %; the open map costs 13 % more per frame while the ship behind it is not drawn. No new download beyond scripts."
+}

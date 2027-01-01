@@ -1,4 +1,4 @@
-# Detail pack ra_clinic (docs/MODULES.md, issue #400): the clinic in the bay at 90 degrees of ring A. Switched off until the bay opens (#379, #401).
+# Detail pack ra_clinic (docs/MODULES.md, issue #400): the clinic in the bay at 90 degrees of ring A. In the ship since #401.
 # A walk-through scanner, a life-size figure whose seven layers are the seven Burnmods, and a treatment bed that holds its patient under spin, under
 # thrust and without either. The Burnmods are fiction (lab/studies/human-acceleration). Room sizes repeat [ring_bays] of the opened ship
 # (tests/test_rest_rooms.py).
@@ -6,7 +6,7 @@
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

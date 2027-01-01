@@ -3387,6 +3387,140 @@
    "thrust_n": 7.5
   }
  },
+ "refill": {
+  "status": "PROTOTYPE; the nitrogen the ship can spare for refills is OPEN",
+  "bottle_kg": 8.0,
+  "speeds_m_s": [
+   2.0,
+   1.5,
+   1.0,
+   0.6
+  ],
+  "turn_drift_m": 1.5,
+  "flight_n2_kg": 2.5,
+  "flight_bottle_kg": 3.4,
+  "flight_margin": 1.6,
+  "full_above_fraction": 0.95,
+  "change_from_m": 1.3,
+  "change_within_m": 0.12,
+  "change_speed_m_s": 0.05,
+  "change_s": 6.0,
+  "load_s": 20.0,
+  "empty_pair_kg": 16.0,
+  "full_pair_kg": 27.8,
+  "flight_usable_kg": 2.25,
+  "loaded_drone_kg": 60.06
+ },
+ "transport": {
+  "id": "Transport drone",
+  "status": "PROTOTYPE (Science Baseline: cold-gas thrusters, portable foot restraints on robot arms); no IGNITION owner row defines it",
+  "deck_m": [
+   1.7,
+   0.12,
+   3.4
+  ],
+  "centre_above_deck_m": 0.5,
+  "body_radius_m": 2.1,
+  "clearance_m": 2.2,
+  "feet_m": [
+   0.0,
+   0.05,
+   0.95
+  ],
+  "bed_m": [
+   [
+    -0.85,
+    0.85
+   ],
+   [
+    -1.62,
+    0.42
+   ]
+  ],
+  "bed_height_m": 1.2,
+  "payload_max_kg": 400.0,
+  "thruster_n": 200.0,
+  "thruster_corners_m": [
+   0.86,
+   0.28,
+   1.5
+  ],
+  "top_speed_m_s": 4.0,
+  "near_speed_m_s": 0.8,
+  "rise_speed_m_s": 0.35,
+  "brake_fraction": 0.6,
+  "turn_rate_deg_s": 14.0,
+  "turn_accel_deg_s2": 9.0,
+  "waits_below_m": 1.6,
+  "backs_off_m": 9.0,
+  "fast_forward_coming": 8,
+  "fast_forward_riding": 3,
+  "refill_s": 30.0,
+  "return_margin": 1.2,
+  "vessels": {
+   "n": 4,
+   "outer_d_m": 0.4,
+   "length_m": 1.7,
+   "wall_m": 0.022,
+   "volume_l": 612.09,
+   "n2_kg": 191.96,
+   "usable_kg": 172.764
+  },
+  "dry_kg": 650.0,
+  "loaded_kg": 1139.3,
+  "thrust_n": 686.5,
+  "feed_pa": 1400000.0,
+  "cradle": {
+   "tank": "Fuel_Tank_O2_He3",
+   "from_hatch_m": 16.0,
+   "deck_above_tank_m": 0.95,
+   "clears_the_tank_m": 7.0,
+   "out": [
+    0.0,
+    0.94495,
+    -0.32722
+   ]
+  },
+  "ways": {
+   "nodes": [
+    "104.86 6.89 -5.79",
+    "103.86 23.75 -19.93",
+    "103.86 35.24 -29.57",
+    "116.86 40.59 -14.05",
+    "116.86 33.97 -11.76"
+   ],
+   "edges": [
+    "131 132",
+    "132 133",
+    "134 135",
+    "73 133",
+    "65 133",
+    "74 133",
+    "72 133",
+    "81 133",
+    "89 133",
+    "66 133",
+    "64 133",
+    "82 133",
+    "90 133",
+    "74 134",
+    "73 134",
+    "82 134",
+    "90 134",
+    "81 134",
+    "89 134",
+    "66 134",
+    "65 134",
+    "75 134",
+    "98 134"
+   ],
+   "hatch": 131,
+   "moored": 135,
+   "closed": [
+    120
+   ]
+  }
+ },
  "ring_exit": {
   "status": "PROTOTYPE, SIMULATION_ONLY; the rails are drawn by the runtime only. Emergency and practice: stopping the ring stays the fallback",
   "rotor": "WF.ROTOR.1",

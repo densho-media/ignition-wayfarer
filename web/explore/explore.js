@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { applyHeroLook, HERO_SKY } from '../viewer/hero-look.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
+import { createInsides } from '../viewer/bay-insides.js';
 import { patchShield } from '../viewer/shield.js';
 import { loadSkin, patchSkins } from '../viewer/skin.js';
 import { createViewControls, showHelp } from '../viewer/view-controls.js';
@@ -246,6 +247,7 @@ if (renderer) {
     controls.update();
     if (!explore.model) return;
     if (cameraMovedSinceDrawn()) wake();
+    insides.near(camera.position);
     if (nowMs > activeUntilMs) return;
     renderer.render(scene, camera);
     drawnPosition.copy(camera.position);
@@ -608,6 +610,29 @@ if (renderer) {
   dockedSheet.addEventListener('change', () => { applySheetOffset(); wake(); });
 
 
+  let insides = createInsides({ insides: null });
+  const fetchModel = (file, onProgress) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(file, onProgress);
+
+  function dress(gltf, hidden, skin, nodes) {
+    gltf.scene.traverse((object) => {
+      if (hidden.has(object.name)) object.visible = false;
+      if (object.isMesh) for (const material of [].concat(object.material)) material.side = THREE.DoubleSide;
+    });
+    const dressed = patchSkins(gltf.scene, skin);
+    if (nodes) tagParts(gltf, nodeParts(nodes));
+    return dressed;
+  }
+
+  function takeInsides(gltf, skin) {
+    dress(gltf, new Set(), skin, parts?.insides_nodes);
+    explore.insidesBatches = batchStaticMeshes(gltf.scene, new Set(), BATCH_CELL_M);
+    scene.add(gltf.scene);
+    gltf.scene.updateMatrixWorld(true);
+    pickables.push(...collectPickables(gltf.scene));
+    explore.insides = gltf.scene;
+    setHighlight(explore.selected);
+  }
+
   async function load() {
     const build = await fetch('build.json', { cache: 'no-store' }).then((response) => {
       if (!response.ok) throw new Error(`build.json: HTTP ${response.status}`);
@@ -618,21 +643,14 @@ if (renderer) {
     const partsData = fetch(build.parts_file).then((response) => (response.ok ? response.json() : null)).catch(() => null);
     const shieldGlsl = build.shield_file && fetch(build.shield_file).then((response) => (response.ok ? response.text() : null)).catch(() => null);
     const skin = loadSkin(THREE, build.skin, '../viewer/');
-    const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(build.glb_file, (progress) => {
+    const gltf = await fetchModel(build.glb_file, (progress) => {
       status.textContent = `Loading the ship… ${Math.min(99, Math.round(100 * progress.loaded / build.glb_bytes))} %`;
     });
     const driveEffects = new Set(build.hidden_nodes);
-    gltf.scene.traverse((object) => {
-      if (driveEffects.has(object.name)) object.visible = false;
-      if (object.isMesh) for (const material of [].concat(object.material)) material.side = THREE.DoubleSide;
-    });
     explore.shieldMaterials = patchShield(gltf.scene, build.shield, shieldGlsl ? await shieldGlsl : null);
-    explore.skinMaterials = patchSkins(gltf.scene, await skin);
     parts = await partsData;
-    if (parts) {
-      partById = new Map(parts.parts.map((part) => [part.id, part]));
-      tagParts(gltf, nodeParts(parts.nodes));
-    }
+    if (parts) partById = new Map(parts.parts.map((part) => [part.id, part]));
+    explore.skinMaterials = dress(gltf, driveEffects, await skin, parts?.nodes);
     const batchStartedMs = performance.now();
     explore.batches = batchStaticMeshes(gltf.scene, driveEffects, BATCH_CELL_M);
     explore.batchMs = Math.round(performance.now() - batchStartedMs);
@@ -640,6 +658,8 @@ if (renderer) {
     gltf.scene.updateMatrixWorld(true);
     pickables = collectPickables(gltf.scene);
     shipBox = new THREE.Box3().setFromObject(gltf.scene);
+    const skinPattern = await skin;
+    insides = createInsides({ insides: build.insides, fetchModel, take: (rooms) => takeInsides(rooms, skinPattern) });
     shipRadiusM = shipBox.getSize(new THREE.Vector3()).length() / 2;
     resize();
     frameShip();

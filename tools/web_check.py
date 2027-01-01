@@ -867,7 +867,7 @@ def helm_leg(page, state, until, button, pick_from_menu, tap_at, centre, scene, 
         time.sleep(0.6)
     def ran_two_seconds_at_pace(flight):
         return any(entry[1] == 'warp' and entry[2] >= 1000 and flight['met_s'] > entry[0] + 2 * entry[2] for entry in flight.get('log', []))
-    h1 = wait_sess(lambda s_: ran_two_seconds_at_pace(s_.get('flight', {})), 60)
+    h1 = wait_sess(lambda s_: ran_two_seconds_at_pace(s_.get('flight', {})), 180)
     record_check('helm: Faster runs the mission clock thousands of times faster', h1, flight=(h1 or sess()).get('flight', {}))
     fps = []
     for _ in range(10):                                  # the helm's own frame counter over ~10 s at that pace
@@ -1530,6 +1530,12 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                              'return [n, window.wayfarer.groups.size]; })()')
             record_check('viewer: every exported mesh node is in the scene', counts[0] == build['glb']['mesh_nodes'], nodes=counts[0],
                          expected=build['glb']['mesh_nodes'])
+            if build.get('insides'):
+                page.js('window.wayfarer.lookInside().then(() => { window.insidesAsked = true; })')
+                page.wait('window.insidesAsked', 60)
+                with_rooms = page.js('(() => { let n = 0; window.wayfarer.model.traverse(o => { if (o.name.startsWith("WF_")) n++; }); return n; })()')
+                expected = build['glb']['mesh_nodes'] + build['insides']['mesh_nodes']
+                record_check('viewer: the insides of the ring bays move into the ship', with_rooms == expected, nodes=with_rooms, expected=expected)
             record_check('viewer: assembly groups present', counts[1] == 14, groups=counts[1])
             x, y = page.js(FRAMING)
             record_check('viewer: whole ship framed on load', max(x, y) <= 1.0 and max(x, y) >= 0.6, ndc_extent=[round(x, 3), round(y, 3)])

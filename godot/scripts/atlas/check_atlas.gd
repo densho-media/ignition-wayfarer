@@ -1,6 +1,6 @@
 class_name WfAtlasCheck
 extends RefCounted
-## The Atlas as a visitor uses it (-- --check-atlas --with-atlas --tour [--shots=DIR]): walk to its table, pick up every rule and try to break it,
+## The Atlas as a visitor uses it (-- --check-atlas --tour [--shots=DIR]): walk to its table, pick up every rule and try to break it,
 ## meet the rule of the berths in its bay, open the air unit, and find both kept in the session. Prints one WF_GODOT_ATLAS line and quits.
 
 const PATIENCE_FRAMES := 60 * 90

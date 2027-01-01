@@ -1,9 +1,7 @@
 class_name WfMakingPoints
 extends WfAtlasPoints
 ## The making rooms of ring B beside the machines and the Atlas (issue #402): every file in making/rooms is one (WfMakingRoom), found by its place on the ring.
-## Off until the bays are open (#403); --with-ring-b-making shows the panels before that, at the shut fronts of the bays.
 
-const PART_OF_THE_GAME := "ring-b-making"
 const ROOMS := "res://scripts/making/rooms"
 const NUMBERS := "res://generated/wf_ring_b_making.json"
 const CHEST_ABOVE_DECK_M := 0.9
@@ -12,7 +10,7 @@ var _circuit := {}
 var _making_check: WfMakingCheck = null
 
 static func of(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dictionary) -> WfMachinePoints:
-	return WfMakingPoints.new(by_name, layer, owner, manifest) if WfTrial.on(PART_OF_THE_GAME) else WfAtlasPoints.new(by_name, layer, owner, manifest)
+	return WfMakingPoints.new(by_name, layer, owner, manifest)
 
 func _init(by_name: Dictionary, layer: CanvasLayer, owner: Node, manifest: Dictionary) -> void:
 	super(by_name, layer, owner, manifest)

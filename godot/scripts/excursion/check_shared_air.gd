@@ -12,7 +12,7 @@ extends RefCounted
 const PARITY_WEB := ["isolate", "doorway", "watch_restore", "separate_reconnect"]
 const WANT := {"isolate": ["ISOLATE", "STABLE_RESIDUE"], "purge": ["ROUTE", "STABLE"], "separate": ["SEPARATE", "STABLE"],
 	"separate_late": ["SEPARATE", "CO2_LIMIT"], "nocontain": ["UNCONTAINED", "NOT_CONTAINED"]}
-const RECONNECT_H := {"separate": 4.0, "separate_late": 8.0}     # five sealed in sector 2 (the trainee stays at the bay): 0.5 % at about 6.4 h
+const RECONNECT_H := {"separate": 5.0, "separate_late": 16.0}
 
 var h: WfExcursion
 var sa: WfSharedAir
@@ -112,7 +112,7 @@ func _ui_says(action: String, label: String) -> void:
 	if sa.panel.visible:
 		return
 	var acts: Array = h.touch_state().get("actions", [])
-	if not acts.any(func(a): return a[0] == action and a[1] == label):
+	if not acts.any(func(a): return a[0] == action and a[1] == WfExcursion.on_a_button(label)):
 		fail("touch: no '%s' button for %s (%s)" % [label, action, str(acts)])
 
 func _use(label: String, done: Callable) -> void:

@@ -1,6 +1,6 @@
 class_name WfBayFronts
 extends RefCounted
-## The fronts of the opened ring bays: parked overhead while the rings turn steadily, down and latched whenever they do not. A front waits for whoever stands in its bay, unless the bay is sealed on purpose (WfRingExitRoom, WfFireDrill). Display only, PROTOTYPE values.
+## The fronts of the opened ring bays: parked overhead while the rings turn steadily, down and latched whenever they do not. The crew leaves the bays then and stays out of them (WfRingCrew). A front waits for whoever stands in its bay, unless the bay is sealed on purpose (WfRingExitRoom, WfFireDrill). Display only, PROTOTYPE values.
 
 const TRAVEL_S := 3.0
 const LATCHED := 1.0
@@ -38,13 +38,13 @@ func build(builder: WfExcursionBuild) -> void:
 
 func begin() -> void:
 	for bay in bays:
-		set_shut(bay, LATCHED if _wanted_shut() else 0.0)
+		set_shut(bay, LATCHED if wanted_shut() else 0.0)
 
 func step(dt: float) -> void:
 	if not _left_by_the_visitor.is_empty() and not (_host._at_a_console() and visitor_stands_in(_left_by_the_visitor)):
 		_left_by_the_visitor = {}
 	for bay in bays:
-		var goal := LATCHED if bay["sealed"] or _wanted_shut() and not is_occupied(bay) else 0.0
+		var goal := LATCHED if bay["sealed"] or wanted_shut() and not is_occupied(bay) else 0.0
 		if bay["shut"] != goal:
 			set_shut(bay, move_toward(bay["shut"], goal, dt / TRAVEL_S))
 
@@ -81,7 +81,10 @@ func beside() -> Dictionary:
 func all_latched() -> bool:
 	return bays.all(func(bay): return bay["shut"] == LATCHED)
 
-func _wanted_shut() -> bool:
+func waits_for(ring: int, place: Vector3) -> bool:
+	return bays.any(func(bay): return _stands_in(bay, ring, place, UNDER_THE_FRONT_M))
+
+func wanted_shut() -> bool:
 	return _host.ctl.ring_state != "ROTATING" or _host.ctl.queue.has("RINGS_SPIN_DOWN")
 
 func is_occupied(bay: Dictionary) -> bool:

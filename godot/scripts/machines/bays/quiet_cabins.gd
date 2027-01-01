@@ -19,7 +19,6 @@ func _init() -> void:
 	name = "Quiet cabin"
 	icon = "berths"
 	bay = "Prod_RA15_QUIET_Front_2"
-	stands_in = "Ring_1_Circ_Light_1_02"
 	sign_faces_x = -1.0
 
 func settle_in(points: WfMachinePoints) -> void:

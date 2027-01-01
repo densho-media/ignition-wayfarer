@@ -39,6 +39,7 @@ func furnish() -> void:
 		_rest.append(stage.global_transform.affine_inverse() * part.global_transform)
 	_neck = stage.middle_of(_head[0])
 	_head[1].material_override = WfShipPaint.glowing(EYES, 1.4, 0.3)
+	stage.tree_exiting.connect(func(): _head[1].material_override = null)
 	_alive = WfSenseAlive.new(turn_the_head)
 	stage.add_child(_alive)
 

@@ -15,7 +15,6 @@ func _init() -> void:
 	name = "Waste"
 	icon = "press"
 	bay = "Prod_RA_WASTE_Press"
-	stands_in = "Ring_1_Circ_Light_2_14"
 	reach_m = 2.4
 	sign_above_deck_m = 2.09
 

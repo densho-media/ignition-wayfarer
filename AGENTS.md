@@ -19,7 +19,7 @@ Each purpose and development stage has one place. Add no top-level folder withou
 | `src/wayfarer/` | pure modules, Blender generators (`components/`, `build/`), validation, presentation, shots, export |
 | `assets/` | the built `.blend` libraries of the approved ship (generated, not in Git) |
 | `tests/`, `tools/` | owner-number and invariant tests; the workflow commands |
-| `godot/`, `web/` | the walk and its runtime checks; the website (the WOS destinations Ship, Experience and Engineering; Engineering holds the questions, the records and Ship state) |
+| `godot/`, `web/` | the walk and its runtime checks; the website (the WOS destinations Ship, Experience, Equipment and Engineering; Engineering holds the questions, the records and Ship state) |
 | `references/` | the Science Baseline / Fiction Delta register (`fiction_deltas.toml`), the geometry baseline, `p1_*.json` reports the code writes, `evidence/` (kept study results); local-only captures and notes |
 | `runs/` | every run directory and `runs/renders/`; disposable, pruned per step 6 |
 | `lab/` | kept work that is not approved: `variants/` (alternative forms), `studies/` (numbers), `problems/` (engineering-problem maps); index in `lab/README.md` |
@@ -363,7 +363,7 @@ The website is the ship's interface, not a site about the ship: one ship, one op
   hardware, glow, scan lines or controls without a function. Fictional devices are profile labels on the web and HUD configurations in
   Godot, PROTOTYPE until canon names them.
 - **Show first, explain progressively, let people explore.** One interface for first-time and technical visitors: primary navigation by
-  intention (Ship, Experience, Engineering); an area's other pages behind one "More in …" button on every screen, never a second menu
+  intention (Ship, Experience, Equipment, Engineering); an area's other pages behind one "More in …" button on every screen, never a second menu
   row; no label, table or evidence before the visitor chooses; on a phone a back arrow and title give the parent page; actions in the workspace,
   utilities in the `?` sheet. Real project pictures with their class chip (MODEL, SIM, SCHEMATIC, ILLUSTRATIVE), one icon family, one
   sentence per card, one primary action per page; detail and sources behind disclosures but always one click away; optional dismissible
@@ -372,7 +372,7 @@ The website is the ship's interface, not a site about the ship: one ship, one op
   simulation data) load only when asked for; the budgets of `tools/web_export.py` and `docs/WEB_GRAPHICS.md`, the viewport matrix
   and a WCAG 2.1 AA axe-core pass hold (`docs/WOS.md` section 5). Keep monitoring real loading; raising a budget (the start page is
   96 kB raw, owner 2026-11-21) needs a measured investigation and a justification first.
-- **Owner-approved baseline.** The home page (one still picture, three buttons), the three destinations, the three levels (see, choose,
+- **Owner-approved baseline.** The home page (one still picture, one button a destination), the four destinations (Ship, Experience, Equipment, Engineering), the three levels (see, choose,
   go deeper; issue 84), mobile presentation and identity are approved: extend them, never redesign them. Remaining WOS work is tracked in TODO O.
 
 ## Science Baseline and Fiction Delta

@@ -59,6 +59,7 @@ var _stick_let_go_here := false
 var _fast_again_s := 0.0
 var _home_check_s := 0.0
 var _revisiting := false
+var _times := 1.0
 var _normal_ticks := Engine.physics_ticks_per_second
 
 func _init(h) -> void:
@@ -232,7 +233,7 @@ func _tick_stops(p: Vector3) -> void:
 			finished_s = WfSession.clock_s
 			host.say(summary())
 		else:
-			if not travelling:
+			if not travelling and not host.transport.engaged():
 				_look_at_stop(i)
 		_refresh()
 
@@ -250,22 +251,7 @@ func _clear(a: Vector3, b: Vector3, radius: float) -> bool:
 func _costs_to(node: int) -> Dictionary:
 	if _costs.has(node):
 		return _costs[node]
-	var cost := {node: 0.0}
-	var next := {}
-	var open := {node: true}
-	while not open.is_empty():
-		var here := -1
-		for i in open:
-			if here < 0 or cost[i] < cost[here]:
-				here = i
-		open.erase(here)
-		for j in _links[here]:
-			var c: float = cost[here] + (_nodes[here] as Vector3).distance_to(_nodes[j])
-			if c < float(cost.get(j, INF)):
-				cost[j] = c
-				next[j] = here
-				open[j] = true
-	_costs[node] = {"cost": cost, "next": next}
+	_costs[node] = WfShipPlan.cheapest_ways(node, _nodes, _links)
 	return _costs[node]
 
 func _join(p: Vector3, cost: Dictionary) -> int:
@@ -287,13 +273,25 @@ func path_to(cp: Dictionary) -> Array:
 	var p: Vector3 = host.suit.global_position
 	if _clear(p, cp["p"], FLIGHT_SPHERE_M):
 		return [p, cp["p"]]
-	var to_goal := _costs_to(int(cp["node"]))
+	return _leave_early(_pull_tight(_through_the_lanes(p, int(cp["node"]))))
+
+## The way between any two points round the ship, through the flight lanes where no straight flight is free.
+func route(from: Vector3, to: Vector3) -> Array:
+	if _clear(from, to, FLIGHT_SPHERE_M):
+		return [from, to]
+	var anywhere := {}
+	for i in _nodes.size():
+		anywhere[i] = 0.0
+	return _pull_tight(_through_the_lanes(from, _join(to, anywhere)) + [to])
+
+func _through_the_lanes(p: Vector3, goal_node: int) -> Array:
+	var to_goal := _costs_to(goal_node)
 	var node := _join(p, to_goal["cost"])
 	var pts := [p, _nodes[node]]
 	while to_goal["next"].has(node):
 		node = to_goal["next"][node]
 		pts.append(_nodes[node])
-	return _leave_early(_pull_tight(pts))
+	return pts
 
 func _pull_tight(pts: Array) -> Array:
 	var out := [pts[0]]
@@ -401,7 +399,8 @@ func toggle_travel() -> bool:
 		start()
 	_plan()
 	if cost()["kg"] > host.backpack.tank.usable():
-		host.say("Not enough nitrogen for this way at %.1f m/s: choose a slower speed (%s)." % [speed_m_s(), host.key("evaops.speed")], false)
+		host.say("Not enough nitrogen for this way at %.1f m/s: choose a slower speed (%s) or call your drone for full bottles (%s)." % [speed_m_s(),
+			host.key("evaops.speed"), host.key("evaops.help")], false)
 		return false
 	host.view_is_chosen = false
 	host.let_go_for_flight()
@@ -435,17 +434,18 @@ func toggle_fast() -> void:
 		else "Time runs normally all the way.")
 
 ## Time runs fast on the long stretches by itself and drops back near a stop, at a contact and inside a keep-out zone.
-func pace(dt: float, body: WfEvaBody, long_stretch: bool) -> void:
+func pace(dt: float, body: WfEvaBody, long_stretch: bool, times := float(spec["fast_forward"])) -> void:
 	if body.contacts > 0 or bool(host.hazard_now[body.kind].get("inside", false)):
 		_fast_again_s = FAST_AGAIN_AFTER_S
 	_fast_again_s = maxf(0.0, _fast_again_s - dt)
 	var wanted := time_runs_fast and long_stretch and _fast_again_s <= 0.0
-	if wanted != fast:
+	if wanted != fast or fast and times != _times:
 		fast = wanted
+		_times = times
 		_apply_time()
 
 func _apply_time() -> void:
-	var scale := float(spec["fast_forward"]) if fast else 1.0
+	var scale := _times if fast else 1.0
 	if Engine.time_scale == scale:
 		return
 	Engine.time_scale = scale
@@ -523,6 +523,18 @@ func _arrive() -> void:
 	host.frame_view()
 	_plan()
 
+## The transport drone let the astronaut off: at a stop of the round this is an arrival like any other.
+func brought_to(id: String, looking: Basis) -> void:
+	var stops := checkpoints.filter(func(cp): return cp["id"] == id)
+	if not touring or stops.is_empty() or host.suit.global_position.distance_to(stops[0]["p"]) > float(spec["reach_m"]):
+		_plan()
+		return
+	_revisiting = false
+	view_facing = looking
+	_look_at_stop(checkpoints.find(stops[0]))
+	host.frame_view()
+	_plan()
+
 func _facing_the_part(cp: Dictionary) -> Basis:
 	return _facing(((cp["look"] as Vector3) - (cp["p"] as Vector3)).normalized())
 
@@ -574,7 +586,7 @@ func step(dt: float) -> void:
 	if viewing >= 0 and p.distance_to(checkpoints[viewing]["p"]) > float(spec["reach_m"]) + STILL_AT_THE_STOP_M:
 		viewing = -1
 		_refresh()
-	if not travelling:
+	if not travelling and not host.transport.engaged():
 		_replan_s += dt
 		if _replan_s > 1.0:
 			if is_done(checkpoints[suggested]) and not complete():
@@ -587,6 +599,10 @@ func step(dt: float) -> void:
 func waypoint() -> Dictionary:
 	if WfAssignments.running("drone"):
 		return WfDroneRecovery.waypoint(host)
+	if host.transport.engaged():
+		return host.transport.waypoint()
+	if host.flight_goal.needs_the_backpack():
+		return host.flight_goal.waypoint()
 	if not touring:
 		if WfInspection.active():
 			return WfInspection.waypoint(host)

@@ -1,10 +1,10 @@
 # Detail pack ring_b_ship_brain (docs/MODULES.md): the computers that feel the ship, ring B at 45 degrees.
-# Switched off until the opened bay is in the ship (#397). Every value is a PROTOTYPE choice.
+# In the ship since #403. Every value is a PROTOTYPE choice.
 [pack]
 module = "WF-RING-B"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

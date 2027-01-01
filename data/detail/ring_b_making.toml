@@ -1,10 +1,10 @@
 # Detail pack ring_b_making (docs/MODULES.md): ring B's fabrication bay (135 degrees), lattice lab (150), drone dock (165) and burn deck (315).
-# Switched off until the opened bays are in the ship (#403). Every value is a PROTOTYPE choice.
+# In the ship since #403. Every value is a PROTOTYPE choice.
 [pack]
 module = "WF-RING-B"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

@@ -144,7 +144,7 @@ var hud_status := Label.new()
 var hud_check := WfKeyText.label(15)
 var hud_width := {}               # HUD label -> the widest it may get before its text wraps
 var _ring_seen := false
-var steps_open := false           # the shift's and the excursion's step list, folded into Map
+var _greeting := ""
 var ring_map: Control = null
 var learning: WfMachinePoints = null   # UJ-013 learning stations (WHAT / WHY / SHOW ME), from the package, and the machines' panels
 var equipment: WfEquipment = null # SYS-001 Phase 0 proof (`--systems`, #interior-systems): the ECLSS bay operates ring A's CO2 model
@@ -192,7 +192,8 @@ var mentor: WfHabitatMentor = null
 var ending: WfEnding = null
 var mentor_check: WfMentorCheck = null
 var crew_routines_check: WfCrewRoutinesCheck = null
-var ship_map: WfShipMap = null       # the 3D ship map (Map): the way to any checkpoint
+var ship_map: WfShipMap = null
+var map_goal := WfWalkGoal.new(self)
 var _map_holds_body := false
 var set_view: WfSetView = null
 var handholds: Array = []          # WF-6: the trunk's marked handholds (rig dynamics.stages.trunk.handholds) a free-floating hand closes on
@@ -238,9 +239,7 @@ func _start_tour() -> void:
 	door_light = WfDoorLight.new(self)
 	tour.take_up(WfSession.habitat.get("tour", {}))
 	_add_the_pointer()
-	ship_map = WfShipMap.new(self)
-	layer.add_child(ship_map)
-	say("Welcome aboard. The yellow marker leads you round both rings; go anywhere you like." if tour.done_count() == 0 else
+	_greet("Welcome aboard. The yellow marker leads you round both rings; go anywhere you like." if tour.done_count() == 0 else
 		"Welcome back: %d of %d places visited. The yellow marker leads to the next one." % [tour.done_count(), tour.checkpoints.size()])
 
 func _add_the_pointer() -> void:
@@ -742,7 +741,7 @@ func _opening_bands() -> void:
 		tag.font_size = 48
 		tag.pixel_size = 0.0022
 		tag.outline_size = 12
-		tag.modulate = WfShipMap.RING_COLORS[k]
+		tag.modulate = WfShipHologram.RINGS[k]
 		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		tag.position = centre + outward * wall_m * 0.8
 		world.add_child(tag)
@@ -1113,6 +1112,8 @@ func resume() -> void:
 			airlock_visit.arrive(ls)
 		else:
 			_trunk_at(WfAirlockVisit.LINE_ID, lines[WfAirlockVisit.LINE_ID].length())
+	if WfSession.walk.get("on", "") == WfHelmVisit.LINE_ID and not (move == "LINE" and line.id == WfHelmVisit.LINE_ID):
+		_trunk_at(WfHelmVisit.LINE_ID, lines[WfHelmVisit.LINE_ID].length())
 	_come_back_to_the_exit_room()
 	var inspecting := WfInspection.wants_airlock()
 	if inspecting:
@@ -1381,13 +1382,17 @@ func _unhandled_input(e: InputEvent) -> void:
 		"exc.helm":
 			WfSession.switch("helm")                 # WF-9: to the helm; the flight has been flying all along
 		"exc.next":
-			if tour != null:
+			if WfMapGoal.is_set():
+				WfMapGoal.forget()
+				say("The way there is no longer shown.")
+			elif tour != null:
 				tour.next_suggestion()
 		"exc.guide":
 			if tour != null:
 				tour.toggle_guide()
 			elif worker != null:
 				worker.guide_on = not worker.guide_on
+			map_goal.guide_on = _tour_or_worker().guide_on if _tour_or_worker() != null else not map_goal.guide_on
 		"exc.map":
 			if ship_map != null:
 				_toggle_ship_map()
@@ -1398,6 +1403,9 @@ func _unhandled_input(e: InputEvent) -> void:
 					_cycle_map()
 		_: return
 	get_viewport().set_input_as_handled()
+
+func _tour_or_worker():
+	return tour if tour != null else worker
 
 ## The ring map steps aside for a page on a phone (_page_hud); the ship map opens over it.
 func _map_can_show() -> bool:
@@ -1411,16 +1419,8 @@ func _toggle_ship_map() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		ship_map.open()
 
-## Map on the shift and the excursion: the ring map, then the step list with it, then neither. A phone and the trainings have no folded list.
 func _cycle_map() -> void:
 	_texts_read_again()
-	if not _ring_seen:
-		steps_open = not steps_open
-		return
-	if ring_map.visible and not steps_open and not _training() and not WfInput.compact():
-		steps_open = true
-		return
-	steps_open = false
 	ring_map.visible = not ring_map.visible
 
 func _hold_body_for_map() -> void:
@@ -1432,6 +1432,13 @@ func _hold_body_for_map() -> void:
 		walk_override = Vector3.INF
 		cmd_override = INF
 	_map_holds_body = open
+
+func _greet(text: String) -> void:
+	_greeting = text
+	say(text)
+
+func _is_greeting() -> bool:
+	return refusal_t > 0.0 and refusal == _greeting
 
 func say(text: String) -> void:
 	refusal = text
@@ -1663,15 +1670,11 @@ func forward_sign() -> float:
 	return -1.0 if view_along < 0.0 else 1.0
 
 func _route_sign() -> float:
-	if WfFirstShift.side_line() != "" and line.id == "BOARD":
-		return signf(float(line.marks[WfFirstShift.side_line()]) - ls)
-	if tour == null or tour.complete():
+	if side_line_wanted() != "" and line.id == "BOARD":
+		return signf(float(line.marks[side_line_wanted()]) - ls)
+	var goal := _zone_wanted()
+	if goal == "":
 		return 0.0
-	var next: Dictionary = tour.checkpoints[tour.suggested]
-	var goal: String = tour._goal_zone(next)
-	if goal == "SHIP" and tour.current_zone() == "SHIP":
-		next = tour.checkpoints[tour._first_open_from(tour.suggested + 1)]
-		goal = tour._goal_zone(next)
 	var goal_ring := WfFrames.ring_index("RING_" + goal.right(1))
 	if line.zone != "SHIP":
 		if goal == "ACCESS_" + line.zone.right(1):
@@ -1683,10 +1686,28 @@ func _route_sign() -> float:
 		return 1.0
 	return signf(float(line.marks["RING_B"]) - ls)
 
+## The side line of the trunk the visitor is led into, by the map or by the shift, "" where the way leads elsewhere.
+func side_line_wanted() -> String:
+	return map_goal.side_line() if map_goal.leads() else WfFirstShift.side_line()
+
+## The zone the visitor is led to, by the map or by the tour; past the trunk itself the tour looks on to its next place.
+func _zone_wanted() -> String:
+	if map_goal.leads():
+		return map_goal.goal_zone()
+	if tour == null or tour.complete():
+		return ""
+	var next: Dictionary = tour.checkpoints[tour.suggested]
+	if tour._goal_zone(next) == "SHIP" and tour.current_zone() == "SHIP":
+		next = tour.checkpoints[tour._first_open_from(tour.suggested + 1)]
+	return tour._goal_zone(next)
+
+func _leads_to_ring(k: int) -> bool:
+	return map_goal.wants_ring(k) if map_goal.leads() else tour != null and tour.wants_ring(k)
+
 func _forward_enters_ring_b() -> bool:
-	if tour == null or tour.complete() or line.id != "BOARD" or absf(ls - float(line.marks["RING_B"])) > 1e-3:
+	if _zone_wanted() == "" or line.id != "BOARD" or absf(ls - float(line.marks["RING_B"])) > 1e-3:
 		return false
-	return str(tour._goal_zone(tour.checkpoints[tour.suggested])).ends_with("_B")
+	return _zone_wanted().ends_with("_B")
 
 ## The line command: W/S along the line (the hands pull the body), or the check's command. The way is decided once when the key goes down
 ## and again only where the body changes lines, so a bend can never turn the body round under a held key.
@@ -1891,10 +1912,10 @@ func _catch_at_the_place_wanted(cmd: float, pace: float) -> float:
 	return OPENING_PACE_M_S
 
 func _place_wanted_on_the_rail() -> float:
-	if WfFirstShift.side_line() != "":
-		return float(line.marks[WfFirstShift.side_line()])
-	if tour != null:
-		return float(line.marks["RING_B"]) if tour.wants_ring(1) else -1.0
+	if side_line_wanted() != "":
+		return float(line.marks[side_line_wanted()])
+	if tour != null or map_goal.leads():
+		return float(line.marks["RING_B"]) if _leads_to_ring(1) else -1.0
 	return line.nearest_s(Vector3(worker.station_x, 0, 0)) if worker != null and worker.wants_the_station() else -1.0
 
 ## The line graph: the boarding line runs on into ring A's access at its aft end; an access line runs back into the boarding line at its start
@@ -2671,6 +2692,7 @@ func _follow_camera(look: Basis, up: Vector3, dt: float) -> Transform3D:
 		if room != "":
 			follow_cam.open_room()
 	var at := actor.global_position + up * float(loco_params.get("camera_height_m", 0.55))
+	follow_cam.thing_to_see = ring_places.place_in_reach() if move == "WALK" and ring_places != null and ring_places.use_label() != "" else Vector3.INF
 	return follow_cam.follow(get_world_3d().direct_space_state, actor.get_rid(), at, look, up,
 		float(loco_params.get("camera_distance_m", 2.4)), dt)
 
@@ -3122,14 +3144,23 @@ func _hud() -> void:
 		box.visible = false
 	hud_status.autowrap_mode = TextServer.AUTOWRAP_OFF
 	hud_status.modulate = Color(1, 1, 1, 0.75)
-	ring_map = WfExcursionMap.new()
-	ring_map.host = self
-	ring_map.position = Vector2(1280 - 250, 12)
-	ring_map.size = Vector2(238, 238)
+	if training_requested():
+		ring_map = WfExcursionMap.new()
+		ring_map.host = self
+		ring_map.size = Vector2(238, 238)
+	else:
+		_ship_map()
 	ring_map.visible = false
 	layer.add_child(ring_map)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+
+func _ship_map() -> void:
+	var guide := WfWalkMapGuide.new(self)
+	ring_map = WfCornerMap.new(guide)
+	ring_map.wants_open.connect(_toggle_ship_map)
+	ship_map = WfShipMap.new(self, guide)
+	layer.add_child.call_deferred(ship_map)
 
 func _layout() -> void:
 	var sz := get_viewport().get_visible_rect().size
@@ -3149,15 +3180,21 @@ func _layout() -> void:
 		hud_prompt.position.x = 12.0
 		hud_check.visible = false
 		hud_status.visible = false
-		var map_side := 150.0 if _training() else WfExcursionMap.PHONE_SIDE_PX
-		ring_map.size = Vector2(map_side, map_side)
+		if ring_map is WfExcursionMap:
+			ring_map.size = Vector2(150, 150)
 		var map_y := 74.0
 		if WfInput.touch != null:                 # under the touch utility row (an upright phone drops it below the page's Exit row)
 			map_y = maxf(map_y, WfInput.touch.text_top())
-		ring_map.position = Vector2(sz.x - 12.0 - map_side, map_y)
+		_place_the_map(Vector2(sz.x - 12.0, map_y))
 		return
 	hud_width = {hud_goal: minf(760.0, sz.x - 290.0), hud_prompt: minf(900.0, sz.x - 36.0 - (WfMentorCard.WIDE_PX + 48.0 if mentor != null and mentor.card.visible else 0.0)), hud_check: 420.0}
-	ring_map.position = Vector2(sz.x - 250, 12)
+	_place_the_map(Vector2(sz.x - 12, 12))
+
+func _place_the_map(top_right: Vector2) -> void:
+	if ring_map is WfCornerMap:
+		ring_map.place(top_right - Vector2(WfCornerMap.size_here().x, 0))
+	else:
+		ring_map.position = top_right - Vector2(ring_map.size.x, 0)
 
 ## Text into a HUD box no wider than its words; it wraps at the box's widest (hud_width).
 func _show_text(box: RichTextLabel, plain: String) -> void:
@@ -3236,27 +3273,29 @@ func _busy_with_one_thing() -> bool:
 		return false
 	return _held_by_a_place() or _in_the_suit_room() or _at_a_console() or _reads_a_prompt() or _page() != null and (mentor == null or _page() != mentor.card)
 
-## In front of a machine or in one of the ring's places, before the first press.
+## In front of a machine, at the Atlas or in one of the rooms, before the first press.
 func _reads_a_prompt() -> bool:
 	if _page() != null or not _something_to_do_here() or mentor != null and mentor.has_the_word():
 		return false
-	return _walk_target() == WfRingPlaces.WALK_TARGET or learning != null and learning.is_machine(_learning_in_reach())
+	return _walk_target() in [WfLivingRooms.WALK_TARGET, WfRingPlaces.WALK_TARGET] or learning != null and learning.stands_in_a_bay(_learning_in_reach())
 
 ## On a phone a page takes the band between the top row and the touch buttons (WfPagePanel): the goal, prompt and map step aside while
 ## it is open (the page names the step and the next action, the touch buttons the actions) and come back when it closes. The player's
 ## own Map choice is kept.
 func _page_hud() -> void:
-	if not _ring_seen and ring_index() >= 0:
+	if not _ring_seen and (ring_index() >= 0 or ring_map is WfCornerMap):
 		_ring_seen = true
 		ring_map.visible = true
 	var one_thing := _busy_with_one_thing()
-	var hide := WfInput.compact() and _page() != null or one_thing or ending.showing or _tour_sight() != null and _tour_sight().is_open()
-	hud_goal.visible = not hide
-	hud_prompt.visible = not hide or (_held_by_a_place() or _in_the_suit_room() or _reads_a_prompt()) and _page() == null
-	hud_status.modulate.a = 0.0 if one_thing else 1.0
+	var greeting := _is_greeting()
+	var hide := WfInput.compact() and _page() != null or one_thing or greeting or ending.showing or _tour_sight() != null and _tour_sight().is_open()
+	var among_the_suits := _in_the_suit_room() and _page() == null
+	hud_goal.visible = not hide or among_the_suits and map_goal.leads()
+	hud_prompt.visible = not hide or (greeting or _held_by_a_place() or _in_the_suit_room() or _reads_a_prompt()) and _page() == null
+	hud_status.modulate.a = 0.0 if one_thing or greeting else 1.0
 	if tour_pointer != null:
 		tour_pointer.visible = not one_thing
-	var hide_map := hide or WfInput.compact() and move != "WALK"
+	var hide_map := hide and not among_the_suits or ship_map != null and ship_map.visible or WfInput.compact() and move != "WALK" and ring_map is WfExcursionMap
 	if hide_map and ring_map.visible:
 		ring_map.visible = false
 		map_hidden_by_page = true
@@ -3316,13 +3355,15 @@ func _goal_text() -> String:
 		return "Undocking and spinning up the rings" if ctl.target == "COAST" else "Stopping the rings and docking"
 	if WfAssignments.under_way() != "":
 		return WfAssignments.goal_line()
+	if map_goal.leads():
+		return map_goal.goal_text()
 	if tour != null:
 		return tour.goal_text()
 	var line_out := _excursion_goal()
 	if worker != null:
 		var outside := WfInspection.walk_goal(self) if WfInspection.selected() and (worker.complete() or WfFirstShift.under_way()) else ""
 		line_out = outside if outside != "" else worker.goal_text()
-	return line_out if WfInput.compact() else "%s   %s %s" % [line_out, key("exc.map"), "hide steps" if steps_open else "steps"]
+	return line_out
 
 func _homeward() -> bool:
 	return progress.values().any(func(rec): return rec["back"] and not rec["returned"])
@@ -3350,8 +3391,8 @@ func walked_percent(k: int) -> float:
 
 ## Whether the visitor on ring k's access line is heading down to its deck: where the tour leads, else until the ring has been walked round.
 func _goes_down(k: int) -> bool:
-	if tour != null and not tour.complete():
-		return tour.wants_ring(k)
+	if _zone_wanted() != "":
+		return _leads_to_ring(k)
 	return worker == null and not progress["RING_" + "AB"[k]]["circuit"]
 
 func _hold_key(way: float) -> String:
@@ -3369,6 +3410,8 @@ func _step_text() -> String:
 			return ""
 		if _at_a_shut_ladder():
 			return "The hatch above this ladder is shut. The way up is in %s." % WfDeckWay.ladder_room(self, WfFrames.ring_index(walk_zone))
+		if map_goal.leads():
+			return map_goal.deck_step()
 		if tour != null:
 			return tour.deck_step()
 		if worker != null:
@@ -3376,7 +3419,7 @@ func _step_text() -> String:
 		return "Walk back to the ladder." if progress[walk_zone]["circuit"] else ""
 	if _side_visit() != null:
 		return _side_visit().step_text()
-	if worker != null and worker.step_text() != "":
+	if worker != null and worker.step_text() != "" and not map_goal.leads():
 		return worker.step_text()
 	if move == "FLOAT":
 		return "Nothing slows you now: catch a rail before you drift on." if actor.grip == null else ""
@@ -3418,25 +3461,25 @@ func _trunk_step() -> String:
 			else "Press %s: Wayfarer undocks and its rings start to turn." % key("exc.ops")
 	if tour == null and _homeward():
 		return "Press %s: the rings stop and Wayfarer docks." % key("exc.ops")
-	if tour != null and tour.complete():
+	if tour != null and tour.complete() and not map_goal.leads():
 		return ""
-	if WfFirstShift.side_line() != "":
+	if side_line_wanted() != "":
 		return _step_to_the_side_line()
-	if ring_b_in_reach() and (tour == null or tour.wants_ring(1)):
+	if ring_b_in_reach() and (tour == null and not map_goal.leads() or _leads_to_ring(1)):
 		return "Press %s: float into ring B's violet opening right beside you." % key("exc.use")
-	if tour != null and tour.wants_ring(1):
+	if _leads_to_ring(1):
 		return "Hold %s: float to the violet opening of ring B." % _hold_key(signf(float(line.marks["RING_B"]) - ls))
-	if tour != null and tour.wants_ring(0):
+	if _leads_to_ring(0):
 		return "Hold %s: float to the blue opening of ring A at the end of the trunk." % _hold_key(1.0)
 	return "The violet opening leads to ring B, the blue one at the end of the trunk to ring A."
 
 func _step_to_the_side_line() -> String:
-	var to_the_helm := WfFirstShift.side_line() == WfHelmVisit.LINE_ID
+	var to_the_helm := side_line_wanted() == WfHelmVisit.LINE_ID
 	var visit: Node3D = helm_visit if to_the_helm else airlock_visit
-	var place := "helm room" if to_the_helm else "EVA airlock"
+	var place := "helm room" if to_the_helm else "suit room" if WfSuitRoomPlan.on() else "EVA airlock"
 	if visit != null and visit.in_reach():
 		return "Press %s: into the %s." % [key("exc.use"), place]
-	return "Hold %s: float to the %s." % [_hold_key(signf(float(line.marks[WfFirstShift.side_line()]) - ls)), place]
+	return "Hold %s: float to the %s." % [_hold_key(signf(float(line.marks[side_line_wanted()]) - ls)), place]
 
 func ring_b_in_reach() -> bool:
 	return move == "LINE" and line.id == "BOARD" and branch_to < 0.0 and absf(ls - float(line.marks["RING_B"])) < BRANCH_REACH_S
@@ -3548,7 +3591,7 @@ func _touch_controls() -> Dictionary:
 	if actor == null:
 		return {}
 	if ship_map != null and ship_map.visible:
-		return {"move": "", "look": false, "actions": [], "close": ["exc.map", "Close"], "probe": touch_probe, "panels": [ship_map.go, ship_map.zoom]}
+		return {"move": "", "look": false, "actions": [], "close": ["exc.map", "Close"], "probe": touch_probe, "panels": ship_map.touch_panels()}
 	if _page() is WfChartTable:
 		return {"move": "", "look": false, "actions": [], "close": ["exc.use", "Close"], "probe": touch_probe, "panels": [_page()]}
 	if _at_a_console():
@@ -3559,39 +3602,39 @@ func _touch_controls() -> Dictionary:
 	var acts := []
 	var u := use_label()
 	if u != "":
-		acts.append(["exc.use", _on_a_button(u), "primary_game"])
+		acts.append(["exc.use", on_a_button(u), "primary_game"])
 	var listens := mentor != null and mentor.has_the_word()
 	if ship_ops != null:
 		if ship_ops.ops_label() != "":
-			acts.append(["exc.ops", _on_a_button(ship_ops.ops_label()), "game"])
+			acts.append(["exc.ops", on_a_button(ship_ops.ops_label()), "game"])
 	elif shared_air != null:
 		if shared_air.ops_label() != "":
-			acts.append(["exc.ops", _on_a_button(shared_air.ops_label()), "game"])
+			acts.append(["exc.ops", on_a_button(shared_air.ops_label()), "game"])
 	elif deadship != null:
 		if deadship.ops_label() != "":
-			acts.append(["exc.ops", _on_a_button(deadship.ops_label()), "game"])
+			acts.append(["exc.ops", on_a_button(deadship.ops_label()), "game"])
 	elif equipment != null and move == "WALK" and equipment.in_reach(actor.global_position, walk_zone):
-		acts.append(["exc.ops", _on_a_button(equipment.op_label()), "game"])
+		acts.append(["exc.ops", on_a_button(equipment.op_label()), "game"])
 	if ending.showing:
-		return {"move": "1d" if move == "LINE" else "2d", "look": false, "actions": [["exc.use", _on_a_button(u), "primary_game"], ["exc.ops", "Back inside", "game"]],
+		return {"move": "1d" if move == "LINE" else "2d", "look": false, "actions": [["exc.use", on_a_button(u), "primary_game"], ["exc.ops", "Back inside", "game"]],
 			"menu": [["exc.eva", "Outside"], ["exc.helm", "Helm"]], "stick_hint": "back inside", "probe": touch_probe, "panels": [ending.card]}
 	if _held_by_a_place():
 		if ring_places.ops_label() != "":
-			acts.append(["exc.ops", _on_a_button(ring_places.ops_label()), "game"])
+			acts.append(["exc.ops", on_a_button(ring_places.ops_label()), "game"])
 		return {"move": "", "look": true, "actions": acts, "probe": touch_probe, "panels": [hud_prompt].filter(_can_be_read)}
 	if mentor != null and mentor.ops_label() != "":
-		acts.append(["exc.ops", _on_a_button(mentor.ops_label()), "game"])
+		acts.append(["exc.ops", on_a_button(mentor.ops_label()), "game"])
 	elif ring_places != null and ring_places.ops_label() != "":
-		acts.append(["exc.ops", _on_a_button(ring_places.ops_label()), "game"])
+		acts.append(["exc.ops", on_a_button(ring_places.ops_label()), "game"])
 	elif airlock_visit != null and airlock_visit.ops_label() != "":
-		acts.append(["exc.ops", _on_a_button(airlock_visit.ops_label()), "game"])
+		acts.append(["exc.ops", on_a_button(airlock_visit.ops_label()), "game"])
 	elif move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
 		if ctl.mode == "DOCKED" or tour == null:
 			acts.append(["exc.ops", "Undock" if ctl.mode == "DOCKED" else "Dock", "game"])
 	if move == "WALK" and not _training() and not listens:
 		acts.append(["exc.jump", "Jump", "game"])
 	elif float_push_label() != "":
-		acts.append(["exc.jump", _on_a_button(float_push_label()), "game"])
+		acts.append(["exc.jump", on_a_button(float_push_label()), "game"])
 	var now := {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts,
 		"menu": [["exc.map", "Map"]] if _map_can_show() else [],
 		"stick_hint": ("climb / down" if on_ladder() else "up / down") if move == "LINE" else "walk",
@@ -3602,7 +3645,7 @@ func _touch_controls() -> Dictionary:
 		now["local"] = more["local"]
 	return now
 
-static func _on_a_button(label: String) -> String:
+static func on_a_button(label: String) -> String:
 	var words := label.trim_prefix("Use · ").trim_prefix("Ops · ")
 	return words.left(1).to_upper() + words.substr(1)
 
@@ -3758,7 +3801,7 @@ func _tell_about_the_spin(g: float) -> void:
 		say("You feel %s: running with the ring's spin makes you heavier, against it lighter." % ("heavier" if g > _g_standing else "lighter"))
 
 func _tell_about_learning_points() -> void:
-	if _learning_told or _training() or _learning_in_reach() < 0 or learning.is_machine(_learning_in_reach()):
+	if _learning_told or _training() or _walk_target() != "" or _learning_in_reach() < 0 or learning.is_machine(_learning_in_reach()):
 		return
 	_learning_told = true
 	say("This is a learning point: a console that explains itself.")
@@ -3783,8 +3826,7 @@ func _update_hud() -> void:
 	if ship_ops != null and ship_ops.verified:
 		lines_out.append_array(ship_ops.lines())
 		ship_ops.update_panel(get_viewport().get_visible_rect().size)
-	if steps_open:
-		lines_out = _step_list()
+	map_goal.step()
 	if tour != null:
 		tour.sight.update_card(get_viewport().get_visible_rect().size)
 	if mentor != null:
