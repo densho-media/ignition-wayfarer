@@ -88,7 +88,7 @@
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --fs-xs: 12px; --fs-s: 13px; --fs-m: 15px; --fs-l: 18px;
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 36px; --space: clamp(48px, 7vw, 88px);
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 36px; --space: clamp(40px, 4vw, 60px);
   --r-1: 4px; --r-2: 8px;
   --dur: 160ms;
   font: var(--fs-m)/1.55 var(--font);
@@ -105,7 +105,7 @@ a { color: var(--link); text-decoration: none; text-underline-offset: 2px; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
-.wrap { max-width: 1112px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) 16px 48px; min-height: 100vh; display: flex; flex-direction: column; gap: var(--space); }
+.wrap { max-width: 1112px; margin: 0 auto; padding: clamp(20px, 2.5vw, 36px) 16px 48px; min-height: 100vh; display: flex; flex-direction: column; gap: var(--space); }
 
 .eyebrow { margin: 0; font-size: 13px; color: var(--muted); }
 h1 { margin: 4px 0 8px; font-size: clamp(26px, 5vw, 42px); letter-spacing: 0; font-weight: 600; color: var(--ink-strong); line-height: 1.12; text-wrap: balance; }
@@ -340,15 +340,16 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .wos-journey .dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--line-strong); }
 .wos-journey .dots i.seen { background: var(--muted); border-color: var(--muted); }
 .wos-journey .dots i.cur { background: var(--action); border-color: var(--action); }
-.wos-journey .jn { margin-left: auto; font-weight: 600; white-space: nowrap; }
+.wos-journey .jn { margin-left: auto; font-weight: 600; min-width: 0; text-align: right; }
 .wos-journey .jp .wos-i { transform: rotate(180deg); }
 .wos-journey .wos-i { width: 14px; height: 14px; vertical-align: -2px; }
 @media (max-width: 699px) { .wos-journey .jl, .wos-journey .dots { display: none; } .wos-journey button { padding: 4px 10px; } }
 
 /* Module pages (Overview, Simulations, Status): an OS workspace, full width, a reading width for prose only. */
 
-.wos-page { display: flex; flex-direction: column; gap: var(--space); padding: clamp(24px, 4vw, 56px) max(16px, env(safe-area-inset-right, 0px)) 28px max(16px, env(safe-area-inset-left, 0px)); }
+.wos-page { display: flex; flex-direction: column; gap: var(--space); padding: clamp(20px, 2.5vw, 36px) max(16px, env(safe-area-inset-right, 0px)) 28px max(16px, env(safe-area-inset-left, 0px)); }
 .wos-page h2 { display: flex; align-items: baseline; gap: 12px; }
+:is(.wrap, .wos-page) > header:not(.q-head, :only-child) { margin-bottom: calc(24px - var(--space)); }
 .wos-head h1 { margin: 0 0 8px; }
 .wos-head .lead { margin: 0; font-size: 18px; max-width: 60ch; }
 .wos-cols { display: grid; gap: 16px; }
@@ -494,9 +495,19 @@ html.wos-focus .wos-exit { display: inline-grid; }
   text-underline-offset: 4px; text-decoration-color: var(--control-edge); }
 .scene-act > a:not(.button):hover, .quiet:hover { color: var(--ink-strong); text-decoration-color: currentColor; }
 
+/* The first screen shows the first line of what lies below it (docs/WOS.md section 10). */
+.scenes { --next-line: 64px; }
+.wos-launch > .scene, .scene:has(+ .more) { min-height: max(356px, calc(100svh - var(--bar-h) - var(--nav-h) - var(--next-line))); }
+.wos-launch > .mores, .wall > .mores { padding-top: 0; }
+.scene:has(~ .sets) { min-height: max(300px, calc(0.58 * (100svh - var(--bar-h) - var(--nav-h)))); }
+
 /* A wall shows every scene of a page at once, each as a card that is one large link (Experience). */
 .wall { display: grid; gap: 8px; padding: 8px; grid-template-columns: repeat(3, 1fr); grid-template-rows: 5fr 4fr;
   min-height: calc(100svh - var(--bar-h) - var(--nav-h)); }
+.wall:has(> .mores) { grid-template-rows: 5fr 4fr auto; min-height: 0; grid-auto-rows: auto; }
+.wall > .mores { grid-column: 1 / -1; }
+.wall:has(> .mores) > .scene:nth-of-type(-n + 3) { height: calc(5 / 9 * (100svh - var(--bar-h) - var(--nav-h) - var(--next-line) - 24px)); }
+.wall:has(> .mores) > .scene:nth-of-type(n + 4) { height: calc(4 / 9 * (100svh - var(--bar-h) - var(--nav-h) - var(--next-line) - 24px)); }
 .wall .scene { min-height: 236px; border-radius: var(--r-2); }
 .wall .scene::before { background: linear-gradient(to top, rgba(5, 7, 11, 0.94) 0, rgba(5, 7, 11, 0.74) 42%, transparent 82%); }
 .wall .scene-pic { transition: transform 400ms; }
@@ -509,7 +520,11 @@ html.wos-focus .wos-exit { display: inline-grid; }
 .wall .scene-act :is(.button, button) { min-height: 44px; padding: 0 20px; font-size: 16px; text-decoration: none; }
 .wall .scene-act > .button::after { content: ""; position: absolute; inset: 0; }
 .wall .scene-act > a:not(.button) { position: relative; z-index: 1; }
-@media (max-width: 999px) and (min-height: 520px) { .wall { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); } }
+@media (max-width: 999px) and (min-height: 520px) {
+  .wall { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .wall:has(> .mores) { grid-template-rows: none; }
+  .wall:has(> .mores) > .scene:nth-of-type(n) { height: calc((100svh - var(--bar-h) - var(--nav-h) - var(--next-line) - 32px) / 3); }
+}
 @media (max-width: 699px), (max-height: 519px) {
   .wall .scene { min-height: 160px; }
   .wall .scene::before { background: linear-gradient(to top, rgba(5, 7, 11, 0.94) 0, rgba(5, 7, 11, 0.72) 62%, transparent 96%); }

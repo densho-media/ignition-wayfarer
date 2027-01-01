@@ -8,6 +8,7 @@ const across = (...groups) => Math.round(2 * sim().reachM(groups) / 10) * 10;
 const kilometres = (...groups) => (sim().reachM(groups) / 1000).toFixed(1);
 
 askQuestion({
+  controls: '.ctools', below: 'the problem in words',
   steps: [
     { where: 'engines', say: 'We drew the ship first. Then we calculated what its engine would really need, and some of it is still missing.' },
     { ...FICTION, go: 'See the magnets', say: () => `The engine needs huge magnets to hold its fire. The largest ring is ${across('fdp1_nozzle')} metres wide, and nobody has built one like it.`, show: show('P04') },

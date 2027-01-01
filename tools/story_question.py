@@ -66,7 +66,7 @@ def arrange(body, simulation, following, up):
               f'<a class="button" id="q-onward" href="{up}simulations/" hidden>Choose another question</a>')
     return f'''<header class="q-head"><h1>{simulation["title"]}</h1></header>
 <div class="q" id="q" data-mode="steps">
-<div class="q-labhead"><h2>The full lab</h2><button type="button" class="secondary" id="q-steps">Back to the steps</button></div>
+<div class="q-labhead"><h2><span aria-hidden="true">{simulation["title"]}</span> The full lab</h2><button type="button" class="secondary" id="q-steps">Back to the steps</button></div>
 {with_poster(mark_picture(picture), simulation['thumb'], up)}
 <div class="q-guide">
 <div class="q-words"><p class="q-say" id="q-say" aria-live="polite"></p><p class="q-ask" id="q-ask"></p></div>

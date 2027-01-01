@@ -11,6 +11,7 @@ const orderStop = day => ({ day, order: Z => sim().act(Z, 'shutdown') });
 const pull = (day, pair) => ({ day, order: Z => sim().act(Z, 'force', pair) });
 
 askQuestion({
+  controls: '#ig-actions', below: 'ship log and time',
   steps: [
     { where: 'engines', say: 'The four engines at the back will burn for the first time. You have to start them, and to stop them again.' },
     { ...FICTION, go: 'Take the couch', say: 'You lie in the pilot’s couch, just before the very first start of the drive. The screen shows the four engines.', show: () => sim().tell({}) },

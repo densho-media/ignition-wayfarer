@@ -9,6 +9,7 @@ const START = 1, OFF = 19, GLIDE = 23, TURN = 36, TURNED = 41, BRAKE = 45, STOP 
 const days = phase => Math.round(sim().days('ref', phase));
 
 askQuestion({
+  below: 'flight phases and options',
   steps: [
     { ...FICTION, say: () => `First the engines push for ${days('ACCELERATION')} days. The ship gets faster and faster.`, show: () => sim().tell({ from: START, to: OFF - 1, seconds: 8 }) },
     { ...FICTION, go: 'Switch the engines off', say: 'Now the ship just glides. In space there is no air, so nothing slows it down.', show: () => sim().tell({ from: OFF - 0.5, to: GLIDE, seconds: 4 }) },
