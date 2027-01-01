@@ -85,7 +85,7 @@ func _look(walk, at: Vector3) -> void:
 
 func _press(scene, label: String, id := "exc.use") -> bool:
 	var offers: Array = scene.touch_state().get("actions", []) + scene.touch_state().get("utility", []) + scene.touch_state().get("menu", [])
-	if not offers.any(func(act): return act[0] == id and (label == "" or act[1] in [label, WfExcursion._on_a_button(label)])):
+	if not offers.any(func(act): return act[0] == id and (label == "" or act[1] in [label, WfExcursion.on_a_button(label)])):
 		fail("nothing offers '%s' (%s)" % [label, offers.map(func(act): return act[1])])
 		return false
 	if by_keys:

@@ -9,6 +9,8 @@ const SAYS_PX := 34.0
 const SPIN_S := 9.0
 const RIM := {"lighter": 0.07, "heavier": 0.13}
 const SHIP_TURNS_S := 12.0
+const SHIP_BAND_PX := 96.0              # between the two rings on an upright phone
+const LARGEST_SHIP_PX := 26.0
 
 var _rings: WfRingMatch
 var _at := {}
@@ -23,9 +25,14 @@ func arrange(places: Array, within: Rect2) -> void:
 	upright = within.size.y > within.size.x
 	area = within
 	var free := Rect2(within.position, within.size - Vector2(0, LEVER_ROOM_PX))
-	_px = minf(free.size.x * 0.21, (free.size.y - SAYS_PX) * (0.3 if upright else 0.46))
-	for i in RINGS.size():
-		_at[RINGS[i]] = free.position + Vector2(free.size.x * (0.23 if i == 0 else 0.77), (free.size.y - SAYS_PX) * 0.5)
+	if upright:
+		_px = minf(free.size.x * 0.42, (free.size.y - 2.0 * SAYS_PX - SHIP_BAND_PX) * 0.25)
+		var apart := Vector2(0, _px + (SHIP_BAND_PX + SAYS_PX) * 0.5)
+		_at = {"A": free.get_center() - apart - Vector2(0, SAYS_PX * 0.5), "B": free.get_center() + apart - Vector2(0, SAYS_PX * 0.5)}
+	else:
+		_px = minf(free.size.x * 0.21, (free.size.y - SAYS_PX) * 0.46)
+		for i in RINGS.size():
+			_at[RINGS[i]] = free.position + Vector2(free.size.x * (0.23 if i == 0 else 0.77), (free.size.y - SAYS_PX) * 0.5)
 	for place in places:
 		if place.spot == WfMachineLoop.LEVER:
 			var wide := minf(place.wide_needed(), area.size.x)
@@ -55,12 +62,13 @@ func _draw_the_ship(on: CanvasItem, ink: Color, now_s: float) -> void:
 	if not is_nan(_drawn_s):
 		_turned += (now_s - _drawn_s) * TAU / SHIP_TURNS_S * _rings.ship_turns_deg_h() / _rings.as_built_deg_h()
 	_drawn_s = now_s
-	var at: Vector2 = (_at["A"] + _at["B"]) * 0.5
-	var px := _px * 0.28
+	var at: Vector2 = (_at["A"] + _at["B"]) * 0.5 + (Vector2(-_px * 0.5, SAYS_PX * 0.5) if upright else Vector2.ZERO)
+	var px := minf(_px * 0.28, LARGEST_SHIP_PX) if upright else _px * 0.28
 	on.draw_circle(at, px, WfMenuLook.RAISED, true, -1.0, true)
 	on.draw_arc(at, px, 0.0, TAU, 40, WfMenuLook.INK, 2.0, true)
 	for i in 4:
 		var out := Vector2.from_angle(_turned + TAU * i / 4.0)
 		on.draw_line(at + out * px * 0.35, at + out * px * (1.5 if i % 2 == 0 else 1.0), WfMenuLook.INK, 3.0, true)
-	WfMenuLook.write(on, "the ship", at + Vector2(0, px * 1.5 + 12.0), WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
-	WfMenuLook.write(on, "still" if _rings.ship_is_still() else "%.0f° an hour" % _rings.ship_turns_deg_h(), at + Vector2(0, px * 1.5 + 27.0), WfMenuLook.NAME_PX, ink)
+	var says := at + (Vector2(_px * 0.75, -8.0) if upright else Vector2(0, px * 1.5 + 12.0))
+	WfMenuLook.write(on, "the ship", says, WfMenuLook.NOTE_PX, WfMenuLook.QUIET)
+	WfMenuLook.write(on, "still" if _rings.ship_is_still() else "%.0f° an hour" % _rings.ship_turns_deg_h(), says + Vector2(0, 16.0), WfMenuLook.NAME_PX, ink)

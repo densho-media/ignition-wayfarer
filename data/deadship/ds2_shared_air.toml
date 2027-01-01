@@ -55,12 +55,12 @@ rule = "Progress is kept when interrupted; the source stays LEAKING until the wo
 # them) and each person walks home once every compartment on their way is under the reuse criterion, checked hourly.
 # A reconnection may also be scheduled at the bay before the watch (finalization brief 2026-11-15): at that ship time every damper pair
 # opens and the fans run, in any phase; doors are never moved remotely. The gate reconnected at 4 h (report section 30.5), before the ring had its bays; the options
-# are the ship times the bay offers, in hours after the release.
+# are the ship times the bay offers, in hours after the release. Whoever walks the route seals sector 2 later than the reference case, so 12 h is still in time there and 16 h is not.
 ship_h = 24.0
 min_h = 1.0
 projection_h = 168.0
 plans = ["NONE", "RESTORE"]
-reconnect_options_h = [2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0]
+reconnect_options_h = [2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0]
 
 [reuse]
 # The scenario's conservative operating criterion for returning a compartment to service: under 3 ppm NH3, the level of the long-term

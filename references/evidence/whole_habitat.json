@@ -1,0 +1,743 @@
+{
+ "task": "#392: the whole habitat walked once more, its small faults mended, its numbers against the first check (#377)",
+ "evidence_class": "SW: headless and software-rendered runs in one cloud container with 4 cores; EMU where an emulated phone is named. No visitor's device was measured (#144).",
+ "places": {
+  "note": "48 places of 15 degrees, 24 a ring; three places a ring beside a spoke (60, 180, 300) are two small rooms, 75 is shared by the exit and a room. None is closed and every room can be entered",
+  "ring_A": [
+   {
+    "at": "0",
+    "room": "Berths",
+    "a_visitor": "looks closer at the six beds and the engineer's points",
+    "shows": "beds lie along the ship; the water under the floor is the shield",
+    "has": "a closer look, learning points",
+    "checked_by": [
+     "--check-excursion --tour",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Shielding is mass"
+   },
+   {
+    "at": "15",
+    "room": "Quiet cabins",
+    "a_visitor": "slides a cabin's door shut and hears the pumps fall away",
+    "shows": "machines hang on soft mounts far from the beds",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "30",
+    "room": "Lookout",
+    "a_visitor": "looks up through the roof at the other ring",
+    "shows": "two rings turn opposite ways",
+    "has": "a view",
+    "checked_by": [
+     "--check-helm"
+    ]
+   },
+   {
+    "at": "45",
+    "room": "Atlas",
+    "a_visitor": "opens a rule of the universe on the map and tries to break it",
+    "shows": "the twelve rules and where each is met",
+    "has": "map of both rings",
+    "checked_by": [
+     "--check-atlas"
+    ]
+   },
+   {
+    "at": "60 near",
+    "room": "Exit stores",
+    "a_visitor": "walks in; nothing to work here",
+    "shows": "stores for the exit",
+    "has": "stores only",
+    "checked_by": [
+     "--check-bays"
+    ]
+   },
+   {
+    "at": "60 far",
+    "room": "Exit control post",
+    "a_visitor": "follows the way out of a turning ring",
+    "shows": "roof 0.44 g, rim 0.54 g, nobody flies back to a turning rim",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines",
+     "--check-ring-exit"
+    ]
+   },
+   {
+    "at": "75 near",
+    "room": "Ring exit",
+    "a_visitor": "suits up, climbs through the roof hatch, clips on, goes to the hub and back, or lets go as practice",
+    "shows": "the roof still holds you, the rim throws you",
+    "has": "two suits, the way outside",
+    "checked_by": [
+     "--check-ring-exit",
+     "--check-loop"
+    ]
+   },
+   {
+    "at": "75 far",
+    "room": "Gym",
+    "a_visitor": "runs with the spin and against it",
+    "shows": "weight depends on the speed of the run",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "90",
+    "room": "Clinic",
+    "a_visitor": "opens a body in seven layers",
+    "shows": "seven Burnmods work as one stack (FICTION)",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Body joins machine"
+   },
+   {
+    "at": "105",
+    "room": "Power",
+    "a_visitor": "cuts one of two lines and chooses what stays on",
+    "shows": "either line carries the vital loads",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "120",
+    "room": "Workshop, medical, operations",
+    "a_visitor": "looks closer; in a training works the ops console",
+    "shows": "three jobs share one room",
+    "has": "a closer look, learning points",
+    "checked_by": [
+     "--check-excursion --tour",
+     "--check-airflow"
+    ]
+   },
+   {
+    "at": "135",
+    "room": "Balance",
+    "a_visitor": "moves water between three tanks until the ring stops wobbling",
+    "shows": "a ring turns smoothly only when its mass is even",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "150",
+    "room": "Air",
+    "a_visitor": "stops the fan and watches the CO2 rise",
+    "shows": "breath becomes water, water becomes oxygen",
+    "has": "panel, three depths, fire practice, the other ring shut down",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "165",
+    "room": "Heat",
+    "a_visitor": "shuts one loop and sees the ring warm up",
+    "shows": "vacuum does not cool, heat leaves as light",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Heat never disappears"
+   },
+   {
+    "at": "180 near",
+    "room": "Safety kit",
+    "a_visitor": "finds a leak, foams it, lets new air in",
+    "shows": "foam seals a hole and does not undo the damage",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "180 far",
+    "room": "Safety kit",
+    "a_visitor": "the same kit on the other side of the middle door",
+    "shows": "each side of a shut door has its own kit",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "195",
+    "room": "Water",
+    "a_visitor": "follows one drop, lets slime grow, fits fresh membranes",
+    "shows": "membranes clean the water, slime clogs them",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Every loop leaks"
+   },
+   {
+    "at": "210",
+    "room": "Waste",
+    "a_visitor": "dries and presses the waste and gets the water back",
+    "shows": "waste is stock",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "225",
+    "room": "Cultures",
+    "a_visitor": "feeds algae, yeast and cell protein in glass",
+    "shows": "vitamins and protein, not whole meals",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "240",
+    "room": "Garden and mess",
+    "a_visitor": "looks closer, takes the engineer's lesson about the air",
+    "shows": "the garden is too small to clean the air",
+    "has": "a closer look, learning points",
+    "checked_by": [
+     "--check-mentor",
+     "--check-excursion --tour"
+    ]
+   },
+   {
+    "at": "255",
+    "room": "Leaf and fruit farm",
+    "a_visitor": "dims the lamps over salad or tomatoes",
+    "shows": "lamps are the largest load on the ring",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "270",
+    "room": "Staple farm",
+    "a_visitor": "harvests and compares it with a day of food",
+    "shows": "potatoes and wheat carry the calories",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "285",
+    "room": "Mushrooms",
+    "a_visitor": "turns straw into food",
+    "shows": "what people cannot eat still feeds something",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "300 near",
+    "room": "Pantry",
+    "a_visitor": "counts the days left",
+    "shows": "food is the loop that never fully closes",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines",
+     "--check-atlas"
+    ],
+    "atlas_rule": "The shortage moves"
+   },
+   {
+    "at": "300 far",
+    "room": "Pantry",
+    "a_visitor": "second store room behind the same panel",
+    "shows": "the same stock",
+    "has": "stores, panel in the near room",
+    "checked_by": [
+     "--check-bays"
+    ]
+   },
+   {
+    "at": "315",
+    "room": "Galley",
+    "a_visitor": "pours soup",
+    "shows": "soup lands beside straight down",
+    "has": "one thing to work",
+    "checked_by": [
+     "--check-living-rooms"
+    ]
+   },
+   {
+    "at": "330",
+    "room": "Long table",
+    "a_visitor": "turns the table for twelve from spin to thrust",
+    "shows": "down moves when the engine burns",
+    "has": "one thing to work",
+    "checked_by": [
+     "--check-living-rooms"
+    ]
+   },
+   {
+    "at": "345",
+    "room": "Wash and laundry",
+    "a_visitor": "turns on the shower, starts the washer",
+    "shows": "water lands to the side in a turning room",
+    "has": "two things to work",
+    "checked_by": [
+     "--check-living-rooms"
+    ]
+   }
+  ],
+  "ring_B": [
+   {
+    "at": "0",
+    "room": "Berths",
+    "a_visitor": "looks closer at six more beds",
+    "shows": "either ring alone keeps six people",
+    "has": "a closer look",
+    "checked_by": [
+     "--check-excursion --tour"
+    ]
+   },
+   {
+    "at": "15",
+    "room": "Robocrat dock",
+    "a_visitor": "meets someone who docks instead of sleeping",
+    "shows": "a tool and a person are not the same",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-sense-rooms",
+     "--check-atlas"
+    ],
+    "atlas_rule": "A Robocrat is a person"
+   },
+   {
+    "at": "30",
+    "room": "Signal room",
+    "a_visitor": "sends a message and waits",
+    "shows": "far ships decide alone",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-sense-rooms",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Nothing outruns light"
+   },
+   {
+    "at": "45",
+    "room": "Ship brain",
+    "a_visitor": "sees strain, heat, leaks and dust hits",
+    "shows": "feeling a crack does not mend it",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-sense-rooms",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Sensing is not repairing"
+   },
+   {
+    "at": "60 near",
+    "room": "Exit stores",
+    "a_visitor": "walks in; nothing to work here",
+    "shows": "stores for the exit",
+    "has": "stores only",
+    "checked_by": [
+     "--check-bays"
+    ]
+   },
+   {
+    "at": "60 far",
+    "room": "Exit control post",
+    "a_visitor": "follows the way out of a turning ring",
+    "shows": "the gap between the rings is deadly",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "75 near",
+    "room": "Ring exit",
+    "a_visitor": "suits up and goes out through the roof of ring B",
+    "shows": "ring B turns the other way",
+    "has": "two suits, the way outside",
+    "checked_by": [
+     "--check-ring-exit",
+     "--check-bays"
+    ]
+   },
+   {
+    "at": "75 far",
+    "room": "Spin lab",
+    "a_visitor": "drops a ball that misses the feet",
+    "shows": "the floor pushes you round, a ball goes straight",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-sense-rooms",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Weight is earned"
+   },
+   {
+    "at": "90",
+    "room": "Navigation room, chart",
+    "a_visitor": "stands in the chart and keeps a course for the helm",
+    "shows": "years, fuel and heat trade against each other",
+    "has": "chart table",
+    "checked_by": [
+     "--check-loop",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Thrust costs mass"
+   },
+   {
+    "at": "105",
+    "room": "Navigation room, watch",
+    "a_visitor": "looks at the sky ahead on the same table",
+    "shows": "four EYE facets see dust first",
+    "has": "chart table of the shared room",
+    "checked_by": [
+     "--check-loop"
+    ]
+   },
+   {
+    "at": "120",
+    "room": "Workshop, medical, operations",
+    "a_visitor": "looks closer",
+    "shows": "the twin of ring A's",
+    "has": "a closer look",
+    "checked_by": [
+     "--check-excursion --tour"
+    ]
+   },
+   {
+    "at": "135",
+    "room": "Fabrication",
+    "a_visitor": "prints, mills, scans and fits a part",
+    "shows": "a printer shapes stock",
+    "has": "panel with its own tries",
+    "checked_by": [
+     "--check-making",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Printers make no matter"
+   },
+   {
+    "at": "150",
+    "room": "Lattice lab",
+    "a_visitor": "warms the Fiji sample and watches its field",
+    "shows": "the lattice rule (FICTION)",
+    "has": "panel with its own tries",
+    "checked_by": [
+     "--check-making",
+     "--check-atlas"
+    ],
+    "atlas_rule": "Lattice needs warmth"
+   },
+   {
+    "at": "165",
+    "room": "Drone dock",
+    "a_visitor": "opens a drone, swaps its arm, sends it out",
+    "shows": "robots go first",
+    "has": "panel with its own tries",
+    "checked_by": [
+     "--check-making"
+    ]
+   },
+   {
+    "at": "180 near",
+    "room": "Safety kit",
+    "a_visitor": "finds a leak, foams it, lets new air in",
+    "shows": "nine closed sections",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "180 far",
+    "room": "Safety kit",
+    "a_visitor": "the same kit on the other side of the middle door",
+    "shows": "each side of a shut door has its own kit",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "195",
+    "room": "Heat",
+    "a_visitor": "shuts one loop",
+    "shows": "the rings do not share their cooling",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "210",
+    "room": "Air",
+    "a_visitor": "stops the fan, shuts the other ring down",
+    "shows": "the same parts in both rings",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "225",
+    "room": "Cultures",
+    "a_visitor": "feeds the second set of tanks",
+    "shows": "one spoiled tank is why there are two",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "240",
+    "room": "Garden and mess",
+    "a_visitor": "looks closer",
+    "shows": "a second garden in case the first dies",
+    "has": "a closer look",
+    "checked_by": [
+     "--check-excursion --tour"
+    ]
+   },
+   {
+    "at": "255",
+    "room": "Leaf farm",
+    "a_visitor": "dims the lamps",
+    "shows": "lamps are the largest load",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "270",
+    "room": "Water",
+    "a_visitor": "follows one drop",
+    "shows": "two water systems, never joined",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "285",
+    "room": "Power",
+    "a_visitor": "cuts a line",
+    "shows": "it stands beside the farm, the largest load",
+    "has": "panel, three depths, fire practice",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "300 near",
+    "room": "Pantry and spares",
+    "a_visitor": "counts food and spares",
+    "shows": "both run out",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "300 far",
+    "room": "Pantry and spares",
+    "a_visitor": "second store room behind the same panel",
+    "shows": "the same stock",
+    "has": "stores, panel in the near room",
+    "checked_by": [
+     "--check-bays"
+    ]
+   },
+   {
+    "at": "315",
+    "room": "Burn deck",
+    "a_visitor": "straps in and lives through the moment down moves",
+    "shows": "the aft wall becomes the floor",
+    "has": "panel with its own tries",
+    "checked_by": [
+     "--check-making"
+    ]
+   },
+   {
+    "at": "330",
+    "room": "Balance",
+    "a_visitor": "matches the two rings by water or by speed",
+    "shows": "unmatched rings turn the ship",
+    "has": "panel, three depths",
+    "checked_by": [
+     "--check-machines"
+    ]
+   },
+   {
+    "at": "345",
+    "room": "Wash and laundry",
+    "a_visitor": "turns on the shower, starts the washer",
+    "shows": "water lands on the other side here",
+    "has": "two things to work",
+    "checked_by": [
+     "--check-living-rooms"
+    ]
+   }
+  ]
+ },
+ "less_than_the_plan": [
+  "Garden and mess: nobody picks a tomato or sits down; the rooms the ship had before are looked at and taught about",
+  "Berths: nobody lies down; the shielding rule stands in the Atlas and in the learning points",
+  "Navigation watch has no panel of its own; the chart table of the same room shows the sky ahead",
+  "Exit stores have nothing to work"
+ ],
+ "unused_space": {
+  "closed_places": 0,
+  "rooms_with_nothing_to_work": [
+   "Exit stores, ring A and ring B 60 near"
+  ],
+  "behind_ceilings_and_floors_m3": 153,
+  "fill_left_forward_and_around_per_ring_m3": 1133,
+  "note": "the last two from the first check; the fill is shielding, water and structure, not a room"
+ },
+ "volume": {
+  "rooms_m3": 2156,
+  "rooms_first_check_m3": 2154,
+  "with_lookout_m3": 2172,
+  "gross_first_check_m3": 2307,
+  "of_it": {
+   "open_bays_ring_A": 508.5,
+   "open_bays_ring_B": 536.2,
+   "corridors": 677.0,
+   "sectors_gross": 434.3
+  },
+  "air_per_ring_m3": 990.6,
+  "owner_value_m3": [
+   400,
+   460
+  ]
+ },
+ "mass": {
+  "turning_t": 472.8,
+  "first_check_t": 472,
+  "first_check_range_t": [
+   436,
+   513
+  ],
+  "allowance_t": 330,
+  "bays_ring_A_t": 74.35,
+  "bays_ring_B_t": 76.1
+ },
+ "balance": {
+  "imbalance_ring_A_kg_m": 353284,
+  "imbalance_ring_A_deg": 192.5,
+  "imbalance_ring_B_kg_m": 181430,
+  "imbalance_ring_B_deg": 252.0,
+  "water_to_move_ring_A_kg": 8423,
+  "water_to_move_ring_B_kg": 4333,
+  "first_check_water_kg": {
+   "ring_A": 8600,
+   "ring_B": 4600
+  },
+  "between_the_rings": {
+   "water_kg": 1704,
+   "or_ring_B_slower_rpm": 0.0294,
+   "first_check": "1.7 t or 0.03 rpm"
+  }
+ },
+ "one_ring_alone": {
+  "model": "working_ring_model.json, 30 days, SIMULATION with PROTOTYPE values",
+  "six_people": "either ring keeps them: air, warmth and water hold for 30 days, with the farms dark or lit",
+  "twelve_people": "either ring gives them air and a bearable temperature, but the clean-water tank is empty after 10.4 to 10.8 days, with the farms dark or lit",
+  "ring_B": "has no waste bay: with six people 288 kg of wet waste wait after 30 days, 321 kg with its farm lit",
+  "food": "no ring feeds itself: the lit farms give six people 13 % of their calories in ring A, 4 % in ring B; the rest is stock"
+ },
+ "drying": {
+  "question": "does the dryer keep up with the farms lit?",
+  "answer": "yes, over 60 days in ring A: each harvest leaves a pile that the dryer works off",
+  "six_people": {
+   "highest_pile_kg": 54,
+   "at_day_60_kg": 0.0,
+   "humidity": "0.66 to 0.77 without drift"
+  },
+  "twelve_people": {
+   "highest_pile_kg": 71,
+   "at_day_60_kg": 7.6
+  },
+  "class": "SIMULATION, PROTOTYPE values (src/wayfarer/ring_alone.py)"
+ },
+ "open": [
+  "cabin volume, rooms outside the three sectors, turning mass 473 t against 330 t, place of the ring exit (O1 to O4, the owner's values)",
+  "gas stores for flooding and refilling a bay, and their place",
+  "what holds the two upper leaves of a front under thrust",
+  "drive, seals and latches of the fronts and the roof hatch; joints and fatigue of the collar round it",
+  "the ring motor's own rate, and where the 1.7 t of matching water comes from",
+  "real yields of mushrooms and cultures",
+  "the ship's own share of water won back (the study's 90 % is used)",
+  "detailed strength and vibration of the rings, loads on hub, locks and bearings at the new mass",
+  "duties of the crew in ring B's new bays",
+  "frame time, memory and touch on real phones (#144)"
+ ],
+ "checks": {
+  "native": {
+   "what": "Godot 4.7.2 headless on the built package; each walks on foot, opens, uses and leaves what it names",
+   "passed": 42,
+   "failed": 0,
+   "left_to_the_site_build": [
+    "voyage",
+    "flight",
+    "departure",
+    "cooling practice"
+   ]
+  },
+  "trainings": {
+   "passed": 17,
+   "failed": 0,
+   "note": "the label they pressed had changed (#403); the too-late reconnection of Shared Air now waits for 16 h, which the bay offers since this change, because a walking visitor at 12 h peaks at 0.45 % CO2 and is in time"
+  },
+  "rings_stopped_for_thrust": "--check-bays: the fronts of both rings wait for people, shut, latch and block; --check-living-rooms: the table for twelve turns with them",
+  "reload": "--check-loop, --check-airlock and --check-suit-room come back to the same place and state",
+  "reduced_motion": "--check-sense-rooms --calm; --check-departure for the cameras"
+ },
+ "mended": [
+  "outside at the equipment station: the key line names only what has a key, one reading and one message at a time, and the view looks over the shoulder past the box and the strut",
+  "navigation room: the body no longer hides the chart table",
+  "Atlas: the two rings are the map, an icon at each rule's bay, the name on choosing",
+  "first moments of a walk: goal, status and map wait for the greeting",
+  "phones: long bay names fit the small ring map, the matching picture stands upright, panel text clears the scroll bar",
+  "trainings: the checks press the buttons by the label the game draws",
+  "Shared Air: a reconnection at 16 h can be chosen"
+ ],
+ "site": {
+  "viewer_mb": 10.49,
+  "viewer_limit_mb": 12,
+  "explore_first_look_mb": 4.05,
+  "explore_limit_mb": 5,
+  "insides_of_bays_mb": 1.65,
+  "start_page_bytes": 75122,
+  "walk_package_mb": 71.58,
+  "walk_package_limit_mb": 90,
+  "memory": {
+   "class": "EMU: 844x390 at 3x, software-rendered, median of three cold starts, 20 s of walking each",
+   "all_processes_mb": 1263,
+   "all_processes_mb_403": 1297,
+   "godot_heap_peak_mb": 336.8,
+   "godot_heap_peak_mb_403": 336.8,
+   "frame_ms_median": 650,
+   "frames": "relative only, never device performance"
+  }
+ },
+ "pictures": "references/evidence/whole-habitat/: every panel touched and opened at 430x932, and what was mended on a desktop (1280x720) and a phone sideways (844x390) and upright"
+}

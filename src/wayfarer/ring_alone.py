@@ -125,6 +125,11 @@ def first_h(seen, crossed):
     return next((round(i*STEP_S/3600.0, 1) for i, reading in enumerate(seen) if crossed(reading)), None)
 
 
+def clean_tank_empty_after_days(seen):
+    empty_h = first_h(seen, lambda r: r['clean_water_kg'] < 0.01*seen[0]['clean_water_kg'])
+    return empty_h and round(empty_h/24, 1)
+
+
 def _span(seen, reading):
     values = [r[reading] for r in seen]
     return [float(f'{v:.4g}') for v in (min(values), max(values))]
@@ -135,11 +140,10 @@ def evidence(days=30, settle_days=2, stopped_days=3):
     for ring, prefix in (('A', ''), ('B', 'ring B, ')):
         for people in (6, 12):
             _, q, pv, seen = swap_and_live(people, days, ring=ring)
-            dry_h = first_h(seen, lambda r: r['clean_water_kg'] < 0.01*seen[0]['clean_water_kg'])
-            out[f'{prefix}{people} people'] = dict({k: _span(seen, k) for k in seen[0]}, days=days, clean_tank_empty_after_days=dry_h and round(dry_h/24, 1), worst_ledger_kg=max(abs(v) for v in rp.ledgers(q, pv).values()))
+            out[f'{prefix}{people} people'] = dict({k: _span(seen, k) for k in seen[0]}, days=days, clean_tank_empty_after_days=clean_tank_empty_after_days(seen), worst_ledger_kg=max(abs(v) for v in rp.ledgers(q, pv).values()))
         for people in (6, 12):
             p, q, pv, seen = swap_and_live(people, days, with_farms=True, ring=ring)
-            out[f'{prefix}{people} people, farms lit'] = dict({k: _span(seen, k) for k in seen[0]}, days=days, **from_the_farms(q, pv, people, days, ring), worst_ledger_kg=max(abs(v) for v in rp.ledgers(q, pv).values()))
+            out[f'{prefix}{people} people, farms lit'] = dict({k: _span(seen, k) for k in seen[0]}, days=days, clean_tank_empty_after_days=clean_tank_empty_after_days(seen), **from_the_farms(q, pv, people, days, ring), worst_ledger_kg=max(abs(v) for v in rp.ledgers(q, pv).values()))
     out['limits'] = limits(p)
     out['one machine stopped, 6 people'] = {}
     for name, how in STOPS.items():

@@ -943,6 +943,20 @@ func label(id: String, all := false) -> String:
 		return "unassigned"
 	return " / ".join(fam.map(func(x): return describe(x))) if all else describe(fam[0])
 
+const STICKS := ["left stick", "right stick"]
+
+## The inputs of actions that belong together, each in brackets and named once: a stick's directions are one stick. "" where none has an input.
+func label_together(ids: Array) -> String:
+	var names := []
+	for id in ids:
+		var name := label(id)
+		for stick in STICKS:
+			if name.begins_with(stick):
+				name = stick
+		if name != "unassigned" and not name in names:
+			names.append(name)
+	return "".join(names.map(func(name): return "[%s]" % name))
+
 ## Every input of id, keyboard and controller (the Codex).
 func label_all(id: String) -> String:
 	var mine: Array = events_of(id)
