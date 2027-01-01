@@ -53,7 +53,7 @@ headers. Budgets in `tools/web_export.py` (raw bytes): start page 76 kB (`index.
 and deploys only `main`.
 
 Ship, the light 3D page (`web/explore/explore.js`, #133 from the #128 study): the viewer's own COAST GLB re-encoded at build time by the
-pinned gltf-transform 4.2.1 `meshopt` (positions on a grid of 0.5 mm or, on meshes longer than 8 m, 16,383 steps; node places in the fewest digits of the same single-precision number; reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
+pinned gltf-transform 4.2.1 `meshopt` (positions on a grid of 1 mm or, on meshes longer than 8 m, 16,383 steps; node places in the fewest digits of the same single-precision number; reorder, quantize, `EXT_meshopt_compression`; `tools/meshopt/`, installed by `npm ci` from its
 lockfile) into a file with the same nodes, meshes, materials and triangles (the build compares them), decoded by three.js's 6 kB meshopt
 module (no wasm fetch). Same lights, tone mapping, field of view, framing and `#cam=` bookmarks as the viewer; drive effect nodes hidden as
 with the drive off; the shared 3D controls of every page (`web/viewer/view-controls.js`, docs/WOS.md); render on
