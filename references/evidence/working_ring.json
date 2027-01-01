@@ -1,0 +1,74 @@
+{
+ "task": "#403: ring B open like ring A, and the two rings matched, on the ship of baseline_working_ring_2026_12_31",
+ "evidence_class": "SW: headless and software-rendered runs in one cloud container with 4 cores. No visitor's device was measured (#144).",
+ "model": "working_ring_model.json: src/wayfarer/ring_alone.py, SIMULATION with PROTOTYPE values; six and twelve people for 30 days on ring A alone and on ring B alone",
+ "matching": {
+  "module": "src/wayfarer/ring_match.py",
+  "as_built_ship_turns_deg_per_hour": 13.9,
+  "heavier_ring": "B",
+  "by_water_into_ring_A_kg": 1704,
+  "by_speed_ring_B_slower_rpm": 0.0294,
+  "note": "the panel calls the ship still once the remainder is inside the allowed 50,385 N m s, which the water reaches a little before the full 1,704 kg"
+ },
+ "walked": "scenes/excursion.tscn -- --check-bays, --check-lap, --check-machines, --check-making, --check-sense-rooms, --check-crew-routines, --check-living-rooms, --check-atlas: every bay of both rings is entered on foot, every panel opened, used and left",
+ "native_checks": {
+  "run": 51,
+  "passed": 51,
+  "note": "three kept_views checks failed on the first lists, which left out the place where a visitor starts; they pass on the lists in this change"
+ },
+ "trainings": "all 14 native training checks ask for an older button label ('Ops · …') and report FAIL for it; systems and shared-air-separate-late fail the same way on main 381fd8e. Apart from the label only shared-air-separate-late ends otherwise than its check expects, on main too",
+ "pipeline": {
+  "result": "PASS",
+  "tests": 812,
+  "parts_changed": 55,
+  "parts_added": 394,
+  "parts_removed": 26,
+  "unexpected": 0
+ },
+ "pictures": "references/evidence/working-ring/: each room of ring B from the corridor, its panel, its parts or what can be tried in it, and the two rings unmatched, matched by water and by speed, on 1280x720 and 430x932; 00_all_* are the overview sheets",
+ "site": {
+  "viewer_mb": 10.49,
+  "viewer_mb_before": 11.75,
+  "viewer_limit_mb": 12,
+  "explore_first_look_mb": 4.04,
+  "explore_first_look_mb_before": 4.91,
+  "explore_limit_mb": 5,
+  "start_page_bytes": 75122,
+  "walk_package_mb": 71.58,
+  "walk_package_mb_before": 70.66,
+  "walk_package_limit_mb": 90,
+  "memory": {
+   "what": "the walk on an emulated phone, 844x390 at 3x, one cold start, medians of three runs each, main and this ship in turn",
+   "all_processes_mb": 1297,
+   "all_processes_mb_before": 1255,
+   "godot_heap_peak_mb": 336.8,
+   "godot_heap_peak_mb_before": 336.8,
+   "frame_ms_median": 733,
+   "frame_ms_median_before": 733,
+   "transfer_mb": 38.56,
+   "transfer_mb_before": 38.02
+  }
+ },
+ "insides_of_bays": "434 parts inside the bays of both rings are a file of their own (1.65 MB, 1.07 MB on the wire) that Ship 3D and the first look ask for when a visitor comes near a ring; every other part sits where main has it",
+ "open": [
+  "twelve people on one ring alone empty the clean-water tank after about 10 days while the farms are dark (six never do, and nobody does with the farms lit), at the study's 90 % recovery; the ship's own recovery share is OPEN",
+  "the ring motor's own rate, which sets how fast the rings can be matched by speed",
+  "what holds the two upper leaves of a front under thrust",
+  "turning mass with all bays against the 330 t allowed",
+  "the training checks' old button labels",
+  "frame time and memory on real phones (#144)"
+ ],
+ "lists_of_visible_parts": {
+  "update": "2026-12-31, tools/visibility.py update",
+  "fresh_test": {
+   "seed": 403001,
+   "walk_views": 15385,
+   "outside_views": 3000,
+   "parts_missing": 6,
+   "pixels_missing": 15,
+   "worst_part_px": 7,
+   "outside_pixels_missing": 35
+  },
+  "note": "the missing parts were added to the lists afterwards; ring B corridor 2, the only place that lost 4 pixels or more, draws everything now. The changed lists were not drawn again, the kept-view checks pass with them"
+ }
+}
