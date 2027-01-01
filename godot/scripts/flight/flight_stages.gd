@@ -12,7 +12,7 @@ const PACE_PX := 40.0
 const FINGER_PX := 44.0
 const PACE_WORDS_PX := 190.0
 const BUTTON_PX := 132.0
-const FINAL_COUNT_PX := 84
+const FINAL_COUNT_PX := 64
 const FINAL_COUNT_PHONE_PX := 52
 const SENTENCE_LINE_PX := 20.0
 const LIT_SHOWN_S := 3.0
@@ -60,7 +60,7 @@ func setup(voyage_helm: WfVoyageHelm, helm: Node3D) -> WfFlightStages:
 	WfMenuLook.words(final_count, FINAL_COUNT_PX, WfMenuLook.CHOSEN)
 	final_count.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	final_count.add_theme_constant_override("outline_size", 10)
-	final_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	final_count.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	helm.texts.add_child(self)
 	helm.texts.add_child(final_count)
 	return self
@@ -213,7 +213,13 @@ static func _span_words(seconds: float) -> String:
 			var many: float = seconds / unit[0]
 			var number := "%.1f" % many if many < 10.0 and absf(many - roundf(many)) > 0.05 else str(roundi(many))
 			return "%s %s" % [number, unit[2] if short else unit[1] if number == "1" else unit[1] + "s"]
-	return ("%d s" if short else "%d seconds") % roundi(seconds)
+	var number := "%.1f" % maxf(seconds, 0.1) if seconds < 10.0 else str(roundi(seconds))
+	return number + (" s" if short else " seconds")
+
+## The part of the picture's height below the strip's upper edge.
+func covered_share() -> float:
+	var height := get_viewport().get_visible_rect().size.y if is_inside_tree() else 0.0
+	return clampf(1.0 - position.y / height, 0.0, 0.5) if visible and height > 0.0 else 0.0
 
 ## Where the slider stands on the screen: [x, y, width, height], or [] while there is none.
 func pace_slider_area() -> Array:
@@ -266,10 +272,9 @@ func lay_out(left: float, width: float, top: float, bottom := NAN) -> void:
 	pace.size = Vector2(to - words - PAD_PX - from, tall)
 	size = Vector2(wide, y + tall + pad * 0.5)
 	position = Vector2(left + (width - wide) * 0.5, top if is_nan(bottom) else bottom - size.y)
-	var picture: Vector2 = get_viewport().get_visible_rect().size
 	final_count.add_theme_font_size_override("font_size", FINAL_COUNT_PX if not compact else FINAL_COUNT_PHONE_PX)
-	final_count.size = Vector2(picture.x, FINAL_COUNT_PX * 1.4)
-	final_count.position = Vector2(0, picture.y * (0.14 if not compact else 0.3))
+	final_count.size = Vector2(wide, FINAL_COUNT_PX * 1.4)
+	final_count.position = position - Vector2(0, final_count.size.y)
 
 # ------------------------------------------------------------------------------------------------------------------------------ the pictures
 

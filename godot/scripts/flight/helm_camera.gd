@@ -22,6 +22,8 @@ const ARRIVAL_FRAME_M := 250.0
 const ARRIVED_FOV_DEG := 32.0
 const ARRIVED_UPRIGHT_FOV_DEG := 40.0
 const FOV_FOLLOWS_S := 0.9
+const LIFT_A_SECOND := 0.12
+const LIFT_OF_THE_COVERED := 0.25
 const WORLD_ASIDE_RAD := deg_to_rad(32.0)
 const SHIP_ASIDE_RAD := deg_to_rad(11.0)
 const SHIP_ASIDE_ON_A_PHONE_RAD := deg_to_rad(3.0)
@@ -43,6 +45,7 @@ var _pose := {}
 var _film_waits := false
 var _hull_side := Vector3.ZERO
 var _dt := 0.0
+var _lifted_share := 0.0
 
 func _init(helm: Node3D) -> void:
 	_helm = helm
@@ -99,6 +102,13 @@ func place(dt: float, camera: Camera3D, by_hand: Dictionary) -> void:
 	_pose = wanted if _blend_s <= 0.0 or _from.is_empty() else _between(_seen_from_the_ship(_from), wanted, smoothstep(0.0, 1.0, 1.0 - _blend_s / _blend_of_s))
 	camera.position = _pose["focus"] + _pose["away"] * _pose["distance_m"]
 	camera.look_at(_pose["focus"], _pose["up"])
+	_keep_the_ship_above_the_stages(dt, camera)
+
+func _keep_the_ship_above_the_stages(dt: float, camera: Camera3D) -> void:
+	var wanted: float = _helm.voyage_helm.stages.covered_share() * LIFT_OF_THE_COVERED if _helm.voyage_helm != null else 0.0
+	_lifted_share = wanted if calm else move_toward(_lifted_share, wanted, dt * LIFT_A_SECOND)
+	var picture_height_m: float = 2.0 * _pose["distance_m"] * tan(deg_to_rad(camera.fov) * 0.5)
+	camera.position -= camera.basis.y * picture_height_m * _lifted_share
 
 ## In orbit the picture is narrower, so the world that was reached is large in it.
 func _wanted_fov_deg() -> float:

@@ -521,7 +521,7 @@ func _command(what: String, value = null) -> void:
 		_helm.solar.refresh()
 		_helm.aim_at_goal()
 		_helm.view.cut()
-	if thumbs.short():
+	if thumbs.short() or what == "warp" and stages.visible:
 		line = thumbs.news_in(what, line)
 	if line != "":
 		_helm.say(line)
