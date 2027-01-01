@@ -4,6 +4,7 @@
 // step and `go` the words on its button (without them the button says Next). `facts` are the few values that matter now, as [name, value] pairs.
 // `where` opens a page with the whole ship and one part marked (a key of PLACES); the simulation is not needed for it.
 // `fiction` marks a picture that shows something nobody can build. `say` and `facts` may be functions; they run after `show`.
+import { fitFirstScreen } from './first-screen.js';
 const $ = id => document.getElementById(id);
 const STEP_ADDRESS = /^#step-(\d+)$/;
 /** Resolves when a page script says that it is ready; the scripts of the simulations load their data by themselves. */
@@ -83,12 +84,14 @@ function wholeShip(picture) {
 }
 
 /** Runs the steps of a page. `open` makes the picture ready; with `opensAtOnce` it runs with the page, else on the first Next.
-    `lab` runs when the full lab opens after a step was shown, so that the picture leaves that step. */
-export function askQuestion({ steps, open = async () => {}, opensAtOnce = false, lab = () => {} }) {
+    `lab` runs when the full lab opens after a step was shown, so that the picture leaves that step.
+    `controls` selects what has to stand on one screen with the picture there, and `below` names what lies further down. */
+export function askQuestion({ steps, open = async () => {}, opensAtOnce = false, lab = () => {}, controls = '.itools', below }) {
   const page = $('q'), picture = page.querySelector('[data-q="picture"]'), say = $('q-say'), ask = $('q-ask'), go = $('q-go'), back = $('q-back');
   const fiction = element('span', { className: 'q-fiction', textContent: '✦ Fiction', hidden: true }), facts = element('dl', { className: 'q-facts', hidden: true });
   picture.append(element('div', { className: 'q-over' }, facts, fiction));
   const lookAtTheShip = wholeShip(picture);
+  const fitLab = fitFirstScreen(page, picture, { controls, below });
   let at = 0, opening = null;
   const ready = () => opening ??= Promise.resolve(open()).catch(error => { opening = null; throw error; });
 
@@ -133,6 +136,7 @@ export function askQuestion({ steps, open = async () => {}, opensAtOnce = false,
     if ((page.dataset.mode === 'lab') === on) return;
     page.dataset.mode = on ? 'lab' : 'steps';
     $('q-lab').setAttribute('aria-expanded', String(on));
+    fitLab();
     window.dispatchEvent(new Event('resize'));
     if (!opening) return;
     if (on) opening.then(() => { if (page.dataset.mode === 'lab') lab(); }, () => {}); else show(at);

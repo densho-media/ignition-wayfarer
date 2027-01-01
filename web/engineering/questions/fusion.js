@@ -11,6 +11,7 @@ const heatNow = () => [['Heat in the ship', percent(sim().shares().heat)]];
 const missTheShip = () => percent(1 - sim().shares().push - sim().shares().heat);
 
 askQuestion({
+  below: 'settings and energy budget',
   steps: [
     { where: 'engines', say: 'The four engines at the back make the push. Most of the ship’s heat starts there too.' },
     { go: 'Look inside one engine', say: 'The fire in the engine sends its energy out in every direction. Yellow waves are X-rays, and red flashes are heat.',

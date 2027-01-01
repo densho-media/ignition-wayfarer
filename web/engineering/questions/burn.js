@@ -9,6 +9,7 @@ const IN_WORDS = { 6: 'six' };
 const heavy = () => IN_WORDS[load()] ?? load();
 
 askQuestion({
+  controls: '#b-actions', below: 'body readings and settings',
   steps: [
     { where: 'rings', say: 'The crew lives in these two rings. When the engines push hard, everybody lies down there on a couch.' },
     { go: 'Lie down', say: 'You lie in a couch while the engines push gently. The screen shows how heavy you feel.', show: () => sim().tell({ to: 2, seconds: 2 }) },

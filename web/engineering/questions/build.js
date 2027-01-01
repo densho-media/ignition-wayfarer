@@ -6,6 +6,7 @@ const picture = document.getElementById('stage');
 const tonnes = t => (Math.round(t / 100) * 100).toLocaleString('en');
 
 askQuestion({
+  controls: '.btools, .vtools', below: 'all building steps',
   steps: [
     { where: 'ship', say: 'This ship is far too big to launch from the ground. It is put together in space, near the Moon.' },
     { go: 'Start with the frame', say: 'First comes the frame, a long backbone with beams around it. Every other part hangs on it.', show: () => sim().tell(['P1']) },

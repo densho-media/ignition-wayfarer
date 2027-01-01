@@ -9,6 +9,7 @@ const round = times => Number(times.toPrecision(2)).toLocaleString('en-US');
 const speedAndEnergy = () => [['Speed', sim().inWords.speed(sim().grain.v)], ['Energy', sim().inWords.tnt(sim().grain.r.tnt_kg)]];
 
 askQuestion({
+  below: 'speed, grain and results',
   steps: [
     { where: 'shield', say: 'A grain of the finest sand is too light to feel. Watch what it does to the front of a fast ship.' },
     { go: 'Send a grain', say: 'This is the speed of shield tests on Earth. A thin layer breaks the grain, and the wall behind it stays whole.',
