@@ -8,6 +8,7 @@ extends RefCounted
 enum Stage { READY, LEAVING, COMING, BESIDE, CHANGING, HOMEWARD, SOCKET, LOADING }
 
 const NEAR_M := 9.0
+const TAG_PIXEL_SIZE := 0.0006
 const FREE_SPHERE_M := 0.55
 const REPLAN_EVERY_S := 3.0
 const VISITOR_MOVED_M := 2.0
@@ -68,7 +69,7 @@ func _init(o) -> void:
 	ops.drone.add_child(_flight_bottle)
 	_tag.font_size = 40
 	_tag.fixed_size = true
-	_tag.pixel_size = WfExteriorTour.LABEL_PIXEL_SIZE
+	_tag.pixel_size = TAG_PIXEL_SIZE
 	_tag.outline_size = 12
 	_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_tag.no_depth_test = true
