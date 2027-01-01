@@ -58,9 +58,10 @@ func _gather_the_places_that_lead_on() -> void:
 	if host.ring_places == null:
 		return
 	var suits := host.ring_places.exit_room
-	if suits != null and not suits.suits.is_empty():
-		var thing := add(WfThing.make("ring_suits", "place", "Space suits", "climb in", "outside", "RING_A", suits.place_of_the_suits()))
+	if suits != null:
+		var thing := add(WfThing.make("ring_suits", "place", "Space suits", "climb in", "outside", "RING_A", Vector3.ZERO))
 		thing.follows = suits.place_of_the_suits
+		thing.shown_if = func(): return not suits.suits.is_empty()
 	var chart := host.ring_places.navigation
 	if chart != null:
 		add(WfThing.make("chart_table", "place", "Chart table", "choose a course", "course", "RING_B", chart.place_in_reach()))
