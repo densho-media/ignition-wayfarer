@@ -1,12 +1,13 @@
-// Size comparison: a wide-body airliner and a person beside the ship, at the same scale and in the same scene, with a measuring line under each.
+// Size comparison: airliners nose to tail right under the ship, as long together as its body, and a person at the nose of the first one, all at
+// the same scale and in the same scene, with a measuring line under each. Every step looks along the ship, so the ship stays behind its subject.
 // Both are illustrative stand-ins of familiar sizes; nothing here is part of the ship or its records.
 // `body` is the ship's body length from wos.json, centred on the model's origin; the engine cluster reaches past its aft end. Runtime axes: metres, bow +X, up +Y.
 import * as THREE from 'three';
 import { createCaptions } from './captions.js';
 
-const AIRLINER = { length_m: 71, span_m: 64, fuselage_radius_m: 3 };
+const AIRLINER = { length_m: 71, span_m: 64, fuselage_radius_m: 3, people: 350 };
 const PERSON = { height_m: 1.75 };
-const GAP_M = 14, TOWARDS_BOW_M = 32;
+const GAP_M = 10, TAIL_ABOVE_AXIS_M = 13;
 
 const metres = v => `${v < 10 ? v.toFixed(2).replace(/0$/, '') : Math.round(v)} m`;
 
@@ -21,6 +22,7 @@ function buildAirliner() {
   const { length_m: length, span_m: span, fuselage_radius_m: radius } = AIRLINER;
   const paint = new THREE.MeshStandardMaterial({ color: 0xdfe6ee, roughness: 0.45, metalness: 0.1, side: THREE.DoubleSide });
   const glass = new THREE.MeshStandardMaterial({ color: 0x16202c, roughness: 0.3, metalness: 0.2 });
+  const livery = new THREE.MeshStandardMaterial({ color: 0x2b5c8a, roughness: 0.45, metalness: 0.1, side: THREE.DoubleSide });
   const plane = new THREE.Group();
   const noseLength = 7;
   const roundNose = Array.from({ length: 25 }, (_, i) => 1 - Math.cos(i / 24 * Math.PI / 2)).map(t => [Math.sqrt(1 - (1 - t) ** 2), noseLength * t]);
@@ -39,7 +41,7 @@ function buildAirliner() {
     tail.rotation.x = Math.PI / 2;
     tail.position.y = 1;
     plane.add(tail);
-    const engine = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.4, 6, 24), paint);
+    const engine = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.4, 6, 24), livery);
     engine.rotation.z = -Math.PI / 2;
     engine.position.set(nose - 26, -3.3, side * 10);
     plane.add(engine);
@@ -51,7 +53,7 @@ function buildAirliner() {
     windows.position.set(nose - 28, 0.7, side * 2.94);
     plane.add(windows);
   }
-  plane.add(plate([[nose - 55, 2.4], [nose - 66, 13], [nose - 70, 13], [nose - 67.5, 1.4]], 0.5, paint));
+  plane.add(plate([[nose - 55, 2.4], [nose - 66, 13], [nose - 70, 13], [nose - 67.5, 1.4]], 0.5, livery));
   const cockpit = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.6, 2.9), glass);
   cockpit.position.set(nose - 2.9, 1.5, 0);
   cockpit.rotation.z = -0.5;
@@ -90,40 +92,52 @@ function rule(from, to) {
   return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineBasicMaterial({ color: 0x74d7e8, toneMapped: false }));
 }
 
-export function createScale({ scene, shipBox, body, holder }) {
+export function createScale({ scene, shipBox, body, crew, holder }) {
   const group = new THREE.Group();
   group.name = 'size_comparison';
-  const centre = shipBox.getCenter(new THREE.Vector3()).add(new THREE.Vector3(TOWARDS_BOW_M, 0, 0));
-  const airliner = buildAirliner(), person = buildPerson();
-  const ground = shipBox.min.y - GAP_M - 13;
-  airliner.position.set(centre.x, ground, centre.z);
-  const noseX = centre.x + AIRLINER.length_m / 2;
-  const feet = ground - AIRLINER.fuselage_radius_m - 2.2;
-  person.position.set(noseX + 3, feet, centre.z);
-  group.add(airliner, person);
-  const shipRuleY = shipBox.min.y - 5, planeRuleY = feet - 1.5;
-  if (body) group.add(rule(new THREE.Vector3(-body.value / 2, shipRuleY, centre.z), new THREE.Vector3(body.value / 2, shipRuleY, centre.z)));
-  group.add(rule(new THREE.Vector3(noseX - AIRLINER.length_m, planeRuleY, centre.z), new THREE.Vector3(noseX, planeRuleY, centre.z)),
-            rule(new THREE.Vector3(noseX + 3.6, feet, centre.z), new THREE.Vector3(noseX + 3.6, feet + PERSON.height_m, centre.z)));
+  const middleZ = shipBox.getCenter(new THREE.Vector3()).z;
+  const bodyLength = body?.value ?? shipBox.max.x - shipBox.min.x, noseX = body ? bodyLength / 2 : shipBox.max.x;
+  const planesInARow = Math.floor(bodyLength / AIRLINER.length_m);
+  const axisY = shipBox.min.y - GAP_M - TAIL_ABOVE_AXIS_M, feet = axisY - AIRLINER.fuselage_radius_m - 2.2;
+  const first = buildAirliner(), person = buildPerson(), row = [first];
+  for (let k = 1; k < planesInARow; k++) row.push(first.clone());
+  row.forEach((plane, k) => plane.position.set(noseX - (k + 0.5) * AIRLINER.length_m, axisY, middleZ));
+  const personAt = new THREE.Vector3(noseX + 3, feet, middleZ + 2);
+  person.position.copy(personAt);
+  person.rotation.y = Math.PI / 3;
+  const rulerAt = personAt.clone().add(new THREE.Vector3(0.2, 0, -0.6));
+  const planeRuleY = feet - 1.5;
+  const level = fromX => rule(new THREE.Vector3(fromX, planeRuleY, middleZ), new THREE.Vector3(noseX, planeRuleY, middleZ));
+  const below = length => ({ at: new THREE.Vector3(noseX - length / 2, planeRuleY, middleZ), below: true });
+  const measures = {
+    ship: { line: level(noseX - bodyLength), text: body ? `Ship's body, without front layers and engine nozzles · ${metres(bodyLength)}` : 'The ship', ...below(bodyLength) },
+    airliner: { line: level(noseX - AIRLINER.length_m), text: `Airliner · ${metres(AIRLINER.length_m)}`, ...below(AIRLINER.length_m) },
+    person: { line: rule(rulerAt, rulerAt.clone().setY(feet + PERSON.height_m)), text: `Person · ${metres(PERSON.height_m)}`,
+              at: rulerAt.clone().setY(feet + PERSON.height_m / 2), below: false },
+  };
+  const captions = Object.fromEntries(Object.entries(measures).map(([step, words]) => [step, createCaptions(holder, [words])]));
+  group.add(...row, person, ...Object.values(measures).map(({ line }) => line));
   scene.add(group);
 
-  const captions = createCaptions(holder, [
-    { text: body ? `Wayfarer's body · ${metres(body.value)}` : 'Wayfarer', at: new THREE.Vector3(shipBox.min.x + 0.25 * (shipBox.max.x - shipBox.min.x), shipRuleY, centre.z), below: true },
-    { text: `Airliner · ${metres(AIRLINER.length_m)}`, at: new THREE.Vector3(centre.x, planeRuleY, centre.z), below: true },
-    { text: `Person · ${metres(PERSON.height_m)}`, at: new THREE.Vector3(noseX + 3.6, feet + PERSON.height_m / 2, centre.z), below: false },
-  ]);
-
-  const boxes = {
-    ship: shipBox.clone().union(new THREE.Box3().setFromObject(airliner)),
-    airliner: new THREE.Box3().setFromObject(airliner).union(new THREE.Box3().setFromObject(person)),
-    person: new THREE.Box3(new THREE.Vector3(noseX - 6, feet - 1, centre.z - 1), new THREE.Vector3(noseX + 6, feet + 6.5, centre.z + 1)),
+  const around = (from, to) => new THREE.Box3(new THREE.Vector3(...from), new THREE.Vector3(...to));
+  const wing = AIRLINER.span_m / 2;
+  const shots = {
+    ship: { box: shipBox.clone().expandByPoint(new THREE.Vector3(noseX, planeRuleY - 12, middleZ)), direction: new THREE.Vector3(0.12, 0.06, 1).normalize() },
+    airliner: { box: around([noseX - AIRLINER.length_m, planeRuleY, middleZ - wing], [noseX + 9, axisY + 30, middleZ + wing]), direction: new THREE.Vector3(0.85, -0.1, 0.62).normalize() },
+    person: { box: around([personAt.x - 2.5, feet - 0.3, personAt.z - 2.5], [personAt.x + 2.5, feet + 7, personAt.z + 2.5]), direction: new THREE.Vector3(0.93, -0.3, 0.3).normalize() },
   };
-  boxes.ship.expandByPoint(new THREE.Vector3(centre.x, planeRuleY - 8, centre.z));
-  boxes.airliner.expandByPoint(new THREE.Vector3(centre.x, planeRuleY - 3, centre.z));
+  const inWords = ['no', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+  const notes = {
+    ship: `${inWords[planesInARow] ?? planesInARow} airliners, nose to tail, are as long as the ship's body.`,
+    airliner: `A plane like this carries about ${AIRLINER.people} people.${crew?.known ? ` The ship above it is made for ${crew.value}.` : ''}`,
+    person: `A person at its nose. The ship's body is as long as ${Math.round(bodyLength / PERSON.height_m / 10) * 10} people lying in a row.`,
+  };
 
-  function show(on) {
-    group.visible = on;
-    captions.show(on);
+  let shown = null;
+  function show(step) {
+    shown = step;
+    group.visible = !!step;
+    for (const [name, { line }] of Object.entries(measures)) { line.visible = name === step; captions[name].show(name === step); }
   }
-  return { boxes, show, captions };
+  return { shots, notes, show, captions: { place: (...view) => captions[shown]?.place(...view) } };
 }

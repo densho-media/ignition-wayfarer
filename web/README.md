@@ -36,6 +36,13 @@ The colours and node classification come from `representation.py holo-style` ove
 the SH_ENGINE_HOLOGRAM colour, and the manifest lineage for groups); the viewer loads them (`model/holo-<hash>.json`) only when
 something other than the standard look is first asked for. Overlay colours explain function and are never materials.
 
+**Controls of More views (`viewer/`).** One button column at the right (a row on a phone held sideways): Parts, Look, How it works, Camera, and
+Turn/Move; each group opens a small menu (`viewer/menus.js`). One panel at a time docks beside it, a bottom sheet on a phone, and it always
+belongs to what is shown: opening a tool, picking a part or leaving either closes the last one (`openDrawer`, `chooseOnShip`). A control is on screen
+only while it can change something (`showOnlyWhatWorks`). Parts (`viewer/parts-panel.js`) goes from six main systems to the subsystems in each; the
+grouping is `MAIN_SYSTEMS` in `tools/explore_parts.py` and a test keeps every subsystem in exactly one. The size comparison (`viewer/scale.js`) keeps the
+ship in the same scene behind a row of airliners and a person and glides between them; both are illustrative.
+
 **Transparent appearance (WEB-004, Explore Ship; the style was called Hybrid).** Three separate parts of the viewer state, resolved per node by `viewer/appearance.js`
 (pure logic) and drawn by `viewer/viewer.js`:
 
@@ -45,7 +52,7 @@ something other than the standard look is first asked for. Overlay colours expla
   assembly or a subsystem: **Solid** (imported materials), **Hologram**, **Ghost**, **Hidden**. Assemblies have a state menu in the
   Assemblies panel (Auto = no state); the pick box sets states on the selected part, group, assembly or subsystem (This part / Group / Assembly /
   Whole system chips) and Undo removes one. The box opens with the plain name and sentence the Ship page uses (`tools/explore_parts.py`, in the holo file).
-- **Focus**, the subject: a part, group, assembly or subsystem (pick box **Single out**, the legend, or a click in Hybrid). The subject takes the
+- **Focus**, the subject: a part, group, assembly, subsystem or main system (pick box **Single out**, the Parts panel, or a click in Hybrid). The subject takes the
   focus look (Solid, Subsystem colour or Cyan; the focus bar and the Fading panel); everything else takes the context look
   (Ghost by default, or Hologram). Frame (F) frames the focus from the current direction; the camera never moves by itself.
   Whole ship (Esc) clears the focus.

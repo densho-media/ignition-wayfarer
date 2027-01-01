@@ -4,7 +4,7 @@
 //   style      the global visual language: standard | subsystem | engine | hybrid
 //   overrides  explicit per-target visibility states set by the visitor: 'n:<node>', 'g:<group>', 'a:<assembly>' or 's:<subsystem>' ->
 //              SOLID | HOLOGRAM | GHOST | HIDDEN (a group is the manifest lineage below the assembly: a nozzle, a mechanism)
-//   focus      the subject being examined ({ kind: 'node' | 'group' | 'assembly' | 'subsystem', id }, or { kind: 'set', id: label, ids }) and how it and its context are drawn
+//   focus      the subject being examined ({ kind: 'node' | 'group' | 'assembly' | 'subsystem', id }, { kind: 'system', id, parts: subsystem ids }, or { kind: 'set', id: label, ids }) and how it and its context are drawn
 //
 // Precedence, first match wins (deterministic for every node):
 //   1. HIDDEN by any override that covers the node (hidden always stays hidden: focus never reveals it)
@@ -25,9 +25,10 @@ export function initialState() {
   return { style: 'standard', focus: null, focusLook: null, contextLook: 'ghost', overrides: new Map(), ghost: GHOST_DEFAULT, outlines: true };
 }
 
-// The focus subject's look when the visitor has not chosen one: solid in standard and hybrid, the style's hologram otherwise.
+// The focus subject's look when the visitor has not chosen one: a main system in the colours of its subsystems, anything else solid in standard and
+// hybrid and in the style's hologram otherwise.
 export function effectiveLook(s) {
-  return s.focusLook || { subsystem: 'subsystem', engine: 'cyan' }[s.style] || 'solid';
+  return s.focusLook || { subsystem: 'subsystem', engine: 'cyan' }[s.style] || (s.focus?.kind === 'system' ? 'subsystem' : 'solid');
 }
 
 // info: { id, group, assembly, sid } of one node (id: its WF_ node name). inFocus: whether it belongs to the focus subject.
@@ -71,15 +72,16 @@ export function inFocus(s, info) {
   if (f.kind === 'node') return info.id === f.id;
   if (f.kind === 'group') return info.group === f.id;
   if (f.kind === 'assembly') return info.assembly === f.id;
+  if (f.kind === 'system') return !!f.parts?.includes(info.sid);
   return info.sid === f.id;
 }
 
 // Bookmark: compact, defaults omitted. The camera part (view= or cam=) stays first, as WEB-002/003 links have it.
-//   style=<name>  focus=<n|g|a|s>:<id>  look=<solid|subsystem|cyan>  ctx=hologram  ghost=<percent>  outl=0  ov=<target>.<s|h|g|x>,...
+//   style=<name>  focus=<n|g|a|s|m>:<id>  look=<solid|subsystem|cyan>  ctx=hologram  ghost=<percent>  outl=0  ov=<target>.<s|h|g|x>,...
 const LETTER = { SOLID: 's', HOLOGRAM: 'h', GHOST: 'g', HIDDEN: 'x' };
 const FROM_LETTER = Object.fromEntries(Object.entries(LETTER).map(([k, v]) => [v, k]));
-const KIND = { node: 'n', group: 'g', assembly: 'a', subsystem: 's' };
-const FROM_KIND = { n: 'node', g: 'group', a: 'assembly', s: 'subsystem' };
+const KIND = { node: 'n', group: 'g', assembly: 'a', subsystem: 's', system: 'm' };
+const FROM_KIND = { n: 'node', g: 'group', a: 'assembly', s: 'subsystem', m: 'system' };
 
 const enc = x => encodeURIComponent(x).replace(/%3A/g, ':');
 
@@ -100,7 +102,7 @@ export function decode(hash, exists = () => true) {
   const s = initialState();
   const p = new URLSearchParams(hash.replace(/^#/, ''));
   if (STYLES.includes(p.get('style'))) s.style = p.get('style');
-  const focus = /^([ngas]):(.+)$/.exec(p.get('focus') || '');
+  const focus = /^([ngasm]):(.+)$/.exec(p.get('focus') || '');
   if (focus && exists(FROM_KIND[focus[1]], focus[2])) s.focus = { kind: FROM_KIND[focus[1]], id: focus[2] };
   if (LOOKS.includes(p.get('look'))) s.focusLook = p.get('look');
   if (CONTEXTS.includes(p.get('ctx'))) s.contextLook = p.get('ctx');
@@ -113,7 +115,7 @@ export function decode(hash, exists = () => true) {
     const key = m[1];                         // URLSearchParams has decoded it
     const kind = FROM_KIND[key[0]];
     if (key[1] !== ':' || !STATES.includes(FROM_LETTER[m[2]])) continue;
-    if (kind && exists(kind, key.slice(2))) s.overrides.set(key, FROM_LETTER[m[2]]);
+    if (kind && kind !== 'system' && exists(kind, key.slice(2))) s.overrides.set(key, FROM_LETTER[m[2]]);
   }
   return s;
 }

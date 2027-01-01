@@ -315,8 +315,8 @@ def check_ways_on(page, traffic, url, record):
     opened = page.wait(f"location.pathname === '{BASE}viewer/' && !!(window.wayfarer && window.wayfarer.model)", READY_SECONDS)
     hash_pose = page.js("(/cam=([-\\d.,e]+)/.exec(location.hash) || [])[1] || ''")
     pose = [float(v) for v in hash_pose.split(',')] if hash_pose else []
-    tools_open = page.js("document.getElementById('tools-toggle').getAttribute('aria-expanded') === 'true'")
-    record('ways on: Tools leads to Ship 3D at the same pose, its tools open', opened and tools_open and len(pose) == 6 and math.dist(pose[:3], carried[:3]) < 0.5,
+    tools_open = page.js("!!document.getElementById('viewer-tools').offsetWidth")
+    record('ways on: Tools leads to Ship 3D at the same pose, its tools on screen', opened and tools_open and len(pose) == 6 and math.dist(pose[:3], carried[:3]) < 0.5,
            pose=pose, first_look=[round(v, 2) for v in carried], camera_before_turn=camera)
     page.send('Page.navigate', {'url': url + 'explore/#part=S01'})
     page.wait("!!(window.wayfarerExplore && window.wayfarerExplore.ready && window.wayfarerExplore.selected === 'S01')", READY_SECONDS)
