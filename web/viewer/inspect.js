@@ -250,6 +250,7 @@ export function createInspector(ctx) {
 
   function remember() {
     back ??= { p: camera.position.clone(), t: controls.target.clone(), up: camera.up.clone() };
+    syncBack();
   }
   function partBox(name, engine = sel.engine) {
     const b = geos.get(name).boundingBox.clone().applyMatrix4(matrices.get(engine));
@@ -270,12 +271,17 @@ export function createInspector(ctx) {
     fitBox(b, camera.position.clone().sub(controls.target).normalize(), camera.up.clone());
     ctx.bookmark();
   }
+  function syncBack() {
+    const button = panel.querySelector('[data-act="back"]');
+    if (button) button.hidden = !back && !focused();
+  }
   function goBack() {
     if (focused()) focusNode(null);
     if (back) {
       camera.position.copy(back.p); controls.target.copy(back.t); camera.up.copy(back.up);
       controls.update(); back = null; ctx.bookmark();
     }
+    syncBack();
   }
   const renderRecord = () => sel.part && renderOf.get(`${sel.engine}|${parts.get(sel.part).render_object}`);
   const focused = () => { const r = renderRecord(); return !!r && ctx.focusedNode() === r.id; };
@@ -321,7 +327,7 @@ export function createInspector(ctx) {
       el('button', { textContent: 'Colour by strength check', title: E.disclaimer, data: { act: 'eng-overlay' },
                      on: () => setEngineeringMode(!sel.overlay) }));
     legend = el('div', { className: 'chips cats status-legend', role: 'group', 'aria-label': 'Sizing status (engineering overlay)' });
-    for (const s of E.statuses) {
+    for (const s of E.statuses.filter(s => count(s.id))) {
       legend.append(el('button', { title: `Show only these ${count(s.id)} parts`, data: { status: s.id },
                                    on: () => setEngineeringMode(true, sel.status === s.id ? '' : s.id) },
                        el('i', { className: 'sw', 'aria-hidden': 'true', style: `background:${rgb(s.color)}` }), `${s.label} ${count(s.id)}`));
@@ -416,8 +422,18 @@ export function createInspector(ctx) {
         el('button', { textContent: 'Clear', data: { act: 'clear-part' }, on: () => selectPart(sel.engine, null) }))].filter(Boolean));
   }
 
+  function close() {
+    if (!data) return;
+    if (focused()) focusNode(null);
+    if (sel.part) selectPart(sel.engine, null);
+    if (sel.overlay) setEngineeringMode(false, '');
+    if (sel.field) setField('');
+    back = null;
+  }
+
   function render() {
     if (!data) return;
+    syncBack();
     for (const b of engineRow.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.inspectEngine === sel.engine));
     for (const b of catRow.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.cat === sel.cat));
     engRow.querySelector('button').setAttribute('aria-pressed', String(sel.overlay));
@@ -456,7 +472,7 @@ export function createInspector(ctx) {
   }
 
   return {
-    load, pick, selectPart, partBox, frameEngine, framePart, goBack, isolate, hash, openFrom, render, setEngineeringMode, setField,
+    load, close, pick, selectPart, partBox, frameEngine, framePart, goBack, isolate, hash, openFrom, render, setEngineeringMode, setField,
     engineering: () => engOverlay,
     field: () => fieldOverlay,
     active: () => !!data && !panel.hidden,

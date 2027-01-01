@@ -32,6 +32,10 @@ class ExploreParts(unittest.TestCase):
         self.assertEqual(nozzles['text'], str(self.spec['propulsion']['nozzle_count']))
         self.assertEqual(float(speed['text']), float(self.spec['mission']['target_speed']['value']))
 
+    def test_every_subsystem_is_in_exactly_one_main_system(self):
+        inside = sorted(sid for system in explore_parts.main_systems() for sid in system['parts'])
+        self.assertEqual(inside, sorted(explore_parts.plain_names()))
+
     def test_node_runs_cover_exactly_the_classified_nodes(self):
         names = ['a', 'b', 'c', 'd', 'e', 'f']
         runs = explore_parts.node_runs(names, {'b': 'S01', 'c': 'S01', 'd': 'CTX', 'e': ['S01', [1, 0, 0]], 'f': 'S03'})
