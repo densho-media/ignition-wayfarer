@@ -1287,18 +1287,36 @@ func _orbit(body: Vector3, b: Basis, dist: float, beside := Vector2.ZERO) -> voi
 	if WfInput.compact() and WfInput.touch.narrow():
 		d *= UPRIGHT_CAMERA_PULL_BACK
 		beside.x *= UPRIGHT_SHOULDER
+		_at_station = 0.0
+	elif beside != Vector2.ZERO:
+		_at_station = move_toward(_at_station, 1.0 if _is_at_the_hatch() else 0.0, get_process_delta_time() / BESIDE_IN_S)
+		beside = beside.lerp(OVER_THE_STATION, _at_station)
+		d *= lerpf(1.0, STATION_PULL_BACK, _at_station)
 	var turn := Vector2.ZERO if view_is_chosen else _turn_past_obstacles(body, b, d)
 	var back := _camera_offset(b, turn, d)
 	var right := (-back).cross(b.y).normalized()
-	var target := body + (right * beside.x + b.y * beside.y) * d
-	if not ray(body, target).is_empty():
-		target = body
+	var aside := (right * beside.x + b.y * beside.y) * d
+	beside_share = _share_beside(body, aside, back)
+	var target := body + aside * beside_share
 	var free_m := target.distance_to(_in_front_of_obstacles(target, target + back))
 	var p := target + back.normalized() * eye.reach(free_m, get_process_delta_time())
 	p += feel.camera_push()
 	cam.global_transform = Transform3D(Basis.IDENTITY, p).looking_at(p - back, b.y)
 	if active == "suit":
 		_show_the_figure(p.distance_to(body) > (FIGURE_SHOWN_FROM_M if suit_vis.visible else FIGURE_BACK_FROM_M))
+
+const OVER_THE_STATION := Vector2(0.1, 0.5)      # between the equipment box and the strut, neither of which a ray meets
+const STATION_PULL_BACK := 1.2
+var _at_station := 0.0
+var beside_share := 1.0
+const BESIDE_IN_S := 0.5
+
+## The view goes back behind the body where something stands beside it or between it and the camera.
+func _share_beside(body: Vector3, aside: Vector3, back: Vector3) -> float:
+	if _at_station == 0.0 and not ray(body, body + aside).is_empty():
+		return 0.0
+	var is_free := _at_station > 0.0 or ray(body, body + aside + back).is_empty()
+	return move_toward(beside_share, 1.0 if is_free else 0.0, get_process_delta_time() / BESIDE_IN_S)
 
 const FIGURE_SHOWN_FROM_M := 2.5
 const FIGURE_BACK_FROM_M := 3.0

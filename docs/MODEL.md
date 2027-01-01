@@ -2158,7 +2158,8 @@ rooms and the lookout), `open` or `closed`. All are open and furnished (packs `r
   29 kg of wet waste. With its farm bays lit and the Garden's lamps at rest the ring holds six people between 23 and 26 °C and up to 77 % humidity;
   in the first 30 days the farms give 13 % of their calories, 24 % of their oxygen and take 28 % of their CO₂. With twelve people the farm lamps have to
   rest at times, because the ring reaches 27 °C (`references/evidence/live_well_model.json`). Ring B keeps six people just as well with ring A dark
-  (22.9 to 25.2 °C, 0.15 % CO₂, `references/evidence/working_ring_model.json`), and twelve for 10 days on its clean water. It has no waste bay and no staple farm:
+  (22.9 to 25.2 °C, 0.15 % CO₂, `references/evidence/working_ring_model.json`), and twelve for 10 days on its clean water, like ring A, whether the farms are lit or not. The dryer keeps up with ring A's lit farms: each harvest leaves
+  a pile of up to 54 kg with six people (71 kg with twelve) that it works off, and the humidity does not drift in 60 days (`references/evidence/whole_habitat.json`). Ring B has no waste bay and no staple farm:
   288 kg of wet waste wait after 30 days, and its farm gives six people 4 % of their calories and 11 % of their oxygen. At either air unit a visitor shuts the
   other ring down and sees this on the live ring. Not in the model: leaks, a machine's own heat and mass in the
   bay, yields of mushrooms and cultures.
@@ -2170,6 +2171,8 @@ rooms and the lookout), `open` or `closed`. All are open and furnished (packs `r
   0.32 m under its own weight at 1.5 g and 1.6 m with twelve people on it. Held every 1.10 m it sags 1 mm (`ring_bays.front_as_a_floor`, hand check
   of a sandwich with 2 mm skins). So all three leaves need a hold every 1.10 m, not only the lowest one at the floor; what holds the upper two is OPEN,
   and until then nobody stands on a front.
+- **Walked as a whole (#392).** `references/evidence/whole_habitat.json` lists what each of the 48 places does and shows, where the twelve rules are met, and the
+  ship's numbers beside the first check: 2,156 m³ of rooms (2,154), 473 t turning (472), 8.4 and 4.3 t of water to balance the rings (8.6 and 4.6).
 - **What stays whole.** No web frame or spoke block is cut, and 0.50 m of fill stays forward of a bay. Only the exit's roof hatch goes through
   ring A's inner hoop, wide enough for a person who cannot help (1.35 m clear, 3.10 m of height below it). A collar carries the hoop round the
   hole: 26 MPa in the collar, 38 MPa in the hoop's remaining 61 % of width, of 200 MPa allowed (`ring_bays.hatch_strength`, hand check without
@@ -2179,7 +2182,7 @@ rooms and the lookout), `open` or `closed`. All are open and furnished (packs `r
 - **Air.** An open bay's air belongs to its corridor half: either ring holds 990.6 m³ with its open bays, 482.1 m³ without them. The ring's live
   air, the trainings and their reference cases count it, so a training no longer shuts the fronts. The published studies keep the ring without
   bays (`params(with_bays=False)`) and their results; in the training itself the times moved with the larger volume: four people behind the shut doors
-  cross the 0.5 % limit after 11.4 h, so the timely reconnection is at 5 h and the one that comes too late at 12 h.
+  cross the 0.5 % limit after 11.4 h, so the timely reconnection is at 5 h and the one that comes too late at 12 h. A visitor walks slower than that case and is still in time at 12 h (peak 0.45 %), so the bay also offers 16 h.
 - **Ways on.** From the exit room outside and back (`docs/EVA_OPERATIONS.md` "Out of a turning ring"); at the navigation room's chart table Use
   opens the sky over the ship's own voyage and the course kept there waits at the helm.
 - **OPEN:** guides, drive, seals and latches of the fronts and of the roof hatch, air supply, cooling, fire protection, ring balance, the load path round a bay.
@@ -2604,7 +2607,7 @@ a timely reconnection (report §36). The package `wf_deadship_ds2.json` carries 
 `godot/scripts/deadship/shared_air.gd` (`WfSharedAir`) mirrors the machine and `check_shared_air.gd` replays all 21 within the
 model's tolerance and plays five strategies through Use and Ops. Tests: `tests/test_shared_air.py` (23).
 
-**Ring services (SYS-003).** `src/wayfarer/ring_services.py` keeps both habitat rings as one well-mixed volume each (533.2 m³, the smaller ring's with its open bays, SYS-001's
+**Ring services (SYS-003).** `src/wayfarer/ring_services.py` keeps both habitat rings as one well-mixed volume each (990.6 m³ with its open bays, SYS-001's
 resolution): cabin temperature, water vapour and CO₂. It also models the cooling chain that holds them (a CHX fan over an ε-NTU coil,
 a proportional temperature control valve, two coolant pumps, a heat pump at 0.5 of Carnot into the 320 K cold loop, with normal and
 economy setpoints; the coil's surface temperature is the root of its heat and condensation equations, found to 10⁻¹⁰ K with the heat

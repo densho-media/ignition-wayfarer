@@ -775,6 +775,7 @@ places.
 
 A rule lights up once its own bay is explored, and a bay is explored once a visitor has opened anything in it: a machine, a learning point or the
 Atlas itself. So a bay with a machine needs nothing more. A room without one names an exported part in `stands_at`; Use there shows the rule. The
+Atlas opens with both rings as the map and an icon at each rule's bay; a rule's name comes when it is chosen (`atlas_map_picture.gd`). The
 bays explored are kept in `WfSession.habitat["atlas"]`; there is no score and nothing is locked. The table and the wall map stand in the detail
 pack `ring_a_atlas`; in a ship without it the Atlas shows only with `--with-atlas`, at the shut wall of its bay. Check: `scenes/excursion.tscn
 -- --check-atlas --tour` (WF_GODOT_ATLAS), in the web package's native checks; it picks up every rule in the folder.

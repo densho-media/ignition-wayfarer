@@ -249,7 +249,7 @@ turns, and what happens to somebody who lets go. Emergency and practice only, SI
 - **The start** shows one card with the keys to begin with; the readings and the key bar appear with the first key, stick or look.
 - **Cameras.** Astronaut: over the shoulder, with the astronaut in the left third, or helmet. `WfEvaEye` follows the body, the
   rail, the way of a flight or the turn stick and passes from one to the next without turning the picture; the first move flies where it
-  looks. With the hull close behind the camera the astronaut is not drawn, so the way ahead stays in sight. Drone: chase from behind its nose, its own camera (inspection camera, wrist camera with the arms
+  looks. At the hatch and the station, where a strut and the equipment box stand close, it looks over the shoulder from above and farther back. With the hull close behind the camera the astronaut is not drawn, so the way ahead stays in sight. Drone: chase from behind its nose, its own camera (inspection camera, wrist camera with the arms
   out, dock camera on the last metres) or stabilized inspection. C cycles them. Right mouse
   looks around.
 - **Small touch screens** show one thing at a time (`eva_hud.gd` `_refresh_compact`): the next step in one line, a message or warning for as

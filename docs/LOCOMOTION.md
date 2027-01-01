@@ -27,7 +27,7 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   the next one. While the map is open the body stands still (the ship's clock runs on). `--check-excursion --tour` (CI's walk check)
   also asserts the tour's state at the end of the round trip, the way back to ring A and the map's hold.
 - **Words on the screen.** One goal line (where to), one prompt (what to do now, by what is in view, with its key); a passing message
-  stands over the prompt. The step list is folded into Map (M). Rooms go by their names (`rooms.gd`, from each compartment's function);
+  stands over the prompt. While the walk greets, goal line, status and ring map wait. The step list is folded into Map (M). Rooms go by their names (`rooms.gd`, from each compartment's function);
   the trainings keep the compartment codes, because their texts use them.
 - **First shift** (`#interior-shift`, `-- --shift`, `first_shift.gd`, #251): the part aboard of the optional shift from Luna to free flight: the
   engineer's weight lesson, the climb into the trunk (`worker.gd`, WF-6), the inspection outside, the helm. The marker and the rail lead on;
@@ -55,6 +55,7 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 - **Camera** (`follow_camera.gd`). Third person (C toggles first person), over the shoulder with more room. A ball of 0.20 m is swept
   from the body to the camera's place, so it stops 20 cm in front of every surface. Where the place behind the view is blocked it slides round
   the body to the nearest bearing with room, instead of falling back to the eyes. A room opens with a wider view for 2 s.
+  In front of something to work (`thing_to_see`, the chart table for one) it picks a place from which the body does not hide it and looks between the two.
   `see_through.gd` fades pipes, rails and shelves that stand between camera and figure, and
   leaves out a figure, the visitor's own or a crew member's, whose body the camera is within 0.38 m of, as a whole and never in stripes.
 - **Between the rings** (`way_cameras.gd`). In third person the gate, the transfer drum and the tube's bends are shown by chosen cameras

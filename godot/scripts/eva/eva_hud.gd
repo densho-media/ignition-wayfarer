@@ -101,7 +101,7 @@ func refresh() -> void:
 		_refresh_compact()
 		return
 	card.text = WfKeyText.rich(_card())
-	mid.text = WfKeyText.rich("\n".join(_warnings() + _recent_messages(3 if shows_details else 2)))
+	mid.text = WfKeyText.rich("\n".join(_warnings() + _recent_messages(3 if shows_details else 1 if ops.rail.on() else 2)))
 	keys.text = WfKeyText.rich(_keys() if shows_details else _main_keys())
 	top.visible = shows_details
 	left.visible = not _opens()
@@ -140,6 +140,9 @@ func _gas() -> Array:
 		return [ops.cartridge_seated.tank.usable(), ops.cartridge_seated.tank.fraction()]
 	return [ops.reserve.usable(), ops.reserve.fraction()]
 
+static func _kg_and_percent(gas: Array) -> Array:
+	return [gas[0], gas[1] * 100.0]
+
 func _speed_m_s() -> float:
 	return ops.rail.hand_speed_m_s if ops.rail.on() else ops.suit.linear_velocity.length()
 
@@ -161,8 +164,10 @@ func _next_stop() -> String:
 func _brief_suit() -> Array:
 	var s: WfEvaBody = ops.suit
 	var gas := _gas()
+	if ops.rail.on() and ops.active == "suit":
+		return ["Nitrogen %.2f kg (%.0f %%)" % _kg_and_percent(gas)] + ([_next_stop()] if _next_stop() != "" else [])
 	var out := ["ASTRONAUT" + (" · you steer" if ops.active == "suit" and not ops.drone_parked else ""), "Speed %.2f m/s" % _speed_m_s(),
-		"Nitrogen %.2f kg (%.0f %%)" % [gas[0], gas[1] * 100.0], _sentence(_contact())]
+		"Nitrogen %.2f kg (%.0f %%)" % _kg_and_percent(gas), _sentence(_contact())]
 	if ops.active == "suit":
 		out.append("Flying: %s (%s changes it)" % [ops.way_to_fly(), ops.key("evaops.assist").trim_prefix("[").trim_suffix("]")])
 	if _next_stop() != "":
@@ -380,17 +385,23 @@ func _main_keys() -> String:
 		return "%s%s along the rail · %s %s · %s camera · %s all readings and keys" % [k.call("evaops.fwd"), k.call("evaops.back"),
 			k.call("evaops.interact"), ops.airlock.use_label().to_lower() if ops.airlock.use_label() != "" else "use", k.call("evaops.camera"), k.call("evaops.details")]
 	var walks: bool = ops.active == "suit" and ops.suit.standing and not ops.suit.held
-	var out := "%s%s%s%s %s · %s%s turn" % [k.call("evaops.fwd"), k.call("evaops.left"), k.call("evaops.back"), k.call("evaops.right"),
-		"walk" if walks else "move", k.call("evaops.yaw_left"), k.call("evaops.yaw_right")]
-	if not walks and not (ops.active == "suit" and ops.suit.held):
-		out += " · %s%s up, down · %s brake" % [k.call("evaops.up"), k.call("evaops.down"), k.call("evaops.brake")]
+	var holds: bool = ops.active == "suit" and ops.suit.held
+	var parts := [_does(["evaops.fwd", "evaops.left", "evaops.back", "evaops.right"], "walk" if walks else "move"), _does(["evaops.yaw_left", "evaops.yaw_right"], "turn")]
+	if not walks and not holds:
+		parts += [_does(["evaops.up", "evaops.down"], "up, down"), _does(["evaops.brake"], "brake")]
 	if ops.active == "suit" and not walks:
-		out += " · %s %s" % [k.call("evaops.grab"), "let go of the rail" if ops.suit.held else "hold on"]
+		parts.append(_does(["evaops.grab"], "let go of the rail" if holds else "hold on"))
 	if walks or not ops.scenario.running and not ops.backpack.worn:
-		out += " · %s boots %s · %s push off" % [k.call("evaops.boots"), "off" if ops.suit.boots.armed else "on", k.call("evaops.push")]
+		parts += [_does(["evaops.boots"], "boots off" if ops.suit.boots.armed else "boots on"), _does(["evaops.push"], "push off")]
 	if not ops.scenario.running:
-		out += " · %s inside" % k.call("evaops.exit")
-	return out + " · %s all keys" % k.call("evaops.details")
+		parts.append(_does(["evaops.exit"], "inside"))
+	parts.append(_does(["evaops.details"], "all keys"))
+	return " · ".join(parts.filter(func(part): return part != ""))
+
+## "" for what has no key, so the line names only what works.
+func _does(ids: Array, what: String) -> String:
+	var keys := WfInput.label_together(ids)
+	return "%s %s" % [keys, what] if keys != "" else ""
 
 func _keys() -> String:
 	var k = func(id): return ops.key(id)

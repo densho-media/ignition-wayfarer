@@ -144,6 +144,7 @@ var hud_status := Label.new()
 var hud_check := WfKeyText.label(15)
 var hud_width := {}               # HUD label -> the widest it may get before its text wraps
 var _ring_seen := false
+var _greeting := ""
 var steps_open := false           # the shift's and the excursion's step list, folded into Map
 var ring_map: Control = null
 var learning: WfMachinePoints = null   # UJ-013 learning stations (WHAT / WHY / SHOW ME), from the package, and the machines' panels
@@ -240,7 +241,7 @@ func _start_tour() -> void:
 	_add_the_pointer()
 	ship_map = WfShipMap.new(self)
 	layer.add_child(ship_map)
-	say("Welcome aboard. The yellow marker leads you round both rings; go anywhere you like." if tour.done_count() == 0 else
+	_greet("Welcome aboard. The yellow marker leads you round both rings; go anywhere you like." if tour.done_count() == 0 else
 		"Welcome back: %d of %d places visited. The yellow marker leads to the next one." % [tour.done_count(), tour.checkpoints.size()])
 
 func _add_the_pointer() -> void:
@@ -1432,6 +1433,13 @@ func _hold_body_for_map() -> void:
 		walk_override = Vector3.INF
 		cmd_override = INF
 	_map_holds_body = open
+
+func _greet(text: String) -> void:
+	_greeting = text
+	say(text)
+
+func _is_greeting() -> bool:
+	return refusal_t > 0.0 and refusal == _greeting
 
 func say(text: String) -> void:
 	refusal = text
@@ -2671,6 +2679,7 @@ func _follow_camera(look: Basis, up: Vector3, dt: float) -> Transform3D:
 		if room != "":
 			follow_cam.open_room()
 	var at := actor.global_position + up * float(loco_params.get("camera_height_m", 0.55))
+	follow_cam.thing_to_see = ring_places.place_in_reach() if move == "WALK" and ring_places != null and ring_places.use_label() != "" else Vector3.INF
 	return follow_cam.follow(get_world_3d().direct_space_state, actor.get_rid(), at, look, up,
 		float(loco_params.get("camera_distance_m", 2.4)), dt)
 
@@ -3250,10 +3259,11 @@ func _page_hud() -> void:
 		_ring_seen = true
 		ring_map.visible = true
 	var one_thing := _busy_with_one_thing()
-	var hide := WfInput.compact() and _page() != null or one_thing or ending.showing or _tour_sight() != null and _tour_sight().is_open()
+	var greeting := _is_greeting()
+	var hide := WfInput.compact() and _page() != null or one_thing or greeting or ending.showing or _tour_sight() != null and _tour_sight().is_open()
 	hud_goal.visible = not hide
-	hud_prompt.visible = not hide or (_held_by_a_place() or _in_the_suit_room() or _reads_a_prompt()) and _page() == null
-	hud_status.modulate.a = 0.0 if one_thing else 1.0
+	hud_prompt.visible = not hide or (greeting or _held_by_a_place() or _in_the_suit_room() or _reads_a_prompt()) and _page() == null
+	hud_status.modulate.a = 0.0 if one_thing or greeting else 1.0
 	if tour_pointer != null:
 		tour_pointer.visible = not one_thing
 	var hide_map := hide or WfInput.compact() and move != "WALK"
@@ -3559,39 +3569,39 @@ func _touch_controls() -> Dictionary:
 	var acts := []
 	var u := use_label()
 	if u != "":
-		acts.append(["exc.use", _on_a_button(u), "primary_game"])
+		acts.append(["exc.use", on_a_button(u), "primary_game"])
 	var listens := mentor != null and mentor.has_the_word()
 	if ship_ops != null:
 		if ship_ops.ops_label() != "":
-			acts.append(["exc.ops", _on_a_button(ship_ops.ops_label()), "game"])
+			acts.append(["exc.ops", on_a_button(ship_ops.ops_label()), "game"])
 	elif shared_air != null:
 		if shared_air.ops_label() != "":
-			acts.append(["exc.ops", _on_a_button(shared_air.ops_label()), "game"])
+			acts.append(["exc.ops", on_a_button(shared_air.ops_label()), "game"])
 	elif deadship != null:
 		if deadship.ops_label() != "":
-			acts.append(["exc.ops", _on_a_button(deadship.ops_label()), "game"])
+			acts.append(["exc.ops", on_a_button(deadship.ops_label()), "game"])
 	elif equipment != null and move == "WALK" and equipment.in_reach(actor.global_position, walk_zone):
-		acts.append(["exc.ops", _on_a_button(equipment.op_label()), "game"])
+		acts.append(["exc.ops", on_a_button(equipment.op_label()), "game"])
 	if ending.showing:
-		return {"move": "1d" if move == "LINE" else "2d", "look": false, "actions": [["exc.use", _on_a_button(u), "primary_game"], ["exc.ops", "Back inside", "game"]],
+		return {"move": "1d" if move == "LINE" else "2d", "look": false, "actions": [["exc.use", on_a_button(u), "primary_game"], ["exc.ops", "Back inside", "game"]],
 			"menu": [["exc.eva", "Outside"], ["exc.helm", "Helm"]], "stick_hint": "back inside", "probe": touch_probe, "panels": [ending.card]}
 	if _held_by_a_place():
 		if ring_places.ops_label() != "":
-			acts.append(["exc.ops", _on_a_button(ring_places.ops_label()), "game"])
+			acts.append(["exc.ops", on_a_button(ring_places.ops_label()), "game"])
 		return {"move": "", "look": true, "actions": acts, "probe": touch_probe, "panels": [hud_prompt].filter(_can_be_read)}
 	if mentor != null and mentor.ops_label() != "":
-		acts.append(["exc.ops", _on_a_button(mentor.ops_label()), "game"])
+		acts.append(["exc.ops", on_a_button(mentor.ops_label()), "game"])
 	elif ring_places != null and ring_places.ops_label() != "":
-		acts.append(["exc.ops", _on_a_button(ring_places.ops_label()), "game"])
+		acts.append(["exc.ops", on_a_button(ring_places.ops_label()), "game"])
 	elif airlock_visit != null and airlock_visit.ops_label() != "":
-		acts.append(["exc.ops", _on_a_button(airlock_visit.ops_label()), "game"])
+		acts.append(["exc.ops", on_a_button(airlock_visit.ops_label()), "game"])
 	elif move == "LINE" and line.id == "BOARD" and ls > float(hatch["OUTER_HATCH"]["gate"][1]) and not ctl.busy():
 		if ctl.mode == "DOCKED" or tour == null:
 			acts.append(["exc.ops", "Undock" if ctl.mode == "DOCKED" else "Dock", "game"])
 	if move == "WALK" and not _training() and not listens:
 		acts.append(["exc.jump", "Jump", "game"])
 	elif float_push_label() != "":
-		acts.append(["exc.jump", _on_a_button(float_push_label()), "game"])
+		acts.append(["exc.jump", on_a_button(float_push_label()), "game"])
 	var now := {"move": "1d" if move == "LINE" else ("" if move == "FLOAT" else "2d"), "look": true, "actions": acts,
 		"menu": [["exc.map", "Map"]] if _map_can_show() else [],
 		"stick_hint": ("climb / down" if on_ladder() else "up / down") if move == "LINE" else "walk",
@@ -3602,7 +3612,7 @@ func _touch_controls() -> Dictionary:
 		now["local"] = more["local"]
 	return now
 
-static func _on_a_button(label: String) -> String:
+static func on_a_button(label: String) -> String:
 	var words := label.trim_prefix("Use · ").trim_prefix("Ops · ")
 	return words.left(1).to_upper() + words.substr(1)
 
@@ -3758,7 +3768,7 @@ func _tell_about_the_spin(g: float) -> void:
 		say("You feel %s: running with the ring's spin makes you heavier, against it lighter." % ("heavier" if g > _g_standing else "lighter"))
 
 func _tell_about_learning_points() -> void:
-	if _learning_told or _training() or _learning_in_reach() < 0 or learning.is_machine(_learning_in_reach()):
+	if _learning_told or _training() or _walk_target() != "" or _learning_in_reach() < 0 or learning.is_machine(_learning_in_reach()):
 		return
 	_learning_told = true
 	say("This is a learning point: a console that explains itself.")

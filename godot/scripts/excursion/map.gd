@@ -13,6 +13,9 @@ const CREW_INSIDE_PX := 19.0
 const CREW_LEAST_RADIUS_SHARE := 0.68
 const PHONE_SIDE_PX := 112.0
 const NAMES_FIT_FROM_PX := 140.0
+const SMALLEST_NAME_PX := 8
+const NAME_MARGIN_PX := 6.0
+const FREE_MIDDLE_SHARE := 0.5           # of its side, between the marks of the small ring
 const BAY_INSIDE_PX := 15.0
 const BAY_OPEN := Color(0.62, 0.86, 0.78)
 const BAY_BESIDE := Color(1.0, 1.0, 1.0)
@@ -126,7 +129,14 @@ func _draw_open_bay(room: String, rooms: Dictionary, phase_rad: float, ctr: Vect
 	if _name_where_free(room, at, ctr, colour):
 		bay_names_drawn.append(room)
 
-func _in_the_middle(text: String, baseline_y: float, font_px: int) -> void:
+func _in_the_middle(text: String, baseline_y: float, largest_px: int) -> void:
+	var font := ThemeDB.fallback_font
+	var font_px := largest_px
+	while font_px > SMALLEST_NAME_PX and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_px).x > size.x - NAME_MARGIN_PX:
+		font_px -= 1
+	var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_px).x
+	if wide > size.x * FREE_MIDDLE_SHARE:
+		draw_rect(Rect2((size.x - wide) * 0.5 - 2.0, baseline_y - font.get_ascent(font_px), wide + 4.0, font.get_height(font_px)), Color(0, 0, 0, 0.8))
 	draw_string(ThemeDB.fallback_font, Vector2(0, baseline_y), text, HORIZONTAL_ALIGNMENT_CENTER, size.x, font_px)
 
 ## The air model's layer (WfRingAir readout): each compartment's arc between its two bulkheads in its CO2 colour, its value, and per

@@ -102,7 +102,7 @@ func _ui_says(action: String, label: String) -> void:
 	if so.panel.visible:
 		return
 	var acts: Array = h.touch_state().get("actions", [])
-	if not acts.any(func(a): return a[0] == action and a[1] == label):
+	if not acts.any(func(a): return a[0] == action and a[1] == WfExcursion.on_a_button(label)):
 		fail("touch: no '%s' button for %s (%s)" % [label, action, str(acts)])
 
 func _use(label: String, done: Callable) -> void:

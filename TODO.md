@@ -169,7 +169,8 @@ close-up, regression check, MODEL/TODO and Model Status update.
   protection and redundancy; the hoop's strength round the skylight, ring balance, shutter drive; both masses in the budget.
   Ring bays (`docs/MODEL.md` RING-BAYS): every bay of both rings is open, furnished and joined to one live ring, the crew's rounds,
   the way outside and the helm. Left: duties of the crew in ring B's new bays; drive, seals and latches of the fronts, a hold for their upper leaves under thrust, and
-  the roof hatch, joints and fatigue of the collar round it, ring balance and the 473 t against the 330 t allowance.
+  the roof hatch, joints and fatigue of the collar round it, ring balance and the 473 t against the 330 t allowance
+  (every open item of the habitat: `references/evidence/whole_habitat.json`).
 
 ## X — After Project FORTRESS: carried-forward objectives (FORTRESS closed by the owner 2026-12-05 17:12Z)
 
