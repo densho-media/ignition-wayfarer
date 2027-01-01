@@ -11,6 +11,7 @@ const SMOOTH_M := 0.10
 const JUST_INSIDE_M := 0.20
 const ACROSS_THE_BAY := [0.5, 0.3, 0.7, 0.15, 0.85]
 const RINGS_STOP_S := 60.0
+const BESIDE_THE_BAY_M := 4.0
 const CREW_LEAVES_WITHIN_S := 6.0
 
 var h: WfExcursion
@@ -29,7 +30,7 @@ func run(host: WfExcursion) -> void:
 		for bay in h.bay_fronts.bays.filter(func(b): return b["ring"] == WfFrames.ring_index(ring)):
 			await _visit(bay)
 			await _named_beside(bay)
-		await _ring_map_names(ring)
+		await _map_names(ring)
 	if h.bay_fronts.bays.is_empty():
 		fails.append("no bay is open")
 	else:
@@ -84,25 +85,20 @@ func _serves_from_the_corridor(bay: Dictionary) -> bool:
 		_rooms_served_from_the_corridor.append(bay["map_name"])
 	return bay["map_name"] in _rooms_served_from_the_corridor
 
-func _ring_map_names(ring: String) -> void:
-	h.ring_map.visible = true
-	await h.get_tree().process_frame
-	await h.get_tree().process_frame
+func _map_names(ring: String) -> void:
 	var expected := {}
 	for bay in h.bay_fronts.bays:
 		if bay["ring"] == WfFrames.ring_index(ring):
 			expected[bay["map_name"]] = true
-	notes["map_" + ring] = h.ring_map.bay_names_drawn.duplicate()
-	var strangers: Array = h.ring_map.bay_names_drawn.filter(func(room): return not expected.has(room))
-	if h.ring_map.bay_names_drawn.is_empty() or not strangers.is_empty():
-		fails.append("%s's map names %s, which are not all of %s" % [ring, h.ring_map.bay_names_drawn, expected.keys()])
+	var named := WfShipPlaces.all().filter(func(place): return str(place["id"]).begins_with("BAY_") and place["zone"] == ring).map(func(place): return place["title"])
+	notes["map_" + ring] = named
+	if named.is_empty() or named.any(func(room): return not expected.has(room)) or not expected.keys().all(func(room): return room in named):
+		fails.append("the map names %s on %s, which are not %s" % [named, ring, expected.keys()])
 
 func _named_beside(bay: Dictionary) -> void:
-	h.ring_map.visible = true
-	await h.get_tree().process_frame
-	await h.get_tree().process_frame
-	if h.ring_map.bay_names_drawn.find(bay["map_name"]) != 0:
-		fails.append("the map does not name %s beside the visitor" % bay["id"])
+	var place := WfShipPlaces.by_id("BAY_" + str(bay["id"]))
+	if not place.is_empty() and h.actor.global_position.distance_to(place["p"]) > BESIDE_THE_BAY_M:
+		fails.append("the map shows %s %.1f m from where the visitor stands in front of it" % [bay["id"], h.actor.global_position.distance_to(place["p"])])
 
 func _latch(bay: Dictionary) -> void:
 	var t: Array = bay["rec"]["t_rad"]

@@ -128,8 +128,8 @@ func _run() -> void:
 	I.overlay.open_setup("exterior")
 	await process_frame
 	ok("exterior_setup_only_new", ov.mode == "setup" and ov.current == "evaops.yaw_left", [ov.mode, ov.current])
-	press(I, key(KEY_COMMA))
-	press(I, key(KEY_PERIOD))
+	press(I, key(KEY_SLASH))
+	press(I, key(KEY_APOSTROPHE))
 	press(I, key(KEY_MINUS))
 	ok("exterior_setup_complete", ov.state == "" and I.setup_missing("exterior").is_empty() and key(KEY_MINUS).is_action("evaops.boots"), I.setup_missing("exterior"))
 	# ---- 3. the Controls menu ----------------------------------------------------------------------------------------------------
@@ -137,14 +137,14 @@ func _run() -> void:
 	ov.open_codex()
 	ov.codex_pick = _index(I, "evaops.boots")
 	ov._rebind_pick()
-	press(I, key(KEY_PERIOD))                                            # Turn right's key: both are active together
+	press(I, key(KEY_APOSTROPHE))                                        # Turn right's key: both are active together
 	ok("codex_conflict_detected", ov.state == "conflict" and ov.conflict.other == "evaops.yaw_right", ov.conflict)
 	ov._resolve("swap")
-	ok("codex_swap", key(KEY_PERIOD).is_action("evaops.boots") and key(KEY_MINUS).is_action("evaops.yaw_right") and ov.state == "codex",
+	ok("codex_swap", key(KEY_APOSTROPHE).is_action("evaops.boots") and key(KEY_MINUS).is_action("evaops.yaw_right") and ov.state == "codex",
 		[I.label_all("evaops.boots"), I.label_all("evaops.yaw_right"), ov.state])
 	ok("cross_experience_conflict", I.conflict_of("player.move_forward", {"t": "key", "k": KEY_I, "p": true}).get("other", "") == "evaops.pitch_up",
 		I.conflict_of("player.move_forward", {"t": "key", "k": KEY_I, "p": true}))
-	ok("exclusive_contexts_reuse", I.conflict_of("exc.use", {"t": "key", "k": KEY_X, "p": false}).kind == "reuse")
+	ok("exclusive_contexts_reuse", I.conflict_of("exc.reset", {"t": "key", "k": KEY_X, "p": false}).kind == "reuse")
 	ov.codex_pick = _index(I, "player.move_forward")
 	ov._add_pick()
 	press(I, key(KEY_W, true))
@@ -164,7 +164,7 @@ func _run() -> void:
 	ov._leave_modal()
 	await drop(I)
 	I = await fresh(path("a.cfg"))
-	ok("codex_change_persists", key(KEY_W, true).is_action("player.move_forward") and key(KEY_PERIOD).is_action("evaops.boots")
+	ok("codex_change_persists", key(KEY_W, true).is_action("player.move_forward") and key(KEY_APOSTROPHE).is_action("evaops.boots")
 		and I.label_all("exc.map") == "unassigned" and I.setup_missing("exterior").is_empty(), [I.label_all("player.move_forward"), I.label_all("evaops.boots")])
 	I.begin("interior")
 	await process_frame
@@ -214,6 +214,28 @@ func _run() -> void:
 	var saved := ConfigFile.new()
 	saved.load(path("old.cfg"))
 	ok("migration_saves_schema", int(saved.get_value("meta", "schema", 0)) == latest and "player.move_forward" in saved.get_value("setup", "confirmed", []))
+
+	# ---- 4b. since schema 7 every experience shares its keys: chosen keys stay, a key that meets another moves aside -----------------
+	cf = ConfigFile.new()
+	cf.set_value("meta", "schema", 6)
+	var chosen := {"player.move_forward": KEY_O, "player.move_back": KEY_I, "player.move_left": KEY_E, "player.move_right": KEY_A}
+	for id in chosen:
+		cf.set_value("bindings", id, [{"t": "key", "k": chosen[id], "p": true}])
+	cf.set_value("bindings", "exc.map", [{"t": "key", "k": KEY_M, "p": false}])
+	cf.set_value("bindings", "evaops.map", [{"t": "key", "k": KEY_BACKSLASH, "p": false}])
+	cf.set_value("setup", "confirmed", chosen.keys())
+	cf.save(path("six.cfg"))
+	I = await fresh(path("six.cfg"))
+	ok("chosen_moves_stay", chosen.keys().all(func(id): return key(chosen[id], true).is_action(id)) and key(KEY_O, true).is_action("evaops.fwd"))
+	ok("chosen_map_key_everywhere", ["exc.map", "evaops.map", "helm.ship_map"].all(func(id): return key(KEY_BACKSLASH).is_action(id)), I.label_all("exc.map"))
+	ok("migrated_keys_stand_alone", _keys_that_meet(I).is_empty(), _keys_that_meet(I))
+	notes["migrated_use"] = I.label_all("exc.use")
+	await drop(I)
+	I = await fresh(path("suggested_again.cfg"))
+	I.begin("interior")
+	await process_frame
+	ok("suggested_keys_stand_alone", _keys_that_meet(I).is_empty(), _keys_that_meet(I))
+	await drop(I)
 
 	# ---- 5. a corrupted profile, then a save that fails ----------------------------------------------------------------------
 	var f := FileAccess.open(path("bad.cfg"), FileAccess.WRITE)
@@ -271,6 +293,16 @@ func _finger_on_a_relabelled_button(I: Node) -> void:
 		touch.claims.erase(1)
 	ok("relabelled_button_acts_once", pressed[0] == 1, pressed)
 	I.touch_provider = Callable()
+
+func _keys_that_meet(I: Node) -> Array:
+	var out := []
+	var played: Array = I.EXPERIENCES.values().map(func(experience): return experience.ctx)
+	for a in I.ACTIONS.filter(func(x): return not x.has("share") and I.ctx_all(x.id).any(func(c): return c in played)):
+		for d in I._keyboard_of(I.bindings[a.id]):
+			var met: Dictionary = I.conflict_of(a.id, d)
+			if str(met.get("kind", "")) == "conflict":
+				out.append([a.id, met.get("other"), I.describe(d)])
+	return out
 
 func _index(I: Node, id: String) -> int:
 	for i in I.ACTIONS.size():

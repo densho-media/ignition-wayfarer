@@ -8,7 +8,7 @@ extends Node
 ## hold actions through set_virtual() (read by strength()), press actions through trigger() (an InputEventAction that reaches the same
 ## scene handlers as the key) and looking through add_look() / take_look(); it never calls physics or bypasses a scene's own checks.
 
-const SCHEMA := 6                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
+const SCHEMA := 7                       # 2: ACI-10 scene actions and the [access] settings; 3: MOB-001 [touch] settings;
 										# 4: CTRL-001 [setup] confirmed (the essential actions the player chose) and shared bindings; 5: moved keys (MOVED_KEYS)
 const PROFILE := "user://wayfarer_controls.cfg"
 const BENCHMARK_PROFILE := "user://wayfarer_benchmark_controls.cfg"
@@ -29,16 +29,17 @@ const CONTEXTS := {"ui": "Everywhere", "menu": "Review menu", "walk": "Induction
 	"holo": "Subsystem hologram (M5 / M6)", "excursion": "Inside (the walk)",
 	"evaops": "Outside (the spacewalk)", "helm": "Helm (fly the ship)"}
 
-# CTRL-001: the two playable experiences. Each names its scene context; an action whose "setup" lists the experience is essential to
+# CTRL-001: the playable experiences. Each names its scene context; an action whose "setup" lists the experience is essential to
 # start it: a fresh keyboard profile has no key for it, and the experience opens the controls setup until the player has chosen one.
-const EXPERIENCES := {"interior": {"name": "Walk inside", "ctx": "excursion"}, "exterior": {"name": "Go outside", "ctx": "evaops"}}
+const EXPERIENCES := {"interior": {"name": "Walk inside", "ctx": "excursion"}, "exterior": {"name": "Go outside", "ctx": "evaops"}, "helm": {"name": "Helm", "ctx": "helm"}}
 const LINKED := {"nav": ["body", "demo", "explorer"], "body": ["nav", "demo"], "walk": ["demo"], "demo": ["walk", "body", "nav"],
 	"explorer": ["nav"], "flight": ["thermal"], "thermal": ["flight"]}   # contexts whose scenes read input in the same frame
 
 # kind: press / hold / axis. layout: physical (position on the keyboard, follows QWERTZ/AZERTY) or logical (the printed character).
 # CTRL-001: setup: the experiences that need the action before the player can move (their keyboard default is only a suggestion);
 # ask: the setup question ("Which key would you like to use to <ask>?"); share: the action whose keyboard input this one uses, in
-# another context (EVA's forward thrust is the player's Move forward), so the player chooses it once for both experiences.
+# another context (EVA's forward thrust is the player's Move forward), so the player chooses it once for every experience; also: fixed
+# keys that work beside the shared one.
 const BASE_ACTIONS := [
 	{"id": "ui.confirm", "name": "Confirm", "ctx": ["ui"], "kind": "press", "required": true, "layout": "logical",
 		"keys": [KEY_ENTER, KEY_KP_ENTER], "joy": [{"t": "joyb", "b": JOY_BUTTON_A}],
@@ -160,45 +161,46 @@ const SCENE_ACTIONS := [
 	# EXC-001: the station-to-ring excursion (one continuous player-controlled run; the moves are player.move_*).
 	[["excursion"], [["exc.use", "Use / operate", [KEY_E], "Operate what is in reach: a hatch or door, the transfer drum's cycle at its restraint station, the ladder foot, the trunk's ring B branch, the trunk work station; floating free, catch a handrail, then back to the rail; in Deadship training, inspect equipment or take and fit a part.", [{"t": "joyb", "b": JOY_BUTTON_X}]],
 		["exc.ops", "Ship operations", [KEY_O], "At a trunk panel: ask Wayfarer to undock and spin up its rings, or to spin down, lock and dock. At equipment that has an operating state (the systems proof, Deadship training): isolate or restore it, or start a stability watch.", [{"t": "joyb", "b": JOY_BUTTON_Y}]],
-		["exc.view", "Camera: third / first person", [KEY_C, KEY_V], "Switch between the third-person follow camera and the trainee's own eyes."],
+		["exc.view", "Camera: third / first person", [KEY_C], "Switch between the third-person follow camera and the trainee's own eyes."],
 		["exc.jump", "Jump", [KEY_SPACE], "On a ring deck: jump. The legs give one push; then spin gravity and the Coriolis effect carry you until the deck stops you. In the trunk: let go of the rail, or push off a handrail, into free float.", [{"t": "joyb", "b": JOY_BUTTON_RIGHT_SHOULDER}], "press",
 			{"setup": ["interior"], "ask": "jump"}],
 		["exc.run", "Run", [KEY_SHIFT], "Hold while walking forward on a ring deck to run (LOCO-001; the feet's friction limits how fast you speed up).", [{"t": "joyb", "b": JOY_BUTTON_LEFT_STICK}], "hold",
 			{"setup": ["interior"], "ask": "run (held while you walk forward)"}],
 		["exc.reset", "Training reset", [KEY_R], "TRAINING: back to the ring A landing (on ring A's deck only)."],
-		["exc.map", "Ring map", [KEY_M], "Show or hide the ring map (sectors, corridors, doors, the stretch walked)."],
-		["exc.next", "Tour: next checkpoint", [KEY_N], "Habitat Tour: point the guide at another checkpoint that is still open (any order counts)."],
-		["exc.guide", "Tour: guide on / off", [KEY_G], "Habitat Tour: show or hide the pointer and the checkpoint beacons; checkpoints still tick off as you pass them."],
-		["exc.eva", "EVA Operations", [KEY_F9], "Leave the walk for EVA Operations: the astronaut and the companion drone outside the hull (F8 there comes back)."],
-		["exc.helm", "Helm", [KEY_H], "WF-9: go to the helm and fly the ship (the flight keeps going while you walk)."]]],
+		["exc.map", "Map", [KEY_M], "Open or close the map of the ship: where you are, every place, and the way to the one you pick."],
+		["exc.next", "Next place", [KEY_N], "Point the guide at another place that is still open (any order counts), or put a way picked on the map away."],
+		["exc.guide", "Pointer on / off", [KEY_7], "Show or hide the pointer and the marks of the next place; places still tick off as you pass them."],
+		["exc.eva", "Go outside", [KEY_F9], "Go outside for the spacewalk: the astronaut and the companion drone at the hull."],
+		["exc.helm", "Helm", [KEY_H], "Go to the helm and fly the ship (the flight keeps going meanwhile)."]]],
 	# WF-9 (#93): the helm. The flight runs on in every perspective; these keys act only at the helm.
-	[["helm"], [["helm.go", "Where to go", [KEY_N], "Helm: the destinations, with the time and propellant each takes from here."],
+	[["helm"], [["helm.go", "Where to go", [KEY_N], "Helm: the destinations, with the time and propellant each takes from here.", [], "press", {"share": "exc.next"}],
 		["helm.table", "Chart table", [KEY_H], "Helm: the chart table, where a course is decided by its time, fuel and heat. It then waits at the helm."],
 		["helm.preview", "Look ahead", [KEY_V], "Helm: only the camera travels to the destination on arrival day; the ship and its clock wait."],
 		["helm.pause", "Pause", [KEY_P], "Helm: stop the mission clock, or let it run again."],
 		["helm.back", "Back to last stop", [KEY_F7], "Helm: back to the last place the ship stopped, as it was then (asks first)."],
 		["helm.berth", "To the berth", [KEY_B], "Helm: from the holding orbit at the Moon, tugs bring the ship to its berth and fill the tanks (two days)."],
 		["helm.practice", "Practice: a blade stops cooling", [KEY_T], "Helm: a practice flight in which the ship loses part of its cooling, or the end of it. Your own flight waits as it is."],
-		["helm.use", "Practice: do it", [KEY_E], "Helm: do what the engineer suggests in the practice flight."],
-		["helm.ops", "Practice: the other choice", [KEY_O], "Helm: the other choice the engineer offers in the practice flight."],
-		["helm.throttle_up", "Throttle up", [KEY_UP], "Helm: throttle up 10 % (the burn acts from the next physics step, at most 60 s of mission time later)."],
-		["helm.throttle_down", "Throttle down", [KEY_DOWN], "Helm: throttle down 10 %."],
-		["helm.yaw_left", "Course left", [KEY_LEFT], "Helm: turn left about the ecliptic pole by 5 degrees; this gives you the controls."],
-		["helm.yaw_right", "Course right", [KEY_RIGHT], "Helm: turn right by 5 degrees."],
-		["helm.pitch_up", "Course up", [KEY_PAGEUP], "Helm: tilt north out of the ecliptic by 5 degrees."],
-		["helm.pitch_down", "Course down", [KEY_PAGEDOWN], "Helm: tilt south by 5 degrees."],
+		["helm.use", "Practice: do it", [KEY_E], "Helm: do what the engineer suggests in the practice flight.", [], "press", {"share": "exc.use"}],
+		["helm.ops", "Practice: the other choice", [KEY_O], "Helm: the other choice the engineer offers in the practice flight.", [], "press", {"share": "exc.ops"}],
+		["helm.throttle_up", "Throttle up", [KEY_UP], "Helm: throttle up 10 % (the burn acts from the next physics step, at most 60 s of mission time later).", [], "press", {"share": "player.move_forward", "also": [KEY_UP], "setup": ["helm"]}],
+		["helm.throttle_down", "Throttle down", [KEY_DOWN], "Helm: throttle down 10 %.", [], "press", {"share": "player.move_back", "also": [KEY_DOWN], "setup": ["helm"]}],
+		["helm.yaw_left", "Course left", [KEY_LEFT], "Helm: turn left about the ecliptic pole by 5 degrees; this gives you the controls.", [], "press", {"share": "evaops.yaw_left", "also": [KEY_LEFT], "setup": ["helm"]}],
+		["helm.yaw_right", "Course right", [KEY_RIGHT], "Helm: turn right by 5 degrees.", [], "press", {"share": "evaops.yaw_right", "also": [KEY_RIGHT], "setup": ["helm"]}],
+		["helm.pitch_up", "Course up", [KEY_PAGEUP], "Helm: tilt north out of the ecliptic by 5 degrees.", [], "press", {"share": "evaops.pitch_up", "also": [KEY_PAGEUP]}],
+		["helm.pitch_down", "Course down", [KEY_PAGEDOWN], "Helm: tilt south by 5 degrees.", [], "press", {"share": "evaops.pitch_down", "also": [KEY_PAGEDOWN]}],
 		["helm.warp_up", "Time warp up", [KEY_PERIOD], "Helm: run the mission clock 10 times faster (up to 1,000,000x on a voyage); the flight stays the same. In an orbit one turn takes at least 20 seconds."],
 		["helm.warp_down", "Time warp down", [KEY_COMMA], "Helm: run the mission clock 10 times slower (down to 1x)."],
 		["helm.guide", "Guidance / plan", [KEY_G], "Helm: guidance flies the ship to its destination again."],
-		["helm.view", "Watch from", [KEY_K], "Helm: watch the same flight from the helm, the lookout, a drone or the Luna Yard. Only the view changes, never the ship."],
-		["helm.skip", "Skip ahead", [KEY_J], "Helm: while the ship leaves, go on to the next part. The flight takes the same steps as when you wait."],
-		["helm.camera", "Camera", [KEY_C], "Helm: three distances around the ship, then the camera that follows the flight; at the Luna Yard, the telescope."],
-		["helm.map", "Map", [KEY_M], "Helm: show or hide the solar system map."],
+		["helm.view", "Watch from", [KEY_1], "Helm: watch the same flight from the helm, the lookout, a drone or the Luna Yard. Only the view changes, never the ship."],
+		["helm.skip", "Skip ahead", [KEY_4], "Helm: while the ship leaves, go on to the next part. The flight takes the same steps as when you wait."],
+		["helm.camera", "Camera", [KEY_C], "Helm: three distances around the ship, then the camera that follows the flight; at the Luna Yard, the telescope.", [], "press", {"share": "exc.view"}],
+		["helm.map", "Sky map", [KEY_3], "Helm: show or hide the map of the solar system."],
+		["helm.ship_map", "Map", [KEY_M], "Helm: open or close the same map of the ship.", [], "press", {"share": "exc.map"}],
 		["helm.clear", "Clear view", [KEY_X], "Helm: put the readings, the map and the buttons away and see only the ship and the sky, or bring them back."],
 		["helm.test", "Distance test", [KEY_F6], "Helm: the floating-origin test at Jupiter, 40 AU, 324 AU and 4.24 light-years (then back to the flight)."],
 		["helm.reset", "New voyage", [KEY_F5], "Helm: end this voyage and start again at the Luna Yard (asks first)."],
-		["helm.outside", "EVA Operations", [KEY_F9], "Helm: go outside (only in a coast)."],
-		["helm.inside", "Back to the walk", [KEY_F8], "Helm: leave the controls for the walk; the ship keeps flying."]]],
+		["helm.outside", "Go outside", [KEY_F9], "Helm: go outside (only in a coast).", [], "press", {"share": "exc.eva"}],
+		["helm.inside", "Back to the walk", [KEY_F8], "Helm: leave the controls for the walk; the ship keeps flying.", [], "press", {"share": "evaops.exit"}]]],
 	[["demo"], [["demo.pause", "Pause chapter", [KEY_P], "Pause or resume the demonstrator chapter."],
 		["demo.autoplay", "Autoplay", [KEY_F2], "Let the chapter's body actions run by themselves (review aid; was A, which also walks left)."],
 		["demo.occupants", "Occupant not secured", [KEY_O], "Fault drill: an occupant is not secured, so the ring sequence holds."],
@@ -296,29 +298,30 @@ const SCENE_ACTIONS := [
 		["evaops.brake", "Brake", [KEY_B], "EVA Operations (assisted): hold to null your velocity relative to the ship. Uses gas.", [], "hold"],
 		["evaops.astronaut", "Control astronaut", [KEY_1], "EVA Operations: take control of the astronaut (the drone keeps flying).", [], "press"],
 		["evaops.drone", "Control drone", [KEY_2], "EVA Operations: take control of the drone (the astronaut keeps drifting).", [], "press"],
-		["evaops.camera", "Camera", [KEY_C], "EVA Operations: next camera of the controlled body.", [], "press"],
-		["evaops.assist", "Easy / real flight", [KEY_M], "EVA Operations: easy flight (you brake by yourself), real flight (true thrust), or by hand (you open the valves).", [], "press"],
-		["evaops.att_hold", "Attitude hold", [KEY_H], "EVA Operations (assisted): attitude hold on or off.", [], "press"],
+		["evaops.camera", "Camera", [KEY_C], "EVA Operations: next camera of the controlled body.", [], "press", {"share": "exc.view"}],
+		["evaops.assist", "Easy / real flight", [KEY_3], "EVA Operations: easy flight (you brake by yourself), real flight (true thrust), or by hand (you open the valves).", [], "press"],
+		["evaops.att_hold", "Attitude hold", [KEY_COMMA], "EVA Operations (assisted): attitude hold on or off.", [], "press"],
 		["evaops.pos_hold", "Position hold", [KEY_P], "EVA Operations (assisted): keep station here (uses gas).", [], "press"],
 		["evaops.grab", "Grab / release hold", [KEY_G], "EVA Operations: grip the hold in reach or let go (rail anchor, Bow Shield fixture, station).", [], "press"],
 		["evaops.tether", "Clip / unclip tether", [KEY_T], "EVA Operations: clip the tether to the anchor in reach, or unclip it.", [], "press"],
-		["evaops.push", "Push off", [KEY_SPACE], "EVA Operations: push off the hold you grip, along your view; on magnetic boots, release them and push off the walkway with the legs.", [], "press"],
+		["evaops.push", "Push off", [KEY_SPACE], "EVA Operations: push off the hold you grip, along your view; on magnetic boots, release them and push off the walkway with the legs.", [], "press", {"share": "exc.jump"}],
 		["evaops.boots", "Magnetic boots", [KEY_V], "EVA Operations: switch the boot magnets on (they attach on the walkway) or off (release, float free). PROTOTYPE, training only.", [], "press",
 			{"setup": ["exterior"], "ask": "attach and release the magnetic boots"}],
 		["evaops.dock", "Dock / undock", [KEY_X], "EVA Operations: release the drone, or start its docking approach.", [], "press"],
 		["evaops.autopilot", "Drone mode", [KEY_Y], "EVA Operations: drone mode (manual, hold, follow, return to astronaut, return to ship).", [], "press"],
 		["evaops.arms", "Arms", [KEY_Z], "EVA Operations: deploy or stow the drone's arms.", [], "press"],
 		["evaops.gripper", "Gripper", [KEY_9], "EVA Operations: close the drone's utility gripper on the object in reach, or release it.", [], "press"],
-		["evaops.interact", "Use", [KEY_E], "EVA Operations: seat a cartridge, inspect, stow at the station, check a fixture.", [], "press"],
-		["evaops.help", "Call drone (resupply)", [KEY_Q], "EVA Operations: ask the drone for nitrogen (cartridge delivery or dock and share).", [], "press"],
-		["evaops.map", "Ship map", [KEY_3], "EVA Operations: open or close the 3D map of the ship: where you are, the stops and the way there.", [], "press"],
+		["evaops.interact", "Use", [KEY_E], "EVA Operations: seat a cartridge, inspect, stow at the station, check a fixture.", [], "press", {"share": "exc.use"}],
+		["evaops.help", "Call drone (refill nitrogen)", [KEY_Q], "EVA Operations: ask the drone for nitrogen (cartridge delivery or dock and share).", [], "press"],
+		["evaops.map", "Map", [KEY_M], "Outside: open or close the same map of the ship.", [], "press", {"share": "exc.map"}],
+		["evaops.transport", "Call transport drone", [KEY_PERIOD], "EVA Operations: call the transport drone and ride it to a place on the ship.", [], "press"],
 		["evaops.go", "Travel assist", [KEY_4], "EVA Operations (flight backpack): fly to the next stop on its thrusters, or stop there and hold.", [], "press"],
 		["evaops.speed", "Travel speed", [KEY_5], "EVA Operations: next travel speed. Faster uses more nitrogen.", [], "press"],
 		["evaops.fast", "Faster time", [KEY_6], "EVA Operations: while travel assist flies, show the same flight faster.", [], "press"],
 		["evaops.details", "All readings and keys", [KEY_0], "EVA Operations: show or hide every reading of the suit and the drone, and the full key list.", [], "press"],
-		["evaops.guide", "Pointer and stops", [KEY_7], "EVA Operations: show or hide the pointer and the stops' hoops.", [], "press"],
+		["evaops.guide", "Pointer and stops", [KEY_7], "EVA Operations: show or hide the pointer and the stops' hoops.", [], "press", {"share": "exc.guide"}],
 		["evaops.backpack", "Flight backpack", [KEY_8], "EVA Operations: at the station, put on the flight backpack (the drone waits there) or put it back. PROTOTYPE, training only.", [], "press"],
-		["evaops.next", "Next stop", [KEY_N], "EVA Operations: point the guide at another stop that is still open (any order counts).", [], "press"],
+		["evaops.next", "Next stop", [KEY_N], "EVA Operations: point the guide at another stop that is still open (any order counts).", [], "press", {"share": "exc.next"}],
 		["evaops.frame", "Drift / burn", [KEY_F2], "EVA Operations: next ship condition (drift, burn training presets).", [], "press"],
 		["evaops.training", "Operational / training", [KEY_F3], "EVA Operations: operational EVA rules or training simulation.", [], "press"],
 		["evaops.scenario", "First Flight / free", [KEY_F4], "EVA Operations: start First Flight or free exploration.", [], "press"],
@@ -326,7 +329,7 @@ const SCENE_ACTIONS := [
 		["evaops.checkpoint", "Return to checkpoint", [KEY_F6], "EVA Operations: back to the last checkpoint (training).", [], "press"],
 		["evaops.fault", "Inject valve fault", [KEY_F7], "EVA Operations (training): fail one drone valve closed.", [], "press"],
 		["evaops.exit", "Back to the walk", [KEY_F8], "EVA Operations: leave and open the station-to-ring walk.", [], "press"],
-		["evaops.helm", "Helm", [KEY_F11], "WF-9: back inside to the helm and fly the ship.", [], "press"]]],
+		["evaops.helm", "Helm", [KEY_H], "WF-9: back inside to the helm and fly the ship.", [], "press", {"share": "exc.helm"}]]],
 ]
 
 static func _expand(table: Array) -> Array:
@@ -338,7 +341,7 @@ static func _expand(table: Array) -> Array:
 			if r.size() > 6:
 				a.merge(r[6], true)
 			if a.has("share"):
-				a["layout"] = "physical"         # a shared input follows its source's layout policy (movement: the key position)
+				a["layout"] = "physical" if str(a["share"]).begins_with("player.move") else "logical"     # as its source: movement by the key's position
 			out.append(a)
 	return out
 
@@ -372,7 +375,18 @@ const LESSONS := [
 
 # Suggested keys that moved to another key, with the schema that moved them: a saved key still on the old suggestion follows, a key the
 # player chose stays.
-const MOVED_KEYS := {5: {"exc.next": KEY_TAB, "evaops.next": KEY_TAB, "evaops.gripper": KEY_N}, 6: {"evaops.reset": KEY_F5}}
+const MOVED_KEYS := {5: {"exc.next": KEY_TAB, "evaops.next": KEY_TAB, "evaops.gripper": KEY_N}, 6: {"evaops.reset": KEY_F5},
+	7: {"exc.guide": KEY_G, "evaops.assist": KEY_M, "evaops.att_hold": KEY_H, "helm.map": KEY_M, "helm.view": KEY_K, "helm.skip": KEY_J}}
+
+# Actions that took over another action's key in schema 7, with the keys they had suggested until then: a key the player had chosen for
+# one of them goes to the action that is shared now.
+const SHARED_SINCE_7 := {"evaops.map": [KEY_3], "evaops.interact": [KEY_E], "helm.use": [KEY_E], "evaops.next": [KEY_N], "helm.go": [KEY_N],
+	"evaops.camera": [KEY_C], "helm.camera": [KEY_C], "evaops.guide": [KEY_7], "evaops.push": [KEY_SPACE], "helm.outside": [KEY_F9],
+	"helm.inside": [KEY_F8], "evaops.helm": [KEY_F11], "helm.ops": [KEY_O], "helm.throttle_up": [KEY_UP], "helm.throttle_down": [KEY_DOWN],
+	"helm.yaw_left": [KEY_LEFT], "helm.yaw_right": [KEY_RIGHT], "helm.pitch_up": [KEY_PAGEUP], "helm.pitch_down": [KEY_PAGEDOWN]}
+const CAMERA_KEYS_BEFORE_7 := [KEY_C, KEY_V]
+const SPARE_KEYS := [KEY_4, KEY_5, KEY_6, KEY_Q, KEY_Z, KEY_X, KEY_Y, KEY_SEMICOLON, KEY_SLASH, KEY_MINUS, KEY_EQUAL, KEY_BRACKETLEFT, KEY_BRACKETRIGHT,
+	KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F11, KEY_INSERT, KEY_END]
 
 # Raw keys still read directly by a scene of a context, which a binding may not take. Since ACI-10 every player-facing key is a
 # registry action, so the table is empty; a scene that adds a raw key again lists it here until it becomes an action.
@@ -516,9 +530,12 @@ func events_of(id: String) -> Array:
 	var a := action(id)
 	if not a.has("share"):
 		return bindings.get(id, [])
-	return bindings.get(str(a.share), []).filter(func(x): return _kind(x) == "keyboard") + bindings.get(id, []).filter(func(x): return _kind(x) != "keyboard")
+	return bindings.get(str(a.share), []).filter(func(x): return _kind(x) == "keyboard") + _keys_beside(a) + bindings.get(id, []).filter(func(x): return _kind(x) != "keyboard")
 
-## The essential actions of an experience in setup order, shared actions resolved to their source (asked once for both experiences).
+func _keys_beside(a: Dictionary) -> Array:
+	return a.get("also", []).map(func(k): return {"t": "key", "k": k, "p": false})
+
+## The essential actions of an experience in setup order, shared actions resolved to their source (asked once for all experiences).
 func setup_ids(exp: String) -> Array:
 	var out := []
 	for a in ACTIONS:
@@ -553,8 +570,13 @@ func begin(exp: String) -> void:
 			overlay.call_deferred("toast", suggested_keys_text(exp))
 	elif not storage_ok or not persistent():
 		overlay.call_deferred("toast", storage_text())
+	elif profile_note.begins_with("migrated") and prompts_enabled() and not compact():
+		profile_note = ""
+		save_profile()
+		overlay.call_deferred("toast", keys(SAME_KEYS_TEXT))
 	publish_state()
 
+const SAME_KEYS_TEXT := "Inside, outside and at the helm now share the same keys: {exc.map} opens the map everywhere. Controls ({ui.codex}) shows and changes them all."
 const SUGGESTED_KEYS_TEXT := {
 	"interior": "{player.move_forward} {player.move_left} {player.move_back} {player.move_right} walk · {exc.run} runs · {exc.jump} jumps · {exc.view} changes the view",
 }
@@ -721,6 +743,9 @@ func conflict_of(id: String, d: Dictionary) -> Dictionary:
 		for c in RESERVED:
 			if co_active(mine, [c]) and RESERVED[c].has(k) and not (a.has("locked") and a.locked == k):
 				return {"kind": "reserved", "context": c, "what": RESERVED[c][k]}
+		for o in ACTIONS:
+			if co_active(mine, o.ctx) and source_of(o.id) != id and _keys_beside(o).any(func(x): return same_input(x, d)):
+				return {"kind": "reserved", "context": o.ctx[0], "what": o.name}
 	var reuse := ""
 	var others := []
 	for o in ACTIONS:
@@ -902,13 +927,13 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "ui.assignments
 	"evaops.assist": "Menu > Flying", "evaops.att_hold": "Menu > Att hold", "evaops.pos_hold": "Menu > Pos hold", "evaops.grab": "Grab",
 	"evaops.tether": "Tether", "evaops.push": "Push off", "evaops.boots": "Boots", "evaops.dock": "Dock", "evaops.autopilot": "Drone mode",
 	"evaops.arms": "Arms", "evaops.gripper": "Gripper", "evaops.interact": "Use", "evaops.help": "Call drone", "evaops.frame": "Menu > Drift / burn",
-	"evaops.map": "Map", "evaops.go": "Fly there", "evaops.speed": "Menu > Travel speed", "evaops.fast": "Time", "evaops.guide": "Menu > Pointer",
+	"evaops.map": "Map", "evaops.transport": "Transport drone", "evaops.go": "Fly there", "evaops.speed": "Menu > Travel speed", "evaops.fast": "Time", "evaops.guide": "Menu > Pointer",
 	"evaops.backpack": "Menu > Backpack", "evaops.next": "Next stop", "evaops.training": "Menu > Training", "evaops.scenario": "Menu > First Flight", "evaops.reset": "Menu > Restart", "evaops.checkpoint": "Menu > Checkpoint",
 	"evaops.fault": "Menu > Valve fault", "evaops.exit": "Inside", "evaops.helm": "Menu > Helm", "exc.helm": "Helm",
 	"helm.throttle_up": "Engine +", "helm.throttle_down": "Engine −", "helm.yaw_left": "stick left", "helm.yaw_right": "stick right", "helm.pitch_up": "stick up",
 	"helm.pitch_down": "stick down", "helm.warp_up": "Time +", "helm.warp_down": "Time −", "helm.guide": "Autopilot", "helm.go": "Choose where to go", "helm.table": "Menu > Chart table", "helm.preview": "Menu > Look ahead",
 	"helm.pause": "Pause", "helm.practice": "Menu > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "Menu > Back to last stop", "helm.berth": "To berth", "helm.camera": "Menu > Camera", "helm.view": "View", "helm.skip": "Skip",
-	"helm.map": "Menu > Map and readings", "helm.clear": "Menu > Clear view", "helm.test": "Menu > Distance test", "helm.reset": "Menu > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
+	"helm.ship_map": "Map", "helm.map": "Menu > Sky map and readings", "helm.clear": "Menu > Clear view", "helm.test": "Menu > Distance test", "helm.reset": "Menu > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
 
 static func describe(d: Dictionary) -> String:
 	match str(d.t):
@@ -1046,6 +1071,12 @@ func set_device(d: String) -> void:
 	if device != d:
 		device = d
 		bindings_changed.emit()
+
+func open_controls() -> void:
+	if compact():
+		touch.open_help()
+	else:
+		overlay.open_codex()
 
 ## A modal control panel is open (first launch, capture, Codex, the touch welcome or help): the scene tree is paused meanwhile.
 func modal() -> bool:
@@ -1224,6 +1255,51 @@ func _follow_moved_keys(saved_schema: int) -> void:
 				if bindings[id].is_empty():
 					bindings[id] = [old]
 
+func _keyboard_of(events: Array) -> Array:
+	return events.filter(func(x): return _kind(x) == "keyboard")
+
+func _hand_chosen_keys_to_the_shared_action(saved_ev: Dictionary) -> void:
+	if saved_ev.has("exc.view") and _are_the_keys(saved_ev["exc.view"], CAMERA_KEYS_BEFORE_7):
+		bindings["exc.view"] = default_events("exc.view")
+	for id in SHARED_SINCE_7:
+		var chosen := _keyboard_of(saved_ev.get(id, []))
+		var source := source_of(id)
+		if chosen.is_empty() or _are_the_keys(chosen, SHARED_SINCE_7[id]) or not _keyboard_of(bindings[source]).all(func(x): return same_input_default(source, x)):
+			continue
+		bindings[source] = chosen + bindings[source].filter(func(x): return _kind(x) != "keyboard")
+
+func _are_the_keys(events: Array, keys_then: Array) -> bool:
+	var pressed_keys := _keyboard_of(events)
+	return pressed_keys.size() == keys_then.size() and pressed_keys.all(func(x): return str(x.t) == "key" and logical_key(x) in keys_then)
+
+## Since actions share their keys, one key can meet another that never stood beside it before. The keys to move with and the shared ones
+## stay, then those the player chose; whoever loses its last key gets its suggested one or the first spare.
+func _give_every_action_a_key_of_its_own() -> void:
+	var own := ACTIONS.filter(func(a): return not a.has("share") and not live(ctx_all(a.id), false).is_empty())
+	var rank := func(a) -> int:
+		if essential(a.id):
+			return 0
+		if not sharers_of(a.id).is_empty():
+			return 1
+		return 3 if _keyboard_of(bindings[a.id]).all(func(x): return same_input_default(a.id, x)) else 2
+	var settled := []
+	for place in 4:
+		for a in own.filter(func(x): return rank.call(x) == place):
+			var free := func(d) -> bool: return settled.all(func(o): return not co_active(live(ctx_all(a.id)), live(ctx_all(o))) \
+				or not (_keyboard_of(bindings[o]) + _keys_beside_of(o)).any(func(x): return same_input(x, d)))
+			var had := _keyboard_of(bindings[a.id])
+			var kept := had.filter(free)
+			if kept.is_empty() and not had.is_empty():
+				kept = (_keyboard_of(default_events(a.id)) + SPARE_KEYS.map(func(k): return {"t": "key", "k": k, "p": false})).filter(free).slice(0, 1)
+			bindings[a.id] = kept + bindings[a.id].filter(func(x): return _kind(x) != "keyboard")
+			settled.append(a.id)
+
+func _keys_beside_of(source: String) -> Array:
+	var out := []
+	for id in sharers_of(source):
+		out += _keys_beside(action(id))
+	return out
+
 ## Old or partial profiles keep working: unknown actions are dropped, new actions get their defaults (and stay undiscovered, so the
 ## player's preference decides whether they are introduced), a required action left without input gets its defaults back.
 ## CTRL-001 (schema 4): an essential action new since the profile was saved starts without a key (the setup asks for it, never a
@@ -1258,7 +1334,11 @@ func migrate(cf: ConfigFile) -> void:
 			continue
 		bindings[a.id] = bindings[a.id].filter(func(d): return not saved.any(func(o): return action(o).has("ctx") and co_active(a.ctx, action(o).ctx) \
 			and bindings.get(o, []).any(func(x): return same_input(x, d)) and not same_input_default(o, d)))
+	if schema < 7:
+		_hand_chosen_keys_to_the_shared_action(saved_ev)
 	_follow_moved_keys(schema)
+	if schema < 7:
+		_give_every_action_a_key_of_its_own()
 	if schema >= 4:
 		for id in cf.get_value("setup", "confirmed", []):
 			if action(str(id)).has("id") and has_keyboard(bindings.get(str(id), [])):
@@ -1269,7 +1349,7 @@ func migrate(cf: ConfigFile) -> void:
 			var dk: Array = kb.call(default_events(id))
 			return evs.size() == dk.size() and evs.all(func(x): return dk.any(func(y): return same_input(x, y)))
 		for a in ACTIONS:
-			if not a.has("share") or not saved_ev.has(a.id):
+			if not a.has("share") or SHARED_SINCE_7.has(a.id) or not saved_ev.has(a.id):
 				continue
 			var mine: Array = kb.call(saved_ev[a.id])
 			var src := str(a.share)

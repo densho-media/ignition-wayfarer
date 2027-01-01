@@ -60,7 +60,7 @@ func _stow() -> void:
 func step(dt: float) -> void:
 	if _drawn_in < 1.0 and ops.drone_parked:
 		_drawn_in = minf(1.0, _drawn_in + dt * float(ops.pkg["passage"]["drone_socket_speed_m_s"]) / WfDroneOps.SOCKET_GATE_M)
-		ops.drone.global_transform = _before_the_socket.interpolate_with(_in_the_socket(), smoothstep(0.0, 1.0, _drawn_in))
+		ops.drone.global_transform = _before_the_socket.interpolate_with(in_the_socket(), smoothstep(0.0, 1.0, _drawn_in))
 		return
 	if not stowing:
 		return
@@ -69,16 +69,19 @@ func step(dt: float) -> void:
 	stowing = false
 	var gate: Vector3 = ops.world.station["socket"] + ops.world.station["out"] * WfDroneOps.SOCKET_GATE_M
 	if ops.dops.mode == WfDroneOps.Mode.HOLD and ops.drone.global_position.distance_to(gate) < SEEN_AT_THE_GATE_M:
-		_before_the_socket = ops.drone.global_transform.orthonormalized()
-		ops.park_drone()
-		ops.drone.global_transform = _before_the_socket
-		_drawn_in = 0.0
+		draw_in()
 		ops.say("The station draws the drone into its socket.")
+
+func draw_in() -> void:
+	_before_the_socket = ops.drone.global_transform.orthonormalized()
+	ops.park_drone()
+	ops.drone.global_transform = _before_the_socket
+	_drawn_in = 0.0
 
 const SEEN_AT_THE_GATE_M := 0.3
 var _before_the_socket := Transform3D()
 
-func _in_the_socket() -> Transform3D:
+func in_the_socket() -> Transform3D:
 	return Transform3D(ops.world._basis_y(ops.world.rail_up), ops.world.station["socket"])
 
 func forget() -> void:

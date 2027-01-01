@@ -800,7 +800,8 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   whole ship with the MMU-class backpack, pointer and the same map (`#exterior-tour`, docs/EVA_OPERATIONS.md). Left: the owner's hands-on
   tours on desktop and phone (both are the default starts since 2026-12-23, owner), the EVA's place and sun angle (22!A21 OPEN), presence (the helmet; the sound of #245 heard on a real phone), the frame time of the astronaut's shadow on real hardware; the hardened frame
   that crosses about 1 m above the EVA hatch (geometry unchanged, the runtime starts 3.25 m forward of it); the drawn EVA handrail, whose
-  hold positions are still absolute. **Done when:** a person completes both tours on
+  hold positions are still absolute. One map and one set of keys serve walk, spacewalk and helm, and a place picked on it leads across them
+  (docs/LOCOMOTION.md "The map"); left there: the passage between them without a scene change. **Done when:** a person completes both tours on
   desktop and phone and the owner accepts them.
 
 - [ ] **DS — Deadship integration (owner briefs 2026-11-12 to 2026-11-15). PHASES 2 AND 3 TECHNICALLY COMPLETE AND OWNER-ACCEPTED (2026-11-16, squashed onto main); PHASE 4 PARKED.** Report
@@ -856,10 +857,11 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   ship-side decision before they are refreshed.
   **Done when:** the owner adopts or changes the numbers and the review items have owner-accepted analyses.
 
-- [ ] **EVA-OPS — EVA Operations (PROTOTYPE, docs/EVA_OPERATIONS.md).** Built and checked headless (67 checks incl. a scripted First
+- [ ] **EVA-OPS — EVA Operations (PROTOTYPE, docs/EVA_OPERATIONS.md).** Built and checked headless (84 checks incl. a scripted First
   Flight and the magnetic boots). Open: owner review of the playable scene and of the RC-1 dock-channel cartridge and station rack (PROTOTYPE accessories);
-  hand-over-hand rail translation without thrust; Brow Games rules on the same bodies; nitrogen for more than one or two stops flown by hand
-  (a refill at the stops would need a source on the ship).
+  hand-over-hand rail translation without thrust; Brow Games rules on the same bodies; the ship's nitrogen stock that the refill drone's
+  bottles come from (no owner row), and the drone's flight bottle and bottle masses (PROTOTYPE); the transport drone's size, masses and
+  nitrogen (PROTOTYPE) and a repair task for its empty bed.
   **Done when:** the owner has flown it and accepted or changed the accessories, and the web build's EVA check passes.
 
 - [ ] **K04 — Finish accepted exterior and interior art (FUT-003). AFTER C01/K01; D06/G for affected rooms; F/H/I for affected hardware.**

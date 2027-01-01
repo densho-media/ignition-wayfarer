@@ -2370,7 +2370,7 @@ under the utility row.
   more than the line's pace. In a ring the trainee walks the deck (friction-limited foot contact, 1 m/s) with the
   mouse to look; the crew-tube and landing-well ladders are climbed rung by rung on the same line. E operates what is in reach (a hatch
   from its panel at the nearest rail stop, a corridor or sector door, the drum's cycle at its restraint station, the ladder, the ring B
-  branch at its spine port); O asks for the operating change at a trunk panel; V outside view; M ring map.
+  branch at its spine port); O asks for the operating change at a trunk panel; C outside view; M the map.
 - **The boarding line** (`station.boarding_line`): a push-off from the node's handrail straight to the port axis at the tunnel mouth,
   then down the axis through the station hatch, Wayfarer's outer hatch, the entry chamber (the stop for the airlock cycle), the inner
   hatch and a pivot head-aft into the trunk (least clearance 0.126 m), then aft along the trunk axis to ring B's and ring A's access
@@ -2726,7 +2726,7 @@ Wayfarer defines the actions; the player chooses the inputs. The Godot runtime h
 kind (press, hold, axis), its layout policy, and, new with CTRL-001, `setup` (the experiences that need it before the player can move)
 and `share` (the action whose keyboard input it uses in another context). Actions are bound through Godot's InputMap, one context per
 scene beside the always-active `ui` (Confirm, Back, Controls, guide, details): the walk sets `excursion` (Explore Interior), EVA
-Operations `evaops` (Explore Exterior). Gameplay reads only action states: `WfInput.strength(id)` / `held(id)` for holds, and
+Operations `evaops` (Explore Exterior), the helm `helm`. Gameplay reads only action states: `WfInput.strength(id)` / `held(id)` for holds, and
 `WfInput.action_of(event, contexts)` or `event.is_action_pressed(id)` for presses, so no playable scene knows which key was pressed.
 The registry still lists the retired scenes' contexts and actions (`walk`, `body`, `demo`, `nav`, `explorer`, `space`, `inspector`,
 `flight`, `thermal`, `life`, `lab`, `eva`, `holo`); no scene activates them, and they never block a key of a playable action. Bindings
@@ -2735,6 +2735,9 @@ change which input triggers an action, never forces, speeds, propellant or permi
 - **Essential actions.** Explore Interior needs Move forward, back, left, right, Jump and Run; Explore Exterior needs the same four
   moves (its `evaops.fwd/back/left/right` share them: on the walkway they walk, flying they thrust), Turn left, Turn right and the
   Magnetic boots. Mouse look needs no binding. Every other action keeps its suggested key and is listed with it on screen.
+- **One set of keys.** What does the same thing everywhere has one key in all three experiences and is changed once: moving, turning, use,
+  camera, map, next place, pointer, going out, going in and the helm (`share`). The helm steers with the moving and turning keys and keeps the arrows
+  and Page up/down beside them (`also`). Controls lists these first, then what exists only here.
 - **First visit.** A new profile has no keyboard input for any essential action (controllers keep their defaults; touch-first
   devices get the touch welcome and on-screen controls instead). When an experience starts (`WfInput.begin`), any essential action not
   configured takes its suggested key at once (W/A/S/D, Space, Shift; J/L, V; owner 2026-12-22) and a notice names the keys and the
@@ -2767,7 +2770,7 @@ change which input triggers an action, never forces, speeds, propellant or permi
 - **Cameras.** The walk's camera widens its field of view on an upright phone. The spacewalk camera swings past a part of the ship that comes between it and the astronaut until the visitor turns it; from then on only the visitor does. The helm's camera puts Mars to the right of the ship.
 - **Keyboard layouts.** Movement binds the key position (physical keycode), so a chosen key stays put on QWERTY, QWERTZ or AZERTY, and
   keeps the printed character the player pressed for its label (AZERTY's Z, not "W"); every other action binds the printed character.
-- **Profile and persistence.** `user://wayfarer_controls.cfg` (ConfigFile, schema 4): bindings, `[setup] confirmed`, lesson
+- **Profile and persistence.** `user://wayfarer_controls.cfg` (ConfigFile, schema 7): bindings, `[setup] confirmed`, lesson
   preference and progress, accessibility and touch settings. In the Web export every save also writes the same text into the page's localStorage in the same call
   (`keep_browser_copy`), and the next visit reads that copy first: Godot's own copy of `user://` to IndexedDB is asynchronous and can
   lag or stall under software rendering, and a change no longer depends on it,
@@ -2778,6 +2781,8 @@ change which input triggers an action, never forces, speeds, propellant or permi
   damaged entries are dropped, a required action without a keyboard input is repaired; from schema 3 every custom key is kept and
   counts as chosen, an essential key still on its old default is offered to keep ("Keep W") in the setup, a custom key saved on a
   shared EVA move moves to its source, and an essential action newer than the profile starts without a key.
+  Schema 7 made the experiences share their keys: a key chosen for a shared action in one experience now serves all, chosen movement keys stay,
+  and an action whose key is taken by that gets its suggested or the first spare one. A notice says so once.
 - **Checks.** `scripts/check_controls.gd` (runtime check `controls`, CI after the Godot import; isolated profiles in
   `user://ctrl_check/`) asserts the first-visit setup (Move forward first, custom keys act, the old default does not), returning
   profiles, the shared exterior moves, conflicts (swap, refused replace, cross-experience, allowed reuse), add and remove, clear and

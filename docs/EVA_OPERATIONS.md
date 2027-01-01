@@ -57,6 +57,16 @@ physics while the other is controlled, and switching control resets nothing. It 
   Science Baseline: the backpack's thrusters give this suit about 0.09 m/s². Assumed for easy flight only: thrusters up to twelve times as
   strong (`thruster_strength`). The gas for a given speed change is the same, so easy flight is not cheaper. All ways fire the same valves;
   nothing is damped unless gas is spent to damp it.
+- **What shows the flight** (display only, PROTOTYPE; it reads the simulation and changes nothing in it).
+  - `eva_jets.gd` draws the gas at every valve that is open now, as strongly as it blows, on the nozzles of the configuration that flies
+    (`eva_body_jets.gd` for the astronaut and the drone). So forward shows jets to the rear, braking shows them ahead, and coasting shows
+    none. Other craft use the same class: `lay_out(places, exhausts)` once, then `open[nozzle]` from 0 to 1 every step. Assumed for the eye:
+    a real cold-gas jet in a vacuum is hardly visible; here it is drawn as sunlit nitrogen frost, and gentle pushes are drawn stronger than
+    they are.
+  - `eva_drift_frost.gd` draws flecks of frost that hang still beside the ship, as Apollo and Shuttle crews saw them round their craft. They pass
+    as short streaks while the astronaut or the drone moves, coasting included, and fade at rest. How many there are is assumed.
+  - The camera falls up to 0.8 m behind a push and comes nearer while braking (`WfEvaEye.gives_way`). With reduced motion neither this nor the
+    frost is shown.
 - **Contact.** The colliders come from the package, never from the visual mesh:
   - the whole hull body, the Bow Shield's front, aft face and rim, its 412 truss members (as capsules) and the Dust Lance;
   - every tank, radiator blade, ring, engine, shield and main structural member as a capsule, disc, torus or box from the shared
@@ -72,14 +82,16 @@ physics while the other is controlled, and switching control resets nothing. It 
 
 ## Nitrogen
 
-There are four separate inventories, each a `WfN2Tank` with a ledger: contents plus gas used minus reset gas equals the first fill.
+There are six separate inventories, each a `WfN2Tank` with a ledger: contents plus gas used minus reset gas equals the first fill.
 
 | Inventory | Contents |
 | --- | --- |
 | Suit reserve | 0.695 kg (0.625 kg usable, feed 1.2 MPa) |
 | Drone | 1.561 kg in two COPVs (1.405 kg usable) |
 | RC-1 cartridges | 0.507 kg usable each; four in the station rack |
-| Station | holds cartridges only; it refills nothing |
+| Flight backpack | 11.8 kg in two bottles (10.6 kg usable) |
+| Refill drone's load | a full pair of backpack bottles, and its own flight bottle of 2.5 kg |
+| Station | exchanges the drone's used bottles for full ones; how much nitrogen the ship can spare is OPEN |
 
 - **Status.** LOW PROPELLANT means that less gas is left than 1.25 times what the way back to the hatch takes (`[rules] return_margin`).
   The HUD shows NOMINAL, LOW PROPELLANT, RESERVE ONLY (the drone is away), EMERGENCY ONLY (at or below the 30 % emergency
@@ -92,6 +104,16 @@ There are four separate inventories, each a `WfN2Tank` with a ledger: contents p
     cartridge is spent first and the reserve last.
   - It never refills a vessel: no canonical line transfers gas between tanks.
   - Arm B grips it by its lug. The canonical suit and drone are unchanged.
+- **Gauge** (`gas_gauge.gd`). While the astronaut flies, the bottles on their back stand on the screen as they are: how full, in per cent
+  and kilograms, what the thrusters take at this moment in g/s, and a mark for what the way home needs. Blue turns amber below 40 % and red
+  below 15 %. The bottles on the backpack itself carry the same level strip (`gas_bottle.gd`). Small touch screens show the short form.
+- **Refill drone** (`refill_drone.gd`, `data/eva_ops.toml [refill]`, PROTOTYPE). With the backpack worn, Q or "Call drone" brings the
+  companion drone from the station with a full pair of bottles.
+  - It flies the tour's lanes on its own thrusters (`lane_flight.gd`), at the fastest cruise its nitrogen covers, first on a flight bottle
+    and then on its own vessels. Time runs faster while the visitor floats and waits.
+  - Beside the visitor it takes the used bottles and gives the full ones: both pairs change places, nothing is pumped, and the backpack's
+    valves stay shut for 6 s. A pushed stick makes the drone wait. It takes the used pair home, where 20 s of loading make it ready again.
+  - It refuses while the bottles are still full, while it is under way and during a ride. The ledger counts the nitrogen the station hands over.
 - **Training.** F5 is a labelled training reset: every vessel is refilled and the rack restocked, and the ledger counts it. Stage 7 of
   First Flight vents the reserve to its emergency level and counts the vented gas as used. Operational rules (F3) allow no reset, only
   DRIFT, and keep the ram face and the keep-outs enforced.
@@ -125,6 +147,25 @@ station socket) and RESCUE.
 
   The fetch slows to an economy cruise (down to 0.15 m/s) until it needs at most half the gas left, so the drone can still dock.
 
+## Transport drone
+
+An open platform that carries the astronaut to a place outside the ship (`data/eva_ops.toml [transport]`, PROTOTYPE, SIMULATION_ONLY; no
+IGNITION owner row defines it). The map's button "Ride the transport drone" (`ride_to`) or the "Call transport drone" key calls it; the key
+goes to the next stop.
+
+- **Science Baseline.** Cold-gas thrusters, and foot restraints like those that held astronauts on the Shuttle's and the ISS's robot arms.
+  The deck is 3.4 × 1.7 m, 650 kg dry with 192 kg of nitrogen; 24 thrusters of 200 N give the loaded drone about 0.6 m/s². The masses are estimates.
+- **The ride** (`transport_drone.gd`). It leaves its cradle on the oxygen and helium-3 tank 16 m forward of the hatch, comes under the
+  boots, locks them and flies at up to 4 m/s, then lets go, backs off and waits; with little nitrogen left it goes home and fills up. A push
+  on the stick calls it off before the boots lock; during the ride the same key stops it where it is. Time runs ×8 while it comes, ×3 on the ride.
+- **Ways** (`transport_lanes.gd`, `eva_tour.transport_ways`). The tour's lanes, joined to its own way between the tanks. A ball of 2.1 m
+  round drone and rider keeps clear in every attitude; bends become curves that are tested the same way. It passes the free astronaut at 3.4 m.
+- **Flight** (`transport_flight.gd`). One mass held on its curve, no faster than 60 % of its thrust can bend or stop it. Every change of
+  speed, course and attitude burns its nitrogen. A ride is flown ahead in 0.1 s steps first and refused unless 1.2 times its nitrogen, with the way home, is on board.
+- **Refusals.** While the ship thrusts, inside the airlock, during a task, while the companion or refill drone is out, and where it does not fit.
+- **For repairs, later.** The bed behind the rider (1.7 × 2.0 m, 400 kg, four latches) is empty: no repair part or mission exists yet, and
+  the flight does not count a load there.
+
 ## The flight round the ship
 
 The default start (`#exterior`; `eva_tour.gd`, SIMULATION_ONLY, PROTOTYPE): ten stops round the whole ship, from the tanks to the Bow
@@ -149,9 +190,9 @@ within 9 m, and the player may fly anywhere.
 - **Travel assist** (`fly()`) sets off at once on the backpack's own thrusters at 0.3, 0.5 or 1.0 m/s, turning to the way as it goes, brakes
   into corners and stops at the hoop. It refuses a way the gas cannot cover. Any stick input hands the controls back. Time ×8 is on by itself on long stretches and speeds up a steady coast only; the flight is the same physics at 1/30 s steps and returns to ×1 before the stop.
 - **Pointer and map.** A marker at the next waypoint shows name, distance, time and nitrogen, and a second marker shows where you drift.
-  The map (`eva_ship_map.gd`, the same map class as the Habitat Tour) draws the ship from the package's solids with you, the stops and the
-  way to a picked stop; it opens and closes with one key or button and the simulation runs on. Names that would lie on each other move
-  apart, and the readings and pointers are hidden while it is open.
+  The map is the one of every experience ([LOCOMOTION.md](LOCOMOTION.md#the-map)); it opens and closes with one key or button and the
+  simulation runs on, with the readings and pointers hidden. A place picked in the walk goes on here: the go key puts the flight backpack
+  on at the station, then flies there. A place inside leads back to the hatch and in.
 
 At 0.5 m/s the assisted round trip is about 1,060 m, 38 minutes of simulated time and 9.4 kg of the 10.6 kg of usable nitrogen.
 
@@ -253,7 +294,7 @@ turns, and what happens to somebody who lets go. Emergency and practice only, SI
   out, dock camera on the last metres) or stabilized inspection. C cycles them. Right mouse
   looks around.
 - **Small touch screens** show one thing at a time (`eva_hud.gd` `_refresh_compact`): the next step in one line, a message or warning for as
-  long as it takes to read, and the nitrogen from 40 % down. The buttons are those that can act now (`eva_ops.gd` `_astronaut_buttons`,
+  long as it takes to read, and the nitrogen gauge. The buttons are those that can act now (`eva_ops.gd` `_astronaut_buttons`,
   `_drone_buttons`); everything else, Help too, is under More, and `key()` names an action by the words the screen shows for it.
   `WfFlightCoach` gives a first visitor three lines: fly, turn, let go. The flight round the ship starts with the picture on the first stop's
   way.
@@ -281,8 +322,8 @@ turns, and what happens to somebody who lets go. Emergency and practice only, SI
   | I/K/J/L/U/O | rotate |
   | Shift | fine control |
   | B | brake |
-  | M | easy flight, real flight, by hand |
-  | H / P | attitude hold / position hold |
+  | 3 | easy flight, real flight, by hand |
+  | , / P | attitude hold / position hold |
   | 1 / 2 | control the astronaut / the drone |
   | G | grab |
   | Space | push off (a hold, or the walkway on the boots) |
@@ -293,14 +334,17 @@ turns, and what happens to somebody who lets go. Emergency and practice only, SI
   | Z | arms |
   | 9 | gripper |
   | E | use, seat or inspect |
-  | Q | ask the drone for nitrogen |
+  | Q | ask the drone for nitrogen; with the backpack on, it brings full bottles |
   | F2 | drift or burn |
   | F3 | operational or training rules |
   | Backspace | First Flight: the present stage again; else full tanks and back to the start |
   | F7 | valve fault |
   | 8 | flight backpack on or off (at the station) |
-  | 3 | ship map |
+  | M | map |
+  | . | call the transport drone |
+  | H | helm |
   | 4 / N | fly to the stop / another stop |
+  | full stop | transport drone: ride to the next stop, get off, call it off |
   | 5 / 6 | travel speed / time ×8 |
   | 7 | pointer and stops on or off |
 
@@ -314,7 +358,7 @@ turns, and what happens to somebody who lets go. Emergency and practice only, SI
   - finite resupply and the regulator order;
   - burn presets that cold gas cannot fly off.
 - `godot --headless --fixed-fps 60 --path godot res://scenes/eva_ops.tscn -- --check-eva-ops` (`eva_check.gd`; runtime-export check
-  `eva-ops`; the web build's native reference and the browser equivalence session) runs 67 checks in the real scene (10 of them
+  `eva-ops`; the web build's native reference and the browser equivalence session) runs 84 checks in the real scene (10 of them
   for the magnetic boots: [LOCOMOTION.md](LOCOMOTION.md)). It prints one
   `WF_GODOT_EVA_OPS` line:
   - **Physics:** momentum and angular momentum conserved, F = m a with the rocket equation at the allocation efficiency, Euler
@@ -331,6 +375,8 @@ turns, and what happens to somebody who lets go. Emergency and practice only, SI
   - **A visitor's flying** (`eva_easy_check.gd`, `EVA_ONLY=easy_flight`): easy and real stops with their gas, forward along the view for
     astronaut and drone, the boots' way down, the line at a contact, the view at a stop, a half-degree turn on the rail, the first goal by
     hand, one stage again and the map's names apart. The checks above fly the real thrusters.
+  - **Refill drone** (`eva_refill_check.gd`, `EVA_ONLY=refill`; `EVA_REFILL=TANKS,STICK` picks parts): called at the tanks, the living rings,
+    between the radiators and at the stern, and by a drifting visitor, it fills the backpack, touches nothing and is home with nitrogen left.
 - `-- --shots=<dir>` (needs a display): stills of the five camera modes.
 
 ## Limits and status

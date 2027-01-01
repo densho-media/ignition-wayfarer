@@ -195,7 +195,7 @@ func _refresh() -> void:
 func _light_the_next_beacon() -> void:
 	for i in checkpoints.size():
 		var cp: Dictionary = checkpoints[i]
-		(cp["marker"] as Node3D).visible = guide_on and i == suggested and not is_done(cp) and cp["kind"] in ["point", "deck", "back", "trunk"] and not stands_at(cp)
+		(cp["marker"] as Node3D).visible = guide_on and not host.map_goal.leads() and i == suggested and not is_done(cp) and cp["kind"] in ["point", "deck", "back", "trunk"] and not stands_at(cp)
 
 # ---- progress --------------------------------------------------------------------------------------------------------------------------------
 
@@ -366,7 +366,7 @@ func goal_text() -> String:
 		return summary()
 	if WfInput.compact():
 		return header()
-	return "%s   %s another   %s map" % [header(), host.key("exc.next"), host.key("exc.map")]
+	return "%s   %s another" % [header(), host.key("exc.next")]
 
 ## What to do now on a ring's deck; "" when the marker alone says it.
 func deck_step() -> String:
