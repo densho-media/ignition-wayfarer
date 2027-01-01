@@ -173,7 +173,7 @@ p a:hover, li a:hover, dd a:hover, td a:hover, .note a:hover, .lead a:hover { te
 
 /* ===== Wayfarer Operating System shell (docs/WOS.md). The ship line is baked by tools/wos.py; the space on the screen picks the
    layout (workstation >= 1100 px, compact 700-1099 px, personal terminal < 700 px wide or < 500 px high), never the functions.
-   Three destinations (Ship, Experience, Engineering) on every profile: the ship line on a wide screen, a bottom bar on a phone, a left
+   Four destinations (Ship, Experience, Equipment, Engineering) on every profile: the ship line on a wide screen, a bottom bar on a phone, a left
    rail on a short landscape screen. Page-local styles stay in each destination's own files (docs/WOS.md section 8). ===== */
 :root { --bar-h: 48px; --nav-h: 0px; --rail-w: 0px; --target: 44px; }
 html { scroll-padding-top: 64px; }
@@ -432,13 +432,13 @@ html.wos-focus .wos-exit { display: inline-grid; }
 @media (max-width: 699px) and (min-height: 500px) {
   body.wos { --nav-h: calc(64px + env(safe-area-inset-bottom, 0px)); }
   .wos-nav { left: 0; right: 0; bottom: 0; height: var(--nav-h); padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px));
-    border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-height: 499px) {
   body.wos { --rail-w: calc(76px + env(safe-area-inset-left, 0px)); }
   .wos-bar { padding-left: max(4px, calc(var(--rail-w) + 4px)); margin-left: calc(-1 * var(--rail-w)); }
   .wos-nav { top: 0; bottom: 0; left: 0; width: var(--rail-w); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-    display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); border-right: 1px solid var(--line); }
+    display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); border-right: 1px solid var(--line); }
   .wos-nav a[aria-current]::after { top: 32%; bottom: 32%; left: 0; right: auto; width: 2px; height: auto; border-radius: 0 2px 2px 0; }
   .wos-sheet, .wos-secs .wos-sheet, .wos-help { left: auto; top: 0; bottom: 0; width: min(45vw, 420px); max-height: none; border-radius: 0; border-width: 0 0 0 1px;
     padding-top: max(12px, env(safe-area-inset-top, 0px)); }
@@ -559,7 +559,7 @@ video.scene-pic.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { video.scene-pic { transition: none; } }
 @media (max-aspect-ratio: 4/5) { .home { --at: 78% 50%; } }
 @media (max-width: 699px) {
-  .home .scene-act { gap: 8px; }
+  .home .scene-act { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .home .scene-act .button { padding: 0 12px; font-size: 16px; }
 }
 

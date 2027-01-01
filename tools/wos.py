@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/wayfarer'))
 sys.path.insert(0, str(ROOT / 'tools'))
+import equipment_cards  # noqa: E402
 import marks  # noqa: E402
 import set_cards  # noqa: E402
 import site_frame  # noqa: E402
@@ -109,6 +110,8 @@ MODULES = [
              {'label': 'Go outside', 'icon': 'eva', 'href': 'exterior/', 'paths': ['exterior/']},
              {'label': 'Fly the ship', 'icon': 'flight', 'href': 'helm/', 'paths': ['helm/']},
              {'label': 'The rooms', 'icon': 'film', 'href': 'sets/', 'paths': ['sets/']}]},
+    {'id': 'equipment', 'label': 'Equipment', 'icon': 'robot', 'key': 'q', 'href': 'equipment/', 'station': 'Engineering Workstation',
+     'paths': ['equipment/'], 'sub': []},
     {'id': 'engineering', 'label': 'Engineering', 'icon': 'engineering', 'href': 'engineering/', 'station': 'Engineering Workstation',
      'paths': [p for area in ENGINEERING_AREAS for p in area['paths']], 'areas': ENGINEERING_AREAS, 'sub': []},
 ]
@@ -136,6 +139,7 @@ ICONS = {
     'interior': '<rect x="6" y="3.5" width="12" height="17" rx="5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.5 20.5h17"/>',
     'eva': '<circle cx="12" cy="9.5" r="6"/><rect x="8.5" y="7.5" width="7" height="4.5" rx="2"/><path d="M5 20.5c.6-3 2.2-4.6 4-5.2M19 20.5c-.6-3-2.2-4.6-4-5.2"/>',
     'sim': '<path d="M3.5 4v16.5H20.5"/><path d="M7 16c2.5 0 3-8 6-8s3 5 6.5 5"/>',
+    'robot': '<rect x="4" y="13.5" width="12" height="4.5" rx="1"/><circle cx="7" cy="19.5" r="1.5"/><circle cx="13" cy="19.5" r="1.5"/><path d="M7.5 13.5L6 8l7-3.5 4 3"/><circle cx="6" cy="8" r="1.2"/><path d="M17 5.2v4.2M17 5.2l3 .3M17 9.4l3 .3"/>',
     'engineering': '<circle cx="12" cy="5" r="1.8"/><path d="M11.2 6.6L6 20.5M12.8 6.6l5.2 13.9M8.2 15.5h7.6"/>',
     'status': '<path d="M4.5 17.5a8.5 8.5 0 1 1 15 0"/><path d="M12 14.5l4-5.5"/><circle cx="12" cy="14.5" r="1"/>',
     'help': '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8M12 16.6v.2"/>',
@@ -159,7 +163,7 @@ ICONS = {
     'whole': '<path d="M3.5 5v14M20.5 5v14M6.5 12h11M9 9.5L6.5 12 9 14.5M15 9.5l2.5 2.5-2.5 2.5"/>',
     'expand': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 }
-MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key|sets|stops|journey|scene|icon)(?: ([a-z0-9_ -]+))?-->')
+MARK = re.compile(r'<!--wos:(bar|state|advisories|facts|sims-count|sims|sim|thumb|value|labels|news|key|sets|stops|equipment|journey|scene|icon)(?: ([a-z0-9_ -]+))?-->')
 CLASS_NAMES = {'SPEC': 'Specification', 'NOM': 'Nominal operating condition', 'SIM': 'Simulation state', 'SCENARIO': 'Scenario state',
                'EXAMPLE': 'Illustrative value'}
 CLASS_WORDS = {'SPEC': 'specification', 'NOM': 'operating value', 'SIM': 'simulation', 'SCENARIO': 'scenario', 'EXAMPLE': 'example'}
@@ -616,7 +620,7 @@ def _shortcut(prefix, target, label):
 
 
 def destinations(prefix, where, rel):
-    """The three destinations. The home page has none: its three buttons are the same choice."""
+    """The destinations. The home page has none: its buttons are the same choice."""
     if _is_page(HOME['href'], rel):
         return ''
     current = (where['module'] or {}).get('id')
@@ -625,7 +629,7 @@ def destinations(prefix, where, rel):
 
 
 def bar(prefix, rel, page_title='', app=False):
-    """The ship line, the one row of navigation on every screen: the back link and the vessel mark, the three destinations, the scenario
+    """The ship line, the one row of navigation on every screen: the back link and the vessel mark, the destinations, the scenario
     chip, the sheet with the pages of this destination, and the help sheet."""
     where = place(rel, page_title)
     shortcuts = [(HOME, HOME['label'])] + [(m, m['label']) for m in MODULES if m.get('key')] + [(a, a['label']) for a in ENGINEERING_AREAS]
@@ -681,6 +685,7 @@ def bake(site, st, skip=('play/',)):
                                   'value': lambda: value(st, m.group(2).strip()), 'sim': lambda: SIM_NAME[m.group(2).strip()],
                                   'labels': site_frame.labels, 'news': lambda: site_frame.news_list(prefix), 'key': lambda: marks.key_line(prefix),
                                   'scene': lambda: scene_picture(prefix, *m.group(2).split()), 'sets': set_cards.cards, 'stops': stop_cards.cards,
+                                  'equipment': lambda: equipment_cards.cards(icon),
                                   'icon': lambda: icon(m.group(2).strip())}[m.group(1)](), text)
         if out.count('class="wos-bar"') != 1:
             problems.append(f'{rel}: {out.count(chr(60) + "header class=" + chr(34) + "wos-bar")} ship lines (one expected)')
