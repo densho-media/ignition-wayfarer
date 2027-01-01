@@ -84,6 +84,9 @@ func in_reach() -> String:
 			best = what
 	return best
 
+func places() -> Dictionary:
+	return _places
+
 func place_in_reach() -> Vector3:
 	return _places[in_reach()]
 

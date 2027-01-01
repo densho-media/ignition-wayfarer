@@ -192,6 +192,7 @@ var mentor: WfHabitatMentor = null
 var ending: WfEnding = null
 var mentor_check: WfMentorCheck = null
 var crew_routines_check: WfCrewRoutinesCheck = null
+var thing_marks: WfThingMarks = null   # what the visitor can use, as quiet marks in the picture (scripts/guide)
 var ship_map: WfShipMap = null
 var map_goal := WfWalkGoal.new(self)
 var _map_holds_body := false
@@ -239,7 +240,7 @@ func _start_tour() -> void:
 	door_light = WfDoorLight.new(self)
 	tour.take_up(WfSession.habitat.get("tour", {}))
 	_add_the_pointer()
-	_greet("Welcome aboard. The yellow marker leads you round both rings; go anywhere you like." if tour.done_count() == 0 else
+	_greet("Welcome aboard. The yellow marker leads you round both rings; blue dots are things to try." if tour.done_count() == 0 else
 		"Welcome back: %d of %d places visited. The yellow marker leads to the next one." % [tour.done_count(), tour.checkpoints.size()])
 
 func _add_the_pointer() -> void:
@@ -434,6 +435,7 @@ func _ready() -> void:
 		say(WfFirstShift.welcome())
 	set_view = WfSetView.new(self, by_name)
 	add_child(set_view)
+	thing_marks = WfThingMarks.over(layer, WfThingsAboard.new(self), camera, marks_obstacles)
 	if not set_view.active:
 		WfInput.begin("interior")                        # CTRL-001: the controls setup opens first if Move forward, run or jump has no key yet
 	print("WF_EXCURSION ready")                      # the web check waits for this line
@@ -1366,8 +1368,12 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	match action:
-		"exc.use": use()
-		"exc.ops": ops()
+		"exc.use":
+			if use() != "":
+				thing_marks.used()
+		"exc.ops":
+			if ops() != "":
+				thing_marks.used()
 		"exc.view": view_out = not view_out
 		"exc.jump":
 			if move == "WALK":
@@ -3758,6 +3764,13 @@ func _place_desktop_hud() -> void:
 func pointer_obstacles() -> Array:
 	return [hud_goal, hud_prompt, hud_check, hud_status, ring_map, gravity_dial, _page(), set_view.open_button if set_view != null else null].filter(func(c): return c != null and c.is_visible_in_tree() and c.modulate.a > 0.0) \
 		.map(func(c): return (c as Control).get_global_rect())
+
+## Beside those, the tour pointer's words and a phone's own buttons and sticks.
+func marks_obstacles() -> Array:
+	return pointer_obstacles() + _pointer_words() + (WfInput.touch.occupied() if WfInput.touch != null else [])
+
+func _pointer_words() -> Array:
+	return [tour_pointer.text_box] if tour_pointer != null and tour_pointer.is_visible_in_tree() else []
 
 func _step_list() -> Array:
 	var out: Array = []

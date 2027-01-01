@@ -189,7 +189,7 @@ within 9 m, and the player may fly anywhere.
   tube test per stretch (`eva_flight_tube.gd`, #354): the room a sphere needs along the way, against the same solids as the body's contacts.
 - **Travel assist** (`fly()`) sets off at once on the backpack's own thrusters at 0.3, 0.5 or 1.0 m/s, turning to the way as it goes, brakes
   into corners and stops at the hoop. It refuses a way the gas cannot cover. Any stick input hands the controls back. Time ×8 is on by itself on long stretches and speeds up a steady coast only; the flight is the same physics at 1/30 s steps and returns to ×1 before the stop.
-- **Pointer and map.** A marker at the next waypoint shows name, distance, time and nitrogen, and a second marker shows where you drift.
+- **Pointer and map.** The stops' hoops carry no words: a blue mark names the one looked at (`docs/WOS.md`, "What can be used"). A marker at the next waypoint shows name, distance, time and nitrogen, and a second marker shows where you drift.
   The map is the one of every experience ([LOCOMOTION.md](LOCOMOTION.md#the-map)); it opens and closes with one key or button and the
   simulation runs on, with the readings and pointers hidden. A place picked in the walk goes on here: the go key puts the flight backpack
   on at the station, then flies there. A place inside leads back to the hatch and in.

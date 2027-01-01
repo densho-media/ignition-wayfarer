@@ -17,6 +17,9 @@ var sign_faces_x := 0.0                 # -1 or 1 along the ship where the sign 
 var live: WfLiveRing
 var fire_practice: WfFireDrill = null    # where its bay can close and be flooded alone
 
+func id_on_the_map() -> String:
+	return bay if bay != "" else name
+
 func letter() -> String:
 	return ring.right(1)
 

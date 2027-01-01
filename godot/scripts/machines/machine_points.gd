@@ -145,6 +145,21 @@ func _off_the_look(place: Vector3) -> float:
 	var ahead := Plane(host.actor.up_now)
 	return ahead.project(-host.look_basis().z).angle_to(ahead.project(place - host.actor.global_position))
 
+func all_count() -> int:
+	return super() + machines.size()
+
+func id_of(i: int) -> String:
+	return machine_at(i).id_on_the_map() if is_machine(i) else super(i)
+
+func ring_of(i: int) -> String:
+	return machine_at(i).ring if is_machine(i) else super(i)
+
+func icon_of(i: int) -> String:
+	return machine_at(i).icon if is_machine(i) else super(i)
+
+func kind_of(i: int) -> String:
+	return "machine" if is_machine(i) else super(i)
+
 func title(i: int) -> String:
 	return machine_at(i).name if is_machine(i) else super(i)
 

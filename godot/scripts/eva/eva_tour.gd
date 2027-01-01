@@ -26,7 +26,6 @@ const FAST_STEP_S := 1.0 / 30.0
 const STICK_TAKES_OVER := 0.3
 const HOOP_RADIUS_M := 2.5
 const HOOP_SEEN_FROM_M := 160.0
-const LABEL_PIXEL_SIZE := 0.0006
 const STILL_AT_THE_STOP_M := 5.0
 const HOME_CHECK_EVERY_S := 10.0
 
@@ -141,15 +140,6 @@ func _hoop(cp: Dictionary) -> Node3D:
 	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	ring.material_override = paint
 	root.add_child(ring)
-	var label := Label3D.new()
-	label.font_size = 48
-	label.fixed_size = true
-	label.pixel_size = LABEL_PIXEL_SIZE
-	label.outline_size = 12
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.visibility_range_end = HOOP_SEEN_FROM_M * 0.5
-	label.position = Vector3(0, HOOP_RADIUS_M + 0.8, 0)
-	root.add_child(label)
 	host.add_child(root)
 	root.global_position = cp["p"]
 	return root
@@ -162,10 +152,6 @@ func _refresh() -> void:
 		var c := WfHabitatTour.COLOR_DONE if is_done(cp) else (WfHabitatTour.COLOR_NEXT if i == suggested else WfHabitatTour.COLOR_OPEN)
 		var root: Node3D = cp["marker"]
 		((root.get_child(0) as MeshInstance3D).material_override as StandardMaterial3D).albedo_color = c
-		var label := root.get_child(1) as Label3D
-		label.modulate = c
-		label.visible = not WfInput.compact()
-		label.text = ("%s · done" % cp["title"]) if is_done(cp) else str(cp["title"])
 	_show_the_hoops()
 
 ## A small screen shows only the ring of the next stop; the ring at hand leaves the picture to the ship.

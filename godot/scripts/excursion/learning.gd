@@ -110,6 +110,21 @@ func in_reach(p: Vector3, zone: String) -> int:
 			return best
 	return best
 
+func all_count() -> int:
+	return stations.size()
+
+func id_of(i: int) -> String:
+	return str(stations[i]["rec"]["id"])
+
+func ring_of(i: int) -> String:
+	return stations[i]["rec"]["ring"]
+
+func icon_of(_i: int) -> String:
+	return "lessons"
+
+func kind_of(_i: int) -> String:
+	return "lesson"
+
 func title(i: int) -> String:
 	return str(stations[i]["rec"]["title"])
 
