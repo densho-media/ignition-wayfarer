@@ -103,6 +103,21 @@ PARTS = [
      'facts': [],
      'actions': [('How the push gets through', 'engineering/parts/#push'), ('See them assembled', 'engineering/build/')]},
 ]
+MAIN_SYSTEMS = [
+    {'id': 'structure', 'name': 'Structure', 'icon': 'beams', 'parts': ('S02', 'S20', 'CTX'),
+     'line': 'The bones of the ship. Everything else hangs on them, and they carry the push of the engines from the stern to the bow.'},
+    {'id': 'protection', 'name': 'Protection', 'icon': 'shield', 'parts': ('S01', 'S13', 'S14', 'S15', 'S17'),
+     'line': 'What stops the dust. At this speed one grain hits like an explosion, so the ship meets it in several steps.'},
+    {'id': 'living', 'name': 'Living', 'icon': 'habitat', 'parts': ('S03', 'S04', 'S12'),
+     'line': 'Where people live, sleep and work, and the ways between the rooms and to the outside.'},
+    {'id': 'propulsion', 'name': 'Propulsion', 'icon': 'propulsion', 'parts': ('S10', 'S05', 'S06', 'S07'),
+     'line': 'What moves the ship: the four engines, the tanks that feed them, and the coolers and pumps between.'},
+    {'id': 'power', 'name': 'Power and heat', 'icon': 'power', 'parts': ('S09', 'S19', 'S08'),
+     'line': 'What keeps the ship running and cool. Batteries store power, and the glowing blades send the heat into space.'},
+    {'id': 'sensing', 'name': 'Sensing and steering', 'icon': 'antenna', 'parts': ('S16', 'S18', 'S11'),
+     'line': 'The eyes and the balance of the ship. They look ahead, talk to home and turn the ship.'},
+]
+UNSORTED_PART = {'plain': 'Hull and small parts', 'line': 'The outer hull and small pieces that belong to no other group.', 'pages': []}
 FIRST_PARTS = ('S01', 'S03', 'S06', 'S05', 'S09', 'S10')      # the parts list opens with these, bow to stern
 UNIT_TEXT = {'m2': 'm²', 'persons': 'people'}
 
@@ -201,7 +216,12 @@ def problems(parts, source_map):
 
 def plain_names():
     """Subsystem id -> the plain name, the two sentences and the pages the first look and Ship 3D show for its parts."""
-    return {p['id']: {'plain': p['name'], 'line': p['line'], 'pages': [{'label': label, 'href': href} for label, href in p['actions']]} for p in PARTS}
+    return {p['id']: {'plain': p['name'], 'line': p['line'], 'pages': [{'label': label, 'href': href} for label, href in p['actions']]} for p in PARTS} | {'CTX': UNSORTED_PART}
+
+
+def main_systems():
+    """The six main systems More views opens with, each with the subsystems inside it (ids of plain_names)."""
+    return [{**system, 'parts': list(system['parts'])} for system in MAIN_SYSTEMS]
 
 
 def node_runs(node_names, node_subsystem):

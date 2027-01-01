@@ -73,7 +73,7 @@ func _leave_out() -> void:
 	WfKeptViews.shadow_map(WfKeptViews.INDOOR_SHADOW_PX)
 	for home: Node in [ops, ops.ship]:
 		for item: GeometryInstance3D in home.find_children("*", "GeometryInstance3D", true, false):
-			if item == _hull_shade or passage.belongs_in_the_chamber(item) \
+			if item == _hull_shade or item.get_viewport() != get_viewport() or passage.belongs_in_the_chamber(item) \
 					or ops.ship.is_ancestor_of(item) and beside.intersects(item.global_transform * item.get_aabb()):
 				continue
 			_left_out.append(item)

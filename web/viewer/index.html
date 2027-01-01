@@ -19,70 +19,81 @@
 <canvas id="view" tabindex="0" role="img" aria-label="The ship in 3D. Drag or use the arrow keys to turn it, Shift with an arrow key to move it, plus and minus to zoom; Escape lets go of a part and Home shows the whole ship." aria-describedby="hint"></canvas>
 <h1 class="sr-only">More views of the ship: G.U. WAYFARER 001</h1>
 <div class="viewer-still" id="still"><!--wos:thumb ship-3d small--></div>
-<div class="tools styles closed" id="tools-look" data-wos-fade role="toolbar" aria-label="View">
-  <button id="tools-toggle" aria-expanded="false" aria-controls="tools-look tools-views">View</button>
-  <div class="tools-row" role="group" aria-label="Show the ship as">
-  <button data-style="standard" aria-pressed="true" title="Exported materials (S)">As built</button>
-  <button data-style="subsystem" aria-pressed="false" title="Subsystem hologram: overlay colour per functional subsystem (H)">By system</button>
-  <button data-style="engine" aria-pressed="false" title="Engine exposition hologram: one colour, rim glow and wire edges (E)">Hologram</button>
-  <button data-style="hybrid" aria-pressed="false" title="Click a part: it stays solid and the rest of the ship turns transparent (X)">See-through</button>
-  <button id="cut-toggle" aria-pressed="false" title="Open the living rings and see the rooms inside (C)">Open rings</button></div>
-  <div class="tools-row" role="group" aria-label="Open a tool">
-  <button id="drive-toggle" aria-expanded="false" aria-controls="drive" title="Start and stop the drive on the model (D)" hidden>Engines on/off</button>
-  <button id="engine-toggle" aria-expanded="false" aria-controls="engine" title="Inspect the engines part by part (I)" hidden>Engine parts</button>
-  <button id="fuel-toggle" aria-expanded="false" aria-controls="fuel" title="Fuel and propellant feed: species, flows and operating states (P)" hidden>Fuel flow</button>
-  <button id="blade-toggle" aria-expanded="false" aria-controls="blade" title="See how one radiator blade works: alone, cut open, its heat path and valves" hidden>Radiator</button>
-  <button id="panel-toggle" aria-expanded="false" aria-controls="panel" title="Show, fade or hide each group of parts">Parts</button>
-  <button id="appearance-toggle" aria-expanded="false" aria-controls="appearance" title="How strongly the rest of the ship fades, and a reset">Fading</button></div>
+<div class="viewer-tools" id="viewer-tools" data-wos-fade role="toolbar" aria-label="View">
+  <button class="tool" id="panel-toggle" aria-expanded="false" aria-controls="panel" title="The ship's systems, and what is inside each"><!--wos:icon parts-->Parts</button>
+  <div class="tool-group" id="look">
+    <button class="tool" id="look-toggle" aria-expanded="false" aria-controls="look-menu" title="How the ship is drawn"><!--wos:icon look-->Look</button>
+    <div class="tool-menu" id="look-menu" role="group" aria-label="Show the ship as" hidden>
+      <button data-style="standard" aria-pressed="true" title="The ship in its materials (S)"><!--wos:icon ship-->As built</button>
+      <button data-style="subsystem" aria-pressed="false" title="One colour for each system (H)"><!--wos:icon by-system-->By system</button>
+      <button data-style="engine" aria-pressed="false" title="The whole ship as a hologram (E)"><!--wos:icon hologram-->Hologram</button>
+      <button data-style="hybrid" aria-pressed="false" title="Click a part: it stays solid and the rest turns transparent (X)"><!--wos:icon see-through-->See-through</button>
+      <p id="style-note" class="style-note" aria-live="polite"></p>
+      <button id="appearance-toggle" aria-expanded="false" aria-controls="appearance" title="How strongly the rest of the ship fades"><!--wos:icon fading-->Fading</button>
+      <button id="reset-appearance" title="The ship as built, with nothing singled out, faded or hidden"><!--wos:icon restart-->Start over</button>
+    </div>
+  </div>
+  <div class="tool-group" id="works">
+    <button class="tool" id="works-toggle" aria-expanded="false" aria-controls="works-menu" title="Open the rings, run the engines, follow the fuel"><!--wos:icon works-->How it works</button>
+    <div class="tool-menu" id="works-menu" role="group" aria-label="See how it works" hidden>
+      <button id="cut-toggle" aria-pressed="false" title="Open the living rings and see the rooms inside (C)"><!--wos:icon habitat-->Open rings</button>
+      <button id="drive-toggle" aria-expanded="false" aria-controls="drive" title="Start and stop the engines on the model (D)" hidden><!--wos:icon flame-->Engines on/off</button>
+      <button id="engine-toggle" aria-expanded="false" aria-controls="engine" title="Look at the engines part by part (I)" hidden><!--wos:icon propulsion-->Engine parts</button>
+      <button id="fuel-toggle" aria-expanded="false" aria-controls="fuel" title="Follow the fuel from the tanks to the engines (P)" hidden><!--wos:icon flow-->Fuel flow</button>
+      <button id="blade-toggle" aria-expanded="false" aria-controls="blade" title="See how one radiator blade works: alone, cut open, its heat path and valves" hidden><!--wos:icon thermal-->Radiator</button>
+    </div>
+  </div>
+  <div class="tool-group" id="camera">
+    <button class="tool" id="camera-toggle" aria-expanded="false" aria-controls="camera-menu" title="See the ship from a side"><!--wos:icon camera-->Camera</button>
+    <div class="tool-menu" id="camera-menu" role="group" aria-label="See the ship from" hidden>
+      <button data-view="threequarter" title="The whole ship (Home or 3)"><!--wos:icon whole-->Whole ship</button>
+      <button data-view="side" title="From the side (1)"><!--wos:icon from-side-->Side</button>
+      <button data-view="top" title="From the top (2)"><!--wos:icon from-top-->Top</button>
+      <button data-view="front" title="From the bow (4)"><!--wos:icon from-bow-->Bow</button>
+      <button data-view="aft" title="From the stern (5)"><!--wos:icon from-aft-->Aft</button>
+      <button id="size-toggle" aria-pressed="false" title="The ship beside an airliner and a person (Z)"><!--wos:icon scale-->Size comparison</button>
+    </div>
+  </div>
 </div>
-<div class="tools views" id="tools-views" hidden data-wos-fade role="toolbar" aria-labelledby="views-name">
-  <span class="tools-name" id="views-name">Views</span>
-  <button data-view="threequarter" title="Three-quarter view (3)">3/4</button>
-  <button data-view="side" title="Side view (1)">Side</button>
-  <button data-view="top" title="Top view (2)">Top</button>
-  <button data-view="front" title="Bow view (4)">Bow</button>
-  <button data-view="aft" title="Aft view (5)">Aft</button>
-  <button data-view="reset" title="Show the whole ship (Home)">Whole</button>
-  <button id="size-toggle" aria-pressed="false" title="The ship beside an airliner and a person (Z)">Size<span class="wide"> comparison</span></button>
+<div id="focusbar" class="focusbar" role="group" aria-label="Singled out" hidden>
+  <span>Only <b id="focus-name"></b></span>
+  <button id="focus-frame" title="Zoom to it (F)"><!--wos:icon zoom-->Zoom</button>
+  <button id="whole-ship" title="Show the whole ship again (Esc)"><!--wos:icon whole-->Whole ship</button>
 </div>
-<p id="style-note" class="style-note" aria-live="polite"></p>
-<div id="focusbar" class="focusbar" role="group" aria-label="Focus" hidden>
-  <span class="label">Focus</span><b id="focus-name"></b>
-  <span class="chips">
-    <button data-look="solid" title="The subject in its exported materials">Solid</button>
-    <button data-look="subsystem" title="The subject as the subsystem-colour hologram">Subsystem</button>
-    <button data-look="cyan" title="The subject as the cyan engine hologram">Cyan</button>
-  </span>
-  <button id="focus-frame" title="Frame the focus (F)">Frame</button>
-  <button id="whole-ship" title="Clear the focus: the whole ship again (Esc)">Whole ship</button>
+<div id="mode" class="mode" role="group" aria-label="Current view" hidden>
+  <span id="mode-note" aria-live="polite"></span>
+  <button id="mode-close" aria-label="Leave this view" title="Leave this view"><!--wos:icon close--></button>
 </div>
-<aside id="legend" class="panel legend" hidden>
-  <div class="panel-head"><button id="legend-toggle" class="head-toggle" aria-expanded="true" title="Show or hide the list">Subsystems</button><button id="legend-all" title="Clear the subsystem focus">All</button></div>
-  <ul></ul>
-  <p class="note">Press a name to single it out. Colours show what each part does, not what it is made of.</p>
+<aside id="pick" class="panel pick" aria-label="Selected part" hidden>
+  <button class="panel-close" data-close aria-label="Close" title="Close (Esc)"><!--wos:icon close--></button>
+  <div class="pick-body"></div>
 </aside>
-<aside id="panel" class="panel" hidden>
-  <div class="panel-head"><span>Parts</span><button id="show-all" title="Lift every Hidden state">Show all</button></div>
-  <ul id="assemblies"></ul>
-  <p class="note">Numbers count the pieces in each group. Auto shows or fades a group with the style and the focus; a state you choose stays until Show all or Reset appearance.</p>
+<aside id="panel" class="panel parts" aria-label="Parts" hidden>
+  <button class="panel-close" data-close aria-label="Close" title="Close (Esc)"><!--wos:icon close--></button>
+  <div class="parts-body" aria-live="polite"></div>
+  <details class="parts-groups"><summary>Show or hide groups of the model</summary>
+    <button id="show-all" title="Show every hidden group again">Show all</button>
+    <ul id="assemblies"></ul>
+    <p class="note">Numbers count the pieces in each group. Auto follows the look you choose.</p>
+  </details>
 </aside>
-<aside id="appearance" class="panel appearance" hidden>
-  <div class="panel-head"><span>Fading and focus</span></div>
-  <div class="row"><span>Focus look</span><span class="chips">
-    <button data-look="solid">Solid</button><button data-look="subsystem">Subsystem</button><button data-look="cyan">Cyan</button></span></div>
-  <div class="row"><span>Context</span><span class="chips">
-    <button data-ctx="ghost" title="Everything outside the focus as a faint ghost">Ghost</button>
-    <button data-ctx="hologram" title="Everything outside the focus as a hologram">Hologram</button></span></div>
-  <label class="row"><span>Ghost strength</span><input id="ghost" type="range" min="0" max="20" step="1" value="9"><span id="ghost-value" class="count">9 %</span></label>
-  <label class="row"><span>Ghost outlines</span><input id="outlines" type="checkbox" checked></label>
-  <div class="row buttons"><button id="show-all-2" title="Lift every Hidden state">Show all</button>
-    <button id="reset-appearance" title="Standard style, no focus, no assembly or part states, default ghost">Reset appearance</button></div>
+<aside id="appearance" class="panel appearance" aria-labelledby="appearance-name" hidden>
+  <button class="panel-close" data-close aria-label="Close" title="Close (Esc)"><!--wos:icon close--></button>
+  <h2 id="appearance-name">Fading</h2>
+  <div class="row only-focus"><span>Singled-out part</span><span class="chips">
+    <button data-look="solid">Solid</button><button data-look="subsystem">Its colour</button><button data-look="cyan">Hologram</button></span></div>
+  <div class="row only-focus"><span>Rest of the ship</span><span class="chips">
+    <button data-ctx="ghost" title="Everything else as a faint ghost">Faint</button>
+    <button data-ctx="hologram" title="Everything else as a hologram">Hologram</button></span></div>
+  <label class="row only-ghosts"><span>How faint</span><input id="ghost" type="range" min="0" max="20" step="1" value="9"><span id="ghost-value" class="count">9 %</span></label>
+  <label class="row only-ghosts"><span>Outlines</span><input id="outlines" type="checkbox" checked></label>
   <p class="note">Display only: nothing here changes the design.</p>
 </aside>
 <aside id="drive" class="panel appearance" hidden>
-  <div class="panel-head"><span>Engines</span></div>
+  <button class="panel-close" data-close aria-label="Close" title="Close (Esc)"><!--wos:icon close--></button>
+  <h2>Engines on/off</h2>
   <div class="row"><span>Engines</span><span class="chips drive-engines" role="group" aria-label="Engines the commands apply to"></span></div>
-  <div class="row"><span>State</span></div>
+  <p class="drive-none note">Choose at least one engine.</p>
   <div class="row buttons drive-states" role="group" aria-label="Drive state of the chosen engines"></div>
   <div class="row buttons drive-sequence">
     <button data-sequence="start" title="Start N1, N2, N3, N4 one after another">Start one by one</button>
@@ -93,37 +104,61 @@
     Hot parts warm up in about 4 seconds and cool in about 12, an invented pace. <a href="../engineering/vertex/">Engine history</a></p>
 </aside>
 <aside id="engine" class="panel appearance inspect" hidden>
-  <div class="panel-head"><span>Engine parts</span><a href="../engineering/vertex/#anatomy">Engine history</a></div>
+  <button class="panel-close" data-close aria-label="Close" title="Close (Esc)"><!--wos:icon close--></button>
+  <h2>Engine parts</h2>
   <div class="inspect-body"><p class="note">Loading the part records…</p></div>
+  <p class="note"><a href="../engineering/vertex/">How this engine came about</a></p>
 </aside>
 <aside id="fuel" class="panel appearance fuel" hidden>
-  <div class="panel-head"><span>Fuel &amp; propellant</span></div>
+  <button class="panel-close" data-close aria-label="Close" title="Close (Esc)"><!--wos:icon close--></button>
+  <h2>Fuel flow</h2>
   <div class="fuel-body"><p class="note">Loading the fuel system…</p></div>
 </aside>
 <aside id="fixture" class="panel appearance fixture" aria-labelledby="fixture-name" hidden>
-  <div class="panel-head"><h2 id="fixture-name" class="fixture-name">Shield fixture</h2><button id="fixture-close">Close</button></div>
+  <button class="panel-close" id="fixture-close" aria-label="Close" title="Close (Esc)"><!--wos:icon close--></button>
+  <h2 id="fixture-name" class="fixture-name">Shield fixture</h2>
   <div class="fixture-body" aria-live="polite"><p class="note">Looking for the fixture…</p></div>
 </aside>
 <aside id="blade" class="panel appearance fixture blade" aria-labelledby="blade-name" hidden>
-  <div class="panel-head"><h2 id="blade-name" class="blade-name">Radiator blade</h2><button id="blade-close">Close</button></div>
+  <button class="panel-close" id="blade-close" aria-label="Close" title="Close (Esc)"><!--wos:icon close--></button>
+  <h2 id="blade-name" class="blade-name">Radiator blade</h2>
   <p class="blade-said sr-only" role="status"></p>
   <div class="blade-body"><p class="note">Loading the blade…</p></div>
 </aside>
 <div id="captions" class="captions"></div>
-<div id="size" hidden>
-  <div class="size-bar" role="group" aria-label="Size comparison">
-    <button data-size="ship" title="The whole ship beside the airliner">Ship</button>
-    <button data-size="airliner" title="The airliner and the person">Airliner</button>
-    <button data-size="person" title="The person at the airliner's nose">Person</button>
-    <span class="note">Airliner and person are illustrative, drawn at the ship's scale.</span>
+<div id="size" class="size-bar" role="group" aria-label="Size comparison" hidden>
+  <button id="size-close" aria-label="Leave the size comparison" title="Leave the size comparison"><!--wos:icon close--></button>
+  <p id="size-note" aria-live="polite"></p>
+  <div class="size-steps">
+    <button data-size="ship" title="The whole ship above a row of airliners"><!--wos:icon ship-->Ship</button>
+    <button data-size="airliner" title="One airliner under the ship"><!--wos:icon flight-->Airliner</button>
+    <button data-size="person" title="A person at the airliner's nose"><!--wos:icon body-->Person</button>
+    <button id="size-play" title="Zoom slowly from the ship to the person"><!--wos:icon film-->Play</button>
   </div>
+  <p class="note">Airliner and person are illustrative, drawn at the ship's scale.</p>
 </div>
 <button id="running" class="running" hidden><i aria-hidden="true"></i>Engines running · <b>Stop</b></button>
-<div id="pick" class="pick" hidden></div>
 <div id="status" class="status" role="status">Loading the ship…</div>
 <p id="hint" class="hint" aria-live="off"></p>
 <button id="back-to-ship" class="back-to-ship" hidden>Back to the ship</button>
 <script>(() => { const h = document.getElementById('hint'), off = () => { h.hidden = true; removeEventListener('pointerdown', off, true); }; addEventListener('pointerdown', off, true); addEventListener('wheel', off, {capture: true, passive: true}); })();</script>
+<template data-icon-of="beams"><!--wos:icon beams--></template>
+<template data-icon-of="shield"><!--wos:icon shield--></template>
+<template data-icon-of="habitat"><!--wos:icon habitat--></template>
+<template data-icon-of="propulsion"><!--wos:icon propulsion--></template>
+<template data-icon-of="power"><!--wos:icon power--></template>
+<template data-icon-of="antenna"><!--wos:icon antenna--></template>
+<template data-icon-of="next"><!--wos:icon next--></template>
+<template data-icon-of="back"><!--wos:icon back--></template>
+<template data-icon-of="zoom"><!--wos:icon zoom--></template>
+<template data-icon-of="whole"><!--wos:icon whole--></template>
+<template data-icon-of="turn"><!--wos:icon turn--></template>
+<template data-icon-of="move"><!--wos:icon move--></template>
+<template data-icon-of="flow"><!--wos:icon flow--></template>
+<template data-icon-of="thermal"><!--wos:icon thermal--></template>
+<template data-icon-of="flame"><!--wos:icon flame--></template>
+<template data-icon-of="look"><!--wos:icon look--></template>
+<template data-icon-of="see-through"><!--wos:icon see-through--></template>
 <pre id="diag" class="diag" hidden></pre>
 </main>
 <script type="module" src="viewer.js"></script>

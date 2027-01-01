@@ -117,7 +117,8 @@ screen and the rail 76 px of a landscape one. `body.wos[data-kind]` names the wo
   full workspace while it asks about the download. On every scenes page what the page knows more about lies in closed folds (`.more`) below. A picture there carries no class chip, since the visitor has not chosen anything yet.
 - Equipment (`web/equipment/`) is baked from `MACHINES` in `tools/equipment_cards.py` through `<!--wos:equipment-->`: a machine joins with one entry, its
   picture (`presentation/drone_preview.py --views cards`, packed by `tools/equipment_cards.py <dir>`) and its model (`export/equipment_gltf.py`, 40 to 320 kB,
-  loaded only when someone turns the machine or plays a job). Counts and sizes come from `[drones]`, the robots' geometry and `data/eva_drone.toml`; the page is written in plain words.
+  loaded only when someone turns the machine or plays a job). The transport drone is drawn by the game, so
+  `godot/scripts/review/equipment_models.gd` writes it first and both tools take that file with `--transport`. Counts and sizes come from `[drones]`, the robots' geometry, `data/eva_drone.toml` and `data/eva_ops.toml`; the page is written in plain words.
 - `sim` (Fusion Ignition, Ignition, Dust, The Burn, Human limits): on a workstation the width limit goes and the side panel docks right; the stage gives up height
   for the controls that run it (section 10). No control is hidden at any size.
   A simulation page opens with its question and steps (section 9); this layout is its full lab.
