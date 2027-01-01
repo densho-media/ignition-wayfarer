@@ -197,6 +197,8 @@ func step_text() -> String:
 				return "The hatch to the suit room shuts." if suiting else "The EVA airlock. Press %s: the hatch behind you shuts." % use_key
 			return "Hold %s: float into the airlock, soles first." % on if hatch_open() else "The hatch to the airlock opens."
 		HOMEWARD:
+			if hatch_open() and host.map_goal.is_elsewhere_inside():
+				return "You float back to your stand."
 			return "Hold %s: float back to your stand." % on if hatch_open() else "The hatch to the suit room opens."
 		CLIMBING_IN:
 			return "Feet first, then duck your head."
@@ -227,6 +229,8 @@ func _go_on_with_the_suit(dt: float) -> void:
 			if _has_arrived():
 				cycle.shut_inner()
 				_climb_out()
+			elif host.map_goal.is_elsewhere_inside():
+				host.branch_to = host.line.length()
 		UNSEALING:
 			_back_open = move_toward(_back_open, 1.0, swing)
 			if _back_open >= 1.0:

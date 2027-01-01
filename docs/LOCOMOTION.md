@@ -369,7 +369,7 @@ the exterior's ship solids (`ship_hologram.gd`), with both rings, crew tubes, tr
 - **The way there.** A tap on a place shows the way from the body and its length, also across the hull: the metres to the suits, then those in
   flight (`ship_plan.gd`). "Take me there" keeps the place in the session (`map_goal.gd`). The walk leads along decks, ladder, tube and trunk to the
   suit room (`walk_goal.gd`), the spacewalk from the hatch to the flight backpack and on to the stop, or back to the hatch and in
-  (`flight_goal.gd`). The helm hands the way over to the walk. N puts it away.
+  through the airlock (`flight_goal.gd`, `way_in.gd`). The helm hands the way over to the walk. N puts it away.
 - **What a scene adds** is one guide (`map_guide_walk.gd`, `map_guide_flight.gd`, `map_guide_helm.gd`): where you are, the stops, the way.
 
 ## Controls and conflicts (WfInput)

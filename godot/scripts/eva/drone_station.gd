@@ -53,6 +53,9 @@ func release_from_the_socket() -> void:
 
 func _stow() -> void:
 	ops.undock()
+	send_to_the_socket()
+
+func send_to_the_socket() -> void:
 	ops.dops.set_mode(WfDroneOps.Mode.RETURN_SHIP)
 	stowing = true
 	ops.say("The drone flies to its socket at the station.")

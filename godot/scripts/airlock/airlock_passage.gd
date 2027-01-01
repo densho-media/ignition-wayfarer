@@ -131,6 +131,16 @@ func leave_open() -> void:
 		homeward = true
 		_step_solids()
 
+## Somebody who started outside comes in through it as well: the hatch opens before them.
+func open_for_somebody_outside() -> void:
+	if built():
+		return
+	_build()
+	cycle.restore({"kpa": 0.0, "filling": false})
+	cycle.open_outer()
+	been_out = true
+	homeward = true
+
 func record() -> Dictionary:
 	if not built() or left_by_the_walk:
 		return {}
@@ -469,7 +479,7 @@ func look(cam: Camera3D, chest: Vector3, body: Basis, yaw: float, pitch: float, 
 	var eye := chest
 	for i in range(1, VIEW_STEPS + 1):
 		var further := chest + back * float(i) / VIEW_STEPS
-		if not _free_for_the_view(further):
+		if not _free_for_the_view(further) or chamber.open_leaf_stands_between(chest, further):
 			break
 		eye = further
 	eye = ops._in_front_of_obstacles(chest, eye)
@@ -500,6 +510,9 @@ func ease_the_view(cam: Camera3D, dt: float) -> void:
 	if _view_eased < 1.0:
 		cam.global_transform = _view_from.interpolate_with(cam.global_transform.orthonormalized(), smoothstep(0.0, 1.0, _view_eased))
 	_view_from = cam.global_transform.orthonormalized()
+
+func turn_the_view_once_inside() -> void:
+	_view_set = Vector2(ops.cam_yaw, ops.cam_pitch)
 
 func _set_the_view(yaw_and_pitch: Vector2) -> void:
 	_view_set = yaw_and_pitch
