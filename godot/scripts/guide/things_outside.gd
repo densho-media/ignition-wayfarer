@@ -59,5 +59,5 @@ func at_hand() -> WfThing:
 	return null
 
 func rests() -> bool:
-	return ops.map_is_open() or ops.opening.is_on() or ops.airlock.inside() or ops.ring_exit.on() or ops.scenario.running or ops.transport.engaged() \
+	return ops.map_is_open() or ops.opening.is_on() or ops.airlock.inside() or ops.ring_exit.on() or ops.scenario.running or ops.transport.engaged() or ops.way_in.on \
 		or ops.tour.touring and not ops.tour.guide_on
