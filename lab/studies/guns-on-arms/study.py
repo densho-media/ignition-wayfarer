@@ -146,7 +146,7 @@ def scouts():
 
 def plates(exposure):
     area = front_facing.whole_plate_area_m2(SHIP); weight = front_facing.whole_plate_mass_kg(SHIP); everyone = front_facing.plates(SHIP)
-    shape = F.cone_of_depth(R.CONE['slope_deg'], F.deepest_cone_m()); front = shape['nose_m2'] + shape['projected_cone_m2']
+    shape = F.dome(R.SHIP['forward_shield']['dome']['crown_depth_m']); front = F.front_m2(shape)
     parked, near, far = max(SHIP['forward_shield']['front_layers']['stowed_standoff_m']), min(R.LAYERS_M), max(R.LAYERS_M)
     counts = {name: {label: F.grains(exposure, shape, standoff, case) for label, case in F.CASES.items()} for name, standoff in (('layers out', far), ('layers pulled in', parked))}
     share = area / front; whole = counts['layers out']['expected']; behind = F.grains(exposure, shape, near, 'NOMINAL')

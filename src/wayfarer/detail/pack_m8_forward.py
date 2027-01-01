@@ -38,13 +38,13 @@ def m8_element(assembly, family, name, material, cls, function, vs, fs, bevel=0.
 
 
 def brow_frame(s):
-    """The aft face's fixed geometry: the cone (skin_aft_at), its slope, the forward-chord keep-outs and the existing joint lines."""
+    """The aft face's fixed geometry: the skin (skin_aft_at), its slope, the forward-chord keep-outs and the existing joint lines."""
     import forward_shield as fsh
     c = s['forward_shield']['rear_construction']; t = fsh.truss(s)
     keep = t['member_radius']+fsh.clearance(s)
     rings = sorted({r['radius'] for k, r in enumerate(t['rings']) if f"Truss_Ring_{k+1:02}" not in t['removed']})
     return dict(skin=lambda r: fsh.skin_aft_at(s, r), truss=lambda r: fsh.truss_aft_at(s, r), slope=lambda r: (fsh.skin_aft_at(s, r)-fsh.skin_aft_at(s, r+1e-3))/1e-3,
-                keep=keep, rings=rings, knee=[fsh.cone_start_radius(s)] if fsh.steep_cone(s) else [], hoops=list(c['joint_hoop_r_m']), joint_w=c['joint_width_m'], joint_deg=list(c['joint_deg_offsets']),
+                keep=keep, rings=rings, hoops=list(c['joint_hoop_r_m']), joint_w=c['joint_width_m'], joint_deg=list(c['joint_deg_offsets']),
                 spokes=[sp['azimuth'] for sp in t['spokes']], member=t['member_radius'], wells=well_keepouts(s))
 
 
@@ -71,7 +71,6 @@ def brow_bands(s, f):
     q = pd.params(s, PACK)['brow']; seam = q['seam_m']; r0, r1 = q['r_m']
     cuts = [(h-f['joint_w']/2-seam/2, h+f['joint_w']/2+seam/2) for h in f['hoops']]+[(R-f['keep']-seam/2, R+f['keep']+seam/2) for R in f['rings']]
     cuts.append((q['protected_r_m']-f['joint_w']/2-seam/2, q['protected_r_m']+f['joint_w']/2+seam/2))
-    cuts += [(k-f['joint_w']-seam, k+f['joint_w']+seam) for k in f['knee']]          # no flat panel spans the bend of the steep cone
     out, at = [], r0
     for a, b in sorted(set(cuts)):
         if a > at:

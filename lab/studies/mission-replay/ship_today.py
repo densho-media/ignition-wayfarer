@@ -7,6 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+DOME_BANDS = 12
 sys.path.insert(0, str(ROOT / 'src' / 'wayfarer'))
 
 
@@ -21,15 +22,15 @@ def ship_values():
 
 
 def front_faces():
-    """The bow as grains meet it: the flat nose and the cone (projected area, slope) behind the farther sacrificial layer. Fields and guns count zero."""
+    """The bow as grains meet it: the dome in bands of equal projected area, each with its slope, behind the farther sacrificial layer. Fields and guns count zero."""
     import front_lances
     from spec import load
     import forward_shield
     ship = load(ROOT)[0]
-    rim_m, nose_m = forward_shield.shield_radius(ship), forward_shield.cone_start_radius(ship)
+    rim_m, dome_m = forward_shield.shield_radius(ship), forward_shield.dome_radius_m(ship)
+    slopes_deg = [math.degrees(math.asin(rim_m * math.sqrt((k + 0.5) / DOME_BANDS) / dome_m)) for k in range(DOME_BANDS)]
     return {'layer_standoff_m': front_lances.layers_table(ship)['extended_standoff_m'][-1],
-            'faces': [{'area_m2': math.pi * nose_m ** 2, 'slope_deg': 0.0},
-                      {'area_m2': math.pi * (rim_m ** 2 - nose_m ** 2), 'slope_deg': forward_shield.steep_cone(ship)['slope_deg']}]}
+            'faces': [{'area_m2': math.pi * rim_m ** 2 / DOME_BANDS, 'slope_deg': slope} for slope in slopes_deg]}
 
 
 def inputs_hash():

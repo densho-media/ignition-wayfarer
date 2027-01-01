@@ -21,8 +21,8 @@ STATUS_EVIDENCE = {'DERIVED': 'model', 'CALCULATED': 'model', 'OPEN': 'open', 'H
 
 PARTS = [
     {'id': 'S01', 'eyebrow': 'Shielding', 'name': 'Bow Shield',
-     'line': 'The last wall at the front of the ship. Its steep cone stops what the layers ahead leave of a dust grain.',
-     'facts': [('Shield diameter', 'forward_shield.diameter', '{:.0f}'), ('Slope of the cone', 'forward_shield.steep_cone.slope_deg', '{:.0f}', '°')],
+     'line': 'The last wall at the front of the ship. Its dome stops what the layers ahead leave of a dust grain.',
+     'facts': [('Shield diameter', 'forward_shield.diameter', '{:.0f}'), ('Depth of the dome', 'forward_shield.dome.crown_depth_m', '{:.0f}', 'm')],
      'actions': [('Run the dust test', 'engineering/dust/')]},
     {'id': 'S02', 'eyebrow': 'Structure', 'name': 'Spine',
      'line': 'The main beam of the ship, from the engines to the Bow Shield. It carries the push, together with the three outer beams.',
@@ -88,7 +88,7 @@ PARTS = [
      'actions': [('Look at it closely', 'engineering/protection/#part-eye'), ('How sure is this?', 'engineering/protection/#sure')]},
     {'id': 'S17', 'eyebrow': 'Shielding', 'name': 'Braking shields',
      'line': 'Shields for the stern and the back of the bow rim. To brake, the ship flies tail first, and they meet the dust.',
-     'facts': [('Stern Shield radius', 'reconciled.stern_shield.bands_m.6', '{:.1f}', 'm')],
+     'facts': [('Stern Shield radius', 'reconciled.stern_shield.outer_r_m', '{:.1f}', 'm')],
      'actions': [('See a grain arrive', 'engineering/protection/')]},
     {'id': 'S18', 'eyebrow': 'Sensing', 'name': 'Scouts',
      'line': 'Six small probes parked in the rim. They fly far ahead, measure the dust there and report by laser.',

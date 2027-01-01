@@ -798,6 +798,11 @@ def architecture_checks(s,arch_parts,interfaces):
 
 
 
+def nose_growth_at_lance_hole_m(s):
+    """How far the skin reaches past the datum: the middle lance's hole takes the very top of the dome away."""
+    return forward_shield.nose_growth_m(s)-forward_shield.dome_sag_m(s,forward_shield.canister_keepouts(s)[0]['radius'])
+
+
 def inspect(root=ROOT, output=None, scope=None):
     scope=set(GROUPS) if scope is None else set(scope)
     unknown=scope-set(GROUPS);assert not unknown,f'Unknown inspection groups {sorted(unknown)}; choose from {sorted(GROUPS)}'
@@ -1287,7 +1292,7 @@ def inspect(root=ROOT, output=None, scope=None):
         L=s['ship']['length'];r_max=max(math.hypot(v.y,v.z) for v in protection_points);aft_x=min(v.x for v in protection_points)
         assert r_max<=forward_shield.shield_radius(s)+reconciled.frame_tube_max_m(s)+1e-3,f'EC-1 protection leaves the shield radius: r {r_max:.2f} m'
         hardware_aft_x=min(v.x for v in propulsion_points) if propulsion_points else -L['value']/2;hardware_fore_x=L['value']/2+s['forward_defense']['dust_lance']['length']['value']
-        assert aft_x>=hardware_aft_x-1e-3 and max(v.x for v in protection_points)<=hardware_fore_x,f'EC-1 protection lengthens the hardware: x {aft_x:.2f} m aft of {hardware_aft_x:.2f} m'
+        assert aft_x>=hardware_aft_x-s['reconciled']['engine_armour']['cover_aft_of_hardware_max_m'] and max(v.x for v in protection_points)<=hardware_fore_x,f'EC-1 protection lengthens the hardware: x {aft_x:.2f} m aft of {hardware_aft_x:.2f} m'
         for v in protection_points:
             if any(abs(v.x-x)<habitat_ring.sweep_half(s) for x in habitat_ring.centers(s)):
                 assert math.hypot(v.y,v.z)>habitat_ring.outer(s)+s['prototype']['radiator_member_clearance_m'],'EC-1 protection intersects a rotor swept envelope'
@@ -1302,7 +1307,7 @@ def inspect(root=ROOT, output=None, scope=None):
     if vertex_active(s):
         # The body length is measured from the aft datum (the Fiji nozzle exit plane); without the nozzles the body ends at the thrust ring,
         # inside that datum, and the installed cluster is bounded above.
-        assert math.isclose(body_bounds['max_m'][0],s['ship']['length']['value']/2+forward_shield.nose_growth_m(s),abs_tol=.002) and body_bounds['min_m'][0]>=-s['ship']['length']['value']/2-.002,body_bounds
+        assert math.isclose(body_bounds['max_m'][0],s['ship']['length']['value']/2+nose_growth_at_lance_hole_m(s),abs_tol=.002) and body_bounds['min_m'][0]>=-s['ship']['length']['value']/2-.002,body_bounds
     else:
         assert math.isclose(body_bounds['size_m'][0],s['ship']['length']['value'],abs_tol=.002),body_bounds
     assert max(body_bounds['size_m'][1:]) <= s['ship']['body_diameter']['value']+.002,body_bounds
@@ -1500,7 +1505,7 @@ def inspect(root=ROOT, output=None, scope=None):
             assert not bad,f'{name}: hull intersects geometry ({len(bad)}): {bad[:60]}'
             hull_report={'frames_checked':frames,'bvh_contacts':len(contacts),'bvh_undeclared':0,'openings':len(hull_geometry.openings(s,derived(s))),**hull_geometry.summary(s)}
         stage(f'{name}:hull')
-        configurations[name]={'realizes':[name],'habitat':cfg['habitat'],'controls':dict(cfg['controls']),'hull':hull_report,'body_bounds':body_bounds,'shield_nose_growth_m':forward_shield.nose_growth_m(s),'deployed_bounds':full,'clear_eye_rays':clear,
+        configurations[name]={'realizes':[name],'habitat':cfg['habitat'],'controls':dict(cfg['controls']),'hull':hull_report,'body_bounds':body_bounds,'shield_nose_growth_m':nose_growth_at_lance_hole_m(s),'deployed_bounds':full,'clear_eye_rays':clear,
               'evaluated_geometry_counts':dict(counts),'sector_centers_frame_1':[list(v) for v in sector_centers],
               'rotor_sweep_samples':sample_count,'radiator_states':{name:{'max_cell_offset_m':worst}},'interiors':interior_state,
               'sim_proxies':{'names':[x['name'] for x in proxy_items],'radiator_proxy_max_offset_m':{name:offset}},'drive_states':drive_state,

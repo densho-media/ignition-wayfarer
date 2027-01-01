@@ -178,7 +178,7 @@ select = ["kind:protection_segment", "kind:protection_frame", "kind:engine_armou
 fallback = ["group:Assembly_SHIELDING*"]
 sources = "reconciled.stern_shield, rim_cover, turret_guard, engine_armour; lab/variants/whole-ship-dust-protection, lab/studies/front-protection"
 maturity = "CANDIDATE; no protection credit"
-label = { text = "S17 BRAKING SHIELDS", select = ["name:SB_WEB_5*"], offset = [0.0, 0.0, 44.0], size = 2.4 }
+label = { text = "S17 BRAKING SHIELDS", select = ["name:SB_Edge_Guard"], offset = [0.0, 0.0, 44.0], size = 2.4 }
 
 [[subsystem]]
 id = "S18"
