@@ -129,6 +129,16 @@ def latch_load_N(s, length_m, equipment_kg=0.0):
     return (front_kg+equipment_kg)*THRUST_G*habitat_ring.G0/latches(s, length_m)
 
 
+def front_as_a_floor(s, length_m, leaning_kg, held_every_m, skin_m=0.002, modulus_Pa=70e9):
+    """Hand check of one leaf under thrust, when the front lies below the bay: a sandwich of two skins, simply supported where it is held, with its own
+    weight and its share of what leans on the front. (stress in the skins in MPa, sag in m)"""
+    q, high = table(s), leaf_height_m(s)
+    push_N_m = (q['front_kg_m2']*high+leaning_kg/q['front_leaves']/length_m)*THRUST_G*habitat_ring.G0
+    half_deep_m = (q['front_leaf_m']-skin_m)/2
+    second_moment_m4 = 2*high*skin_m*half_deep_m**2
+    return push_N_m*held_every_m**2/8*half_deep_m/second_moment_m4/1e6, 5*push_N_m*held_every_m**4/(384*modulus_Pa*second_moment_m4)
+
+
 # ---------- what is left of the ring's fill ------------------------------------------------------------------------------------------------
 
 def cavities(s, ring, fill):

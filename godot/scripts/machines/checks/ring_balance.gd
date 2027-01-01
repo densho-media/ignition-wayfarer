@@ -41,6 +41,25 @@ func touch(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMachine) 
 	points.sheet.pull(0)
 	check._expect(machine.runs(), "the pumps do not take over again")
 	await check._until(func(): return trim.off_kg_m() < 1.0)
+	await _match_the_rings(check, points, machine)
+
+## Both ways bring the ship to rest, each undoing the other, and the pumps keep the rings matched afterwards.
+func _match_the_rings(check: WfMachinesCheck, points: WfMachinePoints, machine: WfMachine) -> void:
+	var rings: WfRingMatch = machine.rings
+	check._expect(rings.ship_is_still(), "the rings are not matched at the start")
+	points.sheet.pull(1)
+	check._expect(machine.is_matching and not rings.ship_is_still(), "rings of unequal mass leave the ship still")
+	await check.player.shot("match_1_as_built_" + machine.letter(), points.centre(points.open))
+	points.sheet.pull(0)
+	await check._until(rings.ship_is_still)
+	check._expect(rings.ship_is_still() and rings.rpm("A") == rings.rpm("B"), "water does not match the rings")
+	await check.player.shot("match_2_water_" + machine.letter(), points.centre(points.open))
+	points.sheet.pull(1)
+	await check._until(func(): return rings.water_kg("A") + rings.water_kg("B") <= 0.0 and rings.ship_is_still())
+	check._expect(rings.ship_is_still() and rings.rpm("A") != rings.rpm("B"), "speed does not match the rings")
+	await check.player.shot("match_3_speed_" + machine.letter(), points.centre(points.open))
+	points.sheet.pull(2)
+	check._expect(not machine.is_matching and rings.ship_is_still(), "the pumps do not keep the rings matched")
 
 func _all_water_kg(trim: WfRingTrim) -> float:
 	return trim.state["kg"].reduce(func(sum, kg): return sum + float(kg), 0.0)

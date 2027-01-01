@@ -1,5 +1,5 @@
 """The seven telescoping Dust Lances and the two sacrificial front layers they carry (issue 91, lab/studies/front-protection). Pure geometry in
-the ship frame, metres, +X bow; forward_shield.py owns the cone, components/forward.py draws what this module returns."""
+the ship frame, metres, +X bow; forward_shield.py owns the dome, components/forward.py draws what this module returns."""
 import math
 import forward_shield as fsh
 
@@ -16,14 +16,15 @@ def layers_table(s):
 
 
 def active(s):
-    return fsh.steep_cone(s) is not None
+    return fsh.dome(s) is not None
 
 
 def axes(s):
-    """Lance 1 on the ship axis, then the outer lances from +Y toward +Z."""
-    t = table(s); n = t['outer_count']; r = t['outer_radius_m']
-    return [dict(index=1, y=0.0, z=0.0, r=0.0, azimuth=0.0)]+[
-        dict(index=k+2, y=r*math.cos(2*math.pi*k/n), z=r*math.sin(2*math.pi*k/n), r=r, azimuth=2*math.pi*k/n) for k in range(n)]
+    """Lance 1 on the ship axis, then the outer lances from +Y toward +Z. sag_m: how far the face lies behind the nose where the lance stands;
+    each lance is the same part, set back with the face by set_back_m, which also keeps the low side of its mouth behind the sloping layers."""
+    t = table(s); n = t['outer_count']; r = t['outer_radius_m']; sag = lambda q: fsh.face_x_at(s, 0.0)-fsh.face_x_at(s, q)
+    return [dict(index=1, y=0.0, z=0.0, r=0.0, azimuth=0.0, sag_m=0.0, set_back_m=0.0)]+[
+        dict(index=k+2, y=r*math.cos(2*math.pi*k/n), z=r*math.sin(2*math.pi*k/n), r=r, azimuth=2*math.pi*k/n, sag_m=sag(r), set_back_m=sag(r+t['base_collar_radius_m'])) for k in range(n)]
 
 
 def layer_travels_m(s):
@@ -42,6 +43,7 @@ def stage_travels_m(s):
 
 
 def canister(s):
+    """The canister of the lance on the axis; the others stand set_back_m behind it."""
     t = table(s); face = fsh.stations(s)['face']
     return dict(x0=face-t['canister_aft_of_nose_m'], x1=face+t['canister_proud_m'], radius=t['canister_radius_m'], face=face)
 
@@ -107,7 +109,7 @@ def lance_radius_ahead_of_nose(s, ahead_m):
 
 def braces(s):
     """Four braces from the aft end of every outer canister to the aft chord nodes of the truss rings on either side of it."""
-    t = table(s); can = canister(s); tr = fsh.truss(s); m = tr['member_radius']; x_foot = can['x0']+0.5; out = []
+    t = table(s); can = canister(s); tr = fsh.truss(s); m = tr['member_radius']; out = []
     inside = max(r['radius'] for r in tr['rings'] if r['radius'] < t['outer_radius_m']); outside = min(r['radius'] for r in tr['rings'] if r['radius'] > t['outer_radius_m'])
     for a in axes(s)[1:]:
         near = sorted(tr['spokes'], key=lambda sp: abs((sp['azimuth']-a['azimuth']+math.pi) % (2*math.pi)-math.pi))[:2]
@@ -115,7 +117,7 @@ def braces(s):
             for ring_r in (inside, outside):
                 node = (fsh.truss_aft_at(s, ring_r)+m, ring_r*math.cos(sp['azimuth']), ring_r*math.sin(sp['azimuth']))
                 d = (node[1]-a['y'], node[2]-a['z']); L = math.hypot(*d)
-                foot = (x_foot, a['y']+d[0]/L*can['radius']*0.95, a['z']+d[1]/L*can['radius']*0.95)
+                foot = (can['x0']+0.5-a['set_back_m'], a['y']+d[0]/L*can['radius']*0.95, a['z']+d[1]/L*can['radius']*0.95)
                 out.append(dict(name=f"Lance_Brace_{a['index']:02}_{sp['index']:02}_{ring_r:g}", a=foot, b=node, radius=t['brace_radius_m']))
     return out
 
@@ -139,21 +141,27 @@ def turned_profile(profile, sides=TUBE_SIDES):
     return vs, fs
 
 
-def canister_mesh(s):
-    """Canister, flared base collar with its fins and the open mouth, about the lance axis."""
+def tilted_like_face(s, mesh, r, ahead_m=0.0):
+    """A ring built about a lance axis at radius r, on local +Y, leaned so that it lies on the curved face."""
+    vs, fs = mesh; here = fsh.face_x_at(s, r)-ahead_m
+    return [(x+fsh.face_x_at(s, math.hypot(r+y, z))-here, y, z) for x, y, z in vs], fs
+
+
+def canister_mesh(s, r=0.0):
+    """Canister, flared base collar with its fins and the open mouth, about the axis of a lance at radius r."""
     t = table(s); can = canister(s); face = can['face']; mouth_r = stages(s)[0]['radius']+0.03
     body = turned_profile([(can['x0'], 0.0), (can['x0'], can['radius']*0.7), (can['x0']+0.35, can['radius']), (can['x1'], can['radius']),
                            (can['x1'], mouth_r), (can['x1']-0.4, mouth_r)])
     flare = turned_profile([(face-0.02, t['base_collar_radius_m']), (face+0.12, t['base_collar_radius_m']), (face+0.22, t['base_collar_radius_m']-0.18),
                             (face+0.22, can['radius'])])
-    parts = [body, flare]; half = 0.05; r0, r1 = can['radius']-0.02, t['base_collar_radius_m']-0.10
+    parts = [body]; seat = [flare]; half = 0.05; r0, r1 = can['radius']-0.02, t['base_collar_radius_m']-0.10
     for k in range(t['base_fin_count']):
         a = 2*math.pi*(k+0.5)/t['base_fin_count']; c, sn = math.cos(a), math.sin(a); vs = []
         for w in (-half, half):
-            for x, r in ((face+0.10, r0), (face+0.10, r1), (can['x1']-0.06, r0)):
-                vs.append((x, r*c-w*sn, r*sn+w*c))
-        parts.append((vs, [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]))
-    return fsh.merged(parts)
+            for x, fin_r in ((face+0.10, r0), (face+0.10, r1), (can['x1']-0.06, r0)):
+                vs.append((x, fin_r*c-w*sn, fin_r*sn+w*c))
+        seat.append((vs, [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]))
+    return fsh.merged([*parts, tilted_like_face(s, fsh.merged(seat), r, next(a['set_back_m']-a['sag_m'] for a in axes(s) if a['r'] == r))])
 
 
 def stage_mesh(s, stage):
@@ -182,12 +190,11 @@ def frame_x(s, r):
 
 
 def frame_beam_mesh(s):
-    """One radial ladder beam along local +Y behind a layer, following the flat nose and the cone."""
-    q = layers_table(s); m = q['frame_chord_radius_m']; depth = q['frame_depth_m']; r0 = q['frame_ring_offset_m']; r1 = fsh.shield_radius(s)-0.2; knee = fsh.cone_start_radius(s)
-    n = round((knee-r0)/q['frame_bay_m']); k = round((r1-knee)/q['frame_bay_m'])
-    nodes = [r0+(knee-r0)*i/n for i in range(n)]+[knee+(r1-knee)*i/k for i in range(k+1)]
+    """One radial ladder beam along local +Y behind a layer, following the dome with a straight chord every third bay."""
+    q = layers_table(s); m = q['frame_chord_radius_m']; depth = q['frame_depth_m']; r0 = q['frame_ring_offset_m']; r1 = fsh.shield_radius(s)-0.2
+    n = 3*round((r1-r0)/q['frame_bay_m']/3); nodes = [r0+(r1-r0)*i/n for i in range(n+1)]
     fore = [(frame_x(s, r)-m, r, 0.0) for r in nodes]; aft = [(frame_x(s, r)-depth+m, r, 0.0) for r in nodes]
-    turn = nodes.index(knee); parts = [strut_mesh(c[i], c[j], m) for c in (fore, aft) for i, j in ((0, turn), (turn, len(nodes)-1))]
+    parts = [strut_mesh(c[i], c[i+3], m) for c in (fore, aft) for i in range(0, n, 3)]
     parts += [strut_mesh(*((fore[i], aft[i+1]) if i % 2 else (aft[i], fore[i+1])), q['frame_lace_radius_m'], 4) for i in range(len(nodes)-1)]
     return fsh.merged(parts)
 
@@ -211,8 +218,9 @@ def layer_collar_mesh(s, layer):
     """Collars that join a layer frame to the head of its stage on all seven lances."""
     q = layers_table(s); inner = layer_stage(s, layer)['radius']+0.02; outer = q['frame_ring_offset_m']; parts = []
     for a in axes(s):
-        vs, fs = turned_profile([(-q['frame_depth_m'], inner), (-q['frame_depth_m'], outer), (-0.02, outer), (-0.02, inner), (-q['frame_depth_m'], inner)])
-        parts.append(([(x, y+a['y'], z+a['z']) for x, y, z in vs], fs))
+        vs, fs = tilted_like_face(s, turned_profile([(-q['frame_depth_m'], inner), (-q['frame_depth_m'], outer), (-0.02, outer), (-0.02, inner), (-q['frame_depth_m'], inner)]), a['r'])
+        c, sn = math.cos(a['azimuth']), math.sin(a['azimuth'])
+        parts.append(([(x-a['sag_m'], y*c-z*sn+a['y'], y*sn+z*c+a['z']) for x, y, z in vs], fs))
     return fsh.merged(parts)
 
 
@@ -227,7 +235,6 @@ def screen(s):
     out.append(('near frame stows ahead of the canister mouths', frame_aft[0] >= can['x1']+0.1, f"{frame_aft[0]-can['x1']:.2f} m"))
     out.append(('layers stow without touching', all(f-layer['front_hub'] >= 0.1 for f, layer in zip(frame_aft[1:], lay)), f'{frame_aft[1]-lay[0]["front_hub"]:.2f} m'))
     out.append(('stowed layers end behind the lance tips', lay[-1]['front_hub']+0.1 <= st['lance_tip'], f"{st['lance_tip']-lay[-1]['front_hub']:.2f} m"))
-    out.append(('lances stand on the flat nose', t['outer_radius_m']+t['base_collar_radius_m'] <= fsh.cone_start_radius(s), f"{t['outer_radius_m']+t['base_collar_radius_m']:.2f} m"))
     truss = fsh.truss(s); m = truss['member_radius']
     ring_gap = min(abs(r['radius']-t['outer_radius_m'])-can['radius']-m for r in truss['rings'])
     spoke_gap = min(t['outer_radius_m']*abs(math.sin(sp['azimuth']-a['azimuth'])) for sp in truss['spokes'] for a in axes(s)[1:])-can['radius']-m
@@ -237,7 +244,7 @@ def screen(s):
     gaps = []
     for d in hull_geometry.dock_corridors(s):
         u = (math.cos(d['theta']), math.sin(d['theta'])); a, b = ((d['x'], d[k]*u[0], d[k]*u[1]) for k in ('r0', 'r1'))
-        gaps += [fsh.segment_distance(a, b, (can['x0'], c['y'], c['z']), (can['x1'], c['y'], c['z']))-d['radius']-can['radius'] for c in axes(s)[1:]]
+        gaps += [fsh.segment_distance(a, b, (can['x0']-c['set_back_m'], c['y'], c['z']), (can['x1']-c['set_back_m'], c['y'], c['z']))-d['radius']-can['radius'] for c in axes(s)[1:]]
         gaps += [fsh.segment_distance(a, b, w['a'], w['b'])-d['radius']-w['radius'] for w in braces(s)]
     out.append(('canisters and braces clear the docking corridors', min(gaps) >= clr, f'{min(gaps):.2f} m'))
     return out

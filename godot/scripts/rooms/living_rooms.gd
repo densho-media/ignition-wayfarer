@@ -190,4 +190,7 @@ func _within_the_swing(cradle: Dictionary, at: Vector3) -> bool:
 
 func _over_the_floor(from: Vector3, to: Vector3) -> Vector3:
 	var up := -Vector3(0.0, from.y, from.z).normalized()
+	var is_across_the_ring := to.dot(up) > 0.0
+	if is_across_the_ring:
+		return Vector3.INF
 	return (to - from) - up * (to - from).dot(up)

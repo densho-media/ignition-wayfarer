@@ -14,7 +14,6 @@ func _init() -> void:
 	name = "Water"
 	icon = "shower"
 	bay = "Prod_RA_WATER_Membranes"
-	stands_in = "Ring_1_Circ_Light_2_12"
 	reach_m = 2.4
 	sign_above_deck_m = 2.09
 

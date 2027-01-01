@@ -1,6 +1,7 @@
 """SYS-001 ring cabin CO2 balance: canon parameters, the exact step, conservation, and the unit's fault, isolation, spare-part, repair
 and restore transitions (DS-1)."""
 from pathlib import Path
+import math
 import sys
 import unittest
 ROOT = Path(__file__).resolve().parents[1]
@@ -110,7 +111,8 @@ class CabinAirTests(unittest.TestCase):
         self.assertLess(r0['dxdt_per_h'], 0.0)
         self.assertIsNone(r0['hours_to_control_limit'])
         xs = []
-        for _ in range(96):                                                                  # 48 h, 12 time constants V/k
+        time_constant_s = self.p['V_m3']/self.p['k_m3_s']
+        for _ in range(math.ceil(12*time_constant_s/1800.0)):
             ca.step(st, self.p, 1800.0)
             xs.append(ca.readout(st, self.p)['x'])
         self.assertEqual(xs, sorted(xs, reverse=True))                                       # monotonic, no overshoot

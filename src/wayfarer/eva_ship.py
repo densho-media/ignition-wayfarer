@@ -7,6 +7,7 @@ hull profile, the Bow Shield and the radiator blades; eva_tour.py keeps its flig
 import math
 
 import architecture
+import engine_collar
 import forward_shield
 import front_lances
 import fuel_storage
@@ -14,6 +15,7 @@ import habitat_ring
 import hull_geometry
 import radiator_zones
 import reconciled
+import stern_shield
 import thermal_geometry
 import vertex_cluster
 
@@ -105,11 +107,12 @@ def gun_arms(s):
 
 
 def engines(s):
-    """One cylinder per engine body along its canted axis, its Engine Armour at the exit, and the Stern Shield plane."""
+    """One cylinder per engine body along its canted axis, its Engine Armour at the exit, and the Stern Shield as rings that step along its dome."""
     if not reconciled.dust_protection(s):
         return []
-    c = reconciled.config(s); sh = c['stern_shield']; exit_x = c['engine_armour']['cowl_x_m']; front_x = vertex_cluster.stations(s)['hub_fwd']
-    radius = c['engine_armour']['r_out_m']; out = [disc('Stern_Shield', SHIELD, sh['x_m'], sh['x_m']+sh['frame_offset_m'], sh['bands_m'][0], sh['bands_m'][-1])]
+    exit_x = engine_collar.aft_end_x(s); front_x = vertex_cluster.stations(s)['hub_fwd']
+    radius = engine_collar.rim_radius_m(s); rims = [stern_shield.table(s)['lance_port_r_m'], *(h['r_m'] for h in stern_shield.table(s)['hoops'])]; behind = 2*stern_shield.table(s)['spokes']['tube_r_m']
+    out = [disc(f'Stern_Shield_{k+1}', SHIELD, stern_shield.x_at(s, r0)-0.3, stern_shield.x_at(s, r1)+behind, r0, r1) for k, (r0, r1) in enumerate(zip(rims, rims[1:]))]
     for e in reconciled.engine_axes(s):
         a = (front_x, *reconciled.engine_axis_at(e, front_x)); b = (exit_x, *reconciled.engine_axis_at(e, exit_x))
         out.append(cylinder(f"Engine_{e['engine']}", DRIVE, a, b, radius))

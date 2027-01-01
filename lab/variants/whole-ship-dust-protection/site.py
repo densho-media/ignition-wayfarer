@@ -125,14 +125,14 @@ def production(out):
         s['mechanisms'] = dict(s['mechanisms'], turrets=r['turrets'])
         s['turret_change'] = r['turret_change']
     ea = spec['engine_armour']
-    out['ship']['armour'] = dict(out['ship']['armour'], x=ea['cowl_x_m'], r_in=ea['r_in_m'], r_out=ea['r_out_m'], lip_r=ea['lip']['r_out_m'])
+    outline = ea['petal_outline_m']; out['ship']['armour'] = dict(out['ship']['armour'], r_in=outline[0][1], r_out=outline[-1][1], lip_r=outline[-1][1])
     mass = {row['item']: row for row in rc['mass']['rows']}
     dps = next(v for k, v in mass.items() if k.startswith('Dust Protection System'))
     th = rc['thermal']
     out['production'] = dict(
         id=spec['id'], status=spec['status'], track=spec['track'], switches={k: spec[k] for k in ('eye_mount', 'crown_frame', 'collar_legs', 'dust_protection', 'low_tabs')},
         dps_t=dps['high'], dps_basis=dps['cls'], applied_t=[rc['mass']['applied_low_t'], rc['mass']['applied_high_t']], ledgers_booked=th['ledgers_booked'],
-        armour_r_in_m=ea['r_in_m'], armour_hottest_K=th['armour_hottest_K']['reconciled'], curtain_loss_ms=th['curtain_loss_ms'],
+        armour_r_in_m=outline[0][1], armour_hottest_K=th['armour_hottest_K']['reconciled'], curtain_loss_ms=th['curtain_loss_ms'],
         stern_absorbed_GW=th['stern_absorbed_GW_trackF'], relayed_onto_hot_MW=th['relayed_onto_hot_MW'],
         observation=dict(primary=viewer(rc['observation']['primary']), gaps=rc['observation']['gaps'], independent=rc['observation']['independent']),
         residual=[dict(x, risk=viewer(x['risk'])) for x in rc['residual']], applied=[dict(id=a['id'], what=viewer(a['what'])) for a in rc['applied']])

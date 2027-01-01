@@ -139,6 +139,64 @@ feed_pa = 1.4e6
 size_m = [0.83, 1.27, 0.69]        # width, height, depth
 centre_suit_m = [0.0, 1.16, -0.36] # in the suit frame (origin between the feet, the astronaut faces +Z): the frame wraps the life-support pack
 
+# The transport drone (owner request 2026-12-31, PROTOTYPE, SIMULATION_ONLY; no IGNITION owner row defines it): an open cargo platform that
+# carries the suited astronaut, standing in foot restraints as on the Space Shuttle's and the ISS's robot arms, and has a bed for repair parts.
+# The runtime draws it and its cradle; the engineering model holds neither. Body frame: nose +Z, +Y up, origin on the deck in its middle.
+[transport]
+id = "Transport drone"
+status = "PROTOTYPE (Science Baseline: cold-gas thrusters, portable foot restraints on robot arms); no IGNITION owner row defines it"
+deck_m = [1.70, 0.12, 3.40]        # width, thickness, length
+centre_above_deck_m = 0.50         # middle of the sphere that holds the drone and its rider, whichever way it turns ...
+body_radius_m = 2.10               # ... and that sphere's radius
+clearance_m = 2.2                  # ways of that middle keep this far from every solid part near the hatch, [tour] path_clearance_m elsewhere
+feet_m = [0.0, 0.05, 0.95]         # where the boots lock
+bed_m = [[-0.85, 0.85], [-1.62, 0.42]]   # the cargo bed: across, and along the deck
+bed_height_m = 1.2                 # room above the bed inside the sphere
+payload_max_kg = 400.0             # design load of the bed's four latches, beside the rider (no repair part flies yet)
+thruster_n = 200.0                 # each of 24 cold-gas thrusters, three at each of eight corners: four push along any axis
+thruster_corners_m = [0.86, 0.28, 1.50]   # half distances between them, about 0.22 m under the deck
+vessels = { n = 4, outer_d_m = 0.40, length_m = 1.70, wall_m = 0.022 }
+top_speed_m_s = 4.0
+near_speed_m_s = 0.8               # beside the astronaut, the hatch and the cradle
+rise_speed_m_s = 0.35              # the last metres up to the boots
+brake_fraction = 0.6               # plans its braking with this share of the thrust
+turn_rate_deg_s = 14.0
+turn_accel_deg_s2 = 9.0
+waits_below_m = 1.6                # under the boots before it rises
+backs_off_m = 9.0
+fast_forward_coming = 8            # time scale of its long way to the astronaut ...
+fast_forward_riding = 3            # ... and of the ride, slow enough to look at the ship going by
+refill_s = 30.0                    # in its cradle, from the ship's nitrogen; the supply line is an assumption of the training
+return_margin = 1.2                # flies only with this multiple of the nitrogen for the ride and the way back to its cradle
+[transport.dry_parts_kg]           # estimates
+frame_and_deck = 210.0
+nitrogen_vessels = 214.0           # 0.35 kg per litre, today's composite vessels
+thrusters_and_valves = 52.0
+batteries_and_avionics = 110.0
+handling_arm = 42.0
+docking_and_latches = 22.0
+[transport.cradle]                 # on the outer side of a tank near the hatch, clear of the frames
+tank = "Fuel_Tank_O2_He3"
+from_hatch_m = 16.0
+deck_above_tank_m = 0.95
+clears_the_tank_m = 7.0            # straight out before it turns onto a lane
+# The personal drone's refill (owner 2026-12-31, PROTOTYPE): on the visitor's call the companion drone leaves its socket at the equipment
+# station with a full pair of the backpack's bottles, flies to the visitor on its own thrusters, changes the bottles and flies the used pair
+# back. The thrusters draw on a flight bottle first and on the drone's own vessels last; nothing flies for free. The station charges the bottles and the drone; how much nitrogen the ship can spare for that is OPEN.
+[refill]
+bottle_kg = 8.0                    # one empty backpack bottle: about 0.42 kg of composite per litre for the 19 l that 5.9 kg fill at 30 MPa (estimate)
+speeds_m_s = [2.0, 1.5, 1.0, 0.6]  # the fastest cruise that fits the nitrogen it flies on
+turn_drift_m = 1.5                 # how far a turn may cut its corner, inside the lanes' clearance
+flight_n2_kg = 2.5                 # the flight bottle: the drone's own 1.6 kg are too little to carry this load round the ship
+flight_bottle_kg = 3.4             # empty, at the same kilograms per litre as above
+flight_margin = 1.6                # on the estimated nitrogen out and back: turning and holding still are not in the estimate
+full_above_fraction = 0.95         # no call while the bottles are fuller than this
+change_from_m = 1.3                # the drone's middle from the backpack's middle while it changes the bottles ...
+change_within_m = 0.12             # ... held this well ...
+change_speed_m_s = 0.05            # ... and this slowly beside the visitor
+change_s = 6.0                     # the backpack's valves stay shut for this long
+load_s = 20.0                      # at the station: empty bottles out, full ones in, the drone charged
+
 # Where the astronaut stands after coming out: the ship's hardened frame crosses 1 m above the hatch, so the hold is the rail anchor just
 # forward of it, and the ways out start there.
 [exit]

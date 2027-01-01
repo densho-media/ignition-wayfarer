@@ -11,10 +11,14 @@ const SMOOTH_M := 0.10
 const JUST_INSIDE_M := 0.20
 const ACROSS_THE_BAY := [0.5, 0.3, 0.7, 0.15, 0.85]
 const RINGS_STOP_S := 60.0
+const BESIDE_THE_BAY_M := 4.0
+const CREW_LEAVES_WITHIN_S := 6.0
 
 var h: WfExcursion
 var fails: Array = []
-var notes := {"entered": []}
+var notes := {"entered": [], "from_the_corridor": []}
+var _way_in_rad := 0.0
+var _rooms_served_from_the_corridor := []
 
 func run(host: WfExcursion) -> void:
 	h = host
@@ -26,7 +30,7 @@ func run(host: WfExcursion) -> void:
 		for bay in h.bay_fronts.bays.filter(func(b): return b["ring"] == WfFrames.ring_index(ring)):
 			await _visit(bay)
 			await _named_beside(bay)
-		await _ring_map_names(ring)
+		await _map_names(ring)
 	if h.bay_fronts.bays.is_empty():
 		fails.append("no bay is open")
 	else:
@@ -36,9 +40,10 @@ func run(host: WfExcursion) -> void:
 
 func _visit(bay: Dictionary) -> void:
 	var walls: Array = bay["rec"]["u_m"]
-	var t: Array = bay["rec"]["t_rad"]
-	var middle := (float(t[0]) + float(t[1])) * 0.5
 	if not await _walk_in(bay):
+		if _serves_from_the_corridor(bay):
+			notes["from_the_corridor"].append("%s %s" % [bay["id"], bay["name"]])
+			return
 		fails.append("%s cannot be walked into; the visitor stands at %s" % [bay["id"], _place(bay)])
 		return
 	notes["entered"].append("%s %s" % [bay["id"], bay["name"]])
@@ -55,7 +60,8 @@ func _visit(bay: Dictionary) -> void:
 		if h.bay_fronts.here().is_empty() and at.x > float(walls[0]):
 			fails.append("%s: the visitor went through a side wall to %s" % [bay["id"], at])
 			return
-	if not await _walk_to(_at(bay, _lane_u(), middle), 0.2):
+	await _walk_to(_at(bay, _just_inside_u(bay), _way_in_rad), 0.15)
+	if not await _walk_to(_at(bay, _lane_u(), _way_in_rad), 0.2):
 		fails.append("%s: no way out again" % bay["id"])
 	if h.max_jump > SMOOTH_M:
 		fails.append("%s: the body jumped %.2f m, %s" % [bay["id"], h.max_jump, h.max_jump_at])
@@ -68,28 +74,31 @@ func _walk_in(bay: Dictionary) -> bool:
 		await _stand_beside(bay, beside)
 		await _walk_to(_at(bay, _just_inside_u(bay), beside), 0.15, STEPS_IN_S)
 		if h.bay_fronts.here().get("id", "") == bay["id"]:
+			_way_in_rad = beside
 			return true
 	return false
 
-func _ring_map_names(ring: String) -> void:
-	h.ring_map.visible = true
-	await h.get_tree().process_frame
-	await h.get_tree().process_frame
+## A cupboard fills its bay up to the front: its panel answers a visitor in the corridor, one panel for all the bays of a room.
+func _serves_from_the_corridor(bay: Dictionary) -> bool:
+	var i := h._learning_in_reach()
+	if i >= 0 and h.learning.is_machine(i) and h.bay_fronts.beside() == bay:
+		_rooms_served_from_the_corridor.append(bay["map_name"])
+	return bay["map_name"] in _rooms_served_from_the_corridor
+
+func _map_names(ring: String) -> void:
 	var expected := {}
 	for bay in h.bay_fronts.bays:
 		if bay["ring"] == WfFrames.ring_index(ring):
 			expected[bay["map_name"]] = true
-	notes["map_" + ring] = h.ring_map.bay_names_drawn.duplicate()
-	var strangers: Array = h.ring_map.bay_names_drawn.filter(func(room): return not expected.has(room))
-	if h.ring_map.bay_names_drawn.is_empty() or not strangers.is_empty():
-		fails.append("%s's map names %s, which are not all of %s" % [ring, h.ring_map.bay_names_drawn, expected.keys()])
+	var named := WfShipPlaces.all().filter(func(place): return str(place["id"]).begins_with("BAY_") and place["zone"] == ring).map(func(place): return place["title"])
+	notes["map_" + ring] = named
+	if named.is_empty() or named.any(func(room): return not expected.has(room)) or not expected.keys().all(func(room): return room in named):
+		fails.append("the map names %s on %s, which are not %s" % [named, ring, expected.keys()])
 
 func _named_beside(bay: Dictionary) -> void:
-	h.ring_map.visible = true
-	await h.get_tree().process_frame
-	await h.get_tree().process_frame
-	if h.ring_map.bay_names_drawn.find(bay["map_name"]) != 0:
-		fails.append("the map does not name %s beside the visitor" % bay["id"])
+	var place := WfShipPlaces.by_id("BAY_" + str(bay["id"]))
+	if not place.is_empty() and h.actor.global_position.distance_to(place["p"]) > BESIDE_THE_BAY_M:
+		fails.append("the map shows %s %.1f m from where the visitor stands in front of it" % [bay["id"], h.actor.global_position.distance_to(place["p"])])
 
 func _latch(bay: Dictionary) -> void:
 	var t: Array = bay["rec"]["t_rad"]
@@ -101,7 +110,9 @@ func _latch(bay: Dictionary) -> void:
 	await _ticks(int((WfBayFronts.TRAVEL_S + 0.5) * Engine.physics_ticks_per_second))
 	if bay["shut"] != 0.0:
 		fails.append("the front came down on the visitor in %s" % bay["id"])
-	var others: Array = h.bay_fronts.bays.filter(func(b): return b != bay and b["shut"] < WfBayFronts.LATCHED)
+	var still_open := func(): return h.bay_fronts.bays.filter(func(b): return b != bay and b["shut"] < WfBayFronts.LATCHED)
+	await _until(func(): return still_open.call().is_empty(), CREW_LEAVES_WITHIN_S)
+	var others: Array = still_open.call()
 	if not others.is_empty():
 		fails.append("fronts still open while the rings stop: %s" % str(others.map(func(b): return b["id"])))
 	await _walk_to(_at(bay, _lane_u(), middle), 0.2)

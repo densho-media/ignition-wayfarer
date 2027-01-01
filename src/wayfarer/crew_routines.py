@@ -1,8 +1,9 @@
 """The crew's repeating duties in both habitat rings of the walk (issue #244). Standard library only.
 
-Four roles, never named persons, each go round their own cycle of work, maintenance and rest. A duty is a standing place, what the hands touch
+Roles, never named persons, each go round their own cycle of work, maintenance and rest. A duty is a standing place, what the hands touch
 there and how long it lasts; the way between two duties follows the ring's through-passage and the clear floor of the rooms. Every contact is
-read off the fit-out's own elements (production_detail) and written in the vehicle frame at the index pose, like the rig's circuit;
+read off the fit-out's own elements (production_detail) and written in the vehicle frame at the index pose, like the rig's circuit. The duties in
+the opened bays come from rest_places and living_bays by their id (`in_a_bay`);
 godot/scripts/excursion/crew_shift.gd works out where everybody is from the ship's clock alone. Duties, times and words are PROTOTYPE.
 
     python3 src/wayfarer/crew_routines.py      # print the document and what stands in the way of a duty
@@ -38,6 +39,10 @@ def at(name, x=None, h=None, z=None):
     return dict(on=name, share=(x, h, z))
 
 
+def in_a_bay(duty):
+    return dict(id=duty, in_a_bay=True)
+
+
 CREW = [
     dict(id='engineer', role='Engineer', ring=1, starts_s=0.0, duties=[
         dict(id='air_unit', name='air unit', sector=3, by=[(0.72, AISLE_Z_M)], stand=(0.72, -1.56), faces=(1, 0), lasts_s=34.0,
@@ -54,6 +59,7 @@ CREW = [
              why='In a closed ring, dust that gets out stays in the air until something catches it.',
              acts=[dict(hand='r', hold='wall', to=at('Fab_Filter_Band', x=0.25, h=0.7, z=1.0), from_s=1.0, to_s=26.0),
                    dict(hand='l', hold='wall', to=at('Fab_Filter_Band', x=0.95, h=0.4, z=1.0), from_s=2.0, to_s=26.0)]),
+        in_a_bay('flywheel'), in_a_bay('cabin_door'), in_a_bay('galley_bowls'),
     ]),
     dict(id='grower', role='Grower', ring=1, starts_s=9.0, duties=[
         dict(id='upper_tray', name='upper trays', sector=3, by=[], stand=(0.30, 0.10), faces=(0, 1), lasts_s=30.0, hands_seen_from_m=(0.42, 0.20, -0.62),
@@ -69,6 +75,10 @@ CREW = [
              why='The strap at the head end is for the times the ring stands still and nothing holds you down.',
              acts=[dict(hand='r', hold='top', to=at('Blanket_2', x=0.68, h=1.0, z=0.10), sweep_m=(0.10, 0.0, 0.0), every_s=3.0, from_s=1.0, to_s=24.0),
                    dict(hand='l', hold='top', to=at('Blanket_2', x=0.30, h=1.0, z=0.10), sweep_m=(-0.10, 0.0, 0.0), every_s=3.0, from_s=1.6, to_s=24.0)]),
+        in_a_bay('wash_folding'), in_a_bay('table_2_corridor'), in_a_bay('galley_prep'), in_a_bay('galley_pot'),
+    ]),
+    dict(id='medic_a', role='Medic', ring=1, starts_s=15.0, duties=[
+        in_a_bay('bed_straps'), in_a_bay('cabinet'), in_a_bay('wall_bars'), in_a_bay('wash_basin'), in_a_bay('table_5_corridor'),
     ]),
     dict(id='fabricator', role='Fabricator', ring=2, starts_s=4.0, duties=[
         dict(id='glove_box', name='glove box', sector=2, by=[(0.30, AISLE_Z_M), (0.30, -1.36)], stand=(1.28, -1.36), faces=(0, -1), lasts_s=36.0,
@@ -164,15 +174,28 @@ def route_to(s, duty):
     return [(lane, (by or [stand])[0][1]), *by, stand]
 
 
+def joined(out, into, same_room):
+    """The floor points from one stand back to the passage and on to the next stand; inside one room only as far back as the two ways part."""
+    shared = 0
+    while same_room and shared < min(len(out), len(into)) and out[shared] == into[shared]:
+        shared += 1
+    return [*reversed(out[max(shared-1, 0):]), *into[shared:]]
+
+
 def way_between(s, here, there):
-    """[(sector, x, z)] on the floor from one duty's stand to the next one's."""
-    out, into = route_to(s, here), route_to(s, there)
-    if here['sector'] == there['sector']:
-        shared = 0
-        while shared < min(len(out), len(into)) and out[shared] == into[shared]:
-            shared += 1
-        out, into = out[max(shared-1, 0):], into[shared:]
-    return [(here['sector'], *p) for p in reversed(out)]+[(there['sector'], *p) for p in into]
+    """[(sector, x, z)] of the way from one duty's stand to the next one's, as far as it leads through the furnished sectors."""
+    out, into = ([] if duty.get('in_a_bay') else [(duty['sector'], *p) for p in route_to(s, duty)] for duty in (here, there))
+    return joined(out, into, here.get('sector') == there.get('sector'))
+
+
+def duties_in_bays(s):
+    """{id: a duty's record as rest_places and living_bays write it}"""
+    import living_bays
+    import rest_places
+    furnished = rest_places.rooms(s)
+    records = [rest_places.duty_record(s, furnished[q['room']], q) for q in rest_places.DUTIES]
+    records += [living_bays.crew_place(s, q) for q in living_bays.CREW_PLACES+living_bays.seats(s)]
+    return {q['id']: dict({'hands_seen_from_m': list(HANDS_SEEN_FROM_M)}, **{k: v for k, v in q.items() if k != 'role'}) for q in records}
 
 
 # The document -------------------------------------------------------------------------------------------------------------------------------
@@ -199,27 +222,30 @@ def _length_kept(direction, v):
     return [round(c*n, 5) for c in direction]
 
 
-def person_record(s, person):
-    ring, duties = person['ring'], person['duties']
-    records = []
-    for here, there in zip(duties, duties[1:]+duties[:1]):
-        parts = elements(s, ring, here['sector'])
-        floor = lambda points: [ship_point(s, ring, sector, x, 0.0, z) for sector, x, z in points]
-        records.append(dict(
-            id=here['id'], name=here['name'], lasts_s=here['lasts_s'], sits=here.get('sits', False), doing=here['doing'], why=here['why'],
-            faces=ship_direction(s, ring, here['sector'], here['faces'][0], 0.0, here['faces'][1]),
-            from_passage_m=floor([(here['sector'], *p) for p in route_to(s, here)]),
-            acts=[act_record(s, ring, here, a, parts) for a in here['acts']],
-            hands_seen_from_m=list(here.get('hands_seen_from_m', HANDS_SEEN_FROM_M)),
-            then_walks_m=floor(way_between(s, here, there))))
+def duty_record(s, ring, duty):
+    parts = elements(s, ring, duty['sector'])
+    return dict(
+        id=duty['id'], name=duty['name'], room=f"{'AB'[ring-1]}{duty['sector']}", lasts_s=duty['lasts_s'], sits=duty.get('sits', False), doing=duty['doing'], why=duty['why'],
+        faces=ship_direction(s, ring, duty['sector'], duty['faces'][0], 0.0, duty['faces'][1]),
+        from_passage_m=[ship_point(s, ring, duty['sector'], x, 0.0, z) for x, z in route_to(s, duty)],
+        acts=[act_record(s, ring, duty, a, parts) for a in duty['acts']],
+        hands_seen_from_m=list(duty.get('hands_seen_from_m', HANDS_SEEN_FROM_M)))
+
+
+def person_record(s, person, in_bays):
+    ring = person['ring']
+    records = [in_bays[q['id']] if q.get('in_a_bay') else duty_record(s, ring, q) for q in person['duties']]
+    records = [dict(here, then_walks_m=joined(here['from_passage_m'], there['from_passage_m'], here['room'] == there['room']))
+               for here, there in zip(records, records[1:]+records[:1])]
     return dict(id=person['id'], role=person['role'], ring='RING_'+'AB'[ring-1],
                 starts_s=person['starts_s'], duties=records)
 
 
 def document(s):
+    in_bays = duties_in_bays(s)
     return dict(schema=SCHEMA, version=1, status='PROTOTYPE', walks_m_s=WALKS_M_S,
                 note='Roles, not persons. Duties, times and words are a prototype; the places are read off the fit-out.',
-                crew=[person_record(s, person) for person in CREW])
+                crew=[person_record(s, person, in_bays) for person in CREW])
 
 
 def write(root, path):
@@ -257,7 +283,7 @@ def in_the_way(s):
                 for block in habitat_interior.zones(s, FUNCTIONS[sector]):
                     if -block['max'][1] < BODY_HEIGHT_M and _beside_a_block_m(block, x, z) < (0.0 if here.get('sits') or there.get('sits') else BODY_RADIUS_M)-1e-6:
                         wrong.append(f"{person['id']}: {block['name']} is {_beside_a_block_m(block, x, z):.2f} m from the way to {there['id']} at ({x:.2f}, {z:.2f})")
-            if not here.get('sits') and x0-BODY_RADIUS_M < here['stand'][0] < x1+BODY_RADIUS_M:
+            if not here.get('sits') and not here.get('in_a_bay') and x0-BODY_RADIUS_M < here['stand'][0] < x1+BODY_RADIUS_M:
                 wrong.append(f"{person['id']}: works in the through-passage at {here['id']}")
     for (ring, sector), people in ways.items():
         ids = sorted(people)

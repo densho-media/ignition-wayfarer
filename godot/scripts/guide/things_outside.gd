@@ -22,7 +22,7 @@ func _init(of: WfEvaOps) -> void:
 			_near(hold["id"], "Fixture", "check it", "inspect", hold["p"]).seen_from_m = FIXTURES_SEEN_FROM_M
 	var drone := _near("drone", "Drone", "steer it", "drone", Vector3.ZERO)
 	drone.follows = func(): return ops.drone.global_position
-	drone.shown_if = func(): return ops.active == "suit" and not ops.docked and not ops.drone_parked
+	drone.shown_if = func(): return ops.active == "suit" and not ops.docked and not ops.drone_parked and not ops.refill_drone.under_way()
 
 func _gather_the_stop(cp: Dictionary) -> void:
 	var stop := add(WfThing.make(cp["id"], "stop", cp["title"], "fly closer", "look", WfThing.SHIP, cp["p"]))
@@ -59,4 +59,5 @@ func at_hand() -> WfThing:
 	return null
 
 func rests() -> bool:
-	return ops.map_is_open() or ops.opening.is_on() or ops.airlock.inside() or ops.ring_exit.on() or ops.scenario.running or ops.tour.touring and not ops.tour.guide_on
+	return ops.map_is_open() or ops.opening.is_on() or ops.airlock.inside() or ops.ring_exit.on() or ops.scenario.running or ops.transport.engaged() \
+		or ops.tour.touring and not ops.tour.guide_on

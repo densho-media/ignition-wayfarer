@@ -12,6 +12,7 @@ const WORDS_AT_MOST_SHARE := 0.42
 const WIDEST_PX := 1180.0
 const WORDS_PX := 13
 const READ_PX := 16
+const SCROLL_BAR_PX := 12.0              # words that only just fit would wrap once their bar shows
 
 var title := Label.new()
 var words := Label.new()
@@ -102,7 +103,7 @@ func layout(safe: Array, page_row: Vector2) -> void:
 
 func _words_tall(wide: float) -> float:
 	var line := WfMenuLook.size_of("A", WORDS_PX).y
-	return WfMenuLook.size_of(words.text, WORDS_PX, wide - 4.0).y / line * (line + words.get_theme_constant("line_spacing")) + 2.0
+	return WfMenuLook.size_of(words.text, WORDS_PX, wide - SCROLL_BAR_PX).y / line * (line + words.get_theme_constant("line_spacing")) + 2.0
 
 func _lay_words_and_picture(from: Rect2, bottom: float, drawn: Array, upright: bool) -> void:
 	var tall := bottom - from.position.y

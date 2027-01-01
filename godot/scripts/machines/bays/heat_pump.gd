@@ -10,7 +10,6 @@ func _init() -> void:
 	icon = "cooler"
 	bay = "Prod_RA_HEAT_Frame"
 	stops_with = [0, 1]
-	stands_in = "Ring_1_Circ_Light_2_07"
 	reach_m = 2.4
 	sign_above_deck_m = 2.03
 	sign_turns = false

@@ -23,12 +23,14 @@
   <canvas id="view" tabindex="0" role="img" aria-label="The ship in 3D. Drag or use the arrow keys to turn it, Shift with an arrow key to move it; pinch, scroll or plus and minus to zoom; Home shows the whole ship; tap a part, or open Parts, to learn what it does." aria-describedby="hint"></canvas>
   <p id="model" class="explore-model" hidden></p>
   <div class="explore-tools" aria-label="View" role="toolbar" data-wos-fade>
-    <button type="button" class="explore-tool" id="parts-open" aria-controls="sheet" aria-expanded="false">Parts</button>
-    <button type="button" class="explore-tool" id="tools-open" aria-controls="tools" aria-expanded="false">View</button>
+    <button type="button" class="explore-tool" id="parts-open" aria-controls="sheet" aria-expanded="false"><!--wos:icon parts-->Parts</button>
+    <button type="button" class="explore-tool" id="tools-open" aria-controls="tools" aria-expanded="false"><!--wos:icon look-->View</button>
     <div class="explore-more" id="tools" hidden>
-      <button type="button" class="explore-tool" id="reset-view" title="Show the whole ship (Home)">Whole</button>
-      <a class="explore-tool" id="go-full" href="../viewer/" title="Colours, open rings, engines, fuel and sizes, at this view">More views</a>
+      <button type="button" class="explore-tool" id="reset-view" title="Show the whole ship (Home)"><!--wos:icon whole-->Whole</button>
+      <a class="explore-tool" id="go-full" href="../viewer/" title="Colours, open rings, engines, fuel and sizes, at this view"><!--wos:icon model3d-->More views</a>
     </div>
+    <template data-icon-of="turn"><!--wos:icon turn--></template>
+    <template data-icon-of="move"><!--wos:icon move--></template>
   </div>
   <p id="status" class="explore-status" role="status">Loading the ship…</p>
   <p id="hint" class="explore-hint" hidden></p>

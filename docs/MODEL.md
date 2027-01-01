@@ -108,7 +108,7 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
   thirteen axial vessels in the same forward zone. The LOW and WARM radiator sections and the thermal bulkhead (RAD-ZONE, Graded Thermal Blade) add
   44.5 m between the rings and the hot blades, so the 1800 K blades stand 44.5 m further from the rings and the tank farm.
 - **Protection names (owner 2026-12-12, #77):** the fixed forward shield is the **Bow Shield** (earlier the Bow Shield); the DUST-5 candidate's stern bumper plane is the **Stern Shield** (earlier Stern Bow Shield or stern annulus), the plates that close the back of the Bow Shield rim the **Rim Back Cover** (it replaces the removed ring, the Shield Skirt) and the protective engine surfaces (cowl armour, cowl lips, Crown-face facing) **Engine Armour**. **Strike Net** stays the impact monitoring and **Dust Protection System** the name of the whole. These are passive shields, distinct from the speculative Lance fields and the proposed protective plume. Identifiers, object names, TOML keys, source references, routes and older lab records keep the earlier words (`brow_*`, `BROW_*`, `40_BROW_SHIELD`, `lab/variants/brow-eye-closure`); `tools/shield_terms.py` maps them for the pages.
-- **Front of the ship (reviews of 2026-12-27 and 2026-12-29, issues 86, 90, 91, 92, 95, 96; `lab/studies/front-protection`, PROTOTYPE):** the chain is See, Act early, Break, Guide, Stop. The Bow Shield (r 45 m, rim aft face X 171.4 m) is a 30° cone, 12 m deep, with a flat nose of r 24.2 m at X 187 m (`forward_shield.steep_cone`). Seven telescoping lances (`forward_shield.lance_set`, `front_lances.py`: one on the axis, six at r 20 m, canister, four moving stages, replaceable tip) carry two thin sacrificial layers with truss frames (`forward_shield.front_layers`): pulled in 1.20 and 1.85 m ahead of the nose, extended 12 and 43 m. Overall length 390 m pulled in and 430.5 m extended; COAST shows them extended, DOCKED pulled in; above 0.56 g, for docking and for spacewalks they are pulled in. `ship.length` keeps its meaning (355.99 m to the FWD datum); the nose stands 9.0 m ahead of that datum (`forward_shield.nose_growth_m`). Both layers are closed (`forward_shield.front_plates`, 301 plates each on a 5 m hexagon pitch): whole plates to the edge, plates cut round with a collar at each lance, plates folded over the bend of the cone, and a round edge guard. Each plate hangs on locks that open from behind. The shield and the layers have no opening for a gun. Eight arms stand behind the rim (`front_arms.py`, `reconciled.front_arms`, hinge r 43.5 m): telescopes at 45/135/225/315° and dust guns (`forward_shield.gun_arms`) at 75/165/255/345°. An arm swings its head out to r 48.5 m in 20 s; the head then turns to any direction of flight, forward, across in the 300 s turn and astern while braking. Without power a spring folds it behind the shield with its lid closed. At least two guns and two telescopes see every direction; directions that would touch the ship are blocked. The twelve closed bays in the rim hold the energy stores. The plate magazine (`forward_shield.plate_magazine`) is three racks of 20 spare plates on the Rim Back Cover beside the drones (0.8 t of plates, 1.16 t with racks). The four EYE turrets carry a detailed telescope with lid leaves, mirror, laser window and cooling (`eye_telescope.py`), and six scouts park behind the rim (`scouts.py`). The Rim Back Cover and Turret Guards replace the ring at X 155 m, which is gone with its frame and struts. Counts: 0.107 harmful grains on today's leg in expected dust with no fiction counted; telescopes, scouts, guns (curtain, light, hammer), field, dust map, curtain and workshop are technology entries FT-FP-01 to 07 with zero credit. A plate missing for a whole leg would give 0.70 instead, so a broken plate is exchanged; a grain that breaks a whole plate comes about once in 60,000 legs. The telescopes cannot look along the burning jet while braking, so scouts report from there. Where the older paragraphs of this file give a 3 m crown depth, a layer at 2.0 m or one 12 m Lance, they describe the source values and the earlier front.
+- **Front of the ship (reviews of 2026-12-27 and 2026-12-29, issues 86, 90, 91, 92, 95, 96; `lab/studies/front-protection`, PROTOTYPE):** the chain is See, Act early, Break, Guide, Stop. The Bow Shield (r 45 m, rim aft face X 171.4 m) is one shallow dome, 12 m deep: a cap of a sphere of radius 90.4 m, 29.9° steep at the rim, with its nose at X 187 m (`forward_shield.dome`). Seven telescoping lances (`forward_shield.lance_set`, `front_lances.py`: one on the axis, six at r 20 m, canister, four moving stages, replaceable tip) carry two thin sacrificial layers with truss frames (`forward_shield.front_layers`): pulled in 1.20 and 1.85 m ahead of the nose, extended 12 and 43 m. Overall length 390 m pulled in and 430.5 m extended; COAST shows them extended, DOCKED pulled in; above 0.56 g, for docking and for spacewalks they are pulled in. `ship.length` keeps its meaning (355.99 m to the FWD datum); the nose stands 9.0 m ahead of that datum (`forward_shield.nose_growth_m`). Both layers are closed (`forward_shield.front_plates`, 349 plates each): one hexagon mould cut to three sizes (4.91, 4.77 and 4.64 m across), because one size would open joints of 0.45 m on a sphere; 288 plates stay whole, 7 are cut round with a collar at a lance and 54 are trimmed at the edge under a round guard; the joints are 5 to 17 cm wide and a lip behind each closes it (`shield_plates.py`). Each plate hangs on locks that open from behind. The Stern Shield uses the same plates and Engine Armour the same construction. The shield and the layers have no opening for a gun. Eight arms stand behind the rim (`front_arms.py`, `reconciled.front_arms`, hinge r 43.5 m): telescopes at 45/135/225/315° and dust guns (`forward_shield.gun_arms`) at 75/165/255/345°. An arm swings its head out to r 48.5 m in 20 s; the head then turns to any direction of flight, forward, across in the 300 s turn and astern while braking. Without power a spring folds it behind the shield with its lid closed. At least two guns and two telescopes see every direction; directions that would touch the ship are blocked. The twelve closed bays in the rim hold the energy stores. The plate magazine (`forward_shield.plate_magazine`) is three racks of 20 spare plates on the Rim Back Cover beside the drones (0.8 t of plates, 1.16 t with racks). The four EYE turrets carry a detailed telescope with lid leaves, mirror, laser window and cooling (`eye_telescope.py`), and six scouts park behind the rim (`scouts.py`). The Rim Back Cover and Turret Guards replace the ring at X 155 m, which is gone with its frame and struts. Counts: 0.111 harmful grains on today's leg in expected dust with no fiction counted; telescopes, scouts, guns (curtain, light, hammer), field, dust map, curtain and workshop are technology entries FT-FP-01 to 07 with zero credit. A plate missing for a whole leg would give 0.71 instead, so a broken plate is exchanged; a grain that breaks a whole plate comes about once in 60,000 legs. The telescopes cannot look along the burning jet while braking, so scouts report from there. Where the older paragraphs of this file give a 3 m crown depth, a layer at 2.0 m or one 12 m Lance, they describe the source values and the earlier front.
 - **Forward defense:** `WF_FORWARD_SHIELD` holds the fixed 90 m conical shield on a conical truss, the sacrificial front layers ahead of it, the four EYE facets (with `reconciled.eye_mount = "TURRET"`, the EC-1 candidate below, the Bow Shield is closed and the facets ride four stowed turrets behind its rim; `"WELL"` restores the recessed wells described here), the Dust Lance, an elongated display-only diversion-field zone, damage/repair display cells and the closed rim bays of the Aegis Dustbreak Crown (12, energy stores of the guns on arms). One normalized control, `FORWARD_DEFENSE_CTRL`, drives the field zone, damage, repair and Crown engagement. Rear construction (M4 slice 3, `forward_shield.rear_construction`, PROTOTYPE judgment): a gusset plate at every truss node in its spoke's plane, a dark rib on each Crown bay partition and one ochre service hatch per bay on the housing aft plate (the ring service-cover ochre), and (S04 slice 2, `brow_panel_joints`) the Bow Shield's replaceable-panel joints as dark grooves on the skin's aft face: radial joints 10° either side of every spoke, splitting each truss bay into thirds, and hoop joints midway between the truss rings at r 11.2, 20, 30 and 38 m, broken round each spoke's forward chord. Every replaceable panel carries two ochre handling fixtures on its centre line (S04 2026-10-31, `brow_panel_fixtures`: a post and a target flange at a quarter and three quarters of each hoop band, off the truss rings, 0.30 m from every truss member; 216 in all) so the Bow Shield crawler or the crew can lift a panel out and set a new one in; grip interface and loads OPEN. All of it stays inside the truss envelope (`rear_construction_screen`); joint, rib and hatch sizing and the way to the energy stores are OPEN.
 - **Structure and thermal:** a 12-node thrust ring and three longitudinal trussed
   thermal blades (the BASELINE production direction), each the owner's equivalent
@@ -329,9 +329,11 @@ added part carries `configuration` (CANDIDATE), `protection_credit = none` and a
   are unchanged. The side of the beams that faces the 1,800 K blades carries silver film. OPEN: joints, fatigue, creep.
 - **Collar** (`collar_legs = "REROUTED"`): the twelve ring-side collar:14 legs land on the x 55.51 m nodes (ring A side 0.94 to 1.60 m),
   collar:15-21 take x1.10 outer radius (+4.38 t drawn, architecture hardening report `EC-1`).
-- **Dust Protection System** (`dust_protection = true`, `WF_SHIELDING`): Stern Shield (100 segments at x -186 m to r 37.6 m with engine
-  ports, C/SiC frame), Rim Back Cover (plates on the aft face of the Bow Shield rim, r 37.4-44.6 m, with openings for the three outer beams) and Turret Guards (`reconciled.rim_cover`), Engine Armour (16 plates of 26.6 mm
-  per engine from r 5.0 m, Crown-face facing, lips), Strike Net (236 witness tiles, refractory on the stern), stern Lance (four
+- **Dust Protection System** (`dust_protection = true`, `WF_SHIELDING`): Stern Shield (`stern_shield.py`: a cap of the same sphere as the
+  Bow Shield, 177 of the same plates, apex x -189 m, r 37.6 m; round framed openings for the four engines and the stern Lance; C/SiC frame of hoops, spokes and
+  posts), Rim Back Cover (plates on the aft face of the Bow Shield rim, r 37.4-44.6 m, with openings for the three outer beams) and Turret Guards (`reconciled.rim_cover`), Engine Armour (`engine_collar.py`, per engine: two rows of
+  16 equal curved petals of 26.6 mm from r 5.0 to 12.44 m over the last magnet coil, a strip under every joint, one lock per petal, an exchangeable throat ring, a rim
+  ring, and an inner facing round the hydrogen injector; the drawn stern ends 4 cm aft of the coil flange it covers), Strike Net (236 witness tiles, refractory on the stern), stern Lance (four
   telescoping stages, stowed, tip x -186.74 m). The model draws one object per shield ring band (`SB_*`, segment count and
   area as properties), per engine armour item (`EA_*`) and per Strike Net face (`SN_*`), with the panels' 0.25 m cells merged
   into spans, which keeps Explore Ship's viewer inside its 12 MB budget.
@@ -1832,12 +1834,12 @@ record (`references/modules/<pack>.json`); docs/MODULES.md. Every production ass
   On the workbench (S05, 2026-10-31) a contained fabrication cell (`Fab`): a sealed cabinet for the printer or mill with a window and two
   glove ports facing the aisle, ducted to a HEPA / carbon filter box beside it with an ochre cartridge cover, so spares are made without an
   open process in the cabin. Machine, power and stock OPEN (G03).
-- `ra_quiet_cabins`, `ra_gym` and `ra_clinic` (L4_VISUAL_CANDIDATE, #400) are made but switched off: they are not in the ship until
-  the bays at 15°, 75° (second part) and 90° of ring A open. Three cabins with beds on soft mounts behind sealed sliding doors; a gym whose
+- `ra_quiet_cabins`, `ra_gym` and `ra_clinic` (L4_VISUAL_CANDIDATE, #400) furnish the bays at 15°, 75° (second part) and 90° of ring A.
+  Three cabins with beds on soft mounts behind sealed sliding doors; a gym whose
   track is the ring's own deck, with a belt runner, a flywheel, wall bars and latched weight balls; a clinic with a walk-through scanner, a
   treatment bed and a life-size figure that wears the seven Burnmods (fiction) as seven layers. Beds, doors and loose things are held with
   spin, under thrust and without either. `room_frame.py` is the frame they are built in and checks the free floors; `rest_places.py` lists where
-  the crew can stand, hold on and lie, in the form `crew_routines.py` uses.
+  the crew can stand, hold on and lie; `crew_routines.py` leads its rounds through these places.
 - `rb_fitout` (RB1.BRT, RB2.WRK, RB3.GDN, L4_VISUAL_CANDIDATE): ring B's three sectors take ring A's berth, work/medical/ops and
   Garden/mess passes by one definition (ring A's builders and checks, names RB*, berth numbers B1-k), so either ring has places for all.
 - `ra1_berths` (RA1.BRT, L4_VISUAL_CANDIDATE, S8b Z3) on sector instance (1, 1): per berth a mattress, a sleep-restraint strap, a
@@ -1987,10 +1989,9 @@ renders `presentation/circulation_preview.py` (whole ring with the fill cut away
   an internal liner shielded by the fill. Trade-off and conditions: `references/evidence/circ001_tradeoff_2026-10-31.md`. The owner rows
   above still report the conflict until the owner canonizes or rejects it.
 
-## Galley, long table and wash room (LIVING-BAYS, switched off)
+## Galley, long table and wash room (LIVING-BAYS)
 
-Three detail packs furnish ring A's places at 315, 330 and 345 degrees (`ra_galley`, `ra_long_table`, `ra_wash`). All are PROTOTYPE and
-off until those bays open in the ship; until then the ship, its export and the walk are the same as without them.
+Three detail packs furnish ring A's places at 315, 330 and 345 degrees (`ra_galley`, `ra_long_table`, `ra_wash`). All are PROTOTYPE.
 `src/wayfarer/living_bays.py` holds their common frame, the fall in the spinning ring, places for the crew's routines and
 `wf_living_rooms.json`, which the walk reads and which is written only when a pack is on. The packs' numbers stay in their own files.
 
@@ -2003,8 +2004,10 @@ off until those bays open in the ship; until then the ship, its export and the w
 - **Ring B.** `ring_b_survival` repeats the wash room at ring B's 345 degrees. That ring turns the other way, so the same water lands 0.54 m to
   the other side, and the tray and drain are mirrored.
 
-Open: the strength of a bay's shut front as the floor under thrust, the loads of the cradles' pins against a chosen section, and the
-mass of the three rooms in the ship's mass model.
+- **Pins of the cradles.** With both seats taken at 1.5 g a pivot pin carries 1.9 kN and the lock pin up to 6.9 kN. Standing out 20 mm, a pivot pin
+  of 12 mm bends to 113 MPa and a lock pin of 16 mm to 172 MPa (`living_bays.pin_stress_mpa`, hand check without joints and fatigue).
+
+Open: the material of the pins and the measured mass of the three rooms; the ring's mass still counts 1,000 kg for each (RING-BAYS).
 
 ## Ring B route in the M7 grammar (Phase 4 S8a)
 
@@ -2125,39 +2128,63 @@ shielding: a place to visit, not to sleep. OPEN: hoop strength round the opening
 
 The table `[ring_bays]` names all 48 places round the two rings, one every 15° and forward of the corridor (`ring_bays.py`,
 `components/ring_bay_shells.py`, all PROTOTYPE, sizes from the checked bay plan `lab/studies/habitat-bays`). A place is `built` (the
-rooms and the lookout), `open` or `closed`. Open and furnished (packs `ring_a_*` and `ring_b_navigation`):
+rooms and the lookout), `open` or `closed`. All are open and furnished (packs `ring_a_*` and `ring_b_*`):
 
 | Room | Place | Clear size |
 | --- | --- | --- |
 | Ring exit | ring A 60° and the first 2.30 m of 75° | two rooms of 1.46 m beside the spoke for stores and a control post, one of 2.30 m, 3.10 m high, with two suit stands under a sliding roof hatch, 1.35 m clear |
 | Machine bays: power, balance, air, heat, water, waste | ring A 105°, 135°, 150°, 165°, 195°, 210° | 6.96 m long, 1.73 m deep, 2.40 m high each |
 | Safety kit | ring A 180°, one room on each side of the middle door | two half bays with the same leak kit |
+| Food: culture bay, leaf and fruit farm, staple farm, mushroom bay | ring A 225°, 255°, 270°, 285° | 6.96 m long, 1.73 m deep, 2.40 m high each |
+| Pantry | ring A 300°, one room on each side of the spoke | two rooms of 1.46 m |
+| Living: galley, long table, wash and laundry, quiet cabins | ring A 315°, 330°, 345°, 15° | 6.96 m long each |
+| Gym, clinic, Atlas | ring A 75° (behind the ring exit), 90°, 45° | the gym is the rest of the exit's place, the others 6.96 m long |
 | Navigation room | ring B 90° and 105° | two bays of that size with the web frame between them |
+| Ring B's own rooms: robocrat dock, signal room, ship brain, spin lab | ring B 15°, 30°, 45°, 75° (behind the ring exit) | 6.96 m long; the spin lab is the rest of the exit's place |
+| Making: fabrication bay, lattice lab, drone dock, burn deck | ring B 135°, 150°, 165°, 315° | 6.96 m long each |
+| Staying alive in ring B: ring exit, leak kits, heat, air, cultures, leaf farm, water, power, pantry, balance, wash | ring B 60°, 180°, 195°, 210°, 225°, 255°, 270°, 285°, 300°, 330°, 345° | as their twins in ring A |
 
 - **Opening a bay.** Set the row's `state` to `open`. The fill, corridor, colliders, handrail, name plates, ring map and air record follow
   the table; its equipment comes as its own detail pack. `python3 src/wayfarer/ring_bays.py` lists the places and checks them.
 - **Front.** Three leaves slide down from a housing over the opening and latch every 1.10 m. A latch carries 615 N of its 5,000 N when
   the ship thrusts at 1.5 g with the bay empty (hand check). A bay that is not open shows the same front, shut, with the room's name.
 - **A bay closes and floods alone (BAY-FIRE).** Every machine bay has a fire practice on its panel (`bay_fire.py`, `data/bay_fire.toml`, PROTOTYPE,
-  hand sizes from the study's one-bay case). Its machine stops and its air duct shuts, the front comes down once nobody stands in the bay, CO₂
+  hand sizes from the study's one-bay case). Its machine stops, where the ring's power model knows one (not in the culture and mushroom bays), and its air duct shuts, the front comes down once nobody stands in the bay, CO₂
   brings the bay's 27.7 m³ down to 10.5 % oxygen (34.5 kg), it soaks, then the bay is blown out and filled with 88 kg of new air before the front
-  opens: 27 minutes. The rest of ring A runs on without that machine, and the other panels show it. OPEN: gas stores and their place, the real
+  opens: 27 minutes. The rest of the ring runs on without that machine, and the other panels show it. OPEN: gas stores and their place, the real
   soak time, tightness of a shut front, smoke detection.
-- **Ring A alone.** With ring B empty and dark, ring A keeps six people for 30 days at 23 to 26 °C and 0.15 % CO₂ with a growing clean tank
+- **One ring alone.** With ring B empty and dark, ring A keeps six people for 30 days at 23 to 26 °C and 0.15 % CO₂ with a growing clean tank
   (`ring_alone.py`, `references/evidence/stay_alive.json`, SIMULATION on SYS-003 and SYS-004). Twelve breathe and stay cool too, but their
   clean tank runs dry after 10 days, because the membranes are sized for ten. One stopped machine, six people: a power line or the cooling
   makes it too warm in 0.2 h, the air unit reaches the CO₂ limit after 10.9 h, water loses 73 kg of clean water in three days, the dryer leaves
-  29 kg of wet waste. Not in the model: food from the farms still closed, oxygen, leaks, a machine's own heat and mass in the bay.
+  29 kg of wet waste. With its farm bays lit and the Garden's lamps at rest the ring holds six people between 23 and 26 °C and up to 77 % humidity;
+  in the first 30 days the farms give 13 % of their calories, 24 % of their oxygen and take 28 % of their CO₂. With twelve people the farm lamps have to
+  rest at times, because the ring reaches 27 °C (`references/evidence/live_well_model.json`). Ring B keeps six people just as well with ring A dark
+  (22.9 to 25.2 °C, 0.15 % CO₂, `references/evidence/working_ring_model.json`), and twelve for 10 days on its clean water, like ring A, whether the farms are lit or not. The dryer keeps up with ring A's lit farms: each harvest leaves
+  a pile of up to 54 kg with six people (71 kg with twelve) that it works off, and the humidity does not drift in 60 days (`references/evidence/whole_habitat.json`). Ring B has no waste bay and no staple farm:
+  288 kg of wet waste wait after 30 days, and its farm gives six people 4 % of their calories and 11 % of their oxygen. At either air unit a visitor shuts the
+  other ring down and sees this on the live ring. Not in the model: leaks, a machine's own heat and mass in the
+  bay, yields of mushrooms and cultures.
+- **Two rings matched (`ring_match.py`, `data/ring_trim.toml`, PROTOTYPE).** Fitted out, ring B's bays weigh 1.75 t more than ring A's. Turning against each other at 4 rpm the
+  rings then leave 0.53 MN·m·s, 10.6 times the allowed rest, and the ship would turn 14° an hour about its long axis (roll inertia of the departure state, `mass_model.py`).
+  1,704 kg of water more in ring A, or ring B 0.029 rpm slower, closes it. The ship's own pumps do it with water; at the balance bays a visitor tries both ways. The mass outside the
+  bays is taken as the same in both rings; where the water comes from and the ring motor's rate are OPEN.
+- **A shut front as the floor under thrust.** Then the front lies below the bay. Held only by its guides at the ends, a leaf of 22 mm would sag
+  0.32 m under its own weight at 1.5 g and 1.6 m with twelve people on it. Held every 1.10 m it sags 1 mm (`ring_bays.front_as_a_floor`, hand check
+  of a sandwich with 2 mm skins). So all three leaves need a hold every 1.10 m, not only the lowest one at the floor; what holds the upper two is OPEN,
+  and until then nobody stands on a front.
+- **Walked as a whole (#392).** `references/evidence/whole_habitat.json` lists what each of the 48 places does and shows, where the twelve rules are met, and the
+  ship's numbers beside the first check: 2,156 m³ of rooms (2,154), 473 t turning (472), 8.4 and 4.3 t of water to balance the rings (8.6 and 4.6).
 - **What stays whole.** No web frame or spoke block is cut, and 0.50 m of fill stays forward of a bay. Only the exit's roof hatch goes through
   ring A's inner hoop, wide enough for a person who cannot help (1.35 m clear, 3.10 m of height below it). A collar carries the hoop round the
   hole: 26 MPa in the collar, 38 MPa in the hoop's remaining 61 % of width, of 200 MPa allowed (`ring_bays.hatch_strength`, hand check without
   joints and fatigue). The cover slides 1.6 m along the roof; cabin air presses it out with 132 kN, 11.0 of 15 kN per latch. Flight use stays HOLD.
 - **Mass.** With all bays fitted the two rings would turn 473 t beside the 330 t allowance (`ring_bays.finished_mass`). No budget reads this
   figure, because the balance and the allowance are the owner's open decisions (O1 to O4 in the study).
-- **Air.** An open bay's air belongs to its corridor half: ring A holds 683.5 m³ with its open bays, 482.1 m³ without them. The ring's live
+- **Air.** An open bay's air belongs to its corridor half: either ring holds 990.6 m³ with its open bays, 482.1 m³ without them. The ring's live
   air, the trainings and their reference cases count it, so a training no longer shuts the fronts. The published studies keep the ring without
-  bays (`params(with_bays=False)`) and their results; in the training itself one case moved: a separation reconnected too late now crosses the
-  0.5 % limit between 8 and 10 h, so its script reconnects at 10 h.
+  bays (`params(with_bays=False)`) and their results; in the training itself the times moved with the larger volume: four people behind the shut doors
+  cross the 0.5 % limit after 11.4 h, so the timely reconnection is at 5 h and the one that comes too late at 12 h. A visitor walks slower than that case and is still in time at 12 h (peak 0.45 %), so the bay also offers 16 h.
 - **Ways on.** From the exit room outside and back (`docs/EVA_OPERATIONS.md` "Out of a turning ring"); at the navigation room's chart table Use
   opens the sky over the ship's own voyage and the course kept there waits at the helm.
 - **OPEN:** guides, drive, seals and latches of the fronts and of the roof hatch, air supply, cooling, fire protection, ring balance, the load path round a bay.
@@ -2345,7 +2372,7 @@ under the utility row.
   more than the line's pace. In a ring the trainee walks the deck (friction-limited foot contact, 1 m/s) with the
   mouse to look; the crew-tube and landing-well ladders are climbed rung by rung on the same line. E operates what is in reach (a hatch
   from its panel at the nearest rail stop, a corridor or sector door, the drum's cycle at its restraint station, the ladder, the ring B
-  branch at its spine port); O asks for the operating change at a trunk panel; V outside view; M ring map.
+  branch at its spine port); O asks for the operating change at a trunk panel; C outside view; M the map.
 - **The boarding line** (`station.boarding_line`): a push-off from the node's handrail straight to the port axis at the tunnel mouth,
   then down the axis through the station hatch, Wayfarer's outer hatch, the entry chamber (the stop for the airlock cycle), the inner
   hatch and a pivot head-aft into the trunk (least clearance 0.126 m), then aft along the trunk axis to ring B's and ring A's access
@@ -2497,7 +2524,7 @@ under the utility row.
 ## Ring cabin CO₂ in the walk (SYS-001, SYS-002) and the Deadship scrubber tutorial (DS-1)
 
 `src/wayfarer/cabin_air.py` (v2) is ring A's cabin CO₂ as one engineering state, with no game logic: one well-mixed free gas volume
-(PROTOTYPE 683.5 m³ = the three sectors' net volume + ring A's CIRC-001 corridor gross with its open bays, crew tubes excluded), the cabin's 80 kPa
+(PROTOTYPE 990.6 m³ = the three sectors' net volume + ring A's CIRC-001 corridor gross with its open bays, crew tubes excluded), the cabin's 80 kPa
 (BASELINE), the 0.3 % target and 0.5 % control maximum (WORKING), 1.0 kg CO₂ per person-day (41!B15, STUDY), and PROTOTYPE values for
 six occupants, 295 K and a removal unit rated to hold twelve at the target (k ≈ 116 m³/h). The step is the exact solution of
 dm/dt = G − k·m/V. The unit has three independent fields: mode RUNNING / ISOLATED, fan OK / FAILED and the spare fan's place
@@ -2517,8 +2544,8 @@ registry of equipment points): at the sector 3 ECLSS bay (`Prod_RA3_GDN_ECLSS`) 
 the bay shows the readout at a labelled ×60 rate.
 
 **DS-1 "Scrubber"** (`#interior-deadship`, `-- --deadship`; TUTORIAL, unscored) is a scenario on the same model. `data/deadship/
-ds1_scrubber.toml` holds only the scenario: start state, the injected fan fault and how long before the trainee arrives (6 h, so
-the ring starts at the model's 0.303 %), time scales, the bench node (`Prod_RA2_WRK_Tools_Workbench`), eight steps with their completion
+ds1_scrubber.toml` holds only the scenario: start state, the injected fan fault and how long before the trainee arrives (10 h, so
+the ring starts at the model's 0.326 %), time scales, the bench node (`Prod_RA2_WRK_Tools_Workbench`), eight steps with their completion
 conditions on engineering state or player actions, evidence and debrief texts with placeholders filled from the model. It refuses any
 engineering value (`deadship.py`). The export writes `wf_deadship_ds1.json` with the Python reference replay; `WfDeadship`
 (`godot/scripts/deadship/scrubber.gd`) replays it against the runtime model before starting. The trainee recognizes the warning,
@@ -2538,7 +2565,7 @@ upright phone moves below the page's Exit row. A training's equipment points (th
 map's rim.
 
 **Ring A air by compartment (SYS-002, Deadship Phase 2A).** `src/wayfarer/ring_air.py` splits the same CO₂ into ring A's nine pressure
-compartments: sectors A1–A3 at their net volume and the six corridor halves AC1a–AC3b at their gross cavity with the open bays, 683.5 m³ in all (the
+compartments: sectors A1–A3 at their net volume and the six corridor halves AC1a–AC3b at their gross cavity with the open bays, 990.6 m³ in all (the
 SYS-001 volume, nothing counted twice; crew tubes and vestibule outside, their hatches held CLOSED, PROTOTYPE). Connections: the nine
 CIRC doors, one loop round the ring, and one PROTOTYPE intermodule-ventilation duct pair per bulkhead (balanced supply and return,
 0.066 m³/s, with a damper; no ventilation is in canon). An open door exchanges Q = (Cd/3)·W·H·√(g·H·ΔT/T) both ways (Cd 0.6, ΔT 0.5 K,
@@ -2582,7 +2609,7 @@ a timely reconnection (report §36). The package `wf_deadship_ds2.json` carries 
 `godot/scripts/deadship/shared_air.gd` (`WfSharedAir`) mirrors the machine and `check_shared_air.gd` replays all 21 within the
 model's tolerance and plays five strategies through Use and Ops. Tests: `tests/test_shared_air.py` (23).
 
-**Ring services (SYS-003).** `src/wayfarer/ring_services.py` keeps both habitat rings as one well-mixed volume each (533.2 m³, the smaller ring's with its open bays, SYS-001's
+**Ring services (SYS-003).** `src/wayfarer/ring_services.py` keeps both habitat rings as one well-mixed volume each (990.6 m³ with its open bays, SYS-001's
 resolution): cabin temperature, water vapour and CO₂. It also models the cooling chain that holds them (a CHX fan over an ε-NTU coil,
 a proportional temperature control valve, two coolant pumps, a heat pump at 0.5 of Carnot into the 320 K cold loop, with normal and
 economy setpoints; the coil's surface temperature is the root of its heat and condensation equations, found to 10⁻¹⁰ K with the heat
@@ -2701,7 +2728,7 @@ Wayfarer defines the actions; the player chooses the inputs. The Godot runtime h
 kind (press, hold, axis), its layout policy, and, new with CTRL-001, `setup` (the experiences that need it before the player can move)
 and `share` (the action whose keyboard input it uses in another context). Actions are bound through Godot's InputMap, one context per
 scene beside the always-active `ui` (Confirm, Back, Controls, guide, details): the walk sets `excursion` (Explore Interior), EVA
-Operations `evaops` (Explore Exterior). Gameplay reads only action states: `WfInput.strength(id)` / `held(id)` for holds, and
+Operations `evaops` (Explore Exterior), the helm `helm`. Gameplay reads only action states: `WfInput.strength(id)` / `held(id)` for holds, and
 `WfInput.action_of(event, contexts)` or `event.is_action_pressed(id)` for presses, so no playable scene knows which key was pressed.
 The registry still lists the retired scenes' contexts and actions (`walk`, `body`, `demo`, `nav`, `explorer`, `space`, `inspector`,
 `flight`, `thermal`, `life`, `lab`, `eva`, `holo`); no scene activates them, and they never block a key of a playable action. Bindings
@@ -2710,6 +2737,9 @@ change which input triggers an action, never forces, speeds, propellant or permi
 - **Essential actions.** Explore Interior needs Move forward, back, left, right, Jump and Run; Explore Exterior needs the same four
   moves (its `evaops.fwd/back/left/right` share them: on the walkway they walk, flying they thrust), Turn left, Turn right and the
   Magnetic boots. Mouse look needs no binding. Every other action keeps its suggested key and is listed with it on screen.
+- **One set of keys.** What does the same thing everywhere has one key in all three experiences and is changed once: moving, turning, use,
+  camera, map, next place, pointer, going out, going in and the helm (`share`). The helm steers with the moving and turning keys and keeps the arrows
+  and Page up/down beside them (`also`). Controls lists these first, then what exists only here.
 - **First visit.** A new profile has no keyboard input for any essential action (controllers keep their defaults; touch-first
   devices get the touch welcome and on-screen controls instead). When an experience starts (`WfInput.begin`), any essential action not
   configured takes its suggested key at once (W/A/S/D, Space, Shift; J/L, V; owner 2026-12-22) and a notice names the keys and the
@@ -2742,7 +2772,7 @@ change which input triggers an action, never forces, speeds, propellant or permi
 - **Cameras.** The walk's camera widens its field of view on an upright phone. The spacewalk camera swings past a part of the ship that comes between it and the astronaut until the visitor turns it; from then on only the visitor does. The helm's camera puts Mars to the right of the ship.
 - **Keyboard layouts.** Movement binds the key position (physical keycode), so a chosen key stays put on QWERTY, QWERTZ or AZERTY, and
   keeps the printed character the player pressed for its label (AZERTY's Z, not "W"); every other action binds the printed character.
-- **Profile and persistence.** `user://wayfarer_controls.cfg` (ConfigFile, schema 4): bindings, `[setup] confirmed`, lesson
+- **Profile and persistence.** `user://wayfarer_controls.cfg` (ConfigFile, schema 7): bindings, `[setup] confirmed`, lesson
   preference and progress, accessibility and touch settings. In the Web export every save also writes the same text into the page's localStorage in the same call
   (`keep_browser_copy`), and the next visit reads that copy first: Godot's own copy of `user://` to IndexedDB is asynchronous and can
   lag or stall under software rendering, and a change no longer depends on it,
@@ -2753,6 +2783,8 @@ change which input triggers an action, never forces, speeds, propellant or permi
   damaged entries are dropped, a required action without a keyboard input is repaired; from schema 3 every custom key is kept and
   counts as chosen, an essential key still on its old default is offered to keep ("Keep W") in the setup, a custom key saved on a
   shared EVA move moves to its source, and an essential action newer than the profile starts without a key.
+  Schema 7 made the experiences share their keys: a key chosen for a shared action in one experience now serves all, chosen movement keys stay,
+  and an action whose key is taken by that gets its suggested or the first spare one. A notice says so once.
 - **Checks.** `scripts/check_controls.gd` (runtime check `controls`, CI after the Godot import; isolated profiles in
   `user://ctrl_check/`) asserts the first-visit setup (Move forward first, custom keys act, the old default does not), returning
   profiles, the shared exterior moves, conflicts (swap, refused replace, cross-experience, allowed reuse), add and remove, clear and

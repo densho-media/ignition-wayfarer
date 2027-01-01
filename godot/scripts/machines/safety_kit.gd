@@ -13,11 +13,10 @@ var _kit := ""
 var _quiet := {}                        # the walls where the visitor listened in vain
 var _now_s := NAN
 
-func _init(kit: String, own_bay: String, lamp_before_it: String) -> void:
+func _init(kit: String, own_bay: String) -> void:
 	name = "Safety kit"
 	icon = "bag"
 	bay = own_bay
-	stands_in = lamp_before_it
 	reach_m = 2.4
 	sign_above_deck_m = 2.1
 	_kit = kit

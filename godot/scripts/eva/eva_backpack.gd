@@ -12,6 +12,8 @@ const LAMP_COLOR := Color(1.0, 0.94, 0.84)
 const LAMP_REACH_M := 60.0
 const LAMP_CONE_DEG := 50.0
 const LAMP_ENERGY := 5.0
+const BOTTLE_BESIDE_MIDDLE_M := 0.14
+const BOTTLES_BACK_SHARE := 0.36
 const FRAME := Color(0.30, 0.33, 0.38)
 
 var ops
@@ -21,6 +23,7 @@ var tank: WfN2Tank
 var alloc: WfAllocator
 var com_shift := Vector3.ZERO
 var model: Node3D
+var bottles: Array[WfGasBottle] = []
 var contact := CollisionShape3D.new()
 var lamp := SpotLight3D.new()            # the work lights on the two front corners, drawn as one beam
 
@@ -50,6 +53,8 @@ func refusal() -> String:
 		return "The backpack is kept at the equipment station beside the hatch (%.0f m away)." % ops.suit.global_position.distance_to(ops.world.station["rack"])
 	if ops.suit.linear_velocity.length() > AT_REST_M_S:
 		return "Hold still at the station first."
+	if worn and ops.refill_drone.under_way():
+		return "Your drone is still out: wait until it is back in its socket."
 	if not worn and not ops.docked and ops.drone.global_position.distance_to(ops.world.station["rack"]) > STATION_REACH_M:
 		return "Bring the drone back to the station first."
 	return ""
@@ -89,6 +94,7 @@ func put_on() -> void:
 func take_off() -> void:
 	if not worn:
 		return
+	ops.refill_drone.forget()
 	var frame: Transform3D = ops.suit_frame()
 	worn = false
 	contact.disabled = true
@@ -130,23 +136,35 @@ func _model() -> Node3D:
 		_box(root, tower, Vector3(x, 0, -(size.z - tower.z) * 0.5), shell)
 		_box(root, Vector3(0.06, 0.07, 0.62), Vector3(x, -size.y * 0.10, size.z * 0.42), frame)
 		_box(root, Vector3(0.05, 0.12, 0.05), Vector3(x, -size.y * 0.10 + 0.08, size.z * 0.42 + 0.27), frame)
-		var gas := MeshInstance3D.new()
-		var bottle := CapsuleMesh.new()
-		bottle.radius = 0.12
-		bottle.height = size.y * 0.72
-		gas.mesh = bottle
-		gas.material_override = frame
-		gas.position = Vector3(side * 0.14, 0, -size.z * 0.36)
-		root.add_child(gas)
 		for y in [-1.0, 1.0]:
 			_box(root, Vector3(CORNER_BEAM_M, CORNER_BEAM_M, size.z), Vector3(side * (size.x - CORNER_BEAM_M) * 0.5, y * (size.y - CORNER_BEAM_M) * 0.5, 0), frame)
-	_box(root, Vector3(size.x * 0.72, size.y * 0.86, 0.06), Vector3(0, 0, -size.z * 0.5 + 0.03), shell)
+	_box(root, Vector3(size.x * 0.72, size.y * 0.86, 0.06), Vector3(0, 0, -size.z * BOTTLES_BACK_SHARE + WfGasBottle.RADIUS_M + 0.03), shell)
 	_box(root, Vector3(size.x * 0.72, 0.10, size.z * 0.40), Vector3(0, size.y * 0.5 - 0.05, -size.z * 0.28), shell)
 	var com := WfEvaPkg.v(ops.pkg["suit"]["com_suit_frame"]) + WfEvaPkg.v(spec["com_from_suit_com"]) - WfEvaPkg.v(spec["centre_suit_m"])
 	for n in spec["nozzle_layout"]:
 		_box(root, Vector3.ONE * 0.035, com + WfEvaPkg.v(n["p"]), frame)
+	for i in 2:
+		bottles.append(WfGasBottle.new(bottle_length_m()))
+		bottles[i].transform = seat(i)
+		root.add_child(bottles[i])
 	_work_lights(root, size)
 	return root
+
+func bottle_length_m() -> float:
+	return float(spec["size_m"][1]) * 0.72
+
+## Where bottle i sits, open to the back so that the drone can change it (model frame).
+func seat(i: int) -> Transform3D:
+	return Transform3D(Basis.IDENTITY, Vector3(-BOTTLE_BESIDE_MIDDLE_M if i == 0 else BOTTLE_BESIDE_MIDDLE_M, 0, -float(spec["size_m"][2]) * BOTTLES_BACK_SHARE))
+
+func seat_bottle(i: int, bottle: WfGasBottle) -> void:
+	bottles[i] = bottle
+	bottle.reparent(model, false)
+	bottle.transform = seat(i)
+
+func show_what_is_left() -> void:
+	for bottle in bottles:
+		bottle.show_share(tank.fraction())
 
 func _work_lights(root: Node3D, size: Vector3) -> void:
 	for side in [-1.0, 1.0]:

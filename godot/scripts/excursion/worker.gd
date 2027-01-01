@@ -78,8 +78,8 @@ static func _station_part(root: Node3D, size: Vector3, at: Vector3, paint: Mater
 
 ## Where the next step is, for the walk's pointer; {} where the rail and the prompts lead by themselves.
 func waypoint() -> Dictionary:
-	if WfFirstShift.side_line() != "" and host.move == "LINE" and host.line.id == "BOARD":
-		return {"p": host.line.at(float(host.line.marks[WfFirstShift.side_line()]))[0], "frame": host.frames["STATIONARY"],
+	if host.side_line_wanted() != "" and host.move == "LINE" and host.line.id == "BOARD":
+		return {"p": host.line.at(float(host.line.marks[host.side_line_wanted()]))[0], "frame": host.frames["STATIONARY"],
 			"label": "Helm room" if WfFirstShift.heads_for_the_helm() else "EVA airlock"}
 	if complete() and not (WfFirstShift.under_way() and host.move != "FLOAT"):
 		return {}
@@ -235,7 +235,7 @@ func goal_text() -> String:
 ## What to do for the step; "" where the walk's own step along the ladder and the drum says it.
 func step_text() -> String:
 	var catch_key: String = host.key("exc.use")
-	if WfFirstShift.side_line() != "":
+	if host.side_line_wanted() != "":
 		return "The ladder leads up to the trunk. Or press %s: straight to the helm." % host.key("exc.helm") if host.move == "WALK" and WfFirstShift.heads_for_the_helm() else ""
 	if takes_on_the_inspection() and host.move != "WALK":
 		return "Press %s: take on the inspection outside." % catch_key if station_in_reach() else "Pull yourself to the work station: the inspection waits there."

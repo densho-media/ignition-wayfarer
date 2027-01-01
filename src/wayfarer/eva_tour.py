@@ -10,6 +10,7 @@ import functools
 import heapq
 import math
 
+import engine_collar
 import eva_ship
 import forward_shield
 import habitat_ring
@@ -36,7 +37,7 @@ def places(s):
     fittings = {f['name']: f['x'] for f in hull_geometry.service_fittings(s)}; shield = forward_shield.stations(s)
     return dict(hatch=fittings['Airlock_EVA'], dock=fittings['Dock_Primary'], shield_rim=shield['truss_aft'], shield_face=shield['face'],
                 ring_a=habitat_ring.centers(s)[0], blade_front=thermal_geometry.blade_of(s)['front_x_m'],
-                engine_exit=reconciled.config(s)['engine_armour']['cowl_x_m'])
+                engine_exit=engine_collar.aft_end_x(s))
 
 
 def captions(s):
@@ -206,6 +207,23 @@ def network(s, tour, exit_dx):
             index[HOME] = first; continue
         index[q['id']] = i = len(nodes); nodes.append(q['p']); join(i)
     return dict(nodes=nodes, edges=sorted(edges), stop_node=index), space
+
+
+def transport_ways(s, space, tour, exit_dx, net, c):
+    """What the lanes need for the transport drone, whose middle keeps its own clearance: its way between the tanks up from the hatch and its cradle on the
+    outside of a tank, as nodes and edges added to the network's. The tour's own way out of the hatch is too tight for it."""
+    way = way_out(s, space, dict(tour, exit_clearance_m=c['clearance_m']), exit_dx); cradle = c['cradle']; lane_count = net['stop_node'][HOME]
+    tank = next(p for p in eva_ship.solids(s) if p['id'] == cradle['tank']); y, z = tank['a'][1:]; off_axis = math.hypot(y, z); az = math.degrees(math.atan2(z, y))
+    x = places(s)['hatch']+cradle['from_hatch_m']; middle_r = off_axis+tank['radius_m']+cradle['deck_above_tank_m']+c['centre_above_deck_m']
+    others = [p for p in eva_ship.solids(s)+eva_ship.hull(s) if p['id'] != tank['id']]
+    moored, free = at(x, middle_r, az), at(x, middle_r+cradle['clears_the_tank_m'], az)
+    assert min(eva_ship.segment_clearance_m(p, moored, free) for p in others) >= tour['path_clearance_m'], 'the cradle stands too near another part'
+    first = len(net['nodes']); nodes = way+[free, moored]; edges = [(first+k, first+k+1) for k in range(len(way)-1)]+[(len(way)+first, len(way)+first+1)]
+    for i in (len(way)-1, len(way)):
+        near = [j for j in sorted(range(lane_count), key=lambda j: math.dist(net['nodes'][j], nodes[i]))[:JOIN_CANDIDATES] if space.clear(nodes[i], net['nodes'][j])]
+        assert near, f'the transport drone finds no lane from {nodes[i]}'
+        edges += [(j, first+i) for j in near]
+    return dict(nodes=nodes, edges=edges, hatch=first, moored=first+len(nodes)-1, closed=[net['stop_node'][HOME]], out=at(0.0, 1.0, az))
 
 
 def shortest(net, a, b):

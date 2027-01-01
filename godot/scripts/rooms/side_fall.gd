@@ -39,7 +39,7 @@ func _init(host: WfExcursion, ring: Dictionary, rec: Dictionary, stream: Node3D,
 		_shown.add_child(drop)
 		_drops.append(drop)
 	var label := Label3D.new()
-	label.text = "%d cm beside straight down" % roundi(beside_m * 100.0)
+	label.text = "%d cm beside\nstraight down" % roundi(beside_m * 100.0)
 	label.font_size = 48
 	label.pixel_size = 0.0011
 	label.outline_size = 14

@@ -187,6 +187,8 @@ func step_text() -> String:
 	var use_key := host.key("exc.use")
 	match step:
 		TO_THE_ROOM:
+			if at_the_suit() and host.map_goal.is_elsewhere_inside():
+				return "Hold %s: back to the trunk, then on to: %s." % [host.key("player.move_back"), WfShipPlaces.title_in_full(WfMapGoal.place())]
 			if at_the_suit():
 				return "Six suits hang with their backs open to you. Look at one and press %s to climb in%s." % [use_key, _look_first()]
 			return "Hold %s: float round the airlock into the suit room." % on if hatch_open() else "The door to the suit room opens."

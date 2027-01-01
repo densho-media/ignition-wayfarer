@@ -155,6 +155,13 @@ def backpack(c, suit):
                 allocation=dict(nozzles=[n['name'] for n in nozzles], axes=alloc_table(nozzles, c['thrust_n'], (0.0, 0.0, 0.0)), thrust_n=c['thrust_n']))
 
 
+def refill(c, worn, drone_kg):
+    """The personal drone's refill (data/eva_ops.toml [refill]): the bottle pair it carries, taken from the backpack's own published mass."""
+    pair_kg = worn['gas']['tanks']*c['bottle_kg']; full_kg = pair_kg+worn['gas']['n2_kg']
+    return dict(status='PROTOTYPE; the nitrogen the ship can spare for refills is OPEN', **c, empty_pair_kg=pair_kg, full_pair_kg=round(full_kg, 3),
+                flight_usable_kg=round(c['flight_n2_kg']*ev.P['usable_fraction'], 4), loaded_drone_kg=round(drone_kg+full_kg+c['flight_n2_kg']+c['flight_bottle_kg'], 3))
+
+
 FUEL_NAMES = dict(He3='HELIUM-3', D2='DEUTERIUM', H2='HYDROGEN')
 
 
@@ -187,6 +194,20 @@ def tour(s, c, net):
                 stops=[dict(id=q['id'], title=q['title'], caption=q['caption'], node=net['stop_node'][q['id']], p=g(net['nodes'][net['stop_node'][q['id']]]), look=g(q['look']))
                        for q in eva_tour.stops(s, c)],
                 nodes=[' '.join(f'{v:.2f}' for v in g(p)) for p in net['nodes']], edges=[f'{i} {j}' for i, j in net['edges']])
+
+
+def transport(c, ways, rider_kg):
+    """The transport drone (data/eva_ops.toml [transport]): its mass and nitrogen, the thrust that stays balanced with the rider at its front, and its ways."""
+    vessels = ev.tank(c['vessels']); dry_kg = sum(c['dry_parts_kg'].values()); empty_kg = dry_kg+vessels['n2_kg']; loaded_kg = empty_kg+rider_kg
+    centre_z = c['feet_m'][2]*rider_kg/loaded_kg; lever = c['thruster_corners_m'][2]
+    balanced_n = 4*c['thruster_n']/(1+abs(centre_z)/lever)
+    keep = ('id', 'status', 'deck_m', 'centre_above_deck_m', 'body_radius_m', 'clearance_m', 'feet_m', 'bed_m', 'bed_height_m', 'payload_max_kg', 'thruster_n', 'thruster_corners_m',
+            'top_speed_m_s', 'near_speed_m_s', 'rise_speed_m_s', 'brake_fraction', 'turn_rate_deg_s', 'turn_accel_deg_s2', 'waits_below_m', 'backs_off_m',
+            'fast_forward_coming', 'fast_forward_riding', 'refill_s', 'return_margin')
+    return dict({k: c[k] for k in keep}, vessels=dict(c['vessels'], **vessels), dry_kg=dry_kg, loaded_kg=round(loaded_kg, 1), thrust_n=round(balanced_n, 1),
+                feed_pa=ev.P['feed_pressure_pa'], cradle=dict(c['cradle'], out=g(ways['out'])),
+                ways=dict(nodes=[' '.join(f'{v:.2f}' for v in g(p)) for p in ways['nodes']], edges=[f'{i} {j}' for i, j in ways['edges']],
+                          hatch=ways['hatch'], moored=ways['moored'], closed=ways['closed']))
 
 
 def engines(s):
@@ -254,7 +275,7 @@ def ring_exit_room(s, ring, hatch):
 def ship(s):
     """Brow, truss, body and hull route in Godot axes from the shared formulas."""
     st = forward_shield.stations(s); p = forward_shield.prototype(s); R = st['shield_r']
-    prof = [0.0, st['hub_opening_r'], st['cone_r']]+[st['cone_r']+(R-st['cone_r'])*k/8 for k in range(1, 9)]
+    prof = [R*k/15 for k in range(16)]
     face = [[round(r, 4), round(forward_shield.face_x_at(s, r), 4), round(forward_shield.skin_aft_at(s, r), 4)] for r in prof]
     member_r = forward_shield.truss(s)['member_radius']; segs = [[g(m['a']), g(m['b'])] for m in eva_ship.bow_truss(s)]
     fixtures = [g(p) for grips in forward_shield.brow_panel_fixture_grips(s).values() for p in grips]
@@ -365,7 +386,9 @@ def build(root=ROOT, layout_path=LAYOUT):
                          usable_fraction=ev.P['usable_fraction'], n2_density_kg_m3=b['n2_density_kg_m3']),
                 suit=suit, drone=drone, dock=dock, allocation=alloc, cartridge=cartridge(ops['cartridge']), station=ops['station'], modes=modes,
                 rules=ops['rules'], assist=ops['assist'], easy_flight=ops['easy_flight'], mag_boots=mag_boots(ops['mag_boots'], sh['route'], s, root),
-                backpack=worn, ring_exit=ring_exit(s, ops['ring_exit'], hold, alloc, worn, b),
+                backpack=worn, refill=refill(ops['refill'], worn, b['drone_wet_kg']),
+                transport=transport(ops['transport'], eva_tour.transport_ways(s, space, ops['tour'], ops['exit']['hold_from_hatch_m'], net, ops['transport']), worn['worn_kg']),
+                ring_exit=ring_exit(s, ops['ring_exit'], hold, alloc, worn, b),
                 passage=passage(ops['passage'], sh['route'], cabin_kpa), tour=tour(s, ops['tour'], net),
                 exit={k: anchor_at(sh['route'], ops['exit'][f'{k}_from_hatch_m']) for k in ('hold', 'first_goal')},
                 first_flight=dict(surface_goal=anchor_at(sh['route'], ops['first_flight']['surface_goal_from_hatch_m'])), work_site=work_site(s, ops['work_site']),

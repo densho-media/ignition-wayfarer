@@ -37,6 +37,7 @@ var walk_friction := 0.6
 var support_cos := 0.5
 var turn_rate := 0.0                # yaw request while standing (rad/s), feet torque
 var hold_anchor := Vector3.ZERO     # world point of the grip
+var carried_speed_max_m_s := CARRIED_SPEED_MAX_M_S
 var carried_to = null               # Transform3D the hands on a rail bring the body to (WfRailGrip), or null: it hangs still
 var tether_on := false
 var tether_anchor := Vector3.ZERO
@@ -112,6 +113,8 @@ func _after_field(state: PhysicsDirectBodyState3D, a_field: Vector3) -> void:
 			var wr := alloc.wrench()
 			delivered_f = wr[0]
 			delivered_t = wr[1]
+	elif alloc != null:
+		alloc.scale(0.0)
 	var m := total_mass()
 	if absf(mass - m) > 0.005:
 		mass = m
@@ -196,7 +199,7 @@ func _after_field(state: PhysicsDirectBodyState3D, a_field: Vector3) -> void:
 		w = Vector3.ZERO
 		if carried_to != null:
 			var goal: Transform3D = carried_to
-			v = ((goal.origin - state.transform.origin) / dt).limit_length(CARRIED_SPEED_MAX_M_S)
+			v = ((goal.origin - state.transform.origin) / dt).limit_length(carried_speed_max_m_s)
 			w = (rotation_vector(r, goal.basis.orthonormalized()) / dt).limit_length(CARRIED_TURN_MAX_RAD_S)
 	# ---- tether: inextensible line at full length
 	tether_taut = false

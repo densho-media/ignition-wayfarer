@@ -56,14 +56,14 @@ a:hover { text-decoration: underline; }
 .tools button { background: transparent; }
 .tools-name { color: var(--ink-strong); font-size: 13px; font-weight: 600; margin: 0 6px 0 4px; }
 .views { bottom: 16px; }
-.styles { top: 16px; flex-direction: column; align-items: stretch; }
+.styles { top: calc(16px + var(--exit-room-down, 0px)); flex-direction: column; align-items: stretch; }
 .viewer-work #tools-toggle { align-self: flex-end; min-height: 44px; min-width: 88px; padding: 0 20px; font-weight: 600; background: var(--panel); }
 #tools-toggle[aria-expanded="true"]::after { content: " ×"; }
 .styles.closed { padding: 0; background: none; border-color: transparent; }
 .styles.closed .tools-row, .styles.closed ~ .style-note { display: none; }
 .tools-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .panel {
-  position: absolute; top: 208px; right: 16px; width: 280px; max-height: calc(100% - 292px); overflow: auto;
+  position: absolute; top: calc(208px + var(--exit-room-down, 0px)); right: 16px; width: 280px; max-height: calc(100% - 292px - var(--exit-room-down, 0px)); overflow: auto;
   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 8px;
 }
 .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: var(--muted); }
@@ -102,7 +102,7 @@ a:hover { text-decoration: underline; }
   position: absolute; left: 16px; top: 16px; margin: 0; padding: 6px 8px; font: 12px/1.35 ui-monospace, Menlo, monospace;
   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; color: var(--ink); pointer-events: none;
 }
-.style-note { position: absolute; top: 176px; right: 16px; margin: 0; font-size: 13px; color: var(--muted); pointer-events: none; text-align: right; max-width: 40ch; }
+.style-note { position: absolute; top: calc(176px + var(--exit-room-down, 0px)); right: 16px; margin: 0; font-size: 13px; color: var(--muted); pointer-events: none; text-align: right; max-width: 40ch; }
 .viewer-work:has(#cut-toggle[aria-pressed="true"]) .style-note { padding: 5px 12px; color: var(--ink); background: var(--panel); border-radius: 4px; }
 .legend { top: 16px; left: 16px; right: auto; width: 290px; max-height: calc(100% - 170px); }
 .legend li button {
@@ -144,7 +144,7 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
   min-height: 44px; padding: 8px 16px; border-radius: 999px; border-color: var(--wf-plasma); font-size: 14px; }
 .running i { width: 10px; height: 10px; border-radius: 50%; background: var(--wf-ignition); box-shadow: 0 0 10px 3px var(--wf-plasma); }
 .running b { color: var(--action); font-weight: 600; }
-.viewer-work:has(.running:not([hidden])) .panel:not(.legend) { max-height: calc(100% - 342px); }
+.viewer-work:has(.running:not([hidden])) .panel:not(.legend) { max-height: calc(100% - 342px - var(--exit-room-down, 0px)); }
 .viewer-work .back-to-ship { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-height: 44px; padding: 8px 20px; border-color: var(--accent); }
 .view-modes { display: inline-flex; gap: 0; margin-right: 6px; }
 .view-modes button:first-child { border-radius: 4px 0 0 4px; }
@@ -192,7 +192,7 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
   .tools-name { flex-basis: 100%; margin: 0 2px; font-size: 12px; }
   .views { top: auto; bottom: 8px; }
   .views .wide { display: none; }
-  .styles { top: 8px; }
+  .styles { top: calc(8px + var(--exit-room-down, 0px)); }
   .styles .tools-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
   .styles button { padding: 2px; font-size: 12px; line-height: 1.2; white-space: normal; }
   .hint { top: auto; bottom: calc(var(--above-views) + 24px); font-size: 12px; }
@@ -209,7 +209,7 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
   .focusbar { top: auto; bottom: var(--above-views); left: 16px; right: 16px; max-width: none; padding: 4px 6px; }
   .focusbar b { max-width: 40vw; }
   .focusbar:not([hidden]) ~ .pick { bottom: calc(var(--above-views) + 88px); }
-  .viewer-work .running { left: 50%; right: auto; top: 148px; bottom: auto; transform: translateX(-50%); width: max-content; }
+  .viewer-work .running { left: 50%; right: auto; top: calc(148px + var(--exit-room-down, 0px)); bottom: auto; transform: translateX(-50%); width: max-content; }
   .size-bar { left: 8px; right: 8px; bottom: var(--above-views); max-width: none; }
   .size-bar button { flex: 1; min-height: 44px; }
   #panel:not([hidden]) ~ .pick, #appearance:not([hidden]) ~ .pick, #engine:not([hidden]) ~ .pick, #drive:not([hidden]) ~ .pick { display: none; }
@@ -272,16 +272,16 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
 @media (max-height: 480px) and (min-width: 641px) {
   .tools { padding: 6px; gap: 4px; }
   .tools button { min-height: 44px; padding: 2px 8px; font-size: 13px; }
-  .styles { top: 8px; right: 8px; width: 224px; }
+  .styles { top: 8px; right: calc(8px + var(--exit-room-left, 0px)); width: 224px; }
   .styles .tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
   .views { right: auto; left: 8px; bottom: 8px; max-width: calc(100% - 248px); }
   .views .tools-name, .views .wide, .hint { display: none; }
   .style-note { top: auto; bottom: 72px; left: 16px; right: auto; text-align: left; font-size: 12px; max-width: 30ch; }
   .panel, .legend { top: 8px; left: 8px; right: auto; width: 272px; max-height: calc(100% - 80px); }
-  .viewer-work .running { right: 240px; top: 8px; bottom: auto; }
+  .viewer-work .running { right: calc(240px + var(--exit-room-left, 0px)); top: 8px; bottom: auto; }
   .viewer-work:has(.panel:not([hidden])) .style-note { display: none; }
   .size-bar { bottom: auto; top: 8px; left: 8px; max-width: 272px; }
   .size-bar button { min-height: 44px; }
   .pick { left: 8px; bottom: 72px; max-width: 272px; max-height: calc(100% - 80px); overflow: auto; }
-  .focusbar { top: 8px; right: 240px; max-width: calc(100% - 256px); }
+  .focusbar { top: 8px; right: calc(240px + var(--exit-room-left, 0px)); max-width: calc(100% - 256px - var(--exit-room-left, 0px)); }
 }

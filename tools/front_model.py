@@ -75,6 +75,11 @@ def hit_plate(plates):
     return min((p for p in plates if p['kind'] == 'WHOLE'), key=lambda p: math.dist((p['y'], p['z']), HIT_NEAR_M))
 
 
+def lance_radii(spec):
+    """The middle lance and the others stand on differently sloped places of the dome."""
+    return 0.0, spec['forward_shield']['lance_set']['outer_radius_m']
+
+
 def layers(spec, store):
     """Both layers share one plate, one sixth of the face and the frame. The far layer's struck sixth comes in two parts: the struck plate and the rest."""
     everyone = front_facing.plates(spec); struck = hit_plate(everyone); sixth = struck['sector']
@@ -84,7 +89,8 @@ def layers(spec, store):
                   middle=store.mesh('plate_middle', front_facing.sector_mesh(spec, 0)), sixth=store.mesh('plate_sixth', front_facing.sector_mesh(spec, 1)),
                   rim=store.mesh('rim_guard', front_facing.rim_guard_mesh(spec)))
     rows = [dict(index=q['index'], aft_x=q['aft_hub'], front_x=q['front_hub'], travel_m=front_lances.layer_travel_m(spec, q), standoff_m=q['standoff'],
-                 collars=store.mesh(f"collars_{q['index']}", front_lances.layer_collar_mesh(spec, q)), lance_collar=store.mesh(f"lance_collar_{q['index']}", front_facing.collar_mesh(spec, q)), **shared)
+                 collars=store.mesh(f"collars_{q['index']}", front_lances.layer_collar_mesh(spec, q)), 
+                 lance_collars=[store.mesh(f"lance_collar_{q['index']}_{k}", front_facing.collar_mesh(spec, q, r)) for k, r in enumerate(lance_radii(spec))], **shared)
             for q in fsh.disruptor_layers(spec)]
     rows[-1].update(struck_sixth=sixth, skin_middle=store.mesh('skin_middle', front_facing.sensor_skin_mesh(spec, 0)), skin_sixth=store.mesh('skin_sixth', front_facing.sensor_skin_mesh(spec, 1)),
                     struck_rest=store.mesh('struck_rest', fsh.merged([front_facing.plate_mesh(spec, p) for p in rest] + lips)))
@@ -102,7 +108,8 @@ def magazine(spec, store):
 
 
 def lances(spec, store):
-    return dict(axes=[[a['y'], a['z']] for a in front_lances.axes(spec)], canister=store.mesh('canister', front_lances.canister_mesh(spec)),
+    return dict(axes=[dict(y=a['y'], z=a['z'], turn=a['azimuth'], x=-a['set_back_m'], collar_x=-a['sag_m']) for a in front_lances.axes(spec)],
+                canisters=[store.mesh(f'canister_{k}', front_lances.canister_mesh(spec, r)) for k, r in enumerate(lance_radii(spec))],
                 stages=[dict(mesh=store.mesh(f"stage_{q['index']}", front_lances.stage_mesh(spec, q)), travel_m=q['travel_m']) for q in front_lances.stages(spec)],
                 tip=dict(mesh=store.mesh('lance_tip', front_lances.tip_mesh(spec)), travel_m=front_lances.tip(spec)['travel_m']), tip_x=front_lances.tip(spec)['x1'])
 
@@ -149,7 +156,7 @@ def side_outline(spec):
     for q in fsh.disruptor_layers(spec):
         travel = front_lances.layer_travel_m(spec, q)
         layers.append(dict(x_nose=fsh.layer_x(spec, q, 0.0)[1] + travel, x_rim=fsh.layer_x(spec, q, st['shield_r'])[1] + travel, standoff_m=q['standoff'] + travel))
-    return (dict(face_x=st['face'], cone_r=st['cone_r'], rim_x=st['rim_face'], rim_aft_x=st['truss_aft'], layers=layers),
+    return (dict(face_x=st['face'], profile=part_drawings.measures(spec)['front_dome'], rim_x=st['rim_face'], rim_aft_x=st['truss_aft'], layers=layers),
             dict(root_x=st['face'], tip_x=st['lance_tip_extended'], z=sorted({round(a['z'], 3) for a in front_lances.axes(spec)})))
 
 
@@ -160,7 +167,7 @@ def shield(spec, store):
     ribs = [front_lances.strut_mesh(a, b, frame['member_radius'], 6) for spoke in frame['spokes'] for _, line in spoke['members'] for a, b in zip(line, line[1:])]
     cover = reconciled.config(spec)['rim_cover']
     return dict(skin=store.mesh('shield_skin', fsh.shield_skin_mesh(spec)), rim=store.mesh('shield_rim', rim), neck=[neck['x0'], neck['x1'], neck['radius']],
-                nose=dict(x=st['face'], radius=fsh.cone_start_radius(spec)), rim_x=st['rim_face'], radius_m=fsh.shield_radius(spec), hull_x=fsh.stations(spec)['spine_end'],
+                hub=store.mesh('shield_hub', fsh.hub_skin_mesh(spec)), nose_x=st['face'], dome_radius_m=fsh.dome_radius_m(spec), rim_x=st['rim_face'], radius_m=fsh.shield_radius(spec), hull_x=fsh.stations(spec)['spine_end'],
                 truss=store.mesh('truss', fsh.merged(ribs)),
                 cover=dict(x=reconciled.rim_cover_x(spec), r=[cover['bands_m'][0], cover['bands_m'][-1]], openings=[list(o) for o in reconciled.beam_openings(spec)]))
 
@@ -169,7 +176,7 @@ def whole_ship(spec):
     """The ship behind the shield in plain solids, for the pictures of the turn and of braking."""
     m = part_drawings.measures(spec)
     return dict(spine_r=m['spine_r'], blades_deg=m['blade_deg'], blade_x=[m['blade_aft_x'], m['blade_front_x'], m['cool_front_x']], blade_r=m['blade_r'], ring_x=[m['ring_x'], m['ring_x'] + m['ring_step_m']], ring_r=m['ring_r'],
-                stern_x=m['stern_x'], stern_r=m['stern_r'], engine_x=m['engine_x'], engine_r=m['engine_r'], engine_z=m['engine_z'], tanks=[dict(y=t['y'], z=t['z'], r=t['a'], x=[t['x0'], t['x1']]) for t in m['tanks']])
+                stern_dome=[p for p in m['stern_dome'] if p[1] >= 0], engine_x=m['engine_x'], engine_r=m['engine_r'], engine_z=m['engine_z'], tanks=[dict(y=t['y'], z=t['z'], r=t['a'], x=[t['x0'], t['x1']]) for t in m['tanks']])
 
 
 def model(spec):

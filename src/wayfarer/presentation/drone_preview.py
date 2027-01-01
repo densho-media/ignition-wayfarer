@@ -1,12 +1,13 @@
 """Review renders of the maintenance-drone body family (docs/ACCESSORIES.md; build/drone_bodies.py first).
 
   blender --background --factory-startup --python-exit-code 1 --python src/wayfarer/presentation/drone_preview.py -- \
-      --out <dir> [--views lineup classes closeups review cradles] [--only DR-EVA-03 ...] [--quality draft|material|review] [--size 1280 800]
+      --out <dir> [--views lineup classes closeups review cradles cards] [--only DR-EVA-03 ...] [--quality draft|material|review] [--size 1280 800]
 
 Opens the saved assets/drones/WF_DRONE_<ID>.blend files in memory (never saves): `lineup` puts every class at one scale beside a 1.80 m
 scale post (the suited instructor if assets/characters/WF_EVA_INSTRUCTOR.blend exists); `classes` renders each class stowed on its
 review stand and at a working keyframe of its main action; `closeups` the GU-SIF dock, tool changer and recovery fittings. Labels name
-classes and functions, never performance values (all OPEN).
+classes and functions, never performance values (all OPEN). `cards` are the wordless pictures of the Equipment page, each machine at work on a
+near-black ground (tools/equipment_cards.py packs them).
 """
 import argparse
 import math
@@ -22,6 +23,10 @@ import drone_bodies as db
 from drone_bodies_render import apply_pose, camera, label, note, render_setup, shoot   # noqa: E402  (shared render helpers)
 
 MAIN = db.MAIN
+CARD_FILL = .74
+CARD_ACTION = MAIN | {'DR-FIX-01': ('capture', 3.0), 'DR-FIX-02': ('capture', 4.0)}
+CARD_VIEW_DEG = {'DR-IVA-01': (-38, 16), 'DR-IVA-02': (-42, 22), 'DR-IVA-03': (-38, 24), 'DR-EVA-01': (-48, 24), 'DR-EVA-02': (-40, 22),
+                 'DR-EVA-03': (-46, 22), 'DR-EVA-04': (-46, 20), 'DR-FIX-01': (-60, 12), 'DR-FIX-02': (-60, 12)}
 
 
 def ident(cid):
@@ -57,6 +62,30 @@ def key_values(b, action, t):
         if fr <= round(t*db.FPS):
             best = vals
     return best or {}
+
+
+def card_light():
+    suns = {'Key': ((48, 0, 62), 4.6, (1.0, .90, .78)), 'Fill': ((62, 0, -52), .55, (.72, .82, 1.0)), 'Rim': ((-62, 0, -20), 5.0, (.62, .78, 1.0))}
+    for name, (angles, energy, colour) in suns.items():
+        o = bpy.data.objects[name]; o.rotation_euler = [math.radians(a) for a in angles]; o.data.energy = energy; o.data.color = colour
+    background = bpy.context.scene.world.node_tree.nodes['Background']
+    background.inputs['Color'].default_value = (.003, .004, .006, 1)
+
+
+def darken_stand():
+    dark = bpy.data.materials.new('Card_Stand'); dark.use_nodes = True
+    surface = dark.node_tree.nodes['Principled BSDF']; surface.inputs['Base Color'].default_value = (.035, .04, .05, 1); surface.inputs['Roughness'].default_value = .55
+    for o in bpy.context.scene.objects:
+        if o.get('review_fixture') and o.type == 'MESH' and max(o.dimensions) > .8 and min(o.dimensions) < .03:
+            o.data.materials.clear(); o.data.materials.append(dark)
+
+
+def frame_machine(margin):
+    scene = bpy.context.scene; bpy.context.view_layer.update()
+    points = [o.matrix_world @ Vector(c) for o in scene.objects if o.type == 'MESH' and not o.get('review_fixture') and not o.hide_render for c in o.bound_box]
+    place, _ = scene.camera.camera_fit_coords(bpy.context.evaluated_depsgraph_get(), [v for p in points for v in p])
+    centre = sum(points, Vector())/len(points)
+    scene.camera.location = place+(place-centre)*(1/margin-1)
 
 
 def clear():
@@ -147,6 +176,11 @@ def main():
             note(f"{cid} {b.title} · {c['active']} active + {c['reserve']} reserve · {act} (SIMULATION_ONLY) · {size} · "
                  'PROTOTYPE L4, NOT INTEGRATED (DGT-017 HOLD) · GU-SIF proposed (DGT-012 HOLD) · performance OPEN')
             camera(sc_, sext*2.4, -52, 24, lens=50); shoot(out/f'review_{ident(cid)}.png')
+    if 'cards' in args.views:
+        for cid in order:
+            b = B[cid]; clear(); render_setup(args.size, args.quality); card_light(); E = append(cid, fixture='travel' in b.nodes); darken_stand()
+            action, seconds = CARD_ACTION[cid]; apply_pose(b, E, key_values(b, action, seconds))
+            camera((0, 0, 0), 3, *CARD_VIEW_DEG[cid], lens=60); frame_machine(CARD_FILL); shoot(out/f'{cid.lower()}.png')
     if 'cradles' in args.views:                                  # the PROTOTYPE docking cradles on the review stands, seen low from the crew side
         for cid in [c for c in order if c in ('DR-EVA-01', 'DR-EVA-02', 'DR-EVA-03')]:
             b = B[cid]; clear(); render_setup(args.size, args.quality); E = append(cid); apply_pose(b, E, {})

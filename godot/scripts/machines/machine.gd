@@ -13,7 +13,6 @@ var reach_m := 1.75                     # from the middle of the bay, at the dec
 var sign_above_deck_m := 1.95
 var sign_turns := true
 var stops_with := [0]                   # the levers that stop it altogether, for the check
-var stands_in := ""                     # a part of the ship at the place of a bay that is not built yet: checks and previews find the panel there
 var sign_faces_x := 0.0                 # -1 or 1 along the ship where the sign does not look towards the middle of the ring
 var live: WfLiveRing
 var fire_practice: WfFireDrill = null    # where its bay can close and be flooded alone

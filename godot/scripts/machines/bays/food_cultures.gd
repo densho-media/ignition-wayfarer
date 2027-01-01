@@ -14,7 +14,6 @@ func _init() -> void:
 	name = "Culture bay"
 	icon = "science"
 	bay = "Prod_RA_CULT_Yeast"
-	stands_in = "Ring_1_Circ_Light_2_16"
 
 func runs() -> bool:
 	return with_a_meal

@@ -31,6 +31,7 @@ VIEWS = {
     'tail': ((-.42, -.72, .46), (0, -.16, .06), CLOSE_FOV_DEG, 'stowed'),
     'dock_face': ((-.50, .52, -.72), (0, 0, .02), CLOSE_FOV_DEG, 'stowed'),
     'top': ((0, 0, 1.0), (0, 0, 0), CLOSE_FOV_DEG, 'stowed'),
+    'card': ((1.05, 1.35, .62), (0, .10, .09), 19, 'ready'),
     'far_8m': ((3.4, 5.6, 4.4), (0, 0, .05), PLAYER_FOV_DEG, 'stowed'),
 }
 
@@ -80,9 +81,13 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--blend', type=Path, default=ROOT/'assets/characters/WF_EVA_DRONE.blend'); ap.add_argument('--views', nargs='*', default=list(VIEWS))
     ap.add_argument('--size', type=int, nargs=2, default=(960, 600)); ap.add_argument('--samples', type=int, default=48)
-    ap.add_argument('--far-version', action='store_true'); a = ap.parse_args(argv)
+    ap.add_argument('--far-version', action='store_true')
+    ap.add_argument('--near-black', action='store_true', help='the ground of the website pictures'); a = ap.parse_args(argv)
     bpy.ops.wm.open_mainfile(filepath=str(a.blend.resolve())); a.out.mkdir(parents=True, exist_ok=True)
     cam = studio(a.size, a.samples); show_only(a.far_version); rig = bpy.data.objects['RIG_EVA_DRONE']
+    if a.near_black:
+        bpy.context.scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = .03
+        bpy.data.lights['KEY'].energy = 7.0; sun('RIM', (.4, 1.0, -.5), 4.0, 3.0)
     for view in a.views:
         eye, target, fov, arm_pose = VIEWS[view]; pose(rig, arm_pose); look(cam, eye, target, fov)
         bpy.context.scene.render.filepath = str((a.out/f'{view}{"_far" if a.far_version else ""}.png').resolve()); bpy.ops.render.render(write_still=True)

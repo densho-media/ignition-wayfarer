@@ -1,6 +1,6 @@
 class_name WfAtlasSheet
 extends WfTrainingConsole
-## The Atlas as a picture: both rings with the explored bays lit and the rules beside them, and each rule as a scene in which a visitor tries to
+## The Atlas as a picture: both rings with the explored bays lit and a disc for each rule at its bay, and each rule as a scene in which a visitor tries to
 ## break it. Any rule can be picked up, met or not. Use does what the marked place does, Esc goes a step back.
 
 signal left
@@ -67,7 +67,7 @@ func _show_the_map() -> void:
 	var choices := []
 	for i in atlas.rules.size():
 		var shown: WfAtlasRule = atlas.rules[i]
-		var place := WfMenuPlace.make(shown.name, shown.icon, WfAtlasMapPicture.spot_of(shown), shown.room.left(1).to_upper() + shown.room.substr(1),
+		var place := WfMenuPlace.make(shown.name, shown.icon, WfAtlasMapPicture.spot_of(shown), "",
 			WfMenuPlace.Tone.ON if atlas.is_met(shown) else WfMenuPlace.Tone.PLAIN if atlas.can_be_met(shown) else WfMenuPlace.Tone.OFF)
 		choices.append([place, pick_up.bind(shown)])
 	var next := atlas.rules.find_custom(func(shown): return not _picked.has(shown))

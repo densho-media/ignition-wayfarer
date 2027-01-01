@@ -941,17 +941,16 @@ eye_seam_overlap_m = 0.05
 eye_window_inset_m = 0.40
 eye_window_thickness_m = 0.05
 
-# Front protection of 2026-12-27 (issues 91 and 90; study lab/studies/front-protection): a 30 degree cone with a flat nose, seven telescoping
-# Dust Lances and two sacrificial layers parallel to the cone. The rim stays where it was and the nose grows forward, so the source crown depth
+# Front protection of 2026-12-27 (issues 91 and 90; study lab/studies/front-protection): one even dome (2026-12-31, before it a cone with a flat
+# nose of the same depth), seven telescoping Dust Lances and two sacrificial layers of the same shape. The rim stays where it was and the nose grows forward, so the source crown depth
 # (forward_defense.shield_profile, ~3 m WORKING) is a declared study deviation until the owner rows are updated. Fields, guns and the veil
 # count zero in every protection number. The outer-Eye well studies (eye_placement.variant) drop these tables and keep the shallow shield.
-[forward_shield.steep_cone]
+[forward_shield.dome]
 status = "PROTOTYPE"
-slope_deg = 30.0
-crown_depth_m = 12.0
+crown_depth_m = 12.0           # with r 45 m a sphere of 90.375 m radius, 29.9 degrees steep at the rim; the Stern Shield is a cap of the same sphere
 
-# Values of forward_shield.prototype that the steep shield replaces. The housing band behind the rim stays, closed: it holds the energy stores of the guns.
-[forward_shield.steep_cone.prototype]
+# Values of forward_shield.prototype that the dome replaces. The housing band behind the rim stays, closed: it holds the energy stores of the guns.
+[forward_shield.dome.prototype]
 crown_axial_m = 3.6
 
 [forward_shield.lance_set]
@@ -1000,19 +999,23 @@ film_packing_kg_m3 = 700.0      # thin film pressed flat, half as dense as the s
 lid_leaf_count = 8
 lid_open_deg = 105.0
 
-# Closed front plates (issue 96): one lattice of six-sided plates over the whole face of both layers, so that no joint line, hole or dark field is left.
+# The plate system of both shields (issue 96; one curve and three sizes since 2026-12-31, shield_plates.py): regular six-sided plates over the whole face, so
+# that a broken one comes out alone and a spare fits. A sphere cannot be covered with equal hexagons, so the joints differ: one size would need up to
+# 0.45 m, three sizes at most 0.17 m; the lip behind each joint closes it. Every spare is of the largest size and is trimmed on board.
 # 0.62 kg/m2 is what lab/studies/front-protection counts for one layer; two thin carbon skins with a light filling reach it at the drawn thickness.
 [forward_shield.front_plates]
 status = "PROTOTYPE"
 unit = "m"
 plates_to_outer_lance = 4
-joint_m = 0.02
+size_count = 3
+joint_m = 0.02                 # the tightest joint: room for thermal growth
+widest_joint_m = 0.17
 lip_m = 0.06
-smallest_share = 0.35
+smallest_share = 0.12          # a smaller piece at an edge is left out; the edge guard or port frame covers its place
 collar_width_m = 0.22
 collar_height_m = 0.10
 collar_slide_gap_m = 0.03
-rim_cover_m = 0.25
+rim_cover_m = 0.65
 areal_mass_kg_m2 = 0.62
 skin_m = 7.0e-5
 skin_density_kg_m3 = 1800.0
@@ -3594,14 +3597,14 @@ equipment_kg = { room = 1000.0, machine = 3300.0, farm = 1900.0, exit = 1600.0, 
 already_turning = ["Clinic", "Air bay", "Heat bay", "Water bay", "Waste bay", "Culture bay", "Mushroom bay", "Leaf and fruit farm", "Staple farm", "Safety kit", "Balance bay"]
 ring_a = [
   { at_deg = 0, name = "Berths", state = "built" },
-  { at_deg = 15, name = "Quiet cabins", kind = "room", step = 3, state = "closed" },
+  { at_deg = 15, name = "Quiet cabins", kind = "room", step = 3, state = "open", map = "Quiet cabins" },
   { at_deg = 30, name = "Lookout", state = "built" },
-  { at_deg = 45, name = "Atlas", kind = "room", step = 3, state = "closed" },
+  { at_deg = 45, name = "Atlas", kind = "room", step = 3, state = "open", map = "Atlas" },
   { at_deg = 60, part = "a", name = "Exit stores", kind = "half", step = 1, state = "open", map = "Ring exit" },
   { at_deg = 60, part = "b", name = "Exit control post", kind = "half", step = 1, state = "open", map = "Ring exit" },
   { at_deg = 75, part = "near", name = "Ring exit", kind = "exit", step = 1, state = "open", map = "Ring exit" },
-  { at_deg = 75, part = "rest", name = "Gym", kind = "room", step = 3, state = "closed" },
-  { at_deg = 90, name = "Clinic", kind = "room", step = 3, state = "closed" },
+  { at_deg = 75, part = "rest", name = "Gym", kind = "room", step = 3, state = "open", map = "Gym" },
+  { at_deg = 90, name = "Clinic", kind = "room", step = 3, state = "open", map = "Clinic" },
   { at_deg = 105, name = "Power bay", kind = "machine", step = 2, state = "open", map = "Power bay" },
   { at_deg = 120, name = "Workshop, medical, operations", state = "built" },
   { at_deg = 135, name = "Balance bay", kind = "machine", step = 2, state = "open", map = "Balance bay" },
@@ -3611,46 +3614,46 @@ ring_a = [
   { at_deg = 180, part = "b", name = "Safety kit", kind = "half", step = 2, state = "open", map = "Safety kit" },
   { at_deg = 195, name = "Water bay", kind = "machine", step = 2, state = "open", map = "Water bay" },
   { at_deg = 210, name = "Waste bay", kind = "machine", step = 2, state = "open", map = "Waste bay" },
-  { at_deg = 225, name = "Culture bay", kind = "machine", step = 3, state = "closed" },
+  { at_deg = 225, name = "Culture bay", kind = "machine", step = 3, state = "open", map = "Culture bay" },
   { at_deg = 240, name = "Garden and mess", state = "built" },
-  { at_deg = 255, name = "Leaf and fruit farm", kind = "farm", step = 3, state = "closed" },
-  { at_deg = 270, name = "Staple farm", kind = "farm", step = 3, state = "closed" },
-  { at_deg = 285, name = "Mushroom bay", kind = "machine", step = 3, state = "closed" },
-  { at_deg = 300, part = "a", name = "Pantry", kind = "pantry", step = 3, state = "closed" },
-  { at_deg = 300, part = "b", name = "Pantry", kind = "pantry", step = 3, state = "closed" },
-  { at_deg = 315, name = "Galley", kind = "room", step = 3, state = "closed" },
-  { at_deg = 330, name = "Long table", kind = "room", step = 3, state = "closed" },
-  { at_deg = 345, name = "Wash and laundry", kind = "room", step = 3, state = "closed" },
+  { at_deg = 255, name = "Leaf and fruit farm", kind = "farm", step = 3, state = "open", map = "Leaf and fruit farm" },
+  { at_deg = 270, name = "Staple farm", kind = "farm", step = 3, state = "open", map = "Staple farm" },
+  { at_deg = 285, name = "Mushroom bay", kind = "machine", step = 3, state = "open", map = "Mushroom bay" },
+  { at_deg = 300, part = "a", name = "Pantry", kind = "pantry", step = 3, state = "open", map = "Pantry" },
+  { at_deg = 300, part = "b", name = "Pantry", kind = "pantry", step = 3, state = "open", map = "Pantry" },
+  { at_deg = 315, name = "Galley", kind = "room", step = 3, state = "open", map = "Galley" },
+  { at_deg = 330, name = "Long table", kind = "room", step = 3, state = "open", map = "Long table" },
+  { at_deg = 345, name = "Wash and laundry", kind = "room", step = 3, state = "open", map = "Wash and laundry" },
 ]
 ring_b = [
   { at_deg = 0, name = "Berths", state = "built" },
-  { at_deg = 15, name = "Robocrat dock", kind = "room", step = 4, state = "closed" },
-  { at_deg = 30, name = "Signal room", kind = "room", step = 4, state = "closed" },
-  { at_deg = 45, name = "Ship brain", kind = "machine", step = 4, state = "closed" },
-  { at_deg = 60, part = "a", name = "Exit stores", kind = "half", step = 4, state = "closed" },
-  { at_deg = 60, part = "b", name = "Exit control post", kind = "half", step = 4, state = "closed" },
-  { at_deg = 75, part = "near", name = "Ring exit", kind = "exit", step = 4, state = "closed" },
-  { at_deg = 75, part = "rest", name = "Spin lab", kind = "room", step = 4, state = "closed" },
+  { at_deg = 15, name = "Robocrat dock", kind = "room", step = 4, state = "open", map = "Robocrat dock" },
+  { at_deg = 30, name = "Signal room", kind = "room", step = 4, state = "open", map = "Signal room" },
+  { at_deg = 45, name = "Ship brain", kind = "machine", step = 4, state = "open", map = "Ship brain" },
+  { at_deg = 60, part = "a", name = "Exit stores", kind = "half", step = 4, state = "open", map = "Ring exit" },
+  { at_deg = 60, part = "b", name = "Exit control post", kind = "half", step = 4, state = "open", map = "Ring exit" },
+  { at_deg = 75, part = "near", name = "Ring exit", kind = "exit", step = 4, state = "open", map = "Ring exit" },
+  { at_deg = 75, part = "rest", name = "Spin lab", kind = "room", step = 4, state = "open", map = "Spin lab" },
   { at_deg = 90, name = "Navigation room, chart", kind = "room", step = 1, state = "open", map = "Navigation" },
   { at_deg = 105, name = "Navigation room, watch", kind = "room", step = 1, state = "open", map = "Navigation" },
   { at_deg = 120, name = "Workshop, medical, operations", state = "built" },
-  { at_deg = 135, name = "Fabrication bay", kind = "machine", step = 4, state = "closed" },
-  { at_deg = 150, name = "Lattice lab", kind = "room", step = 4, state = "closed" },
-  { at_deg = 165, name = "Drone dock", kind = "room", step = 4, state = "closed" },
-  { at_deg = 180, part = "a", name = "Safety kit", kind = "half", step = 4, state = "closed" },
-  { at_deg = 180, part = "b", name = "Safety kit", kind = "half", step = 4, state = "closed" },
-  { at_deg = 195, name = "Heat bay", kind = "machine", step = 4, state = "closed" },
-  { at_deg = 210, name = "Air bay", kind = "machine", step = 4, state = "closed" },
-  { at_deg = 225, name = "Culture bay", kind = "machine", step = 4, state = "closed" },
+  { at_deg = 135, name = "Fabrication bay", kind = "machine", step = 4, state = "open", map = "Fabrication bay" },
+  { at_deg = 150, name = "Lattice lab", kind = "room", step = 4, state = "open", map = "Lattice lab" },
+  { at_deg = 165, name = "Drone dock", kind = "room", step = 4, state = "open", map = "Drone dock" },
+  { at_deg = 180, part = "a", name = "Safety kit", kind = "half", step = 4, state = "open", map = "Safety kit" },
+  { at_deg = 180, part = "b", name = "Safety kit", kind = "half", step = 4, state = "open", map = "Safety kit" },
+  { at_deg = 195, name = "Heat bay", kind = "machine", step = 4, state = "open", map = "Heat bay" },
+  { at_deg = 210, name = "Air bay", kind = "machine", step = 4, state = "open", map = "Air bay" },
+  { at_deg = 225, name = "Culture bay", kind = "machine", step = 4, state = "open", map = "Culture bay" },
   { at_deg = 240, name = "Garden and mess", state = "built" },
-  { at_deg = 255, name = "Leaf and fruit farm", kind = "farm", step = 4, state = "closed" },
-  { at_deg = 270, name = "Water bay", kind = "machine", step = 4, state = "closed" },
-  { at_deg = 285, name = "Power bay", kind = "machine", step = 4, state = "closed" },
-  { at_deg = 300, part = "a", name = "Pantry", kind = "pantry", step = 4, state = "closed" },
-  { at_deg = 300, part = "b", name = "Pantry", kind = "pantry", step = 4, state = "closed" },
-  { at_deg = 315, name = "Burn deck", kind = "room", step = 4, state = "closed" },
-  { at_deg = 330, name = "Balance bay", kind = "machine", step = 4, state = "closed" },
-  { at_deg = 345, name = "Wash and laundry", kind = "room", step = 4, state = "closed" },
+  { at_deg = 255, name = "Leaf and fruit farm", kind = "farm", step = 4, state = "open", map = "Leaf and fruit farm" },
+  { at_deg = 270, name = "Water bay", kind = "machine", step = 4, state = "open", map = "Water bay" },
+  { at_deg = 285, name = "Power bay", kind = "machine", step = 4, state = "open", map = "Power bay" },
+  { at_deg = 300, part = "a", name = "Pantry", kind = "pantry", step = 4, state = "open", map = "Pantry" },
+  { at_deg = 300, part = "b", name = "Pantry", kind = "pantry", step = 4, state = "open", map = "Pantry" },
+  { at_deg = 315, name = "Burn deck", kind = "room", step = 4, state = "open", map = "Burn deck" },
+  { at_deg = 330, name = "Balance bay", kind = "machine", step = 4, state = "open", map = "Balance bay" },
+  { at_deg = 345, name = "Wash and laundry", kind = "room", step = 4, state = "open", map = "Wash and laundry" },
 ]
 
 # HELM-001 (film-set review 2026-12-24, issues 51 and 60): the walk-in helm room (helm_room.py). A new space, PROTOTYPE throughout.
@@ -7017,27 +7020,39 @@ rest_pose = "STOWED"           # all stages nested aft of the hub; deployed tip 
 
 [reconciled.stern_shield]
 status = "CANDIDATE"
-source = "lab/variants/whole-ship-dust-protection variant.py PARAMS (#66 C37K) with #78 A7 (C/SiC frame)"
-x_m = -186.0                   # 6.76 m aft of the Crown hub aft face (DUST-4 NOMINAL stand-off), aft of the stowed Lance tip
-bands_m = [1.0, 6.5, 12.6, 18.6, 24.6, 30.8, 37.6]
-segment_arc_m = 6.5            # one EVA-drone or crawler lift per segment (B4)
-panel_thickness_m = 0.06       # drawn C/C bumper panel with its edge frame
+source = "lab/variants/whole-ship-dust-protection variant.py PARAMS (#66 C37K) with #78 A7 (C/SiC frame); since 2026-12-31 a cap of the Bow Shield's sphere with the same plates (stern_shield.py)"
+apex_x_m = -189.0              # middle of the dome; the rim lies 8.2 m ahead of it, aft of the stowed Lance tip everywhere
+outer_r_m = 37.6
+least_stand_off_m = 6.76       # from the Crown hub aft face (DUST-4 NOMINAL)
 engine_envelope_r_m = 11.44    # MODEL (#66): the engine leaves aft through its port
 port_margin_m = 0.5
+port_frame_segments = 24
+port_frame_width_m = 0.95      # wide enough to hide the trimmed plate edges and the places of pieces too small to fit
+port_frame_height_m = 0.24
+port_frame_depth_m = 0.55
+port_frame_seat_m = 0.15       # the trimmed plates end this far outside the clear opening
+edge_guard_segments = 36
+edge_guard_width_m = 0.85
+edge_guard_height_m = 0.20
+edge_guard_depth_m = 0.40
+edge_guard_seat_m = 0.15
+frame_joint_m = 0.03
 lance_port_r_m = 1.0
-frame_offset_m = 0.35          # hoops, spokes and the hub ring stand forward of the panels
+frame_gap_m = 0.10             # hoops, spokes and the hub ring stand this far ahead of the plates
 hub_ring = { r_m = 6.5, tube_r_m = 0.08 }
 hoops = [{ r_m = 12.6, tube_r_m = 0.08 }, { r_m = 18.6, tube_r_m = 0.08 }, { r_m = 24.6, tube_r_m = 0.08 }, { r_m = 30.8, tube_r_m = 0.12 }, { r_m = 37.6, tube_r_m = 0.12 }]
 spokes = { n = 4, tube_r_m = 0.4 }
-posts = { n = 8, tube_r_m = 0.08, foot_r_m = 4.5 }
+posts = { n = 8, tube_r_m = 0.12, foot_r_m = 4.5 }
+braces = { head_r_m = 18.6, tube_r_m = 0.16 }   # from the posts' feet to each spoke; between the engines
 frame_material = "C/SiC"       # #78 A7: CFRP is not tenable at about 1,590 K
 
 [reconciled.rim_cover]
 status = "CANDIDATE"
+segment_arc_m = 6.5            # one EVA-drone or crawler lift per segment (B4)
 source = "lab/studies/front-protection braking.py (issue 86): replaces the free-standing ring of 84 panels at x 155"
-aft_of_rim_m = 0.30            # closes the back of the Bow Shield's rim; 3.8 m ahead of it the skin at r 45, 7.9 m at r 37.4 because the cone is steep
+aft_of_rim_m = 0.30            # closes the back of the Bow Shield's rim; 3.8 m ahead of it the skin at r 45, 7.6 m at r 37.6 because the dome is steep there
 bands_m = [37.4, 41.0, 44.6]
-panel_thickness_m = 0.06       # drawn C/C bumper panel with its edge frame, the Stern Shield's sheet
+panel_thickness_m = 0.06       # drawn C/C bumper panel with its edge frame
 hoops = [{ r_m = 37.4, tube_r_m = 0.08 }, { r_m = 41.0, tube_r_m = 0.08 }, { r_m = 44.6, tube_r_m = 0.08 }]
 frame_offset_m = 0.14
 rib_tube_r_m = 0.08
@@ -7053,13 +7068,25 @@ sleeve_gap_m = 0.05
 [reconciled.engine_armour]
 status = "CANDIDATE"
 source = "#66 C37K cowl armour with #78 R1 A6 (inner edge r 4.35 to 5.0 m; the band joins the Crown-face facing)"
-cowl_x_m = -199.85             # 0.16 m aft of the L4 aft face in NARROW; inside the 390 m envelope
-r_in_m = 5.0                   # hottest band 2,225 K against the 2,400 K ceiling (Track F, #78)
-r_out_m = 11.44
+# The collar of each engine since 2026-12-31 (engine_collar.py), about the engine's own axis, x in the engine's frame. The exhaust opening keeps r 5.0: hottest band
+# 2,225 K against the 2,400 K ceiling (Track F, #78). The outline rolls over the last magnet coil and ends at the rim that covers the opening of the Stern Shield.
+petal_outline_m = [[-31.345, 5.0], [-31.545, 6.0], [-31.705, 7.2], [-31.825, 8.5], [-31.875, 9.4], [-31.875, 10.2], [-31.765, 10.9], [-31.525, 11.5], [-31.145, 12.0], [-30.565, 12.44]]
+petals = 16
 thickness_m = 0.02661
-plates = 16
-lip = { r_out_m = 12.44, thickness_m = 0.04 }
-crown_face = { x_m = -191.30, r_in_m = 2.15, plates = 10 }
+row_joint_r_m = 7.6            # the inner row ends ahead of the flanges of the last coil
+joint_m = 0.05                 # a 4.9 m petal grows about 4 cm between cold and 2,200 K; a strip behind each joint closes it
+strip_gap_m = 0.006
+strip_width_m = 0.24
+strip_end_m = 0.03             # the strip stops this far short of either end of its petal
+lock_r_m = [6.3, 11.2]
+lock_radius_m = 0.17
+lock_height_m = 0.035
+witness_r_m = 8.6
+cover_aft_of_hardware_max_m = 0.06   # a cover over the last coil's flange has to end a little behind it
+last_coil = { r_m = 9.9, aft_x_m = -31.835, body_aft_x_m = -31.765, flange_deg = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5] }   # L4 with its joint flanges as drawn
+rim_ring = { width_m = 0.30, depth_m = 0.35 }
+throat = { segments = 16, edge_width_m = 0.30, depth_m = 1.2 }
+inner_face = { x_m = -23.10, r_in_m = 3.30, r_out_m = 5.0, plates = 8, frame_width_m = 0.22, frame_height_m = 0.10, injector_r_out_m = 3.1, first_coil_r_in_m = 5.78 }   # aft of the coil shield, round the hydrogen injector ring
 
 [reconciled.strike_net]
 status = "CANDIDATE"

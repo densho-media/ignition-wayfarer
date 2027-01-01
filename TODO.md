@@ -167,9 +167,10 @@ close-up, regression check, MODEL/TODO and Model Status update.
   equipment release (no machine list is selected, so a station would be a guess).
   Helm room and lookout (`docs/MODEL.md` HELM-001, LOOK-001): built as PROTOTYPE. Left: helm shell structure, seals, air, cooling, fire
   protection and redundancy; the hoop's strength round the skylight, ring balance, shutter drive; both masses in the budget.
-  Ring bays (`docs/MODEL.md` RING-BAYS): ring exit, air bay and navigation room are open, furnished and joined to the suit room, the way outside
-  and the helm; the other places are named and shut, their packs switched off. Left: the next rooms; drive, seals and latches of the fronts and
-  the roof hatch, joints and fatigue of the collar round it, ring balance and the 473 t against the 330 t allowance.
+  Ring bays (`docs/MODEL.md` RING-BAYS): every bay of both rings is open, furnished and joined to one live ring, the crew's rounds,
+  the way outside and the helm. Left: duties of the crew in ring B's new bays; drive, seals and latches of the fronts, a hold for their upper leaves under thrust, and
+  the roof hatch, joints and fatigue of the collar round it, ring balance and the 473 t against the 330 t allowance
+  (every open item of the habitat: `references/evidence/whole_habitat.json`).
 
 ## X — After Project FORTRESS: carried-forward objectives (FORTRESS closed by the owner 2026-12-05 17:12Z)
 
@@ -674,7 +675,7 @@ physical item once, reuse existing envelopes and do not fund components twice. N
   contamination/pressure separation and SP-45's general-storeroom role; verify its aft-down entrance.
   **Done when:** selected equipment, stock, access and utilities fit and their source allocations close. S&E 42 fabrication/mining
   candidates remain studies until actually selected; no full industrial plant implied by the workshop proxy.
-  G01 allocation (2026-10-31): the SP-46 sealed waste point exists; a waste bay with dryer and press is ready but switched off (A 210°, #385), its quarantine and exhaust are not placed;
+  G01 allocation (2026-10-31): the SP-46 sealed waste point exists; a waste bay with dryer and press stands at A 210°, its quarantine and exhaust are not placed;
   spares stock and machine bays, shield repair stock (S29, with I/F12) and SP-49 suit support (after D04) wait here.
 
 - [ ] **G04 — Validate survival/failure coverage. AFTER G02/G03 and relevant F/H/I.** Reconcile S&E 38 requirements, 39 failure scenarios
@@ -799,7 +800,8 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   whole ship with the MMU-class backpack, pointer and the same map (`#exterior-tour`, docs/EVA_OPERATIONS.md). Left: the owner's hands-on
   tours on desktop and phone (both are the default starts since 2026-12-23, owner), the EVA's place and sun angle (22!A21 OPEN), presence (the helmet; the sound of #245 heard on a real phone), the frame time of the astronaut's shadow on real hardware; the hardened frame
   that crosses about 1 m above the EVA hatch (geometry unchanged, the runtime starts 3.25 m forward of it); the drawn EVA handrail, whose
-  hold positions are still absolute. **Done when:** a person completes both tours on
+  hold positions are still absolute. One map and one set of keys serve walk, spacewalk and helm, and a place picked on it leads across them
+  (docs/LOCOMOTION.md "The map"); left there: the passage between them without a scene change. **Done when:** a person completes both tours on
   desktop and phone and the owner accepts them.
 
 - [ ] **DS — Deadship integration (owner briefs 2026-11-12 to 2026-11-15). PHASES 2 AND 3 TECHNICALLY COMPLETE AND OWNER-ACCEPTED (2026-11-16, squashed onto main); PHASE 4 PARKED.** Report
@@ -855,10 +857,11 @@ candidates of all nine classes are separate accessory assets (docs/ACCESSORIES.m
   ship-side decision before they are refreshed.
   **Done when:** the owner adopts or changes the numbers and the review items have owner-accepted analyses.
 
-- [ ] **EVA-OPS — EVA Operations (PROTOTYPE, docs/EVA_OPERATIONS.md).** Built and checked headless (67 checks incl. a scripted First
+- [ ] **EVA-OPS — EVA Operations (PROTOTYPE, docs/EVA_OPERATIONS.md).** Built and checked headless (84 checks incl. a scripted First
   Flight and the magnetic boots). Open: owner review of the playable scene and of the RC-1 dock-channel cartridge and station rack (PROTOTYPE accessories);
-  hand-over-hand rail translation without thrust; Brow Games rules on the same bodies; nitrogen for more than one or two stops flown by hand
-  (a refill at the stops would need a source on the ship).
+  hand-over-hand rail translation without thrust; Brow Games rules on the same bodies; the ship's nitrogen stock that the refill drone's
+  bottles come from (no owner row), and the drone's flight bottle and bottle masses (PROTOTYPE); the transport drone's size, masses and
+  nitrogen (PROTOTYPE) and a repair task for its empty bed.
   **Done when:** the owner has flown it and accepted or changed the accessories, and the web build's EVA check passes.
 
 - [ ] **K04 — Finish accepted exterior and interior art (FUT-003). AFTER C01/K01; D06/G for affected rooms; F/H/I for affected hardware.**

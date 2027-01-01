@@ -23,7 +23,8 @@ const LOOKS := {
 	"engineer": {"figure": "engineer"},
 	"grower": {"figure": "trainee", "colour": Color(0.09, 0.21, 0.11), "kit": ["forearm_tablet"]},
 	"fabricator": {"figure": "engineer", "colour": Color(0.25, 0.09, 0.03), "kit": ["tool_belt"]},
-	"medic": {"figure": "trainee", "colour": Color(0.04, 0.23, 0.25), "kit": ["headset"]}}
+	"medic": {"figure": "trainee", "colour": Color(0.04, 0.23, 0.25), "kit": ["headset"]},
+	"medic_a": {"figure": "trainee", "colour": Color(0.04, 0.23, 0.25), "kit": ["headset"]}}
 
 class Member:
 	var id := ""
@@ -91,6 +92,8 @@ func _put_forward(m: Member, by_s: float) -> void:
 func step(dt: float) -> void:
 	_step_the_talk(dt)
 	for m in members:
+		if m.on_shift and host.bay_fronts.wanted_shut():
+			_leave_the_bay(m)
 		m.halted = m.on_shift and _halts(m, dt)
 		if not m.on_shift or m.halted or _speaks(m):
 			stood_still_s[m.id] += dt
@@ -107,7 +110,19 @@ func show_at_once() -> void:
 func _speaks(m: Member) -> bool:
 	return m == with and beat in ["doing", "why"]
 
+func _leave_the_bay(m: Member) -> void:
+	if m.now.walking or not _keeps_a_front_open(m):
+		return
+	if m == with:
+		_end_the_talk()
+	_put_forward(m, m.now.left_s + 1e-3)
+
+func _keeps_a_front_open(m: Member) -> bool:
+	return host.bay_fronts.waits_for(m.ring, m.body.place_of(m.now.deck))
+
 func _halts(m: Member, dt: float) -> bool:
+	if m.now.walking and host.bay_fronts.wanted_shut() and not _keeps_a_front_open(m):
+		return true
 	if not m.in_sight or not m.now.walking:
 		m.waited_s = 0.0
 		return false

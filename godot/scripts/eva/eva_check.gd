@@ -22,7 +22,7 @@ var drone_face := Vector3.ZERO
 var drone_vmax := 0.5
 var drone_up := Vector3.UP
 var results := {}
-const CHECKS := 67                    # 34 EVA Operations checks, 10 magnetic-boot checks (LOCO-002), 10 for the backpack and the flight round the ship, 13 for the visitor's flying
+const CHECKS := 84                    # 34 EVA Operations checks, 10 magnetic-boot checks (LOCO-002), 10 for the backpack and the flight round the ship, 14 for the visitor's flying, 9 for the transport drone, 7 for the refill drone
 var fails: Array = []
 var t0 := 0
 
@@ -54,6 +54,8 @@ func run(o) -> void:
 	if _want("backpack"): await _backpack()
 	if _want("exterior_tour"): await _exterior_tour()
 	if _want("easy_flight"): await WfEvaEasyCheck.new(self).run()
+	if _want("transport"): await WfTransportCheck.new(self).run()
+	if _want("refill"): await WfEvaRefillCheck.new(self).run()
 	_ledger()
 	if only == "" and results.size() < CHECKS:
 		fails.append("only %d of %d checks ran" % [results.size(), CHECKS])
@@ -71,7 +73,7 @@ func _want(n: String) -> bool:
 
 func tick(_dt: float) -> void:
 	frame += 1
-	if trace and frame % 60 == 0:
+	if trace and only != "refill" and frame % 60 == 0:
 		var d: WfEvaBody = ops.drone
 		var s: WfEvaBody = ops.suit
 		print(("TRACE t=%.0f drone %s v %.3f gas %.3f contacts %d | suit %s v %.3f held %s sc %d sat %.2f short %s | dgoal %s sgoal %s" % [ops.t_sim, d.global_position, d.linear_velocity.length(),
@@ -787,8 +789,7 @@ func _exterior_tour() -> void:
 	t_in = Vector3.ZERO
 	_ok("tour_stick_takes_over", not tour.travelling, tour.record())
 	ops.do_action("evaops.map")
-	ops.ship_map.selected = 5
-	ops.ship_map._update_path()
+	ops.ship_map.pick(tour.checkpoints[5]["id"])
 	await _steps(5)
 	_ok("tour_map_shows_the_way", ops.ship_map.visible and ops.ship_map.path_node.mesh != null and ops.ship_map.go.visible, {"caption": ops.ship_map.caption.text})
 	ops.ship_map.go.pressed.emit()
@@ -796,7 +797,7 @@ func _exterior_tour() -> void:
 
 func _ledger() -> void:
 	var err := 0.0
-	var tanks: Array = [ops.reserve, ops.drone_gas, ops.backpack.tank]
+	var tanks: Array = [ops.reserve, ops.drone_gas, ops.backpack.tank, ops.refill_drone.pair_tank, ops.refill_drone.flight_tank]
 	for c in ops.cartridges:
 		tanks.append((c as WfCartridge).tank)
 	for t in tanks:

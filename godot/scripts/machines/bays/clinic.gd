@@ -22,7 +22,6 @@ func _init() -> void:
 	name = "Seven Burnmods"
 	icon = "heart"
 	bay = "Prod_RA90_CLINIC_Figure"
-	stands_in = "Ring_1_Circ_Light_1_14"
 
 func settle_in(points: WfMachinePoints) -> void:
 	for mod in LAYERS_IN_THE_ROOM:
