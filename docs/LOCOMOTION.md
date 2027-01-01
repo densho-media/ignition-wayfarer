@@ -19,15 +19,12 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   pressurized, life-supported habitat on foot and by ladder, no suit. From ring A's deck: twelve checkpoints round ring A (its
   three sectors and a full lap), up ring A's crew tube, along the trunk, up into ring B (its deck, three sectors, a full lap) and back
   on ring A. A checkpoint ticks within 3 m in its zone, in any order; the next one is amber, the pointer (`tour_pointer.gd`) shows it on
-  screen or at the edge with the distance, N picks the next open one and G hides the beacons. The corner ring map names the
-  rooms and marks the checkpoints and learning points. On the way to ring B the hands slow down within 2 m of its opening and stop there
-  until Forward is let go; the openings to ring A and ring B wear a blue and a violet band. M opens the ship map (`ship_map.gd`): the
-  whole ship as a see-through hologram from the exterior's ship solids, both rings, crew tubes and trunk in their own colours, the list
-  of checkpoints, drag to turn, wheel or pinch to zoom, one button between the whole ship and the rings; a checkpoint picked in the list or the view shows its way from the body along the walkable lines and its length, and "Guide me there" makes it
-  the next one. While the map is open the body stands still (the ship's clock runs on). `--check-excursion --tour` (CI's walk check)
+  screen or at the edge with the distance, N picks the next open one and 7 hides the beacons.
+  On the way to ring B the hands slow down within 2 m of its opening and stop there until Forward is let go; the openings to ring A and
+  ring B wear a blue and a violet band. M opens the map, the same one in every experience ([below](#the-map)). `--check-excursion --tour` (CI's walk check)
   also asserts the tour's state at the end of the round trip, the way back to ring A and the map's hold.
 - **Words on the screen.** One goal line (where to), one prompt (what to do now, by what is in view, with its key); a passing message
-  stands over the prompt. The step list is folded into Map (M). Rooms go by their names (`rooms.gd`, from each compartment's function);
+  stands over the prompt. While the walk greets, goal line, status and ring map wait. The step list is folded into Map (M). Rooms go by their names (`rooms.gd`, from each compartment's function);
   the trainings keep the compartment codes, because their texts use them.
 - **First shift** (`#interior-shift`, `-- --shift`, `first_shift.gd`, #251): the part aboard of the optional shift from Luna to free flight: the
   engineer's weight lesson, the climb into the trunk (`worker.gd`, WF-6), the inspection outside, the helm. The marker and the rail lead on;
@@ -55,6 +52,7 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
 - **Camera** (`follow_camera.gd`). Third person (C toggles first person), over the shoulder with more room. A ball of 0.20 m is swept
   from the body to the camera's place, so it stops 20 cm in front of every surface. Where the place behind the view is blocked it slides round
   the body to the nearest bearing with room, instead of falling back to the eyes. A room opens with a wider view for 2 s.
+  In front of something to work (`thing_to_see`, the chart table for one) it picks a place from which the body does not hide it and looks between the two.
   `see_through.gd` fades pipes, rails and shelves that stand between camera and figure, and
   leaves out a figure, the visitor's own or a crew member's, whose body the camera is within 0.38 m of, as a whole and never in stripes.
 - **Between the rings** (`way_cameras.gd`). In third person the gate, the transfer drum and the tube's bends are shown by chosen cameras
@@ -175,16 +173,19 @@ and a medic in ring B. They are roles, never named persons. Each goes round thre
 
 | Role | Duties | Hands on |
 | --- | --- | --- |
-| engineer | air unit, water unit, workshop filter | handle and wrench, handle, filter frame |
-| grower | upper trays, table, berths | seedlings, seated rest, blanket |
+| engineer | air unit, water unit, workshop filter, flywheel, cabin door, bowl rack | handle and wrench, handle, filter frame, flywheel's bearing, door pull, bowls |
+| grower | upper trays, table, berths, folding counter, long table, cutting board, soup pot | seedlings, seated rest, blanket, towels, seated meal, board, ladle |
+| medic of ring A | treatment bed, medicine cabinet, wall bars, wash basin, long table | straps, cabinet doors, bars, tap water, seated meal |
 | fabricator | glove box, parts bins, wash-room door | glove ports, bin labels, door pull |
 | medic | treatment couch, resource board, table | straps, air and water columns, seated rest |
 
 - **One document.** `src/wayfarer/crew_routines.py` writes `wf_crew_routines.json`: standing places, ways and hand contacts read off the
-  fit-out's own elements. Run alone, it prints what stands in the way of a round; `tests/test_crew_routines.py` holds that empty.
+  fit-out's own elements. Duties in the opened bays come from `rest_places.py` and `living_bays.py` by their id. Run alone, it prints what stands in the way of a round; `tests/test_crew_routines.py` holds that empty.
 - **Worked out, not simulated.** `crew_shift.gd` gives place, duty and way for any moment from the person's own time: the ship's clock less
   the time they stood still for the visitor (kept in `WfSession.habitat`). Nobody is stepped while out of sight, and an interruption only
   stops that time, so the round goes on from the same place (rule from #283).
+- **When the rings stop.** Everybody leaves the bays at once and waits in the corridor or in a furnished sector until the rings turn again, so that
+  the fronts can latch (`WfRingCrew._leave_the_bay`).
 - **Figures only for whom one can see.** `ring_crew.gd` draws a figure within 24 m in the visitor's own ring; beyond that the ring's ceiling
   hides the deck. The two crew models (1.1 MB each) load after the walk has opened. The role's colour replaces the blue of the shared
   outfit in the shader (`crew_dress.gdshader`), without another model.
@@ -204,7 +205,7 @@ and a medic in ring B. They are roles, never named persons. Each goes round thre
 | a body swept along every way against the walk's own surfaces, doors apart | touches nothing |
 | settled hands against what they should touch, every duty | within 12 mm |
 | talk, watch the hands, walk along, let go | the round goes on from where it stood still |
-| all four rounds with nobody in sight | about 0.03 ms a frame, no figure processed |
+| all rounds with nobody in sight | about 0.03 ms a frame, no figure processed |
 
 ## Movement design (LOCO-003): why the first walk read as a robot
 
@@ -355,6 +356,22 @@ suit's own up-thrust (about 6 N) leaves both boots on; half the friction limit m
 V releases and the body then flies away on thrust; Space pushes off at 0.300 m/s with the tether still clipped; drifting back at
 0.08 m/s the boots catch and stop it; on the bare collar beside the plate nothing attaches.
 
+## The map
+
+One map serves the walk, the spacewalk and the helm (`scripts/ship_map/`, `excursion/ship_map.gd`): the whole ship as a see-through hologram from
+the exterior's ship solids (`ship_hologram.gd`), with both rings, crew tubes, trunk, helm and suit room in their own colours, and you on it.
+
+- **Small map.** It stands in the corner in all three (`corner_map.gd`) with the key that opens it and the Controls button under it. On a phone a
+  tap on it opens the map. It is drawn eight times a second. The trainings keep their ring map (`map.gd`), which shows their readings.
+- **Open map.** Ship, Habitat, Ring A, Ring B or You choose what it shows (`ship_view.gd`), one more button the side it is seen from: slanted, from
+  the side, from above, from the bow. Drag turns it, wheel or pinch zooms. The body stands still meanwhile and the ship's clock runs on.
+- **Places.** `ship_places.gd` lists every place inside and outside; names appear as the zoom makes room for them.
+- **The way there.** A tap on a place shows the way from the body and its length, also across the hull: the metres to the suits, then those in
+  flight (`ship_plan.gd`). "Take me there" keeps the place in the session (`map_goal.gd`). The walk leads along decks, ladder, tube and trunk to the
+  suit room (`walk_goal.gd`), the spacewalk from the hatch to the flight backpack and on to the stop, or back to the hatch and in
+  (`flight_goal.gd`). The helm hands the way over to the walk. N puts it away.
+- **What a scene adds** is one guide (`map_guide_walk.gd`, `map_guide_flight.gd`, `map_guide_helm.gd`): where you are, the stops, the way.
+
 ## Controls and conflicts (WfInput)
 
 The keys below are the **suggested** inputs (CTRL-001, docs/MODEL.md "Player controls"): a first visit starts with them and names
@@ -365,7 +382,8 @@ them; the Controls menu changes any key or runs the step-by-step setup again.
 | excursion | W/A/S/D | walk (camera-relative, *setup*) (camera-relative) | `player.move_*` |
 | excursion | Shift | run (*setup*) | `exc.run`, held, pad L3; touch: the stick at its rim |
 | excursion | Space | jump (*setup*) | `exc.jump`, pad RB: pad A is `ui.confirm`; touch: Jump button |
-| excursion | C (also V) | third / first person | `exc.view`; the brief's camera key stays C, V kept for old habits |
+| everywhere | M | the map | `exc.map`; the spacewalk and the helm share it |
+| everywhere | C / E / N / 7 | camera, use, next place, pointer on or off | `exc.view`, `exc.use`, `exc.next`, `exc.guide`, shared like M |
 | excursion | R | training reset | `exc.reset` |
 | evaops | W/A/S/D | walk on the boots, thrust when flying | `evaops.fwd/back/left/right` share the excursion moves |
 | evaops | J / L | turn on the walkway, yaw when flying (*setup*) | `evaops.yaw_left/right` |

@@ -3,7 +3,7 @@
  "cover_x_m": 171.0938,
  "gap_m": [
   3.8000000000000114,
-  8.072391992003247
+  7.606996964055327
  ],
  "counts": {
   "nothing": {
@@ -20,15 +20,15 @@
   },
   "rim_back_cover": {
    "thin": 0.0,
-   "expected": 0.061952748880457334,
-   "worst": 25.375578176070107,
-   "expected, out of the dust plane": 0.061952748880457334
+   "expected": 0.06410754708086354,
+   "worst": 26.25271792982368,
+   "expected, out of the dust plane": 0.06410754708086354
   },
   "old_ring": {
    "thin": 0.0,
-   "expected": 0.0025515472655905833,
-   "worst": 1.189956781228015,
-   "expected, out of the dust plane": 0.0025515472655905833
+   "expected": 0.0025909206696058443,
+   "worst": 1.2060853458831837,
+   "expected, out of the dust plane": 0.0025909206696058443
   },
   "stern_shield_to_45_m": {
    "thin": 0.0,
@@ -68,6 +68,6 @@
   "mass_t": 93.10381676036197
  },
  "old_ring_mass_t": 3.3008718,
- "whole_stern_expected": 0.16487335377309606,
+ "whole_stern_expected": 0.166988778569487,
  "rule_per_region": 0.1
 }

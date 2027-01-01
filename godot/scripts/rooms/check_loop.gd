@@ -85,7 +85,7 @@ func _look(walk, at: Vector3) -> void:
 
 func _press(scene, label: String, id := "exc.use") -> bool:
 	var offers: Array = scene.touch_state().get("actions", []) + scene.touch_state().get("utility", []) + scene.touch_state().get("menu", [])
-	if not offers.any(func(act): return act[0] == id and (label == "" or act[1] in [label, WfExcursion._on_a_button(label)])):
+	if not offers.any(func(act): return act[0] == id and (label == "" or act[1] in [label, WfExcursion.on_a_button(label)])):
 		fail("nothing offers '%s' (%s)" % [label, offers.map(func(act): return act[1])])
 		return false
 	if by_keys:
@@ -285,7 +285,7 @@ func _in_through_the_roof(ops):
 	notes["hatch_to_free_s"] = snappedf(s, 0.1)
 	_expect(s >= 0.0 and float(_exit(walk)._bay["shut"]) == 0.0 and _exit(walk).suits.size() == 2, "out of the suit, the front is up (step %d)" % _exit(walk).step_now)
 	await _ticks(10)
-	_expect(walk.hud_goal.visible or walk._reads_a_prompt() and walk.hud_prompt.visible, "neither the signs nor the prompt of this place are back")
+	_expect(walk.hud_goal.visible or walk._reads_a_prompt() and (walk.hud_prompt.visible or WfInput.compact()), "neither the signs nor the prompt of this place are back")
 	_look(walk, _exit(walk)._stand(1).origin + walk.ref_basis().y * 1.4)
 	await _picture("ring_exit_room")
 	return walk

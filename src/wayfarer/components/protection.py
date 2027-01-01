@@ -3,6 +3,7 @@ import math
 import bpy
 from mathutils import Matrix, Vector
 from common import cylinder_mesh, empty, line, material, mesh
+import engine_collar
 import eye_telescope
 import forward_shield as fsh
 from forward import add_driver
@@ -12,6 +13,8 @@ from front_drawing import place, shared_mesh
 import front_lances
 import reconciled
 import scouts
+import stern_shield
+import vertex_cluster
 
 MASS_NOTE = 'CANDIDATE mass, not booked in the mission ledger (lab/variants/reconciled-wayfarer REPORT §11)'
 
@@ -104,25 +107,6 @@ def _frame(c, members, mat, role):
         _candidate(line(c, m['name'], m['points'], m['r'], mat, kind='protection_frame'), role, 'Edge frame carrying the segments; unbolts per segment')
 
 
-def _annular_plates(item):
-    centre, axis = Vector(item['centre']), Vector(item['axis']).normalized()
-    turn = Matrix.Translation(centre) @ axis.to_track_quat('X', 'Z').to_matrix().to_4x4()
-    steps, gap_deg = 8, 0.6
-    for k in range(item['plates']):
-        a0 = 360.0*k/item['plates']+gap_deg; a1 = 360.0*(k+1)/item['plates']-gap_deg
-        vs, fs = [], []
-        for i in range(steps+1):
-            a = math.radians(a0+(a1-a0)*i/steps)
-            for r in (item['r0'], item['r1']):
-                for dx in (0.0, -item['thickness']):
-                    vs.append(tuple(turn @ Vector((dx, r*math.cos(a), r*math.sin(a)))))
-        for i in range(steps):
-            b = 4*i
-            fs += [(b, b+4, b+6, b+2), (b+1, b+3, b+7, b+5), (b, b+1, b+5, b+4), (b+2, b+6, b+7, b+3)]
-        fs += [(0, 2, 3, 1), (4*steps, 4*steps+1, 4*steps+3, 4*steps+2)]
-        yield vs, fs
-
-
 def _tile(tile, edge_m, thickness_m):
     n = Vector(tile['n']).normalized()
     u = n.orthogonal().normalized(); v = n.cross(u)
@@ -131,6 +115,39 @@ def _tile(tile, edge_m, thickness_m):
     vs = [tuple(q) for q in corners]+[tuple(q+n*t) for q in corners]
     fs = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
     return vs, fs
+
+
+def stern_dome(c, s, panel, frame):
+    """The domed Stern Shield: the middle plate, one half of the plates placed twice, a frame per engine opening, the edge guard and the lance collar."""
+    aft = Matrix.Translation((stern_shield.table(s)['apex_x_m'], 0.0, 0.0)) @ Matrix.Rotation(math.pi, 4, 'Z')
+
+    def put(name, data, turn, role, note, **facts):
+        obj = place(c, name, data, 'protection_segment'); obj.matrix_world = aft @ Matrix.Rotation(turn, 4, 'X'); _candidate(obj, role, note)
+        for key, value in facts.items():
+            obj[key] = value
+    middle, half = (shared_mesh(f'SB_Plates_{label}_Mesh', *stern_shield.plates_mesh(s, k), panel, 5.0) for k, label in ((0, 'Middle'), (1, 'Half'))); count = [sum(p['half'] == k for p in stern_shield.plates(s)) for k in (0, 1)]
+    note = 'Six-sided plates in the three sizes and the one curve of the Bow Shield, in hot carbon composite; each is held by locks at its back and comes out alone'
+    put('SB_Plates_0', middle, 0.0, 'Stern Shield plates', note, plate_count=count[0])
+    for k in range(stern_shield.HALVES):
+        put(f'SB_Plates_{k+1}', half, k*math.pi, 'Stern Shield plates', note, plate_count=count[1])
+    collar = shared_mesh('SB_Port_Frame_Mesh', *stern_shield.port_frame_mesh(s), frame)
+    for k, (y, z, _) in enumerate(stern_shield.ports(s)):
+        put(f'SB_Port_Frame_{k+1}', collar, math.atan2(z, y), 'Stern Shield engine opening', 'Frame round the opening an engine leaves through; it covers the trimmed plate edges')
+    put('SB_Edge_Guard', shared_mesh('SB_Edge_Guard_Mesh', *stern_shield.edge_guard_mesh(s), frame), 0.0, 'Stern Shield edge guard', 'Equal segments over the trimmed plates at the rim')
+    put('SB_Lance_Collar', shared_mesh('SB_Lance_Collar_Mesh', *stern_shield.lance_collar_mesh(s), frame), 0.0, 'Stern Shield lance opening', 'Collar round the opening of the stern Lance')
+
+
+def engine_collars(c, s, armour, frame):
+    """The collar of each engine: petals, throat ring and inner face, one mesh of each for all four engines."""
+    parts = (('ARMOUR', engine_collar.petals_mesh, armour, 'Two rows of equal curved petals over the last magnet coil; each comes off alone after its lock', 2*engine_collar.table(s)['petals']),
+             ('RIM', engine_collar.rim_mesh, frame, 'Ring round the outer edge of the petals', engine_collar.table(s)['petals']),
+             ('THROAT', engine_collar.throat_mesh, frame, 'Ring that frames the exhaust opening and shades the coil behind the petals', engine_collar.table(s)['throat']['segments']),
+             ('FACING', engine_collar.inner_face_mesh, armour, 'Plates at the back of the exhaust opening round the hydrogen injector', engine_collar.table(s)['inner_face']['plates']))
+    for label, shape, mat, note, pieces in parts:
+        data = shared_mesh(f'EA_{label}_Mesh', *shape(s), mat)
+        for pl in engine_collar.placements(s):
+            obj = place(c, f"EA_N{pl['n']}_{label}", data, 'engine_armour'); obj.matrix_world = Matrix(vertex_cluster.matrix(pl)); obj['plates'] = pieces
+            _candidate(obj, f'Engine Armour {label.lower()}', note)
 
 
 def stern_protection(c, s):
@@ -142,9 +159,8 @@ def stern_protection(c, s):
     armour = material('EngineArmour', (.22, .21, .20))
     refractory = material('StrikeNetRefractory', (.55, .30, .18))
     lance_mat = material('SternLance', (.34, .38, .42))
-    _bands(c, reconciled.stern_shield_segments(s), panel, cfg['stern_shield']['panel_thickness_m'], 'Stern Shield segments',
-           'Fixed stern dust bumper on the hub, engine ports cut around each Vertex envelope; one object per ring band')
-    _frame(c, reconciled.stern_frame(s), frame, 'Stern Shield frame')
+    stern_dome(c, s, panel, frame)
+    _frame(c, stern_shield.frame(s), frame, 'Stern Shield frame')
     cover = reconciled.rim_cover_segments(s); doors = {q['id']: reconciled.scout_door(s, q) for q in cover} if reconciled.eye_on_turrets(s) else {}
     for q in cover:
         if doors.get(q['id']):
@@ -157,11 +173,7 @@ def stern_protection(c, s):
             obj = _candidate(tube(c, guard['name'], guard['p0'], guard['p1'], guard['r'], armour, kind='protection_segment'), 'Turret Guard',
                              'C/C sleeve round the pylon of an arm; the arm carries its own sleeve and the closed lid shadows the head')
             obj['plate_thickness_m'] = cfg['turret_guard']['plate_thickness_m']
-    for item in reconciled.engine_armour(s):
-        vs, fs = _merged(_annular_plates(item))
-        obj = _candidate(mesh(c, f"EA_{item['engine']}_{item['kind']}", vs, fs, armour, kind='engine_armour'), f"Engine Armour {item['kind'].lower()}",
-                         'Thin C/C plates on the fixed engine cowl face, inner edge outside the plasma envelope')
-        obj['plates'] = item['plates']
+    engine_collars(c, s, armour, frame)
     edge, thickness = cfg['strike_net']['tile_m'], reconciled.tile_thickness_m(s)
     faces = {}
     for tile in reconciled.strike_net(s):

@@ -20,7 +20,7 @@ def table(s):
 
 
 def active(s):
-    return fsh.steep_cone(s) is not None and reconciled.eye_on_turrets(s)
+    return fsh.dome(s) is not None and reconciled.eye_on_turrets(s)
 
 
 def head_radius_m(s, kind):

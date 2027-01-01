@@ -3,6 +3,7 @@ tanks the Godot runtime integrates reproduce the canonical EVA delta-v budget, e
 nozzle set, the allocation tables never ask a valve for more than it has, and resupply is finite."""
 import itertools
 import json
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -143,6 +144,40 @@ class Backpack(unittest.TestCase):
         t = PKG['tour']
         speed = t['speeds_m_s'][t['start_speed']]
         self.assertLess(2*speed*len(t['stops']), 0.8*self.B['dv_m_s'])    # start and stop at every stop, a fifth in hand
+
+
+class Refill(unittest.TestCase):
+    """The personal drone brings what the backpack holds, and can fly to the ship's far end and back on its own gas."""
+    R = PKG['refill']
+
+    def test_the_pair_is_the_backpacks_own(self):
+        self.assertAlmostEqual(self.R['full_pair_kg'] - self.R['empty_pair_kg'], PKG['backpack']['gas']['n2_kg'], places=6)
+        self.assertLess(self.R['empty_pair_kg'], PKG['backpack']['dry_kg'])
+
+    def test_out_and_back_fit_the_drones_own_gas(self):
+        usable = PKG['drone']['vessels']['usable_kg'] + self.R['flight_usable_kg']
+        self.assertGreater(eva_ops.dv(self.R['loaded_drone_kg'], usable, PKG['gas']['ve_m_s']), 4*max(self.R['speeds_m_s']))
+
+
+class Transport(unittest.TestCase):
+    """The transport drone holds its rider and load inside the ball its ways keep clear, and flies on nitrogen it carries."""
+    T = PKG['transport']
+
+    def test_rider_and_deck_stay_inside_the_ball(self):
+        t = self.T
+        middle = (0.0, t['centre_above_deck_m'], 0.0)
+        helmet_and_backpack = [(x, t['feet_m'][1]+y, t['feet_m'][2]+z) for x in (-0.42, 0.42) for y in (0.0, 2.0) for z in (-0.72, 0.30)]
+        half = [q/2 for q in t['deck_m']]
+        deck = [(x*half[0], -t['deck_m'][1], z*half[2]) for x in (-1, 1) for z in (-1, 1)]
+        self.assertLess(max(math.dist(middle, q) for q in helmet_and_backpack+deck), t['body_radius_m'])
+        self.assertGreater(t['clearance_m'], t['body_radius_m'])
+
+    def test_the_nitrogen_covers_a_round_trip_at_top_speed(self):
+        usable = self.T['vessels']['usable_kg']
+        self.assertGreater(eva_ops.dv(self.T['loaded_kg'], usable, PKG['gas']['ve_m_s']), 3*2*self.T['top_speed_m_s'])
+
+    def test_the_push_stays_balanced_within_four_thrusters(self):
+        self.assertLess(self.T['thrust_n'], 4*self.T['thruster_n'])
 
 
 class WholeShip(unittest.TestCase):

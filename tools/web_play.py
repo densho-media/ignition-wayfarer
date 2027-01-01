@@ -74,7 +74,7 @@ RING_EXIT_CHECK = ['--fixed-fps', '60', 'res://scenes/eva_ops.tscn', '--quit-aft
 AIRLOCK_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-airlock', '--without-suit-room', '--tour']
 SUIT_ROOM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-suit-room', '--tour']
 LOOP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-loop', '--tour']
-MAKING_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-making', '--with-ring-b-making', '--tour']
+MAKING_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-making', '--tour']
 SOUND_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sound', '--tour']
 FLIGHT_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '90000', '--', '--training', '--check-flight']   # WF-9 (#93): fly while exploring
 VOYAGE_HELM_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '20000', '--', '--check-voyage-helm']   # #202: the voyage by the helm's buttons
@@ -86,7 +86,8 @@ HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--chec
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
 MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-machines', '--tour']
 SENSE_ROOMS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sense-rooms', '--tour']
-ATLAS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-atlas', '--with-atlas', '--tour']
+ATLAS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-atlas', '--tour']
+LIVING_ROOMS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-living-rooms']
 CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 BAYS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-bays']
@@ -400,6 +401,10 @@ def atlas_result(log):
     return marked_result(log, 'WF_GODOT_ATLAS')
 
 
+def living_rooms_result(log):
+    return marked_result(log, 'WF_GODOT_LIVING_ROOMS')
+
+
 def crew_result(log):
     return marked_result(log, 'WF_GODOT_CREW_ROUNDS')
 
@@ -554,6 +559,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('machines_b', [], [*MACHINES_CHECK, '--machines=RING_B'], machines_result, False),
     NativeCheck('sense_rooms', [], SENSE_ROOMS_CHECK, sense_rooms_result, False),
     NativeCheck('atlas', [], ATLAS_CHECK, atlas_result, False),
+    NativeCheck('living_rooms', [], LIVING_ROOMS_CHECK, living_rooms_result, False),
     NativeCheck('crew_a', [], [*CREW_CHECK, '--ring=A'], crew_result, True),
     NativeCheck('crew_b', [], [*CREW_CHECK, '--ring=B'], crew_result, True),
     NativeCheck('shared_ship', [], SHARED_SHIP_CHECK, shared_ship_result, False),

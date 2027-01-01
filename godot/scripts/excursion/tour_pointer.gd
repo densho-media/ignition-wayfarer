@@ -17,10 +17,13 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 
-## Who leads the visitor here: the tour or flight, else the crew shift.
+## Who leads the visitor here: the place picked on the map, the tour or flight, else the crew shift.
 func _guide():
 	if host == null:
 		return null
+	var picked = host.get("map_goal")
+	if picked != null and picked.leads():
+		return picked
 	return host.tour if host.tour != null else host.get("worker")
 
 func _process(_dt: float) -> void:

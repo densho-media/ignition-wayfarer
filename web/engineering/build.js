@@ -12,6 +12,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createBatches } from '../viewer/batch.js';
+import { moveIn } from '../viewer/bay-insides.js';
 import { dressCards } from '../viewer/cards.js';
 import { createDepth } from '../viewer/depth.js';
 import { createViewControls } from '../viewer/view-controls.js';
@@ -236,12 +237,14 @@ async function loadShip() {
   const nodes = packed.table ? Object.fromEntries(Object.entries(packed.nodes).map(([k, [c, ...i]]) => [k, [c, ...i.map(j => packed.table[j])]])) : packed;
   const draco = new DRACOLoader().setDecoderPath(VIEWER + 'vendor/three/draco/');
   const total = build.glb?.bytes;
-  const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(VIEWER + build.glb_file, e => {
+  const loader = new GLTFLoader().setDRACOLoader(draco);
+  const [gltf, insides] = await Promise.all([loader.loadAsync(VIEWER + build.glb_file, e => {
     if (reloadToRetry) return;
     cstatus.textContent = total ? `Loading the ship… ${Math.min(100, Math.round(100 * e.loaded / total))} %` : `Loading the ship… ${(e.loaded / 1e6).toFixed(1)} MB`;
-  });
+  }), build.insides && loader.loadAsync(VIEWER + build.insides.file)]);
   draco.dispose();
   ship = gltf.scene;
+  if (insides) moveIn(insides.scene, ship);
   const stepOf = new Map(), effects = new Set(Object.values(drive?.nodes ?? {}).flat());   // plumes and glow of a running engine
   ship.traverse(o => {
     if (effects.has(o.name)) o.visible = false;

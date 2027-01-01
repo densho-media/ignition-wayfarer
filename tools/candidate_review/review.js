@@ -38,8 +38,8 @@ function base64Bytes(text) {
   return bytes;
 }
 
-async function embeddedGlb() {
-  const gzipped = new Blob([base64Bytes(document.getElementById('glb').textContent.trim())]);
+async function embeddedModel(id) {
+  const gzipped = new Blob([base64Bytes(document.getElementById(id).textContent.trim())]);
   return new Uint8Array(await new Response(gzipped.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }
 
@@ -68,7 +68,7 @@ function findByName(root, pattern) {
   return found;
 }
 
-function start(glbBytes) {
+function start(models) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -149,8 +149,10 @@ function start(glbBytes) {
     review.draws++;
   });
 
-  const buffer = glbBytes.buffer.slice(glbBytes.byteOffset, glbBytes.byteOffset + glbBytes.byteLength);
-  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buffer, '', (gltf) => {
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const read = (bytes) => loader.parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '');
+  Promise.all(models.map(read)).then(([gltf, insides]) => {
+    if (insides) gltf.scene.add(insides.scene);
     const hidden = new Set(manifest.hidden_nodes);
     gltf.scene.traverse((object) => {
       if (hidden.has(object.name)) object.visible = false;
@@ -175,24 +177,27 @@ function start(glbBytes) {
     renderer.render(scene, camera);
     status.hidden = true;
     document.body.dataset.state = 'ready';
-  }, (error) => fail('load', 'The candidate model could not be read.', error));
+  }).catch((error) => fail('load', 'The candidate model could not be read.', error));
 }
 
 async function main() {
-  const glb = await embeddedGlb();
+  const expected = [['glb', manifest.glb], ...(manifest.insides ? [['insides', manifest.insides]] : [])];
+  const models = await Promise.all(expected.map(([id]) => embeddedModel(id)));
   if (!crypto.subtle) {
     review.integrity = 'unchecked';
     return fail('integrity-unchecked', 'This browser cannot check the model against its record here, so the candidate is not shown.', 'no crypto.subtle');
   }
-  const sha = await sha256Hex(glb);
-  review.integrity = sha === manifest.glb.sha256 ? 'match' : 'mismatch';
+  const digests = await Promise.all(models.map(sha256Hex));
+  const wrong = expected.findIndex(([, record], i) => record.sha256 !== digests[i]);
+  const sha = digests[Math.max(wrong, 0)];
+  review.integrity = wrong < 0 ? 'match' : 'mismatch';
   if (review.integrity === 'mismatch') {
-    document.getElementById('integrity').textContent = `ASSET MISMATCH: the embedded model is ${sha.slice(0, 12)}, the record names ${manifest.glb.sha256.slice(0, 12)}.`;
+    document.getElementById('integrity').textContent = `ASSET MISMATCH: the embedded model is ${sha.slice(0, 12)}, the record names ${expected[wrong][1].sha256.slice(0, 12)}.`;
     return fail('mismatch', 'The model in this file is not the one this candidate names. It is not shown; build the review again from the candidate revision.', sha);
   }
   document.getElementById('integrity').textContent = `Model checked: SHA-256 ${sha.slice(0, 12)} as recorded.`;
   try {
-    start(glb);
+    start(models);
   } catch (error) {
     fail('webgl', 'This browser cannot show 3D here.', error);
   }

@@ -1,11 +1,11 @@
-# Detail pack ra_gym (docs/MODULES.md, issue #400): the gym in the second part of the bay at 75 degrees of ring A. Switched off until the bay opens
-# (#379, #401). A start line sends the runner out along the corridor, with the turn of the ring or against it; a belt runner stands beside it for
+# Detail pack ra_gym (docs/MODULES.md, issue #400): the gym in the second part of the bay at 75 degrees of ring A. In the ship since #401.
+# A start line sends the runner out along the corridor, with the turn of the ring or against it; a belt runner stands beside it for
 # comparison. The first 2.4 m of the bay belong to the ring exit. Room sizes repeat [ring_bays] of the opened ship (tests/test_rest_rooms.py).
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

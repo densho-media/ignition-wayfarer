@@ -182,7 +182,7 @@ its front layer {front_m:.0f} m ahead, and no credit for any field or plume. The
 {cnt(ref["exposure"]["engine_fronts"])} and {cnt(ref["exposure"]["stern_disc"])} on the reference leg, braking far out at {num(brake_start_au)}–{num(ref['r_end_AU'])} AU.
 Braking inbound through the Kuiper belt raises that to {cnt(sc["inbound"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["inbound"]["summary"]["exposure"]["stern_disc"])}.
 The shortest leg stops inside the belt: {cnt(sc["short"]["summary"]["exposure"]["engine_fronts"])} and {cnt(sc["short"]["summary"]["exposure"]["stern_disc"])}.</li>
-<li>{mark("model")} The bow-first Bow Shield count ({cnt(ref["exposure"]["brow"])}) is for today's front: a front layer {front_m:.0f} m ahead on lances and a steep cone. The earlier layer, 2 m ahead,
+<li>{mark("model")} The bow-first Bow Shield count ({cnt(ref["exposure"]["brow"])}) is for today's front: a front layer {front_m:.0f} m ahead on lances and a domed shield. The earlier layer, 2 m ahead,
 let through {cnt(before["exposure"]["brow"])} on its flight of this leg. In the thickest dust today's front still lets through {cnt(ref["exposure_high"]["brow"])}, and a mission of several legs adds up.</li>
 <li>{mark("model")} These counts are not proven. {science_values.shield_doubt()} <a href="../dust/#certainty">How sure is this?</a></li>
 <li>{st("CANDIDATE")} Engine out keeps the thrust: at the verified rating one diagonal pair at {100 * 2 * dr["cap_power_share"]:.0f} % power carries the whole flow, so the

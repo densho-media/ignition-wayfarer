@@ -54,13 +54,13 @@ rule = "Progress is kept when interrupted; the source stays LEAKING until the wo
 # watch the ECLSS bay opens every damper pair and runs the fans and both units (remote equipment only: the doors stay as the trainee left
 # them) and each person walks home once every compartment on their way is under the reuse criterion, checked hourly.
 # A reconnection may also be scheduled at the bay before the watch (finalization brief 2026-11-15): at that ship time every damper pair
-# opens and the fans run, in any phase; doors are never moved remotely. The gate reconnected at 4 h (report section 30.5); the options
-# are the ship times the bay offers, in hours after the release.
+# opens and the fans run, in any phase; doors are never moved remotely. The gate reconnected at 4 h (report section 30.5), before the ring had its bays; the options
+# are the ship times the bay offers, in hours after the release. Whoever walks the route seals sector 2 later than the reference case, so 12 h is still in time there and 16 h is not.
 ship_h = 24.0
 min_h = 1.0
 projection_h = 168.0
 plans = ["NONE", "RESTORE"]
-reconnect_options_h = [2.0, 3.0, 4.0, 5.0, 6.0, 8.0]
+reconnect_options_h = [2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0]
 
 [reuse]
 # The scenario's conservative operating criterion for returning a compartment to service: under 3 ppm NH3, the level of the long-term
@@ -124,7 +124,7 @@ hint = "There is no score. Every result comes from the same air model."
 families = [
   "Isolate the residue: sector 1 kept apart. The other sectors' air stays clean; sector 1 stays out of use until its air is cleared.",
   "Route it to the TCC: sector 1 joined to the ECLSS sector through occupied air. It clears sooner; more people breathe low levels for a day.",
-  "Separate, then reconnect at 4 h: the purge path joined to the TCC, the crew sealed away from it until the scheduled reconnection. It clears soonest; the sealed group's CO2 runs above its target until then.",
+  "Separate, then reconnect at 5 h: the purge path joined to the TCC, the crew sealed away from it until the scheduled reconnection. It clears soonest; the sealed group's CO2 runs above its target until then.",
   "Separate without reconnecting: the same separation, the ducts left shut until the watch's end. The sealed group's CO2 passes the control limit.",
 ]
 references = "NH3 references: NASA JSC 20584 Rev D (02/2026), ammonia, 1 h 30 ppm and 24 h 20 ppm (off-nominal events), 7 d 3 ppm (continuous occupancy). They are exposure-duration references, not injury thresholds; an exceedance is a risk to evaluate. CO2: target 0.3 %, control limit 0.5 % (PROTOTYPE control levels, not injury)."

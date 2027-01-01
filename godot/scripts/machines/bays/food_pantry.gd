@@ -11,7 +11,6 @@ func _init() -> void:
 	name = "Pantry"
 	icon = "shelf"
 	bay = "Prod_RA_PANTRY_A_Latches"
-	stands_in = "Ring_1_Circ_Light_3_08"
 	reach_m = 1.35                       # not through the wall of the mushroom bay
 
 func prepare() -> bool:

@@ -1,7 +1,7 @@
 extends WfSafetyKit
 
 func _init() -> void:
-	super("B180b", "Prod_RB_SAFE_B_Board", "Ring_2_Circ_Light_2_10")
+	super("B180b", "Prod_RB_SAFE_B_Board")
 	ring = "RING_B"
 
 func parts() -> Array:

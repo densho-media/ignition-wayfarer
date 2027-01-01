@@ -27,11 +27,12 @@ func step(dt: float) -> void:
 		global_position = door + up * ABOVE_ITS_MIDDLE_M + back * ON_THIS_SIDE_M
 
 func _next_place() -> Vector3:
-	var towards := _host.tour.waypoint() if _host.move == "WALK" else {}
+	var leader = _host.map_goal if _host.map_goal.leads() else _host.tour
+	var towards: Dictionary = leader.waypoint() if _host.move == "WALK" else {}
 	if towards.is_empty():
 		return Vector3.INF
 	var here := _host.actor.global_position
-	var ahead := (_host.tour.waypoint_world(towards) - here).slide(_host.actor.up_now)
+	var ahead := (leader.waypoint_world(towards) - here).slide(_host.actor.up_now)
 	var nearest := Vector3.INF
 	for id in _host.circ_doors:
 		var door: Dictionary = _host.circ_doors[id]

@@ -104,7 +104,7 @@ func touch_state() -> Dictionary:
 		return {"move": "", "look": false, "actions": [], "close": ["helm.go", "Close"], "panels": [_of.desk]}
 	if _of.table.visible:
 		return {"move": "", "look": false, "actions": [], "close": ["helm.table", "Close"], "panels": [_of.table]}
-	var panels := [_helm.hud, _helm.map, _helm.note, _of.practice, readings_button] + ([_of.shift_over, _of.arrival].filter(func(card): return card.visible))
+	var panels := [_helm.hud, _helm.map, _helm.corner_map, _helm.note, _of.practice, readings_button] + ([_of.shift_over, _of.arrival].filter(func(card): return card.visible))
 	var state := {"move": "", "look": true, "actions": [], "panels": panels,
 		"local": {"helm.steer": take_the_controls, "helm.keep": _of.keep_the_voyage, "helm.onward": _of.go_on, "helm.home": _of.fly_home}}
 	if _of.preview != null:
@@ -156,9 +156,9 @@ func _actions_by_hand() -> Array:
 func _menu() -> Array:
 	var voyage := _voyage()
 	var standing: bool = voyage.phase in WfVoyage.STANDING
-	var menu := [["helm.table", "Map"]] + ([["helm.outside", "Outside"]] if WfSession.eva_hold() == "" and not _turning else []) + [["helm.inside", "Inside"],
+	var menu := [["helm.table", "Star map"]] + ([["helm.outside", "Outside"]] if WfSession.eva_hold() == "" and not _turning else []) + [["helm.inside", "Inside"],
 		["helm.go", "Choose where to go" if standing else "Fly somewhere else"], ["helm.preview", "Look ahead"], ["helm.view", "Watch from another place"],
-		["helm.camera", "Camera"], ["helm.map", "Map and readings: %s" % ("on" if map_shown() else "off")], ["helm.clear", "Clear view"]]
+		["helm.camera", "Camera"], ["helm.ship_map", "Ship map"], ["helm.map", "Sky map and readings: %s" % ("on" if map_shown() else "off")], ["helm.clear", "Clear view"]]
 	if WfCoolingExercise.available():
 		menu.append(["helm.practice", _of.practice_words()])
 	if voyage.phase != "LOST" and not voyage.last_port.is_empty() and not standing:

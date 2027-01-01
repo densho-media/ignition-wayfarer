@@ -15,7 +15,7 @@ func _init() -> void:
 	sign_above_deck_m = 2.09
 
 func settle_in(points: WfMachinePoints) -> void:
-	if WfMachinePoints.shows_closed_bays() or IN_BOTH_RINGS.all(func(one): return points.part(one) != null):
+	if IN_BOTH_RINGS.all(func(one): return points.part(one) != null):
 		lending = WfRingLending.new(live, letter())
 
 func is_helping() -> bool:

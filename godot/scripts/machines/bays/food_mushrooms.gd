@@ -19,7 +19,6 @@ func _init() -> void:
 	name = "Mushroom bay"
 	icon = "mushroom"
 	bay = "Prod_RA_MUSH_Steam_Drum"
-	stands_in = "Ring_1_Circ_Light_3_07"
 
 func prepare() -> bool:
 	WfFoodBeds.join(live)

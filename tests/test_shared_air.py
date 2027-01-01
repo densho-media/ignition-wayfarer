@@ -219,7 +219,7 @@ class SharedAirTests(unittest.TestCase):
         r = self.runs['separate_reconnect'][0]
         ev = [e for e in r.log if e[1] == 'reconnect']
         self.assertEqual(len(ev), 1)
-        self.assertAlmostEqual(ev[0][0], 4*3600.0)
+        self.assertAlmostEqual(ev[0][0], sa.RECONNECT_H*3600.0)
         self.assertEqual(sorted(ev[0][2][0]), ['IMV.A1P', 'IMV.A3N'])
         self.assertTrue(all(r.st['open'][e['id']] for e in self.p['edges'] if e['kind'] == 'imv'))
         # the doors at the end are the doors the trainee left: none changed after the watch began

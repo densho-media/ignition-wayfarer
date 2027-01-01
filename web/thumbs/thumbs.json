@@ -1,6 +1,6 @@
 {
  "contract": "WF_WOS_THUMBS",
- "git_revision": "6085aeb",
+ "git_revision": "38a88a5",
  "thumbs": {
   "home": {
    "class": "MODEL",
@@ -12,7 +12,7 @@
    ],
    "files": {
     "home-960.webp": {
-     "bytes": 17828,
+     "bytes": 18312,
      "quality": 78,
      "size": [
       960,
@@ -20,7 +20,7 @@
      ]
     },
     "home-1920.webp": {
-     "bytes": 49180,
+     "bytes": 49818,
      "quality": 78,
      "size": [
       1920,
@@ -28,7 +28,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -41,8 +41,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -56,7 +56,7 @@
    ],
    "files": {
     "home-tall-480.webp": {
-     "bytes": 7680,
+     "bytes": 7762,
      "quality": 78,
      "size": [
       480,
@@ -64,7 +64,7 @@
      ]
     },
     "home-tall-960.webp": {
-     "bytes": 22326,
+     "bytes": 22936,
      "quality": 78,
      "size": [
       960,
@@ -72,7 +72,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -85,14 +85,14 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
   "ship-side": {
    "class": "MODEL",
-   "alt": "Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two habitat rings, the tank farm and the closed Bow Shield on the right",
+   "alt": "Wayfarer from the side: the engines behind the Stern Shield on the left, the radiators, the two living rings, the hydrogen tanks and the closed Bow Shield on the right",
    "method": "Chrome: viewer/, side view, Standard style, interface hidden",
    "source_size": [
     1920,
@@ -100,7 +100,7 @@
    ],
    "files": {
     "ship-side-960.webp": {
-     "bytes": 33786,
+     "bytes": 33158,
      "quality": 78,
      "size": [
       960,
@@ -108,7 +108,7 @@
      ]
     },
     "ship-side-1920.webp": {
-     "bytes": 101362,
+     "bytes": 100862,
      "quality": 78,
      "size": [
       1920,
@@ -116,7 +116,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -129,8 +129,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -144,7 +144,7 @@
    ],
    "files": {
     "ship-3d-480.webp": {
-     "bytes": 12836,
+     "bytes": 12696,
      "quality": 78,
      "size": [
       480,
@@ -152,7 +152,7 @@
      ]
     },
     "ship-3d-960.webp": {
-     "bytes": 39214,
+     "bytes": 38828,
      "quality": 78,
      "size": [
       960,
@@ -160,7 +160,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -173,8 +173,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -188,7 +188,7 @@
    ],
    "files": {
     "first-look-480.webp": {
-     "bytes": 9702,
+     "bytes": 9436,
      "quality": 78,
      "size": [
       480,
@@ -196,7 +196,7 @@
      ]
     },
     "first-look-960.webp": {
-     "bytes": 32260,
+     "bytes": 32902,
      "quality": 78,
      "size": [
       960,
@@ -204,7 +204,7 @@
      ]
     },
     "first-look-1920.webp": {
-     "bytes": 93592,
+     "bytes": 94432,
      "quality": 78,
      "size": [
       1920,
@@ -212,7 +212,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -225,8 +225,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -264,7 +264,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -277,8 +277,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -292,7 +292,7 @@
    ],
    "files": {
     "aboard-inside-360.webp": {
-     "bytes": 6104,
+     "bytes": 6120,
      "quality": 78,
      "size": [
       360,
@@ -300,7 +300,7 @@
      ]
     },
     "aboard-inside-600.webp": {
-     "bytes": 9480,
+     "bytes": 9406,
      "quality": 72,
      "size": [
       600,
@@ -308,7 +308,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -321,8 +321,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    },
    "figure": "e8f5ff75da42"
@@ -337,7 +337,7 @@
    ],
    "files": {
     "aboard-outside-360.webp": {
-     "bytes": 9862,
+     "bytes": 9874,
      "quality": 78,
      "size": [
       360,
@@ -345,7 +345,7 @@
      ]
     },
     "aboard-outside-600.webp": {
-     "bytes": 10798,
+     "bytes": 10908,
      "quality": 36,
      "size": [
       600,
@@ -353,7 +353,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -366,8 +366,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    },
    "figure": "e8f5ff75da42"
@@ -382,7 +382,7 @@
    ],
    "files": {
     "engines-480.webp": {
-     "bytes": 22724,
+     "bytes": 19578,
      "quality": 78,
      "size": [
       480,
@@ -390,23 +390,23 @@
      ]
     },
     "engines-960.webp": {
-     "bytes": 61930,
-     "quality": 72,
+     "bytes": 61524,
+     "quality": 78,
      "size": [
       960,
       540
      ]
     },
     "engines-1920.webp": {
-     "bytes": 109910,
-     "quality": 36,
+     "bytes": 116290,
+     "quality": 48,
      "size": [
       1920,
       1080
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -419,8 +419,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -434,7 +434,7 @@
    ],
    "files": {
     "radiators-480.webp": {
-     "bytes": 25674,
+     "bytes": 25796,
      "quality": 78,
      "size": [
       480,
@@ -442,7 +442,7 @@
      ]
     },
     "radiators-960.webp": {
-     "bytes": 66748,
+     "bytes": 66660,
      "quality": 66,
      "size": [
       960,
@@ -450,7 +450,7 @@
      ]
     },
     "radiators-1920.webp": {
-     "bytes": 134018,
+     "bytes": 134046,
      "quality": 36,
      "size": [
       1920,
@@ -458,7 +458,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -471,8 +471,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -486,7 +486,7 @@
    ],
    "files": {
     "fly-ship-480.webp": {
-     "bytes": 11800,
+     "bytes": 11528,
      "quality": 78,
      "size": [
       480,
@@ -494,7 +494,7 @@
      ]
     },
     "fly-ship-960.webp": {
-     "bytes": 30726,
+     "bytes": 30342,
      "quality": 78,
      "size": [
       960,
@@ -502,7 +502,7 @@
      ]
     },
     "fly-ship-1920.webp": {
-     "bytes": 80624,
+     "bytes": 79784,
      "quality": 78,
      "size": [
       1920,
@@ -510,7 +510,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -523,14 +523,14 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
   "film-sets": {
    "class": "MODEL",
-   "alt": "The workshop and care bay as a film set: the treatment table with its patient lights, tool wall and instruments",
+   "alt": "The workshop and care bay: the treatment table with its patient lights, tool wall and instruments",
    "method": "Godot: the walk's Set view, workshop and care bay, whole room, daylight",
    "source_size": [
     1920,
@@ -562,7 +562,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -575,8 +575,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -590,7 +590,7 @@
    ],
    "files": {
     "luna-yard-480.webp": {
-     "bytes": 13910,
+     "bytes": 13938,
      "quality": 78,
      "size": [
       480,
@@ -598,7 +598,7 @@
      ]
     },
     "luna-yard-960.webp": {
-     "bytes": 35160,
+     "bytes": 35206,
      "quality": 78,
      "size": [
       960,
@@ -606,7 +606,7 @@
      ]
     },
     "luna-yard-1920.webp": {
-     "bytes": 71290,
+     "bytes": 71542,
      "quality": 78,
      "size": [
       1920,
@@ -614,7 +614,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -627,14 +627,14 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
   "exterior": {
    "class": "MODEL",
-   "alt": "The two habitat rings from outside, with the tank farm in front of them and the bulkhead and radiators behind",
+   "alt": "The two living rings from outside, with the hydrogen tanks in front of them and the bulkhead and radiators behind",
    "method": "Chrome: viewer/, the habitat rings from outside, Standard style, interface hidden",
    "source_size": [
     2400,
@@ -642,7 +642,7 @@
    ],
    "files": {
     "exterior-480.webp": {
-     "bytes": 24102,
+     "bytes": 24076,
      "quality": 78,
      "size": [
       480,
@@ -650,7 +650,7 @@
      ]
     },
     "exterior-960.webp": {
-     "bytes": 61738,
+     "bytes": 61666,
      "quality": 72,
      "size": [
       960,
@@ -658,7 +658,7 @@
      ]
     },
     "exterior-1920.webp": {
-     "bytes": 119500,
+     "bytes": 119318,
      "quality": 42,
      "size": [
       1920,
@@ -666,7 +666,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -679,8 +679,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -694,7 +694,7 @@
    ],
    "files": {
     "sim-fusion-ignition-480.webp": {
-     "bytes": 9530,
+     "bytes": 6208,
      "quality": 78,
      "size": [
       480,
@@ -702,7 +702,7 @@
      ]
     },
     "sim-fusion-ignition-960.webp": {
-     "bytes": 24086,
+     "bytes": 15792,
      "quality": 78,
      "size": [
       960,
@@ -710,7 +710,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-dust": {
    "class": "SIM",
@@ -722,7 +722,7 @@
    ],
    "files": {
     "sim-dust-480.webp": {
-     "bytes": 4526,
+     "bytes": 4170,
      "quality": 78,
      "size": [
       480,
@@ -730,7 +730,7 @@
      ]
     },
     "sim-dust-960.webp": {
-     "bytes": 12974,
+     "bytes": 11232,
      "quality": 78,
      "size": [
       960,
@@ -738,7 +738,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-human-g": {
    "class": "SIM",
@@ -766,7 +766,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-burn": {
    "class": "ILLUSTRATIVE",
@@ -778,7 +778,7 @@
    ],
    "files": {
     "sim-burn-480.webp": {
-     "bytes": 10174,
+     "bytes": 10236,
      "quality": 78,
      "size": [
       480,
@@ -786,7 +786,7 @@
      ]
     },
     "sim-burn-960.webp": {
-     "bytes": 24202,
+     "bytes": 24438,
      "quality": 78,
      "size": [
       960,
@@ -794,7 +794,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-flight": {
    "class": "SIM",
@@ -806,7 +806,7 @@
    ],
    "files": {
     "sim-flight-480.webp": {
-     "bytes": 12222,
+     "bytes": 12396,
      "quality": 78,
      "size": [
       480,
@@ -814,7 +814,7 @@
      ]
     },
     "sim-flight-960.webp": {
-     "bytes": 32906,
+     "bytes": 32926,
      "quality": 78,
      "size": [
       960,
@@ -822,7 +822,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "figure": "e8f5ff75da42"
   },
   "sim-first-ignition": {
@@ -835,7 +835,7 @@
    ],
    "files": {
     "sim-first-ignition-480.webp": {
-     "bytes": 11896,
+     "bytes": 11890,
      "quality": 78,
      "size": [
       480,
@@ -843,7 +843,7 @@
      ]
     },
     "sim-first-ignition-960.webp": {
-     "bytes": 23178,
+     "bytes": 23304,
      "quality": 78,
      "size": [
       960,
@@ -851,7 +851,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "figure": "e8f5ff75da42"
   },
   "sim-fortress": {
@@ -880,7 +880,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-fusion": {
    "class": "SIM",
@@ -892,7 +892,7 @@
    ],
    "files": {
     "sim-fusion-480.webp": {
-     "bytes": 4784,
+     "bytes": 4690,
      "quality": 78,
      "size": [
       480,
@@ -900,7 +900,7 @@
      ]
     },
     "sim-fusion-960.webp": {
-     "bytes": 10016,
+     "bytes": 9928,
      "quality": 78,
      "size": [
       960,
@@ -908,7 +908,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-fiji": {
    "class": "SCHEMATIC",
@@ -920,7 +920,7 @@
    ],
    "files": {
     "sim-fiji-480.webp": {
-     "bytes": 7512,
+     "bytes": 7504,
      "quality": 78,
      "size": [
       480,
@@ -928,7 +928,7 @@
      ]
     },
     "sim-fiji-960.webp": {
-     "bytes": 15432,
+     "bytes": 15434,
      "quality": 78,
      "size": [
       960,
@@ -936,7 +936,35 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
+  },
+  "sim-dust-watch": {
+   "class": "SIM",
+   "alt": "The dust watch simulation: the telescopes on arms behind the front of Wayfarer look far ahead",
+   "method": "Chrome: engineering/dust-watch/, one telescope looking ahead, the 3D view without the words",
+   "source_size": [
+    1545,
+    612
+   ],
+   "files": {
+    "sim-dust-watch-480.webp": {
+     "bytes": 2846,
+     "quality": 78,
+     "size": [
+      480,
+      270
+     ]
+    },
+    "sim-dust-watch-960.webp": {
+     "bytes": 7244,
+     "quality": 78,
+     "size": [
+      960,
+      540
+     ]
+    }
+   },
+   "revision": "38a88a5"
   },
   "sim-protection": {
    "class": "SIM",
@@ -948,7 +976,7 @@
    ],
    "files": {
     "sim-protection-480.webp": {
-     "bytes": 9570,
+     "bytes": 9780,
      "quality": 78,
      "size": [
       480,
@@ -956,7 +984,7 @@
      ]
     },
     "sim-protection-960.webp": {
-     "bytes": 27172,
+     "bytes": 28416,
      "quality": 78,
      "size": [
       960,
@@ -964,7 +992,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-leading-side": {
    "class": "SIM",
@@ -976,7 +1004,7 @@
    ],
    "files": {
     "sim-leading-side-480.webp": {
-     "bytes": 2516,
+     "bytes": 2534,
      "quality": 78,
      "size": [
       480,
@@ -984,7 +1012,7 @@
      ]
     },
     "sim-leading-side-960.webp": {
-     "bytes": 5600,
+     "bytes": 5702,
      "quality": 78,
      "size": [
       960,
@@ -992,7 +1020,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-mission": {
    "class": "SIM",
@@ -1004,7 +1032,7 @@
    ],
    "files": {
     "sim-mission-480.webp": {
-     "bytes": 3576,
+     "bytes": 3632,
      "quality": 78,
      "size": [
       480,
@@ -1012,7 +1040,7 @@
      ]
     },
     "sim-mission-960.webp": {
-     "bytes": 9040,
+     "bytes": 9138,
      "quality": 78,
      "size": [
       960,
@@ -1020,7 +1048,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-ignition": {
    "class": "SIM",
@@ -1032,7 +1060,7 @@
    ],
    "files": {
     "sim-ignition-480.webp": {
-     "bytes": 17536,
+     "bytes": 17468,
      "quality": 78,
      "size": [
       480,
@@ -1040,7 +1068,7 @@
      ]
     },
     "sim-ignition-960.webp": {
-     "bytes": 52000,
+     "bytes": 51968,
      "quality": 78,
      "size": [
       960,
@@ -1048,7 +1076,7 @@
      ]
     }
    },
-   "revision": "6085aeb"
+   "revision": "38a88a5"
   },
   "sim-build": {
    "class": "MODEL",
@@ -1060,7 +1088,7 @@
    ],
    "files": {
     "sim-build-480.webp": {
-     "bytes": 3572,
+     "bytes": 3580,
      "quality": 78,
      "size": [
       480,
@@ -1068,7 +1096,7 @@
      ]
     },
     "sim-build-960.webp": {
-     "bytes": 7930,
+     "bytes": 7900,
      "quality": 78,
      "size": [
       960,
@@ -1076,7 +1104,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1089,8 +1117,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -1104,7 +1132,7 @@
    ],
    "files": {
     "sim-compare-480.webp": {
-     "bytes": 6464,
+     "bytes": 6444,
      "quality": 78,
      "size": [
       480,
@@ -1112,7 +1140,7 @@
      ]
     },
     "sim-compare-960.webp": {
-     "bytes": 14030,
+     "bytes": 14026,
      "quality": 78,
      "size": [
       960,
@@ -1120,7 +1148,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1133,8 +1161,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -1148,7 +1176,7 @@
    ],
    "files": {
     "sim-lab-480.webp": {
-     "bytes": 12600,
+     "bytes": 10040,
      "quality": 78,
      "size": [
       480,
@@ -1156,7 +1184,7 @@
      ]
     },
     "sim-lab-960.webp": {
-     "bytes": 38002,
+     "bytes": 30628,
      "quality": 78,
      "size": [
       960,
@@ -1164,7 +1192,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1177,8 +1205,8 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
   },
@@ -1192,7 +1220,7 @@
    ],
    "files": {
     "engineering-480.webp": {
-     "bytes": 7000,
+     "bytes": 6828,
      "quality": 78,
      "size": [
       480,
@@ -1200,7 +1228,7 @@
      ]
     },
     "engineering-960.webp": {
-     "bytes": 21966,
+     "bytes": 21802,
      "quality": 78,
      "size": [
       960,
@@ -1208,7 +1236,7 @@
      ]
     },
     "engineering-1920.webp": {
-     "bytes": 77642,
+     "bytes": 78310,
      "quality": 78,
      "size": [
       1920,
@@ -1216,7 +1244,7 @@
      ]
     }
    },
-   "revision": "6085aeb",
+   "revision": "38a88a5",
    "model": {
     "configuration": "EC-1",
     "status": "CANDIDATE",
@@ -1229,38 +1257,10 @@
      "low_tabs": "CANOPY"
     },
     "identity": {
-     "baseline": "baseline_stay_alive_2026_12_31",
-     "digest": "f27de8f29206"
+     "baseline": "baseline_shield_plates_2027_01_01",
+     "digest": "59ce8c039a3a"
     }
    }
-  },
-  "sim-dust-watch": {
-   "class": "SIM",
-   "alt": "The dust watch simulation: the telescopes on arms behind the front of Wayfarer look far ahead",
-   "method": "Chrome: engineering/dust-watch/, one telescope looking ahead, the 3D view without the words",
-   "source_size": [
-    1545,
-    612
-   ],
-   "files": {
-    "sim-dust-watch-480.webp": {
-     "bytes": 2878,
-     "quality": 78,
-     "size": [
-      480,
-      270
-     ]
-    },
-    "sim-dust-watch-960.webp": {
-     "bytes": 7236,
-     "quality": 78,
-     "size": [
-      960,
-      540
-     ]
-    }
-   },
-   "revision": "ec72fc7"
   }
  }
 }

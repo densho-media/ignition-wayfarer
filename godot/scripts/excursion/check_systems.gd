@@ -129,7 +129,7 @@ func run(host: WfExcursion) -> void:
 ## The touch button and the prompt both name the operation the model would apply, with the player's binding.
 func _ui_says(label: String) -> void:
 	var acts: Array = h.touch_state().get("actions", [])
-	if not acts.any(func(a): return a[0] == "exc.ops" and a[1] == label):
+	if not acts.any(func(a): return a[0] == "exc.ops" and a[1] == WfExcursion.on_a_button(label)):
 		fail("touch: no '%s' button for exc.ops (%s)" % [label, str(acts)])
 	var pr := h._prompt_text()
 	if not WfInput.uses_touch_labels() and (not pr.contains(h.key("exc.ops")) or not pr.contains(label.trim_prefix("Ops · "))):

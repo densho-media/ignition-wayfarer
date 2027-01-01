@@ -136,9 +136,9 @@ def study_deviations(s):
     lay = s['forward_defense'].get('eye_layout'); out = {}
     if forward_shield.eye_layout_active(s):
         out['eye_wells'] = f"STUDY layout {lay['selected']} selected in forward_defense.eye_layout; owner keeps r4 WORKING (FD-B07)"
-    if forward_shield.steep_cone(s):
+    if forward_shield.dome(s):
         study = 'lab/studies/front-protection'
-        out['shield_crown_depth_m'] = f'forward_shield.steep_cone: a 30 degree cone 12 m deep so that the front layers lie parallel to it far ahead ({study})'
+        out['shield_crown_depth_m'] = f'forward_shield.dome: a 30 degree cone 12 m deep so that the front layers lie parallel to it far ahead ({study})'
         arms = 'reconciled.front_arms: the guns ride on arms behind the rim and fire past the edge of the shield, so that the front stays closed (lab/studies/guns-on-arms)'
         out.update({check: arms for check in ('disruptor_ahead_of_crown', 'crown_engaged_hardware_radius_m', 'crown_engaged_motion')})
     return out

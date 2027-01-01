@@ -1,11 +1,11 @@
-# Detail pack ra_quiet_cabins (docs/MODULES.md, issue #400): three quiet cabins in the bay at 15 degrees of ring A. Switched off until the bay opens
-# (#379, #401). Cabins for sleep away from every machine: the beds float on soft mounts, the walls are lined, each door slides shut on a seal.
+# Detail pack ra_quiet_cabins (docs/MODULES.md, issue #400): three quiet cabins in the bay at 15 degrees of ring A. In the ship since #401.
+# Cabins for sleep away from every machine: the beds float on soft mounts, the walls are lined, each door slides shut on a seal.
 # They belong to no named person. Sizes of the room repeat [ring_bays] of the opened ship; tests/test_rest_rooms.py compares them once it is there.
 [pack]
 module = "WF-RING-A"
 version = 1
 scope = "pack"
-enabled = false
+enabled = true
 maturity = "L4_VISUAL_CANDIDATE"
 status = "PROTOTYPE"
 evidence_ref = "l4_production_gate"

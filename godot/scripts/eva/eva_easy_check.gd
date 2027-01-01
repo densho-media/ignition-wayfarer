@@ -23,6 +23,7 @@ func run() -> void:
 	check._ok("easy_stops_by_itself", easy["s"] > 0.0 and easy["s"] < 6.0 and real["s"] > 15.0, {"easy": easy, "real": real})
 	check._ok("easy_gas_is_not_free", absf(easy["kg"] / real["kg"] - 1.0) < 0.15, {"easy_kg": easy["kg"], "real_kg": real["kg"]})
 	await _flies_to_the_middle_of_the_picture()
+	await _jets_blow_against_the_push()
 	await _drone_flies_along_its_camera()
 	await _boots_bring_down()
 	await _glides_from_the_hatch()
@@ -65,6 +66,23 @@ func _peak_duty(body: WfEvaBody) -> float:
 	for duty in body.alloc.duties:
 		peak = maxf(peak, duty)
 	return peak
+
+func _jets_blow_against_the_push() -> void:
+	var suit := await _in_the_open()
+	await check._steps(30)
+	var jets: WfBodyJets = suit.get_node("ThrusterJets")
+	var before := jets.blows()
+	check.t_in = Vector3(0, 0, 1)
+	await check._steps(30)
+	var blown := Vector3.ZERO
+	for nozzle in jets.shown.size():
+		blown += suit.alloc.dir[nozzle] * jets.shown[nozzle]
+	var against := (suit.global_basis * blown).normalized().dot(-suit.linear_velocity.normalized())
+	check.t_in = Vector3.ZERO
+	suit.held = true
+	await check._steps(60)
+	check._ok("jets_blow_against_the_push", not before and against > 0.95 and not jets.blows(), {"against": snappedf(against, 0.001), "before": before, "held": jets.blows()})
+	suit.held = false
 
 const HORIZON_RIGHTS_ITSELF_STEPS := 70
 

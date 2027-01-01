@@ -13,7 +13,7 @@ class CrewRounds(unittest.TestCase):
         self.assertEqual(crew_routines.in_the_way(load(ROOT)[0]), [])
 
     def test_hands_are_done_before_the_person_walks_on(self):
-        for person in crew_routines.CREW:
+        for person in crew_routines.document(load(ROOT)[0])['crew']:
             for duty in person['duties']:
                 for act in duty['acts']:
                     self.assertTrue(0.0 <= act['from_s'] < act['to_s'] < duty['lasts_s'], (person['id'], duty['id']))

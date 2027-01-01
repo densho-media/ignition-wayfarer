@@ -17,6 +17,7 @@ from html import escape as esc
 from pathlib import Path
 
 import front_model
+import part_drawings
 import science_values as values
 import shield_terms
 import spec
@@ -26,9 +27,11 @@ import story_front_watch
 from wos import SIM_NAME
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src' / 'wayfarer'))
+import engine_collar  # noqa: E402
 import forward_shield as fsh  # noqa: E402
 import front_lances  # noqa: E402
 import reconciled  # noqa: E402
+import stern_shield  # noqa: E402
 
 HEAD = '''
 <link rel="stylesheet" href="../ignition.css">
@@ -86,6 +89,10 @@ def todays_front(d, s):
     cover = reconciled.config(s)['rim_cover']
     ship.pop('skirt')
     ship.update(brow=dict(ship['brow'], **brow), fwd_lance=lances)
+    dome = part_drawings.measures(s)['stern_dome']
+    ship['stern'] = {**{k: v for k, v in ship['stern'].items() if k != 'segments'}, 'x': min(x for x, _ in dome), 'profile': dome, 'port_r': stern_shield.port_radius_m(s),
+                     'plates': [[[round(-y, 2), round(z, 2)] for y, z in p['outline']] for p in stern_shield.plates(s)]}
+    ship['armour'] = dict(ship['armour'], x=engine_collar.aft_end_x(s))
     ship['cover'] = dict(x=reconciled.rim_cover_x(s), r=[cover['bands_m'][0], cover['bands_m'][-1]])
     faces, far = ship['net']['faces'], fsh.disruptor_layers(s)[-1]
     front, rim, ring = (next(i for i, name in enumerate(faces) if name.startswith(start)) for start in ('Bow Shield front', 'Bow Shield rim', 'Shield Skirt'))
@@ -206,14 +213,14 @@ def build(e, d, out, revision, built, page):
         ('front', 'Front layers', 'CANDIDATE', f'Two thin sheets on seven lances, {near["standoff_m"]:.0f} m and {far["standoff_m"]:.0f} m ahead of the shield. A grain bursts on the first one it meets, and the '
          f'burst spreads out on the way to the shield. The far sheet carries the plates and the sensor skin. The near sheet is the spare.',
          f'{study["mass_t"]["layers"] + study["mass_t"]["frames"]:.0f} t with frames, and {study["mass_t"]["lances"]:.0f} t for the lances. Stowed whenever the drive pushes harder than today\'s engines do.', None, None),
-        ('bow', 'Bow Shield', 'CANDIDATE', f'A steep cone, {2 * d["ship"]["brow"]["radius"]:.0f} m across, leads whenever the ship flies bow first. It takes the burst that the front layers have spread out. Together they '
+        ('bow', 'Bow Shield', 'CANDIDATE', f'One even dome, {2 * d["ship"]["brow"]["radius"]:.0f} m across, leads whenever the ship flies bow first. It takes the burst that the front layers have spread out. Together they '
          f'stop grains up to about {stopped_kg * 1e6:.1g} mg at cruise.', 'Credited by the extrapolated rules only.', None, None),
         ('cover', 'Rim Back Cover', 'CANDIDATE', f'Plates close the back of the Bow Shield rim. When the ship brakes engine first, dust that flies past the Stern Shield meets them. '
          f'They let {values.count(back["rim_back_cover"]["expected"])} grains through per leg; an open back would let through {values.count(back["nothing"]["expected"])}. '
          f'Turret Guards do the same for the arms and hinges of the telescopes.', f'{study["braking"]["cover_mass_t"]:.1f} t. It replaces the separate ring that hung behind the shield.', None, None),
-        ('stern', 'Stern Shield', 'CANDIDATE', f'{len(d["ship"]["stern"]["segments"])} bumper segments on a disc {abs(d["ship"]["stern"]["x"] - d["ship"]["hull"]["aft_x"]):.2f} m behind the '
-         f'Crown, with a port for each engine and one for the Lance. It leads whenever the ship brakes. Every part behind it is its own rear wall, so it adds no back plate.',
-         'Joints, heating and plume loads OPEN.', 'dws_stern.webp', 'Stern Shield and Engine Armour'),
+        ('stern', 'Stern Shield', 'CANDIDATE', f'{len(d["ship"]["stern"]["plates"])} plates on a shallow dome {abs(d["ship"]["stern"]["x"] - d["ship"]["hull"]["aft_x"]):.2f} m behind the '
+         f'Crown, cut from the same mould as the front plates, with a framed opening for each engine and one for the Lance. It leads whenever the ship brakes. Every part behind it is its own rear wall, so it adds no back plate.',
+         'Joints, heating and plume loads OPEN.', 'ship_stern_plates.webp', 'Stern Shield and Engine Armour'),
         ('armour', 'Engine Armour', 'CANDIDATE', f'The engine fronts cannot have a stand-off: the space ahead of them is the exhaust. So they carry '
          f'{d["ship"]["armour"]["thickness_m"] * 1000:.1f} mm of replaceable plate on a ring that leaves with each engine, with a lip that closes the gap to the port.'
          + (f' The plate starts at r {P["armour_r_in_m"]:g} m, where its hottest band runs at {P["armour_hottest_K"]:,} K, under the 2,400 K ceiling.' if P else ''),
@@ -234,7 +241,7 @@ def build(e, d, out, revision, built, page):
     for key, title, std, what, limit, img, alt in cards:
         if img and not (e['folder'] / 'figures' / img).exists():
             raise RuntimeError(f'protection page: {img} is not among the committed DUST-5 figures')
-        pic = (f'<figure class="dp-crop"><img src="{fig}{img}" alt="{esc(alt)}: model render of the DUST-5 candidate" loading="lazy" width="1600" height="486">'
+        pic = (f'<figure class="dp-crop"><img src="{fig}{img}" alt="{esc(alt)}: model render" loading="lazy" width="1120" height="800">'
                f'</figure>') if img else ''
         lc += (f'<article class="card dp-card" data-comp="{key}"><h3><i class="sw sw-{key}"></i>{esc(title)} {cl(std)}</h3>{pic}<p>{esc(what)}</p>'
                f'<p class="meta">{esc(limit)}</p></article>')
@@ -274,7 +281,7 @@ def build(e, d, out, revision, built, page):
 <p class="meta">Every count is an estimate on the dust-impacts rules, extrapolated 40 to 480 times above any test speed: a ranking, not a capability. No count here shows
 that the ship survives a mission.</p>'''
 
-    standing = ('The model builds this system: the front layers on their lances, the steep Bow Shield with the Rim Back Cover, the telescope turrets, the Stern Shield, '
+    standing = ('The model builds this system: the front layers on their lances, the domed Bow Shield with the Rim Back Cover, the telescope turrets, the Stern Shield, '
                 'the Engine Armour, the Strike Net and the stern Lance, as in Explore Ship. The front is counted anew for today\'s shape; the stern keeps the counts of an earlier '
                 'study of the same layout. No part of this has been tested at this speed.')
     oq = ''.join(f'<li>{esc(q)}</li>' for q in d['owner_questions'])

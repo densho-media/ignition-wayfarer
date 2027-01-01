@@ -12,7 +12,6 @@ func _init() -> void:
 	icon = "plug"
 	sign_turns = false
 	bay = "Prod_RA_POWER_Frame"
-	stands_in = "Ring_1_Circ_Light_1_16"
 	reach_m = 2.4
 	sign_above_deck_m = 1.80
 

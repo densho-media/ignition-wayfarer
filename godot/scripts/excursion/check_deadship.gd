@@ -38,7 +38,7 @@ func _need(ok: bool, msg: String) -> bool:
 ## The touch button for an action and the prompt line both name what the scene would do now.
 func _ui(action: String, label: String) -> void:
 	var acts: Array = h.touch_state().get("actions", [])
-	if not acts.any(func(a): return a[0] == action and a[1] == label):
+	if not acts.any(func(a): return a[0] == action and a[1] == WfExcursion.on_a_button(label)):
 		fail("touch: no '%s' button for %s (%s)" % [label, action, str(acts)])
 	var pr := h._prompt_text()
 	if not WfInput.uses_touch_labels() and (not pr.contains(h.key(action)) or not pr.contains(label.get_slice(" · ", 1))):

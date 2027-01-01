@@ -40,10 +40,10 @@
  },
  "counts_without_fiction": {
   "per_leg": {
-   "thin": 0.002121,
-   "expected": 0.08799,
-   "worst": 12120.0,
-   "expected, out of the dust plane": 0.03433
+   "thin": 0.002215,
+   "expected": 0.09198,
+   "worst": 12420.0,
+   "expected, out of the dust plane": 0.03598
   },
   "turn": {
    "thin": 0.0,
@@ -263,33 +263,33 @@
   "status": "ESTIMATE from sizes, no design"
  },
  "plates": {
-  "count_per_layer": 301,
-  "plate_area_m2": 21.48,
-  "plate_mass_kg": 13.32,
+  "count_per_layer": 349,
+  "plate_area_m2": 20.86,
+  "plate_mass_kg": 12.93,
   "core_kg_m3": 6.148,
   "counts_without_fiction": {
    "layers out": {
-    "thin": 0.002121,
-    "expected": 0.08799,
-    "worst": 12120.0,
-    "expected, out of the dust plane": 0.03433
+    "thin": 0.002215,
+    "expected": 0.09198,
+    "worst": 12420.0,
+    "expected, out of the dust plane": 0.03598
    },
    "layers pulled in": {
-    "thin": 7.236,
-    "expected": 7040.0,
-    "worst": 1009000.0,
-    "expected, out of the dust plane": 760.7
+    "thin": 7.534,
+    "expected": 7244.0,
+    "worst": 1034000.0,
+    "expected, out of the dust plane": 783.2
    }
   },
   "missing_plates": {
-   "0": 0.08799,
-   "1": 0.6973,
-   "2": 1.307,
-   "3": 1.916,
-   "5": 3.135,
-   "10": 6.181
+   "0": 0.09198,
+   "1": 0.7119,
+   "2": 1.332,
+   "3": 1.952,
+   "5": 3.192,
+   "10": 6.292
   },
-  "plate_days_until_the_rule_is_used_up": 3.099,
+  "plate_days_until_the_rule_is_used_up": 2.033,
   "met_per_leg": {
    "1e-09 kg": 60850.0,
    "1e-06 kg": 7.747,
@@ -306,8 +306,8 @@
   },
   "whole_plate_breaks_from_kg": 0.01995,
   "whole_plates_broken_per_leg": 1.662e-05,
-  "expected_holes_per_plate": 202.2,
-  "plate_across_m": 5.0,
+  "expected_holes_per_plate": 174.4,
+  "plate_across_m": 5.063,
   "wear": {
    "removed_kg_m2": {
     "thin": 0.001147,
@@ -326,16 +326,16 @@
   "leg_days": 157.2,
   "magazine": {
    "spares": 60,
-   "spare_plates_kg": 799.0,
-   "with_racks_kg": 1159.0,
-   "layers_worth": 0.1993,
+   "spare_plates_kg": 775.9,
+   "with_racks_kg": 1136.0,
+   "layers_worth": 0.1719,
    "layers_needed_in_the_worst_dust": 3.829
   }
  },
  "locks": {
-  "surge_force_N": 307.1,
-  "per_lock_N": 51.19,
-  "smallest_pin_mm": 1.142,
+  "surge_force_N": 298.3,
+  "per_lock_N": 49.71,
+  "smallest_pin_mm": 1.125,
   "drawn_pin_mm": 12.0,
   "one_gram_push_N_s": 9594.0,
   "one_gram_force_N": 4797000.0,
