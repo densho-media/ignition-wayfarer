@@ -16,7 +16,7 @@
   "passed": 51,
   "note": "three kept_views checks failed on the first lists, which left out the place where a visitor starts; they pass on the lists in this change"
  },
- "trainings": "all 14 native training checks ask for an older button label ('Ops · …') and report FAIL for it; systems and shared-air-separate-late fail the same way on main 381fd8e. Apart from the label only shared-air-separate-late ends otherwise than its check expects, on main too",
+ "trainings": "all 17 native training checks ask for an older button label ('Ops · …') and report FAIL for it; systems and shared-air-separate-late fail the same way on main 381fd8e. Apart from the label only shared-air-separate-late ends otherwise than its check expects, on main too",
  "pipeline": {
   "result": "PASS",
   "tests": 812,
