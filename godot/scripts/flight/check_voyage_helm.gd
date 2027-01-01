@@ -42,9 +42,11 @@ func _run() -> void:
 	expect(WfSession.perspective == "helm" and helm.message.contains("held"), "nobody goes outside under tow")
 	await _press(helm, "helm.throttle_up", false)
 	expect(voyage.phase == "TOW" and not voyage.thrusting(), "the main engine stays locked at the Yard")
-	for k in 4:
-		await _press(helm, "helm.warp_up")
+	await _stages_tell_the_flight(helm)
 	await _until(func(): return voyage.phase == "BURN", 60.0)
+	expect(absf(voyage.clear_since - notes["engine_start_foreseen_s"]) < 0.5, "the engine starts at the second the countdown said (%s, %s)" % [voyage.clear_since, notes["engine_start_foreseen_s"]])
+	await _ticks(5)
+	expect(helm.voyage_helm.stages.final_count.text == "Engine on", "the picture says that the engine is on (%s)" % helm.voyage_helm.stages.final_count.text)
 	expect(voyage.phase == "BURN", "the engine lights once the ship is clear (%s)" % voyage.phase)
 	await _press(helm, "helm.pause")
 	var held_at := voyage.met
@@ -200,9 +202,22 @@ func _steer_with_the_thumb(helm) -> void:
 func _bow() -> Vector3:
 	return WfHelmCamera._vector(voyage.bow())
 
+func _stages_tell_the_flight(helm) -> void:
+	var stages: WfFlightStages = helm.voyage_helm.stages
+	await _until(func(): return stages.rehearsal.done, 20.0)
+	await _ticks(2)
+	expect(stages.visible and stages._title.text.begins_with("Stage 1 of 7"), "the strip begins with the tow (%s)" % stages._title.text)
+	expect(stages._countdown.text.begins_with("Tugs let go in"), "a countdown runs to the release (%s)" % stages._countdown.text)
+	notes["engine_start_foreseen_s"] = stages.rehearsal.begin_of("BURN", voyage.met)
+	WfInput.touch.state = helm.touch_state()
+	expect(WfInput.touch._gui_at(stages.pace.get_global_rect().get_center()), "a finger reaches the time slider")
+	stages.pace.value = 4
+	await _ticks(3)
+	expect(voyage.warp_i == 4 and voyage.warp() > 100.0, "the slider lets time run faster (%s)" % voyage.warp())
+
 func _offered(helm) -> Array:
 	var state: Dictionary = helm.touch_state()
-	return (["actions", "left", "time", "menu"].reduce(func(all, group): return all + state.get(group, []), [state["close"]] if "close" in state else [])).map(func(entry): return entry[0])
+	return (["actions", "left", "time", "menu"].reduce(func(all, group): return all + state.get(group, []), [state["close"]] if "close" in state else [])).map(func(entry): return entry[0]) + (["helm.warp_up", "helm.warp_down", "helm.pause"] if helm.voyage_helm.stages.visible else [])
 
 func _press(helm, id: String, must_have_button := true) -> void:
 	if must_have_button:

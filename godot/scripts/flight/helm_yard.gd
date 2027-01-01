@@ -23,6 +23,7 @@ const TUG := Color(0.86, 0.62, 0.20)
 var reach_m := 0.0
 var _struts: Array[Transform3D] = []
 var _tugs := Node3D.new()
+var _tugs_middle := Vector3.ZERO
 
 func setup(ship: AABB) -> WfHelmYard:
 	name = "LunaYard"
@@ -37,6 +38,9 @@ func setup(ship: AABB) -> WfHelmYard:
 	_many(BoxMesh.new(), lamps, _paint(LAMP, 2.0))
 	_add_tugs(ship, steel)
 	return self
+
+func tugs_middle() -> Vector3:
+	return _tugs_middle
 
 func tugs() -> Node3D:
 	return _tugs
@@ -120,6 +124,7 @@ func _many(mesh: Mesh, places: Array[Transform3D], paint: Material) -> void:
 
 ## Two tugs ahead of the bow on cables. They pull forward, so nothing of theirs blows on the ship's drive or the Yard.
 func _add_tugs(ship: AABB, steel: Material) -> void:
+	_tugs_middle = Vector3(ship.end.x + TUG_AHEAD_M, 0.0, 0.0)
 	for side in [-1.0, 1.0]:
 		var at := Vector3(ship.end.x + TUG_AHEAD_M, 0.0, side * TUG_APART_M)
 		var tug := MeshInstance3D.new()

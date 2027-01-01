@@ -18,6 +18,7 @@ var table: WfChartTable
 var yard: WfHelmYard
 var preview: WfVoyagePreview = null
 var thumbs: WfHelmThumbs
+var stages := WfFlightStages.new()
 var _helm: Node3D
 var _phase := ""
 var _ship_box := AABB()
@@ -47,6 +48,7 @@ func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 	helm.layer.add_child(shift_over)
 	helm.layer.add_child(arrival)
 	thumbs = WfHelmThumbs.new(self, helm)
+	stages.setup(self, helm)
 	_first_button()
 	_offer_practice()
 	_offer_the_table()
@@ -62,7 +64,7 @@ func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 
 func _keep_names_clear() -> void:
 	var helm := _helm
-	helm.solar.names.keep_clear = func(): return WfInput.touch.occupied() if WfInput.compact() else [helm.hud.get_global_rect(), helm.keys.get_global_rect(), helm.map.get_global_rect()]
+	helm.solar.names.keep_clear = func(): return WfInput.touch.occupied() if WfInput.compact() else [helm.hud.get_global_rect(), helm.keys.get_global_rect(), helm.map.get_global_rect()] + ([stages.get_global_rect()] if stages.visible else [])
 
 func _first_button() -> void:
 	WfVoyageDesk.dress_main(first)
@@ -171,6 +173,7 @@ func refresh(dt: float, eye: Vector3) -> void:
 	_place_yard(eye)
 	_place_first_button()
 	thumbs.refresh()
+	stages.refresh()
 	_asked_left_s -= dt
 	if _waited_for != "" and not voyage.waiting():
 		_way_is_open()
@@ -277,20 +280,12 @@ func _phase_changed(before: String) -> void:
 		"CLEAR":
 			if before == "BRAKE":
 				text = "The ship missed its arrival and tries again."
-			elif before == "TOW":
-				text = "The tugs let go. The ship drifts until the Yard is %s behind; only then may the main engine light." % WfFlightModel.dist_text(float(voyage.yard["standoff_m"]))
-				if thumbs.short():
-					text = "The engine stays locked until the Yard is %s behind." % WfFlightModel.dist_text(float(voyage.yard["standoff_m"]))
-		"BURN":
-			text = "" if thumbs.short() else "Main engine on: %s in about %s." % [voyage.target_name(), WfVoyage.days_text(voyage.days_left())]
-		"FLIP":
-			text = "The engine pushes only forward. To brake, the ship turns round."
 	if voyage.phase == "PORT" and voyage.port != "LUNA_YARD" and preview == null:
 		if _watch().watching():
 			_watch_from(WfDepartureWatch.FOLLOW)
 		_tell_the_arrival()
 		return
-	var done_with_the_last := thumbs.short() and voyage.phase != "TOW"
+	var done_with_the_last := stages.wanted() and voyage.phase != "TOW"
 	if (text != "" or done_with_the_last) and preview == null:
 		_helm.say(text, ARRIVAL_SHOWN_S if voyage.phase in ["PORT", "LOST"] else _helm.MESSAGE_SHOWN_S)
 
@@ -305,6 +300,8 @@ func _marks() -> Array:
 		if yard_pose()["far_m"] > yard.reach_m and _watch().hidden_by == "":
 			out.append({"id": "SHIP", "text": "Wayfarer  %s" % WfFlightModel.dist_text(yard_pose()["far_m"]), "dir": -(_helm.cam.position as Vector3).normalized(), "radius_px": _ship_radius_px()})
 	elif preview == null and voyage.phase != "MOORED":
+		if voyage.under_tow():
+			out.append({"id": "TUGS", "text": "Tugs", "dir": (yard.tugs_middle() - _helm.cam.position).normalized(), "radius_px": 0.0})
 		if thumbs.steering():
 			out.append({"id": "BOW", "text": "Bow", "dir": Vector3.RIGHT, "radius_px": 0.0})
 		var way := voyage.rel_yard(smp)
@@ -534,7 +531,7 @@ func _set_course(id: String) -> void:
 	if thumbs.short():
 		line = thumbs.news_in("go", line)
 	if WfFirstShift.under_way() and voyage.phase == "TOW":
-		line += " Watch, press %s to let time run faster or %s to skip the tow." % [_key("helm.warp_up"), _key("helm.skip")]
+		line += " Watch, or pull the time slider to let it go faster."
 	desk.close()
 	_helm.say(line)
 
@@ -640,14 +637,13 @@ func readings(warp_note: String) -> String:
 		return _preview_text()
 	if _watch().watching():
 		return _watch().readings(_clock_text(warp_note))
-	var lines := [voyage.phase_name(), "%s · T+%s" % [voyage.date_text(), WfFlightModel.met_text(voyage.met)],
-		_clock_text(warp_note)]
+	var lines := ["%s · T+%s" % [voyage.date_text(), WfFlightModel.met_text(voyage.met)]]
+	if not stages.visible:
+		lines = [voyage.phase_name()] + lines + [_clock_text(warp_note)]
 	if voyage.target != "":
 		var days := voyage.days_left()
 		lines.append("%s %s%s" % [voyage.target_name(), WfFlightModel.dist_text(voyage.target_distance_m()), " · arrives in %s" % _time_left(days) if days == days else ""])
-	if voyage.phase == "CLEAR" and voyage.why_waiting != "":
-		lines.append(voyage.why_waiting)
-	elif voyage.phase in ["MOORED", "TOW"]:
+	if voyage.phase == "MOORED":
 		lines.append("Main engine locked at the Yard")
 	lines.append("Engine %s · speed %s km/s round the Sun" % ["%d %%" % roundi(voyage.last_thrust * 100.0) if voyage.thrusting() else "off",
 		"%.1f" % (WfVoyage._length3(voyage.sample()["v"][0], voyage.sample()["v"][1], voyage.sample()["v"][2]) / 1000.0)])

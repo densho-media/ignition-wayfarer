@@ -812,6 +812,12 @@ clock falls behind rather than the physics changing: near a planet 1,000,000x st
 also while the ship waits in port. Checks: `check_voyage.gd` (`--script`; `--only=<parts>` and `--share=i/n` split it for
 parallel runs; the `matrix` part, five start dates by seven destinations, runs on demand) and `check_voyage_helm.gd` (`scenes/helm.tscn -- --check-voyage-helm`).
 
+**The flight in stages.** `flight_stages.gd` (`WfFlightStages`) is the strip at the helm from the tow to the arrival: stages, countdown, one
+sentence, the time slider (command `warp`) and, on a desktop, the button to the next part. Its times come from `flight_rehearsal.gd`
+(`WfFlightRehearsal`), which flies a copy of the voyage ahead through the same steps, 1.5 ms a frame, and starts again when a command changes the
+course; an estimate from the speed would be wrong, since the Earth and the Moon bend the drift. The web check finds the slider as `pace` in the
+helm's probe.
+
 **Departure from four places (#250).** `departure_watch.gd` (`WfDepartureWatch`) holds the place, its camera and its readings; it only reads
 `WfVoyage`. From the Yard the ship, glow and tugs are scaled about the origin and the eye comes nearer by the same factor (float32 and the
 camera's far plane), `voyage_helm.gd` puts the cradle and the sky's sample at the Yard. `WfVoyage` adds `sunlight()`,

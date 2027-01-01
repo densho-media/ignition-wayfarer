@@ -844,7 +844,7 @@ def lost_session(chrome, traffic, last_check):
 
 def helm_leg(page, state, until, button, pick_from_menu, tap_at, centre, scene, record_check, need, out, metrics, sess, wait_sess):
     """WF-9 (#93): fly while exploring, on the phone. Helm (in the walk's menu) opens the helm; a course is set on the chart, the tow is
-    left behind, and Faster, up to four times as long as it is offered, runs the mission clock thousands of times faster, as fast as an orbit can be watched; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
+    left behind, and the time slider runs the mission clock thousands of times faster, as fast as an orbit can be watched; Inside leaves the controls for the walk while the ship flies on at 1x; Helm again comes back to the same flight,
     its mission time moved on by the time away. Behaviour and the helm's sustained frame rate (EMU+SW: relative only)."""
     need('helm: Helm stands under Other places in the walk', pick_from_menu(['Other places'], ['Helm']), panel=[x[0] for x in state().get('panel', [])])
     s = until(lambda s: scene(s).get('scene') == 'helm' and button(s, 'helm.onward'), 600)
@@ -856,19 +856,17 @@ def helm_leg(page, state, until, button, pick_from_menu, tap_at, centre, scene, 
     need('helm: the chart of destinations opens', chart)
     time.sleep(0.6)
     tap_at(centre(scene(state())['next']))
-    need('helm: Set course calls the tugs, and one button leaves the yard', until(lambda s: button(s, 'helm.onward') and button(s, 'helm.warp_up'), 60), buttons=[x[0] for x in state().get('buttons', [])])
+    need('helm: Set course calls the tugs, and one button leaves the yard', until(lambda s: button(s, 'helm.onward') and scene(s).get('pace'), 60), buttons=[x[0] for x in state().get('buttons', [])])
     tap_at(centre(button(state(), 'helm.onward')[2]))
     moored_s = h0['flight']['met_s']
     h0 = wait_sess(lambda s_: s_.get('flight', {}).get('met_s', 0) > moored_s + 3600, 60)
     need('helm: Leave the yard leaves the tow behind', h0, flight=sess().get('flight', {}))
-    for _ in range(4):
-        if faster := button(state(), 'helm.warp_up'):
-            tap_at(centre(faster[2]))
-        time.sleep(0.6)
+    x, y, w, h = until(lambda s: scene(s).get('pace'), 60) and scene(state())['pace']
+    tap_at((x + w * 0.66, y + h / 2))
     def ran_two_seconds_at_pace(flight):
         return any(entry[1] == 'warp' and entry[2] >= 1000 and flight['met_s'] > entry[0] + 2 * entry[2] for entry in flight.get('log', []))
     h1 = wait_sess(lambda s_: ran_two_seconds_at_pace(s_.get('flight', {})), 180)
-    record_check('helm: Faster runs the mission clock thousands of times faster', h1, flight=(h1 or sess()).get('flight', {}))
+    record_check('helm: the time slider runs the mission clock thousands of times faster', h1, flight=(h1 or sess()).get('flight', {}))
     fps = []
     for _ in range(10):                                  # the helm's own frame counter over ~10 s at that pace
         time.sleep(1.0)
