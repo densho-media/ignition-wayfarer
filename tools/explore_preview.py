@@ -2,7 +2,7 @@
 
 `build(site, cache)` runs after the viewer and the play package are in the site. It encodes `viewer/<glb>` with the pinned
 gltf-transform tools in `tools/meshopt/` (installed once per lockfile into the cache), checks that the encoded copy holds the same
-nodes, meshes, materials and triangles, and writes `explore/model/ship-<sha12>.glb`, the meshopt decoder and `explore/build.json`
+nodes, meshes, materials and triangles, each at Ship 3D's place and size (encode.mjs), and writes `explore/model/ship-<sha12>.glb`, the meshopt decoder and `explore/build.json`
 (with the viewer's Brow shield pattern, which the page draws through `viewer/shield.js`), and `explore/parts-<sha12>.json`: the parts a
 visitor can tap, with the GLB nodes each covers and its sourced values (tools/explore_parts.py, #161).
 The insides of the ring bays, which the viewer keeps in a file of their own, are encoded the same way as `explore/model/insides-<sha12>.glb`;
@@ -107,13 +107,22 @@ def view_files(site, glb_file, viewer_build, parts_file):
                                                           site / 'explore' / parts_file]
 
 
+def encode(home, source, staged):
+    done = subprocess.run(['node', str(home / 'encode.mjs'), str(source), str(staged)], cwd=home, capture_output=True, text=True)
+    lines = done.stdout.strip().splitlines()
+    placement = json.loads(lines[-1]) if lines and lines[-1].startswith('{') else {'problems': [done.stderr[-2000:]]}
+    if placement['problems']:
+        raise ValueError(f"{staged.stem}: {'; '.join(placement['problems'])}")
+    return {key: value for key, value in placement.items() if key != 'problems'}
+
+
 def encoded(home, source, folder, name):
     """`source` with meshopt as folder/<name>-<sha12>.glb, how it differs from the source, and its summary."""
     staged = folder / f'{name}.glb'
-    subprocess.run(['node', str(home / 'encode.mjs'), str(source), str(staged)], cwd=home, check=True, capture_output=True, text=True)
+    placement = encode(home, source, staged)
     named = staged.rename(folder / f'{name}-{sha256(staged)[:12]}.glb')
     problems, parity = parity_problems(source, named)
-    return named, [f'{name}: {problem}' for problem in problems], parity
+    return named, [f'{name}: {problem}' for problem in problems], parity | {'placement': placement}
 
 
 def write_parts(site, explore, glb_file, viewer_build, insides_file=None):
