@@ -17,7 +17,7 @@ var watch: WfDepartureWatch = null
 var solar: WfSolarView = null
 var map: WfFlightMap = null
 var ship_map: WfShipMap = null
-var corner_map: WfCornerMap = null
+var corner_map: WfFlightCorner = null
 var hud: Label = null
 var note: RichTextLabel = null
 var keys: RichTextLabel = null
@@ -198,10 +198,10 @@ func _hud() -> void:
 	keys = _key_panel(15, Color(0.85, 0.9, 0.95))
 	map = WfVoyageMap.new() if model is WfVoyage else WfFlightMap.new()
 	map.setup(model)
-	texts.add_child(map)
 	var guide := WfHelmMapGuide.new(self)
-	corner_map = WfCornerMap.new(guide)
+	corner_map = WfFlightCorner.new(guide, map)
 	corner_map.wants_open.connect(toggle_ship_map)
+	corner_map.wants_the_chart_table.connect(func(): WfInput.trigger("helm.table"))
 	texts.add_child(corner_map)
 	ship_map = WfShipMap.new(self, guide)
 	layer.add_child.call_deferred(ship_map)
@@ -229,6 +229,7 @@ var _keys_shown := ""
 
 const EDGE_PX := 12.0
 const KEY_ICON_PX := 12
+const PHONE_THUMB_PX := 132.0              # the lower left corner of a phone, left to the thumb
 const PAGE_BUTTONS_PX := 48.0              # the page's Exit link and the Controls button stand in the bottom left corner
 
 func _layout() -> void:
@@ -242,14 +243,12 @@ func _layout() -> void:
 	hud.custom_minimum_size.x = minf(wide, 420.0) if not compact else status_width()
 	hud.size = Vector2(hud.custom_minimum_size.x, 0)
 	corner_map.visible = not view_clear
+	corner_map.map_button.disabled = voyage_helm == null or practice != null
 	corner_map.place(_corner_map_place(vs))
-	var side := clampf(minf(vs.x, vs.y) * 0.34, 120.0, 300.0) if vs.y >= 500.0 else 120.0
-	map.size = Vector2(side, side)
-	map.position = Vector2(left, vs.y - side - (EDGE_PX if compact else PAGE_BUTTONS_PX))
 	keys.visible = not compact and not view_clear
 	_keys_shown = _keys_text()
 	keys.text = WfKeySymbols.rich(_keys_shown, KEY_ICON_PX)
-	keys.custom_minimum_size.x = minf(wide - side - EDGE_PX - (WfMentorCard.WIDE_PX + 60.0 if practice != null or ending_told else 0.0), 980.0)
+	keys.custom_minimum_size.x = minf(wide - (WfMentorCard.WIDE_PX + 60.0 if practice != null or ending_told else 0.0), 980.0)
 	keys.size = Vector2(keys.custom_minimum_size.x, 0)
 	_place_bottom_texts()
 	if voyage_helm != null:
@@ -258,8 +257,17 @@ func _layout() -> void:
 
 func _corner_map_place(screen: Vector2) -> Vector2:
 	var compact: bool = WfInput.compact()
-	return Vector2(screen.x - EDGE_PX - WfCornerMap.size_here().x - (float(WfInput.touch.safe[2]) if compact else 0.0),
+	return Vector2(screen.x - EDGE_PX - corner_map.room().x - (float(WfInput.touch.safe[2]) if compact else 0.0),
 		WfInput.touch.text_top() if compact else EDGE_PX)
+
+func heading() -> WfHeading:
+	var now := WfHeading.of(model)
+	if voyage_helm != null:
+		voyage_helm.name_the_goal(now)
+	elif solar.shown.has("MARS"):
+		now.goal_name = "Mars"
+		now.to_goal = solar.ecliptic_to_godot().inverse() * (solar.shown["MARS"]["dir"] as Vector3)
+	return now
 
 func toggle_ship_map() -> void:
 	if ship_map.visible:
@@ -274,17 +282,17 @@ func status_width() -> float:
 func _place_bottom_texts() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	keys.size.y = 0.0
-	keys.position = Vector2(map.position.x + map.size.x + EDGE_PX, vs.y - PAGE_BUTTONS_PX - keys.get_combined_minimum_size().y)
+	keys.position = Vector2(hud.position.x, vs.y - PAGE_BUTTONS_PX - keys.get_combined_minimum_size().y)
 	note.visible = note.text != "" and not view_clear
 	_place_the_stages(vs)
 	if voyage_helm != null and voyage_helm.thumbs.short():
 		_place_note_under_the_status()
 		return
-	var beside_map: bool = not WfInput.compact() or not WfInput.touch.narrow()
-	note.position.x = map.position.x + (map.size.x + EDGE_PX if beside_map else 0.0)
+	var beside_the_thumb: bool = not WfInput.compact() or not WfInput.touch.narrow()
+	note.position.x = hud.position.x + (PHONE_THUMB_PX if WfInput.compact() and beside_the_thumb else 0.0)
 	note.custom_minimum_size.x = clampf(_free_right_edge(vs) - note.position.x, 160.0, 620.0)
 	note.size = Vector2(note.custom_minimum_size.x, 0)
-	var bottom := stages_top() - 8.0 if voyage_helm != null and voyage_helm.stages.visible else keys.position.y - 8.0 if keys.visible else vs.y - EDGE_PX if beside_map else map.position.y - 8.0
+	var bottom := stages_top() - 8.0 if voyage_helm != null and voyage_helm.stages.visible else keys.position.y - 8.0 if keys.visible else vs.y - EDGE_PX if beside_the_thumb else vs.y - PHONE_THUMB_PX - 8.0
 	note.position.y = bottom - note.get_combined_minimum_size().y
 
 func stages_top() -> float:
@@ -442,8 +450,6 @@ func end_practice() -> void:
 	say("Practice over. Your own flight is as you left it.")
 
 func _map_has_a_place() -> bool:
-	if WfInput.compact() and voyage_helm != null:
-		return practice == null and voyage_helm.thumbs.details
 	return practice == null or practice.shows_the_map()
 
 func practice_flight_changed() -> void:
@@ -547,7 +553,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		"helm.warp_down": _cmd("warp", model.warp_i - 1)
 		"helm.guide": _cmd("plan" if model.mode == "GUIDE" else "guide")
 		"helm.camera": next_camera()
-		"helm.map": map.visible = not map.visible
+		"helm.map":
+			map.visible = not map.visible
+			_layout()
 		"helm.clear": clear_view(not view_clear)
 		"helm.test": next_test()
 		"helm.reset":
@@ -667,10 +675,12 @@ func next_test() -> void:
 		test_i = -1
 		test = null
 		map.visible = true
+		_layout()
 		say("Distance test done: back to the flight.")
 		return
 	test = WfDistanceTest.create(WfDistanceTest.CASES[test_i][0], model)
 	map.visible = false
+	_layout()
 	var v := Vector3(-0.55, 0.3, 0.78).normalized()                  # from behind and above the stern: the marker beyond the bow
 	pitch = asin(v.y)
 	yaw = atan2(v.z, v.x)
@@ -694,7 +704,7 @@ func touch_state() -> Dictionary:
 		["helm.guide", "Plan" if model.mode == "GUIDE" else "Guide", "game"]]
 	var menu := [["helm.camera", "Camera"], ["helm.clear", "Clear view"], ["helm.outside", "Outside"], ["helm.inside", "Inside"], ["helm.map", "Map"], ["helm.pitch_up", "Course up"], ["helm.pitch_down", "Course down"],
 		["helm.test", "Distance test" if test == null else "Next distance"], ["helm.reset", "New flight"]]
-	return {"move": "", "look": true, "actions": acts, "menu": menu, "probe": touch_probe, "panels": [hud, map, note, corner_map]}
+	return {"move": "", "look": true, "actions": acts, "menu": menu, "probe": touch_probe, "panels": [hud, note, corner_map]}
 
 func touch_probe() -> Dictionary:
 	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear, "practice": practice.beat if practice != null else "", "chart": voyage_helm != null and voyage_helm.desk.visible, "next": voyage_helm.next_button() if voyage_helm != null else [], "pace": voyage_helm.stages.pace_slider_area() if voyage_helm != null else [],

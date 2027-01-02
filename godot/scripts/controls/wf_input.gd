@@ -194,7 +194,7 @@ const SCENE_ACTIONS := [
 		["helm.view", "Watch from", [KEY_1], "Helm: watch the same flight from the helm, the lookout, a drone or the Luna Yard. Only the view changes, never the ship."],
 		["helm.skip", "Skip ahead", [KEY_4], "Helm: while the ship leaves, go on to the next part. The flight takes the same steps as when you wait."],
 		["helm.camera", "Camera", [KEY_C], "Helm: three distances around the ship, then the camera that follows the flight; at the Luna Yard, the telescope.", [], "press", {"share": "exc.view"}],
-		["helm.map", "Sky map", [KEY_3], "Helm: show or hide the map of the solar system."],
+		["helm.map", "Flight map", [KEY_3], "Helm: show or hide the solar map beside the ship."],
 		["helm.ship_map", "Map", [KEY_M], "Helm: open or close the same map of the ship.", [], "press", {"share": "exc.map"}],
 		["helm.clear", "Clear view", [KEY_X], "Helm: put the readings, the map and the buttons away and see only the ship and the sky, or bring them back."],
 		["helm.test", "Distance test", [KEY_F6], "Helm: the floating-origin test at Jupiter, 40 AU, 324 AU and 4.24 light-years (then back to the flight)."],
@@ -933,7 +933,7 @@ const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "ui.assignments
 	"helm.throttle_up": "Engine +", "helm.throttle_down": "Engine −", "helm.yaw_left": "stick left", "helm.yaw_right": "stick right", "helm.pitch_up": "stick up",
 	"helm.pitch_down": "stick down", "helm.warp_up": "Time +", "helm.warp_down": "Time −", "helm.guide": "Autopilot", "helm.go": "Choose where to go", "helm.table": "Menu > Chart table", "helm.preview": "Menu > Look ahead",
 	"helm.pause": "Pause", "helm.practice": "Menu > Practice", "helm.use": "Do it", "helm.ops": "Other choice", "helm.back": "Menu > Back to last stop", "helm.berth": "To berth", "helm.camera": "Menu > Camera", "helm.view": "View", "helm.skip": "Skip",
-	"helm.ship_map": "Map", "helm.map": "Menu > Sky map and readings", "helm.clear": "Menu > Clear view", "helm.test": "Menu > Distance test", "helm.reset": "Menu > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
+	"helm.ship_map": "Map", "helm.map": "Menu > Readings", "helm.clear": "Menu > Clear view", "helm.test": "Menu > Distance test", "helm.reset": "Menu > New voyage", "helm.outside": "Outside", "helm.inside": "Inside"}
 
 static func describe(d: Dictionary) -> String:
 	match str(d.t):
