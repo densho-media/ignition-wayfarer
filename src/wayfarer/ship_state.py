@@ -34,6 +34,7 @@ import spec   # noqa: E402
 import voyage_flight as vf   # noqa: E402
 
 DATA = ROOT/'data/ship_state.toml'
+STOREROOM = ROOT/'data/detail/spine_storeroom.toml'
 VOYAGE = ROOT/'data/simulations/wf_voyage_v1.json'
 COOLING = ROOT/'data/simulations/wf_cooling_exercise_v1.json'
 OUTPUT = ROOT/'data/simulations/wf_ship_state_v1.json'
@@ -60,10 +61,10 @@ class Ship:
             for bed, level in levels.items():
                 rp.set_lamps(parts['provisions'], self.provisions, ring, bed, level)
         for family in rs.LRU:
-            for k in range(doc['spares'][family]):
+            for k in range(parts['spares'][family]):
                 self.rings['parts'][f'SPARE.{family}.{k + 1}'] = dict(lru=family, at=STORE, ok=True)
         self.now_s = 0.0
-        self.membranes_left = doc['spares']['MEMBRANES']
+        self.membranes_left = parts['spares']['MEMBRANES']
         self.closed_by_crew = {r: [] for r in rs.RINGS}
         self.lamps_rest = {r: False for r in rs.RINGS}
         self.careful_until_s = 0.0
@@ -451,6 +452,11 @@ def _told_apart(value):
     return f'{value:.9g}' if isinstance(value, float) else value
 
 
+def spares_aboard(doc):
+    stored = {x['id']: len(x['places']) for x in tomllib.loads(STOREROOM.read_text())['params']['spares']}
+    return {part: stored[spare] for part, spare in doc['spares'].items()}
+
+
 def joined_parts(s=None):
     s = s or spec.load()[0]
     doc = tomllib.loads(DATA.read_text())
@@ -460,7 +466,7 @@ def joined_parts(s=None):
     services['ship_W'] = dict.fromkeys(rs.BUSES, 0.0)
     band = next(b for b in cabin_air.BANDS if b['id'] == doc['people_wait']['co2_band'])
     parts = dict(doc=doc, voyage=json.loads(VOYAGE.read_text()), cooling=json.loads(COOLING.read_text()), services=services,
-                 provisions=rp.params(rs.params(s), ring_doc, layout=layout), loads=electric_loads(s, doc),
+                 provisions=rp.params(rs.params(s), ring_doc, layout=layout), loads=electric_loads(s, doc), spares=spares_aboard(doc),
                  loss_share=s['power']['loads']['pmad_loss_fraction'][NOMINAL], headache_co2=band['kpa']*1000.0/services['P_Pa'])
     parts['source'] = hashlib.sha256(json.dumps(_told_apart(parts), sort_keys=True).encode()).hexdigest()[:16]
     parts['catalogue'] = solar_catalogue.Catalogue(json.loads(solar_catalogue.CATALOGUE.read_text()))
@@ -565,7 +571,7 @@ def samples(parts):
     calm, blade = voyages(parts)
     doc = parts['doc']
     return dict(schema=SCHEMA + '_SAMPLES', version=VERSION, source=parts['source'], notice=doc['ship_state']['notice'], links=doc['link'],
-                open=doc['open'], clock=doc['clock'], people_wait=doc['people_wait'], plant=doc['plant'], switch_off=doc['switch_off'], loads=parts['loads'], voyages=dict(calm=calm.told(), blade=blade.told()))
+                open=doc['open'], clock=doc['clock'], people_wait=doc['people_wait'], spares=parts['spares'], plant=doc['plant'], switch_off=doc['switch_off'], loads=parts['loads'], voyages=dict(calm=calm.told(), blade=blade.told()))
 
 
 def report_year(parts):

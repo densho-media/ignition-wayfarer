@@ -9,6 +9,7 @@ provisions, spare parts and faults. `src/wayfarer/ship_state.py` joins the model
 | Flight, hot loop | `voyage_flight.py`, the Python twin | `voyage.gd`, `cooling_voyage.gd` |
 | Loads | `power_loads.py` | none yet |
 | Rings | `ring_services.py` | `ring_services.gd` |
+| Spare parts | counted in the storeroom, `data/detail/spine_storeroom.toml` | none yet |
 | Water, waste, food | `ring_provisions.py` | `ring_provisions.gd` |
 | Hour strides of the rings | `ring_strides.py` | none yet |
 

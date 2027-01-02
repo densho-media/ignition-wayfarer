@@ -69,13 +69,12 @@ ring_a = { farm_leaf = 3, farm_fruit = 3, farm_potato = 2, farm_wheat = 1 }
 ring_b = { farm_leaf = 3, farm_fruit = 3 }
 lamps_back_below_K = 1.0          # lamps rest in a cabin over the warm limit until it is this far below
 
-# Parts aboard beside the ones at work. PROTOTYPE until the spare parts are counted (#453).
+# Spare parts aboard: the storeroom counts them (data/detail/spine_storeroom.toml, #453); each part at work and the spare that mends it.
 [spares]
-FAN_ECLSS = 2
-PUMP_ITCS = 2
-CONVERTER = 1
-MEMBRANES = 4
-status = "PROTOTYPE"
+FAN_ECLSS = "air_wheel"
+PUMP_ITCS = "cooling_pump"
+CONVERTER = "converter"
+MEMBRANES = "membrane"
 
 # ---------- what each part gives the others ------------------------------------------------------------------------------------------------
 
@@ -153,7 +152,7 @@ id = "WARM_TANKS"
 what = "How fast the tanks warm while their coolers rest. Only the hours of rest are counted, against the study's 58."
 [[open]]
 id = "LITHIUM_PUMPS"
-what = "Whether spare pumps for a blade are aboard."
+what = "Spare pumps for a blade: the storeroom lists none, and nobody has said whether the ship should carry them."
 [[open]]
 id = "TURNING_RINGS"
 what = "What thrust does to the turning rings, and what the provisions weigh for the flight. Neither is joined."

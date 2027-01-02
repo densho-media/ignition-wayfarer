@@ -315,6 +315,21 @@ are changed by their words. What the opposite turning mirrors, such as the wash 
 `farm_racks.py` builds the racks of both farms and screens that their trays hold at least the bed areas of `data/ring_provisions.toml`; `machine_racks.py`
 holds the frame and name plate the cultures and mushrooms share. The farms take 8,800 to 9,000 triangles, more than the 7,000 a bay planned for Ship 3D; with all of ring A open Ship 3D and the first look still fit their limits (`references/evidence/live_well.json`).
 
+### Spare parts in the storeroom, switched off (`spine_storeroom`, #453)
+
+`SPN.STORE` fills the free shelves of the storeroom beside the crew trunk: 28 kinds of spares, 56 pieces, about 400 kg (estimates). Pictures:
+`references/evidence/storeroom-spares/`.
+
+- **Contents.** `[[params.spares]]` names each kind, its shelf, its places, its weight and what it `mends`; `spare_places.contents(s)` gives one row for
+  each piece with its object, weight and place. The weights are not in the ship's mass yet.
+- **Taking a part.** Each piece is one object, `Prod_SPN_STORE_<Kind>_<number>`. Hide it and its orange shadow shows that it is gone. `_Places`, `_Latches`
+  and `_Labels` stay; `_Net_<row>_<segment>_<bay>` is the net of one bay and opens as one.
+- **Borrowed parts.** `spare_places.Bench` is a flat room on which a ring pack draws its own part, so the spare and the built-in part have one source.
+- **Screen.** Every piece stays in its shelf, off its neighbours and the drones' shelves, passes the 0.90 m hatch, hangs on latches that hold it at 1.5 g, and
+  stands at the aft wall from 30 kg on; every fault and training in `must_mend` finds a part.
+- **Switching on.** `enabled = true` also takes the plain boxes and the solid nets out of `storeroom.fixtures`. The drones' shelves then have no net: their cassettes
+  hold them.
+
 ## Session handoff template
 
 ```text

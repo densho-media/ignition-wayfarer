@@ -647,9 +647,15 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import ring_leak
     ring_leak.write(root, out / ring_leak.FILE)
     packaged.append(ring_leak.FILE)
+    import refuge_life
+    refuge_life.write(root, out / refuge_life.FILE)
+    packaged.append(refuge_life.FILE)
     import bay_fire
     bay_fire.write(root, out / bay_fire.FILE)
     packaged.append(bay_fire.FILE)
+    import radiation_storm
+    radiation_storm.write(root, out / radiation_storm.FILE)
+    packaged.append(radiation_storm.FILE)
     import ring_trim
     ring_trim.write(root, out / ring_trim.FILE)
     packaged.append(ring_trim.FILE)

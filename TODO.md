@@ -551,6 +551,7 @@ The earlier Garden 24/24 was a zone screen only. No pressure cutout, port, guard
   6 single faults (one stepped closure: 2 of 5), +509 kg. At locked 1.5 g the gallery is a ladder shaft with protected fall arrest.
   Left: leaf/dog ratings and seals (pressure flight HOLD), the water-jacket stack, routing past survival reserve 1, the suited casualty
   (MARGINAL +0.021 m), then the built gallery and its sweeps. Nominal 80 kPa both ways is an analysis input, not a door rating.
+  The suit rooms it led to are no longer there; today's places and sizes are in `lab/studies/spine-heart` (#449): a lock and gallery at 120° back into the trunk.
 
 - [ ] **D04 — Build SP-11/SP-12 forward access. PATH DECIDED 2026-10-31 (study); build after owner approval of the fitting change.**
   Pass 7 (Claude under the owner's delegation, S&E 15 OWN-D04-FORWARD-ACCESS-2026-10-31, `references/evidence/d04_forward_access_2026-10-31.json`):
@@ -561,6 +562,7 @@ The earlier Garden 24/24 was a zone screen only. No pressure cutout, port, guard
   first); seal, dogs, rim pins and the 132 kN reverse retention (pressure flight HOLD); the Airlock_EVA fitting grows 2.2 → 2.5 m outside
   and the hull penetration 1.5 → 1.65 m (production change, owner approval); L1-A 205/210° stile S-bends, knees and tether loads; spin
   and 1.5 g SP-12 geometry (thrust: no casualty transfer, 15!A197). Then build the hollow shirt-sleeve SP-12 entrance and D03's gallery.
+  `lab/studies/spine-heart` (#449) finds this way no longer needed in the ship of today once the opening from trunk to airlock is 1.10 m clear.
 
 - [ ] **D05 — Close thrust steps, arrest and closure families. OWNER; AFTER D01–D04 as affected.** Resolve B3H2 newcomer +0.049 m and
   always-held grip +0.030–0.033 m margins without relaxing the 0.05 m study target; links above 0.206 m remain candidates until rated.
@@ -669,6 +671,8 @@ physical item once, reuse existing envelopes and do not fund components twice. N
   loop, water, dosimetry, comms and first-response kit; suppression media and backup breathing; 52 m³ packaged food stowage and cold
   chain (owner 2026-11-27: provisioning is per mission in dry-store containers; the 10 t line is about 7-10 months of crew consumables for 12, ISSA Phase II); medical diagnostics and sample storage; Seraph dock power (with F03);
   machinery mounts (S24); a black-box rack in the refuge/ops.
+  From the refuge's life model (#450, docs/MODEL.md SYS-005): keep the refuge's water wall at about 10 °C while nobody needs it (72 h fail from 17 °C up), a small pump that stirs
+  it, and somewhere for the 65 kg of water that condense in 72 h.
 
 - [ ] **G03 — Integrate selected workshop and service district. AFTER D04/F02/F03 and equipment release.** Package approved
   machine shop, contained process cell, spares/stock, waste and SP-49 support within the existing non-additive budgets. Preserve

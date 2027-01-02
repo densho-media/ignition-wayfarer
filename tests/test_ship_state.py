@@ -84,7 +84,7 @@ class ReferenceVoyages(unittest.TestCase):
                 self.assertEqual(now[:2], before[:2])
                 for a, b in zip(now[2:], before[2:]):
                     self.assertTrue(math.isclose(a, b, rel_tol=1e-4), (name, now[0], a, b))
-        for what in ('links', 'open', 'clock', 'people_wait', 'plant', 'switch_off'):
+        for what in ('links', 'open', 'clock', 'people_wait', 'spares', 'plant', 'switch_off'):
             self.assertEqual(again[what], SAMPLES[what])
 
     def test_joined_flight_is_the_flight_alone(self):
