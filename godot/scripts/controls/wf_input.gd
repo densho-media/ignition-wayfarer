@@ -43,15 +43,15 @@ const LINKED := {"nav": ["body", "demo", "explorer"], "body": ["nav", "demo"], "
 const BASE_ACTIONS := [
 	{"id": "ui.confirm", "name": "Confirm", "ctx": ["ui"], "kind": "press", "required": true, "layout": "logical",
 		"keys": [KEY_ENTER, KEY_KP_ENTER], "joy": [{"t": "joyb", "b": JOY_BUTTON_A}],
-		"what": "Confirm a choice and continue."},
-	{"id": "ui.cancel", "name": "Back / cancel", "ctx": ["ui"], "kind": "press", "required": true, "layout": "logical",
+		"what": "Take the marked choice and go on."},
+	{"id": "ui.cancel", "name": "Back", "ctx": ["ui"], "kind": "press", "required": true, "layout": "logical",
 		"keys": [KEY_ESCAPE], "joy": [{"t": "joyb", "b": JOY_BUTTON_B}], "locked": KEY_ESCAPE,
-		"what": "Go back, close a panel or cancel a capture. Esc always works and cannot be reassigned."},
-	{"id": "ui.codex", "name": "Control Codex", "ctx": ["ui"], "kind": "press", "required": true, "layout": "logical",
+		"what": "Go back or close a panel. Esc always does this and cannot be given to anything else."},
+	{"id": "ui.codex", "name": "Controls", "ctx": ["ui"], "kind": "press", "required": true, "layout": "logical",
 		"keys": [KEY_F10], "joy": [{"t": "joyb", "b": JOY_BUTTON_BACK}],
-		"what": "Open this list of your controls: rebind, restore defaults, replay lessons."},
+		"what": "Open this menu."},
 	{"id": "ui.assignments", "name": "Short missions", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_HOME], "joy": [],
-		"what": "Open the short missions; during one: go on, see why, start again or end it."},
+		"what": "Open the short missions. During one: go on, see why, start again or end it."},
 	{"id": "ui.guide", "name": "Hide / show guide", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_F1], "joy": [],
 		"what": "Hide or show the review guide's step card and key bar."},
 	{"id": "ui.details", "name": "Guide details", "ctx": ["ui"], "kind": "press", "layout": "logical", "keys": [KEY_TAB], "joy": [],
@@ -59,20 +59,20 @@ const BASE_ACTIONS := [
 	{"id": "player.move_forward", "name": "Move forward", "ctx": ["walk", "body", "lab", "eva", "excursion"], "kind": "hold", "layout": "physical",
 		"setup": ["interior"], "ask": "move forward",
 		"keys": [KEY_W], "joy": [{"t": "joya", "a": JOY_AXIS_LEFT_Y, "s": -1}],
-		"what": "Walk on along the route, or forward on a ring deck; climb up a ladder.",
+		"what": "Walk forward; climb up a ladder.",
 		"why": "On a ring deck you walk because spin gravity presses you onto it; in the weightless trunk this key adds no force (S&E 46 DYN-007)."},
 	{"id": "player.move_back", "name": "Move back", "ctx": ["walk", "body", "lab", "eva", "excursion"], "kind": "hold", "layout": "physical",
 		"setup": ["interior"], "ask": "move backward",
 		"keys": [KEY_S], "joy": [{"t": "joya", "a": JOY_AXIS_LEFT_Y, "s": 1}],
-		"what": "Walk back along the route or the deck; climb down a ladder."},
+		"what": "Walk backward; climb down a ladder."},
 	{"id": "player.move_left", "name": "Move left", "ctx": ["walk", "body", "lab", "excursion"], "kind": "hold", "layout": "physical",
 		"setup": ["interior"], "ask": "move left",
 		"keys": [KEY_A], "joy": [{"t": "joya", "a": JOY_AXIS_LEFT_X, "s": -1}],
-		"what": "Step left on a ring deck (free flight: slide left)."},
+		"what": "Step to the left. In free float you slide left."},
 	{"id": "player.move_right", "name": "Move right", "ctx": ["walk", "body", "lab", "excursion"], "kind": "hold", "layout": "physical",
 		"setup": ["interior"], "ask": "move right",
 		"keys": [KEY_D], "joy": [{"t": "joya", "a": JOY_AXIS_LEFT_X, "s": 1}],
-		"what": "Step right on a ring deck (free flight: slide right)."},
+		"what": "Step to the right. In free float you slide right."},
 	{"id": "player.grab", "name": "Grab handhold", "ctx": ["body", "lab"], "kind": "press", "layout": "logical",
 		"keys": [KEY_G], "joy": [{"t": "joyb", "b": JOY_BUTTON_X}],
 		"what": "Grip the nearest rail within hand reach.",
@@ -159,48 +159,48 @@ const SCENE_ACTIONS := [
 		["body.drop_tool", "Drop the tool", [KEY_T], "Drop a tool on a ring deck and watch where it lands (Coriolis)."]]],
 	[["body", "demo"], [["body.view", "View from outside", [KEY_V], "Switch between first person and a view of the body from outside."]]],
 	# EXC-001: the station-to-ring excursion (one continuous player-controlled run; the moves are player.move_*).
-	[["excursion"], [["exc.use", "Use / operate", [KEY_E], "Operate what is in reach: a hatch or door, the transfer drum's cycle at its restraint station, the ladder foot, the trunk's ring B branch, the trunk work station; floating free, catch a handrail, then back to the rail; in Deadship training, inspect equipment or take and fit a part.", [{"t": "joyb", "b": JOY_BUTTON_X}]],
-		["exc.ops", "Ship operations", [KEY_O], "At a trunk panel: ask Wayfarer to undock and spin up its rings, or to spin down, lock and dock. At equipment that has an operating state (the systems proof, Deadship training): isolate or restore it, or start a stability watch.", [{"t": "joyb", "b": JOY_BUTTON_Y}]],
-		["exc.view", "Camera: third / first person", [KEY_C], "Switch between the third-person follow camera and the trainee's own eyes."],
-		["exc.jump", "Jump", [KEY_SPACE], "On a ring deck: jump. The legs give one push; then spin gravity and the Coriolis effect carry you until the deck stops you. In the trunk: let go of the rail, or push off a handrail, into free float.", [{"t": "joyb", "b": JOY_BUTTON_RIGHT_SHOULDER}], "press",
+	[["excursion"], [["exc.use", "Use", [KEY_E], "Open a door, take the ladder, work a machine: whatever is in reach. Floating free, it catches a handrail; in a training it inspects equipment or takes and fits a part.", [{"t": "joyb", "b": JOY_BUTTON_X}]],
+		["exc.ops", "Ship operations", [KEY_O], "Ask the ship to dock, undock or turn its rings. Works at a panel in the trunk. At equipment that can be switched off, it isolates or restores it.", [{"t": "joyb", "b": JOY_BUTTON_Y}]],
+		["exc.view", "Change view", [KEY_C], "See yourself from behind, or look through your own eyes."],
+		["exc.jump", "Jump", [KEY_SPACE], "Jump, or let go of the rail. Your legs give one push; then the turning ring carries you until the deck stops you. In the trunk you push off into free float.", [{"t": "joyb", "b": JOY_BUTTON_RIGHT_SHOULDER}], "press",
 			{"setup": ["interior"], "ask": "jump"}],
-		["exc.run", "Run", [KEY_SHIFT], "Hold while walking forward on a ring deck to run (LOCO-001; the feet's friction limits how fast you speed up).", [{"t": "joyb", "b": JOY_BUTTON_LEFT_STICK}], "hold",
+		["exc.run", "Run", [KEY_SHIFT], "Run while you walk forward. The grip of your feet limits how fast you speed up.", [{"t": "joyb", "b": JOY_BUTTON_LEFT_STICK}], "hold",
 			{"setup": ["interior"], "ask": "run (held while you walk forward)"}],
-		["exc.reset", "Training reset", [KEY_R], "TRAINING: back to the ring A landing (on ring A's deck only)."],
-		["exc.map", "Map", [KEY_M], "Open or close the map of the ship: where you are, every place, and the way to the one you pick."],
-		["exc.next", "Next place", [KEY_N], "Point the guide at another place that is still open (any order counts), or put a way picked on the map away."],
-		["exc.guide", "Pointer on / off", [KEY_7], "Show or hide the pointer and the marks of the next place; places still tick off as you pass them."],
-		["exc.eva", "Go outside", [KEY_F9], "Go outside for the spacewalk: the astronaut and the companion drone at the hull."],
-		["exc.helm", "Helm", [KEY_H], "Go to the helm and fly the ship (the flight keeps going meanwhile)."]]],
+		["exc.reset", "Start again", [KEY_R], "Go back to where the walk began. Works on ring A's deck."],
+		["exc.map", "Map", [KEY_M], "Open the ship's map and pick a place. It shows where you are, every place, and the way to the one you pick."],
+		["exc.next", "Next place", [KEY_N], "Point to another place you have not seen yet. It also puts away a way picked on the map."],
+		["exc.guide", "Pointer", [KEY_7], "Show or hide the pointer to the next place. Places still tick off as you pass them."],
+		["exc.eva", "Go outside", [KEY_F9], "Leave the ship in a suit."],
+		["exc.helm", "Helm", [KEY_H], "Go to the helm and fly the ship."]]],
 	# WF-9 (#93): the helm. The flight runs on in every perspective; these keys act only at the helm.
-	[["helm"], [["helm.go", "Where to go", [KEY_N], "Helm: the destinations, with the time and propellant each takes from here.", [], "press", {"share": "exc.next"}],
-		["helm.table", "Chart table", [KEY_H], "Helm: the chart table, where a course is decided by its time, fuel and heat. It then waits at the helm."],
-		["helm.preview", "Look ahead", [KEY_V], "Helm: only the camera travels to the destination on arrival day; the ship and its clock wait."],
-		["helm.pause", "Pause", [KEY_P], "Helm: stop the mission clock, or let it run again."],
-		["helm.back", "Back to last stop", [KEY_F7], "Helm: back to the last place the ship stopped, as it was then (asks first)."],
-		["helm.berth", "To the berth", [KEY_B], "Helm: from the holding orbit at the Moon, tugs bring the ship to its berth and fill the tanks (two days)."],
-		["helm.practice", "Practice: a blade stops cooling", [KEY_T], "Helm: a practice flight in which the ship loses part of its cooling, or the end of it. Your own flight waits as it is."],
-		["helm.use", "Practice: do it", [KEY_E], "Helm: do what the engineer suggests in the practice flight.", [], "press", {"share": "exc.use"}],
-		["helm.ops", "Practice: the other choice", [KEY_O], "Helm: the other choice the engineer offers in the practice flight.", [], "press", {"share": "exc.ops"}],
-		["helm.throttle_up", "Throttle up", [KEY_UP], "Helm: throttle up 10 % (the burn acts from the next physics step, at most 60 s of mission time later).", [], "press", {"share": "player.move_forward", "also": [KEY_UP], "setup": ["helm"]}],
-		["helm.throttle_down", "Throttle down", [KEY_DOWN], "Helm: throttle down 10 %.", [], "press", {"share": "player.move_back", "also": [KEY_DOWN], "setup": ["helm"]}],
-		["helm.yaw_left", "Course left", [KEY_LEFT], "Helm: turn left about the ecliptic pole by 5 degrees; this gives you the controls.", [], "press", {"share": "evaops.yaw_left", "also": [KEY_LEFT], "setup": ["helm"]}],
-		["helm.yaw_right", "Course right", [KEY_RIGHT], "Helm: turn right by 5 degrees.", [], "press", {"share": "evaops.yaw_right", "also": [KEY_RIGHT], "setup": ["helm"]}],
-		["helm.pitch_up", "Course up", [KEY_PAGEUP], "Helm: tilt north out of the ecliptic by 5 degrees.", [], "press", {"share": "evaops.pitch_up", "also": [KEY_PAGEUP]}],
-		["helm.pitch_down", "Course down", [KEY_PAGEDOWN], "Helm: tilt south by 5 degrees.", [], "press", {"share": "evaops.pitch_down", "also": [KEY_PAGEDOWN]}],
-		["helm.warp_up", "Time warp up", [KEY_PERIOD], "Helm: run the mission clock 10 times faster (up to 1,000,000x on a voyage); the flight stays the same. In an orbit one turn takes at least 20 seconds."],
-		["helm.warp_down", "Time warp down", [KEY_COMMA], "Helm: run the mission clock 10 times slower (down to 1x)."],
-		["helm.guide", "Guidance / plan", [KEY_G], "Helm: guidance flies the ship to its destination again."],
-		["helm.view", "Watch from", [KEY_1], "Helm: watch the same flight from the helm, the lookout, a drone or the Luna Yard. Only the view changes, never the ship."],
-		["helm.skip", "Skip ahead", [KEY_4], "Helm: while the ship leaves, go on to the next part. The flight takes the same steps as when you wait."],
-		["helm.camera", "Camera", [KEY_C], "Helm: three distances around the ship, then the camera that follows the flight; at the Luna Yard, the telescope.", [], "press", {"share": "exc.view"}],
-		["helm.map", "Sky map", [KEY_3], "Helm: show or hide the map of the solar system."],
-		["helm.ship_map", "Map", [KEY_M], "Helm: open or close the same map of the ship.", [], "press", {"share": "exc.map"}],
-		["helm.clear", "Clear view", [KEY_X], "Helm: put the readings, the map and the buttons away and see only the ship and the sky, or bring them back."],
-		["helm.test", "Distance test", [KEY_F6], "Helm: the floating-origin test at Jupiter, 40 AU, 324 AU and 4.24 light-years (then back to the flight)."],
-		["helm.reset", "New voyage", [KEY_F5], "Helm: end this voyage and start again at the Luna Yard (asks first)."],
-		["helm.outside", "Go outside", [KEY_F9], "Helm: go outside (only in a coast).", [], "press", {"share": "exc.eva"}],
-		["helm.inside", "Back to the walk", [KEY_F8], "Helm: leave the controls for the walk; the ship keeps flying.", [], "press", {"share": "evaops.exit"}]]],
+	[["helm"], [["helm.go", "Where to go", [KEY_N], "Choose a destination. Each shows the time and the fuel it takes from here.", [], "press", {"share": "exc.next"}],
+		["helm.table", "Chart table", [KEY_H], "Compare courses by time, fuel and heat. The course you decide on then waits at the helm."],
+		["helm.preview", "Look ahead", [KEY_V], "See the destination as it will be on arrival day. Only the camera travels; the ship and its clock wait."],
+		["helm.pause", "Pause", [KEY_P], "Stop the ship's clock, or let it run again."],
+		["helm.back", "Back to last stop", [KEY_F7], "Return to the last place the ship stopped. It asks first."],
+		["helm.berth", "To the berth", [KEY_B], "Let tugs bring the ship in and fill its tanks. Works from the holding orbit at the Moon and takes two days."],
+		["helm.practice", "Practice: a blade fails", [KEY_T], "Fly a ship that loses part of its cooling. Your own flight waits as it is. Once more ends the practice."],
+		["helm.use", "Practice: do it", [KEY_E], "Do what the engineer suggests.", [], "press", {"share": "exc.use"}],
+		["helm.ops", "Practice: the other choice", [KEY_O], "Take the engineer's other suggestion.", [], "press", {"share": "exc.ops"}],
+		["helm.throttle_up", "More thrust", [KEY_UP], "Open the engines by another 10 %.", [], "press", {"share": "player.move_forward", "also": [KEY_UP], "setup": ["helm"]}],
+		["helm.throttle_down", "Less thrust", [KEY_DOWN], "Close the engines by 10 %.", [], "press", {"share": "player.move_back", "also": [KEY_DOWN], "setup": ["helm"]}],
+		["helm.yaw_left", "Turn left", [KEY_LEFT], "Turn the ship 5 degrees left. This gives you the controls.", [], "press", {"share": "evaops.yaw_left", "also": [KEY_LEFT], "setup": ["helm"]}],
+		["helm.yaw_right", "Turn right", [KEY_RIGHT], "Turn the ship 5 degrees right.", [], "press", {"share": "evaops.yaw_right", "also": [KEY_RIGHT], "setup": ["helm"]}],
+		["helm.pitch_up", "Turn up", [KEY_PAGEUP], "Tilt the ship 5 degrees up, north of the planets' plane.", [], "press", {"share": "evaops.pitch_up", "also": [KEY_PAGEUP]}],
+		["helm.pitch_down", "Turn down", [KEY_PAGEDOWN], "Tilt the ship 5 degrees down, south of the planets' plane.", [], "press", {"share": "evaops.pitch_down", "also": [KEY_PAGEDOWN]}],
+		["helm.warp_up", "Faster time", [KEY_PERIOD], "Let time run 10 times faster. Up to 1,000,000 times on a voyage; the flight stays the same. In an orbit one turn takes at least 20 seconds."],
+		["helm.warp_down", "Slower time", [KEY_COMMA], "Let time run 10 times slower, down to real time."],
+		["helm.guide", "Autopilot", [KEY_G], "Let the ship fly itself to its destination again."],
+		["helm.view", "Watch from", [KEY_1], "Watch the flight from the helm, the lookout, a drone or the Luna Yard. Only the view changes, never the ship."],
+		["helm.skip", "Skip ahead", [KEY_4], "Go on to the next part while the ship leaves. The flight takes the same steps as when you wait."],
+		["helm.camera", "Camera", [KEY_C], "Move the camera nearer or farther, or let it follow the flight. At the Luna Yard it is the telescope.", [], "press", {"share": "exc.view"}],
+		["helm.map", "Sky map", [KEY_3], "Show or hide the map of the Solar System."],
+		["helm.ship_map", "Ship map", [KEY_M], "Open the ship's map.", [], "press", {"share": "exc.map"}],
+		["helm.clear", "Clear view", [KEY_X], "Hide everything but the ship and the sky, or bring it back."],
+		["helm.test", "Distance test", [KEY_F6], "Look at the ship from very far out. At Jupiter, 40 AU, 324 AU and 4.24 light-years, then back to the flight."],
+		["helm.reset", "New voyage", [KEY_F5], "Start again at the Luna Yard. It asks first and ends this voyage."],
+		["helm.outside", "Go outside", [KEY_F9], "Leave the ship in a suit. Only while the engines are off.", [], "press", {"share": "exc.eva"}],
+		["helm.inside", "Back to the walk", [KEY_F8], "Walk through the ship while it keeps flying.", [], "press", {"share": "evaops.exit"}]]],
 	[["demo"], [["demo.pause", "Pause chapter", [KEY_P], "Pause or resume the demonstrator chapter."],
 		["demo.autoplay", "Autoplay", [KEY_F2], "Let the chapter's body actions run by themselves (review aid; was A, which also walks left)."],
 		["demo.occupants", "Occupant not secured", [KEY_O], "Fault drill: an occupant is not secured, so the ring sequence holds."],
@@ -280,56 +280,56 @@ const SCENE_ACTIONS := [
 		["eva.show", "Station: show me", [KEY_3], "EVA station: show me."], ["eva.next_station", "Next station", [KEY_N], "EVA: the next station."],
 		["eva.keepout", "Keep-out zones", [KEY_K], "EVA: show or hide the keep-out zones."], ["eva.view", "First person / outside", [KEY_V], "EVA: switch the view."],
 		["eva.abort", "Abort", [KEY_X], "EVA: start the abort back to the airlock."]]],
-	[["evaops"], [["evaops.fwd", "Move / thrust forward", [KEY_W], "EVA Operations: translate forward (thrusters; on a surface under thrust, walk forward).", [{"t": "joya", "a": JOY_AXIS_LEFT_Y, "s": -1}], "hold", {"share": "player.move_forward", "setup": ["exterior"]}],
-		["evaops.back", "Move / thrust back", [KEY_S], "EVA Operations: translate back.", [{"t": "joya", "a": JOY_AXIS_LEFT_Y, "s": 1}], "hold", {"share": "player.move_back", "setup": ["exterior"]}],
-		["evaops.left", "Move / thrust left", [KEY_A], "EVA Operations: translate left.", [{"t": "joya", "a": JOY_AXIS_LEFT_X, "s": -1}], "hold", {"share": "player.move_left", "setup": ["exterior"]}],
-		["evaops.right", "Move / thrust right", [KEY_D], "EVA Operations: translate right.", [{"t": "joya", "a": JOY_AXIS_LEFT_X, "s": 1}], "hold", {"share": "player.move_right", "setup": ["exterior"]}],
-		["evaops.up", "Thrust up", [KEY_R], "EVA Operations: translate up (head direction).", [{"t": "joya", "a": JOY_AXIS_TRIGGER_RIGHT, "s": 1}], "hold"],
-		["evaops.down", "Thrust down", [KEY_F], "EVA Operations: translate down.", [{"t": "joya", "a": JOY_AXIS_TRIGGER_LEFT, "s": 1}], "hold"],
-		["evaops.pitch_up", "Pitch up", [KEY_I], "EVA Operations: rotate nose up.", [{"t": "joya", "a": JOY_AXIS_RIGHT_Y, "s": -1}], "hold"],
-		["evaops.pitch_down", "Pitch down", [KEY_K], "EVA Operations: rotate nose down.", [{"t": "joya", "a": JOY_AXIS_RIGHT_Y, "s": 1}], "hold"],
-		["evaops.yaw_left", "Turn / yaw left", [KEY_J], "EVA Operations: on the walkway, turn left on the boots; flying, rotate left.", [{"t": "joya", "a": JOY_AXIS_RIGHT_X, "s": -1}], "hold",
+	[["evaops"], [["evaops.fwd", "Move forward", [KEY_W], "Fly forward; walk forward on the magnetic boots.", [{"t": "joya", "a": JOY_AXIS_LEFT_Y, "s": -1}], "hold", {"share": "player.move_forward", "setup": ["exterior"]}],
+		["evaops.back", "Move back", [KEY_S], "Fly or walk backward.", [{"t": "joya", "a": JOY_AXIS_LEFT_Y, "s": 1}], "hold", {"share": "player.move_back", "setup": ["exterior"]}],
+		["evaops.left", "Move left", [KEY_A], "Fly or step to the left.", [{"t": "joya", "a": JOY_AXIS_LEFT_X, "s": -1}], "hold", {"share": "player.move_left", "setup": ["exterior"]}],
+		["evaops.right", "Move right", [KEY_D], "Fly or step to the right.", [{"t": "joya", "a": JOY_AXIS_LEFT_X, "s": 1}], "hold", {"share": "player.move_right", "setup": ["exterior"]}],
+		["evaops.up", "Move up", [KEY_R], "Fly up, toward your head.", [{"t": "joya", "a": JOY_AXIS_TRIGGER_RIGHT, "s": 1}], "hold"],
+		["evaops.down", "Move down", [KEY_F], "Fly down, toward your feet.", [{"t": "joya", "a": JOY_AXIS_TRIGGER_LEFT, "s": 1}], "hold"],
+		["evaops.pitch_up", "Tilt up", [KEY_I], "Tilt your view and body up.", [{"t": "joya", "a": JOY_AXIS_RIGHT_Y, "s": -1}], "hold"],
+		["evaops.pitch_down", "Tilt down", [KEY_K], "Tilt your view and body down.", [{"t": "joya", "a": JOY_AXIS_RIGHT_Y, "s": 1}], "hold"],
+		["evaops.yaw_left", "Turn left", [KEY_J], "Turn to the left, flying or on the boots.", [{"t": "joya", "a": JOY_AXIS_RIGHT_X, "s": -1}], "hold",
 			{"setup": ["exterior"], "ask": "turn left (on the walkway; flying, it yaws left)"}],
-		["evaops.yaw_right", "Turn / yaw right", [KEY_L], "EVA Operations: on the walkway, turn right on the boots; flying, rotate right.", [{"t": "joya", "a": JOY_AXIS_RIGHT_X, "s": 1}], "hold",
+		["evaops.yaw_right", "Turn right", [KEY_L], "Turn to the right, flying or on the boots.", [{"t": "joya", "a": JOY_AXIS_RIGHT_X, "s": 1}], "hold",
 			{"setup": ["exterior"], "ask": "turn right (on the walkway; flying, it yaws right)"}],
-		["evaops.roll_left", "Roll left", [KEY_U], "EVA Operations: roll left.", [], "hold"],
-		["evaops.roll_right", "Roll right", [KEY_O], "EVA Operations: roll right.", [], "hold"],
-		["evaops.fine", "Fine control", [KEY_SHIFT], "EVA Operations: hold for 25 % stick (fine thrust, slow walk, crouch on a surface).", [], "hold"],
-		["evaops.brake", "Brake", [KEY_B], "EVA Operations (assisted): hold to null your velocity relative to the ship. Uses gas.", [], "hold"],
-		["evaops.astronaut", "Control astronaut", [KEY_1], "EVA Operations: take control of the astronaut (the drone keeps flying).", [], "press"],
-		["evaops.drone", "Control drone", [KEY_2], "EVA Operations: take control of the drone (the astronaut keeps drifting).", [], "press"],
-		["evaops.camera", "Camera", [KEY_C], "EVA Operations: next camera of the controlled body.", [], "press", {"share": "exc.view"}],
-		["evaops.assist", "Easy / real flight", [KEY_3], "EVA Operations: easy flight (you brake by yourself), real flight (true thrust), or by hand (you open the valves).", [], "press"],
-		["evaops.att_hold", "Attitude hold", [KEY_COMMA], "EVA Operations (assisted): attitude hold on or off.", [], "press"],
-		["evaops.pos_hold", "Position hold", [KEY_P], "EVA Operations (assisted): keep station here (uses gas).", [], "press"],
-		["evaops.grab", "Grab / release hold", [KEY_G], "EVA Operations: grip the hold in reach or let go (rail anchor, Bow Shield fixture, station).", [], "press"],
-		["evaops.tether", "Clip / unclip tether", [KEY_T], "EVA Operations: clip the tether to the anchor in reach, or unclip it.", [], "press"],
-		["evaops.push", "Push off", [KEY_SPACE], "EVA Operations: push off the hold you grip, along your view; on magnetic boots, release them and push off the walkway with the legs.", [], "press", {"share": "exc.jump"}],
-		["evaops.boots", "Magnetic boots", [KEY_V], "EVA Operations: switch the boot magnets on (they attach on the walkway) or off (release, float free). PROTOTYPE, training only.", [], "press",
+		["evaops.roll_left", "Roll left", [KEY_U], "Roll over to the left.", [], "hold"],
+		["evaops.roll_right", "Roll right", [KEY_O], "Roll over to the right.", [], "hold"],
+		["evaops.fine", "Gentle", [KEY_SHIFT], "Move at a quarter of the strength while held. On a surface you walk slowly and crouch.", [], "hold"],
+		["evaops.brake", "Brake", [KEY_B], "Stop beside the ship while held. It uses nitrogen.", [], "hold"],
+		["evaops.astronaut", "Be the astronaut", [KEY_1], "Take control of the astronaut. The drone keeps flying.", [], "press"],
+		["evaops.drone", "Be the drone", [KEY_2], "Take control of the drone. The astronaut keeps drifting.", [], "press"],
+		["evaops.camera", "Change view", [KEY_C], "Go to the next camera.", [], "press", {"share": "exc.view"}],
+		["evaops.assist", "Easy / real flight", [KEY_3], "Choose how much the suit flies for you. Easy flight brakes by itself, real flight keeps every push, by hand you open the valves.", [], "press"],
+		["evaops.att_hold", "Stay facing", [KEY_COMMA], "Keep facing the same way, on or off.", [], "press"],
+		["evaops.pos_hold", "Stay here", [KEY_P], "Stay at this spot beside the ship. It uses nitrogen.", [], "press"],
+		["evaops.grab", "Grab or let go", [KEY_G], "Take the handhold in reach, or let go of it.", [], "press"],
+		["evaops.tether", "Tether", [KEY_T], "Clip your safety line to the anchor in reach, or unclip it.", [], "press"],
+		["evaops.push", "Push off", [KEY_SPACE], "Push yourself off the hold, the way you look. On the magnetic boots you let go and push off with your legs.", [], "press", {"share": "exc.jump"}],
+		["evaops.boots", "Magnetic boots", [KEY_V], "Switch the boot magnets on or off. On, they hold you to the walkway; off, you float free. PROTOTYPE, training only.", [], "press",
 			{"setup": ["exterior"], "ask": "attach and release the magnetic boots"}],
-		["evaops.dock", "Dock / undock", [KEY_X], "EVA Operations: release the drone, or start its docking approach.", [], "press"],
-		["evaops.autopilot", "Drone mode", [KEY_Y], "EVA Operations: drone mode (manual, hold, follow, return to astronaut, return to ship).", [], "press"],
-		["evaops.arms", "Arms", [KEY_Z], "EVA Operations: deploy or stow the drone's arms.", [], "press"],
-		["evaops.gripper", "Gripper", [KEY_9], "EVA Operations: close the drone's utility gripper on the object in reach, or release it.", [], "press"],
-		["evaops.interact", "Use", [KEY_E], "EVA Operations: seat a cartridge, inspect, stow at the station, check a fixture.", [], "press", {"share": "exc.use"}],
-		["evaops.help", "Call drone (refill nitrogen)", [KEY_Q], "EVA Operations: ask the drone for nitrogen (cartridge delivery or dock and share).", [], "press"],
-		["evaops.map", "Map", [KEY_M], "Outside: open or close the same map of the ship.", [], "press", {"share": "exc.map"}],
-		["evaops.transport", "Call transport drone", [KEY_PERIOD], "EVA Operations: call the transport drone and ride it to a place on the ship.", [], "press"],
-		["evaops.go", "Travel assist", [KEY_4], "EVA Operations (flight backpack): fly to the next stop on its thrusters, or stop there and hold.", [], "press"],
-		["evaops.speed", "Travel speed", [KEY_5], "EVA Operations: next travel speed. Faster uses more nitrogen.", [], "press"],
-		["evaops.fast", "Faster time", [KEY_6], "EVA Operations: while travel assist flies, show the same flight faster.", [], "press"],
-		["evaops.details", "All readings and keys", [KEY_0], "EVA Operations: show or hide every reading of the suit and the drone, and the full key list.", [], "press"],
-		["evaops.guide", "Pointer and stops", [KEY_7], "EVA Operations: show or hide the pointer and the stops' hoops.", [], "press", {"share": "exc.guide"}],
-		["evaops.backpack", "Flight backpack", [KEY_8], "EVA Operations: at the station, put on the flight backpack (the drone waits there) or put it back. PROTOTYPE, training only.", [], "press"],
-		["evaops.next", "Next stop", [KEY_N], "EVA Operations: point the guide at another stop that is still open (any order counts).", [], "press", {"share": "exc.next"}],
-		["evaops.frame", "Drift / burn", [KEY_F2], "EVA Operations: next ship condition (drift, burn training presets).", [], "press"],
-		["evaops.training", "Operational / training", [KEY_F3], "EVA Operations: operational EVA rules or training simulation.", [], "press"],
-		["evaops.scenario", "First Flight / free", [KEY_F4], "EVA Operations: start First Flight or free exploration.", [], "press"],
-		["evaops.reset", "Restart", [KEY_BACKSPACE], "EVA Operations (training): in First Flight, begin the current step again; otherwise refill the tanks and start again.", [], "press"],
-		["evaops.checkpoint", "Return to checkpoint", [KEY_F6], "EVA Operations: back to the last checkpoint (training).", [], "press"],
-		["evaops.fault", "Inject valve fault", [KEY_F7], "EVA Operations (training): fail one drone valve closed.", [], "press"],
-		["evaops.exit", "Back to the walk", [KEY_F8], "EVA Operations: leave and open the station-to-ring walk.", [], "press"],
-		["evaops.helm", "Helm", [KEY_H], "WF-9: back inside to the helm and fly the ship.", [], "press", {"share": "exc.helm"}]]],
+		["evaops.dock", "Drone: dock or undock", [KEY_X], "Send the drone off, or call it back to its dock.", [], "press"],
+		["evaops.autopilot", "Drone mode", [KEY_Y], "Choose what the drone does by itself. Fly by hand, hold, follow you, return to you or return to the ship.", [], "press"],
+		["evaops.arms", "Drone arms", [KEY_Z], "Unfold or fold the drone's arms.", [], "press"],
+		["evaops.gripper", "Drone gripper", [KEY_9], "Close the gripper on the object in reach, or open it.", [], "press"],
+		["evaops.interact", "Use", [KEY_E], "Work with what is in reach. Seat a cartridge, inspect, stow at the station, check a fixture.", [], "press", {"share": "exc.use"}],
+		["evaops.help", "Call the drone", [KEY_Q], "Have the drone bring you nitrogen.", [], "press"],
+		["evaops.map", "Map", [KEY_M], "Open the ship's map and pick a place to fly to.", [], "press", {"share": "exc.map"}],
+		["evaops.transport", "Transport drone", [KEY_PERIOD], "Ride the big drone to a place on the ship.", [], "press"],
+		["evaops.go", "Fly there for me", [KEY_4], "Let the backpack fly you to the next stop. Once more stops you there.", [], "press"],
+		["evaops.speed", "Travel speed", [KEY_5], "Choose how fast it flies you. Faster uses more nitrogen.", [], "press"],
+		["evaops.fast", "Faster time", [KEY_6], "Watch the same flight faster while it flies you.", [], "press"],
+		["evaops.details", "All readings", [KEY_0], "Show every reading of the suit and the drone, or hide them.", [], "press"],
+		["evaops.guide", "Pointer", [KEY_7], "Show or hide the pointer and the stops.", [], "press", {"share": "exc.guide"}],
+		["evaops.backpack", "Flight backpack", [KEY_8], "Put the flight backpack on or back. Works at the station, where the drone waits. PROTOTYPE, training only.", [], "press"],
+		["evaops.next", "Next stop", [KEY_N], "Point to another stop you have not seen yet.", [], "press", {"share": "exc.next"}],
+		["evaops.frame", "Engines off or burning", [KEY_F2], "Practise with the ship coasting or under thrust.", [], "press"],
+		["evaops.training", "Real rules or training", [KEY_F3], "Go by the real spacewalk rules, or train freely.", [], "press"],
+		["evaops.scenario", "First Flight", [KEY_F4], "Start the guided first flight, or fly freely.", [], "press"],
+		["evaops.reset", "Start again", [KEY_BACKSPACE], "Begin this step again, or refill the tanks and start over.", [], "press"],
+		["evaops.checkpoint", "Last checkpoint", [KEY_F6], "Go back to the last checkpoint.", [], "press"],
+		["evaops.fault", "Break a valve", [KEY_F7], "Make one of the drone's valves stick, to practise.", [], "press"],
+		["evaops.exit", "Back to the walk", [KEY_F8], "Go back inside the ship and walk.", [], "press"],
+		["evaops.helm", "Helm", [KEY_H], "Go back inside to the helm and fly the ship.", [], "press", {"share": "exc.helm"}]]],
 ]
 
 static func _expand(table: Array) -> Array:
@@ -466,6 +466,7 @@ func _ready() -> void:
 		add_child(load("res://scripts/controls/wf_benchmark.gd").new())
 	quality.restart()
 	Input.joy_connection_changed.connect(_on_joy)
+	_ask_the_browser_for_the_layout()
 
 # ---- registry -----------------------------------------------------------------------------------------------------------------------
 
@@ -565,7 +566,8 @@ func setup_missing(exp: String) -> Array:
 func begin(exp: String) -> void:
 	experience = exp
 	if setup_needed():
-		suggest_missing(exp)
+		for each in EXPERIENCES:
+			suggest_missing(each)
 		if SUGGESTED_KEYS_TEXT.has(exp):
 			overlay.call_deferred("toast", suggested_keys_text(exp))
 	elif not storage_ok or not persistent():
@@ -703,6 +705,36 @@ static func from_physical(pk: int) -> int:
 		return pk
 	var k := DisplayServer.keyboard_get_keycode_from_physical(pk)
 	return k if k != KEY_NONE else pk
+
+static var _printed := {}              # physical key -> the key this player's keyboard prints there, learned from presses and the browser
+
+## The key printed at a physical position on this player's keyboard, for labels only. The Web display server cannot tell (from_physical),
+## so it is learned: from the browser where it knows the layout, else from the first press of the key.
+static func printed_key(physical: int) -> int:
+	return _printed.get(physical, from_physical(physical))
+
+## Returns whether the press showed another printed key than the one assumed until now.
+static func learn_printed(press: InputEventKey) -> bool:
+	if not press.pressed or press.physical_keycode < KEY_A or press.physical_keycode > KEY_Z or press.keycode < KEY_EXCLAM or press.keycode >= KEY_SPECIAL:
+		return false
+	var is_new: bool = printed_key(press.physical_keycode) != press.keycode
+	_printed[press.physical_keycode] = press.keycode
+	return is_new
+
+const ASK_THE_LAYOUT := """navigator.keyboard && navigator.keyboard.getLayoutMap && navigator.keyboard.getLayoutMap()
+	.then(map => { window.wayfarerKeyboardLetters = JSON.stringify([...map].filter(([code]) => /^Key[A-Z]$/.test(code))); }).catch(() => {});"""
+const LAYOUT_ANSWER_S := 1.0
+
+func _ask_the_browser_for_the_layout() -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval(ASK_THE_LAYOUT, true)
+	await get_tree().create_timer(LAYOUT_ANSWER_S).timeout
+	var answer = JavaScriptBridge.eval("window.wayfarerKeyboardLetters || '[]'", true)
+	var letters = JSON.parse_string(str(answer))
+	for pair in letters if letters is Array else []:
+		_printed[str(pair[0]).unicode_at(3)] = str(pair[1]).to_upper().unicode_at(0)
+	bindings_changed.emit()
 
 static func same_input(a: Dictionary, b: Dictionary) -> bool:
 	if str(a.t) != str(b.t):
@@ -911,7 +943,7 @@ const AXIS_NAMES := {JOY_AXIS_LEFT_X: ["left stick left", "left stick right"], J
 # Punctuation and arrow keys as words: the web font has no arrows, and a lone "." or "," on a key chip is not readable.
 const KEY_WORDS := {KEY_PERIOD: "Full stop", KEY_COMMA: "Comma", KEY_MINUS: "Minus", KEY_EQUAL: "Equals", KEY_BRACKETLEFT: "Left bracket",
 	KEY_BRACKETRIGHT: "Right bracket", KEY_SEMICOLON: "Semicolon", KEY_APOSTROPHE: "Apostrophe", KEY_SLASH: "Slash", KEY_BACKSLASH: "Backslash",
-	KEY_QUOTELEFT: "Backtick", KEY_UP: "Up arrow", KEY_DOWN: "Down arrow", KEY_LEFT: "Left arrow", KEY_RIGHT: "Right arrow", KEY_ESCAPE: "Esc"}
+	KEY_QUOTELEFT: "Backtick", KEY_UP: "Up arrow", KEY_DOWN: "Down arrow", KEY_LEFT: "Left arrow", KEY_RIGHT: "Right arrow", KEY_ESCAPE: "Esc", KEY_KP_ENTER: "Keypad Enter"}
 
 # MOB-001: what the on-screen control of an action is called, for prompts while the player uses touch (the keyboard label otherwise).
 const TOUCH_LABELS := {"ui.confirm": "Next", "ui.codex": "Help", "ui.assignments": "Task", "player.move_forward": "stick up", "player.move_back": "stick down",
@@ -939,7 +971,7 @@ static func describe(d: Dictionary) -> String:
 	match str(d.t):
 		"key":
 			var mods := ("Ctrl+" if d.get("ctrl", false) else "") + ("Alt+" if d.get("alt", false) else "") + ("Shift+" if d.get("shift", false) else "")
-			var k := int(d.l) if d.has("l") and d.get("p", false) else logical_key(d)
+			var k := int(d.l) if d.has("l") and d.get("p", false) else printed_key(int(d.k)) if d.get("p", false) else int(d.k)
 			return mods + (KEY_WORDS[k] if KEY_WORDS.has(k) else OS.get_keycode_string(k))
 		"joyb":
 			return JOY_NAMES.get(int(d.b), "button %d" % int(d.b))
@@ -986,6 +1018,22 @@ func label_together(ids: Array) -> String:
 func label_all(id: String) -> String:
 	var mine: Array = events_of(id)
 	return " · ".join(mine.map(func(x): return describe(x))) if not mine.is_empty() else "unassigned"
+
+## The inputs of id on the device in use; an action without a controller input shows its key there too. What the Controls menu shows beside an action.
+func inputs_in_use(id: String) -> Array:
+	var mine: Array = events_of(id)
+	var on_keyboard := mine.filter(func(x): return _kind(x) == "keyboard")
+	var on_controller := mine.filter(func(x): return _kind(x) == "joypad")
+	return (on_controller if device == "joypad" and not on_controller.is_empty() else on_keyboard).map(func(x): return describe(x))
+
+## Every input of id with the device it is on ("W or Up arrow, controller: left stick up").
+func label_by_device(id: String) -> String:
+	var mine: Array = events_of(id)
+	var on := func(kind: String) -> String: return " or ".join(mine.filter(func(x): return _kind(x) == kind).map(func(x): return describe(x)))
+	var parts := [on.call("keyboard")] if on.call("keyboard") != "" else []
+	if on.call("joypad") != "":
+		parts.append("controller: " + on.call("joypad"))
+	return ", ".join(parts) if not parts.is_empty() else "not set"
 
 ## Help text with the player's inputs: every {action.id} becomes that action's label ("{flight.play}: play" -> "Space: play").
 func keys(text: String) -> String:
@@ -1043,6 +1091,8 @@ func available(id: String) -> bool:
 	return action(id).ctx.any(func(c): return c in cs)
 
 func _input(e: InputEvent) -> void:
+	if e is InputEventKey and learn_printed(e):
+		bindings_changed.emit()
 	if e.device == InputEvent.DEVICE_ID_EMULATION:
 		pass                                    # a mouse event Godot made from a touch: still the touch device
 	elif e is InputEventScreenTouch or e is InputEventScreenDrag:
