@@ -1,0 +1,380 @@
+[
+ {
+  "way": "refuge to lock",
+  "size": "door 1.20 m",
+  "room_left_m": {
+   "suited person": 0.15,
+   "suited casualty on a frame": 0.14,
+   "person on a stiff litter": 0.19
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.10 m at 30 degrees",
+  "room_left_m": {
+   "suited person": 0.03,
+   "suited casualty on a frame": 0.02,
+   "person on a stiff litter": 0.15
+  },
+  "verdict": {
+   "suited person": "tight",
+   "suited casualty on a frame": "tight",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.10 m at 45 degrees",
+  "room_left_m": {
+   "suited person": 0.01,
+   "suited casualty on a frame": -0.01,
+   "person on a stiff litter": 0.12
+  },
+  "verdict": {
+   "suited person": "tight",
+   "suited casualty on a frame": "does not pass",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.10 m at 90 degrees",
+  "room_left_m": {
+   "suited person": -0.03,
+   "suited casualty on a frame": -0.06,
+   "person on a stiff litter": 0.02
+  },
+  "verdict": {
+   "suited person": "does not pass",
+   "suited casualty on a frame": "does not pass",
+   "person on a stiff litter": "tight"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.20 m at 30 degrees",
+  "room_left_m": {
+   "suited person": 0.08,
+   "suited casualty on a frame": 0.07,
+   "person on a stiff litter": 0.2
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.20 m at 45 degrees",
+  "room_left_m": {
+   "suited person": 0.06,
+   "suited casualty on a frame": 0.04,
+   "person on a stiff litter": 0.16
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "tight",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.20 m at 90 degrees",
+  "room_left_m": {
+   "suited person": 0.03,
+   "suited casualty on a frame": -0.01,
+   "person on a stiff litter": 0.06
+  },
+  "verdict": {
+   "suited person": "tight",
+   "suited casualty on a frame": "does not pass",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.35 m at 30 degrees",
+  "room_left_m": {
+   "suited person": 0.16,
+   "suited casualty on a frame": 0.15,
+   "person on a stiff litter": 0.28
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.35 m at 45 degrees",
+  "room_left_m": {
+   "suited person": 0.14,
+   "suited casualty on a frame": 0.12,
+   "person on a stiff litter": 0.25
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.35 m at 90 degrees",
+  "room_left_m": {
+   "suited person": 0.11,
+   "suited casualty on a frame": 0.07,
+   "person on a stiff litter": 0.15
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "gallery to trunk",
+  "size": "1.20 m at 30 degrees, trunk 0.25 m narrower for the ladder",
+  "room_left_m": {
+   "suited person": 0.08,
+   "suited casualty on a frame": 0.07,
+   "person on a stiff litter": 0.2
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "trunk to refuge",
+  "size": "port 0.90 m",
+  "room_left_m": {
+   "suited person": -0.0,
+   "suited casualty on a frame": -0.02,
+   "person on a stiff litter": 0.06,
+   "person without a suit": 0.15
+  },
+  "verdict": {
+   "suited person": "tight",
+   "suited casualty on a frame": "does not pass",
+   "person on a stiff litter": "passes",
+   "person without a suit": "passes"
+  }
+ },
+ {
+  "way": "trunk to refuge",
+  "size": "port 1.00 m",
+  "room_left_m": {
+   "suited person": 0.04,
+   "suited casualty on a frame": 0.02,
+   "person on a stiff litter": 0.09,
+   "person without a suit": 0.19
+  },
+  "verdict": {
+   "suited person": "tight",
+   "suited casualty on a frame": "tight",
+   "person on a stiff litter": "passes",
+   "person without a suit": "passes"
+  }
+ },
+ {
+  "way": "trunk to storeroom",
+  "size": "port 0.90 m",
+  "room_left_m": {
+   "suited person": -0.0,
+   "suited casualty on a frame": -0.02,
+   "person on a stiff litter": 0.06,
+   "person without a suit": 0.15
+  },
+  "verdict": {
+   "suited person": "tight",
+   "suited casualty on a frame": "does not pass",
+   "person on a stiff litter": "passes",
+   "person without a suit": "passes"
+  }
+ },
+ {
+  "way": "trunk to airlock",
+  "size": "opening 0.90 m",
+  "room_left_m": {
+   "suited person": -0.0,
+   "suited casualty on a frame": -0.02,
+   "person on a stiff litter": 0.06,
+   "person without a suit": 0.16
+  },
+  "verdict": {
+   "suited person": "tight",
+   "suited casualty on a frame": "does not pass",
+   "person on a stiff litter": "passes",
+   "person without a suit": "passes"
+  }
+ },
+ {
+  "way": "trunk to airlock",
+  "size": "opening 1.10 m",
+  "room_left_m": {
+   "suited person": 0.08,
+   "suited casualty on a frame": 0.05,
+   "person on a stiff litter": 0.13,
+   "person without a suit": 0.23
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes",
+   "person without a suit": "passes"
+  }
+ },
+ {
+  "way": "trunk to airlock",
+  "size": "opening 1.20 m",
+  "room_left_m": {
+   "suited person": 0.11,
+   "suited casualty on a frame": 0.09,
+   "person on a stiff litter": 0.17,
+   "person without a suit": 0.26
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes",
+   "person without a suit": "passes"
+  }
+ },
+ {
+  "way": "trunk to airlock",
+  "size": "opening 1.35 m",
+  "room_left_m": {
+   "suited person": 0.14,
+   "suited casualty on a frame": 0.14,
+   "person on a stiff litter": 0.22,
+   "person without a suit": 0.31
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes",
+   "person without a suit": "passes"
+  }
+ },
+ {
+  "way": "airlock to suit room",
+  "size": "passage 1.10 m",
+  "room_left_m": {
+   "suited person": 0.08,
+   "suited casualty on a frame": 0.08,
+   "person on a stiff litter": 0.13
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "airlock to suit room",
+  "size": "passage 1.20 m",
+  "room_left_m": {
+   "suited person": 0.13,
+   "suited casualty on a frame": 0.08,
+   "person on a stiff litter": 0.13
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "airlock to suit room",
+  "size": "passage 1.35 m",
+  "room_left_m": {
+   "suited person": 0.16,
+   "suited casualty on a frame": 0.08,
+   "person on a stiff litter": 0.13
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "along the trunk",
+  "size": "hatch 1.10 m, past the ladder and the parked leaf",
+  "room_left_m": {
+   "suited person": 0.06,
+   "suited casualty on a frame": 0.06,
+   "person on a stiff litter": 0.24
+  },
+  "verdict": {
+   "suited person": "passes",
+   "suited casualty on a frame": "passes",
+   "person on a stiff litter": "passes"
+  }
+ },
+ {
+  "way": "suit room to trunk, round the airlock",
+  "size": "passage 0.75 m, out of the trunk",
+  "room_left_m": {
+   "person without a suit": 0.08,
+   "person on a stiff litter": 0.02,
+   "rescuer, drawn in": 0.09
+  },
+  "verdict": {
+   "person without a suit": "passes",
+   "person on a stiff litter": "tight",
+   "rescuer, drawn in": "passes"
+  }
+ },
+ {
+  "way": "suit room to trunk, round the airlock",
+  "size": "passage 0.90 m, out of the trunk",
+  "room_left_m": {
+   "person without a suit": 0.16,
+   "person on a stiff litter": 0.08,
+   "rescuer, drawn in": 0.16
+  },
+  "verdict": {
+   "person without a suit": "passes",
+   "person on a stiff litter": "passes",
+   "rescuer, drawn in": "passes"
+  }
+ },
+ {
+  "way": "suit room to trunk, round the airlock",
+  "size": "passage 0.75 m, bend half way",
+  "room_left_m": {
+   "person without a suit": -0.09,
+   "person on a stiff litter": -0.01,
+   "rescuer, drawn in": 0.01
+  },
+  "verdict": {
+   "person without a suit": "does not pass",
+   "person on a stiff litter": "does not pass",
+   "rescuer, drawn in": "tight"
+  }
+ },
+ {
+  "way": "suit room to trunk, round the airlock",
+  "size": "passage 0.90 m, bend half way",
+  "room_left_m": {
+   "person without a suit": -0.01,
+   "person on a stiff litter": -0.01,
+   "rescuer, drawn in": 0.09
+  },
+  "verdict": {
+   "person without a suit": "does not pass",
+   "person on a stiff litter": "does not pass",
+   "rescuer, drawn in": "passes"
+  }
+ }
+]

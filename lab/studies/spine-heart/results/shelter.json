@@ -1,0 +1,44 @@
+{
+ "built ship, no doors": {
+  "sky_below_20_percent_mean": 0.28,
+  "sky_below_20_percent_worst_seat": 0.32,
+  "sky_below_10_percent_mean": 0.22,
+  "thinnest_g_cm2": 0.0
+ },
+ "both shut, both with 20 g/cm2": {
+  "sky_below_20_percent_mean": 0.35,
+  "sky_below_20_percent_worst_seat": 0.52,
+  "sky_below_10_percent_mean": 0.23,
+  "thinnest_g_cm2": 0.0
+ },
+ "both shut, lock leaf 20, trunk leaf 10": {
+  "sky_below_20_percent_mean": 0.35,
+  "sky_below_20_percent_worst_seat": 0.52,
+  "sky_below_10_percent_mean": 0.23,
+  "thinnest_g_cm2": 0.0
+ },
+ "both shut, plain leaves": {
+  "sky_below_20_percent_mean": 1.01,
+  "sky_below_20_percent_worst_seat": 2.93,
+  "sky_below_10_percent_mean": 0.8,
+  "thinnest_g_cm2": 0.0
+ },
+ "lock door open, trunk door shut (10)": {
+  "sky_below_20_percent_mean": 1.05,
+  "sky_below_20_percent_worst_seat": 3.03,
+  "sky_below_10_percent_mean": 0.89,
+  "thinnest_g_cm2": 0.0
+ },
+ "lock door shut (20), trunk door open": {
+  "sky_below_20_percent_mean": 0.35,
+  "sky_below_20_percent_worst_seat": 0.52,
+  "sky_below_10_percent_mean": 0.23,
+  "thinnest_g_cm2": 0.0
+ },
+ "both open": {
+  "sky_below_20_percent_mean": 1.05,
+  "sky_below_20_percent_worst_seat": 3.03,
+  "sky_below_10_percent_mean": 0.89,
+  "thinnest_g_cm2": 0.0
+ }
+}
