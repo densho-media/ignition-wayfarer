@@ -63,20 +63,44 @@ func _stop(by_key: bool) -> Dictionary:
 	check.brake = false
 	return {"s": snappedf(ops.t_sim - began, 0.1), "kg": gas - ops.backpack.tank.n2_kg, "thrust_times_rated": snappedf(peak, 0.01)}
 
-const PUSHES_FOR_STEPS := 3000
-const PUSHING_MAY_BURN_SHARE := 0.25
+const PUSHES_FOR_STEPS := 1500
+const CLOSED_VALVES_SAVE_SHARE := 0.5
+const WALL_AHEAD_M := 1.5
 
 func _pushing_against_the_ship_burns_little() -> void:
-	await check._at_hatch_with_backpack()
-	ops.start_tour()
-	ops.let_go_for_flight()
-	ops.eye.start_afresh()
+	var as_flown: Dictionary = ops.easy.spec
+	var closes_kg := await _burnt_against_a_wall()
+	ops.easy.spec = as_flown.merged({"in_vain_s": INF}, true)
+	var never_closes_kg := await _burnt_against_a_wall()
+	ops.easy.spec = as_flown
+	check._ok("pushing_against_the_ship_burns_little", closes_kg > 0.0 and closes_kg < CLOSED_VALVES_SAVE_SHARE * never_closes_kg,
+		{"closes_kg": snappedf(closes_kg, 0.001), "never_closes_kg": snappedf(never_closes_kg, 0.001)})
+
+func _burnt_against_a_wall() -> float:
+	var suit := await _in_the_open()
+	ops.backpack.tank.n2_kg = float(ops.pkg["backpack"]["gas"]["n2_kg"])
+	var ahead: Vector3 = -ops.cam.global_transform.basis.z
+	var wall := _wall(suit.global_position + ahead * WALL_AHEAD_M, ahead)
 	check.t_in = Vector3(0, 0, 1)
 	await check._steps(PUSHES_FOR_STEPS)
+	var before_kg: float = ops.backpack.tank.n2_kg
+	await check._steps(PUSHES_FOR_STEPS)
 	check.t_in = Vector3.ZERO
-	var burnt: float = 1.0 - ops.backpack.tank.fraction()
-	check._ok("pushing_against_the_ship_burns_little", burnt > 0.0 and burnt < PUSHING_MAY_BURN_SHARE and ops.suit.linear_velocity.length() < 0.15,
-		{"burnt_share": snappedf(burnt, 0.001), "v_m_s": snappedf(ops.suit.linear_velocity.length(), 0.01)})
+	wall.queue_free()
+	await check._steps(2)
+	return before_kg - ops.backpack.tank.n2_kg
+
+func _wall(at: Vector3, facing: Vector3) -> StaticBody3D:
+	var wall := StaticBody3D.new()
+	wall.collision_layer = WfEvaWorld.LAYER_WORLD
+	var solid := CollisionShape3D.new()
+	var slab := BoxShape3D.new()
+	slab.size = Vector3(20, 20, 0.2)
+	solid.shape = slab
+	wall.add_child(solid)
+	ops.add_child(wall)
+	wall.look_at_from_position(at, at + facing)
+	return wall
 
 func _peak_duty(body: WfEvaBody) -> float:
 	var peak := 0.0
