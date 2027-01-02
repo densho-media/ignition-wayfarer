@@ -80,7 +80,7 @@ def blades(s):
 
 
 def ledger(s=None):
-    return config(s)['ledger']
+    return (s or {}).get('architecture', {}).get('flown_ledger') or config(s)['ledger']
 
 
 def mission(s):
@@ -92,7 +92,7 @@ def mission(s):
     m0 = L['departure_t']*1e3; end = L['end_of_mission_t']*1e3; P = m0-end
     masses = [m0/R**i for i in range(n+1)]
     return dict(burns=n, mass_ratio_per_burn=R, propellant_kg=P, end_mass_kg=end, added_tank_kg=L['tankage_t']*1e3, departure_mass_kg=m0,
-                burn_masses_kg=masses, burn_expelled_kg=[a-b for a, b in zip(masses, masses[1:])], source=f'architecture {config(s)["provenance"]["config_id"]} ledger',
+                burn_masses_kg=masses, burn_expelled_kg=[a-b for a, b in zip(masses, masses[1:])], source=f'architecture {L.get("config_id") or config(s)["provenance"]["config_id"]} ledger',
                 rocket_equation_residual=masses[-1]/end-1.0)
 
 

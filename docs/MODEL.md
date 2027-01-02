@@ -827,6 +827,17 @@ the rig. It is data for the flight animation; it changes no geometry.
   source, degraded modes and the plume boundary stay `known = false` in the JSON's `unknown` block. The durations and release thresholds
   stay with S4, S6, S7 and 20!E25:E26.
 
+## The ship record
+
+`src/wayfarer/ship_record.py` is the one place the ship's figures are read from: masses, propellant by kind, push, exhaust speed, hot-loop
+limits and ring masses, each row with its source and status (`python3 src/wayfarer/ship_record.py [configuration]` prints it). It types no figure;
+every row reads the file that owns it. `FLOWN` names the ship that flies, today the released WSI-1.1 ledger; the configurations of
+`data/architecture/fiji_crown.json` can be chosen instead. `flown(s)` returns the parameters with the record's values in them, and the mission,
+mass, steering and heat calculations, the helm's data files and the website read that. Dry mass that no placed body carries yet is spread like the
+placed dry ship (its place is OPEN). The rings as built stand in the record beside the allowance that every budget still counts.
+The vertex studies, `operating_point.research_mission` and everything in `lab/` keep their own inputs. `tests/test_ship_record.py` switches the
+ship and fails when a ship figure is typed anywhere else.
+
 ## First Ignition operating point (B01)
 
 **WORKING (Claude under the owner's delegation of 2026-10-31; S&E 15 OWN-B01-OPERATING-POINT-2026-10-31 and

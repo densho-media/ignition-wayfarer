@@ -1,6 +1,6 @@
 """One value for one quantity: what the dust, shielding, fusion, ignition and drive pages quote in common, read from its owner.
 
-The ship comes from src/wayfarer/operating_point.py, the dust counts of a leg from lab/studies/mission-replay, the comparison with public
+The ship comes from src/wayfarer/ship_record.py through operating_point.py, the dust counts of a leg from lab/studies/mission-replay, the comparison with public
 sources from lab/studies/wayfarer-science-coherence. Nothing here is a second literal; a page formats what it takes.
 """
 import functools
@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src' / 'wayfarer'))
 import operating_point  # noqa: E402
+import ship_record  # noqa: E402
 import spec  # noqa: E402
 from habitat_ring import G0  # noqa: E402
 
@@ -27,11 +28,17 @@ def record(path):
 @functools.cache
 def ship():
     """Today's ship at its operating point: specification and assumed drive values, not a demonstrated capability."""
-    burn = operating_point.burn(spec.load(ROOT)[0])
+    flown = ship_record.flown(spec.load(ROOT)[0]); burn = operating_point.burn(flown); home_kg = operating_point.mission(flown)['end_mass_kg']
     return {'departure_t': burn['departure_mass_kg'] / 1e3, 'thrust_MN': burn['peak_thrust_N'] / 1e6, 'exhaust_Mm_s': burn['exhaust_velocity_m_s'] / 1e6,
-            'start_g': burn['accel_g'][0], 'end_g': burn['accel_g'][1], 'jet_TW': burn['peak_jet_power_W'] / 1e12,
+            'start_g': burn['accel_g'][0], 'end_g': burn['accel_g'][1], 'home_g': burn['peak_thrust_N'] / home_kg / G0, 'jet_TW': burn['peak_jet_power_W'] / 1e12,
             'fusion_TW': burn['peak_fusion_power_W'] / 1e12, 'engine_TW': burn['peak_fusion_power_W'] / ENGINES / 1e12,
             'target_c': burn['delta_v_m_s'] / LIGHT_M_S, 'target_m_s': burn['delta_v_m_s']}
+
+
+def engines_full_push_MN():
+    """What the four Fiji engines of the selected design could give, whatever push the flown ship uses."""
+    parameters = spec.load(ROOT)[0]
+    return ship_record.record(parameters, parameters['fiji_crown']['selected_configuration'])['thrust_N'].value / 1e6
 
 
 def power_factor(sustained_g):
