@@ -536,6 +536,8 @@ def stationary(s):
                            **({'hollow': v['port_clear']} if v['human'] else {})))
     x0 = min(q['points'][0][0]-q['radius'] for q in out)-c['trunk_end_allowance_m']; x1 = max(q['points'][0][0]+q['radius'] for q in out)+c['trunk_end_allowance_m']
     out.insert(0, rod('Crew_Trunk', [(x0, 0.0, 0.0), (x1, 0.0, 0.0)], tr+c['passage_wall_m'], flat=True, role='TRUNK', edge=None, interface=None, hollow=tr))
+    import spine_ways
+    out = spine_ways.widened(s, out)
     # Every stationary branch opens off the same trunk: where branches meet at one station is a framed spine opening (OPEN).
     names = {q['name'] for q in out}
     for q in out:
@@ -557,6 +559,8 @@ def bores(s):
             out['Crew_Trunk'].append(((x, 0.0, 0.0), radial(x, reach, th), q['hollow']))
             out['Structural_Spine'].append(((x, 0.0, 0.0), radial(x, reach, th), q['radius']))
             out[q['name']] = [((x0+w, 0.0, 0.0), (x1-w, 0.0, 0.0), trunk['radius'])]
+    import spine_ways
+    out['Crew_Trunk'] += spine_ways.trunk_cuts(s); out['Structural_Spine'] += spine_ways.spine_cuts(s)
     return out
 
 

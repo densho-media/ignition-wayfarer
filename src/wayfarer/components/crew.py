@@ -149,6 +149,8 @@ def crew_transfer(c, s):
             obj = cut(obj, trims[part['name']], operation='INTERSECT')
         label(obj, part)
     fixtures(c, s, he.trunk_fixtures(s)+he.refuge_fixtures(s))
+    import spine_way_parts
+    spine_way_parts.build(c, s)
     import survival
     survival.refuge(c, s)              # SP-48 / SP-50 / SP-54 envelopes in the refuge's end zones (PROTOTYPE)
     import fitout

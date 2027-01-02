@@ -2239,6 +2239,26 @@ rooms and the lookout), `open` or `closed`. All are open and furnished (packs `r
   opens the sky over the ship's own voyage and the course kept there waits at the helm.
 - **OPEN:** guides, drive, seals and latches of the fronts and of the roof hatch, air supply, cooling, fire protection, ring balance, the load path round a bay.
 
+## Second exit of the refuge (SPINE-WAYS), switched off
+
+`src/wayfarer/spine_ways.py` builds three parts from `data/spine_ways.toml` (PROTOTYPE, #455, plan: `lab/studies/spine-heart`). Each has its own
+switch there, and all three are off: the ship holds none of them, and nothing of it changes.
+
+- **`refuge_door`**: a round door on the refuge's side of its port at the trunk. It lies flat on the inner wall when open.
+- **`second_exit`**: a lock 1.70 m wide and 2.60 m long on the refuge's forward wall at 120 degrees, a vestibule, and a gallery 1.20 m wide that leads
+  back into the trunk at 30 degrees. The lock has two doors: the refuge's air holds the first shut, the gallery's air the second. The first carries
+  the storm shield. Rungs stand on one side and a rail on the other, for climbing under thrust.
+- **`airlock_opening`**: the opening between trunk and airlock, 1.10 m clear instead of 0.90 m. Its door is curved like the trunk and turns round it,
+  so under thrust it moves level.
+
+Every door has a control empty `SPINE_WAY_<DOOR>_CTRL` with `open`, `latch`, `valve` and `override` (0 to 1, saved 0). Hand wheel, levelling valve,
+latch override and gauge stand on both sides. A door opens on its display control alone: that pressure has to be level first is a rule for the
+integration (#460) and the practice (#458).
+
+With a switch on, the parts that stand in the way are shortened or left out (`past_ways`), and `spine_way_checks.py` and
+`validation/spine_way_sweep.py` check the result: walls, doors and cut openings by hand, then a suited person, a carried one and a rescuer through the
+built ship. Results and the list of parts that give way: `references/evidence/spine_ways.json`.
+
 ## Film sets
 
 The finished spaces double as film sets (issue 60, PROTOTYPE presentation; `film_sets.py`, `[look.film_sets]`): Garden and mess, Workshop and
