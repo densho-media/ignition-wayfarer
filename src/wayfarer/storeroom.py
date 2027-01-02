@@ -72,12 +72,13 @@ def _box(name, role, x, u, t, size, s):
 
 
 def fixtures(s):
-    """Racks (uprights per bay at front and back, shelves), a retention net on each rack face, illustrative containers on the shelves, two floor
-    tie-down rails along the aisle, a ceiling light strip over the aisle and the room panel above the door. Shapes as human_entry fixtures."""
+    """Racks (uprights per bay at front and back, shelves), a retention net on each rack face and illustrative containers on the shelves (both only
+    until pack spine_storeroom is switched on: it brings real spares and nets), two floor tie-down rails along the aisle, a ceiling light strip over the aisle and the room panel above the door. Shapes as human_entry fixtures."""
     q, st, h = table(s), station(s), s['human_entry']; out = []; R = lambda x, u, t: world(s, x, u, t)
     rr = q['upright_radius_m']; ts = q['shelf_thickness_m']; fill_d, fill_h = q['container_fill']
     # DRONE-001: shelf cells holding a drone cassette (first bay of the station's row segment) get no illustrative container.
     drone_cells = {(d['row'], d['segment'], j) for d in s.get('drones', {}).get('stations', []) if d['anchor'] == 'storeroom' for j in d['shelves']}
+    stocked = s.get('detail_packs', {}).get('spine_storeroom', {}).get('pack', {}).get('enabled', False)
     for name, u0, u1, segs in rows(s):
         front = u0 if name == 'Outer' else u1; ups = []
         for k, (t0, t1) in enumerate(segs, 1):
@@ -89,12 +90,14 @@ def fixtures(s):
                 x = st['xf']+lv+ts/2
                 out.append(_box(f'Storeroom_Rack_{name}_{k}_Shelf_{j}', 'rack shelf', x, (u0+u1)/2, (t0+t1)/2, (ts, t1-t0, st['rack']), s))
                 top = (q['shelf_levels_m']+[st['H']])[j]-lv-ts
-                for i in range(n):
+                for i in range(0 if stocked else n):
                     if i == 0 and (name, k, j) in drone_cells:
                         continue
                     tc = t0+pitch*(i+.5); dz = top*fill_h
                     out.append(_box(f'Storeroom_Container_{name}_{k}_{j}_{i+1}', 'illustrative container (no inventory)', x+ts/2+dz/2,
                                     (u0+u1)/2, tc, (dz, pitch*fill_d, st['rack']*fill_d), s))
+            if stocked:
+                continue
             fn = q['net_thickness_m']
             out.append(_box(f'Storeroom_Rack_{name}_{k}_Net', 'retention net (0 g)', (st['xf']+st['xc'])/2, front+(fn/2 if name == 'Outer' else -fn/2),
                             (t0+t1)/2, (st['H'], t1-t0, fn), s))

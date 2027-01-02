@@ -1467,7 +1467,8 @@ Stills: `runs/20261017T2000Z-life-support`.
   shelves at 0.10, 0.70, 1.30 and 1.90 m carry illustrative containers (no inventory),
   a retention net covers each rack face (0 g) and two tie-down rails run along the aisle
   floor. A panel above the door (fire and smoke detection, ventilation, pressure,
-  hatch) and a ceiling light strip. Net after racks 18.9 m³ (racks 11.1 m³, against the
+  hatch) and a ceiling light strip. Real spare parts wait, switched off, in the pack
+  `spine_storeroom` (docs/MODULES.md). Net after racks 18.9 m³ (racks 11.1 m³, against the
   owner's 12 m³ stowable and 18 m³ unobstructed). Least clearances: 0.18 m to survival
   pack 1, 0.28 m to the service dock, 0.63 m to sector keel 1, 0.35 m from the port to
   the service dock's branch. The figure `Human_Store_*` stands in the aisle with aft
