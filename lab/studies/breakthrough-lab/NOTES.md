@@ -9,6 +9,8 @@
 | Open owner questions | none here (history; nothing was selected). compute.py needs a checkout of the T00 commit 030fc14, whose branch (claude/project-thread-9rsgog) was deleted before issue #34; the imported files and MANIFEST.json stay here. |
 | Review | GitHub Pages /engineering/breakthrough-lab/ after a squash; preview screenshots in the project files review/engineering2_2026-11-10/ |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # breakthrough-lab: notes
 
 Owner brief 2026-11-10 ("WAYFARER: Engineering 2.0 & Breakthrough Lab"): science-grounded speculative engineering. Calculate the ship

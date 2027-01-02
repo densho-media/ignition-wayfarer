@@ -9,6 +9,8 @@
 | Open owner questions | none here; the structure decisions live in #23 (MAT2-F option A/B/C) and the SR-22 follow-ups |
 | Review | frozen/work/primary-structural-architecture/REPORT_PHASE4.md (latest phase); REPORT.md, REPORT_PHASE2.md, REPORT_PHASE3.md for the earlier gates |
 
+**Which ship.** This study uses an earlier ship: the configurations between 9,078 t and WSI-1.1 that each phase names. Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # PSA: primary structural architecture (archive)
 
 PSA was the structural initiative of the ISSA / PSA / WSI convergence. It closed with the WSI-1.1 release (owner 2026-12-04); its

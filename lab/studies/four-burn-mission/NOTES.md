@@ -9,6 +9,8 @@
 | Open owner questions | none here (history); the released mission compromise (0.0157 c) is a Fiji Crown open item (#21). |
 | Review | project files review/four_burn_2026-11-03/ |
 
+**Which ship.** This study uses an earlier ship: the ship before the radiator sections were added, 4,426 t at departure. Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # four-burn-mission: notes
 
 Owner brief 2026-11-03 13:14Z ("Wayfarer Four-Burn Propulsion & Fuel Optimization"). Research only: no canon, `data/`, generator,

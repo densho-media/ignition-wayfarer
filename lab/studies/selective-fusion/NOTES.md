@@ -9,6 +9,8 @@
 | Open owner questions | S1 is the explainer right for the public pages; S2 run SFE-1 (Fokker-Planck hybrid with polarisation) next; S3 a Breakthrough Lab entry for D-D quintet suppression; S4 open a burn-geometry study for photon avoidance |
 | Review | engineering/fusion/ on Pages after the squash; branch preview https://claude.ai/artifact/BDCoSgMNZ9BFWab9YzNkFN; report https://claude.ai/artifact/Q4nZWXiVz6izTYAMtcCvy1 |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # selective-fusion: notes
 
 Owner brief 2026-11-22 07:19Z. Working decisions: Vertex stays the baseline; the accelerator engine is a grounded negative result

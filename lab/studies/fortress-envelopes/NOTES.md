@@ -8,6 +8,8 @@
 | Open owner questions | None blocking (Project FORTRESS mandate 2026-12-02). |
 | Review | this note; the numbers join the page "Human limits" and the journey in FX-E1 |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission), beside an early WSI draft; WSI-1.1 is answered in `fortress-wsi`. Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # fortress-envelopes: notes
 
 Project FORTRESS package FX-S1 (TODO section X). A study: `model.py` reads `data/wayfarer_3d.toml` and the crew limits of

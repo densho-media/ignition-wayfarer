@@ -9,6 +9,8 @@
 | Open owner questions | R1 accept the Vertex 2.11 gate result; R2 a broader fuel-cycle and propulsion-architecture comparison next; R3 keep A1 as the B2d nozzle setting |
 | Review | The thread's report Docs (Vertex 2.6 to 2.11); Phase F browser review built by `vertex-1-8/build_page.py` |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # vertex-closure: notes
 
 Vertex Engine 1.8 Phase F and the Vertex 2.6 to 2.11 closure studies, moved here unchanged from `work/vertex-*` when the thread
