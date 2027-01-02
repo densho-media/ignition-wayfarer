@@ -50,7 +50,7 @@ static func in_words(reading: float) -> String:
 func shown() -> Dictionary:
 	match beat:
 		"part":
-			return {"head": name, "said": "It feels the whole ship. Something strains. Where?", "picture": WfSenseShipPicture.new(self), "choices": range(PARTS.size()).map(func(i): return _feel(PARTS[i][0], PARTS[i][1], i, part_reading(i)))}
+			return {"head": name, "said": "It feels the whole ship. Something strains. Where?", "picture": WfSenseShipPicture.new(self), "choices": range(PARTS.size()).map(func(i): return _feel(PARTS[i][0], PARTS[i][1], i, part_reading(i))) + _the_whole_ship()}
 		"spot":
 			return {"head": PARTS[hidden_part()][0], "said": "Here. Now feel for the crack.", "picture": WfSensePlatePicture.new(self), "choices": range(SPOTS_ACROSS * SPOTS_DOWN).map(func(i): return _feel("Fibre %d" % (i + 1), str(i), i, spot_reading(i)))}
 		"crack":
@@ -65,6 +65,9 @@ func shown() -> Dictionary:
 func _feel(name_of: String, spot: String, i: int, reading: float) -> Array:
 	var tone := WfMenuPlace.Tone.ON if i == _first_unfelt() else WfMenuPlace.Tone.PLAIN
 	return choice(name_of, "ear", feel.bind(i, reading), tone, spot, in_words(reading) if felt.has(i) else "feel")
+
+func _the_whole_ship() -> Array:
+	return [choice(WfGlanceMenu.NAME, WfGlanceMenu.ICON, WfInput.touch.open_glance.bind(leaves.emit))] if WfInput.touch.glance_fits_here() else []
 
 func _first_unfelt() -> int:
 	return range(SPOTS_ACROSS * SPOTS_DOWN).filter(func(i): return not felt.has(i))[0]

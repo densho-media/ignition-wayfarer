@@ -30,7 +30,7 @@ const HELP := {"demo.autoplay": "Let the chapter's body actions run by themselve
 const MOUSE_AFTER_TOUCH_MS := 700   # a real mouse click this soon after a touch at the same place is the browser's echo of it
 const PAGE_FOOT_PX := 48.0     # the page's Exit link and the Controls button in the lower left corner, except on a touch-first device
 const SCENE_SETTLED_FRAMES := 3
-const ASSIGNMENT_MODES := ["assignments", "distance", "assignment", "reason", "visit", "anew"]
+const ASSIGNMENT_MODES := ["assignments", "distance", "assignment", "reason", "visit", "anew", "glance"]
 const PAGE_ROW := Vector2(100.0, 58.0)    # the web page's Exit button over the canvas (shell.html, top left)
 const CORNER_TOP := 8.0        # as the page's Exit, so Exit and Menu stand level
 const CORNER_TARGET := 44.0
@@ -88,6 +88,7 @@ var panel_body: Label = panel.words
 var panel_buttons: WfMenuMap = panel.map
 var seen_screen := []          # the controls as they stood when a panel opened, for the small screen in the help
 var help_picked := 0
+var glance: WfGlanceMenu = null
 var hint := Label.new()
 
 func _ready() -> void:
@@ -834,6 +835,17 @@ func open_assignments() -> bool:
 	_open("assignments" if WfAssignments.under_way() == "" else "assignment")
 	return true
 
+## The whole ship at a glance (#445), where the ship map can be opened too. `puts_away` closes what it was opened from before the visitor is led on.
+func open_glance(puts_away := Callable()) -> void:
+	glance = WfGlanceMenu.new()
+	glance.before_leading = puts_away
+	mouse_before = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_open("glance")
+
+func glance_fits_here() -> bool:
+	return WfGlanceMenu.is_on() and _assignments_fit_here() and WfAssignments.under_way() == ""
+
 func _answered(what_follows: Callable) -> void:
 	close_panel()
 	what_follows.call()
@@ -939,6 +951,11 @@ func _show_panel() -> void:
 		"anew":
 			_ask_to_start_anew()
 			_hand_the_keyboard_the_first_button()
+		"glance":
+			glance.show_on(panel, get_tree().current_scene, close_panel, _open.bind("glance"))
+			_close_button()
+			_hand_the_keyboard_the_first_button()
+			glance.hand_the_keyboard_what_matters(panel)
 		"welcome":
 			panel.begin("Your controls", "Turn your phone for a wider view." if narrow() else "", WfWelcomePicture.new(_size(), seen_screen, _welcome_rows()))
 			_panel_button("Start", finish_welcome.bind("SUGGESTED"), "run", "", WfMenuPlace.Tone.MAIN)
@@ -982,6 +999,8 @@ func _show_menu() -> void:
 	var map := WfGameMenu.of_group(_offered(), "map")
 	var way := {"map": _menu_pick.bind(map[0][0]) if not map.is_empty() else Callable(), "missions": _open.bind("missions") if _has_missions() else Callable(),
 		"places": _open.bind("places") if not WfGameMenu.of_group(_offered(), "places").is_empty() else Callable(), "help": open_help, "settings": _open.bind("settings")}
+	if not map.is_empty() and glance_fits_here():
+		_panel_button(WfGlanceMenu.NAME, open_glance, WfGlanceMenu.ICON, "map", WfMenuPlace.Tone.PLAIN, WfGlanceMenu.NOTE)
 	for line in WfGameMenu.LINES:
 		var goes: Callable = way[line[0]]
 		var place := _panel_button(line[2], goes if goes.is_valid() else Callable(self, "_stay"), line[1], line[0], WfMenuPlace.Tone.PLAIN,
