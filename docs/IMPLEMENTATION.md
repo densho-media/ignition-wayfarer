@@ -726,6 +726,12 @@ counts for itself and is compared with that run in the check. A machine with a m
 
 Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md).
 
+**Radiation storm (#451).** `radiation_storm.py` computes the doses from `data/radiation_storm.toml` and packs them as `wf_radiation_storm.json`;
+`WfRadiationStorm` (`systems/radiation_storm.gd`) only adds up stays from place to place. `load_package(storm, distance)` returns null unless the
+checkpoints of that pair come out the same. Nothing in the game calls it yet. The model alone is checked with
+`godot --headless --path godot --script res://scripts/systems/verify_radiation_storm.gd -- <package>`; `python3 src/wayfarer/radiation_storm.py`
+prints every dose beside the published ones.
+
 **Food (#387).** `bays/food_*.gd` are the culture bay (A 225°), leaf and fruit farm (255°), staple farm (270°), mushroom bay (285°) and pantry (300°).
 They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. `WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
 its own. Its `join()` turns the live ring to the layout "farms" as soon as one of these bays stands in the ship: ring A's Garden lamps rest, salad and
