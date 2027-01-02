@@ -1,0 +1,112 @@
+# A great solar storm, place by place (issue #451). Storms, limits and published doses come from measurements and papers; where the ship's own
+# shielding is not decided, the place gets a range or only the part that is known. Nothing here sets a requirement for the ship.
+# The papers were read in excerpts, not in full text (NASA's report server did not answer on 2027-01-02). The August 1972 spectrum of King agrees
+# with his published fluences above 60 and 100 MeV; the other figures wait for a look at the originals.
+status = "PROTOTYPE"
+
+# Integral fluence of protons at the Earth's distance from the Sun. "energy": F(>E) = fluence_cm2 exp((from_mev - E)/scale_mev).
+# "rigidity": the modified Band function of Koldobskiy et al. 2021, F(>R) = J2 R^-gamma2 exp(-R/R2) above its break, rigidity in GV.
+# `unsure` is the published uncertainty of the fit. A storm is one or more bursts. `after_h` counts from the first flare; the share of a burst that has arrived t hours after its first protons is
+# 1 - exp(-(t/scale_h)^shape).
+[storms.1972-08]
+name = "August 1972"
+flare_utc = "1972-08-04T06:21"
+flare_source = "NASA TP-3643 and TP-3662: optical flare at 06:21 UT"
+
+[storms.1972-08.spectra]
+king = { form = "energy", bursts = [{ fluence_cm2 = 7.9e9, from_mev = 30.0, scale_mev = 26.5, unsure = 0.0 }], source = "King 1974, J. Spacecraft and Rockets 11, 401; used by NASA TP-3079 and TM-100620" }
+koldobskiy = { form = "rigidity", bursts = [{ gamma1 = 2.02, r1_gv = 0.152, j2_cm2 = 4.35e6, gamma2 = 11.96, rb_gv = 1.511, unsure = 0.267 }], source = "Koldobskiy et al. 2021, A&A 647, A132, GLE 24" }
+
+[storms.1972-08.course]
+bursts = [{ after_h = 0.0 }]
+status = "FITTED"
+source = "NASA TP-3662: 0.027 Gy at 1 cm depth by 07:00 UT and 10 Gy by 14:00 UT; course fitted to both with the king spectrum"
+known_points = [{ utc = "1972-08-04T07:00", gray_at_1_cm = 0.027 }, { utc = "1972-08-04T14:00", gray_at_1_cm = 10.0 }]
+
+[storms.1989-10]
+name = "October 1989"
+flare_utc = "1989-10-19T12:29"
+flare_source = "Anttila et al. 1998, Ann. Geophysicae 16, 921: X-ray flares at 12:29 (19 Oct), 17:08 (22 Oct) and 17:36 UT (24 Oct)"
+
+[storms.1989-10.spectra]
+koldobskiy = { form = "rigidity", bursts = [
+  { gamma1 = -1.21, r1_gv = 0.109, j2_cm2 = 6.59e6, gamma2 = 4.44, r2_gv = 2.960, rb_gv = 0.639, unsure = 0.135 },
+  { gamma1 = 0.35, r1_gv = 0.122, j2_cm2 = 1.84e6, gamma2 = 6.07, r2_gv = 5.807, rb_gv = 0.713, unsure = 0.156 },
+  { gamma1 = -1.77, r1_gv = 0.077, j2_cm2 = 1.19e7, gamma2 = 2.95, r2_gv = 1.131, rb_gv = 0.390, unsure = 0.130 },
+], source = "Koldobskiy et al. 2021, A&A 647, A132, GLE 43, 44 and 45. About half the fluence above 30 MeV of other published totals (4.2e9 /cm2), which the skin outside feels and the marrow does not" }
+
+[storms.1989-10.course]
+bursts = [{ after_h = 0.0, shape = 2.0, scale_h = 21.6 }, { after_h = 76.65, shape = 2.0, scale_h = 21.6 }, { after_h = 125.12, shape = 2.0, scale_h = 21.6 }]
+status = "ESTIMATE"
+source = "broad first peak near 04 UT and shock peak near 16 UT on 20 October (GOES, J. Space Weather Space Clim. 3, A19, 2013); the later bursts are given the same form, which is not measured"
+
+[body]
+marrow_depth_cm = 5.0
+skin_depth_cm = 0.01
+real_body_share = [0.5, 1.0]
+source_of_the_share = "NASA (Simonsen and Cucinotta 1993): dose with a real body is 40 to 50 % less than at 0 and 5 cm in a slab"
+proton_rbe = 1.5
+source_of_the_rbe = "NCRP Report 132: solar protons above 2 MeV, for short-term effects"
+
+[water]
+electrons_per_nucleon = 0.5551
+mean_excitation_ev = 75.0
+inelastic_path_g_cm2 = 85.0
+source = "Bethe stopping power with the constants of NIST PSTAR; inelastic path ESTIMATE from about 0.29 b on oxygen and the hydrogen's share"
+aluminium_as_water = 0.77
+source_of_aluminium = "NASA TM-100620: 10 g/cm2 of water does the work of 13 g/cm2 of aluminium"
+
+[distance]
+valid_au = [1.0, 5.2]
+fluence_falls_as_power = [2.0, 3.0]
+source_of_fluence = "NASA/JPL workshop 1989 (NTRS 19890019084): from R^-3 to R^-2 beyond 1 AU, no consensus; Lario 2006 finds the place on the Sun matters more than distance"
+course_stretches_as_power = 0.8
+source_of_stretch = "ESTIMATE: peak flux R^-3.3 against fluence R^-2.5"
+solar_wind_km_s = 400.0
+first_protons_mev = 100.0
+source_of_path = "first protons run without scattering along the Parker spiral; the earliest they can come"
+
+[distance.places]
+earth = { name = "Earth", au = 1.0 }
+mars = { name = "Mars", au = 1.524 }
+ceres = { name = "Ceres", au = 2.77 }
+jupiter = { name = "Jupiter", au = 5.2 }
+
+[limits]
+one_storm_msv = { value = 250.0, source = "NASA-STD-3001 Vol. 1 [V1 4031]: effective dose from the design storm" }
+career_msv = { value = 600.0, source = "NASA-STD-3001 Vol. 1 [V1 4030]: effective dose over a whole career" }
+earth_year_msv = { value = 3.0, source = "UNSCEAR, press release of 12 February 2026: world average from natural sources (2.4 in the 2008 report)" }
+
+# Shielding in front of a person. `known` is what the project has decided, `open` what it has not.
+[places.refuge]
+name = "Storm refuge"
+known = "20 g/cm2 of water on every outer wall"
+open = "the side towards the spine has no water of its own; what stands along the spine is not counted"
+
+[places.ring]
+name = "Habitat ring"
+water_g_cm2 = { spread_round_the_ring = "shielding.whole_frame", on_the_three_rooms = "shielding.sector_shells" }
+evidence = "references/evidence/p1_ringb_rescue_trade.json"
+open = "where each ring's 80 t of water sits; structure and furniture are not counted"
+
+[places.spine]
+name = "Spine"
+aluminium_g_cm2 = 2.0
+source = "pressure shell at 20 kg/m2, PROTOTYPE (data/eva_suit.toml shell_kg_m2)"
+open = "casing, tanks and machines round the spine are not counted, so the dose is at most this"
+
+[places.helm]
+name = "Helm"
+aluminium_g_cm2 = 2.5
+source = "shell at 25 kg/m2, ESTIMATE (data/wayfarer_3d.toml helm_room.mass_kg)"
+open = "the bow shield and the spine beside the room are not counted, so the dose is at most this"
+
+[places.outside]
+name = "Outside in a suit"
+aluminium_g_cm2 = 1.0
+source = "about the thickness of a space suit (Townsend et al. 2006, Adv. Space Res. 38, 226); the ship's own suit is OPEN (EVA-013)"
+open = "the ship's shadow is not counted, so the dose is at most this"
+
+[not_counted]
+running_engine = "OPEN: the project has no dose for the engine of today's ship (RP-DOSE)"
+cosmic_rays = "OPEN: the project has no number for any place aboard"
