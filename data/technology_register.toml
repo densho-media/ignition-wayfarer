@@ -438,6 +438,21 @@ dependents = ["share of the push in the outer beams", "damage detection in the o
 consequence = "None for strength: the frame is sized with the adjusters neutral as well as locked. Without them the beams carry a smaller share of the push."
 source = "lab/studies/outer-frame"
 
+[[technology]]
+id = "FT-19"
+name = "Electrically heated nitrogen thrusters of the flight backpack"
+status = "PROPOSED"
+level = "B"
+decision = "Spacewalk (2027-01-02): the owner reported that the backpack's tanks run empty too fast in easy flight"
+principle = "A gas leaves a nozzle about as fast as the square root of its temperature: the same push takes less gas, and the heater pays half the thrust times the exhaust speed in power. Momentum and energy are conserved."
+precedent = "Resistojets, electrically heated gas thrusters, have flown on satellites for decades; NASA's Manned Maneuvering Unit flew the same nitrogen cold (1984)."
+limitation = "Flown resistojets give well under a newton. Here a full push takes about 260 kW for one or two seconds and a full pair of tanks about 19 MJ (5.4 kWh), more than today's batteries and heaters of this mass deliver."
+advance = "Heaters that bring nitrogen to roughly 1,600 to 1,900 K within a pulse, and a battery of some kilowatt hours inside the backpack's mass that gives hundreds of kilowatts in short bursts."
+adopted = { exhaust_times_cold_gas = 3.0, exhaust_m_s = 1912.0 }
+dependents = ["easy flight of the spacewalk (data/eva_ops.toml [easy_flight] heated_exhaust_times_rated)"]
+consequence = "The backpack flies on cold nitrogen, as in real flight: a third of the speed change from one pair of bottles."
+source = "docs/EVA_OPERATIONS.md"
+
 # --- Project FORTRESS interface requirements on Concept D (closeout 2026-12-05). Contemporary engineering, no fictional advance: they
 # are requirements the Track F drive must meet, recorded here because the Concept D entries depend on them.
 
