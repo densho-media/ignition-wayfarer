@@ -32,6 +32,8 @@ const RIDING_VIEW_M := 7.5
 const GOES_HOME_BELOW := 0.55
 const STICK_AT_REST := 0.05
 const WAITS_STILL_M_S := 0.3
+const LANES_TRIED := 6
+const SIDESTEPS_M := [1.5, 3.0, 5.0, 8.0]
 const PASSES_THE_ASTRONAUT_M := 3.4
 const TRIES_AGAIN_AFTER_S := 4.0
 const LOOKS_DOWN_RAD := 0.24
@@ -63,6 +65,8 @@ var _up := Vector3.UP
 var _stops := false
 var _next_place := {}
 var _called_to := {}                 # a call that waits until the drone has filled up or stands free
+var _after_the_bottles := false
+var refused := ""
 var _view_before_m := 0.0
 
 func _init(o) -> void:
@@ -103,6 +107,7 @@ func stow() -> void:
 	place = {}
 	_next_place = {}
 	_called_to = {}
+	_after_the_bottles = false
 	_stops = false
 	refills_s = 0.0
 	flight.tank.training_reset()
@@ -158,17 +163,15 @@ func _refusal_now() -> String:
 		return "Finish your task first, then the transport drone takes you anywhere."
 	if ops.active != "suit":
 		return "Steer the astronaut first (%s)." % ops.key("evaops.astronaut")
-	if ops.refill_drone.under_way():
-		return "The refill drone is out. Wait until it is back at the station."
 	if not ops.docked and not ops.drone_parked:
 		return "Your own drone is out: dock it first (%s)." % ops.key("evaops.dock")
 	return ""
 
-## Calls the drone and rides to a place. False, with the reason said, when it cannot.
+## Calls the drone and rides to a place. False, with the reason said and kept in `refused`, when it cannot.
 func ride_to(to: Dictionary) -> bool:
-	var why := can_ride_to(to)
-	if why != "":
-		ops.say(why, false)
+	refused = can_ride_to(to)
+	if refused != "":
+		ops.say(refused, false)
 		return false
 	if riding():
 		_next_place = to
@@ -181,26 +184,34 @@ func ride_to(to: Dictionary) -> bool:
 		_shows_the_place_as_next()
 		_choose_the_set_down()
 		return true
+	if ops.refill_drone.is_beside():
+		_called_to = to
+		_after_the_bottles = true
+		ops.say("The transport drone comes as soon as your bottles are changed.")
+		return true
 	if refills_s > 0.0 or state == State.BACKING_OFF or state == State.GOING_HOME and flight.tank.fraction() < GOES_HOME_BELOW:
 		_comes_later(to)
 		return true
 	place = to
 	if not _meets_the_astronaut():
 		place = {}
-		ops.say("There is no room for the transport drone here. Fly away from the ship a little and call it again.", false)
-		return false
+		return _refuses("There is no room for the transport drone here. Fly away from the ship a little and call it again.")
 	_choose_the_set_down()
 	if not _has_nitrogen_for_it():
 		place = {}
 		_astronaut_way = []
 		if flight.tank.fraction() > 0.99:
-			ops.say("%s is too far for the transport drone." % to["title"], false)
-			return false
+			return _refuses("%s is too far for the transport drone." % to["title"])
 		_go_home()
 		_comes_later(to)
 		return true
 	_begin_the_call()
 	return true
+
+func _refuses(why: String) -> bool:
+	refused = why
+	ops.say(why, false)
+	return false
 
 func _shows_the_place_as_next() -> void:
 	ops.tour.choose(ops.flight_goal.stop_of(place["id"]))
@@ -214,6 +225,7 @@ func _answers_the_call() -> void:
 		return
 	var to := _called_to
 	_called_to = {}
+	_after_the_bottles = false
 	ride_to(to)
 
 func ride_to_the_next_stop() -> void:
@@ -230,6 +242,7 @@ func takes(id: String) -> bool:
 			call_off()
 		elif not _called_to.is_empty():
 			_called_to = {}
+			_after_the_bottles = false
 			ops.say("Called off.")
 		else:
 			ride_to_the_next_stop()
@@ -287,6 +300,8 @@ func brief() -> String:
 		if _stops:
 			return "It stops"
 		return "%d m to go · %.1f m/s%s" % [roundi(flight.remaining_m()), flight.moves_m_s.length(), fast]
+	if _after_the_bottles:
+		return "Your bottles are changed first: let go of the %s" % WfInput.movers()
 	if is_waited_for() and state == State.WAITING:
 		return "It cannot pass you here: fly a little aside"
 	if is_waited_for():
@@ -331,10 +346,28 @@ func _meets_the_astronaut() -> bool:
 				return true
 		if _backs_in_at(middle, [here]):
 			return true
-	for route in [[here, lanes.nodes[lanes.hatch]], _way_out_from(here)]:
-		if _meets_along(route):
-			return true
+	return _meets_along([here, lanes.nodes[lanes.hatch]]) or _meets_along(_way_out_from(here)) or _meets_past_a_corner(here)
+
+## From between tanks and struts, where no straight flight leads out: to an open lane directly or after one sidestep.
+func _meets_past_a_corner(here: Vector3) -> bool:
+	var lanes_near := lanes.nearest_nodes_with_room(here, LANES_TRIED)
+	if lanes_near.any(func(node): return _meets_along([here, node])):
+		return true
+	for step_m in SIDESTEPS_M:
+		for side: Vector3 in _all_round():
+			var corner: Vector3 = here + side * step_m
+			if ops.tour._clear(here, corner, ASTRONAUT_NEEDS_M) and lanes_near.any(func(node): return _meets_along([here, corner, node])):
+				return true
 	return false
+
+static func _all_round() -> Array:
+	var out := []
+	for x in [-1, 0, 1]:
+		for y in [-1, 0, 1]:
+			for z in [-1, 0, 1]:
+				if x != 0 or y != 0 or z != 0:
+					out.append(Vector3(x, y, z).normalized())
+	return out
 
 func _keeps_below(way: Array, here: Vector3) -> bool:
 	var least := (way[-1] as Vector3).distance_to(here) - 0.05
@@ -398,6 +431,7 @@ func _has_nitrogen_for_it() -> bool:
 
 func _begin_the_call() -> void:
 	ops.hud.begin()
+	ops.refill_drone.comes_after_the_ride()
 	_shows_the_place_as_next()
 	ops.tour.stop_travel()
 	ops.tour.look_around()
@@ -419,6 +453,8 @@ func _enter(s: State) -> void:
 
 func step(dt: float) -> void:
 	_in_state_s += dt
+	if _after_the_bottles and not ops.refill_drone.is_beside():
+		_answers_the_call()
 	match state:
 		State.MOORED:
 			_fill_up(dt)
@@ -436,7 +472,7 @@ func step(dt: float) -> void:
 		State.WAITING:
 			flight.fly(dt, float(spec["near_speed_m_s"]))
 			flight.turn(dt, _looking(flight.axes.z, flight.middle))
-			if is_waited_for() and _in_state_s > TRIES_AGAIN_AFTER_S:
+			if is_waited_for() and not _after_the_bottles and _in_state_s > TRIES_AGAIN_AFTER_S:
 				_go_home()
 		State.GOING_HOME:
 			_fly_home(dt)

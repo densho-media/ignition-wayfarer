@@ -34,6 +34,7 @@ var title := Label.new()
 var caption := Label.new()
 var go := Button.new()
 var ride := Button.new()
+var no_ride := Label.new()               # why the transport drone does not come, over its button until another place is chosen
 var close := Button.new()
 var controls := Button.new()
 var legend := HBoxContainer.new()
@@ -223,6 +224,7 @@ func _tell_the_way() -> void:
 	var place := WfShipPlaces.by_id(shown_id())
 	go.visible = selected != "" and selected != guide.next_id()
 	ride.visible = selected != "" and guide.can_ride_to(place)
+	no_ride.visible = ride.visible and no_ride.text != ""
 	if place.is_empty():
 		path_node.mesh = null
 		caption.text = "Tap a place to see the way there."
@@ -246,6 +248,7 @@ func _the_way_in_words(place: Dictionary, way_m: float) -> String:
 func open() -> void:
 	visible = true
 	selected = ""
+	no_ride.text = ""
 	if hologram == null:
 		_draw_ship()
 	yaw = WfShipView.ANGLES[WfShipView.chosen_angle]["yaw"]
@@ -371,6 +374,7 @@ func _pick(at: Vector2) -> void:
 		pick(best)
 
 func pick(id: String) -> void:
+	no_ride.text = ""
 	selected = id
 	_paint_pins()
 	_update_path()
@@ -378,7 +382,7 @@ func pick(id: String) -> void:
 # ---- the panel's own controls ------------------------------------------------------------------------------------------------------------------
 
 func _ui() -> void:
-	for l in [title, caption]:
+	for l in [title, caption, no_ride]:
 		l.add_theme_color_override("font_outline_color", Color.BLACK)
 		l.add_theme_constant_override("outline_size", 6)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -387,9 +391,13 @@ func _ui() -> void:
 	title.add_theme_font_size_override("font_size", 20)
 	caption.add_theme_font_size_override("font_size", 17)
 	caption.add_theme_color_override("font_color", WfHabitatTour.COLOR_NEXT)
+	no_ride.visible = false
+	no_ride.add_theme_font_size_override("font_size", 17)
+	no_ride.add_theme_color_override("font_color", WfHabitatTour.COLOR_NEXT)
+	no_ride.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	for words: Control in [caption, to_do]:
+	for words: Control in [caption, no_ride, to_do]:
 		words.add_theme_stylebox_override("normal", WfKeyText.dark_panel())
 	add_child(to_do)
 	_add_button(close, "Close map", "close", close_map)
@@ -448,8 +456,14 @@ func _ride_there() -> void:
 	if why_not == "":
 		close_map()
 	else:
-		caption.text = why_not
-		_place_the_caption.call_deferred()
+		no_ride.text = why_not
+		no_ride.visible = true
+		_place_the_refusal.call_deferred()
+
+func _place_the_refusal() -> void:
+	no_ride.size = Vector2(minf(size.x - 2.0 * EDGE_PX, NO_RIDE_WIDEST_PX), 0.0)
+	no_ride.size.y = no_ride.get_combined_minimum_size().y
+	no_ride.position = Vector2(size.x - no_ride.size.x - EDGE_PX, ride.position.y - no_ride.size.y - 8.0)
 
 func _add_legend() -> void:
 	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -472,6 +486,7 @@ func _add_legend() -> void:
 	add_child(legend)
 
 const EDGE_PX := 16.0
+const NO_RIDE_WIDEST_PX := 360.0
 const PAGE_BUTTONS_PX := 48.0
 const BESIDE_THE_VIEW_PX := 210.0
 
@@ -512,6 +527,7 @@ func _layout() -> void:
 		areas.size.x = s.x - 2.0 * EDGE_PX
 	_place_the_view.call_deferred()
 	_place_the_caption()
+	_place_the_refusal()
 
 func _place_the_caption() -> void:
 	var foot := size.y - EDGE_PX if WfInput.compact() else areas.position.y - 12.0
