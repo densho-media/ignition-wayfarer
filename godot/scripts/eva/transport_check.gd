@@ -6,6 +6,8 @@ extends RefCounted
 const LONGEST_RIDE_S := 260.0
 const LOOKS_EVERY_STEPS := 6
 const RIDER_MOVES_MOST_M := 0.02
+const NEAR_THE_STOP_M := 6.0
+const MAP_REDRAWS_WITHIN_STEPS := 180
 
 var check: WfEvaCheck
 var ops
@@ -20,14 +22,18 @@ func _init(c: WfEvaCheck) -> void:
 
 func run() -> void:
 	await _start()
-	await _to_every_stop()
-	await _gets_off_on_the_way()
-	await _is_called_off()
-	await _fills_up_first()
-	await _refuses()
+	for part: Array in [["STOPS", _to_every_stop], ["ON_THE_WAY", _gets_off_on_the_way], ["CALLED_OFF", _is_called_off_and_fills_up],
+			["REFILL", _comes_from_the_map_during_a_refill], ["REFUSES", _refuses]]:
+		if _wanted(part[0]):
+			await (part[1] as Callable).call()
 	check._clear()
 	ops.start_free(false)
 	await check._steps(5)
+
+## EVA_TRANSPORT=STOPS,REFILL runs a part, so that parts can run beside each other.
+func _wanted(part: String) -> bool:
+	var parts := OS.get_environment("EVA_TRANSPORT")
+	return parts == "" or part in parts.split(",")
 
 func _start() -> void:
 	ops.start_free(false)
@@ -111,13 +117,67 @@ func _is_called_off() -> void:
 	check.t_in = Vector3.ZERO
 	check._ok("transport_stick_calls_it_off", not drone.engaged() and not ops.suit.held and Engine.time_scale == 1.0, drone.record())
 
+func _is_called_off_and_fills_up() -> void:
+	await _is_called_off()
+	await _fills_up_first()
+
 func _fills_up_first() -> void:
 	drone.flight.tank.draw(drone.flight.tank.usable() * 0.8)
 	var called := drone.ride_to(_stop(6))
 	var s := await _watched(func(): return drone.engaged())
 	check._ok("transport_fills_up_first", called and s > 0.0 and drone.flight.tank.fraction() == 1.0, {"s": snappedf(s, 0.1)})
 
+## The map's button while the refill drone comes, changes the bottles or flies home: the map closes and the ride begins each time.
+func _comes_from_the_map_during_a_refill() -> void:
+	var seen := {}
+	for stage: WfRefillDrone.Stage in [WfRefillDrone.Stage.COMING, WfRefillDrone.Stage.CHANGING, WfRefillDrone.Stage.HOMEWARD]:
+		await _start()
+		ops.suit.max_contact_speed = 0.0
+		ops.backpack.tank.draw(ops.backpack.tank.usable() * 0.6)
+		ops.refill_drone.call_it()
+		await _watched(func(): return ops.refill_drone.stage == stage)
+		await check._steps(60)
+		var map_closed := await _presses_ride_on_the_map(_stop(2))
+		var nearest_m := INF
+		var began: float = ops.t_sim
+		while not drone.riding() and ops.t_sim - began < LONGEST_RIDE_S:
+			await check._steps(1)
+			nearest_m = minf(nearest_m, _drones_apart_m())
+		var rode := drone.riding()
+		var came_s: float = ops.t_sim - began
+		while drone.riding() and ops.t_sim - began < 2.0 * LONGEST_RIDE_S:
+			await check._steps(1)
+			nearest_m = minf(nearest_m, _drones_apart_m())
+		var off_m: float = ops.suit.global_position.distance_to(ops.tour.checkpoints[2]["p"])
+		var refills: int = ops.refill_drone.refills
+		if stage == WfRefillDrone.Stage.COMING:
+			await _watched(func(): return ops.refill_drone.refills > refills)
+		seen[WfRefillDrone.Stage.keys()[stage]] = {"map_closed": map_closed, "rode": rode, "came_s": snappedf(came_s, 0.1), "off_m": snappedf(off_m, 0.1),
+			"drones_apart_m": snappedf(nearest_m, 0.1), "contact_m_s": ops.suit.max_contact_speed, "full": ops.backpack.tank.fraction() > 0.9}
+		ops.refill_drone.forget()
+	var as_wanted := seen.values().filter(func(s): return s["map_closed"] and s["rode"] and s["off_m"] < NEAR_THE_STOP_M and s["full"] and s["contact_m_s"] == 0.0)
+	check._ok("transport_from_the_map_during_a_refill", as_wanted.size() == seen.size(), seen)
+
+func _drones_apart_m() -> float:
+	return ops.drone.global_position.distance_to(drone.flight.middle) if ops.refill_drone.under_way() else INF
+
+func _presses_ride_on_the_map(to: Dictionary) -> bool:
+	ops.do_action("evaops.map")
+	ops.ship_map.pick(to["id"])
+	await check._steps(5)
+	ops.ship_map.ride.pressed.emit()
+	return not ops.ship_map.visible
+
+func _map_keeps_the_reason() -> void:
+	await _start()
+	await _presses_ride_on_the_map(_stop(9))
+	await check._steps(MAP_REDRAWS_WITHIN_STEPS)
+	check._ok("transport_map_keeps_the_reason", ops.ship_map.visible and ops.ship_map.no_ride.visible and ops.ship_map.no_ride.text == drone.can_ride_to(_stop(9)),
+		{"said": ops.ship_map.no_ride.text})
+	ops.ship_map.close_map()
+
 func _refuses() -> void:
+	await _map_keeps_the_reason()
 	await _start()
 	var why := {"there": drone.can_ride_to(_stop(9))}
 	ops.set_frame("BURN_HP")
