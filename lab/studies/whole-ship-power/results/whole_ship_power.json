@@ -1,0 +1,887 @@
+{
+ "status": "STUDY (#441), Track F, PROTOTYPE; changes no ship value",
+ "rooms": [
+  {
+   "id": "BAY_LIGHT",
+   "title": "Light and signs in 41 bays",
+   "where": "both rings",
+   "W": [
+    1230.0,
+    2460.0,
+    4920.0
+   ],
+   "priority": "NOMINAL",
+   "source": "judgment"
+  },
+  {
+   "id": "BAY_AIR",
+   "title": "Small fans in 41 bays",
+   "where": "both rings",
+   "W": [
+    410.0,
+    1030.0,
+    2050.0
+   ],
+   "priority": "ESSENTIAL",
+   "source": "judgment"
+  },
+  {
+   "id": "FREEZERS",
+   "title": "One freezer in each pantry",
+   "where": "both rings",
+   "W": [
+    550.0,
+    1450.0,
+    1800.0
+   ],
+   "priority": "NOMINAL",
+   "source": "melfi"
+  },
+  {
+   "id": "WASH",
+   "title": "Showers and laundry, 2 to 4 loads a day",
+   "where": "both rings",
+   "W": [
+    100.0,
+    400.0,
+    1000.0
+   ],
+   "priority": "NOMINAL",
+   "source": "laundry"
+  },
+  {
+   "id": "GYM",
+   "title": "Belt runner",
+   "where": "ring A",
+   "W": [
+    100.0,
+    300.0,
+    800.0
+   ],
+   "priority": "DISCRETIONARY",
+   "source": "judgment"
+  },
+  {
+   "id": "CULTURES",
+   "title": "Culture bays and mushroom bay: lamps, pumps, steam",
+   "where": "both rings",
+   "W": [
+    1000.0,
+    3500.0,
+    9000.0
+   ],
+   "priority": "DISCRETIONARY",
+   "source": "judgment"
+  },
+  {
+   "id": "LATTICE_LAB",
+   "title": "Lattice lab magnets",
+   "where": "ring B",
+   "W": [
+    200.0,
+    1000.0,
+    4000.0
+   ],
+   "priority": "DISCRETIONARY",
+   "source": "judgment"
+  },
+  {
+   "id": "CONSOLES",
+   "title": "Navigation, signal room, burn deck, spin lab",
+   "where": "ring B",
+   "W": [
+    300.0,
+    1000.0,
+    2500.0
+   ],
+   "priority": "NOMINAL",
+   "source": "judgment"
+  },
+  {
+   "id": "ROBOCRAT",
+   "title": "Robocrat dock, charging",
+   "where": "ring B",
+   "W": [
+    100.0,
+    400.0,
+    1500.0
+   ],
+   "priority": "DISCRETIONARY",
+   "source": "judgment"
+  },
+  {
+   "id": "FARMS",
+   "title": "Lamps of the leaf and staple farms",
+   "where": "both rings",
+   "W": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "priority": "DISCRETIONARY",
+   "covered_by": "ECLSS.GARDEN",
+   "source": "judgment"
+  },
+  {
+   "id": "WATER_WASTE",
+   "title": "Membranes and dryers of the water and waste bays",
+   "where": "both rings",
+   "W": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "priority": "MISSION",
+   "covered_by": "ECLSS.WATER",
+   "source": "judgment"
+  },
+  {
+   "id": "GALLEY",
+   "title": "Hob, oven and soup station",
+   "where": "ring A",
+   "W": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "priority": "NOMINAL",
+   "covered_by": "HAB.HOTEL",
+   "source": "judgment"
+  },
+  {
+   "id": "FABRICATION",
+   "title": "Metal printer, mill and scanner, drone dock",
+   "where": "ring B",
+   "W": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "priority": "DISCRETIONARY",
+   "covered_by": "MRO.DRONES_WORKSHOP",
+   "source": "eos"
+  },
+  {
+   "id": "SHIP_BRAIN",
+   "title": "Ship brain",
+   "where": "ring B",
+   "W": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "priority": "ESSENTIAL",
+   "covered_by": "CDH.COMPUTE",
+   "source": "judgment"
+  },
+  {
+   "id": "CLINIC",
+   "title": "Clinic with scanner",
+   "where": "ring A",
+   "W": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "priority": "ESSENTIAL",
+   "covered_by": "SAFETY.MEDICAL",
+   "source": "judgment"
+  },
+  {
+   "id": "SPINE_AIR",
+   "title": "Fans and air cleaning in trunk, refuge, storeroom, helm, suit room and airlock",
+   "where": "spine",
+   "W": [
+    300.0,
+    800.0,
+    2000.0
+   ],
+   "priority": "ESSENTIAL",
+   "source": "judgment"
+  },
+  {
+   "id": "SPINE_LIGHT",
+   "title": "Spine lights",
+   "where": "spine",
+   "W": [
+    200.0,
+    600.0,
+    1500.0
+   ],
+   "priority": "NOMINAL",
+   "source": "judgment"
+  },
+  {
+   "id": "HELM",
+   "title": "Helm consoles and displays",
+   "where": "spine",
+   "W": [
+    500.0,
+    1500.0,
+    3000.0
+   ],
+   "priority": "MISSION",
+   "source": "judgment"
+  },
+  {
+   "id": "SUITS_AIRLOCK",
+   "title": "Suit charging and drying, airlock and dock standby",
+   "where": "spine",
+   "W": [
+    250.0,
+    800.0,
+    3000.0
+   ],
+   "priority": "NOMINAL",
+   "source": "judgment"
+  },
+  {
+   "id": "ROOM_HEAT_PUMPS",
+   "title": "Heat pumps for the heat of the new ring rooms",
+   "where": "both rings",
+   "W": [
+    786.26,
+    2274.0,
+    5432.9
+   ],
+   "priority": "ESSENTIAL",
+   "source": "same share as in the load model"
+  }
+ ],
+ "room_totals": {
+  "ring_W": [
+   3990.0,
+   11540.0,
+   27570.0
+  ],
+  "spine_W": [
+   1250.0,
+   3700.0,
+   9500.0
+  ],
+  "heat_pump_W": [
+   786.26,
+   2274.0,
+   5432.9
+  ],
+  "total_W": [
+   6026.3,
+   17514.0,
+   42503.0
+  ]
+ },
+ "farm_lamps": {
+  "installed_W": 22492.0,
+  "average_W": 13233.0
+ },
+ "coolers": {
+  "new_helium3_tanks": [
+   "O3_H2",
+   "O6_H2",
+   "O9_H2",
+   "I1_D2",
+   "I2_H2"
+  ],
+  "freed": [
+   "O4_He3"
+  ],
+  "added_W": [
+   190800.0,
+   238500.0,
+   357740.0
+  ]
+ },
+ "states": {
+  "COAST_LOW_V": {
+   "model_W": [
+    2545200.0,
+    3988600.0,
+    6228000.0
+   ],
+   "with_rooms_W": [
+    2747900.0,
+    4257400.0,
+    6660200.0
+   ]
+  },
+  "COAST_HV_PROACTIVE": {
+   "model_W": [
+    2545200.0,
+    3988600.0,
+    6228000.0
+   ],
+   "with_rooms_W": [
+    2747900.0,
+    4257400.0,
+    6660200.0
+   ]
+  },
+  "COAST_HV_TRIGGERED": {
+   "model_W": [
+    16450000.0,
+    24989000.0,
+    34848000.0
+   ],
+   "with_rooms_W": [
+    16653000.0,
+    25257000.0,
+    35280000.0
+   ]
+  },
+  "LOW_THRUST": {
+   "model_W": [
+    3523700.0,
+    4986100.0,
+    7070400.0
+   ],
+   "with_rooms_W": [
+    3726400.0,
+    5254900.0,
+    7502600.0
+   ]
+  },
+  "HIGH_THRUST": {
+   "model_W": [
+    62242000.0,
+    108770000.0,
+    159590000.0
+   ],
+   "with_rooms_W": [
+    62445000.0,
+    109040000.0,
+    160020000.0
+   ]
+  },
+  "HIGH_THRUST_PROACTIVE": {
+   "model_W": [
+    3515900.0,
+    4958400.0,
+    7004500.0
+   ],
+   "with_rooms_W": [
+    3718600.0,
+    5227200.0,
+    7436700.0
+   ]
+  },
+  "FIRST_IGNITION": {
+   "model_W": [
+    3510000.0,
+    4945100.0,
+    6975900.0
+   ],
+   "with_rooms_W": [
+    3712800.0,
+    5213900.0,
+    7408200.0
+   ]
+  },
+  "BLACK_START": {
+   "model_W": [
+    1463000.0,
+    2271000.0,
+    4250900.0
+   ],
+   "with_rooms_W": [
+    1665700.0,
+    2539800.0,
+    4683200.0
+   ]
+  },
+  "PROPULSION_SHUTDOWN": {
+   "model_W": [
+    2544200.0,
+    3984400.0,
+    6217200.0
+   ],
+   "with_rooms_W": [
+    2746900.0,
+    4253200.0,
+    6649400.0
+   ]
+  },
+  "POST_BURN_COOLDOWN": {
+   "model_W": [
+    2545200.0,
+    3988600.0,
+    6228000.0
+   ],
+   "with_rooms_W": [
+    2747900.0,
+    4257400.0,
+    6660200.0
+   ]
+  },
+  "DOCKED": {
+   "model_W": [
+    952210.0,
+    1335900.0,
+    2500900.0
+   ],
+   "with_rooms_W": [
+    1154900.0,
+    1604700.0,
+    2933100.0
+   ]
+  },
+  "EVA": {
+   "model_W": [
+    2548300.0,
+    3997000.0,
+    6244200.0
+   ],
+   "with_rooms_W": [
+    2751000.0,
+    4265800.0,
+    6676400.0
+   ]
+  },
+  "MAINTENANCE": {
+   "model_W": [
+    5125900.0,
+    9263800.0,
+    11722000.0
+   ],
+   "with_rooms_W": [
+    5328600.0,
+    9532600.0,
+    12155000.0
+   ]
+  },
+  "EXTENDED_DRIVE_OFF": {
+   "model_W": [
+    2545200.0,
+    3988600.0,
+    6228000.0
+   ],
+   "with_rooms_W": [
+    2747900.0,
+    4257400.0,
+    6660200.0
+   ]
+  },
+  "SURVIVAL_CREW": {
+   "model_W": [
+    8820.5,
+    17854.0,
+    40992.0
+   ],
+   "with_rooms_W": [
+    10362.0,
+    22163.0,
+    51234.0
+   ]
+  },
+  "SURVIVAL_MISSION": {
+   "model_W": [
+    828420.0,
+    1073100.0,
+    1690200.0
+   ],
+   "with_rooms_W": [
+    1026500.0,
+    1327800.0,
+    2086800.0
+   ]
+  },
+  "SURVIVAL_PROTECTED": {
+   "model_W": [
+    2476400.0,
+    3803100.0,
+    5761800.0
+   ],
+   "with_rooms_W": [
+    2674500.0,
+    4057800.0,
+    6158400.0
+   ]
+  }
+ },
+ "open_coast_loads_W": [
+  520000.0,
+  1350000.0,
+  2400000.0
+ ],
+ "rating": {
+  "firm_W": 7000000.0,
+  "installed_W": 10500000.0,
+  "radiator_limit_W": 7683800.0,
+  "radiator_limit_without_leak_W": 8474300.0,
+  "coast_W": [
+   2747900.0,
+   4257400.0,
+   6660200.0
+  ],
+  "coast_with_open_loads_W": [
+   3283500.0,
+   5674900.0,
+   9252200.0
+  ],
+  "firm_margin_W": [
+   -2252200.0,
+   1325100.0,
+   3716500.0
+  ],
+  "one_unit_W": 3500000.0,
+  "active_defence_gap_W": 18257000.0,
+  "active_defence_time_share": 0.1306,
+  "burn_from_drive_W": 102040000.0
+ },
+ "sources": {
+  "fission": {
+   "rows": [
+    [
+     "L2 (3 x 3.5 MWe, FT-03 1500 K inlet) (restart packs moved to the storage line)",
+     284.14
+    ],
+    [
+     "L2 sections 950 K cross-strapped + dual headers",
+     7.311
+    ],
+    [
+     "L2 NaK transport loops + pumps (Stage E)",
+     46.696
+    ],
+    [
+     "L2 section hardware above the Phase VI header line (Stage E)",
+     31.688
+    ]
+   ],
+   "t": 369.83,
+   "reject_MW": 38.08,
+   "T_K": 896.0
+  },
+  "fusion": {
+   "t": [
+    118.88,
+    376.4,
+    1029.6
+   ],
+   "reject_MW": [
+    5.7273,
+    10.5,
+    16.333
+   ],
+   "T_K": 900.0
+  },
+  "main_engine": {
+   "t": 0.0,
+   "jet_TW": 5.0,
+   "share_of_full_power": 0.0091791,
+   "thrust_kN": 423.32,
+   "fuel_t_per_day": 1.5483,
+   "reject_GW": 0.25
+  },
+  "battery_only_t_per_year": 46651.0
+ },
+ "shedding": [
+  {
+   "id": "ALL",
+   "title": "Everything on",
+   "note": "",
+   "W": [
+    2747900.0,
+    4257400.0,
+    6660200.0
+   ]
+  },
+  {
+   "id": "COMFORT",
+   "title": "Garden, workshop, comfort, laundry",
+   "note": "no harm for a day; a long dark costs the harvest",
+   "W": [
+    2722300.0,
+    4181700.0,
+    6467500.0
+   ]
+  },
+  {
+   "id": "COOLERS",
+   "title": "Tank coolers",
+   "note": "sealed helium-3 tanks hold 58 to 77 hours, then they vent",
+   "W": [
+    1713500.0,
+    2896200.0,
+    4484200.0
+   ]
+  },
+  {
+   "id": "DUST_FIELD",
+   "title": "Dust defence field",
+   "note": "front layer and Bow Shield stay; they never need power",
+   "W": [
+    168470.0,
+    271220.0,
+    704170.0
+   ]
+  },
+  {
+   "id": "QUIET",
+   "title": "Everything but air, heat, computers, radio and medical",
+   "note": "SURVIVAL_CREW of the load model; rings slow down, oxygen comes from stores",
+   "W": [
+    10362.0,
+    22163.0,
+    51234.0
+   ]
+  }
+ ],
+ "stores": {
+  "usable_kWh": {
+   "battery": 1900.0,
+   "ring_packs_in_game": 16.0,
+   "ring_stores": 235.01,
+   "refuge": 61.2
+  },
+  "hours": {
+   "Everything on": {
+    "battery": [
+     0.28528,
+     0.44628,
+     0.69143
+    ],
+    "ring_packs_in_game": [
+     0.0024023,
+     0.0037581,
+     0.0058225
+    ],
+    "ring_stores": [
+     0.035285,
+     0.0552,
+     0.085522
+    ],
+    "refuge": [
+     0.0091889,
+     0.014375,
+     0.022271
+    ]
+   },
+   "Garden, workshop, comfort, laundry": {
+    "battery": [
+     0.29378,
+     0.45436,
+     0.69794
+    ],
+    "ring_packs_in_game": [
+     0.0024739,
+     0.0038262,
+     0.0058774
+    ],
+    "ring_stores": [
+     0.036337,
+     0.056199,
+     0.086328
+    ],
+    "refuge": [
+     0.0094627,
+     0.014635,
+     0.022481
+    ]
+   },
+   "Tank coolers": {
+    "battery": [
+     0.42371,
+     0.65603,
+     1.1089
+    ],
+    "ring_packs_in_game": [
+     0.0035681,
+     0.0055245,
+     0.0093378
+    ],
+    "ring_stores": [
+     0.052408,
+     0.081143,
+     0.13715
+    ],
+    "refuge": [
+     0.013648,
+     0.021131,
+     0.035717
+    ]
+   },
+   "Dust defence field": {
+    "battery": [
+     2.6982,
+     7.0055,
+     11.278
+    ],
+    "ring_packs_in_game": [
+     0.022722,
+     0.058994,
+     0.094971
+    ],
+    "ring_stores": [
+     0.33374,
+     0.8665,
+     1.3949
+    ],
+    "refuge": [
+     0.08691,
+     0.22565,
+     0.36326
+    ]
+   },
+   "Everything but air, heat, computers, radio and medical": {
+    "battery": [
+     37.085,
+     85.727,
+     183.37
+    ],
+    "ring_packs_in_game": [
+     0.31229,
+     0.72191,
+     1.5442
+    ],
+    "ring_stores": [
+     4.587,
+     10.603,
+     22.681
+    ],
+    "refuge": [
+     1.1945,
+     2.7613,
+     5.9064
+    ]
+   },
+   "COAST_HV_TRIGGERED": {
+    "battery": [
+     0.053855,
+     0.075225,
+     0.11409
+    ],
+    "ring_packs_in_game": [
+     0.00045351,
+     0.00063348,
+     0.00096079
+    ],
+    "ring_stores": [
+     0.0066612,
+     0.0093045,
+     0.014112
+    ],
+    "refuge": [
+     0.0017347,
+     0.002423,
+     0.003675
+    ]
+   },
+   "HIGH_THRUST": {
+    "battery": [
+     0.011873,
+     0.017425,
+     0.030427
+    ],
+    "ring_packs_in_game": [
+     9.9985e-05,
+     0.00014673,
+     0.00025623
+    ],
+    "ring_stores": [
+     0.0014686,
+     0.0021552,
+     0.0037635
+    ],
+    "refuge": [
+     0.00038244,
+     0.00056125,
+     0.00098007
+    ]
+   },
+   "DOCKED": {
+    "battery": [
+     0.64777,
+     1.184,
+     1.6451
+    ],
+    "ring_packs_in_game": [
+     0.0054549,
+     0.0099707,
+     0.013854
+    ],
+    "ring_stores": [
+     0.080121,
+     0.14645,
+     0.20348
+    ],
+    "refuge": [
+     0.020865,
+     0.038138,
+     0.05299
+    ]
+   },
+   "MAINTENANCE": {
+    "battery": [
+     0.15632,
+     0.19932,
+     0.35657
+    ],
+    "ring_packs_in_game": [
+     0.0013164,
+     0.0016784,
+     0.0030027
+    ],
+    "ring_stores": [
+     0.019335,
+     0.024653,
+     0.044103
+    ],
+    "refuge": [
+     0.0050351,
+     0.0064201,
+     0.011485
+    ]
+   }
+  },
+  "own_loads": {
+   "ring_packs_all_survival_machines_h": 4.1667,
+   "survival_machines_W": 1920.0,
+   "ring_store_h": 72.0,
+   "ring_store_load_W": 1632.0,
+   "refuge_h": 72.0,
+   "refuge_load_W": 850.0,
+   "battery_crew_alive_and_spine_warm_h": [
+    30.678,
+    57.815,
+    90.211
+   ]
+  }
+ },
+ "survival_proposal": {
+  "packs": 3,
+  "endurance_h": 72.0,
+  "capacity_kWh": 348.48,
+  "mass_t": 2.178
+ },
+ "restart": {
+  "model_reserve_kWh": 2470.5,
+  "model_left_kWh": -470.53,
+  "services_W": [
+   950050.0,
+   1226900.0,
+   2104400.0
+  ],
+  "services_coolers_resting_W": [
+   137760.0,
+   191780.0,
+   507430.0
+  ],
+  "hold_kWh": 545.62,
+  "pulse_kWh": 222.22,
+  "reserve_kWh": 767.85,
+  "ride_through_kWh": 1232.2,
+  "ride_through_everything_on_min": 16.497,
+  "unit_start_kWh": 250.0,
+  "unit_pack_kWh": 500.0,
+  "field_each_MWh": 135.72,
+  "bank_each_MWh": 197.22,
+  "field_over_battery": 271.44,
+  "spare_W": 5522700.0,
+  "fill_one_empty_bank_h": 35.711,
+  "fill_pair_h": 71.422,
+  "top_up_after_burn_h": 44.546,
+  "charge_h_all": 7.8889,
+  "hub_t": 37.209,
+  "banks_as_battery_t": 986.11
+ }
+}
