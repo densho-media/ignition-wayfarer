@@ -393,6 +393,10 @@ func _guidance() -> void:
 	opening = WfOpeningPicture.new(self)
 	layer.add_child(opening)
 
+## Where the next stop's mark and its words may not stand.
+func pointer_obstacles() -> Array:
+	return WfInput.touch.occupied() if WfInput.compact() else hud.covers()
+
 func marks_obstacles() -> Array:
 	return hud.panels().filter(func(panel): return panel.is_visible_in_tree()).map(func(panel): return panel.get_global_rect()) + [pointer.text_box] \
 		+ (WfInput.touch.occupied() if WfInput.touch != null else [])
@@ -978,6 +982,7 @@ func _physics_process(dt: float) -> void:
 	var braking := WfInput.held("evaops.brake")
 	suit.alloc.strength = 1.0
 	drone.alloc.strength = 1.0
+	suit.ve = easy.exhaust_m_s(suit)
 	if t_in != Vector3.ZERO or r_in != Vector3.ZERO or braking:
 		hud.begin()
 	stick_out = maxf(t_in.length(), r_in.length())

@@ -54,6 +54,9 @@ func setup(o) -> void:
 func panels() -> Array:
 	return [card, left, gauge, mid, corner_map]
 
+func covers() -> Array:
+	return (panels() + [keys, right, top]).filter(func(panel): return panel.is_visible_in_tree()).map(func(panel): return panel.get_global_rect())
+
 ## MOB-002 phone and tablet layout (MOB-001 compact: one UI px per CSS px): the task card and a short status under the page's Exit row
 ## (upright: under the touch utility row too), the messages under them on an upright phone and between the thumbs otherwise. The drone
 ## panel and the key list give way: the touch buttons and More replace them.

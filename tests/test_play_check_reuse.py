@@ -13,6 +13,7 @@ import web_play
 
 MARKERS = {'visit': 'WF_GODOT_VISIT', 'forward_tour': 'WF_GODOT_FORWARD', 'forward_from_a': 'WF_GODOT_FORWARD', 'forward_from_b': 'WF_GODOT_FORWARD', 'lap_a': 'WF_GODOT_LAP', 'lap_b': 'WF_GODOT_LAP', 'return': 'WF_GODOT_RETURN', 'ring_bays': 'WF_GODOT_BAYS', 'helm_lookout': 'WF_GODOT_HELM',
            'shared_ship': 'WF_GODOT_SHARED_SHIP', 'shared_json': 'WF_GODOT_SHARED_JSON', 'service_log': 'WF_GODOT_SERVICE_LOG', 'ring_provisions': 'WF_GODOT_RING_PROVISIONS', 'refuge_life': 'WF_GODOT_REFUGE_LIFE',
+           'refuge_machines': 'WF_GODOT_REFUGE_MACHINES', 'refuge_machines_touch': 'WF_GODOT_REFUGE_MACHINES',
            **{f'refuge_store_{by}_{state}': 'WF_GODOT_REFUGE_STORE' for by in ('keys', 'touch') for state in ('weightless', 'thrust')},
            **{f'storm_practice_{start}': 'WF_GODOT_STORM_PRACTICE' for start in ('ring-a', 'ring-b', 'spine', 'helm', 'outside')},
            **{name: 'WF_GODOT_KEPT_VIEWS' for name in ('kept_views', 'kept_views_one_died', 'kept_views_two_died')},
