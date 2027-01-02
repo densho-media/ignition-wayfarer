@@ -42,7 +42,7 @@ func _all_controls(who: String, flies: String) -> void:
 	_flies = flies
 	_view = WfResponseView.new(_ops.get_global_transform_interpolated, _ops.suit_vis if flies == "suit" else _ops.drone_vis)
 	_view.upward = func(): return _ops.world.rail_up
-	_view.lights = func(): return _ops.get(_flies).get_node("ThrusterJets").shown.duplicate()
+	_view.lights = func(): return _ops.smooth.picture_of(_ops.get(_flies)).get_node("ThrusterJets").shown.duplicate()
 	var H := WfResponseHand
 	for fly in [["keys", [H.key("evaops.fwd")]], ["gamepad", [H.pad_stick("left", Vector2.UP)]], ["touch", [H.thumb("left", Vector2.UP)]]]:
 		await _in_the_open("%s, fly" % who, fly, "way", 4.0, 5.0)

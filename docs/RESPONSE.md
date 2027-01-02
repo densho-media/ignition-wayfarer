@@ -2,27 +2,29 @@
 
 From a press to the first change a visitor sees, to full speed, and from letting go to rest (#466).
 
-**Before** is main 7e403b5, **now** is main 996ceeb. No file of the game changed between the two, so one measurement stands for both.
+**Before** is main 7e403b5. **Now** is the game with pictures drawn between two physics steps (#467, [A smooth picture](SMOOTH_PICTURE.md)):
+what physics moves is seen one step later at most and reads 0 to 25 ms later here, a view turned outside by stick or key answers 8 ms earlier.
 Each cell is milliseconds (drawn pictures / physics steps), at 120 pictures and 60 steps a second.
 
 | What | By | First change, before | now | Full speed, before | now | At rest, before | now |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Walk | gamepad | 58 ms (7 / 3) | 58 ms (7 / 3) | 350 ms (42 / 21) | 350 ms (42 / 21) | 350 ms (42 / 21) | 350 ms (42 / 21) |
-| Walk | keys, touch | 58 ms (7 / 3) | 58 ms (7 / 3) | 350 ms (42 / 21) | 350 ms (42 / 21) | 333 ms (40 / 20) | 333 ms (40 / 20) |
-| Run | gamepad, keys, touch | 58 ms (7 / 3) | 58 ms (7 / 3) | 717 ms (86 / 43) | 717 ms (86 / 43) | 683 ms (82 / 41) | 683 ms (82 / 41) |
-| Turn round | gamepad, keys, touch | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 167 ms (20 / 10) | 167 ms (20 / 10) |
-| Jump | gamepad, keys, touch | 17 ms (2 / 1) | 17 ms (2 / 1) | 367 ms (44 / 22) | 367 ms (44 / 22) | 967 ms (116 / 58) | 967 ms (116 / 58) |
+| Walk | gamepad | 58 ms (7 / 3) | 58 ms (7 / 3) | 350 ms (42 / 21) | 358 ms (43 / 21) | 350 ms (42 / 21) | 358 ms (43 / 21) |
+| Walk | keys | 58 ms (7 / 3) | 58 ms (7 / 3) | 350 ms (42 / 21) | 358 ms (43 / 21) | 333 ms (40 / 20) | 358 ms (43 / 21) |
+| Walk | touch | 58 ms (7 / 3) | 58 ms (7 / 3) | 350 ms (42 / 21) | 358 ms (43 / 21) | 333 ms (40 / 20) | 350 ms (42 / 21) |
+| Run | gamepad, keys, touch | 58 ms (7 / 3) | 58 ms (7 / 3) | 717 ms (86 / 43) | 725 ms (87 / 43) | 683 ms (82 / 41) | 700 ms (84 / 42) |
+| Turn round | gamepad, keys, touch | 17 ms (2 / 1) | 25 ms (3 / 1) | 17 ms (2 / 1) | 33 ms (4 / 2) | 167 ms (20 / 10) | 183 ms (22 / 11) |
+| Jump | gamepad, keys, touch | 17 ms (2 / 1) | 17 ms (2 / 1) | 367 ms (44 / 22) | 383 ms (46 / 23) | 967 ms (116 / 58) | 983 ms (118 / 59) |
 | Look round | gamepad | none | none | none | none | none | none |
-| Look round | mouse | 8 ms (1 / 0) | 8 ms (1 / 0) | 17 ms (2 / 1) | 17 ms (2 / 1) | 567 ms (68 / 34) | 567 ms (68 / 34) |
+| Look round | mouse | 8 ms (1 / 0) | 8 ms (1 / 0) | 17 ms (2 / 1) | 17 ms (2 / 1) | 567 ms (68 / 34) | 550 ms (66 / 33) |
 | Look round | touch | 8 ms (1 / 0) | 8 ms (1 / 0) | 17 ms (2 / 1) | 17 ms (2 / 1) | 542 ms (65 / 32) | 542 ms (65 / 32) |
-| Push off, weightless | gamepad, keys, touch | 8 ms (1 / 0) | 8 ms (1 / 0) | 33 ms (4 / 2) | 33 ms (4 / 2) | none | none |
-| Catch a rail, weightless | gamepad, keys, touch | 33 ms (4 / 2) | 33 ms (4 / 2) | none | none | 117 ms (14 / 7) | 117 ms (14 / 7) |
-| Spacewalk, fly | gamepad, keys, touch | 33 ms (4 / 2) | 33 ms (4 / 2) | 2333 ms (280 / 140) | 2333 ms (280 / 140) | 2350 ms (282 / 141) | 2350 ms (282 / 141) |
+| Push off, weightless | gamepad, keys, touch | 8 ms (1 / 0) | 8 ms (1 / 0) | 33 ms (4 / 2) | 50 ms (6 / 3) | none | none |
+| Catch a rail, weightless | gamepad, keys, touch | 33 ms (4 / 2) | 42 ms (5 / 2) | none | none | 117 ms (14 / 7) | 125 ms (15 / 7) |
+| Spacewalk, fly | gamepad, keys, touch | 33 ms (4 / 2) | 33 ms (4 / 2) | 2333 ms (280 / 140) | 2350 ms (282 / 141) | 2350 ms (282 / 141) | 2358 ms (283 / 141) |
 | Spacewalk, look round | mouse | 8 ms (1 / 0) | 8 ms (1 / 0) | 17 ms (2 / 1) | 17 ms (2 / 1) | 25 ms (3 / 1) | 25 ms (3 / 1) |
-| Spacewalk, turn the view | gamepad, keys, touch | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) |
-| Drone, fly | gamepad, keys, touch | 33 ms (4 / 2) | 33 ms (4 / 2) | 2317 ms (278 / 139) | 2317 ms (278 / 139) | 3617 ms (434 / 217) | 3617 ms (434 / 217) |
+| Spacewalk, turn the view | gamepad, keys, touch | 17 ms (2 / 1) | 8 ms (1 / 0) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) |
+| Drone, fly | gamepad, keys, touch | 33 ms (4 / 2) | 33 ms (4 / 2) | 2317 ms (278 / 139) | 2333 ms (280 / 140) | 3617 ms (434 / 217) | 3617 ms (434 / 217) |
 | Drone, look round | mouse | 8 ms (1 / 0) | 8 ms (1 / 0) | 17 ms (2 / 1) | 17 ms (2 / 1) | 25 ms (3 / 1) | 25 ms (3 / 1) |
-| Drone, turn the view | gamepad, keys, touch | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) |
+| Drone, turn the view | gamepad, keys, touch | 17 ms (2 / 1) | 8 ms (1 / 0) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) | 17 ms (2 / 1) |
 | Helm, look round | gamepad | none | none | none | none | none | none |
 | Helm, look round | mouse, touch | 8 ms (1 / 0) | 8 ms (1 / 0) | 17 ms (2 / 1) | 17 ms (2 / 1) | 25 ms (3 / 1) | 25 ms (3 / 1) |
 | Helm, turn the bow | gamepad | none | none | none | none | none | none |

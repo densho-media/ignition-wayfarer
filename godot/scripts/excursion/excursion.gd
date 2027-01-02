@@ -86,6 +86,7 @@ var station_target := 0.0
 var boom_movers := []             # STN-002: [node, retract_m] per boom stage; the head (station_root) retracts by the whole stroke
 var view_root := Node3D.new()
 var body_vis := Node3D.new()
+var smooth := WfSmoothWalk.new(self)
 var _figure_stands_clear := true
 var automatic_doors: WfAutomaticDoors = null
 var door_light: WfDoorLight = null
@@ -573,8 +574,8 @@ func _mechanisms(by_name: Dictionary) -> void:
 				ship.add_child(pivot)
 			pivot.basis = Basis.IDENTITY
 			var axis := Vector3(b["axis_runtime"][0], b["axis_runtime"][1], b["axis_runtime"][2]).normalized()
-			frames[id] = {"node": pivot, "rest": pivot.position, "axis": axis, "angle": 0.0, "rate": float(b.get("rad_per_s", 0.0))}
-	frames["STATIONARY"] = {"node": ship, "rest": Vector3.ZERO, "axis": Vector3.RIGHT, "angle": 0.0, "rate": 0.0}
+			frames[id] = {"node": pivot, "rest": pivot.position, "axis": axis, "angle": 0.0, "drawn_angle": 0.0, "rate": float(b.get("rad_per_s", 0.0))}
+	frames["STATIONARY"] = {"node": ship, "rest": Vector3.ZERO, "axis": Vector3.RIGHT, "angle": 0.0, "drawn_angle": 0.0, "rate": 0.0}
 	for k in 2:
 		var cx: float = dyn["rings"][k]["centre_x_m"]
 		for id in mech["rotors"]:
@@ -762,10 +763,10 @@ func _opening_bands() -> void:
 		world.add_child(tag)
 
 func _apply_mechanisms() -> void:
-	for id in frames:
-		if id != "STATIONARY":
-			frames[id]["node"].basis = Basis(frames[id]["axis"], frames[id]["angle"])
-			WfShipSkin.turn(id, frames[id]["angle"] * frames[id]["axis"].x)
+	smooth.turn_the_rings_at_once()
+	_show_the_closures()
+
+func _show_the_closures() -> void:
 	for name in closures:
 		var c: Dictionary = closures[name]
 		if c.get("shown_value") == c["value"]:
@@ -1504,6 +1505,7 @@ func _physics_process(dt: float) -> void:
 	elif equipment != null:
 		equipment.step(dt)
 	_hold_body_for_map()
+	smooth.remember()
 	_step_modes(dt)
 	_step_drums(dt)
 	_step_closures(dt)
@@ -1521,6 +1523,7 @@ func _physics_process(dt: float) -> void:
 		mentor.step(dt)
 	ending.step(dt)
 	_record()
+	smooth.take(dt)
 
 func _step_modes(dt: float) -> void:
 	# The operating change runs in the owner's step order; a ring ramp waits for the occupant to be secured (holding still on a rail in
@@ -1671,7 +1674,7 @@ func _step_closures(dt: float) -> void:
 	if station_leaf != null:
 		station_leaf.position = Vector3(0, 0, 0) + station_leaf.get_meta("slide") * hatch["STATION_HATCH"]["value"]
 	_closure_colliders()
-	_apply_mechanisms()
+	_show_the_closures()
 
 ## The way along s that a fresh press of Forward moves the body now: on a ladder the way the climb began, elsewhere
 ## toward the tour's next checkpoint, without one the way the view looks. 0 at a checkpoint that is itself on this line.
@@ -2527,6 +2530,7 @@ func _process(dt: float) -> void:
 			rec["inspection"] = WfInspection.record()
 		rec["place"] = WfWalkPlace.of(self)
 		WfWebPage.publish("wayfarerWalk", rec)
+	smooth.draw()
 	way_cam.step_outside_view(dt)
 	var rc := _remote_camera()
 	_remote_picture = rc
@@ -2540,11 +2544,11 @@ func _process(dt: float) -> void:
 	_turn_view_along_the_path(dt)
 	_raise_the_view_off_the_ladder(dt)
 	_follow_the_eye(dt)
-	var look := look_basis()
-	var up: Vector3 = loco.deck_up() if move == "WALK" else (line.at(ls)[1] as Vector3)
-	_body_visual(up)
+	var look := smooth.upright * Basis.from_euler(Vector3(pitch, yaw, 0))
+	var up := smooth.up()
+	_body_visual(up, look)
 	_lean_clear_of_walls(up, dt)
-	var eye := actor.global_position + up * (EYE_UP if not tucked() else 0.2)
+	var eye := smooth.at + up * (EYE_UP if not tucked() else 0.2)
 	var local := Transform3D(look, eye)
 	var seen_from_outside := view_out and _side_visit() == null
 	way_cam.step(dt)
@@ -2581,17 +2585,17 @@ func _process(dt: float) -> void:
 
 ## LOCO-001: the trainee model under the capsule, facing its heading on a deck; on a line it hangs along the line's up, facing along it,
 ## in the climbing clip on a ladder run and the floating posture elsewhere.
-func _body_visual(up: Vector3) -> void:
+func _body_visual(up: Vector3, look: Basis) -> void:
 	if char_rig != null and char_rig.ok:
-		char_rig.look_toward(view_root.get_parent().global_basis * -look_basis().z)
+		char_rig.look_toward(view_root.get_parent().global_basis * -look.z)
 	if move == "WALK":
 		loco.ground = body_vis.get_parent()
 		loco.animate(get_process_delta_time())
-		body_vis.transform = loco.model_transform()
+		body_vis.transform = smooth.moved(loco.model_transform())
 		return
 	if move == "FLOAT":                                # WF-6: the free body's own attitude (no field defines an up)
 		var bb := actor.global_transform.basis.orthonormalized()
-		body_vis.transform = Transform3D(bb, actor.global_position - bb.y * float(actor.profile["height_m"]) * 0.5)
+		body_vis.transform = smooth.moved(Transform3D(bb, actor.global_position - bb.y * float(actor.profile["height_m"]) * 0.5))
 		if char_rig != null and char_rig.ok:
 			char_rig.weightless("glide" if actor.grip == null and actor.linear_velocity.length() > 0.05 else "drift", 0.0, get_process_delta_time())
 		return
@@ -2599,19 +2603,19 @@ func _body_visual(up: Vector3) -> void:
 	var fwd := _facing_on_line(up)
 	var x := up.cross(fwd).normalized()
 	var afloat := weightlessness() if on_ladder() else 0.0
-	var swing := sin(ls * 1.7) * CLIMB_DRIFT_M * afloat
+	var swing := sin(smooth.along_line_m * 1.7) * CLIMB_DRIFT_M * afloat
 	var sway := Basis(fwd, swing * 1.5) * Basis(x, -absf(swing))
 	body_vis.transform = Transform3D(sway * Basis(x, up, fwd),
-		actor.global_position - up * float(actor.profile["height_m"]) * 0.5 + x * swing)
+		smooth.at - up * float(actor.profile["height_m"]) * 0.5 + x * swing)
 	if char_rig != null and char_rig.ok:
-		var ph := str(line.phase[clampi(line.s.bsearch(ls), 0, line.phase.size() - 1)])
+		var ph := str(line.phase[clampi(line.s.bsearch(smooth.along_line_m), 0, line.phase.size() - 1)])
 		if ph == "run" or ph == "ladder":
 			var rung: Vector3 = WfLine.g(tube["rungs"][-1]["rail_start"]) if tube.has("rungs") else Vector3.ZERO
 			char_rig.weightless("climb", up.dot(body_vis.position - rung), get_process_delta_time())
 		else:
-			var along := line.tangent(ls).dot(up)
+			var along := line.tangent(smooth.along_line_m).dot(up)
 			var state := "tuck" if tucked() else ("glide" if coasting else ("pull" if absf(lv) > 0.02 and absf(along) > 0.5 else "drift"))
-			char_rig.weightless(state, ls * signf(along), get_process_delta_time())
+			char_rig.weightless(state, smooth.along_line_m * signf(along), get_process_delta_time())
 
 const PHONE_UPRIGHT_ACROSS_DEG := 48.0
 
@@ -2634,7 +2638,7 @@ var _facing_shown := Vector3.ZERO
 func _facing_on_line(up: Vector3) -> Vector3:
 	if absf(lv) > TURNING_ROUND_FROM_M_S:
 		_way_on_line = signf(lv)
-	var fwd := line.tangent(ls) * _way_on_line
+	var fwd := line.tangent(smooth.along_line_m) * _way_on_line
 	if line.zone != "SHIP" and ls > float(line.marks["hold"]):
 		fwd = _toward_ladder()
 	fwd -= up * fwd.dot(up)
@@ -2724,7 +2728,7 @@ func _follow_camera(look: Basis, up: Vector3, dt: float) -> Transform3D:
 		_room = room
 		if room != "":
 			follow_cam.open_room()
-	var at := actor.global_position + up * float(loco_params.get("camera_height_m", 0.55))
+	var at := smooth.at + up * float(loco_params.get("camera_height_m", 0.55))
 	follow_cam.thing_to_see = ring_places.place_in_reach() if move == "WALK" and ring_places != null and ring_places.use_label() != "" else Vector3.INF
 	return follow_cam.follow(get_world_3d().direct_space_state, actor.get_rid(), at, look, up,
 		float(loco_params.get("camera_distance_m", 2.4)), dt)
@@ -2744,7 +2748,7 @@ func _see_the_figure(eye: Transform3D, up: Vector3, dt: float) -> void:
 	var shown := []
 	if view_out:
 		for height_m: float in [0.0, 0.6, -0.5]:
-			shown.append(view_root.global_transform * (actor.global_position + up * height_m))
+			shown.append(view_root.global_transform * (smooth.at + up * height_m))
 	see_through.step(view_root.get_parent(), view_root.global_transform * eye.origin, shown, dt)
 	_make_room_for_the_arms()
 

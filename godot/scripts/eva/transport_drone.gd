@@ -90,7 +90,7 @@ func _init(o) -> void:
 	_solid.collision_layer = LAYER_TRANSPORT
 	_solid.collision_mask = 0
 	_solid.add_child(_solid_shape)
-	model.add_child(_solid)
+	ops.add_child(_solid)
 	ops.suit.collision_mask |= LAYER_TRANSPORT
 	ops.drone.collision_mask |= LAYER_TRANSPORT
 	stow()
@@ -640,6 +640,7 @@ func _looking(forward: Vector3, at: Vector3) -> Basis:
 
 func _draw() -> void:
 	model.global_transform = flight.deck()
+	_solid.global_transform = flight.deck()
 
 # ---- the astronaut while the drone comes -------------------------------------------------------------------------------------------------------
 

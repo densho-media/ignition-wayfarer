@@ -87,6 +87,8 @@ var stick_out := 0.0                  # how far the visitor holds a stick or key
 var easy: WfEasyFlight
 var transport: WfTransportDrone
 var stick_view: WfStickView
+var stick_picture: WfSmoothStickView
+var smooth := WfSmoothSpacewalk.new(self)
 var eye: WfEvaEye
 var coach := WfFlightCoach.new()
 var suit_solid: CollisionShape3D
@@ -136,9 +138,10 @@ func _ready() -> void:
 	easy = WfEasyFlight.new(self)
 	transport = WfTransportDrone.new(self)
 	stick_view = WfStickView.new(easy.spec)
+	stick_picture = WfSmoothStickView.new(stick_view)
 	eye = WfEvaEye.new(self)
 	for body: WfEvaBody in [suit, drone]:
-		body.add_child(WfBodyJets.new(body))
+		smooth.picture_of(body).add_child(WfBodyJets.new(body))
 	add_child(WfDriftFrost.new(self))
 	feel = WfContactFeel.new(self)
 	cam = Camera3D.new()
@@ -373,7 +376,7 @@ func _found_turning(rotors: Dictionary) -> bool:
 
 func _turn_rings() -> void:
 	for id in rings:
-		var angle := fposmod(rings[id]["rad_per_s"] * WfSession.clock_s, TAU)
+		var angle := fposmod(rings[id]["rad_per_s"] * WfSession.drawn_clock_s(), TAU)
 		rings[id]["node"].basis = Basis(rings[id]["axis"], angle)
 		WfShipSkin.turn(id, angle * rings[id]["axis"].x)
 
@@ -450,7 +453,7 @@ func _bodies() -> void:
 	var sv := Node3D.new()
 	sv.name = "SuitVisual"
 	sv.position = -com_suit
-	suit.add_child(sv)
+	smooth.picture_of(suit).add_child(sv)
 	suit_vis = sv
 	# LOCO-002: the Y155 suit model and its clips (WfCharacterRig strips root motion; the body's physics moves it). A missing suit is shown
 	# as the labelled proxy and reported to the page (wayfarerEva.model false), never silently.
@@ -497,7 +500,7 @@ func _bodies() -> void:
 	var dv := Node3D.new()
 	dv.name = "DroneVisual"
 	dv.position = -drone_com
-	drone.add_child(dv)
+	smooth.picture_of(drone).add_child(dv)
 	drone_vis = dv
 	var gd := _visual(["res://generated/characters/eva_drone.glb"])
 	if gd != null:
@@ -714,6 +717,7 @@ func place_suit(frame: Transform3D, v := Vector3.ZERO) -> void:
 	PhysicsServer3D.body_set_state(suit.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, v)
 	PhysicsServer3D.body_set_state(suit.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
 	suit_ctl.face(suit.global_transform.basis)
+	smooth.jumped(suit)
 
 func place_drone(body: Transform3D, moves_m_s := Vector3.ZERO) -> void:
 	_set_body(drone, body, moves_m_s, Vector3.ZERO)
@@ -725,6 +729,7 @@ func _set_body(b: RigidBody3D, t: Transform3D, v: Vector3, w: Vector3) -> void:
 	PhysicsServer3D.body_set_state(b.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, t)
 	PhysicsServer3D.body_set_state(b.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, v)
 	PhysicsServer3D.body_set_state(b.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, w)
+	smooth.jumped(b)
 
 # ------------------------------------------------------------------------------------------------------------------------- docking
 func _inertia_shift(i: Basis, m: float, d: Vector3) -> Basis:
@@ -958,19 +963,17 @@ func _physics_process(dt: float) -> void:
 	if pkg.is_empty() or ring_exit.on():
 		return
 	t_sim += dt
+	smooth.put_back()
 	_boot_points()
 	var held_active := active
 	# ---- the astronaut
 	var t_in := Vector3.ZERO
-	var r_in := Vector3.ZERO
+	var r_in := _turn_stick()
 	if check == null or not check.drives_input:
 		t_in = Vector3(WfInput.strength("evaops.left") - WfInput.strength("evaops.right"), WfInput.strength("evaops.up") - WfInput.strength("evaops.down"),
 			WfInput.strength("evaops.fwd") - WfInput.strength("evaops.back"))
-		r_in = Vector3(WfInput.strength("evaops.pitch_down") - WfInput.strength("evaops.pitch_up"), WfInput.strength("evaops.yaw_left") - WfInput.strength("evaops.yaw_right"),
-			WfInput.strength("evaops.roll_right") - WfInput.strength("evaops.roll_left"))
 	else:
 		t_in = check.t_in
-		r_in = check.r_in
 	var fine := WfInput.held("evaops.fine")
 	var k := 0.25 if fine else 1.0
 	var braking := WfInput.held("evaops.brake")
@@ -1069,6 +1072,13 @@ func _physics_process(dt: float) -> void:
 	feel.step(dt)
 	if check != null:
 		check.tick(dt)
+	smooth.take(dt)
+
+func _turn_stick() -> Vector3:
+	if check != null and check.drives_input:
+		return check.r_in
+	return Vector3(WfInput.strength("evaops.pitch_down") - WfInput.strength("evaops.pitch_up"), WfInput.strength("evaops.yaw_left") - WfInput.strength("evaops.yaw_right"),
+		WfInput.strength("evaops.roll_right") - WfInput.strength("evaops.roll_left"))
 
 const DRONE_LONG_STRETCH_M := 5.0
 
@@ -1104,7 +1114,11 @@ func _look_around_from_a_hold(r_in: Vector3, dt: float) -> void:
 	if _looks_around_from_a_hold():
 		if not stick_view.leads:
 			_hand_the_view_to_the_stick()
-		stick_view.turn(r_in, dt, _picture_width_rad())
+		stick_view.turn_in_a_step(r_in, dt, _picture_width_rad())
+
+## The view that hands on the rail or boots on the hull leave to the stick turns with every picture, without waiting for a physics step.
+func _turn_the_head(r_in: Vector3, dt: float) -> void:
+	if active != "suit" or r_in == Vector3.ZERO or _check_moves_the_body_itself() or _looks_around_from_a_hold():
 		return
 	if suit.held:
 		view_is_chosen = true
@@ -1171,7 +1185,7 @@ func _turn_by_the_view(ctl: WfEvaControl, push: Vector3, r_in: Vector3) -> Vecto
 		if push == Vector3.ZERO and r_in == Vector3.ZERO:
 			return Vector3.ZERO
 		_hand_the_view_to_the_stick()
-	stick_view.turn(r_in, get_physics_process_delta_time(), _picture_width_rad())
+	stick_view.turn_in_a_step(r_in, get_physics_process_delta_time(), _picture_width_rad())
 	var leans_on_the_ship := ctl.body.contacts > 0
 	ctl.face(ctl.body.global_transform.basis if leans_on_the_ship else _nose_along(stick_view.facing()), stick_view.body_turn_rad_s())
 	return Vector3.ZERO
@@ -1230,6 +1244,7 @@ func _process(dt: float) -> void:
 	if pkg.is_empty():
 		return
 	_show_the_rack_stock()
+	smooth.draw()
 	if ring_exit.on():
 		ring_exit.step(dt)
 	else:
@@ -1274,27 +1289,29 @@ func _place_the_camera() -> void:
 	cam_yaw -= lk.x
 	cam_pitch = clampf(cam_pitch - lk.y, -1.4, 1.4)
 	cam.fov = ASTRONAUT_FOV_DEG
+	_turn_the_head(_turn_stick(), get_process_delta_time())
+	stick_picture.turn(Vector3.ZERO if map_is_open() else _turn_stick(), get_process_delta_time(), _picture_width_rad())
 	var dt := get_process_delta_time() / maxf(Engine.time_scale, 1.0)
 	var mode: String = CAMS[active][cam_mode[active]]
 	if active == "suit":
-		var f := suit_frame()
-		var b := rail.basis() if rail.on() else f.basis.orthonormalized()
+		var f := smooth.suit_frame()
+		var b := smooth.rail_basis() if rail.on() else f.basis.orthonormalized()
 		if mode == "HELMET":
 			eye.start_afresh()
 			_show_the_figure(true)
-			cam.global_transform = Transform3D(b.rotated(b.y, PI) * Basis(Vector3.UP, cam_yaw * 0.5) * Basis(Vector3.RIGHT, cam_pitch * 0.5), rail.eye_point(f * EYE_IN_THE_SUIT))
+			cam.global_transform = Transform3D(b.rotated(b.y, PI) * Basis(Vector3.UP, cam_yaw * 0.5) * Basis(Vector3.RIGHT, cam_pitch * 0.5), f * suit_frame().affine_inverse() * rail.eye_point(suit_frame() * EYE_IN_THE_SUIT))
 		elif airlock.inside():
 			eye.start_afresh()
 			_show_the_figure(true)
 			airlock.look(cam, f * Vector3(0, 1.1, 0), b, cam_yaw, cam_pitch, cam_dist)
 		else:
 			var what := "stick" if stick_view.leads else "way" if tour.travelling or transport.riding() else "rail" if rail.on() else "body"
-			var frame := stick_view.facing() if what == "stick" else transport.course() if transport.riding() else tour.course() if what == "way" else b
+			var frame := stick_picture.facing() if what == "stick" else transport.course() if transport.riding() else tour.course() if what == "way" else b
 			if transport.riding():
 				cam_dist = transport.view_distance_m(cam_dist, dt)
 			_orbit(f * Vector3(0, 1.1, 0), _view_axes(eye.follow(what, frame, dt), dt), cam_dist, OVER_THE_SHOULDER)
 	else:
-		var f := drone_frame() if not docked else dock_world()
+		var f := smooth.drone_frame() if not docked else smooth.suit_frame() * dock_local
 		var b := f.basis.orthonormalized()
 		_show_the_figure(true)
 		match mode:
@@ -1306,7 +1323,7 @@ func _place_the_camera() -> void:
 				var p := f.origin
 				cam.global_transform = Transform3D(Basis.IDENTITY, p + Vector3(-1.2, 0.8, 1.6)).looking_at(p, Vector3.UP)
 			_:
-				_orbit(f.origin, eye.follow("stick" if stick_view.leads else "drone", stick_view.facing() if stick_view.leads else _nose_along(b), dt), 2.0)
+				_orbit(f.origin, eye.follow("stick" if stick_view.leads else "drone", stick_picture.facing() if stick_view.leads else _nose_along(b), dt), 2.0)
 
 func look_through_the_drone() -> void:
 	cam_mode["drone"] = CAMS["drone"].find("SENSOR")
@@ -1398,6 +1415,7 @@ const CAMERA_NEAREST_M := 1.2
 const CAMERA_TURNS := [Vector2(0, -0.4), Vector2(0.45, -0.2), Vector2(-0.45, -0.2), Vector2(0, -0.8), Vector2(0.9, -0.3), Vector2(-0.9, -0.3),
 	Vector2(1.5, -0.3), Vector2(-1.5, -0.3)]     # yaw and pitch away from the chosen view, in the order they are tried
 const BACK_TO_THE_CHOSEN_VIEW_S := 1.0
+const CAMERA_SWINGS_PER_S := 5.0
 
 var camera_turn := Vector2.ZERO
 var camera_turn_wanted := Vector2.ZERO
@@ -1418,7 +1436,7 @@ func _turn_past_obstacles(target: Vector3, b: Basis, d: float) -> Vector2:
 		if camera_turn_wanted == Vector2.ZERO or not is_free.call(camera_turn_wanted):
 			var free := CAMERA_TURNS.filter(is_free)
 			camera_turn_wanted = free[0] if not free.is_empty() else Vector2.ZERO
-	camera_turn = camera_turn.lerp(camera_turn_wanted, 0.08)
+	camera_turn = camera_turn.lerp(camera_turn_wanted, 1.0 - exp(-CAMERA_SWINGS_PER_S * get_process_delta_time() / maxf(Engine.time_scale, 1.0)))
 	return camera_turn
 
 func _in_front_of_obstacles(target: Vector3, wanted: Vector3) -> Vector3:

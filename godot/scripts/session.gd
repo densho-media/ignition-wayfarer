@@ -79,8 +79,17 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE and views != null:
 		views.let_all_go()
 
+var _clock_step_s := 0.0
+var _clock_in_step := -1
+
+## The clock as the picture shows it, between the last two physics steps (docs/SMOOTH_PICTURE.md).
+func drawn_clock_s() -> float:
+	return clock_s - _clock_step_s * (1.0 - WfSmoothPose.share_of_the_step(_clock_in_step))
+
 func _physics_process(dt: float) -> void:
 	clock_s += dt
+	_clock_step_s = dt
+	_clock_in_step = Engine.get_physics_frames()
 	var burn_would_start := perspective == "exterior" and flight != null and flight.ok and flight.starts_a_burn_within(dt)
 	if burn_would_start and not flight_waits:
 		engine_waits.emit()

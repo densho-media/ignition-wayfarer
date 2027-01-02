@@ -28,6 +28,8 @@ window/size/viewport_height=800
 3d/default_linear_damp=0.0
 3d/default_angular_damp=0.0
 common/physics_ticks_per_second=60
+; The pictures between two steps are placed by the true time (docs/SMOOTH_PICTURE.md); the jitter fix would bend it.
+common/physics_jitter_fix=0.0
 
 [rendering]
 renderer/rendering_method="gl_compatibility"

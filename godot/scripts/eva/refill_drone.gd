@@ -63,10 +63,10 @@ func _init(o) -> void:
 	pair_tank = WfN2Tank.new("REFILL_N2", "Bottles the drone carries", float(gas["n2_kg"]), float(gas["usable_kg"]), float(gas["feed_pa"]))
 	for i in 2:
 		_bottles.append(WfGasBottle.new(ops.backpack.bottle_length_m()))
-		ops.drone.add_child(_bottles[i])
+		ops.smooth.picture_of(ops.drone).add_child(_bottles[i])
 	_flight_bottle = WfGasBottle.new(FLIGHT_BOTTLE_M)
 	_flight_bottle.transform = Transform3D(Basis(Vector3.BACK, PI * 0.5) * Basis(Vector3.UP, PI), Vector3(0, 0, FLIGHT_BOTTLE_AFT_M))
-	ops.drone.add_child(_flight_bottle)
+	ops.smooth.picture_of(ops.drone).add_child(_flight_bottle)
 	_tag.font_size = 40
 	_tag.fixed_size = true
 	_tag.pixel_size = TAG_PIXEL_SIZE
@@ -75,7 +75,7 @@ func _init(o) -> void:
 	_tag.no_depth_test = true
 	_tag.modulate = TAG
 	_tag.position = Vector3(0, 0.7, 0)
-	ops.drone.add_child(_tag)
+	ops.smooth.picture_of(ops.drone).add_child(_tag)
 	_rest()
 
 # ---- what the rest of the spacewalk asks ------------------------------------------------------------------------------------------------------
@@ -367,7 +367,7 @@ func _changed() -> void:
 	var full: Array[WfGasBottle] = _bottles.duplicate()
 	for i in 2:
 		_bottles[i] = ops.backpack.bottles[i]
-		_bottles[i].reparent(ops.drone, false)
+		_bottles[i].reparent(ops.smooth.picture_of(ops.drone), false)
 		_bottles[i].transform = _deck_rack(i)
 		ops.backpack.seat_bottle(i, full[i])
 	ops.suit.thrust_enabled = true

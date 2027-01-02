@@ -68,9 +68,10 @@ func _room_beside(ops: WfEvaOps) -> float:
 
 func _nearer_wrist_off_the_rail(ops: WfEvaOps) -> float:
 	var near := INF
+	var out_of_the_picture := ops.suit.global_transform * ops.smooth.picture_of(ops.suit).global_transform.affine_inverse()
 	for wrist: Node3D in _wrists(ops):
 		for u in range(-10, 11):
-			near = minf(near, wrist.global_position.distance_to(ops.airlock.path.point(ops.rail.place() + u * 0.05)))
+			near = minf(near, (out_of_the_picture * wrist.global_position).distance_to(ops.airlock.path.point(ops.rail.place() + u * 0.05)))
 	return near
 
 func _wrists(ops: WfEvaOps) -> Array:

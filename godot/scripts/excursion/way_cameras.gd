@@ -83,7 +83,7 @@ func _step_axis_view(dt: float) -> void:
 	var drum: Dictionary = host.drum[_ring()]
 	var turns_with_ring: bool = drum["mode"] == "SYNCED" or drum["mode"] == "OPENING" and drum["to"] == "RING" \
 		or drum["mode"] in ["CLOSING", "WAIT"] and drum["to"] == "STATIONARY"
-	var wanted: float = ring["angle"] if turns_with_ring else 0.0
+	var wanted: float = ring["drawn_angle"] if turns_with_ring else 0.0
 	if not was:
 		_axis_roll = wanted
 		return
@@ -98,10 +98,10 @@ func view(frame: Dictionary) -> Dictionary:
 	if along_the_axis:
 		var drum_middle := Vector3.RIGHT * (host.line.at(_hold_s())[0] as Vector3).x
 		var place := _looking_round(drum_middle, DRUM_VIEW_FROM_M, Vector3.LEFT, up)
-		var relative_roll := Basis(Vector3.RIGHT, _axis_roll - float(frame["angle"]))
+		var relative_roll := Basis(Vector3.RIGHT, _axis_roll - float(frame["drawn_angle"]))
 		return {"place": Transform3D(relative_roll, Vector3.ZERO) * place, "near_m": DRUM_VIEW_FROM_M - DRUM_CUT_FROM_MIDDLE_M, "fov_deg": fov}
 	var across := Vector3.RIGHT.cross(up)
-	var place := _looking_round(host.actor.global_position, SIDE_VIEW_FROM_M, across, up)
+	var place := _looking_round(host.smooth.at, SIDE_VIEW_FROM_M, across, up)
 	return {"place": place, "near_m": SIDE_VIEW_FROM_M - SIDE_CUT_BEFORE_BODY_M, "fov_deg": fov}
 
 func _looking_round(at: Vector3, from_m: float, ahead: Vector3, up: Vector3) -> Transform3D:
