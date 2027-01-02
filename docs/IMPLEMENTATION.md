@@ -661,7 +661,7 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Touch welcome | which thumb and button does what | `welcome_picture.gd` |
 | Sound (touch and keyboard) | how each source reaches the ear | `sound_picture.gd` |
 | Short assignments, Distance and speed | where on the ship, how far out | `ship_picture.gd`, `distance_picture.gd` |
-| Controls (F10) | where the key is | `keyboard_picture.gd`; "every context" and small windows keep the list |
+| Controls (F10) | what a player can do, moving first, and what each action does | `actions_picture.gd`, a card an action with its input as a chip; `controls/action_groups.gd` the groups of each experience; `settings_picture.gd` what applies to all of them. Never a keyboard or a controller drawn: nobody's is known |
 | A space suit taken apart (suit-up point; any suit stand) | what each layer lies on, and what it keeps out or in | `scripts/suit/suit_picture.gd` round the suit itself (`suit_stage.gd`), with a moving cut through the layer (`suit_section.gd`) |
 | Out of a turning ring | how far out on the ring, and the weight there | `eva/ring_exit/ring_exit_picture.gd`: rim, roof, spoke, still hub, main airlock |
 | Trainings: the air unit, the ECLSS bay | the air and the coolant that pass through the machines | `machines_picture.gd`: the pipes' strokes travel while something flows |
@@ -828,7 +828,7 @@ phases MOORED, TOW, CLEAR, TURN, BURN, COAST, FLIP, BRAKE, PORT and LOST and rea
 scenario's file; written by `python3 src/wayfarer/voyage_scenario.py`). `orbit_tracks.gd` turns the solar catalogue into smooth tracks for the
 integration, `solar_view.gd` draws the voyage with `WfCelestialView`, `voyage_helm.gd` holds the voyage's part of the helm (desk, look ahead,
 yard, readings), `helm_camera.gd` the shot of each phase and the handover to the visitor, `voyage_desk.gd` the destinations on a chart of the Solar System (`scripts/menus/solar_chart.gd`), `voyage_preview.gd` the look ahead, `helm_yard.gd` the staged yard and tugs, `sky_names.gd` the names
-and `voyage_map.gd` the map. `warp()` is the chosen warp held down by `pace_limit()` while a scene is
+`voyage_map.gd` the map and `flight_corner.gd` the corner where it stands beside the ship's attitude (`heading.gd`, `ship_stance.gd`). `warp()` is the chosen warp held down by `pace_limit()` while a scene is
 shown or a near body sweeps the sky; the pacing sets only the tick's mission time, so the flight stays bit for bit the same. The saved state holds no list of
 pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`).
 A step places every body once, keeps its numbers in packed arrays and leaves a far body alone until the ship could be near enough for it to

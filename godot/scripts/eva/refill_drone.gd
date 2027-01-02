@@ -86,6 +86,9 @@ func under_way() -> bool:
 func on_its_way_here() -> bool:
 	return stage in [Stage.LEAVING, Stage.COMING, Stage.BESIDE, Stage.CHANGING] or called_again
 
+func is_beside() -> bool:
+	return stage in [Stage.BESIDE, Stage.CHANGING]
+
 func worth_a_call() -> bool:
 	return ops.backpack.worn and not ops.transport.engaged() and not on_its_way_here() and ops.backpack.tank.fraction() < float(spec["full_above_fraction"])
 
@@ -210,7 +213,7 @@ func step(dt: float) -> void:
 				ops.drone_station.draw_in()
 				_enter(Stage.LOADING)
 		Stage.LOADING:
-			if _since > float(spec["load_s"]):
+			if _since > float(spec["load_s"]) and not ops.transport.engaged():
 				_loaded()
 
 func _watch_the_stick(dt: float) -> void:
@@ -258,6 +261,12 @@ func _must_turn_back() -> bool:
 	var straight := [ops.drone.global_position, _gate()]
 	var need: float = _flight.cost(straight, float(spec["speeds_m_s"][-1]), ops.drone.total_mass())["kg"] / HOME_ACCOUNTS_FOR
 	return ops.drone.usable_kg() < need * float(spec["flight_margin"])
+
+## The visitor rides off with the transport drone: turns round and brings full bottles to where they get off.
+func comes_after_the_ride() -> void:
+	if stage in [Stage.LEAVING, Stage.COMING]:
+		called_again = true
+		_set_off_home()
 
 func _go_home(why: String) -> void:
 	ops.say(why, false)
@@ -378,10 +387,13 @@ func _changed() -> void:
 
 # ---- at the station -------------------------------------------------------------------------------------------------------------------------
 
-func _loaded() -> void:
+func _take_full_bottles() -> void:
 	ops.drone_gas.exchange_for_full()
 	flight_tank.exchange_for_full()
 	pair_tank.exchange_for_full()
+
+func _loaded() -> void:
+	_take_full_bottles()
 	_rest()
 	if called_again:
 		called_again = false
@@ -417,6 +429,7 @@ func forget() -> void:
 		ops.suit.thrust_enabled = true
 		for i in 2:
 			ops.backpack.seat_bottle(i, ops.backpack.bottles[i])
+	_take_full_bottles()
 	_rest()
 	ops.park_drone()
 	ops.drone_station.forget()

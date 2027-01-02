@@ -363,6 +363,11 @@ the exterior's ship solids (`ship_hologram.gd`), with both rings, crew tubes, tr
 
 - **Small map.** It stands in the corner in all three (`corner_map.gd`) with the key that opens it and the Controls button under it. On a phone a
   tap on it opens the map. It is drawn eight times a second. The trainings keep their ring map (`map.gd`), which shows their readings.
+- **While flying.** At the helm the corner holds two maps side by side (`flight/flight_corner.gd`): the solar map, and smaller beside it the
+  ship as it stands in space (`ship_stance.gd`). Both are seen from the same side, so the ship points the way its arrow points on the map. A ring is the
+  plane of the planets' orbits, the line up from it points north of that plane (the charts' convention, since space has no up), and the Sun and
+  the goal stand where they are on the ship's sky. One line says what the bow or the engine points at (`heading.gd`). The solar map opens the chart
+  table, the ship opens the map of the ship.
 - **Open map.** Ship, Habitat, Ring A, Ring B or You choose what it shows (`ship_view.gd`), one more button the side it is seen from: slanted, from
   the side, from above, from the bow. Drag turns it, wheel or pinch zooms. The body stands still meanwhile and the ship's clock runs on.
 - **Places.** `ship_places.gd` lists every place inside and outside; names appear as the zoom makes room for them.

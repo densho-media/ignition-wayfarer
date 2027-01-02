@@ -10,3 +10,6 @@ func go(place: Dictionary) -> void:
 
 func map_action() -> String:
 	return "helm.ship_map"
+
+func heading() -> WfHeading:
+	return host.heading()
