@@ -2183,6 +2183,21 @@ on (LOW_THRUST, 0.1 g). On the page: `?arg=--&arg=--with-start-at-refuge`.
   under thrust is not kept. Under thrust the walk reaches from trunk hatch 2 to the storeroom port; the flight's own clock does not burn.
   Seals, air and pressure of both rooms are not part of this visit.
 
+## The ship at a glance (#445)
+
+Switched off in the published walk; `--with-ship-glance` shows it (on the page `?arg=--&arg=--with-ship-glance`). One drawing of the whole ship
+tells how its eight parts are: engine, radiators, power plant, tanks, both rings, stores and bow. It opens from the menu, from the ship map on a
+desktop, at the helm, on a spacewalk and in ring B's ship brain room.
+
+- **Reading it.** What runs is a small mark with a moving edge, what runs short a larger one with a gauge, what is broken the largest, filled,
+  pulsing and crossed, with its area on the ship marked too; what nobody knows is a dashed ring with a question mark. Size, edge and sign say it
+  without colour, and with reduced motion nothing moves. One small figure stands for each person in a ring.
+- **Leading on.** A pressed part gives its name, one line and the way to the place that helps, through the ship map's own guide.
+- **Where it comes from.** `menus/glance_state.gd` reads the shape of `Ship.glance()` (docs/SHIP_STATE.md) and reckons nothing. Until a visit
+  carries a ship state it shows sample moments, marked "Not your visit", written by `src/wayfarer/ship_glances.py` (SIMULATION_ONLY).
+- **Runtime.** `menus/glance_menu.gd`, `glance_picture.gd`, `glance_place.gd`; check `--check-ship-glance` (`WF_GODOT_SHIP_GLANCE`).
+- **OPEN.** How a frozen blade is thawed; when stocks count as short (twice the least, PROTOTYPE); the visitor's own ship state (#443, #444, #447).
+
 ## Lookout (LOOK-001)
 
 A bay off ring A's corridor between the berths and the workshop, ring-local 30°, with a skylight and two recliners (PROTOTYPE;

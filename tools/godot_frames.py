@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GODOT = os.environ.get('GODOT', '/snap/bin/godot-4')
-SCENARIO_DATA = ('wf_cooling_exercise_v1.json', 'wf_eva_ops.json', 'wf_flight_exercises_v1.json', 'wf_flight_v1.json', 'wf_refuge_store.json', 'wf_ring_b_making.json', 'wf_route_v1.json', 'wf_suit_room.json', 'wf_voyage_v1.json')
+SCENARIO_DATA = ('wf_cooling_exercise_v1.json', 'wf_eva_ops.json', 'wf_flight_exercises_v1.json', 'wf_flight_v1.json', 'wf_refuge_store.json', 'wf_ring_b_making.json', 'wf_route_v1.json', 'wf_ship_glances.json', 'wf_suit_room.json', 'wf_voyage_v1.json')
 
 
 def project(work, package):

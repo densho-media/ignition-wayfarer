@@ -36,6 +36,7 @@ var go := Button.new()
 var ride := Button.new()
 var close := Button.new()
 var controls := Button.new()
+var glance := Button.new()
 var legend := HBoxContainer.new()
 var stops_legend: Array = []
 var to_do := WfKeyText.label(15)
@@ -394,6 +395,7 @@ func _ui() -> void:
 	add_child(to_do)
 	_add_button(close, "Close map", "close", close_map)
 	_add_button(controls, "Controls", "keys", WfInput.open_controls)
+	_add_button(glance, WfGlanceMenu.NAME, WfGlanceMenu.ICON, func(): WfInput.touch.open_glance(close_map))
 	_add_button(ride, "Ride the transport drone", "drone", _ride_there)
 	_add_button(go, "Take me there", "walk", _guide_there)
 	areas.add_theme_constant_override("h_separation", 6)
@@ -489,11 +491,13 @@ func _layout() -> void:
 	to_do.size = Vector2(260.0, 0)
 	close.visible = not compact
 	controls.visible = not compact
-	for button: Button in [go, ride, close, controls]:
+	glance.visible = not compact and WfInput.touch.glance_fits_here()
+	for button: Button in [go, ride, close, controls, glance]:
 		button.size = button.get_combined_minimum_size()
 	close.position = Vector2(s.x - close.size.x - EDGE_PX, 12.0)
 	controls.text = "Controls  %s" % WfInput.label("ui.codex")
 	controls.position = Vector2(close.position.x - controls.size.x - 8.0, 12.0)
+	glance.position = Vector2(controls.position.x - glance.size.x - 8.0, 12.0)
 	var foot := s.y - (EDGE_PX if compact else PAGE_BUTTONS_PX)
 	go.position = Vector2(s.x - go.size.x - EDGE_PX, foot - go.size.y)
 	ride.position = Vector2(s.x - ride.size.x - EDGE_PX, go.position.y - ride.size.y - 8.0)

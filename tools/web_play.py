@@ -68,6 +68,7 @@ LOCO_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--chec
 WORKER_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-worker']   # WF-6 (#90): habitat to microgravity
 INSPECTION_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-inspection']   # WF-7 (#91): suit and drone
 JOURNEY_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-journey', '--tour']   # #203: one place, tour and flight through walk, helm and spacewalk
+SHIP_GLANCE_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-ship-glance', '--with-ship-glance', '--tour']
 ASSIGNMENTS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-assignments', '--tour']
 FLIGHT_EXERCISES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '400000', '--', '--check-flight-exercises', '--tour']
 FIRST_SHIFT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-first-shift', '--shift']
@@ -382,6 +383,10 @@ def helm_result(log):
     return marked_result(log, 'WF_GODOT_HELM')
 
 
+def ship_glance_result(log):
+    return marked_result(log, 'WF_GODOT_SHIP_GLANCE')
+
+
 def refuge_store_result(log):
     return marked_result(log, 'WF_GODOT_REFUGE_STORE')
 
@@ -606,6 +611,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('suit_room', [], SUIT_ROOM_CHECK, suit_room_result, False),
     NativeCheck('sound', [], SOUND_CHECK, sound_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),
+    NativeCheck('ship_glance', [], SHIP_GLANCE_CHECK, ship_glance_result, False),
     NativeCheck('visit', [], VISIT_CHECK, visit_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
     NativeCheck('flight', [], FLIGHT_CHECK, flight_result, False),
@@ -708,6 +714,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_eva_ops.json', generated / 'wf_eva_ops.json')
     shutil.copy2(root / 'data/simulations/wf_suit_room.json', generated / 'wf_suit_room.json')
     shutil.copy2(root / 'data/simulations/wf_refuge_store.json', generated / 'wf_refuge_store.json')
+    shutil.copy2(root / 'data/simulations/wf_ship_glances.json', generated / 'wf_ship_glances.json')
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
     shutil.copy2(root / 'data/simulations/wf_ring_b_making.json', generated / 'wf_ring_b_making.json')

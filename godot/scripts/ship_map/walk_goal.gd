@@ -49,7 +49,7 @@ func _is_there() -> bool:
 	match goal_zone():
 		WfShipPlan.HELM: return host.helm_visit.inside()
 		WfShipPlan.SUITS: return host.airlock_visit.inside()
-		WfShipPlan.TRUNK: return host.where() == "trunk"
+		WfShipPlan.TRUNK: return host.where() == "trunk" and (target()["id"] == "TRUNK" or host.actor.global_position.distance_to(target()["p"]) <= REACH_M)
 		"RING_A", "RING_B": return host.actor.global_position.distance_to(target()["p"]) <= REACH_M
 	return host.ls > float(host.line.marks["hold"])
 

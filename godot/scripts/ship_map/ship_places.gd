@@ -73,6 +73,8 @@ static func _along_the_trunk() -> Array:
 	if not plan.side_way(WfShipPlan.SUITS).is_empty():
 		var with_the_suits := WfSuitRoomPlan.on()
 		out.append(_place("SUITS", "Suit room" if with_the_suits else "EVA airlock", "Suits" if with_the_suits else "Airlock", WfShipPlan.SUITS, plan.suit_room, Named.INSIDE_VIEW))
+	if WfRefugeStorePlan.on():
+		out.append(_place("STOREROOM", "Storeroom", "Storeroom", WfShipPlan.TRUNK, WfRefugeStorePlan.middle_of_the_port("store"), Named.CLOSE_UP))
 	return out
 
 static func _outside() -> Array:

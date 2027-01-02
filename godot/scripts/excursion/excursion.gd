@@ -512,6 +512,10 @@ func _ready() -> void:
 		var journey_check := WfJourneyCheck.new()
 		journey_check.name = "WfJourneyCheck"
 		get_tree().root.add_child.call_deferred(journey_check)
+	if "--check-ship-glance" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfGlanceCheck") == null:
+		var glance_check := WfGlanceCheck.new()
+		glance_check.name = "WfGlanceCheck"
+		get_tree().root.add_child.call_deferred(glance_check)
 	if "--check-visit" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfVisitCheck") == null:
 		var visit_check := WfVisitCheck.new()
 		visit_check.name = "WfVisitCheck"
