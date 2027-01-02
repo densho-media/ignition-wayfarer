@@ -2681,6 +2681,19 @@ Beside the package `wf_ring_provisions.json` stand a 36 h coupled proof and a 60
 reproduce both at relative 10⁻⁹ (native check `ring_provisions`). The machine panels' one live ring carries it in the service log (`WfProvisionedServices`).
 Tests: `tests/test_ring_provisions.py` (14).
 
+**Refuge life (SYS-005, shown nowhere yet).** `src/wayfarer/refuge_life.py` keeps twelve people in the sealed storm refuge with the ship dark: 53.1 m³ of air, oxygen
+from bottles, carbon dioxide into lithium hydroxide, heat and damp into the water wall (88 m², 19.5 t), drinking water, food and the 72 kWh store. Laws and
+rates are those of SYS-001, SYS-003 and the life-support rows; the rest, its sources, ranges and OPEN list: `data/refuge_life.toml` (PROTOTYPE).
+Stores for 72 h (the owner's rows): 30.2 kg of oxygen, 47.8 kg of lithium hydroxide for 36 kg of CO₂, 90 kg of water, 65.9 kg of food. **The cold of the wall is a store too:**
+people, machines and cartridges give off about 2.1 kW of dry heat and 0.9 kg of vapour an hour (72 h mean). With the wall at 10 °C when the door shuts, the room is at 22 °C and 88 % humidity after 72 h;
+at 17 °C it just holds, or at 12.6 °C with poor contact and still water. At 20 °C the room passes the heat limit for miners' shelters (35 °C apparent) after
+47 h, at 23 °C after 21 h. So the wall must be kept cold in normal times; nothing in the ship does that yet.
+What ends the stay is carbon dioxide: 4.4 h after the last cartridge (76 h in all), two hours before the lack of oxygen would. A stopped fan does the same 4.4 h later,
+a shut oxygen valve after 6.7 h. Six people with the stores of twelve are stopped by the power at 75 h (the heater runs) and by the air at 84 h; with heater and lights off they
+pass 120 h. One of the two power modules gives 39 h, or 117 h for fan, air watch and wall pump alone. A day more for twelve takes 10.1 kg of oxygen, 15.9 kg of lithium hydroxide,
+30 kg of water and 22 kg of food, and a wall no warmer than 14 °C (9.7 °C with poor contact); the power then ends at 94 h unless something sleeps.
+`godot/scripts/systems/refuge_life.gd` (`WfRefugeLife`) must reproduce the packaged proof at relative 10⁻⁹; the native check `refuge_life` also replays all nine cases. Tests: `tests/test_refuge_life.py` (6).
+
 **Deadship DS-2C "Borrowed Air" and DS-3 "Dark Bus" (training challenges, unscored).** Both run on SYS-003 through one scenario machine,
 `src/wayfarer/ship_ops.py` (`Run`), mirrored by `godot/scripts/deadship/ship_ops.gd` (`WfShipOps`). The scenarios
 `data/deadship/ds2c_borrowed_air.toml` and `ds3_dark_bus.toml` own only training values (PROTOTYPE); `ship_ops.load` refuses

@@ -671,6 +671,8 @@ physical item once, reuse existing envelopes and do not fund components twice. N
   loop, water, dosimetry, comms and first-response kit; suppression media and backup breathing; 52 m³ packaged food stowage and cold
   chain (owner 2026-11-27: provisioning is per mission in dry-store containers; the 10 t line is about 7-10 months of crew consumables for 12, ISSA Phase II); medical diagnostics and sample storage; Seraph dock power (with F03);
   machinery mounts (S24); a black-box rack in the refuge/ops.
+  From the refuge's life model (#450, docs/MODEL.md SYS-005): keep the refuge's water wall at about 10 °C while nobody needs it (72 h fail from 17 °C up), a small pump that stirs
+  it, and somewhere for the 65 kg of water that condense in 72 h.
 
 - [ ] **G03 — Integrate selected workshop and service district. AFTER D04/F02/F03 and equipment release.** Package approved
   machine shop, contained process cell, spares/stock, waste and SP-49 support within the existing non-additive budgets. Preserve
