@@ -50,7 +50,8 @@ Everything here is PROTOTYPE or SIMULATION_ONLY. FLIGHT_EVA stays HOLD. The engi
   `arm_clearance.gd` turns an arm in, or holds its forward swing back, where a wall or a shelf is close, and the figure leans only as
   far as its shoulders have room.
 - **Camera** (`follow_camera.gd`). Third person (C toggles first person), over the shoulder with more room. A ball of 0.20 m is swept
-  from the body to the camera's place, so it stops 20 cm in front of every surface. Where the place behind the view is blocked it slides round
+  from the body to the camera's place, so it stops 20 cm in front of every surface. Everybody and everything that physics moves is drawn between
+  two physics steps, the camera with them ([A smooth picture](SMOOTH_PICTURE.md)). Where the place behind the view is blocked it slides round
   the body to the nearest bearing with room, instead of falling back to the eyes. A room opens with a wider view for 2 s.
   In front of something to work (`thing_to_see`, the chart table for one) it picks a place from which the body does not hide it and looks between the two.
   `see_through.gd` fades pipes, rails and shelves that stand between camera and figure, and

@@ -261,7 +261,7 @@ func _rate() -> float:
 	return float(ops.rings[spec["rotor"]]["rad_per_s"]) if ops.rings.has(spec["rotor"]) else float(spec["rate_rad_s"])
 
 func _turn() -> void:
-	_angle = fposmod(_rate() * WfSession.clock_s, TAU)
+	_angle = fposmod(_rate() * WfSession.drawn_clock_s(), TAU)
 	ops._turn_rings()
 	if not ops.rings.has(spec["rotor"]):
 		_on_ring.basis = Basis(Vector3.RIGHT, _angle)
@@ -507,7 +507,7 @@ func _clear_the_trail() -> void:
 	_trail_ring.clear()
 	_told_the_end = false
 	arrived = false
-	_let_go_angle = fposmod(_rate() * WfSession.clock_s, TAU)
+	_let_go_angle = fposmod(_rate() * WfSession.drawn_clock_s(), TAU)
 
 func use_aid(id: String) -> void:
 	if flight.ends != WfRingFlight.Ends.FLIES:

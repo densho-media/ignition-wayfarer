@@ -13,6 +13,8 @@ var spec: Dictionary
 var _up := Vector3.UP
 var _heading := Vector3.BACK
 var _elevation_rad := 0.0
+var step_s := 0.0
+var turned_in_step := -1
 
 func _init(easy_flight: Dictionary) -> void:
 	spec = easy_flight
@@ -39,6 +41,17 @@ func turn(stick: Vector3, dt: float, picture_width_rad := PI) -> void:
 		var roll := stick.z * deg_to_rad(float(spec["view_climb_deg_s"])) * dt
 		_up = _up.rotated(ahead, roll).normalized()
 		_heading = _heading.rotated(ahead, roll).normalized()
+
+## Turns with the stick as one physics step does; the picture goes on from here until the next one (WfSmoothStickView).
+func turn_in_a_step(stick: Vector3, dt: float, picture_width_rad: float) -> void:
+	step_s = dt
+	turned_in_step = Engine.get_physics_frames()
+	turn(stick, dt, picture_width_rad)
+
+func close_in_on(other: WfStickView, share: float) -> void:
+	_up = _up.slerp(other._up, share).normalized()
+	_heading = _heading.slerp(other._heading, share).normalized()
+	_elevation_rad = lerpf(_elevation_rad, other._elevation_rad, share)
 
 ## A body frame of the suit's kind: +Z ahead, +Y up.
 func facing() -> Basis:

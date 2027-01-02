@@ -531,7 +531,7 @@ func draw_the_strap() -> void:
 		piece.visible = shown
 	if not shown:
 		return
-	var waist: Vector3 = ops.suit_frame() * Vector3(0.12, 1.0, 0.16)
+	var waist: Vector3 = ops.smooth.suit_frame() * Vector3(0.12, 1.0, 0.16)
 	var rim := chamber.at(float(spec["shell_r_m"][1]) + 0.05, _m("outer_opening_radius_m") - 0.04)
 	var over_the_rim := clip == _chamber_ring() and (waist - chamber.foot).dot(chamber.out) > float(spec["shell_r_m"][1])
 	_stretch(_strap[0], clip, rim if over_the_rim else waist)

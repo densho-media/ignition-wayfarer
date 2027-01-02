@@ -5,6 +5,7 @@ extends RefCounted
 ## to the nearest bearing with room. A room opens with a wide view for ROOM_VIEW_S. Display only, PROTOTYPE values.
 
 const SURFACE_GAP_M := 0.20
+const CLEAR_OF_CONTACT_M := 0.002     # a sweep that starts touching a wall passes through it
 const SHOULDER_M := 0.38
 const AIM_AHEAD_M := 4.0
 const ROOM_VIEW_S := 2.0
@@ -63,7 +64,8 @@ func open_room() -> void:
 func restart() -> void:
 	pivot = Vector3.INF
 
-## Free travel of the camera ball from `from` along `travel` (m).
+## Free travel of the camera ball from `from` along `travel` (m). One cast is exact to about 1.5 mm, which shows as a jerk while walking along a
+## wall; a second cast over the undecided rest makes it even (docs/SMOOTH_PICTURE.md).
 func _sweep(space: PhysicsDirectSpaceState3D, from: Vector3, travel: Vector3, body: RID) -> float:
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = _ball
@@ -71,7 +73,17 @@ func _sweep(space: PhysicsDirectSpaceState3D, from: Vector3, travel: Vector3, bo
 	q.motion = travel
 	q.collision_mask = WfExcursion.LAYER | WfExcursion.OBSTACLE_LAYER
 	q.exclude = [body]
-	return travel.length() * space.cast_motion(q)[0]
+	var free := space.cast_motion(q)
+	if free[0] >= 1.0:
+		return travel.length()
+	var last_free := free[0]
+	var first_blocked := free[1]
+	q.transform.origin = from + travel * last_free
+	q.motion = travel * (first_blocked - last_free)
+	return travel.length() * (last_free + (first_blocked - last_free) * space.cast_motion(q)[0])
+
+func _room_beside(space: PhysicsDirectSpaceState3D, side: Vector3, body: RID) -> float:
+	return maxf(0.0, _sweep(space, pivot, side * (SHOULDER_M + CLEAR_OF_CONTACT_M), body) - CLEAR_OF_CONTACT_M)
 
 static func _bearing(look: Basis, up: Vector3, sidestep: float, lift: float) -> Vector3:
 	var back := look.z.rotated(up, sidestep)
@@ -142,7 +154,7 @@ func follow(space: PhysicsDirectSpaceState3D, body: RID, at: Vector3, look: Basi
 
 	var side := look.x - up * look.x.dot(up)
 	side = side.normalized() if side.length() > 0.1 else look.x
-	_shoulder_room = {1.0: _sweep(space, pivot, side * SHOULDER_M, body), -1.0: _sweep(space, pivot, -side * SHOULDER_M, body), 0.0: 0.0}
+	_shoulder_room = {1.0: _room_beside(space, side, body), -1.0: _room_beside(space, -side, body), 0.0: 0.0}
 	var is_cramped := room_m < CRAMPED_ROOM_M
 	_search(space, body, look, up, side, reach, room_lift, SIDESTEPS_DEG.size() * LIFTS_DEG.size() if fresh else BEARINGS_A_FRAME_CRAMPED if is_cramped else BEARINGS_A_FRAME)
 	var haste := TURN_RATE_CRAMPED if is_cramped else TURN_RATE

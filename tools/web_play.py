@@ -96,6 +96,8 @@ BAYS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--chec
 VISIT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-visit', '--tour']   # #442: a kept visit, whole, old and damaged
 RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
 RESPONSE_CHECK = ['--fixed-fps', '120', 'res://scripts/response/check_response.tscn', '--quit-after', '200000', '--']
+SMOOTH_CHECK = ['res://scripts/smooth/check_smooth.tscn', '--quit-after', '200000']
+SMOOTH_PICTURES_PER_S = (45, 60, 90, 120, 144)
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
 # The resource packs and the experiences that need them (godot/scripts/packs.gd mounts them; the shell downloads them).
 PACK_NEEDS = {'interior': ['ship', 'interior'], 'exterior': ['ship', 'eva'], 'helm': ['ship']}
@@ -500,6 +502,10 @@ def response_result(log):
     return response_table.held_against_the_table(marked_result(log, response_table.MARKER))
 
 
+def smooth_result(log):
+    return marked_result(log, 'WF_GODOT_SMOOTH')
+
+
 def flight_result(log):
     """The flight check (flight/check_flight.gd, WF-9) from its log: result, failures and its measured notes."""
     text = Path(log).read_text(errors='replace')
@@ -577,6 +583,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     *(NativeCheck(f'refuge_store_{by}_{state}', [], [*REFUGE_STORE_CHECK, f'--only={state}', switch_to_start, *switch], refuge_store_result, False)
       for by, switch in (('keys', []), ('touch', ['--touch'])) for state, switch_to_start in (('weightless', '--with-start-at-refuge'), ('thrust', '--with-start-under-thrust'))),
     *(NativeCheck(f'response_{part}', [], [*RESPONSE_CHECK, f'--only={part}'], response_result, True) for part in response_table.PARTS),
+    *(NativeCheck(f'smooth_{rate}', [], ['--fixed-fps', str(rate), *SMOOTH_CHECK], smooth_result, True) for rate in SMOOTH_PICTURES_PER_S),
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
     NativeCheck('ring_bays', [], BAYS_CHECK, bays_result, False),
