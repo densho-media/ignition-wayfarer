@@ -141,7 +141,7 @@ const OF_ACTION := {
 	"evaops.fwd": "up", "evaops.back": "down", "evaops.left": "previous", "evaops.right": "next", "evaops.fine": "hands",
 	"evaops.pitch_up": "up", "evaops.pitch_down": "down", "evaops.yaw_left": "previous", "evaops.yaw_right": "next", "evaops.roll_left": "again", "evaops.roll_right": "again",
 	"player.move_forward": "up", "player.move_back": "down", "player.move_left": "previous", "player.move_right": "next",
-	"ui.confirm": "run", "ui.cancel": "close", "ui.assignments": "tasks", "ui.codex": "keys", "touch.right": "hands", "touch.menu": "more", "touch.close": "close", "touch.help": "why",
+	"ui.confirm": "run", "ui.cancel": "close", "ui.assignments": "tasks", "ui.codex": "stick", "touch.right": "hands", "touch.menu": "more", "touch.close": "close", "touch.help": "why",
 }
 
 static var _made := {}

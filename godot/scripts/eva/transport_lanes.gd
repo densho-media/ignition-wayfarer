@@ -84,12 +84,19 @@ func _corners(from_m: Vector3, to_m: Vector3) -> Array:
 	return _straightened(out + [to_m])
 
 func nearest_node_with_room(p: Vector3, within_m: float) -> Vector3:
+	var nearest := nearest_nodes_with_room(p, 1, within_m)
+	return Vector3.INF if nearest.is_empty() else nearest[0]
+
+func nearest_nodes_with_room(p: Vector3, most: int, within_m := INF) -> Array:
 	var order := range(nodes.size()).filter(func(i): return i != moored and not _links[i].is_empty() and p.distance_to(nodes[i]) < within_m)
 	order.sort_custom(func(a, b): return p.distance_squared_to(nodes[a]) < p.distance_squared_to(nodes[b]))
+	var out := []
 	for i in order:
 		if has_room(nodes[i]):
-			return nodes[i]
-	return Vector3.INF
+			out.append(nodes[i])
+			if out.size() == most:
+				break
+	return out
 
 func _before_the_cradle() -> Vector3:
 	return nodes[moored - 1]

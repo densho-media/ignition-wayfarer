@@ -64,7 +64,7 @@ func setup(helm: Node3D, model: WfVoyage) -> WfVoyageHelm:
 
 func _keep_names_clear() -> void:
 	var helm := _helm
-	helm.solar.names.keep_clear = func(): return WfInput.touch.occupied() if WfInput.compact() else [helm.hud.get_global_rect(), helm.keys.get_global_rect(), helm.map.get_global_rect()] + ([stages.get_global_rect()] if stages.visible else [])
+	helm.solar.names.keep_clear = func(): return WfInput.touch.occupied() if WfInput.compact() else [helm.hud.get_global_rect(), helm.keys.get_global_rect(), helm.corner_map.get_global_rect()] + ([stages.get_global_rect()] if stages.visible else [])
 
 func _first_button() -> void:
 	WfVoyageDesk.dress_main(first)
@@ -332,6 +332,21 @@ func goal_direction() -> Vector3:
 	if id == "":
 		return -_direction(voyage.sample()["r"])
 	return _mark(id, voyage.sample())["dir"]
+
+## What the ship's small picture measures the bow against: the goal under way, else a world that happens to stand before it.
+func name_the_goal(heading: WfHeading) -> void:
+	if voyage.target != "" and voyage.phase not in WfVoyage.STANDING:
+		heading.goal_is_the_course = true
+		heading.goal_name = voyage.target_name()
+		heading.to_goal = _helm.solar.ecliptic_to_godot().inverse() * goal_direction()
+		return
+	var from: Array = voyage.sample()["r"]
+	for id in WfVoyageMap.NAMED:
+		var there := voyage.body_place(id, voyage.met)
+		var toward := Vector3((there[0] - float(from[0])) / WfFlightMap.AU, (there[1] - float(from[1])) / WfFlightMap.AU, (there[2] - float(from[2])) / WfFlightMap.AU).normalized()
+		if rad_to_deg(heading.bow.angle_to(toward)) < WfHeading.AT_THE_GOAL_DEG and (heading.goal_name == "" or heading.bow.angle_to(toward) < heading.off_goal_rad()):
+			heading.goal_name = WfVoyageMap.NAMED[id]
+			heading.to_goal = toward
 
 # -------------------------------------------------------------------------------------------------------------------------------- commands
 
