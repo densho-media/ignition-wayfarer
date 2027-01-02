@@ -68,10 +68,14 @@ keeping its distance to walls that are not quite round. A walking crew member we
 
 ## What stayed the same
 
-Every native check was run on main and with the change, and every number it records compared. The physics gives the same values. Without the
-jitter fix a check's scripted hand presses up to three steps (0.05 s) earlier or later, so that the inspection ends at 298.92 s instead of 298.97 s
-and uses 0.001 kg less gas; with the jitter fix switched back on its times are main's again. The cooling practice's temperatures, the voyage's
-warp hash and everything timed by the clock differ between two runs of main as well.
+Every native check was run on main and with the change, and every number it records compared. The physics steps are untouched: forces, gas and
+speeds are the same for the same push. Three kinds of numbers move a little, because a check's script presses by the picture or the clock:
+
+- Without the jitter fix a scripted hand presses up to three steps (0.05 s) earlier. The inspection ends at 298.92 s instead of 298.97 s and
+  uses 0.001 kg less gas; with the jitter fix switched back on its times are main's again.
+- You fly and walk where the picture looks. A script that presses while the view still swings in starts in a slightly different direction:
+  the glide from the hatch starts about 3 degrees off and is 13.7 m long instead of 13.0 m, with the same push. Others differ by about a centimetre.
+- The cooling practice's temperatures, the voyage's warp hash and everything timed by the clock differ between two runs of main as well.
 
 ## What a physics step costs
 
