@@ -43,6 +43,7 @@ import zipfile
 import godot_pck
 import pipeline
 import play_characters
+import response_table
 import shared_json
 import suit_surface
 import visibility
@@ -93,6 +94,7 @@ CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--chec
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 BAYS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-bays']
 RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
+RESPONSE_CHECK = ['--fixed-fps', '120', 'res://scripts/response/check_response.tscn', '--quit-after', '200000', '--']
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
 # The resource packs and the experiences that need them (godot/scripts/packs.gd mounts them; the shell downloads them).
 PACK_NEEDS = {'interior': ['ship', 'interior'], 'exterior': ['ship', 'eva'], 'helm': ['ship']}
@@ -484,6 +486,10 @@ def making_result(log):
     return marked_result(log, 'WF_GODOT_MAKING')
 
 
+def response_result(log):
+    return response_table.held_against_the_table(marked_result(log, response_table.MARKER))
+
+
 def flight_result(log):
     """The flight check (flight/check_flight.gd, WF-9) from its log: result, failures and its measured notes."""
     text = Path(log).read_text(errors='replace')
@@ -534,7 +540,7 @@ def input_key(project, tools, shell):
                 record['identity'] = {k: v for k, v in record['identity'].items() if k not in ('git_revision', 'git_dirty')}
                 data = json.dumps(record, sort_keys=True).encode()
         h.update(f'{rel}\0{hashlib.sha256(data).hexdigest()}\n'.encode())
-    for extra in (Path(shell), Path(__file__), Path(shared_json.__file__), *(p for p in (visibility.KEPT,) if p.exists())):
+    for extra in (Path(shell), Path(__file__), Path(shared_json.__file__), Path(response_table.__file__), response_table.PAGE, *(p for p in (visibility.KEPT,) if p.exists())):
         h.update(f'{extra.name}\0{sha(extra)}\n'.encode())
     h.update(json.dumps({'godot': tools['version'], 'templates': tools['templates']}, sort_keys=True).encode())
     return h.hexdigest()
@@ -560,6 +566,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('helm_lookout', [], HELM_CHECK, helm_result, True),
     *(NativeCheck(f'refuge_store_{by}_{state}', [], [*REFUGE_STORE_CHECK, f'--only={state}', switch_to_start, *switch], refuge_store_result, False)
       for by, switch in (('keys', []), ('touch', ['--touch'])) for state, switch_to_start in (('weightless', '--with-start-at-refuge'), ('thrust', '--with-start-under-thrust'))),
+    *(NativeCheck(f'response_{part}', [], [*RESPONSE_CHECK, f'--only={part}'], response_result, True) for part in response_table.PARTS),
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
     NativeCheck('ring_bays', [], BAYS_CHECK, bays_result, False),
