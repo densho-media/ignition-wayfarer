@@ -9,6 +9,8 @@
 | Open owner questions | None. Its radiator zones, RCS and colours were ported to main; only NOTES and the study are kept, not its generator edits (git show 741c38d). |
 | Review | project files review/redesign_2026-11-01/ |
 
+**Which ship.** This variant uses an earlier ship: the 245 m ship of 2026-11-01 stretched to 343.5 m, 4,466 t at departure with the ring corridors. Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # redesign_layout: layout, storage split, radiator zoning, RCS and functional colours
 
 Owner brief 2026-11-01 07:13Z (ApeDevil). Branch `claude/project-thread-pw21o2`, based on main 702ff62 (pass 7, full return).

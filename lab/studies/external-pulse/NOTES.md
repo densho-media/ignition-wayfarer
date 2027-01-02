@@ -9,6 +9,8 @@
 | Open owner questions | The next propulsion milestone (REPORT, Recommendation); whether a directional fusion pulse or a leak-free magnetic reflection may ever be assumed (both UNVERIFIED) |
 | Review | GitHub Pages /engineering/studies/external-pulse/ after a squash; the engineering brief (Claude Doc) linked from the thread |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # external-pulse (EXT-01): notes
 
 Owner brief 2026-11-15 ("WAYFARER: Post-Vertex 1.5 Architecture Decision"): compare three external pulse concepts with documented

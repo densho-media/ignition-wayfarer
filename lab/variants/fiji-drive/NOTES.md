@@ -9,6 +9,8 @@
 | Open owner questions | None left; its owner decisions moved to fdp1. Former TODO entry FIJI is kept below. |
 | Review | project files review/fiji_drive_2026-11-02/, fiji_drive_v3_2026-11-03/, fiji_drive_v4_2026-11-03/ |
 
+**Which ship.** This variant uses an earlier ship: the 245 m ship of 2026-11-01, 4,426 t at departure. Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # Fiji Drive revision (owner brief 2026-11-02 21:35Z)
 
 Branch `claude/project-thread-fefi5d` from main 5a913f9 (propulsion detail 5a20073, rings 15a49be, docking 5a913f9 included).

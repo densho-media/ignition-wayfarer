@@ -9,6 +9,8 @@
 | Open owner questions | None. Kept numbers: references/evidence/graded_thermal_blade.json. |
 | Review | project files review/graded_thermal_blade_2026-11-01/ |
 
+**Which ship.** This study uses an earlier ship: the 289.5 m ship with a WARM section at 440 K and a LOW section at 300 K. Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # Graded Thermal Blade (owner brief 2026-11-01, thread "Replace radiator baffles with graded thermal blade")
 
 Branch `claude/project-thread-qlrsa7` from main 90df1a9. Study code here: `radmc.py` (band-spectral Monte Carlo), `ship.py`

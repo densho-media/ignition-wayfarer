@@ -9,6 +9,8 @@
 | Open owner questions | none here (history). Shield mass OD-014 stays an owner item in TODO; the 6.0 vs 6.35 y conflict is with #25. Its record branch (claude/project-thread-8e13aa) is gone, so check.py skips the comparison. |
 | Review | project files review/fdp1_requirements_2026-11-04/, fdp1_spatial_2026-11-05/, fdp1_spatial_v2_2026-11-05/, fdp1_spatial_v3_2026-11-05/ |
 
+**Which ship.** This problem map uses an earlier ship: the 289.5 m ship with the FDP-1 drive. Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # NOTES: FDP-1 engineering requirements map (2026-11-04)
 
 **Function.** Show the size of FDP-1's engineering problems and how they connect, as the reference for later

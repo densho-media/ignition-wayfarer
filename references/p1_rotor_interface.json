@@ -15,11 +15,11 @@
    "spoke_to_fluid_face_m": 0.16000000000000014,
    "rotor2_fwd_to_refuge_m": 0.75,
    "rotor1_fwd_to_rotor2_aft_m": 2.510000000000005,
-   "rotor2_fwd_to_forward_mount_m": 34.00063752276867,
-   "ring_sweep_aft_to_outer_cage_m": 1.5499999999999972,
+   "rotor2_fwd_to_forward_mount_m": 100.48823752276866,
+   "ring_sweep_aft_to_outer_cage_m": 1.5500000000000043,
    "ring_sweep_to_radiator_front_m": 1.5,
    "ring_planes_gap_m": 1.6999999999999886,
-   "ring_sweep_fwd_to_forward_mount_m": 34.20063752276866
+   "ring_sweep_fwd_to_forward_mount_m": 100.68823752276865
   },
   "failures": [],
   "passed": true
@@ -29,8 +29,8 @@
    "module": "TOUCHDOWN_A",
    "direction": "AFT",
    "path_x_m": [
-    96.31936247723134,
-    96.69936247723135
+    63.07556247723135,
+    63.45556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -43,8 +43,8 @@
    "module": "TOUCHDOWN_A",
    "direction": "AFT",
    "path_x_m": [
-    96.31936247723134,
-    96.69936247723135
+    63.07556247723135,
+    63.45556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -57,8 +57,8 @@
    "module": "TOUCHDOWN_A",
    "direction": "AFT",
    "path_x_m": [
-    96.31936247723134,
-    96.69936247723135
+    63.07556247723135,
+    63.45556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -71,8 +71,8 @@
    "module": "MAGNETIC_A",
    "direction": "AFT",
    "path_x_m": [
-    96.16936247723132,
-    96.89936247723134
+    62.92556247723135,
+    63.65556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -87,8 +87,8 @@
    "module": "MAGNETIC_A",
    "direction": "AFT",
    "path_x_m": [
-    96.16936247723132,
-    96.89936247723134
+    62.92556247723135,
+    63.65556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -103,8 +103,8 @@
    "module": "MAGNETIC_A",
    "direction": "AFT",
    "path_x_m": [
-    96.16936247723132,
-    96.89936247723134
+    62.92556247723135,
+    63.65556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -119,8 +119,8 @@
    "module": "MOTOR",
    "direction": "FWD",
    "path_x_m": [
-    98.04936247723134,
-    100.24936247723134
+    64.80556247723135,
+    67.00556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -139,8 +139,8 @@
    "module": "MOTOR",
    "direction": "FWD",
    "path_x_m": [
-    98.04936247723134,
-    100.24936247723134
+    64.80556247723135,
+    67.00556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -158,8 +158,8 @@
    "module": "MOTOR",
    "direction": "FWD",
    "path_x_m": [
-    98.04936247723134,
-    100.24936247723134
+    64.80556247723135,
+    67.00556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -177,8 +177,8 @@
    "module": "POWER",
    "direction": "FWD",
    "path_x_m": [
-    98.39936247723134,
-    99.74936247723134
+    65.15556247723134,
+    66.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -196,8 +196,8 @@
    "module": "POWER",
    "direction": "FWD",
    "path_x_m": [
-    98.39936247723134,
-    99.74936247723134
+    65.15556247723134,
+    66.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -214,8 +214,8 @@
    "module": "POWER",
    "direction": "FWD",
    "path_x_m": [
-    98.39936247723134,
-    99.74936247723134
+    65.15556247723134,
+    66.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -232,8 +232,8 @@
    "module": "DATA",
    "direction": "FWD",
    "path_x_m": [
-    98.59936247723134,
-    99.59936247723134
+    65.35556247723135,
+    66.35556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -250,8 +250,8 @@
    "module": "DATA",
    "direction": "FWD",
    "path_x_m": [
-    98.59936247723134,
-    99.59936247723134
+    65.35556247723135,
+    66.35556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -267,8 +267,8 @@
    "module": "DATA",
    "direction": "FWD",
    "path_x_m": [
-    98.59936247723134,
-    99.59936247723134
+    65.35556247723135,
+    66.35556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -284,8 +284,8 @@
    "module": "EMERGENCY_POWER",
    "direction": "FWD",
    "path_x_m": [
-    98.74936247723134,
-    99.54936247723136
+    65.50556247723135,
+    66.30556247723136
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -301,8 +301,8 @@
    "module": "MAGNETIC_B",
    "direction": "FWD",
    "path_x_m": [
-    99.09936247723134,
-    99.74936247723134
+    65.85556247723135,
+    66.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -317,8 +317,8 @@
    "module": "MAGNETIC_B",
    "direction": "FWD",
    "path_x_m": [
-    99.09936247723134,
-    99.74936247723134
+    65.85556247723135,
+    66.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -333,8 +333,8 @@
    "module": "MAGNETIC_B",
    "direction": "FWD",
    "path_x_m": [
-    99.09936247723134,
-    99.74936247723134
+    65.85556247723135,
+    66.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -349,8 +349,8 @@
    "module": "TOUCHDOWN_B",
    "direction": "FWD",
    "path_x_m": [
-    99.29936247723134,
-    99.59936247723135
+    66.05556247723135,
+    66.35556247723136
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -363,8 +363,8 @@
    "module": "TOUCHDOWN_B",
    "direction": "FWD",
    "path_x_m": [
-    99.29936247723134,
-    99.59936247723135
+    66.05556247723135,
+    66.35556247723136
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -377,8 +377,8 @@
    "module": "TOUCHDOWN_B",
    "direction": "FWD",
    "path_x_m": [
-    99.29936247723134,
-    99.59936247723135
+    66.05556247723135,
+    66.35556247723136
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -391,8 +391,8 @@
    "module": "FLUID_COUPLING",
    "direction": "FWD",
    "path_x_m": [
-    99.64936247723134,
-    100.05936247723133
+    66.40556247723134,
+    66.81556247723134
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -405,8 +405,8 @@
    "module": "TOUCHDOWN_A",
    "direction": "AFT",
    "path_x_m": [
-    102.31936247723134,
-    102.69936247723135
+    69.07556247723134,
+    69.45556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -419,8 +419,8 @@
    "module": "TOUCHDOWN_A",
    "direction": "AFT",
    "path_x_m": [
-    102.31936247723134,
-    102.69936247723135
+    69.07556247723134,
+    69.45556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -433,8 +433,8 @@
    "module": "TOUCHDOWN_A",
    "direction": "AFT",
    "path_x_m": [
-    102.31936247723134,
-    102.69936247723135
+    69.07556247723134,
+    69.45556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -447,8 +447,8 @@
    "module": "MAGNETIC_A",
    "direction": "AFT",
    "path_x_m": [
-    102.16936247723132,
-    102.89936247723134
+    68.92556247723132,
+    69.65556247723134
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -463,8 +463,8 @@
    "module": "MAGNETIC_A",
    "direction": "AFT",
    "path_x_m": [
-    102.16936247723132,
-    102.89936247723134
+    68.92556247723132,
+    69.65556247723134
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -479,8 +479,8 @@
    "module": "MAGNETIC_A",
    "direction": "AFT",
    "path_x_m": [
-    102.16936247723132,
-    102.89936247723134
+    68.92556247723132,
+    69.65556247723134
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -495,8 +495,8 @@
    "module": "MOTOR",
    "direction": "FWD",
    "path_x_m": [
-    104.04936247723134,
-    106.24936247723134
+    70.80556247723135,
+    73.00556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -515,8 +515,8 @@
    "module": "MOTOR",
    "direction": "FWD",
    "path_x_m": [
-    104.04936247723134,
-    106.24936247723134
+    70.80556247723135,
+    73.00556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -534,8 +534,8 @@
    "module": "MOTOR",
    "direction": "FWD",
    "path_x_m": [
-    104.04936247723134,
-    106.24936247723134
+    70.80556247723135,
+    73.00556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -553,8 +553,8 @@
    "module": "POWER",
    "direction": "FWD",
    "path_x_m": [
-    104.39936247723134,
-    105.74936247723134
+    71.15556247723134,
+    72.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -572,8 +572,8 @@
    "module": "POWER",
    "direction": "FWD",
    "path_x_m": [
-    104.39936247723134,
-    105.74936247723134
+    71.15556247723134,
+    72.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -590,8 +590,8 @@
    "module": "POWER",
    "direction": "FWD",
    "path_x_m": [
-    104.39936247723134,
-    105.74936247723134
+    71.15556247723134,
+    72.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -608,8 +608,8 @@
    "module": "DATA",
    "direction": "FWD",
    "path_x_m": [
-    104.59936247723134,
-    105.59936247723134
+    71.35556247723135,
+    72.35556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -626,8 +626,8 @@
    "module": "DATA",
    "direction": "FWD",
    "path_x_m": [
-    104.59936247723134,
-    105.59936247723134
+    71.35556247723135,
+    72.35556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -643,8 +643,8 @@
    "module": "DATA",
    "direction": "FWD",
    "path_x_m": [
-    104.59936247723134,
-    105.59936247723134
+    71.35556247723135,
+    72.35556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -660,8 +660,8 @@
    "module": "EMERGENCY_POWER",
    "direction": "FWD",
    "path_x_m": [
-    104.74936247723134,
-    105.54936247723136
+    71.50556247723135,
+    72.30556247723136
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -677,8 +677,8 @@
    "module": "MAGNETIC_B",
    "direction": "FWD",
    "path_x_m": [
-    105.09936247723134,
-    105.74936247723134
+    71.85556247723135,
+    72.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -693,8 +693,8 @@
    "module": "MAGNETIC_B",
    "direction": "FWD",
    "path_x_m": [
-    105.09936247723134,
-    105.74936247723134
+    71.85556247723135,
+    72.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -709,8 +709,8 @@
    "module": "MAGNETIC_B",
    "direction": "FWD",
    "path_x_m": [
-    105.09936247723134,
-    105.74936247723134
+    71.85556247723135,
+    72.50556247723135
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -725,8 +725,8 @@
    "module": "TOUCHDOWN_B",
    "direction": "FWD",
    "path_x_m": [
-    105.29936247723134,
-    105.59936247723135
+    72.05556247723135,
+    72.35556247723136
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -739,8 +739,8 @@
    "module": "TOUCHDOWN_B",
    "direction": "FWD",
    "path_x_m": [
-    105.29936247723134,
-    105.59936247723135
+    72.05556247723135,
+    72.35556247723136
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -753,8 +753,8 @@
    "module": "TOUCHDOWN_B",
    "direction": "FWD",
    "path_x_m": [
-    105.29936247723134,
-    105.59936247723135
+    72.05556247723135,
+    72.35556247723136
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -767,8 +767,8 @@
    "module": "FLUID_COUPLING",
    "direction": "FWD",
    "path_x_m": [
-    105.64936247723134,
-    106.05936247723133
+    72.40556247723134,
+    72.81556247723134
    ],
    "fixed_obstacles": {
     "ROTATING": [],
@@ -1030,8 +1030,8 @@
       "id": "TOUCHDOWN_A",
       "function": "TOUCHDOWN_BEARING",
       "x_m": [
-       96.69936247723135,
-       96.84936247723134
+       63.45556247723135,
+       63.605562477231345
       ],
       "segments": 3,
       "withdraw": "AFT",
@@ -1041,8 +1041,8 @@
       "id": "MAGNETIC_A",
       "function": "MAGNETIC_BEARING",
       "x_m": [
-       96.89936247723134,
-       97.19936247723135
+       63.65556247723135,
+       63.95556247723135
       ],
       "segments": 3,
       "withdraw": "AFT",
@@ -1054,8 +1054,8 @@
       "id": "MOTOR",
       "function": "HUB_MOTOR",
       "x_m": [
-       97.24936247723134,
-       98.04936247723134
+       64.00556247723135,
+       64.80556247723135
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1071,8 +1071,8 @@
       "id": "POWER",
       "function": "CONTACTLESS_POWER",
       "x_m": [
-       98.09936247723134,
-       98.39936247723134
+       64.85556247723135,
+       65.15556247723134
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1087,8 +1087,8 @@
       "id": "DATA",
       "function": "CONTACTLESS_DATA",
       "x_m": [
-       98.44936247723135,
-       98.59936247723134
+       65.20556247723135,
+       65.35556247723135
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1102,8 +1102,8 @@
       "id": "EMERGENCY_POWER",
       "function": "EMERGENCY_POWER_PATH",
       "x_m": [
-       98.64936247723134,
-       98.74936247723134
+       65.40556247723134,
+       65.50556247723135
       ],
       "segments": 1,
       "withdraw": "FWD",
@@ -1116,8 +1116,8 @@
       "id": "MAGNETIC_B",
       "function": "MAGNETIC_BEARING",
       "x_m": [
-       98.79936247723134,
-       99.09936247723134
+       65.55556247723135,
+       65.85556247723135
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1129,8 +1129,8 @@
       "id": "TOUCHDOWN_B",
       "function": "TOUCHDOWN_BEARING",
       "x_m": [
-       99.14936247723134,
-       99.29936247723134
+       65.90556247723134,
+       66.05556247723135
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1140,8 +1140,8 @@
       "id": "FLUID_COUPLING",
       "function": "FLUID_COUPLING",
       "x_m": [
-       99.38936247723134,
-       99.64936247723134
+       66.14556247723135,
+       66.40556247723134
       ],
       "segments": 1,
       "withdraw": "FWD",
@@ -1182,8 +1182,8 @@
       "id": "TOUCHDOWN_A",
       "function": "TOUCHDOWN_BEARING",
       "x_m": [
-       102.69936247723135,
-       102.84936247723134
+       69.45556247723135,
+       69.60556247723135
       ],
       "segments": 3,
       "withdraw": "AFT",
@@ -1193,8 +1193,8 @@
       "id": "MAGNETIC_A",
       "function": "MAGNETIC_BEARING",
       "x_m": [
-       102.89936247723134,
-       103.19936247723135
+       69.65556247723134,
+       69.95556247723135
       ],
       "segments": 3,
       "withdraw": "AFT",
@@ -1206,8 +1206,8 @@
       "id": "MOTOR",
       "function": "HUB_MOTOR",
       "x_m": [
-       103.24936247723134,
-       104.04936247723134
+       70.00556247723135,
+       70.80556247723135
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1223,8 +1223,8 @@
       "id": "POWER",
       "function": "CONTACTLESS_POWER",
       "x_m": [
-       104.09936247723134,
-       104.39936247723134
+       70.85556247723135,
+       71.15556247723134
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1239,8 +1239,8 @@
       "id": "DATA",
       "function": "CONTACTLESS_DATA",
       "x_m": [
-       104.44936247723135,
-       104.59936247723134
+       71.20556247723135,
+       71.35556247723135
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1254,8 +1254,8 @@
       "id": "EMERGENCY_POWER",
       "function": "EMERGENCY_POWER_PATH",
       "x_m": [
-       104.64936247723134,
-       104.74936247723134
+       71.40556247723134,
+       71.50556247723135
       ],
       "segments": 1,
       "withdraw": "FWD",
@@ -1268,8 +1268,8 @@
       "id": "MAGNETIC_B",
       "function": "MAGNETIC_BEARING",
       "x_m": [
-       104.79936247723134,
-       105.09936247723134
+       71.55556247723135,
+       71.85556247723135
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1281,8 +1281,8 @@
       "id": "TOUCHDOWN_B",
       "function": "TOUCHDOWN_BEARING",
       "x_m": [
-       105.14936247723134,
-       105.29936247723134
+       71.90556247723134,
+       72.05556247723135
       ],
       "segments": 3,
       "withdraw": "FWD",
@@ -1292,8 +1292,8 @@
       "id": "FLUID_COUPLING",
       "function": "FLUID_COUPLING",
       "x_m": [
-       105.38936247723134,
-       105.64936247723134
+       72.14556247723135,
+       72.40556247723134
       ],
       "segments": 1,
       "withdraw": "FWD",

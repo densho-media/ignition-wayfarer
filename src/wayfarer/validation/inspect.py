@@ -23,6 +23,7 @@ import sim_rig
 import reconciled
 import hull_geometry
 import ring_circulation
+import spine_ways
 import lookout
 import ring_bays
 import layout
@@ -604,6 +605,8 @@ MATES={'rotor_mechanism':{'rotor_mount'},
        'entry_fixture':{'service_fitting','entry_fixture','crew_trunk','crew_vestibule','crew_passage','crew_refuge','refuge_wall'},
        # The refuge leg: the inner pressure wall closes the refuge shell's inner face and is opened by the refuge port.
        'refuge_wall':{'crew_refuge','crew_passage'},
+       'spine_way':{'crew_refuge','refuge_wall','crew_passage','crew_trunk','service_fitting'},
+       'spine_way_shell':{'crew_trunk'},
        # IND-001: the fit-out sits on the entry shells and fixtures (a bezel behind each panel), and its parts on each other (text on its
        # placard, frames over stringers). 3.1: on the trunk wall, and the landing's hatch-rim mark under the overhead panel; since Q46 on the
        # drum's walls and the crew tubes' bore.
@@ -1358,7 +1361,7 @@ def inspect(root=ROOT, output=None, scope=None):
     # HAB-001: the refuge mesh is the closed shell section revolved in 32 chords (volume = exact shell volume x n sin(2pi/n)/2pi) and spans its envelope;
     # one capture ring per dock, centred on the collar tip axis.
     rf=hull_geometry.refuge(s);facet=32*math.sin(2*math.pi/32)/(2*math.pi)
-    assert len(refuge_mesh)==1 and abs(refuge_mesh[0][0]-rf['shield_volume_m3']*facet)<1e-3*rf['shield_volume_m3'] and abs(refuge_mesh[0][1]-rf['x0'])<1e-4 and abs(refuge_mesh[0][2]-rf['x1'])<1e-4,refuge_mesh
+    assert len(refuge_mesh)==1 and abs(refuge_mesh[0][0]+spine_ways.refuge_hole_m3(s,rf['x1'])-rf['shield_volume_m3']*facet)<1e-3*rf['shield_volume_m3'] and abs(refuge_mesh[0][1]-rf['x0'])<1e-4 and abs(refuge_mesh[0][2]-rf['x1'])<1e-4,refuge_mesh
     rings=hull_geometry.capture_rings(s);assert counts['dock_capture_ring']==len(rings)==2 and set(capture_centres)=={q['name'] for q in rings},counts
     for q in rings:
         pts=capture_centres[q['name']];along=[v.y*math.cos(q['theta'])+v.z*math.sin(q['theta']) for v in pts]

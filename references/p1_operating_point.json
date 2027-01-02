@@ -1,27 +1,27 @@
 {
  "operating_point": {
   "profile": "power_limited",
-  "duration_s": 862915.9029804802,
-  "duration_d": 9.987452580792596,
-  "distance_AU": 13.258797927137461,
+  "duration_s": 3188782.980079157,
+  "duration_d": 36.90721041758283,
+  "distance_AU": 48.99600183555901,
   "accel_g": [
-   0.501573150894622,
-   0.6439114774789606
+   0.13573060666682735,
+   0.17424875179635452
   ],
   "delta_v_m_s": 4796679.328,
   "exhaust_velocity_m_s": 19201172.08,
   "exhaust_velocity_c": 0.06404821591609218,
-  "departure_mass_kg": 4426074.234859591,
-  "burnout_mass_kg": 3447678.877791964,
-  "expelled_kg": 978395.3570676274,
-  "reserve_kg": 2147678.877791964,
-  "reacted_dhe3_kg": 638421.4912842116,
-  "reacted_he3_kg": 382799.04925616505,
-  "reacted_d_kg": 255622.44202804656,
-  "lost_feed_kg": 7980.268641052651,
-  "hydrogen_expelled_kg": 331993.5971423631,
-  "jet_energy_J": 1.8035985063324903e+20,
-  "fusion_energy_J": 2.254498132915613e+20,
+  "departure_mass_kg": 16355927.77921767,
+  "burnout_mass_kg": 12740406.902119761,
+  "expelled_kg": 3615520.8770979084,
+  "reserve_kg": 11440406.902119761,
+  "reacted_dhe3_kg": 2359195.8132794993,
+  "reacted_he3_kg": 1414579.4379758395,
+  "reacted_d_kg": 944616.3753036597,
+  "lost_feed_kg": 29489.947665993757,
+  "hydrogen_expelled_kg": 1226835.1161524153,
+  "jet_energy_J": 6.66494174000561e+20,
+  "fusion_energy_J": 8.331177175007012e+20,
   "peak_thrust_N": 21770763.000706356,
   "peak_mass_flow_kg_s": 1.1338246910136727,
   "peak_jet_power_W": 209012083344729.94,
@@ -38,28 +38,30 @@
  "mission": {
   "burns": 4,
   "mass_ratio_per_burn": 1.2837837837421309,
-  "propellant_kg": 2796586.291182253,
-  "end_mass_kg": 1629487.9436773378,
-  "added_tank_kg": 329487.94367733796,
-  "departure_mass_kg": 4426074.234859591,
+  "propellant_kg": 10334386.858375449,
+  "end_mass_kg": 6021540.920842221,
+  "added_tank_kg": 1458093.5437013605,
+  "departure_mass_kg": 16355927.77921767,
   "burn_masses_kg": [
-   4426074.234859591,
-   3447678.877791964,
-   2685560.389104033,
-   2091910.197896277,
-   1629487.943677338
+   16355927.77921767,
+   12740406.902119763,
+   9924106.429341597,
+   7730356.5873169005,
+   6021540.920842221
   ],
   "burn_expelled_kg": [
-   978395.3570676274,
-   762118.4886879311,
-   593650.1912077558,
-   462422.254218939
-  ]
+   3615520.8770979065,
+   2816300.4727781657,
+   2193749.842024697,
+   1708815.6664746795
+  ],
+  "source": "architecture WSI-1.1 ledger",
+  "rocket_equation_residual": 0.0
  },
  "species_kg": {
-  "helium_3": 1094169.7195251463,
-  "deuterium": 730655.7742022818,
-  "hydrogen": 971760.797454825
+  "helium_3": 4043348.5660522063,
+  "deuterium": 2700034.4865883165,
+  "hydrogen": 3591003.805734926
  },
  "design_ramp_1_5g": {
   "profile": "ramp",
@@ -141,20 +143,23 @@
    "home: brake"
   ],
   "start_mass_kg": [
-   4426074.234859591,
-   3447678.877791964,
-   2685560.389104033,
-   2091910.197896277
+   16355927.77921767,
+   12740406.902119763,
+   9924106.429341597,
+   7730356.5873169005
   ],
   "expelled_kg": [
-   978395.3570676274,
-   762118.4886879311,
-   593650.1912077558,
-   462422.254218939
+   3615520.8770979065,
+   2816300.4727781657,
+   2193749.842024697,
+   1708815.6664746795
   ],
-  "end_mass_kg": 1629487.9436773378,
+  "end_mass_kg": 6021540.920842221,
   "note": "Ideal, impulsive-equivalent, no assists or replenishment; each burn is power-limited at the B01 drive power."
  },
- "failures": [],
+ "failures": [
+  "departure mass outside the departure_mass envelope",
+  "mission propellant outside the propulsion inventory envelope"
+ ],
  "status": "WORKING"
 }

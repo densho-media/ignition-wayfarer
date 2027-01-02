@@ -116,6 +116,10 @@ def service(c,s):
         iface['engineering_status']='OPEN 14!G30: capture-ring diameter, latches and soft-capture mechanism not designed';iface['axis']='outward radial'
     r=hg.refuge(s)
     obj=loft(c,'Refuge_Storm_Shelter',list(r['shell_profile'])+[r['shell_profile'][0]],haven,caps=False)
+    import spine_ways
+    if spine_ways.refuge_cuts(s):
+        from common import cut
+        cut(obj,spine_ways.refuge_cuts(s))
     obj['kind']='crew_refuge';obj['canon_status']='WORKING';obj['source_ref']='storm_refuge'
     obj['capacity_persons']=s['shielding']['refuge']['capacity_persons'];obj['pressure_radius_m']=r['pressure'];obj['shield_thickness_m']=r['shield_m'];obj['cavity_x_m']=[r['cavity_x0'],r['cavity_x1']]
     obj['rationale']=s['prototype']['refuge_rationale']

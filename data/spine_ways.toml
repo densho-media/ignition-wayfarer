@@ -1,0 +1,124 @@
+# The refuge's own doors, its second exit and the wide opening to the airlock (issue #455, after lab/studies/spine-heart, #449).
+# Every size is PROTOTYPE. All three switches stay off until the owner has seen the ship parts that give way (issue #460).
+# x counts from the stern to the bow, "out" from the ship's axis, angles from port toward dorsal. The refuge's place comes from data/wayfarer_3d.toml.
+status = "PROTOTYPE"
+source = "lab/studies/spine-heart/plan.py"
+
+[switch]
+refuge_door = false
+second_exit = false
+airlock_opening = false
+
+[gallery]
+azimuth_deg = 120.0
+out_m = 2.0
+clear_m = 1.20
+slant_deg = 30.0
+bend_after_vestibule_m = 0.32
+end_out_m = 0.15
+collar_m = 0.12
+collar_height_m = 0.16
+give_way_margin_m = 0.05
+
+[lock]
+clear_m = 1.70
+door_clear_m = 1.20
+length_m = 2.60
+after_refuge_m = 0.094
+vestibule_m = 1.46
+bulkhead_m = 0.05
+saddle_radius_m = 0.12
+saddle_from_ends_m = 0.60
+
+[lock_door]
+leaf_m = 1.30
+leaf_thickness_m = 0.06
+shield_m = 0.20
+seat_m = 0.03
+refuge_side_hinge_deg = 100.3
+gallery_side_parked_aside_m = 0.50
+gallery_side_parked_after_bulkhead_m = 0.74
+gallery_side_unseat_m = 0.03
+
+[refuge_door]
+leaf_m = 1.00
+leaf_thickness_m = 0.05
+seat_out_m = 1.15
+coaming_outer_m = 1.04
+hinge_aside_m = 0.53
+parked_off_wall_m = 0.03
+way_over_open_door_m = 0.09
+controls_aside_deg = 38.0
+
+[airlock_opening]
+clear_m = 1.10
+aft_of_airlock_m = 0.10
+leaf_m = 1.20
+leaf_thickness_m = 0.05
+seat_m = 0.03
+unseat_m = 0.02
+turn_deg = 106.0
+controls_aside_deg = -72.0
+turning_room_deg = 50.0
+turning_room_aft_m = 1.25
+turning_room_off_wall_m = 0.04
+
+[hand]
+wheel_radius_m = 0.14
+wheel_rod_m = 0.009
+wheel_pocket_m = 0.02
+wheel_turn_deg = 270.0
+valve_bore_m = 0.05
+valve_lever_m = 0.09
+valve_turn_deg = 90.0
+override_pull_m = 0.06
+control_ring_m = 0.74
+strong_push_n = 500.0
+
+[fittings]
+rung_pitch_m = 0.30
+rung_m = 0.30
+stand_off_m = 0.06
+rod_radius_m = 0.0125
+light_m = [0.60, 0.06, 0.02]
+light_pitch_m = 1.2
+
+[latches]
+count = 8
+
+# Bodies, as the study measured them: round envelopes, length over all.
+[body.suited]
+name = "a person in a suit"
+length_m = 1.92
+round_m = 0.857
+
+[body.carried]
+name = "a person in a suit, tied to a carrying frame"
+length_m = 2.093
+round_m = 0.857
+
+[body.rescuer]
+name = "a rescuer without a suit, drawn in"
+length_m = 1.25
+round_m = 0.50
+
+[body.plain]
+name = "a person without a suit"
+length_m = 1.80
+round_m = 0.50
+
+[check]
+pass_m = 0.05
+# The push the ship's frame is sized for (lab/studies/one-ship); the spine's loads are known for the flown record's push and grow with it.
+full_push_mn = 46.1
+aluminium_kg_m3 = 2700.0
+aluminium_gpa = 70.0
+poisson = 0.33
+allowed_mpa = 160.0
+margin = 2.0
+leaf_flatness = 400.0
+shell_kg_m2 = 20.0
+shield_kg_m3 = 1000.0
+fittings_kg_m = 15.0
+design_g = 1.5
+suited_kg = 230.0

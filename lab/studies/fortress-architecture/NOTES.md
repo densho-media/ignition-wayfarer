@@ -8,6 +8,8 @@
 | Open owner questions | None blocking (Project FORTRESS mandate 2026-12-02). |
 | Review | this note; the chosen layout becomes the variant `lab/variants/fortress` (FX-S5) |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # fortress-architecture: notes
 
 Project FORTRESS package FX-S2 (TODO section X). A study: `model.py` sizes each load path to first order as a function of the

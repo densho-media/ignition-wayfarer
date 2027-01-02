@@ -50,10 +50,10 @@
  },
  "cold": {
   "load_bound_W": 100000.0,
-  "high_power_capacity_W": 149847.86656837724,
-  "coast_capacity_W": 1378573.744337002,
-  "high_power_usable_m2": 1883.384795827081,
-  "margin_high_power": 0.4984786656837723
+  "high_power_capacity_W": 1310854.5002293075,
+  "coast_capacity_W": 2282575.0101539423,
+  "high_power_usable_m2": 3391.3492695501814,
+  "margin_high_power": 12.108545002293074
  },
  "short_burst": "50-80 MW defense bursts exceed even the blades in coast: load shedding / Heat Debt (defense_routing), buffer OPEN",
  "failures": []

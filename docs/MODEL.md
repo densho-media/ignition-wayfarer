@@ -11,8 +11,15 @@ live in [TODO.md](../TODO.md). This document describes implemented behavior; a p
 feature or a completed prototype study is not an installed or qualified system.
 
 Study scripts named below as `studies/<name>.py` are retired; commit 038ae90 in `main`'s history holds them under
-`src/wayfarer/studies/`, and their kept results are in `references/evidence/`. New studies live in `work/<task>/`, kept alternatives in `lab/` (AGENTS.md). The drive alternatives FDP-1 and the Fiji drive, the
-four-burn mission study and the FDP-1 problem maps are in `lab/`; none of them is part of this model.
+`src/wayfarer/studies/`, and their kept results are in `references/evidence/`. New studies live in `work/<task>/`, kept alternatives in
+`lab/` (AGENTS.md). The FDP-1 drive, the four-burn mission study and the FDP-1 problem maps are in `lab/`; none of them is part of this
+model. Studies there that keep an older ship say so in their header.
+
+**Which ship the numbers describe.** One ship: body 355.99 m, departure 16,356 t, dry 5,815 t, the WSI-1.1 ledger that the code flies.
+The engines drawn on it are the Distributed Fiji Crown, whose own ledger is heavier (18,811 t, "Distributed Fiji Crown" below). The
+decided ship carries that drive and heavier rings in its mass; the change of the flown ledger is goal #439, and until it lands every
+mass, flight time and load below is the 16,356 t ship. `ship_record.py` is where the code
+reads them ("The ship record" below). `lab/studies/one-ship` holds the comparison.
 
 ## Blender development previews
 
@@ -99,20 +106,18 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
   hollow and human-scale (HUM-001 zones 1–5). Ring B's route is hollow the same way,
   through a 0.90 m spine port and 0.90 m tube necks (zones 3–4 at ring B); the rooms
   are rough blocks.
-- **Ship:** a 289.5 m body (PROTOTYPE inside the 220–360 m WORKING envelope, nozzle exit
-  at the aft end), central body 13 m; the rings (~60 m) and the 90 m forward shield
-  are wider. The envelope includes the Dust Lance: with the WORKING 12 m Lance the ship
-  is 301.5 m overall (289.5 m body + 12 m, Q2). The full-return propellant (pass 7) made the
-  body 20 m longer than the earlier 225 m and raised the envelope's top from 240 to 260 m
-  (S&E 15 OWN-B01-FULL-RETURN-2026-10-31); since TANK-AXIAL (2026-11-01) all of it sits in
-  thirteen axial vessels in the same forward zone. The LOW and WARM radiator sections and the thermal bulkhead (RAD-ZONE, Graded Thermal Blade) add
-  44.5 m between the rings and the hot blades, so the 1800 K blades stand 44.5 m further from the rings and the tank farm.
+- **Ship:** a 355.99 m body from the engines' exit plane to the shield's reference face (PROTOTYPE inside the 220–360 m WORKING
+  envelope), central body 13 m; the rings (60 m) and the 90 m forward shield are wider. The shield's nose stands 9.0 m ahead of the
+  reference face; overall length is 390 m with the lances pulled in and 430.5 m extended, above the Drive envelope, a declared deviation
+  (DEV-10, DEV-12 in `data/architecture/deviations.toml`). All propellant sits in thirteen axial vessels (TANK-AXIAL) between the
+  rings and the shield. The flat thermal bulkhead and the L2, WARM and LOW radiator sections (RAD-ZONE) take 54.4 m between the 1800 K
+  blades and the rings.
 - **Protection names (owner 2026-12-12, #77):** the fixed forward shield is the **Bow Shield** (earlier the Bow Shield); the DUST-5 candidate's stern bumper plane is the **Stern Shield** (earlier Stern Bow Shield or stern annulus), the plates that close the back of the Bow Shield rim the **Rim Back Cover** (it replaces the removed ring, the Shield Skirt) and the protective engine surfaces (cowl armour, cowl lips, Crown-face facing) **Engine Armour**. **Strike Net** stays the impact monitoring and **Dust Protection System** the name of the whole. These are passive shields, distinct from the speculative Lance fields and the proposed protective plume. Identifiers, object names, TOML keys, source references, routes and older lab records keep the earlier words (`brow_*`, `BROW_*`, `40_BROW_SHIELD`, `lab/variants/brow-eye-closure`); `tools/shield_terms.py` maps them for the pages.
 - **Front of the ship (reviews of 2026-12-27 and 2026-12-29, issues 86, 90, 91, 92, 95, 96; `lab/studies/front-protection`, PROTOTYPE):** the chain is See, Act early, Break, Guide, Stop. The Bow Shield (r 45 m, rim aft face X 171.4 m) is one shallow dome, 12 m deep: a cap of a sphere of radius 90.4 m, 29.9° steep at the rim, with its nose at X 187 m (`forward_shield.dome`). Seven telescoping lances (`forward_shield.lance_set`, `front_lances.py`: one on the axis, six at r 20 m, canister, four moving stages, replaceable tip) carry two thin sacrificial layers with truss frames (`forward_shield.front_layers`): pulled in 1.20 and 1.85 m ahead of the nose, extended 12 and 43 m. Overall length 390 m pulled in and 430.5 m extended; COAST shows them extended, DOCKED pulled in; above 0.56 g, for docking and for spacewalks they are pulled in. `ship.length` keeps its meaning (355.99 m to the FWD datum); the nose stands 9.0 m ahead of that datum (`forward_shield.nose_growth_m`). Both layers are closed (`forward_shield.front_plates`, 349 plates each): one hexagon mould cut to three sizes (4.91, 4.77 and 4.64 m across), because one size would open joints of 0.45 m on a sphere; 288 plates stay whole, 7 are cut round with a collar at a lance and 54 are trimmed at the edge under a round guard; the joints are 5 to 17 cm wide and a lip behind each closes it (`shield_plates.py`). Each plate hangs on locks that open from behind. The Stern Shield uses the same plates and Engine Armour the same construction. The shield and the layers have no opening for a gun. Eight arms stand behind the rim (`front_arms.py`, `reconciled.front_arms`, hinge r 43.5 m): telescopes at 45/135/225/315° and dust guns (`forward_shield.gun_arms`) at 75/165/255/345°. An arm swings its head out to r 48.5 m in 20 s; the head then turns to any direction of flight, forward, across in the 300 s turn and astern while braking. Without power a spring folds it behind the shield with its lid closed. At least two guns and two telescopes see every direction; directions that would touch the ship are blocked. The twelve closed bays in the rim hold the energy stores. The plate magazine (`forward_shield.plate_magazine`) is three racks of 20 spare plates on the Rim Back Cover beside the drones (0.8 t of plates, 1.16 t with racks). The four EYE turrets carry a detailed telescope with lid leaves, mirror, laser window and cooling (`eye_telescope.py`), and six scouts park behind the rim (`scouts.py`). The Rim Back Cover and Turret Guards replace the ring at X 155 m, which is gone with its frame and struts. Counts: 0.111 harmful grains on today's leg in expected dust with no fiction counted; telescopes, scouts, guns (curtain, light, hammer), field, dust map, curtain and workshop are technology entries FT-FP-01 to 07 with zero credit. A plate missing for a whole leg would give 0.71 instead, so a broken plate is exchanged; a grain that breaks a whole plate comes about once in 60,000 legs. The telescopes cannot look along the burning jet while braking, so scouts report from there. Where the older paragraphs of this file give a 3 m crown depth, a layer at 2.0 m or one 12 m Lance, they describe the source values and the earlier front.
 - **Forward defense:** `WF_FORWARD_SHIELD` holds the fixed 90 m conical shield on a conical truss, the sacrificial front layers ahead of it, the four EYE facets (with `reconciled.eye_mount = "TURRET"`, the EC-1 candidate below, the Bow Shield is closed and the facets ride four stowed turrets behind its rim; `"WELL"` restores the recessed wells described here), the Dust Lance, an elongated display-only diversion-field zone, damage/repair display cells and the closed rim bays of the Aegis Dustbreak Crown (12, energy stores of the guns on arms). One normalized control, `FORWARD_DEFENSE_CTRL`, drives the field zone, damage, repair and Crown engagement. Rear construction (M4 slice 3, `forward_shield.rear_construction`, PROTOTYPE judgment): a gusset plate at every truss node in its spoke's plane, a dark rib on each Crown bay partition and one ochre service hatch per bay on the housing aft plate (the ring service-cover ochre), and (S04 slice 2, `brow_panel_joints`) the Bow Shield's replaceable-panel joints as dark grooves on the skin's aft face: radial joints 10° either side of every spoke, splitting each truss bay into thirds, and hoop joints midway between the truss rings at r 11.2, 20, 30 and 38 m, broken round each spoke's forward chord. Every replaceable panel carries two ochre handling fixtures on its centre line (S04 2026-10-31, `brow_panel_fixtures`: a post and a target flange at a quarter and three quarters of each hoop band, off the truss rings, 0.30 m from every truss member; 216 in all) so the Bow Shield crawler or the crew can lift a panel out and set a new one in; grip interface and loads OPEN. All of it stays inside the truss envelope (`rear_construction_screen`); joint, rib and hatch sizing and the way to the energy stores are OPEN.
 - **Structure and thermal:** a 12-node thrust ring and three longitudinal trussed
-  thermal blades (the BASELINE production direction), each the owner's equivalent
-  rectangle 182.149 × 30.5 m between r 6.5 and 37 m with root booms and four bay stays.
+  thermal blades (the BASELINE production direction), each drawn 172.27 × 30.5 m between r 6.5 and 37 m (the owner's equivalent
+  rectangle of 182.149 m less the L2 section) with root booms and four bay stays.
   The blades are not thermally rigid (AFT-009). Each has a cooler root transition row,
   nine 0.125 m non-emitting bay joints in the sheet with guided sliding shoes and bellows
   on its feed and return trunks, and a single axial datum at the aft root boom carried
@@ -147,8 +152,8 @@ are not modeled; the ring sectors carry only rough PROTOTYPE interior blocking.
   corridor and capture-ring interfaces are unchanged. The EVA airlock has two floodlights beside its hatch.
   White position strobes mark the extremities: four sit flush in the shield rim girder at the bisectors
   between Crown bays, inside the 90 m diameter, and three sit on the aft RCS pods.
-  Primary navigation sensors (slice 3, `nav_sensors`): three star-tracker heads on pedestals on the hull at X 10 m, one at each
-  radiator bisector (90°, 210°, 330°), clear of the survival masts and trackers at X 30–38 m. Each has a sun baffle, a radial
+  Primary navigation sensors (slice 3, `nav_sensors`): three star-tracker heads on pedestals on the hull at X −12.3 m, one at each
+  radiator bisector (90°, 210°, 330°), clear of the survival masts and trackers. Each has a sun baffle, a radial
   boresight and a coarse sun sensor on its pedestal's forward face. The boresights are 120° apart, so with a 40° sun exclusion the
   sun can blind at most one head and two always see stars (`nav_screen`: the whole sky checked); each head's 30° stray-light cone meets
   no blade, ring, shield, hull or plume. FOV, exclusion and size are typical flight values, not requirements.
@@ -267,8 +272,8 @@ it into the production frame (AFT at -L/2; the WSI frame is shifted -33.244 m; t
 
 Reference values: departure 16,356 t, dry 5,815 t, loaded propellant 10,541 t (usable 10,334 t), structure 1,811.5 t installed
 (1,764.3 t members and joints + casing and ring structure) plus R3 fittings 110 t and the hardening rows, tankage 1,458 t, body 355.99 m
-(nozzle exit to shield face; 367.99 m with the Lance, the owner-approved DEV-12 over the Drive 360 m envelope; about 387.7 m overall
-hardware with the Vertex cluster overhang, DEV-10; outermost hardware envelope about 389.7 x 90.0 m), 21.8 MN, 0.136-0.369 g, burns of
+(nozzle exit to shield face; 367.99 m with the source's 12 m Lance, the owner-approved DEV-12 over the Drive 360 m envelope; the
+overall length of the built ship is in the Overview, DEV-10), 21.8 MN, 0.136-0.369 g, burns of
 36.9 / 28.7 / 22.4 / 17.4 days, 0.016 c, crew 12. TD-F bypass collar, CFRP-HM longerons, Al-Li frames, Ti fittings, T-A farm of 13
 vessels (x 76.0-171.1), three radiator blades at 30/150/270 deg. The farm insulation is T1-B (owner 2026-12-04, register FT-11): 50
 IMLI-class layers at 20 K, an inner blanket and support intercepts on the helium-3 vessels, cryocooler input 1.19 MW, LOW +90 kW with one
@@ -349,68 +354,66 @@ added part carries `configuration` (CANDIDATE), `protection_credit = none` and a
 
 | Quantity | Current source | Implemented proxy |
 | --- | --- | --- |
-| Body | 220–360 m overall length including the Dust Lance (top raised to 360 m in 02_SHIP_INPUTS for the radiator zones, 2026-11-01; 289.5 m body + 12 m Lance = 301.5 m), WORKING; 12–14 m central body, BASELINE (not the maximum width); legacy station radii SUPERSEDED | 289.5 m body (`ship.length.value`, scope BODY_AFT_TO_SHIELD_FACE) / 13 m selections, PROTOTYPE; overall 301.5 m = body + `forward_defense.dust_lance.length`, checked against the envelope; 6.0 m casing under the blades (blade root r 6.5 m less the 0.5 m member clearance; 12 m BASELINE minimum body) |
+| Body | 220–360 m overall length including the Dust Lance (top raised to 360 m in 02_SHIP_INPUTS for the radiator zones, 2026-11-01; the owner accepted the longer ship as DEV-12), WORKING; 12–14 m central body, BASELINE (not the maximum width); legacy station radii SUPERSEDED | 355.99 m body (`ship.length.value`, scope BODY_AFT_TO_SHIELD_FACE) / 13 m selections, PROTOTYPE; 367.99 m with the source's 12 m Lance, 390 m with the built front pulled in, 430.5 m extended; 6.0 m casing under the blades (blade root r 6.5 m less the 0.5 m member clearance; 12 m BASELINE minimum body) |
 | Crew | **Design crew 12** (rated design occupancy, LOCKED by the owner 2026-11-08, 02!A42, 12!A14): the ship, its habitat, life support, refuge and couches are designed for twelve. Story manifest six, LOCKED (02!A5): only six people are aboard in the tale, and that never sizes a system (20 m³ usable per design person, 40 m³ per story person, DERIVED) | 1.8 m orange human scale annotation; 12 bunks and 12 aft couches as blocking |
 | Habitat | Two rigid counter-rotating rings, fixed diameter, ±4 rpm, BASELINE; outer radius 30 m, occupied floor radius 28 m, working mass depth 2 m, WORKING; ring-equivalent COM 27 m, 0.501 g at the floor, DERIVED; 330 t rotating mass (165 t per ring; ~20 t of the 180 t water moved to the stationary refuge, Q32), PROVISIONAL; I 120.285e6 kg·m², H 50.38 MN·m·s, 23.45 kW combined peak spin power, 2.427 MN axial load per ring at 1.5 g (~405 kN per spoke), residual-momentum target 50.38 kN·m·s (0.1 %), DERIVED; six spokes per ring at 60° (three crew, three structural/service) of 1.2–1.5 m depth, ring-plane spacing 6 m, ring/radiator-spar clearance ≥ 1.5 m, WORKING; rim axial deflection ≤ 0.05 m is an FEA target | Two `Rotor_n` rings with PROTOTYPE frame r 24.5–30 m × 4 m (its construction relief inset, never proud of it: 24 segments of 15°, 0.08 m rim joints, 0.30 m webs, 0.35 m sector flank frames, cassettes inset 0.04 m with 0.025 m covers, service nodes ±4° to r 27.2 m, a 0.60 × 0.02 m rim band), six spokes (twin rails, 1.30 m deep, PROTOTYPE inside the WORKING 1.2–1.5 m) and three sectors each; ring A's aft sweep is 1.5 m ahead of the leading spar front (nominal, cold); ring rotation at 24 fps; ring section, spoke section, frame and flexible modes OPEN (08!A53, OD-016) |
 | Pressurized sectors | 400–460 m³ gross across the occupied sectors of both rings, BASELINE; the torus is not a pressure vessel, BASELINE; fixed interior orientation (radial floor in coast, aft burn couches), WORKING | Six `WF_RING_SECTOR` instances, r 25.0–28.7 m × 3.5 m, 11.93° arc solved from 72.383 m³ gross each (434.298 m³ total), each a 0.05 m pressure skin inside that envelope (67.18 m³ inside it) opened under its crew tube by the 1.6 m overhead hatch (HUM-001 zone 5); deck at r 28 m, floor radially outward; furniture OPEN |
 | Habitat volume | 230–260 m³ usable, BASELINE; 240 m³ working usable, 120 m³ per ring, the three functions mirrored in both rings, 80 m³ Garden distributed in both rings, WORKING | One sector of each function per ring (PROTOTYPE); one rough interior component per function with 40 m³ usable inside 57.9 m³ deck-to-overhead; rooms OPEN |
 | Cabin atmosphere | 80 kPa, 25 % O2 / 75 % N2 dry-gas, BASELINE; 20 kPa O2, dry-gas approximation, DERIVED; CO2 0.3 % target / 0.5 % upper working limit and RH 40–50 %, WORKING; no pure-O2 nominal cabin, BASELINE; lower-pressure high-O2 suit with pre-breathe/airlock protocol, WORKING; anti-biofilm wetted surfaces and sensor-rich fluid cartridges, WORKING; tolerances, emergency O2, suit pressure/composition, decompression protocol, coating chemistry and cartridge life OPEN | Data and checks only; no geometry |
 | Operating states | COAST, HIGH_POWER BASELINE; LOW_THRUST (≤ 0.1 g rotating), EVA (rings may keep rotating), DOCKED (rings stopped and locked, radiators fixed) WORKING; DAMAGED OPEN | Six buildable presets of the one vehicle |
-| Service | EVA airlock and 2 docking ports on the stationary structure; one stationary refuge rated for 12 near the stationary transfer hub, reachable with the rings rotating or stopped, ≥ 20 g/cm², ~4 m³ per person and ~50–60 m³ in total, inside ~20 t of the 180 t water (Q31, Q32), WORKING; both ports share one androgynous soft-capture standard with a ~1.6 m clear passage, a larger structural capture ring (diameter OPEN) and a ~3 m keep-out corridor with radial approach through the ring-B/shield gap in DOCKED (Q33), WORKING; the docking path must clear the permanent ring and radiator envelope (D1) | PROTOTYPE service zone ahead of ring B: radial airlock (X 111.85 m) and ports (X 109.40 m, datumed to FWD because their forward bound is the shield truss; angles 195° (`Dock_Primary`, the primary boarding port) and 315° (`Dock_Service`)); annular refuge X 104.15–106.95 m around the spine core, cavity r 1.10–2.89 m (53.85 m³, 4.49 m³ per person) inside a 0.20 m water-equivalent shell (~19.5 t, inside the ~20 t allocation); both ports have a 0.80 m clear radius (1.6 m passage) in a 0.85 m fitting and an identical PROTOTYPE capture ring (r 1.40 m, 0.05 m deep, tip r 6.85 m, inside the 7 m body maximum by ~8 mm); a 3.0 m radial docking corridor (X 106.4–112.4 m) from each port out to the 45 m shield radius is checked against the ring sweeps (3.20 m to ring B), the blade front (15.00 m), the other corridor, the airlock, and the shield truss, rim, Crown housing, sector keels, hoops and ties (1.66 m to the keels); every pair of fittings clears by 0.15 m or more, the capture rings by 0.24 m or more. The corridor radius is compared with the 3 m figure (it also holds as a width). The capture-ring diameter and mechanism stay OPEN (`service.docking.capture_ring`). `Dock_Primary` is a hollow route (HUM-001 zones 1–2, `[human_entry]`, PROTOTYPE; 15!A86, 14!A32): see Hull and service fittings. |
-| Structure | 12-node aft ring and 8 m transition to three sectors plus spine; the spine ends at the forward reactor/shadow-shield bulkhead and the three outer sectors bypass the core, common region and manifold to the aft thrust ring, WORKING (06!A47, 15!A72) | 12 m ring OD, 2 m axial depth, 1 m radial depth, 2.5 m hub from WORKING inputs; 1.75 m prototype spine diameter aft, widening over a 0.30 m cone (X 71.05–71.35) to a 1.90 m core that carries the 1.6 m crew trunk in its bore (HUM-001 zones 2–3), both inside the 1.5–2 m envelope, X −89.8 to 118.5, on a PROTOTYPE r 2.0 m terminated hub (15!G70, G72); bulkhead sizing and load shares OPEN (07!H16) |
+| Service | EVA airlock and 2 docking ports on the stationary structure; one stationary refuge rated for 12 near the stationary transfer hub, reachable with the rings rotating or stopped, ≥ 20 g/cm², ~4 m³ per person and ~50–60 m³ in total, inside ~20 t of the 180 t water (Q31, Q32), WORKING; both ports share one androgynous soft-capture standard with a ~1.6 m clear passage, a larger structural capture ring (diameter OPEN) and a ~3 m keep-out corridor with radial approach through the ring-B/shield gap in DOCKED (Q33), WORKING; the docking path must clear the permanent ring and radiator envelope (D1) | PROTOTYPE service zone ahead of ring B: radial airlock (X 100.86 m) and ports (X 98.41 m, datumed to FWD because their forward bound is the shield truss; angles 195° (`Dock_Primary`, the primary boarding port) and 315° (`Dock_Service`)); annular refuge X 73.16–75.96 m around the spine core, cavity r 1.10–2.89 m (53.85 m³, 4.49 m³ per person) inside a 0.20 m water-equivalent shell (~19.5 t, inside the ~20 t allocation); both ports have a 0.80 m clear radius (1.6 m passage) in a 0.85 m fitting and an identical PROTOTYPE capture ring (r 1.40 m, 0.05 m deep, tip r 6.85 m, inside the 7 m body maximum by ~8 mm); a 3.0 m radial docking corridor (X 95.4–101.4 m) from each port out to the 45 m shield radius is checked against the ring sweeps (3.20 m to ring B), the blade front (15.00 m), the other corridor, the airlock, and the shield truss, rim, Crown housing, sector keels, hoops and ties (1.66 m to the keels); every pair of fittings clears by 0.15 m or more, the capture rings by 0.24 m or more. The corridor radius is compared with the 3 m figure (it also holds as a width). The capture-ring diameter and mechanism stay OPEN (`service.docking.capture_ring`). `Dock_Primary` is a hollow route (HUM-001 zones 1–2, `[human_entry]`, PROTOTYPE; 15!A86, 14!A32): see Hull and service fittings. |
+| Structure | 12-node aft ring and 8 m transition to three sectors plus spine; the spine ends at the forward reactor/shadow-shield bulkhead and the three outer sectors bypass the core, common region and manifold to the aft thrust ring, WORKING (06!A47, 15!A72) | 12 m ring OD, 2 m axial depth, 1 m radial depth, 2.5 m hub from WORKING inputs; 1.75 m prototype spine diameter aft, widening over a 0.30 m cone (X 60.06–60.36) to a 1.90 m core that carries the 1.6 m crew trunk in its bore (HUM-001 zones 2–3), both inside the 1.5–2 m envelope, to the forward mount at X 172.9, on a PROTOTYPE r 2.0 m terminated hub (15!G70, G72); bulkhead sizing and load shares OPEN (07!H16) |
 | Propulsion | One core, common region, manifold, four magnetic channels and nozzles, no plasma pipes, 25% nominal share, LOCKED; convergence throat, 2 A/B optical sources along −X, one distributor and 4 lattice gates, WORKING; two independent chicaned A/B routes with no shared combiner, cold-side lasers and robotic hot-side cartridges, WORKING (06!A55, 15!A73, A83); optical power, wavelength, gate response, optical-lattice coupling and the throat field profile OPEN | Four linked nozzle instances; smooth r 0.65 m flux-domain paths; solid common and throat plasma; WORKING throat (1.5 m long, ~2.4 m waist radius), PROTOTYPE lattice sectors, seed coils, lasers and gate optics, and per route a dog-leg bore through the hub and shield, a splitter in the shield-to-core gap, two corridor legs outside the primary cage and two distributor-head cartridges in lattice gaps (four heads in the one logical distributor; screened for zero open sight lines from the core to cold optics) (`[drive_manifold]`); `DRIVE_MANIFOLD_CTRL` normalized 0–1 controls saved drive-off; N1 +Y+Z, N2 −Y+Z, N3 +Y−Z, N4 −Y−Z (the EYE facet order, WORKING: 06!A48, 15!A71), carried by `Nozzle_0k`, its channel, gate Lk and `IF_*` names; the 20/30/20/30 `WF_MANIFOLD_IMBALANCE` is a yaw couple; `WF_FLUX_CHANNEL_FAIL` isolates the failed channel and derates its diametric opposite, so the surviving diagonal pair flies at about 50% thrust (WORKING: 06!A51, 15!A76); nozzle vector limits ±5° WORKING and ±8° DIAGNOSTIC are rig limits and preview cones only, with no keyed vector pose and the electromagnetic/mechanical authority OPEN |
-| Drive hardware | Conventional nanoengineered HTS (REBCO-descended, flux pinning) seed/manifold/nozzle coils beneath the Fiji amplification, independently energized; replaceable graded W/UHTC plasma-facing shell on the core, throat and nozzle-adjacent hot structures; separately solved cryogenic storage and feed, not hidden in the reactor mass; all WORKING (05!A37:A39, 06!A44:A46, 98!A56:A57, 14!A22). Core stack 0.12–0.15 m and throat stack 0.08–0.10 m (Q17); pickups on the nozzle's warm structural yoke, never on the windings or the axis (Q18); dog-leg sleeves with thermal intercepts and no straight core-to-tank sight line (Q19); separate D, ³He, hydrogen and water inventories, D and ³He metered into the core and hydrogen injected downstream before the manifold (Q20, 06!A53:A54); all WORKING (15!A66:A69). Coil current density, temperature, stress, quench and radiation life (OD-024), PFC material, heat flux, erosion, module size and replacement interval (OD-025), and tank layout, temperatures, fuel split, boil-off and refrigeration (OD-026) OPEN | `PFC_LINER_CORE` (r 3.8 m, 0.15 m, 5 × 12 modules) and `PFC_LINER_THROAT` (0.10 m, 2 × 12) in their own refractory material; 0.02 m `PFC_NOZZLE_STRIKE_02/03` local strike modules on the two throat-side nozzle coil inner faces (Q40; magnetic standoff elsewhere, liner performance unknown); seed and nozzle coils keep PROTOTYPE geometry, with the HTS designation only in their `conductor_*` properties; no liner on a spine side, since the plasma is solid; a warm `Nozzle_Yoke_*` (0.08 m shell, 0.30 m wide, 0.05 m off the coil, four straps) around each nozzle's inlet coil carries `Nozzle_Pickup_*` to the thrust ring; the tanks are assigned to deuterium, helium-3 and two hydrogen families; `CRYO_FEED_LINE_01–02` (D, ³He; r 0.08 m) run from the tank aft caps to the core forward face, and `CRYO_FEED_LINE_03–04` (hydrogen) along an r 5.4 m corridor to `H2_INJECTION_RING` (r 3.8 m) around the common region at X −101.5, before the manifold; every line steps through a staggered dog-leg sleeve in the shadow shield, so no straight core-to-tank sight line exists (screened), with OPEN `IF_CRYO_FEED_*` and `IF_H2_INJECTION` interfaces; all sizes PROTOTYPE (`[drive_hot_section]`). Nozzle construction (propulsion detail, PROTOTYPE `casing_*`/`service_*` keys, `drive_hot_section.nozzle_construction`/`nozzle_services`): each yoke ring is closed into a warm coil casing (`Nozzle_Casing_Walls`, side walls from the coil inner face to the yoke, none on the exit and inlet coils' outer sides) split into four bolted segments (`Nozzle_Casing_Flanges`, dark, midway between the straps), each with a robotic handling post (`Nozzle_Handling_Posts`); two ochre `Nozzle_Inspection_Covers` on each strike-module casing (coils 2, 3) serve the condition-based inspection (06!A56); per nozzle a service header 30° from the pickup strap (`Nozzle_Service_Leads/Cryogen/Coolant_*`: HTS leads and coil cryogen to all four casings, strike-module coolant to coils 2, 3, bayonet `Nozzle_Service_Bosses_*`) runs on as an umbilical beside the pickup strut, aft of the thrust ring and along the hub web to `IF_NOZZLE_SERVICE_0n` at the thrust hub; the pickups seat in pin-jointed `Nozzle_Pickup_Lug_*`/`Nozzle_Ring_Lug_*`. Nothing enters a coil bore, the exhaust or the space aft of the exit plane; the services clear the other nozzles, flux domains, ring chords, webs, pickups and straps by ≥ 0.15 m (screened, min 0.22 m). Coil loads and supports, lead currents, cryogen and temperatures (OD-024), strike-module coolant, heat flux and life (OD-025) and the services past the hub OPEN |
+| Drive hardware | Conventional nanoengineered HTS (REBCO-descended, flux pinning) seed/manifold/nozzle coils beneath the Fiji amplification, independently energized; replaceable graded W/UHTC plasma-facing shell on the core, throat and nozzle-adjacent hot structures; separately solved cryogenic storage and feed, not hidden in the reactor mass; all WORKING (05!A37:A39, 06!A44:A46, 98!A56:A57, 14!A22). Core stack 0.12–0.15 m and throat stack 0.08–0.10 m (Q17); pickups on the nozzle's warm structural yoke, never on the windings or the axis (Q18); dog-leg sleeves with thermal intercepts and no straight core-to-tank sight line (Q19); separate D, ³He, hydrogen and water inventories, D and ³He metered into the core and hydrogen injected downstream before the manifold (Q20, 06!A53:A54); all WORKING (15!A66:A69). Coil current density, temperature, stress, quench and radiation life (OD-024), PFC material, heat flux, erosion, module size and replacement interval (OD-025), and tank layout, temperatures, fuel split, boil-off and refrigeration (OD-026) OPEN | `PFC_LINER_CORE` (r 3.8 m, 0.15 m, 5 × 12 modules) and `PFC_LINER_THROAT` (0.10 m, 2 × 12) in their own refractory material; 0.02 m `PFC_NOZZLE_STRIKE_02/03` local strike modules on the two throat-side nozzle coil inner faces (Q40; magnetic standoff elsewhere, liner performance unknown); seed and nozzle coils keep PROTOTYPE geometry, with the HTS designation only in their `conductor_*` properties; no liner on a spine side, since the plasma is solid; a warm `Nozzle_Yoke_*` (0.08 m shell, 0.30 m wide, 0.05 m off the coil, four straps) around each nozzle's inlet coil carries `Nozzle_Pickup_*` to the thrust ring; the tanks are assigned to deuterium, helium-3 and two hydrogen families; `CRYO_FEED_LINE_01–02` (D, ³He; r 0.08 m) run from the tank aft caps to the core forward face, and `CRYO_FEED_LINE_03–04` (hydrogen) along an r 5.4 m corridor to `H2_INJECTION_RING` (r 3.8 m) around the common region (X −158.5), before the manifold; every line steps through a staggered dog-leg sleeve in the shadow shield, so no straight core-to-tank sight line exists (screened), with OPEN `IF_CRYO_FEED_*` and `IF_H2_INJECTION` interfaces; all sizes PROTOTYPE (`[drive_hot_section]`). Nozzle construction (propulsion detail, PROTOTYPE `casing_*`/`service_*` keys, `drive_hot_section.nozzle_construction`/`nozzle_services`): each yoke ring is closed into a warm coil casing (`Nozzle_Casing_Walls`, side walls from the coil inner face to the yoke, none on the exit and inlet coils' outer sides) split into four bolted segments (`Nozzle_Casing_Flanges`, dark, midway between the straps), each with a robotic handling post (`Nozzle_Handling_Posts`); two ochre `Nozzle_Inspection_Covers` on each strike-module casing (coils 2, 3) serve the condition-based inspection (06!A56); per nozzle a service header 30° from the pickup strap (`Nozzle_Service_Leads/Cryogen/Coolant_*`: HTS leads and coil cryogen to all four casings, strike-module coolant to coils 2, 3, bayonet `Nozzle_Service_Bosses_*`) runs on as an umbilical beside the pickup strut, aft of the thrust ring and along the hub web to `IF_NOZZLE_SERVICE_0n` at the thrust hub; the pickups seat in pin-jointed `Nozzle_Pickup_Lug_*`/`Nozzle_Ring_Lug_*`. Nothing enters a coil bore, the exhaust or the space aft of the exit plane; the services clear the other nozzles, flux domains, ring chords, webs, pickups and straps by ≥ 0.15 m (screened, min 0.22 m). Coil loads and supports, lead currents, cryogen and temperatures (OD-024), strike-module coolant, heat flux and life (OD-025) and the services past the hub OPEN |
 | EYE | Four facets, LOCKED; F1 +Y+Z, F2 −Y+Z, F3 +Y−Z, F4 −Y−Z, BASELINE; 2.5 m aperture and 8 m baseline, WORKING; recessed into protected wells in the fixed shield (14!A4, Eye 40!A20), WORKING; window/shutter/baffle solution OPEN (OD-020); FOV OPEN | `EYE_Facet_01–04` follow the facet map, faces 2.0 m below the shield face in Ø 3.5 m wells (PROTOTYPE); `EYE_Shared_Mount` is a ring with a 1.15 m bore around the shield spine column; no fifth sensor; the wells sit in the flat hub, so the facets stay 2.0 m below the local face; each well has a coaxial open port in the disruptor layer of RADIUS 2.25 m (Ø 4.50 m; Eye 45 FD-A04, S&E 50 AG-A04, WORKING interpretation, `forward_defense.eye_wells.outer_port`), which is also the smallest that adds no vignetting inside the well's own unvignetted field; `validate` keeps the modelled port from shrinking below it. Q43 keeps these four separate open ports (15!A107, Eye 40!A35, ACCEPTED / vulnerability OPEN); a replaceable window cartridge `EYE_Window_0j` sits 0.4 m ahead of each facet inside its well, r 1.35 m, the unvignetted footprint at its station (owner 2026-11-05; `forward_shield.window_radius`), and two armoured eyelid leaves `EYE_Shutter_0j_A/B` part tangentially at the well mouth under the layer (FD-E03, AG-007; PROTOTYPE, mechanism and erosion life OPEN, OD-020); closed, they lap 0.05 m at an overlapping seam with leaf B one leaf thickness forward (FD-B10, PROTOTYPE; latch, jam and erosion are prototypes only); no second exposed transparent pane is added. Wells are placed at `forward_defense.eye_wells.centre_radius_m` (14!A28); B_array 8 m is the WORKING r4 calibration input only; geometric baselines follow the placement radius (opposite 2r, adjacent √2 r, rig `forward_defense.shield.eye_baselines`) and the coherent baseline `eye.coherent_baseline` is OPEN (FD-A03, AG-A03); the r16/r24 placement study is below; the saved model carries r30 with hexagonal EYE shells (Eye layout switch and EYE shell, user 2026-10-29). |
-| Forward shield | ~90 m fixed shield with recessed EYE wells, WORKING (14!A4); WORKING targets: a shallow forward-convex/conical profile with ~3 m crown depth over 45 m radius backed by a ~3–4 m truss (Q3), carried into all three longitudinal sectors as well as the hub (Q1), behind full-area disruptor layer(s) (FWD1); wells Ø 3.5 × 2.0 m at r ~4 m (Q3); 15 m ring and 8 m radiator shadow margins; thickness, material stack and mass OPEN (15!A35, OD-014); attitude limit OPEN (OD-015) | `[forward_shield.prototype]`: 0.10 m display skin on a conical face (flat to r 7.4 m, linear cone to the sourced ~3 m crown depth at r 45 m; the depth is read from `forward_defense.shield_profile`), a 3.5 m two-chord truss of constant axial depth (inside the owner's 3–4 m; hub ring r 7.0–7.4 m at X 118.9–122.4 m, rim girder r 44.5–45.0 m with its aft face at X 115.9 m), 12 spokes and three truss rings. Load path (PROTOTYPE, 14!H15, 15!I30; Q1): hub path `Shield_Spine_Column` (r 1.0 m, X 118.5–122.5 m) from the Momentum Spine's forward end to the hub plate plus four radial `Shield_Mount_Strut_01–04` at X 121.0 m to the hub ring; sector path three `Shield_Sector_Keel_n` (r 5.0 m at 30°/150°/270°, the sourced sector radius and azimuths of 07!A10, A13; rail r 0.15 m; X 83.65–118.4 m, from ahead of ring B to behind the hub truss; hoops at both ends) and nine `Shield_Sector_Tie_n_*` (r 0.20 m; one to the hub ring and one to each adjacent truss spoke at the first truss ring) through derived hull openings. Disruptor (FWD1): `Disruptor_Layer_01`, a conical layer 2.0 m ahead of the face (0.05 m display thickness, X 124.5 m at the hub, 111.5 m at the rim) carried on 60 posts at truss nodes, with four EYE ports, the Lance hole and twelve Crown ports (1.42 % of the disc open, DIAGNOSTIC); layer count, thickness and spacing OPEN. Every object carries its HSFP design class (`forward_shield.design_classes`, 98!A58). Q45 bypass collar (`forward_defense.bypass_collar`, WORKING principle 15!A99, 07!A57; geometry PROTOTYPE, FEA and mass OPEN): per sector a two-chord girder `Bypass_Chord_n_Outer/Inner` (r 35 m on the Bow Shield's outer truss ring and r 33 m, 2.8 m outside the ring sweep, 9.8 m inside the shield edge) with verticals and diagonals from the Bow Shield truss aft face (X 116.5 m) aft to a frame centred in the blade-front / ring-A slot (X 72.02 m, 0.675 m to each); hoops at that frame, between the ring sweeps (X 78.05 m) and at the keel aft ends (X 83.65 m); `Bypass_Aft_Spoke_n` from the inner chord down to the sector rails, which continue 0.67 m forward of the cage end (`Bypass_Rail_Extension_n`), and `Bypass_Keel_Tie_n` from each keel aft end out to the collar, both through derived hull openings. The Bow Shield now reaches the primary sectors round the rotor bay as well as through the hub path; the spine shares loads (Q1, Q45). |
+| Forward shield | ~90 m fixed shield with recessed EYE wells, WORKING (14!A4); WORKING targets: a shallow forward-convex/conical profile with ~3 m crown depth over 45 m radius backed by a ~3–4 m truss (Q3), carried into all three longitudinal sectors as well as the hub (Q1), behind full-area disruptor layer(s) (FWD1); wells Ø 3.5 × 2.0 m at r ~4 m (Q3); 15 m ring and 8 m radiator shadow margins; thickness, material stack and mass OPEN (15!A35, OD-014); attitude limit OPEN (OD-015) | The conical shield of the source, with its stations relative to the FWD datum; the dome, layers and lances built ahead of it are under "Front of the ship" above, and the PSA record replaces the keel, tie and collar members named here. `[forward_shield.prototype]`: 0.10 m display skin on a conical face (flat to r 7.4 m, linear cone to the sourced ~3 m crown depth at r 45 m; the depth is read from `forward_defense.shield_profile`), a 3.5 m two-chord truss of constant axial depth (inside the owner's 3–4 m; hub ring r 7.0–7.4 m, rim girder r 44.5–45.0 m with its aft face at X 171.4 m), 12 spokes and three truss rings. Load path (PROTOTYPE, 14!H15, 15!I30; Q1): hub path `Shield_Spine_Column` (r 1.0 m) from the Momentum Spine's forward end to the hub plate plus four radial `Shield_Mount_Strut_01–04` to the hub ring; sector path three `Shield_Sector_Keel_n` (r 5.0 m at 30°/150°/270°, the sourced sector radius and azimuths of 07!A10, A13; rail r 0.15 m, from ahead of ring B to behind the hub truss; hoops at both ends) and nine `Shield_Sector_Tie_n_*` (r 0.20 m; one to the hub ring and one to each adjacent truss spoke at the first truss ring) through derived hull openings. Disruptor (FWD1): `Disruptor_Layer_01`, a conical layer 2.0 m ahead of the face (0.05 m display thickness) carried on 60 posts at truss nodes, with four EYE ports, the Lance hole and twelve Crown ports (1.42 % of the disc open, DIAGNOSTIC); layer count, thickness and spacing OPEN. Every object carries its HSFP design class (`forward_shield.design_classes`, 98!A58). Q45 bypass collar (`forward_defense.bypass_collar`, WORKING principle 15!A99, 07!A57; geometry PROTOTYPE, FEA and mass OPEN): per sector a two-chord girder `Bypass_Chord_n_Outer/Inner` (r 35 m on the Bow Shield's outer truss ring and r 33 m, 2.8 m outside the ring sweep, 9.8 m inside the shield edge) with verticals and diagonals from the Bow Shield truss aft face aft to a frame in the slot between the LOW section and ring A; hoops at that frame, between the ring sweeps and at the keel aft ends; `Bypass_Aft_Spoke_n` from the inner chord down to the sector rails, which continue 0.67 m forward of the cage end (`Bypass_Rail_Extension_n`), and `Bypass_Keel_Tie_n` from each keel aft end out to the collar, both through derived hull openings. The Bow Shield now reaches the primary sectors round the rotor bay as well as through the hub path; the spine shares loads (Q1, Q45). |
 | Dust Lance and field | Central ~12 m structural/field mast with a replaceable sacrificial tip, r 1.0 → 0.25 m with a ~1.5 m tip cartridge, WORKING (Q2; not the only first-contact surface); material and detailed taper OPEN (OD-017); pre-energized elongated axial/cusp-like diversion field for charged/ionized debris only, neutral dust not diverted (LOCKED, Eye 40!A22): on in COAST, LOW_THRUST, HIGH_POWER and FIRST_IGNITION, off in DOCKED and EVA unless threat procedures require it (Q4, WORKING, `forward_defense.field_states`; the 10,000 m³ stays DIAGNOSTIC); strength, coils and power OPEN (OD-018); regenerative shield, repair rate OPEN (OD-019) | Lance 12.0 m (r 1.0 → 0.25 m) with a 1.5 m replaceable tip cartridge (the sourced values, read from `forward_defense.dust_lance`), rooted on the shield spine column; the field is shown as `Field_Zone`, one translucent closed surface of revolution from the shield face to the Lance tip, pinched onto the Lance (0.30 m clearance) at both ends, 12.0 m long and about 9.8 m across at its widest (aspect 1.23, displayed volume ~470 m³, a display metric that is not the 10,000 m³ DIAGNOSTIC study volume); it is hidden when `field_on` is 0 or `field_strength` is 0. The presets take `field_on` and `field_strength` from `forward_defense.field_states` (Q4); OQ-F3 is closed. 4 × 24 damage cells as display states; no field strength or repair rate is modelled |
-| Aegis Dustbreak Crown | Concealed annular close-in defense behind the shield rim: twelve protected bays at 30°, housing ~41–44.5 m, normal engaged hardware inside r ~45 m moving mainly forward, up to four cooperating sectors (Q5, Q6), sector carriages, armoured shutters, mixed effectors, WORKING (14!A19:H21); local sector/sub-array coherence, full-ring ~90 m phasing DIAGNOSTIC (Q7); ~25 t Crown suballocation inside the 100 t forward-protection envelope, never additive, and the 20 MJ pulse banks distributed at the Crown sectors and counted inside it (Q8, Q9); canisters seed a pre-positioned Dustbreak Veil (WORKING; parameters OPEN); engagement boundary LOCKED doctrine, OPEN performance (Eye 40!A28); N_crown 4, 250 kJ at 5 Hz, 20 MJ store WORKING; radius, count, travel, shutters, effector mix, mass and power OPEN (OD-021) | housing r 41.0–44.5 m (the rim girder is its outer wall), X 116.44–119.44 m inside the conical truss; 12 bays at 30°, each with a shutter under its skin window, a carriage (2.0 × 1.2 × 1.0 m), one Ø 0.6 m emitter and one launcher tube, all PROTOTYPE. Engagement translates the four bays around `crown_azimuth` forward 2.949 m (derived: muzzles end 0.15 m ahead of the layer) through their skin windows (r 42.0–43.5 m × 3.0 m) and small disruptor ports; the shutters slide 3.1 m tangentially. Q44 (15!A108, Eye 40!A36): each layer port is only the carriage footprint plus clearance (r 42.0–43.5 m × 1.3 m, 23.4 m² for all twelve instead of 54 m²) behind a normally closed armoured `Crown_Port_Cover_nn` (1.6 × 1.4 × 0.05 m, 0.15 m aft of the layer) that slides 1.4 m tangentially with its skin shutter; the carriages move only forward in fixed bays, so the ports stay aligned, and the covers clear the posts, the stowed muzzles and the field zone (audited in `forward_shield.validate`). Exact apertures, cover cycle and firing round the rim stay OPEN (OD-021). No radial travel: the largest Crown hardware radius is 43.353 m, inside the 45 m limit and the 41–44.5 m housing band are met as hard checks. |
+| Aegis Dustbreak Crown | Concealed annular close-in defense behind the shield rim: twelve protected bays at 30°, housing ~41–44.5 m, normal engaged hardware inside r ~45 m moving mainly forward, up to four cooperating sectors (Q5, Q6), sector carriages, armoured shutters, mixed effectors, WORKING (14!A19:H21); local sector/sub-array coherence, full-ring ~90 m phasing DIAGNOSTIC (Q7); ~25 t Crown suballocation inside the 100 t forward-protection envelope, never additive, and the 20 MJ pulse banks distributed at the Crown sectors and counted inside it (Q8, Q9); canisters seed a pre-positioned Dustbreak Veil (WORKING; parameters OPEN); engagement boundary LOCKED doctrine, OPEN performance (Eye 40!A28); N_crown 4, 250 kJ at 5 Hz, 20 MJ store WORKING; radius, count, travel, shutters, effector mix, mass and power OPEN (OD-021) | housing r 41.0–44.5 m (the rim girder is its outer wall), 3.0 m deep inside the conical truss; 12 bays at 30°, each with a shutter under its skin window, a carriage (2.0 × 1.2 × 1.0 m), one Ø 0.6 m emitter and one launcher tube, all PROTOTYPE. Engagement translates the four bays around `crown_azimuth` forward 2.949 m (derived: muzzles end 0.15 m ahead of the layer) through their skin windows (r 42.0–43.5 m × 3.0 m) and small disruptor ports; the shutters slide 3.1 m tangentially. Q44 (15!A108, Eye 40!A36): each layer port is only the carriage footprint plus clearance (r 42.0–43.5 m × 1.3 m, 23.4 m² for all twelve instead of 54 m²) behind a normally closed armoured `Crown_Port_Cover_nn` (1.6 × 1.4 × 0.05 m, 0.15 m aft of the layer) that slides 1.4 m tangentially with its skin shutter; the carriages move only forward in fixed bays, so the ports stay aligned, and the covers clear the posts, the stowed muzzles and the field zone (audited in `forward_shield.validate`). Exact apertures, cover cycle and firing round the rim stay OPEN (OD-021). No radial travel: the largest Crown hardware radius is 43.353 m, inside the 45 m limit and the 41–44.5 m housing band are met as hard checks. |
 | Defense power and heat | Crown normal/heavy 5/10 MW optical, 10/20 MW electrical, 5/10 MW heat (WORKING), extreme 20/40/20 MW (DIAGNOSTIC) (Eye 20!A9:G16); 20 MJ pulse store; planning bands 15–30 / 30–50 / 50–80 MW with the heat routed to the warm ~450 K stationary loop, never directly to the hot blades (Q10; warm-loop area OPEN); field services 0.5–2 MW OPEN; root-calibration margin 71.8 MW (DIAGNOSTIC); closure OPEN (OD-022) | `[forward_defense.power]` values with their row statuses and pure-formula checks in `forward_shield.py`; no geometry, no radiator change |
-| Radiators | Three double-sided petals at 120°, BASELINE; the owner accepts the built blade (Q52 option D, 07!A58:A63, 40!A7, A21:A22): 4,978 m² NET one-face hot area per blade at the 0.125 m working seam (4,972–4,984 m² across 0.10–0.15 m; the ~3 m root band and nine seams excluded), 14,935 m² net and 26,882 m² effective, DERIVED; 5,000 m² per blade is a nominal target the deliberately undersized radiator does not reach; 0.9 WORKING view factor; blade mass per sector OPEN; fixed in every mode (no fold, hinge or cant, R1/R8/E1); outside the nozzle plume and strong-field exclusion zones, BASELINE (boundary OPEN) | The blade is 182.149 × 30.5 m, 5,555.56 m² gross planform per blade (`radiators.physical_area`, WORKING, 07!D58), aft edge fixed; `[radiators.as_built_net_area]` (DERIVED, `radiator_net_area.as_built`) holds its net area at the three seam widths, and `radiators.effective_area` derives from the working one; static blades, identical in every configuration; the only control, `RADIATOR_HEALTH_CTRL`, is display only and never moves geometry or changes an area |
-| Blade proportions | Longitudinal thermal blades are the BASELINE production direction; outer radius 37 m and root radius 6.5 m WORKING; equivalent rectangle 30.5 × 182.149 m (aspect 5.972), DERIVED; taper, cant and exact length may stay PROTOTYPE (R4 G5); cant is static only (OPEN) | The equivalent rectangle is built: 182.149 × 30.5 m per sector from the area, root and outer radius; 160 cells and ten bays of 18.215 m; 3 m WORKING truss depth; zero cant, one ribbon (PROTOTYPE); the 90 m shield (45 m radius) leaves 8 m beyond the blades and 15 m beyond the 30 m ring outer radius |
+| Radiators | Three double-sided petals at 120°, BASELINE; the owner accepts the built blade (Q52 option D, 07!A58:A63, 40!A7, A21:A22): 4,978 m² NET one-face hot area per blade at the 0.125 m working seam (4,972–4,984 m² across 0.10–0.15 m; the ~3 m root band and nine seams excluded), 14,935 m² net and 26,882 m² effective, DERIVED; 5,000 m² per blade is a nominal target the deliberately undersized radiator does not reach; 0.9 WORKING view factor; blade mass per sector OPEN; fixed in every mode (no fold, hinge or cant, R1/R8/E1); outside the nozzle plume and strong-field exclusion zones, BASELINE (boundary OPEN) | The canon blade is 182.149 × 30.5 m, 5,555.56 m² gross planform per blade (`radiators.physical_area`, WORKING, 07!D58), aft edge fixed; the drawn hot blade is 172.27 m long, because its front 9.38 m and the joint are the 896 K L2 section, and its aft outer corner is cut (R3); `[radiators.as_built_net_area]` (DERIVED, `radiator_net_area.as_built`) holds its net area at the three seam widths, and `radiators.effective_area` derives from the working one; static blades, identical in every configuration; the only control, `RADIATOR_HEALTH_CTRL`, is display only and never moves geometry or changes an area |
+| Blade proportions | Longitudinal thermal blades are the BASELINE production direction; outer radius 37 m and root radius 6.5 m WORKING; equivalent rectangle 30.5 × 182.149 m (aspect 5.972), DERIVED; taper, cant and exact length may stay PROTOTYPE (R4 G5); cant is static only (OPEN) | Built from the equivalent rectangle less the L2 section: 172.27 × 30.5 m per sector; ten bays; 3 m WORKING truss depth; zero cant, one ribbon (PROTOTYPE); the 90 m shield (45 m radius) leaves 8 m beyond the blades and 15 m beyond the 30 m ring outer radius |
 | Thermal expansion | Segmented cells, compliant/sliding mounts, expansion loops and a deliberate hot/cold root transition; "do not model the fixed blade as thermally rigid" (R6, MEC-013), BASELINE; no deployment joints (MEC-012); expansion allowance OPEN (OD-007) | AFT-009 (Q12, Q13, Q15, Q16, under Q52 option D; no length or station change): nine 0.125 m non-emitting bay joints at the bay frames (the cells stop at their edges; a bead in each gap; feed and return bellows on the trunks), truss chords continuous; the cells are 5,521.2 m² per blade and their net of the 3 m root band is the as-built 4,978.2 m² (`thermal_geometry.compliance`); root band = the innermost cell row (20 of each blade's 160 cells), still radiating sheet; the one axial datum at the aft root boom, carried by its datum block (dark grey; red only in the inspector's review legend) and two lugs on the root post (Q15); slide blocks (grey; yellow in the legend) on rails of block plus the WORKING 0.20 m local travel at the forward root and stays 2/4/6/8, and two guided shoes across every joint (Q12); feed A and return B on opposite sides of the sheet, each in a protected chase with a U loop beside the aft root post, leaving the hull aft of the mount block (Q16); all PROTOTYPE; actual growth, CTE and the temperature map `known = false`. RAD-DATUM-2026-10-10 (15!A116) keeps the datum and every station PROVISIONALLY and asks for a growth rig: `studies/radiator_expansion.py` ([RADIATOR_EXPANSION_RIG.md](../references/RADIATOR_EXPANSION_RIG.md), DIAGNOSTIC, free strain only) finds that with one guided datum per cassette the 0.20 m shoes have travel to spare but every 0.125 m seam closes at the owner's ~1.5 m equivalent growth (0.149 m per joint; SiC, W, Mo and Nb close too, C/C does not), and that growth accumulating from the aft-root datum overruns the collar for every material but C/C; reported to the owner, no geometry moved. RAD-002-2026-10-10 (15!A122) keeps this geometry WORKING and authorizes a material-led comparison: `studies/radiator_rad002.py` ([RAD002_RADIATOR_OPTIONS.md](../references/RAD002_RADIATOR_OPTIONS.md), alpha(T), 0.025 m PROTOTYPE margin) finds nine 0.175 m seams pass the owner equivalent, SiC and W (0.20 m Mo, 0.25 m Nb, C/C keeps 0.125 m), more cassettes at 0.125 m don't reach the margin up to 13, and the spar front, built at exactly ring A's 1.5 m sweep clearance, loses it to any forward growth unless the front cassette is held at its front edge (joint 9 about 0.25 m) and the truss stays cool; candidate seams are not built |
 | Radiator surface | Nano-engineered stack (emissive skin → transition layer → sensor mesh → spreader → structural cell → coolant/heat-pipe network → crawler access), sensed isolatable cells, crawler repair doctrine, variable emissivity only on cooler roots, WORKING; ε 0.95–0.98 an unqualified target with 0.90 kept (OD-023); angular-emission gain OPEN | Metadata in `[radiators.*]` and on `Radiator_0n`; only the root band may carry the variable-emissivity tag; the build and the margin use ε 0.90; no layer thickness or material property is modelled |
 | Radiator health display | Operating sequence fixed structure → coolant flow → heat admitted → high-power rejection → post-shutdown cooldown, "geometry remains unchanged; only thermal state and isolated-cell availability change", BASELINE (07!A39); isolatable thermal cells, BASELINE, count unsourced (40!A26); sensor mesh feeds a thermal-health map and repair doctrine detect → isolate/cool → resurface → reheat → recalibrate, WORKING (40!A55, A58); a resurfaced cell is unqualified and derated until requalified, then may return to full rating (Q42, 15!A102, interim derate OPEN); the hot coolant loop has its own state per configuration, independent of thrust, and DOCKED keeps cooling until safe (Q41, 40!A69, 11!E2:E6; flow and loop temperatures OPEN); prototype fault states may be modelled if clearly labelled (15!G29), degraded-mode matrix OPEN (OD-010 / 09!A11, 11!E7) | `RADIATOR_HEALTH_CTRL` (IMPLEMENTATION, normalized 0–1, saved neutral): `thermal_state` steps through the five sequence phases; `cell_isolation`, `cell_resurface` and `cell_requalify` show nested fractions of 480 PROTOTYPE cells (3 × 20 × 8) isolated, resurfaced or requalified in a PROTOTYPE scattered order (stride 77). Per blade, 4 `Radiator_Thermal_Glow_n_k` objects (one per glow step, hot face only, never the root band) and per cell a dark isolated and a pale resurfaced `Radiator_Health_Cell_n_jj_kk[_R]` marker (a requalified cell is back in service and shows neither) hang on the `Radiator_0n` instances, zero planform, saved hidden, with fixed materials shown by 1,944 simple hide drivers (no shader reads driven object colour). PROTOTYPE presets: HIGH_POWER and FIRST_IGNITION high-power rejection, COAST, LOW_THRUST and EVA heat admitted, DOCKED coolant flow; the cooldown step is shown by the control and the timeline. The rig's `radiator_health.fluid_status` gives each configuration's coolant state (`[radiators.coolant_modes]`: circulating, DOCKED circulating until safe) and `sources.cell_qualification` the four cell states. The `RADIATOR_DAMAGED` preview pose (COAST + 10% isolated, 5% resurfaced, 2% requalified) is not a configuration. The available-cell fraction counts healthy and requalified cells only (0.92 in that pose); it is DIAGNOSTIC and never changes an area, emissivity or the margin |
-| Radiator placement | Old radial chords/reach/root radius SUPERSEDED; roots 12 m apart remain WORKING; root station, exact axial position OPEN/PROTOTYPE | Aft edge 1.0 m ahead of the thrust-ring forward face (X −111.0 m); front X +81.149 m (derived, `RADIATOR_FRONT`); roots at the blade mid-length (X −25.93/−3.93 m); stays at bays 2/4/6/8 (X −74.57, −38.14, +8.29, +44.72 m) |
+| Radiator placement | Old radial chords/reach/root radius SUPERSEDED; roots 12 m apart remain WORKING; root station, exact axial position OPEN/PROTOTYPE | Aft edge 1.0 m ahead of the thrust-ring forward face (X −166.49 m); hot front X +5.78 m (derived, `RADIATOR_FRONT`), zone front X +60.16 m (`RADIATOR_ZONE_FRONT`); roots at the blade mid-length; stays at bays 2/4/6/8 |
 | Aft answers (data only) | Owner answers Q12–Q16, Q22, Q25–Q27, Q36 (S&E `06`, `07`, `15`, `40`; Fiji `25`): N1–N4 map, throat 1.5 m / ~2.4 m, nozzle placement accepted (WORKING, built), channel-loss recovery and vector limits (built as rig behaviour); radiator joints 0.10–0.15 m, travel 0.20 m per station, 3 m root transition; hot, warm and cold rejection regimes with separate loops; field profile, authority, life and dose OPEN. The drive structure answers (Q17–Q21, Q23, Q24, Q34) are built: see Structure, Propulsion and Drive hardware | `[propulsion.*]`, `[radiators.*]` and `[thermal.loops.*]` record these facts and are checked by `validate_aft_answers`; the radiator joints are built (AFT-009, see Thermal expansion); the warm and cold loops have no equipment or credited capacity, only the 18 candidate warm panels (Q38, built PROTOTYPE) that `thermal_loops.py` (AFT-010) screened (below). the as-built net area replaces the Q52 audit: the owner declined lengthening, widening or moving the rings to reach 5,000 m² |
 | Power | Two Brayton trains, A/B buses, two habitat motors, BASELINE | Labeled proxy volumes/interfaces; ratings remain unknown |
-| Storage | Layered storage and fault-isolated survival reserve, BASELINE; 2 MWh main battery (~800 Wh/kg extrapolation) and 200 kWh / 50 MW pulse bank, WORKING; nine-step black start; survival capacity, endurance and hotel source OPEN | `WF_POWER_STORAGE`: PROTOTYPE main-battery and pulse-bank boxes aft at X −124.5…−121.7 m (the free bay forward of the reactor shadow, between the aft feed runs and clear of the ISSA power-unit bay and removal paths, WSI-P24; the bank feeds ignition) and two survival-pack boxes in the service zone beside the refuge and airlock (pack 1 moved 0.5 m aft and 0.4 m out, clear of the airlock and dock portal cages, WSI-P27); ride-through markers, `WF_BLACK_START` action; mass stays in the 50 t power/computers item |
+| Storage | Layered storage and fault-isolated survival reserve, BASELINE; 2 MWh main battery (~800 Wh/kg extrapolation) and 200 kWh / 50 MW pulse bank, WORKING; nine-step black start; survival capacity, endurance and hotel source OPEN | `WF_POWER_STORAGE`: PROTOTYPE main-battery and pulse-bank boxes aft in the aft body (the free bay forward of the reactor shadow, between the aft feed runs and clear of the ISSA power-unit bay and removal paths, WSI-P24; the bank feeds ignition) and two survival-pack boxes in the service zone beside the refuge and airlock (pack 1 moved 0.5 m aft and 0.4 m out, clear of the airlock and dock portal cages, WSI-P27); ride-through markers, `WF_BLACK_START` action; mass stays in the 50 t power/computers item |
 | Thrust | Flight 16.18 MN (4.045 MN/nozzle) and structural design load 29.42 MN, DERIVED | Separate rig channels; the structural load is never flight thrust |
 | Rotor interface | Active magnetic primary support, serviceable touchdown cartridges, direct hub motor, contactless power/data with an emergency path, essential-only redundant fluid coupling, independent ring-stop locks that carry the high-thrust load and bypass actuators (MEC-011), seven health channels, WORKING; every size, gap, rating, loss, lock geometry, control law and spin-down OPEN | `WF_ROTOR_INTERFACE` (stationary segments, fluid cartridges, retracted ring-stop lock pins with OPEN drive interfaces) plus rotating drum and rings in the ring assets `WF_HABITAT_A`/`_B` (linked by `WF_HABITAT`); PROTOTYPE radii/stack on the 1.90 m spine core (stationary r 0.975 m to drum r 1.475 m, 0.075 m further out than before HUM-001, with unchanged gaps); `ROTOR_n_MECH_CTRL` saved at the vehicle's preset; `WF_RING_STOP_LOCK` / `WF_ROTOR_TOUCHDOWN` actions |
-| Crew transfer | Per ring an independently closable stationary-side hatch, a double-boundary despun transfer drum that synchronizes with the ring, and an independently closable rotating-side hatch at each crew tube; routine transfer while the ring spins, controlled ring stop/index/lock as the backup (I5, Q46, MEC-019; BASELINE architecture, drum, seals, sync cycle and hatches OPEN); refuge reachable with the rings rotating or stopped, WORKING; essential routes passable aft-down to 1.5 g, BASELINE (Q47, MEC-020; step and arrest hardware OPEN); route, hatches, seals and pressurization OPEN (OD-002); entrance-first, human-scale route validation, BASELINE workflow (15!A86, 98!A60; HUM-001) | `WF_CREW_TRANSFER` (trunk in the spine bore, spine ports, connectors to airlock/docks/refuge) plus the despun transfer drums (`Drum_j`, the former vestibules, no longer strutted to the rotor) and one crew tube per sector in the ring assets `WF_HABITAT_A`/`_B`: it starts across a running gap from its drum opening with a radial collar, turns in two mitered elbows inside the 13 m body and runs out beside its crew spoke (1.15 m off the rail plane, bracketed to both rails every 4 m) to the sector's overhead hatch at the sector centre, on the ring plane; PROTOTYPE `[crew_transfer]`; one overhead hatch per sector, no end hatches. Each vestibule ends at u −1.30 m, bounded by the lock pins, with a 0.20 m guard band at each end, so each side has a primary and a secondary seal plane (`IF_VESTIBULE_j_SEAL_*`); `WF_VESTIBULE_SEAL_FAULT` isolates the rotor-1 vestibule and stops and locks both rotors on the stop-lock curve. The trunk (X 71.60–112.45 m) is a hollow pressure shell, 0.80 m clear (the 1.6 m docking passage carried on, PROTOTYPE) in the bore of the spine core, opened by equal tees to the primary port's hollow connector (HUM-001 zone 2) and to ring A's single 1.6 m spine port (zone 3). Ring A's vestibule (u −3.60…−1.30 m, X 71.45–73.75 m) is a hollow shell open toward the spine (see Hull and service fittings); ring A's crew tubes are hollow 1.6 m passages (zone 4) that pass through the opened inner hoop onto each sector's overhead hatch (zone 5). Ring B's vestibule (u −2.90…−1.30 m, X 78.15–79.75 m) is hollow too, entered through one 0.90 m spine port, the largest that hub 1's forward withdrawal paths leave room for (zone 3 at ring B). Ring B's crew tubes are hollow 1.6 m passages too, each rising from a 0.90 m neck through a bulkhead 0.175 m above the vestibule wall (zone 4 at ring B). The refuge port is hollow too, 0.90 m clear (the refuge leg); the other connectors are solid proxies, so the route is human-passable from the primary port to the deck of every sector of both rings and into the refuge. Q46 is built (PROTOTYPE, see Hull and service fittings, "Despun transfer"): spine-port gates, drums, drum doors and tube hatches, driven by `CREW_PORT_GATE_CTRL` and `TRANSFER_j_CTRL` (saved despun and closed). Q47 aft-down footing is built (trunk ladder, crew-tube floor ladders, sector thrust steps, drum crawl rails; every size PROTOTYPE, see the thrust review below) |
-| Hull | Secondary service casing, BASELINE (14!A2); rings permanently at full size, no stow doors or fairings, hub fairings OPEN, BASELINE | PROTOTYPE lofted shell; the ring bay (X 72.75–83.35 m, the ring sweep) stays open; no door panels, no hub fairings |
+| Crew transfer | Per ring an independently closable stationary-side hatch, a double-boundary despun transfer drum that synchronizes with the ring, and an independently closable rotating-side hatch at each crew tube; routine transfer while the ring spins, controlled ring stop/index/lock as the backup (I5, Q46, MEC-019; BASELINE architecture, drum, seals, sync cycle and hatches OPEN); refuge reachable with the rings rotating or stopped, WORKING; essential routes passable aft-down to 1.5 g, BASELINE (Q47, MEC-020; step and arrest hardware OPEN); route, hatches, seals and pressurization OPEN (OD-002); entrance-first, human-scale route validation, BASELINE workflow (15!A86, 98!A60; HUM-001) | `WF_CREW_TRANSFER` (trunk in the spine bore, spine ports, connectors to airlock/docks/refuge) plus the despun transfer drums (`Drum_j`, the former vestibules, no longer strutted to the rotor) and one crew tube per sector in the ring assets `WF_HABITAT_A`/`_B`: it starts across a running gap from its drum opening with a radial collar, turns in two mitered elbows inside the 13 m body and runs out beside its crew spoke (1.15 m off the rail plane, bracketed to both rails every 4 m) to the sector's overhead hatch at the sector centre, on the ring plane; PROTOTYPE `[crew_transfer]`; one overhead hatch per sector, no end hatches. Each vestibule ends at u −1.30 m, bounded by the lock pins, with a 0.20 m guard band at each end, so each side has a primary and a secondary seal plane (`IF_VESTIBULE_j_SEAL_*`); `WF_VESTIBULE_SEAL_FAULT` isolates the rotor-1 vestibule and stops and locks both rotors on the stop-lock curve. The trunk (X 60.61–101.41 m) is a hollow pressure shell, 0.80 m clear (the 1.6 m docking passage carried on, PROTOTYPE) in the bore of the spine core, opened by equal tees to the primary port's hollow connector (HUM-001 zone 2) and to ring A's single 1.6 m spine port (zone 3). Ring A's vestibule (u −3.60…−1.30 m, X 60.46–62.76 m) is a hollow shell open toward the spine (see Hull and service fittings); ring A's crew tubes are hollow 1.6 m passages (zone 4) that pass through the opened inner hoop onto each sector's overhead hatch (zone 5). Ring B's vestibule (u −2.90…−1.30 m, X 67.16–68.76 m) is hollow too, entered through one 0.90 m spine port, the largest that hub 1's forward withdrawal paths leave room for (zone 3 at ring B). Ring B's crew tubes are hollow 1.6 m passages too, each rising from a 0.90 m neck through a bulkhead 0.175 m above the vestibule wall (zone 4 at ring B). The refuge port is hollow too, 0.90 m clear (the refuge leg); the other connectors are solid proxies, so the route is human-passable from the primary port to the deck of every sector of both rings and into the refuge. Q46 is built (PROTOTYPE, see Hull and service fittings, "Despun transfer"): spine-port gates, drums, drum doors and tube hatches, driven by `CREW_PORT_GATE_CTRL` and `TRANSFER_j_CTRL` (saved despun and closed). Q47 aft-down footing is built (trunk ladder, crew-tube floor ladders, sector thrust steps, drum crawl rails; every size PROTOTYPE, see the thrust review below) |
+| Hull | Secondary service casing, BASELINE (14!A2); rings permanently at full size, no stow doors or fairings, hub fairings OPEN, BASELINE | PROTOTYPE lofted shell; the ring bay (X 61.76–72.36 m, the ring sweep) stays open; no door panels, no hub fairings |
 
 The 330 t rotating-system mass (165 t per ring) is a PROVISIONAL reallocation of
 existing allowances, not extra vehicle mass; the 180 t water is ~160 t rotating plus
 ~20 t stationary refuge shell, not additive. Mass items carry the owner's qualitative
-regions (`13_MASS_POSITIONS`). A PROTOTYPE centre-of-mass and inertia proposal for
-owner feedback is in [p1_mass_proposal.json](../references/evidence/p1_mass_proposal.json).
-The spec and rig keep the centre of mass, inertia, reaction-mass load, fusion-fuel
-load and drive output unknown. The reactor shadow shield and the magnet/cage support (the nozzle yokes) are unsized,
+regions (`13_MASS_POSITIONS`). The simulation rig keeps the centre of mass, inertia, reaction-mass load, fusion-fuel
+load and drive output unknown; the placed mass model (B02 below) works them out as WORKING values beside it. The reactor shadow shield and the magnet/cage support (the nozzle yokes) are unsized,
 non-additive suballocations inside the 250 t engine package (P5/P6, 15!A111, 10!A24:A25): their objects carry
 `mass_known = false` and an unknown, not zero, centre-of-mass contribution (`[physics.mass_suballocations]`, rig
 `mass_properties.suballocations`). **Fuel storage** (TANK-AXIAL, owner brief 2026-11-01, architecture WORKING (owner-approved 2026-11-01, S&E 15 row 244), every dimension PROTOTYPE;
-`fuel_storage.py`, `components/storage.py`, `[fuel_storage]`; before/after numbers in `references/evidence/longitudinal_tanks.json`): the full-return
-inventory (³He 1,094 t, D 731 t, H2 972 t) in thirteen straight pressure vessels with axes parallel to X, in one forward farm in the Bow Shield's
-shadow, X 109.25–137.85 m (between ring B's 1.5 m service clearance and the EYE service sleds). Nine class L vessels (13.5 m insulated
+`fuel_storage.py`, `components/storage.py`, `[fuel_storage]`; `references/p1_fuel_loads.json`): the full-return
+inventory (³He 4,043 t, D 2,700 t, H2 3,591 t to burn; 10,541 t loaded with reserve and residual) in thirteen straight pressure vessels with axes parallel to X, in one forward farm in the Bow Shield's
+shadow, X 76.0–171.1 m (95.1 m long, between the tank deck ahead of ring B and the EYE service sleds). Nine class L vessels (13.5 m insulated
 envelope) on an outer ring R 27.75 m and four class M (11.5 m) on an inner ring R 13.5 m, all with 2:1 heads and a 0.30 m wall stack;
 `Fuel_Tank_O1–O9_*`, `Fuel_Tank_I1–I4_*`. ³He in six outer vessels, H2 in three outer and two inner, D2 in the opposite inner pair; no
 vessel holds two species. The EVA lane (50°) and both docking corridors (195/315°, 3.15 m keep-out) stay open the full length, the
-outer vessels keep 0.5 m off the bypass girders' Q38 panels (30/150/270°), and the vessels keep a 1.0 m access gap. Capacity over the
-need with 3 % ullage, 1.5 % residual and 0.5 % boil-off reserve (volume only, the loaded mission is unchanged): ³He +3.4 %, D2 +11.5 %,
-H2 +4.2 %. Each vessel stands aft on 16 insulating CFRP skirt struts (`Fuel_Skirt_*`) from its aft Y-ring to a seat ring on the thrust
-deck (`Fuel_Deck_Truss_*`, one radial two-chord truss per vessel from the collar at FWD −37.6…−35.8 m, 1.70 m clear of ring B's
+outer vessels keep 0.5 m off the bypass girders (30/150/270°), and the vessels keep a 1.0 m access gap. Capacity over the
+need with 3 % ullage, 1.5 % residual and 0.5 % boil-off reserve: ³He −0.1 % (68 m³ short of the full allowance; the mission load itself fits), D2 +6.8 %,
+H2 +0.4 %. Each vessel stands aft on 16 insulating CFRP skirt struts (`Fuel_Skirt_*`) from its aft Y-ring to a seat ring on the thrust
+deck (`Fuel_Deck_Truss_*`, one radial two-chord truss per vessel from the collar at X 73.91–75.71 m, 1.70 m clear of ring B's
 sweep; `Fuel_Deck_Hoop_*`); each outer truss's tip is tied (`Fuel_Deck_Collar_Tie_*`) to the bypass collar's forward hoop, and lacing
 between that hoop and the mid hoop (`Fuel_Deck_Ring_Lacing`) makes the two a 5.6 m deep ring girder to the three bypass girders; deck and guide members that meet a vessel end in a
-saddle on its skin (`Arch_Tank_Saddles`, `architecture_parts.land_on_tanks`; drawn form only, the structural record keeps the full lines); the forward end slides on two V-links (`Fuel_Fwd_Link_*`, 0.20 m axial travel) to the collar or to a keel
+saddle on its skin (`Arch_Tank_Saddles`, `architecture_parts.land_on_tanks`; drawn form only, the structural record keeps the full lines); the forward end slides on two V-links (`Fuel_Fwd_Link_*`, 0.60 m axial travel) to the collar or to a keel
 rail at r 20 m (`Fuel_Keel_Rail_*`, `Fuel_Forward_Hoop`, `Fuel_Forward_Ties`). Each vessel drains from its aft apex (the sump under
 thrust) through an isolation/metering valve (`Fuel_Outlet_*`, `Fuel_Valve_*`) into its species' ring main on the deck
 (`Fuel_Ring_Main_*`); two trunks per species ride out to r 32.5 m, aft along the bypass collar, enter the hull in the slot between the LOW section's front and ring A
 (`IF_FUEL_HULL_*`, OPEN) and run along the keel lanes to the four feed run tanks (`Feed_Run_Tank_01–04`, 4 × r 1.4 × 12 m at
-X −83…−71 m, `[physics.fuel_tanks]`; `IF_FUEL_RUN_TANK_*`). Two cryocooler cold boxes per species sit on the deck's aft face
-(`Fuel_Cryocooler_*`). Viewport colours: ³He amber, D2 violet, H2 pale blue, dry storage olive. The body bay (X −89.75…21.25 m)
+X −138.5…−126.5 m, `[physics.fuel_tanks]`; `IF_FUEL_RUN_TANK_*`). Two cryocooler cold boxes per species sit on the deck's aft face
+(`Fuel_Cryocooler_*`). Viewport colours: ³He amber, D2 violet, H2 pale blue, dry storage olive. The body bay (from X −123.0 m to the hot blade front)
 is the dry store: 54 rectangular containers on racks between the keel lanes (`Dry_Store_*`, 2,419 m³; workshop, spares, cargo).
 Loads, sizing and heat leak in "Tank-farm load path (F01)". No fuel mass enters the rig. **Body framing and momentum storage** (`body_equipment.py`, `[body_equipment]`, PROTOTYPE): an internal ring frame
-(`Body_Frame_01–08`) in every module gap between the keel rails and the skin; on the two 3 m utility frames (X −31, 7 m) three radial
+(`Body_Frame_01–08`) in every module gap between the keel rails and the skin; on the two 3 m utility frames (X −86.5, −48.5 m) three radial
 beams at the sector bisectors carry six double-gimbal control-moment gyros (`Body_CMG_*`, 1.1 m housings at r 2.9 m), sized so five of
 six hold twice the rings' allowed residual momentum (100,770 N·m·s; 20,154 N·m·s each, 6000 rpm, 32 kg·m² rotor). Mass, power, loads
 and slew rates are OPEN. No quantitative plume or magnetic exclusion boundary
@@ -424,12 +427,12 @@ and history.
 
 `WF_WAYFARER_001.blend` is the only vehicle (`[vehicle]` in the spec). It links every
 non-debug subsystem once and is saved at the preset named by
-`vehicle.saved_preset` (COAST). Ring planes are X = 85.049 m and X = 91.049 m, ahead
-of the radiator front at X = 81.149 m. `RING_A` is DERIVED (`layout.ring_a_offset_m`,
+`vehicle.saved_preset` (COAST). Ring planes are X = 64.056 m and X = 70.056 m, ahead
+of the LOW radiator section, which ends at X = 60.156 m. `RING_A` is DERIVED (`layout.ring_a_offset_m`,
 3.90 m): the 0.25 m spar radius plus the owner's 1.5 m clearance (Q29) plus the 2.15 m
-half sweep (half the 4 m frame plus 0.15 m), so it follows the blade front if the
+half sweep (half the 4 m frame plus 0.15 m), so it follows the radiator front if the
 blade changes. That leaves 1.5 m from ring A's sweep to the radiator spar, 1.70 m
-between the rings and 14.20 m to the forward mount. The analytic blade envelope and the saved-geometry checks cover this
+between the rings. The analytic blade envelope and the saved-geometry checks cover this
 separation. The initial phases align the two rotors, so bow/aft stills can show
 three overlapping sector pairs.
 
@@ -843,15 +846,25 @@ ship and fails when a ship figure is typed anywhere else.
 **WORKING (Claude under the owner's delegation of 2026-10-31; S&E 15 OWN-B01-OPERATING-POINT-2026-10-31 and
 OWN-B01-FULL-RETURN-2026-10-31).** One consistent mission for the ship (`physics.operating_point`, `operating_point.py`, report
 `references/p1_operating_point.json`). Owner decisions of 2026-10-31: Wayfarer keeps the 0.016 c cruise and carries the propellant for
-the whole round trip (four equal burns: depart, stop at the target, depart for home, stop at home), and the drive keeps today's power.
-With ve 19,201 km/s (0.064 c) each burn needs a mass ratio of 1.284, so the four need 2.72. The 1.3 kt protected ship plus 330 t of
-return tanks (15 % of their propellant) ends the mission at 1,629 t, and departs at 4,426 t with 2,797 t of propellant: 1,094 t ³He,
-731 t D and 972 t H2 (4,466 t with the 40.2 t CIRC-001 corridors). The drive's peak (21.77 MN, 1.134 kg/s, 261.3 TW fusion,
-10.45 GW absorbed at the 4e-5 absorbed fraction against a 10.80 GW drive share of the 14.40 GW ideal hot-loop rejection) is held for the
-whole burn (`profile = "power_limited"`), so the first burn starts at 0.50 g and ends at 0.64 g after 9.99 days and 13.3 AU; the hot loop
-keeps its 0.35 GW margin. Radiators and structure are unchanged. The LOCKED 0 → 1.5 g ramp stays the design load case for the thrust
-structure (29.42 MN design thrust, set at a 2.0 kt reference mass): the owner's case E (1,900 t, 420 t expelled, 1,480 t at burnout,
-7.55 d) is still reproduced by `profile = "ramp"`. The absorbed fraction is a requirement on the Fiji drive, not shown physics.
+the whole round trip (four equal burns: depart, stop at the target, depart for home, stop at home), and the drive keeps its power. The
+mass comes from the WSI-1.1 ledger: 5,815 t dry, 10,541 t loaded propellant, of which 10,334 t is burned (4,043 t ³He, 2,700 t D,
+3,591 t H2) and 207 t stays as residual and boil-off reserve. At ve 19,201 km/s (0.064 c) each burn needs a mass ratio of 1.284.
+
+| Burn | Starts at | Ends at | Expelled | Days | Acceleration |
+| --- | --- | --- | --- | --- | --- |
+| 1 depart | 16,356 t | 12,740 t | 3,616 t | 36.9 | 0.136–0.174 g |
+| 2 stop at the target | 12,740 t | 9,924 t | 2,816 t | 28.7 | 0.174–0.224 g |
+| 3 depart for home | 9,924 t | 7,730 t | 2,194 t | 22.4 | 0.224–0.287 g |
+| 4 stop at home | 7,730 t | 6,022 t | 1,709 t | 17.4 | 0.287–0.369 g |
+
+The first burn covers 49.0 AU. The drive's peak (21.77 MN, 1.134 kg/s, 261.3 TW fusion, 10.45 GW absorbed at the 4e-5 absorbed fraction
+against a 10.80 GW drive share of the 14.40 GW ideal hot-loop rejection) is held for every burn (`profile = "power_limited"`), and the
+hot loop keeps its 0.35 GW margin. The absorbed fraction is a requirement on the Fiji drive, not shown physics. The report names two
+envelope failures, both declared deviations: the departure mass and the mission propellant lie above the Drive envelopes.
+
+The LOCKED 0 → 1.5 g ramp stays the design load case for the thrust structure (29.42 MN design thrust, set at a 2.0 kt reference mass):
+the owner's case E (1,900 t, 420 t expelled, 1,480 t at burnout, 7.55 d) is still reproduced by `profile = "ramp"`. It describes no
+flight of this ship, which reaches 0.37 g at most.
 
 ## Functional review colours
 
@@ -903,16 +916,22 @@ strength screening limit, a second review item.
 ## Placed mass model (B02)
 
 **WORKING (Claude under the owner's delegation of 2026-10-31; S&E 15 OWN-B02-MASS-PLACEMENT-2026-10-31, 13!A18:I36, 98!A130).**
-`mass_model.py` (report `references/p1_mass_model.json`, parameters `physics.mass_placement`) places every budget item on its PROTOTYPE
-span (`exterior_hardware.inertia_items`), the rotating shares on the two ring planes, the 20 t refuge water at the refuge, the 200 t operating
-inventory along the body, the 40.2 t CIRC-001 corridors on the rings, the 330 t of added full-return tankage on the thirteen farm vessels
-(each vessel's share by its shell area, at its axis) and the 2,797 t mission propellant settled aft in its vessels (each store drains in
-proportion). Departure 4,466 t with the CG at X 89.6 m (roll 2.22e9, pitch 2.55e10 kg m²); end of the first burn 3,488 t at X 78.2 m,
-11.4 m aft (all propellant sits in the forward farm, and the RAD-ZONE sections put 44.5 m between the drive and the rings).
-Each species is loaded with zero lateral moment of its own (`mass_model.balance`: weighted least squares on the vessel fills, active set on
-0 ≤ load ≤ fill limit) and drawn in the same proportion, so every vessel only drains and the balance needs a metered outlet per vessel,
-not crossfeed. The CG stays within 7 mm of the axis at departure and 10 mm at burnout (0.37 % differential thrust against a 5 %
-allowance; 1.47 % with every vessel filled in proportion to its capacity instead); the dry ship's CG is 20 mm off the axis. Rings: one person moving between the rings
+`mass_model.py` (report `references/p1_mass_model.json`) takes the placed bodies of the architecture (`data/architecture/wsi_1_0_bodies.json`,
+five depletion states between full and empty), so the structure, machinery, rings, tankage and propellant sit where the ledger puts them.
+
+| State | Mass | CG at X | Off the axis | Roll | Pitch |
+| --- | --- | --- | --- | --- | --- |
+| Departure | 16,356 t | 84.9 m | 45 mm | 7.88e9 kg m² | 1.12e11 kg m² |
+| End of the first burn | 12,740 t | 66.1 m | 42 mm | 5.82e9 kg m² | 9.06e10 kg m² |
+
+The CG moves 18.8 m aft over the first burn, because all propellant sits in the forward farm. Its offset takes 1.7 % differential thrust
+of the 5 % allowance. Helium-3 and hydrogen cannot each be loaded without a sideways moment (476 and 449 t m); they cancel against each
+other, so the two have to drain in step (DEV-06, DEV-07).
+
+The report also keeps the older parametric parts list, `dry_ship` (2,798 t, `physics.mass_placement`). It serves checks that compare
+single items and is not the dry ship; the dry ship is the 5,815 t ledger.
+
+Rings: one person moving between the rings
 uses the whole 0.1 % momentum tolerance, so the rings run at equal momentum (0.0019 rpm per person) or move 256 kg of ring water per person
 from floor to overhead; a full six-person sector (13.4 t m, 2.4 kN whirl at 4 rpm) is cancelled by 480 kg of water in the other two
 sectors. Spokes carry 404.5 kN axial each at 1.5 g, 453.8 kN with the corridor mass. The simulation rig still reads the centre of mass and
@@ -920,40 +939,51 @@ inertia as OPEN until the owner adopts positions.
 
 ## Attitude control check
 
-**WORKING (pass 6, Claude under the owner's delegation of 2026-10-31; S&E 15 OWN-ATT-CHECK-2026-10-31; rerun for the full-return ship
-in pass 7).** `attitude.py` (report `references/p1_attitude.json`, `physics.attitude`) puts the B02 inertia under the S02 actuators. A
-180° flip on the 26.0 kN m RCS couple (one 100 N jet at each end, 277 m apart on the 289.5 m body) takes 58 min at departure and 56 min at
-the end of the first burn, 239 kg of RCS propellant at 300 s (89 kg at 800 s). During the burn the 7–10 mm lateral CG offset makes
-160–210 kN m: 6–8 times the RCS couple, and it would fill the CMGs' 101 kN m s in 0.5–0.6 s, so only the drive can hold it, by
-differential channel thrust (0.37 % used of the 5 % allowance). What is left of that authority bounds the drive's thrust-axis alignment
-to ±0.031° about the CG line; a 0.1° error alone would need 14 % (a drive requirement, not demonstrated). In a flip each ring's 50.4 MN m s
-turned at 0.10–0.11°/s puts about 90–95 kN m on its rotor bearings (internal; the counter-rotating pair cancels it, the 0.1 % residual
-leaves about 90 N m on the
-ship): a bearing load case. The CMGs absorb about two people crossing between rings before the rings retrim. Gravity gradient at the
-station (orbit not released, B04): in LEO at 45° off the local vertical it is 1.4 times the RCS couple (30 kN m), so a LEO station parks
-Wayfarer along the local vertical; at GEO it is 125 N m.
+**WORKING (Claude under the owner's delegation of 2026-10-31; S&E 15 OWN-ATT-CHECK-2026-10-31).** `attitude.py` (report
+`references/p1_attitude.json`, `physics.attitude`) puts the B02 inertia under the S02 actuators.
+
+- **Turning round.** A 180° flip on the 32.2 kN m RCS couple (343 m between the jets) takes 110 min at departure and 99 min at the end
+  of the first burn. It costs 450 and 404 kg of RCS propellant at 300 s, or 169 and 152 kg at 800 s.
+- **Holding the burn.** The 42–45 mm lateral CG offset makes 0.92–0.97 MN m, about 30 times the RCS couple; it would fill the CMGs'
+  101 kN m s in 0.1 s. Only the drive can hold it, by differential channel thrust (1.7 % of the 5 % allowance). What is left bounds the
+  drive's thrust-axis alignment to ±0.019° about the CG line; a 0.1° error alone would need 17 %, more than the drive has (a drive
+  requirement, not demonstrated).
+- **Ring bearings.** In a flip each ring's 50.4 MN m s, turned at 0.054–0.061°/s, puts 48–53 kN m on its bearings. It stays inside the
+  ship, because the counter-rotating pair cancels it; the 0.1 % residual leaves about 50 N m on the ship.
+- **CMGs** absorb about two people crossing between rings before the rings retrim.
+- **Gravity gradient** at the station (orbit not released, B04): in LEO at 45° off the local vertical it is 200 kN m, 6.2 times the RCS
+  couple, so a LEO station parks Wayfarer along the local vertical; at GEO it is 833 N m.
 
 ## Tank-farm load path (F01)
 
 **WORKING (TANK-AXIAL, 2026-11-01, Claude under the owner's delegation; deck tie-in the owner's pick 2026-11-01; first order, PROTOTYPE
 geometry and materials).** `fuel_loads.py` (report `references/p1_fuel_loads.json`, `physics.fuel_loads`). Under thrust the propellant
-settles aft, so each vessel is fixed aft and guided forward. Design case: every vessel full at 1.5 g (DOP-03); flight peak 0.64 g at
-burnout. Shells (Al-Li 2195, MEOP 0.25 MPa plus the 1.5 g liquid head, weld factor 0.85, ultimate factor 1.4): 5.1–6.0 mm, 240 t; MLI
-29 t; unpressurised barrel buckling at 1.5 g +384 % (SP-8007 knockdown). Skirts (CFRP tubes r 0.11 m, 8 mm wall, 16 per vessel): worst
-`Fuel_Tank_I3_D2`, 0.47 MN per strut at 1.5 g, +217 % in strength, +81 % in Euler buckling (knockdown 2), 8 t in all. Thrust deck:
-1.36 m between chord centres (ring B's clearance aft, the vessels forward). The inner trusses cantilever from the collar (worst 43 MN m,
-32 MN per chord at 1.5 g); each outer truss spans from the collar to its tip, which two struts tie to the bypass collar's forward hoop, so
-its peak moment falls to 14 MN m (10 MN per chord, 3 MN in flight) and the tip passes 3.1 MN to the ring girder. That girder (the bypass
-collar's mid and forward hoops at r 35 m, X FWD −66.7…−61.1, laced into a 5.6 m deep truss) spans 120° between the bypass girders: chords
-17.6 MN (0.028 m² Ti each, the requirement on hoops whose size Q45 leaves open), lacing 27 t. Deck 161 t in all (trusses 60, hoops 19,
-ring chords 55, lacing 27, ties 1); the collar takes 23.5 MN axially and the three bypass girders 7.7–8.9 MN each at 1.5 g (2.4–2.8 MN in
-flight): an interface load on the Q45 collar, whose load split stays OPEN. Guides 20 t. First-order tankage 458 t against the 466 t
-budget (`tank_dry_fraction` 0.15 × capacity). Cold contraction: 0.095 m between the aft fixity and the forward links against 0.20 m of
-slide. Heat leak at 0.3 W/m² through MLI plus skirt conduction, uncooled: ³He 2.36 kW (24 t/day at ~3 K), H2 1.85 kW (357 kg/day), D2
-0.66 kW (189 kg/day). Zero boil-off concept (`fuel_loads.cooling`, the RAD-ZONE stage model): a ~20 K cooled shield round every vessel
-(0.15 W/m², 3.6 kW lift at 60 W/W) and a 3 K stage for ³He (0.01 W/m², 0.12 kW at 1,500 W/W), ×1.5 for supports: 0.40 MW rejected into
-the LOW radiator section, which keeps 0.30 MW after 0.3 MW of avionics. Spine axial at departure: 20.4 MN at the drive, 19.4 MN
-amidships, 17.9 MN at ring A, 4.6 MN at the forward collar.
+settles aft, so each vessel is fixed aft and guided forward. Design case: every vessel full at 1.5 g (DOP-03); in flight the first burn
+peaks at 0.174 g. This is a parametric screen of the tanks' own load path; the structure as built is the PSA record ("Ship architecture
+WSI-1.1").
+
+| Item | Result | Margin |
+| --- | --- | --- |
+| Shells (Al-Li 2195, MEOP 0.25 MPa plus the liquid head, weld factor 0.85, ultimate factor 1.4) | 965 t; MLI 77 t | barrel buckling without pressure, outer vessels, +124 % and +142 % |
+| Skirts (CFRP tubes r 0.14 m, 8 mm wall, 16 per vessel, 10 t) | worst `Fuel_Tank_I3_D2`, 1.70 MN per strut at 1.5 g | strength +48 %, Euler buckling +4 % (knockdown 2) |
+| Thrust deck (1.36 m between chord centres, 529 t) | worst root moment 155 MN m, 114 MN per chord | sized to fit, no margin claimed |
+| Ring girder between the bypass girders | chords 63 MN, 0.100 m² Ti each; 11.8 MN per tip tie | requirement on the collar |
+| Deck collar and the three bypass girders | 84.2 MN axial; 27.5, 30.0 and 31.7 MN each (2.5–2.8 MN in flight) | load split stays OPEN (Q45) |
+| Guides | 45 t | |
+| Tankage together | 1,625 t first order, budget 1,659 t | 34 t |
+| Cold contraction | 0.374 m between the aft fixity and the forward links | 0.226 m of the 0.60 m slide, before guide dishing (WSI-P18) |
+
+**Drain.** With every store drained in proportion, `Fuel_Tank_O5_He3` would have to be refilled while the first burn runs. The report
+names this as a failure: the architecture's helium-3 transfer pumps are not in this model (DEV-03, TODO F03). The ledger's trim rule loads and
+drains helium-3 and hydrogen against each other.
+
+**Heat.** Uncooled, at 0.3 W/m² through MLI plus skirt conduction: ³He 5.95 kW (60.5 t/day at about 3 K), H2 4.66 kW (903 kg/day), D2
+1.69 kW (479 kg/day). Zero boil-off concept (`fuel_loads.cooling`): a cooled shield at about 20 K round every vessel (10.0 kW lift) and a
+3 K stage for ³He (0.26 kW) reject 0.99 MW into the LOW section, whose 1.59 MW load includes it with 0.30 MW to spare. The flown
+insulation is T1-B ("Ship architecture WSI-1.1").
+
+**Spine, parametric.** At departure the push carried forward is 17.1 MN just ahead of the drive, 12.6 MN near the docks and 6.7 MN in the
+farm. The stations of this row are still typed in the older frame (TODO B02).
 
 ## Equipment-to-space allocation (G01)
 
@@ -962,7 +992,7 @@ amidships, 17.9 MN at ring A, 4.6 MN at the forward collar.
 with its model space, B02 mass owner, utilities, service path and next step. 7 areas have a proxy installed in their space (ECLSS strings,
 medical, SP-45 storeroom, EVA and exterior routes, comms and navigation, power stores, cryocoolers), 8 have a space without hardware
 (refuge, fire isolation, waste, food, workshop spares, Seraph dock, attitude bottles, high-thrust/casualty paths), and 2 have no space:
-the O2/buffer-gas store (G02) and the warm/cold rejectors (F02, owner). The missing hardware is listed under G02 and G03 in TODO.
+the O2/buffer-gas store (G02) and the warm/cold rejectors (since built as the WARM and LOW sections). The missing hardware is listed under G02 and G03 in TODO.
 
 ## Warm and cold loop architecture (F02)
 
@@ -972,9 +1002,11 @@ reject warm heat while they run at 1800 K. Two modes, all three loops kept separ
 loop with explicit work from the drive's electric supply: defense heat grows with the cube of speed, so at burnout 35 MW of warm load
 needs 210 MW of work (half of Carnot), and 245 MW lands in the hot loop, 6.8 % of its 3.6 GW allowance for other loads. In the coast the
 blades are dark, and drain-back warm channels in the blade panels (a separate circuit, drained and purged before a burn) radiate at 440 K:
-51 MW over the 26,882 m² effective area, so the 15–30 MW normal defense band uses 29–58 % of the blades and the 50 MW limited duty fits;
-50–80 MW bursts stay with load shedding and Heat Debt. The cold loop stays on each ring's usable faces: 0.15 MW in HIGH_POWER against the
-owner's 100 kW bound (+50 %), 1.38 MW in the coast. No geometry changes; the Q38 candidate panels keep no credited area.
+51.4 MW over the 26,882 m² effective area, so the 15–30 MW normal defense band uses 29–58 % of the blades and the 50 MW limited duty fits;
+50–80 MW bursts stay with load shedding and Heat Debt. The cold loop stays on each ring's usable faces: 1.31 MW in HIGH_POWER against the
+owner's 100 kW bound, 2.28 MW in the coast. The capacity grew with the longer ship, because the rings stand 58 m ahead of the hot blades;
+it is an upper bound (40 kW if everything in view stood at 450 K). The Q38 candidate panels keep no
+credited area. The ship's built rejectors are the L2, WARM and LOW sections below.
 
 ## Electric loads and systems registry (EPS-A)
 
@@ -986,25 +1018,31 @@ states, and storage rules. Values owned elsewhere are references (`spec:`, `calc
 ledger gives continuous, peak and time-averaged load, load by supply level (L1 burn, L2 ship service, L3 survival, stores), heat per loop
 (RING_COLD, WARM, LOW, HOT, TANKS), exported light and stored energy, and balances energy exactly: loops + exported + stored = electrical
 + heat lifted from the tanks. Burn heat pumps lift only the warm heat the WARM section cannot reject (work = lift x (1800/450 - 1)/0.5).
-Storage protects the black-start reserve (pulse-bank recharge plus one hour of restart services) inside the 2 MWh main battery; the rest is
-ride-through, and the 800 Wh/kg figure is pack-level (2.5 t pack, installed mass OPEN). Proactive coast is 4.0 MW nominal (2.5-6.2)
-at the generators. With today's coolers the black-start reserve exceeds the battery (DEV-08). Proposed rating, engine-off source, shedding order and
-store endurance: lab/studies/whole-ship-power (#441, PROTOTYPE). Report `references/p1_power_loads.json`; `data/systems.toml` (`systems.py`) is the systems registry, EPS
+Storage protects the black-start reserve (pulse-bank recharge plus one hour of restart services) inside the 2 MWh main battery.
+**The reserve does not fit:** it needs 2,471 kWh of the 2,000 kWh, so there is no ride-through, and the report names the failure (DEV-08,
+TODO F03). The 800 Wh/kg figure is pack-level (2.5 t pack, installed mass OPEN). Proactive coast is 4.0 MW nominal (2.5–6.2)
+at the generators; HIGH_THRUST 104 MW (60–148). Proposed rating, engine-off source, shedding order and store endurance:
+`lab/studies/whole-ship-power` (#441, PROTOTYPE). Report `references/p1_power_loads.json`; `data/systems.toml` (`systems.py`) is the systems registry, EPS
 and TMS first: one physical owner and one mass-budget owner per assembly (a `physics.mass_budget` line or a PROPOSED line), its load ids,
 heat loop, interfaces, failure domain, sources and maturity; OPEN masses are listed with their planning bands, never summed. Studies and
-the proposal: the ISSA workspace (Phase II in `phase2/`, Phase III in `phase3/`; archived in lab/studies/ship-systems-architecture/archive, record lab/studies/wsi-architecture). HIGH_THRUST_PROACTIVE (ISSA Phase III, DR-01 working doctrine) is the burn with defense proactive: 4.1 MW nominal on L1, warm heat inside the WARM section, no heat-pump lift. `storage()` splits the protected reserve into pulse-bank recharge and restart services and reports it in kWh; `engagement()` takes charge/discharge efficiencies and a discharge-power limit.
+the proposal: the ISSA workspace (Phase II in `phase2/`, Phase III in `phase3/`; archived in lab/studies/ship-systems-architecture/archive, record lab/studies/wsi-architecture). HIGH_THRUST_PROACTIVE (ISSA Phase III, DR-01 working doctrine) is the burn with defense proactive: 4.7 MW nominal, warm heat inside the WARM section, no heat-pump lift. `storage()` splits the protected reserve into pulse-bank recharge and restart services and reports it in kWh; `engagement()` takes charge/discharge efficiencies and a discharge-power limit.
 
 ## Radiator zoning (RAD-ZONE): the Graded Thermal Blade
 
 **WORKING layout (owner pick 2026-11-01, S&E 15 row 242); Graded Thermal Blade PROTOTYPE (owner brief 2026-11-01, Claude under the
-owner's delegation; every value PROTOTYPE).** `radiator_zones.py` (`[radiators.zones]`). Between the rings and the unchanged 1800 K hot
-blade, aft to front: one V-groove thermal bulkhead, the WARM section (440 K, 5 MW machinery base load) and the LOW section (300 K, 1 MW:
-the tank farm's cryocoolers and stationary avionics). The district keeps its 44.5 m (X 48.9–93.4), so ring A and everything forward keep
-their stations. Each section is its own sheet in each blade plane with its own root booms, trunk and isolation valves
-(`Radiator_Zone_<id>_<k>`): a continuous blade outline, three separate circuits; nothing crosses the bulkhead or the 0.5 m WARM/LOW
-expansion joint. The sheets run r 7.0–37 m (a 0.5 m zone root strip; no 1800 K root transition is needed at these temperatures) and
+owner's delegation; every value PROTOTYPE), sized for WSI-1.1.** `radiator_zones.py` (`[radiators.zones]`). Between the 1800 K hot
+blades and ring A, aft to front: one flat three-layer thermal bulkhead, then three sections, 54.4 m in all (X 5.78–60.16 m). Each
+section is its own sheet in each blade plane with its own root booms, trunk and isolation valves (`Radiator_Zone_<id>_<k>`): a
+continuous blade outline, separate circuits; nothing crosses the bulkhead or the 0.5 m expansion joints.
+
+| Section | Temperature | Length | X | Load | Capacity | Margin |
+| --- | --- | --- | --- | --- | --- | --- |
+| L2, Brayton reject | 896 K | 9.38 m | 7.28–16.66 m | 46.1 MW | 46.1 MW | 0 (sized to the load) |
+| WARM, machinery base load | 490 K | 16.11 m | 17.16–33.27 m | 5.50 MW | 7.74 MW | +41 % |
+| LOW, cryocoolers and stationary avionics | 320 K | 26.39 m | 33.77–60.16 m | 1.59 MW | 2.15 MW | +36 % |
+
+The sheets run r 7.0–37 m (a 0.5 m zone root strip; no 1800 K root transition is needed at these temperatures) and
 are white ceramic on both faces (ZnO/silicate family, AZ-93 as on the ISS radiators: ε 0.91, α_solar 0.15, 0.30 at end of life).
-WARM is 22.5 m along its root line; its aft edge follows the last bulkhead layer (17.0 m at the rim, 19.7 m mean); LOW is 20.0 m.
 
 The bulkhead stays here and does not move forward: pumping the cooler sections' heat into the hot loop would take 44 MW
 (`lab/studies/heat-shield-position`). The blades stay flat: closed curved or straight surfaces between the beams need 31 to 36 % more panel
@@ -1012,11 +1050,10 @@ mass for the same cooling (`lab/studies/radiator-shape`).
 
 The bulkhead (`Radiator_Bulkhead_Layer_1–3`, rims stepped inward by 0, 0.6 and 1.2 m so that all three layers show, silver ribs `Heat_Shield_Ribs`
 on the forward face, each layer with a segmented rim ring and three spokes along the blade planes) has three thin
-specular sheets from the casing (r 6.1 m) to r 37 m at 0.5, 0.8 and 1.1 m ahead of the hot blade front: the aft one flat (polished Mo or
-Nb alloy, ε 0.12), the others leaning forward with radius by 5° and 10° (polished Ti, ε 0.08; gold or silver on Ti, ε 0.05), so the gaps
-between them open to deep space at the rim and the heat they pick up leaves sideways (the V-groove principle of Planck's cryogenic
-shields). It stops every line of sight from the hot blades to the cooler sections, the rings and the tank farm. One crawler/EVA gate per
-layer at the casing opens only in the coast.
+flat specular sheets from the casing (r 6.1 m) to r 37 m at 0.5, 0.8 and 1.1 m ahead of the hot blade front: polished Mo or
+Nb alloy (ε 0.12), polished Ti (ε 0.08), and gold or silver on Ti (ε 0.05). The gaps between them are open to deep space at the rim, so
+part of the heat they pick up leaves sideways. The bulkhead stops every line of sight from the hot blades to the cooler sections, the
+rings and the tank farm. One crawler/EVA gate per layer at the casing opens only in the coast.
 
 **Construction (exterior production refinement 2026-11-01, PROTOTYPE; `radiator_zones.panels/trusses/gates/construction`,
 `[radiators.zones.bulkhead]` construction keys).** Each layer is a tension-membrane wheel, not a plate: 36 gores of polished foil (Mo/TZM
@@ -1031,7 +1068,7 @@ the WARM aft root booms every 4 m. One gate per blade plane per layer on the SP-
 (×1.5 margin), rim segment growth 34 / 32 / 11 mm against 60 mm; seam leak bound 0.02 % of a layer's incident flux (a ray passes an
 overlap only within 8.5° of grazing, into the vented V-gap); support conduction layer 1→2 about 10 W against 60 MW radiated by one face.
 The layer surfaces, spacing and emissivities are
-unchanged, so the Monte Carlo capacities stand. First-order mass 9.9 t (foils with overlaps 5.8 t, battens, hoops, rims and hubs 2.7 t, trusses
+First-order mass 9.7 t (foils with overlaps 5.6 t, battens, hoops, rims and hubs 2.6 t, trusses
 0.5 t, gates 0.45 t, panel clips 0.40 t). OPEN: foil qualification, gore tension and flutter, MMOD on layer 1, truss and standoff sizing, the drone
 panel-exchange tooling. **Gate mechanism and panel mounts (thermal bulkhead mechanisms 2026-11-02, PROTOTYPE; `radiator_zones.gate_parts/gate_checks/
 interlock/panel_mount`, `[radiators.zones.bulkhead]` gate_mechanism, bridge, interlock, panel_mount).** The SP-51 rail line (r 6.15 m,
@@ -1059,28 +1096,27 @@ second face, an outer edge chord, edge-on transverse ribs at the panel-module bo
 radiate as fins, no capacity change) and guided shoes across the WARM/LOW joint.
 
 Capacities come from a band-spectral Monte Carlo study (8 wavelength bands, multiple diffuse and specular bounces, solved layer
-temperatures; `references/evidence/graded_thermal_blade.json`) through a per-section net factor (WARM 0.899, LOW 0.836 of both faces ×
-εσT⁴ × planform). At maximum drive WARM rejects 6.17 MW (+23 %) and LOW 1.26 MW (+26 %); the layers run about 1200, 800 and 490 K. End of
-life (darkened coatings, layer ε 0.18/0.12/0.08): +15 % / +12 %; with 10 % of the cells isolated as well, +3 % / +1 %. Post-burn (blades
-1300 K) +27 % / +29 %, coast +28 % / +30 %. Docking in full sunlight at 1 AU costs LOW 16 % (33 % at end of life) of its capacity, which
-still covers the 0.7 MW docking load. A lost circuit (one of three planes) is covered by heat-pumping the shortfall into the hot loop (about
-5 MW of work for WARM, the F02 burn mode) or, in the coast, by the blades' drain-back warm channels. `check` requires a 20 % margin.
+temperatures; `references/evidence/graded_thermal_blade.json`) through a per-section net factor of both faces × εσT⁴ × planform (L2
+0.823, WARM 0.899, LOW 0.836). The study was run on the first layout (WARM 440 K, LOW 300 K, layers leaning by 5° and 10°); WSI-1.1
+carries its factors over, and a rerun on the flat layers and today's temperatures is OPEN (TODO R9, radiator items). On that layout the layers ran about
+1200, 800 and 490 K; end of life (darkened coatings, layer ε 0.18/0.12/0.08) cost 8 to 14 points of margin and docking in full sunlight
+at 1 AU 16 % of LOW (33 % at end of life). A lost circuit (one of three planes) is covered by heat-pumping the shortfall into the hot loop
+(the F02 burn mode) or, in the coast, by the blades' drain-back warm channels. `check` requires a 20 % margin except for L2.
 
 The same study found the flat two-station baffles of the first RAD-ZONE build inadequate: their forward hot-side layer reached 917 K at
 ε 0.08 and put 3.7 MW into the WARM section beside it (net 2.4 MW for 5 MW). Without any shield the 1800 K blades put about 30 MW on ring A
 and 34 MW on the tank farm's aft face in a burn, so a full-diameter bulkhead at the hot front is needed for the forward ship whatever the
 cool sections do. Rejected: blocker-free gills (net-heated, 26–29 MW on rings and tanks), wedge reflectors only between the blades (5–7 MW
 left on rings and tanks), optical solar reflector coatings without a blocker (still net-heated), separate arrays elsewhere (no shadowed
-area), and directional hot-blade emission (about 20 % hot capacity lost). Ring A's aft face now receives 0.33 MW from the 300–440 K
-sheets (0.12 MW before) and the tank farm's aft caps about 0.38 MW (upper bound), both low-temperature radiation. The zone sections'
-mass (about 18 t of sheets at 5 kg/m², PROTOTYPE) is not in the B01 budget (OPEN); gore seams, layer support conduction, bulkhead dynamics
-and coating qualification are OPEN.
+area), and directional hot-blade emission (about 20 % hot capacity lost). On that layout ring A's aft face received 0.33 MW from the cooler
+sheets and the tank farm's aft caps about 0.38 MW (upper bound), both low-temperature radiation. The sections' mass is in the WSI-1.1
+ledger. OPEN: gore seams, layer support conduction, bulkhead dynamics and coating qualification.
 
 ## Heat-loop screen
 
 **Y155 radiator material scenario (owner 2026-10-17, OWN-RAD-Y155; 40!A110:F123, 98!A108, Technology 01!A20 T17).** An opt-in comparison,
 never a build input (`radiators.y155_scenario`, source `radiator_y155`): the root baseline stays emissivity 0.90 and view factor 0.90 on
-the same three 182.149 m blades at 1800 K (40!B7:B10, B23 unchanged). `thermal_budget.y155` applies the sheet's formulas: uplift
+the canon three 182.149 m blades at 1800 K (40!B7:B10, B23 unchanged). `thermal_budget.y155` applies the sheet's formulas: uplift
 (ε/0.90)(F/0.90), same-geometry ideal rejection 40!B10 × uplift, equal-load area fraction 1 − 1/uplift and the residual against the 16 GW
 calibration. Y155 study (ε 0.96, F 0.92, WORKING SCENARIO / UNQUALIFIED): ×1.09037, 15.703 GW, −8.3 % theoretical area, 0.297 GW deficit;
 optimistic sensitivity (0.98 / 0.93): ×1.12519, 16.204 GW, 0.204 GW ideal spare (not a margin). Every result is DIAGNOSTIC / UNQUALIFIED:
@@ -1098,13 +1134,13 @@ the debt integral) and the honest labels; and confirms that no blade, pivot, hot
 question Q38: it samples candidate warm (casing, collar, shield-shadow panels) and cold (ring rims and faces) surfaces against the
 1800 K blade faces by ray casting and reports where a gray surface rejects heat and where it absorbs more than it emits. It selects no
 area: `thermal.loops.warm.area` and `cold.area` stay `known = false`, and `radiators.view_factor` is never written.
-- With the blades at full duty (HIGH_POWER) every warm candidate is net-heated: the casing absorbs 654 MW, and the rings 327 MW (201 MW
-  on the aft faces, 122 MW on the inner rims), so the outer rims are no cold radiators then. Only the ring fore faces stay usable
-  (0.15 MW). With the blades dark, the casing alone bounds the warm loop at 14.37 MW ideal, below the 15 MW normal band; all warm
-  candidates give 13.8 MW, a 1.2 MW shortfall, and the cold candidates 1.38 MW.
+- With the blades at full duty (HIGH_POWER) the whole casing is net-heated (it absorbs 628 MW), and so are the rings' inner rims and aft
+  faces and the panel positions beside the bulkhead: 70 zones in all. Usable then are only panel positions farther forward (17.9 MW) and
+  the rings' fore faces and outer rims (1.31 MW). With the blades dark the casing alone gives 13.6 MW ideal, below the 15 MW normal
+  band; all warm candidates together give 42.8 MW (50.5 MW ideal) and the cold candidates 2.28 MW.
 - The blocked directions exchange nothing (`zero_exchange_assumption`). That is optimistic for the cold loop, since the hull is a
-  ≥450 K warm surface under the study's own premise, and pessimistic for the dark-blade warm shortfall, since cold blades would be
-  sinks; the report flags every finding that depends on it.
+  ≥450 K warm surface under the study's own premise (40 kW is the pessimistic end), and pessimistic for the dark-blade warm case, since
+  cold blades would be sinks; the report flags every finding that depends on it.
 - The casing sees the blades at a mean F of 0.20, context for revalidating the 0.9 blade view factor (40!A23).
 - **Candidate warm panels (Q38, removed 2026-11-01).** The owner moved every radiator away from the habitat and the tanks: `enabled =
   false`, no panel is built; warm and low-temperature rejection is in the RAD-ZONE sections aft of the rings (below). The record: The owner accepted the direction (15!A98, 40!A67:F68): no warm or cold capacity from the
@@ -1119,7 +1155,7 @@ area: `thermal.loops.warm.area` and `cold.area` stay `known = false`, and `radia
   members and hoops or a dock corridor, and any value for `thermal.loops.warm.area`. The baffles, the coolant route (the collar's aft
   spoke is the natural path to the casing), the temperature map and the net balance against the blades stay OPEN; the screen's panel
   zones (r 30.15 m inward edge) remain the closest DIAGNOSTIC, and no HIGH_POWER rejection is claimed (40!F68). No cold hardware is
-  built: in HIGH_POWER only the ring fore faces see no blade (0.15 MW in the screen).
+  built: in HIGH_POWER only the ring fore faces see no blade (screen values above).
 - **HR-001 heat-recovery study (not built).** Owner-approved L2 study (S&E 15!A193:A196, OD-041; source `hr001_heat_recovery`): a
   bypassable hot-loop → intermediate loop → H2 preheater branch on each hydrogen line before the injection ring, Brayton A/B unchanged.
   `studies/hr001_packaging.py` compares a shielded engineering-bay location (A, four new shadow-shield sleeves, 20 m of preheated H2) with
@@ -1170,14 +1206,14 @@ Stills: `runs/20261017T2000Z-life-support`.
 ## Hull and service fittings
 
 - **Hull:** `WF_HULL` lofts a PROTOTYPE service casing through the eleven
-  `[[layout.stations]]`, rebuilt for the 245 m ship (the legacy station radii are
-  SUPERSEDED). It skins X −101.75…82.75 m and 93.35…112.25 m and leaves the
+  `[[layout.stations]]` (the legacy station radii are
+  SUPERSEDED). It skins X −167.24…61.76 m and 72.36…177.74 m and leaves the
   thrust ring and the ring bay (the ring sweep plus clearance) open; the forward
   collar ends 0.15 m behind the shield skin, inside the truss hub opening (r 7.0 m).
-  The aft body is r 6.0 m from the blade aft edge to the blade front, then tapers to
-  the 13 m body (r 6.5 m) within the 0.70 m before the bay; the forward collar is r
+  The aft body is r 6.0 m from the blade aft edge to the front of the LOW section, then tapers to
+  the 13 m body (r 6.5 m) before the bay; the forward collar is r
   6.5 m. Radiator root booms, bay stays, the three service fittings and the four
-  shield-mount struts pass through 31 derived openings (the forward collar also encloses the three sector keels, r 5.15 m outer edge, 0.15 m clearance to the inner skin), all flagged OPEN. The 0.75 m lip aft of the blade aft edge also
+  shield-mount struts pass through derived openings (the forward collar also encloses the three sector keels, r 5.15 m outer edge, 0.15 m clearance to the inner skin), all flagged OPEN. The 0.75 m lip aft of the blade aft edge also
   keeps r 6.0 m.
 - **Service:** `WF_SERVICE` holds the airlock, the two docking ports and the
   refuge (rated for 12) in the forward collar, ahead of ring B's sweep and withdrawal
@@ -1193,7 +1229,7 @@ Stills: `runs/20261017T2000Z-life-support`.
   inboard side of the inboard bulkhead; the `Dock_Primary_Trunk_Node`, 2.6 m clear
   diameter × 1.95 m (r 1.85–3.80 m); the inboard neck to r 1.2 m; and the hollow
   `Crew_Connector_Dock_Primary`, 0.80 m clear, which meets the trunk as an equal tee
-  through the trunk and spine walls at X 109.40 m (each hollow connector starts on the trunk's outer skin, so its walls never share the
+  through the trunk and spine walls at X 98.41 m (each hollow connector starts on the trunk's outer skin, so its walls never share the
   trunk wall's volume). Both leaves seat from the ship side,
   so cabin pressure holds them shut. Each swings 90° on its hinge and parks beside the
   passage (0.84 m from the axis, 0.06 m from the wall): the outer leaf into the chamber,
@@ -1214,9 +1250,9 @@ Stills: `runs/20261017T2000Z-life-support`.
   inboard), `CAM_HUM_ENTRY_EYE` (the chamber mannequin's eye on the panel),
   `CAM_HUM_NODE` (through the inner hatch, down the neck) and `CAM_HUM_TRUNK_EYE` (the
   trunk mannequin's eye, aft along the trunk). All are non-canon guides.
-  Zone 3 (rotary transfer, 12A SP-06): 16.8 m aft of the junction the trunk tees into
+  Zone 3 (rotary transfer, 12A SP-06): 36.8 m aft of the junction the trunk tees into
   ring A's single spine port, `Crew_Port_1_1` (0.80 m clear, on sector 1's hatch angle,
-  90° at the index), at X 72.60 m, trimmed to the chamber's inner radius (a saddle), so
+  90° at the index), at X 61.61 m, trimmed to the chamber's inner radius (a saddle), so
   none of it stands in the drum's annulus. The hollow `Crew_Vestibule_1` is ring A's
   despun transfer drum (Q46, below), on its own bearings on the spine. Its
   chamber is 1.80 m clear between 0.05 m end walls (u −3.40…−1.50 m: the port's 1.70 m
@@ -1234,15 +1270,15 @@ Stills: `runs/20261017T2000Z-life-support`.
   angle. `CAM_HUM_VESTIBULE_PORT` looks up from the trunk through the port, and
   `CAM_HUM_VESTIBULE_EYE` looks around the annulus to the sector-2 hatch.
   Zone 3 at ring B (12A SP-07, the redundant route): `Crew_Vestibule_2` is built the same
-  way, with one spine port `Crew_Port_2_2` at X 78.95 m on its sector-2 hatch angle (210°
+  way, with one spine port `Crew_Port_2_2` at X 67.96 m on its sector-2 hatch angle (210°
   at the index, so the trunk ladder runs beside it; thrust review). It
-  has less axial room: hub 1's forward cartridge-withdrawal paths end at X 78.00 m, so
+  has less axial room: hub 1's forward cartridge-withdrawal paths end at X 67.01 m, so
   with the 0.15 m clearance only 1.60 m is free aft of rotor 2's lock pins, and a 1.6 m
   port would need 2.30 m. The port is derived down to the largest that fits, 0.90 m
   clear (0.20 m wider than the suited envelope, above the ~0.8 m clear passage of
   current docking hatches); its guard ring sits on the clearance. Moving hub 1's
   withdrawal paths instead would change the P1-008 service interface to make a zone fit
-  (15!H86). The chamber is 1.10 m clear (u −2.70…−1.50 m, X 78.35–79.55 m) and 0.95 m
+  (15!H86). The chamber is 1.10 m clear (u −2.70…−1.50 m, X 67.36–68.56 m) and 0.95 m
   deep, the outer hatches take the port's 0.90 m, and the light strips are trimmed to
   0.90 m; rails, frames and the transfer panel are ring A's. `Human_Vestibule_B_*` floats
   at the port like the ring-A figure, and `CAM_HUM_VESTIBULE_B_PORT` and
@@ -1332,8 +1368,8 @@ Stills: `runs/20261017T2000Z-life-support`.
   the ladder, both hands on the stiles (reach 0.54 m). `CAM_HUM_LANDING_EYE` looks up
   the ladder through the open hatch into the tube, and `CAM_HUM_LANDING_AISLE` looks
   from the aisle at the well, the ladder and the hatch.
-  The refuge leg (OD-011 access path, 12A SP-14): 3.85 m aft of the junction the trunk
-  tees into `Crew_Refuge_Port`, a hollow port at X 105.55 m (0° about the ship axis) that
+  The refuge leg (OD-011 access path, 12A SP-14): 23.85 m aft of the junction the trunk
+  tees into `Crew_Refuge_Port`, a hollow port at X 74.56 m (0° about the ship axis) that
   rises 0.25 m through the spine core into the storm refuge's unshielded inner face, so
   it crosses no shield. It is 0.90 m clear, the size of ring B's spine port, the route's
   narrowest point (0.10 m round the suited envelope), and opens 64° (18 %) of the spine
@@ -1364,8 +1400,8 @@ Stills: `runs/20261017T2000Z-life-support`.
   First Ignition ramp and up to 0.1 g in LOW_THRUST, so the trunk is a shaft.
   `Crew_Trunk_Ladder_*` stands on the trunk wall at 285°. It has the tube ladders' 0.40 m
   stiles, 0.16 m standoff and 0.30 m rungs, and runs from the trunk's aft end (the floor,
-  X 71.65 m, beside ring A's spine port, whose sill is 0.15 m up) 16.96 m to just short of
-  the primary branch, with 56 rungs from 0.25 m above the floor. `Crew_Trunk_Arrest_Rail`
+  X 60.66 m, beside ring A's spine port, whose sill is 0.15 m up) 36.96 m to just short of
+  the primary branch, with 117 rungs from 0.25 m above the floor. `Crew_Trunk_Arrest_Rail`
   runs on its centre line and rests on the rungs, as in the crew tubes. Ring A's 1.6 m
   port opens the half of the trunk wall around 90° at the floor, so the ladder stands on
   the other half. Ring B's spine port moved to its sector-2 hatch angle (210°) and the
@@ -1431,12 +1467,12 @@ Stills: `runs/20261017T2000Z-life-support`.
     the cabinet face; collection only, not processing: WK-HYBRID-2026-10-10, 15!I115), and an SP-54 hazard and cue panel high on every sector's aft bulkhead. None enters the aisle, well or strips.
   - SP-49: one 1.8 m³ rack bay of the SP-45 storeroom for general clean stock (12A I52), placard "SP-49 STOCK"; cartridge
     exchange, heavy fabrication and contained SP-46 processing belong to a stationary machine-bay candidate, surveyed as an
-    envelope only (references/SERVICE_HOST_SURVEY.md: no free stationary 4.0 m bay has its own trunk port). SERV-002-2026-10-10 (15!A123) prefers the forward X 110.4-118.9 m district as a study: two NONCANON access mock-ups (trunk extension, external corridor) with separate workshop, sealed-cell and SP-52 warm containments screen clear, in references/SERV002_FORWARD_DISTRICT.md; nothing built.
+    envelope only (references/SERVICE_HOST_SURVEY.md: no free stationary 4.0 m bay has its own trunk port). SERV-002-2026-10-10 (15!A123) prefers the district ahead of the docks as a study: two NONCANON access mock-ups (trunk extension, external corridor) with separate workshop, sealed-cell and SP-52 warm containments screen clear, in references/SERV002_FORWARD_DISTRICT.md; nothing built.
   - Outside: the SP-53 / Eye A25 lasercom terminal and the A26 RF dish on 0.45 m masts at the 90° and 210° bisectors
-    between the blades (X 30 m, heads inside the 14 m maximum body diameter), and two A29 star trackers at 330°. Each has a clear 55° cone about its boresight
+    between the blades (heads inside the 14 m maximum body diameter), and two A29 star trackers at 330°. Each has a clear 55° cone about its boresight
     against the blades, rings and shield (sampled screen).
   - Guided-EVA handrail (S02 slice 4, PROTOTYPE training fixture; EVA-048 HOLD): along `eva_route` at the airlock azimuth (50°) on the
-    forward collar, `Ext_EVA_Rail_Aft` (X 110.6→105.6 m) and `Ext_EVA_Rail_Forward` (X 113.1→116.0 m) on standoffs at every anchor
+    forward collar, `Ext_EVA_Rail_Aft` and `Ext_EVA_Rail_Forward` on standoffs at every anchor
     station, a tether anchor ring beside each standoff and a foot-restraint plate on the collar straps at each hold; ochre. No crew
     rail crosses the rotor bay.
   - SP-51: per blade a two-rail crawler track on the casing, from 2 m inside the blade's aft end
@@ -1449,17 +1485,17 @@ Stills: `runs/20261017T2000Z-life-support`.
 - **Storeroom (HUM-002, 12A SP-45):** the owner's compact walk-in general storeroom,
   5 × 2.5 × 2.4 m clear (30 m³, 33!C85:C88, WORKING with DIMENSIONS PROVISIONAL), as a
   PROTOTYPE `Storeroom_Shell` in `WF_SERVICE` (`storeroom.py`, `[storeroom]`). Its
-  2.4 m height runs along +X, so with aft down its aft wall is the floor (X 107.65 m),
+  2.4 m height runs along +X, so with aft down its aft wall is the floor (X 76.66 m),
   0.65 m forward of the refuge; its 5 m side is tangential and its 2.5 m side radial,
   r 1.65–4.15 m clear, at 35° about the ship axis. `studies/storeroom_survey.py`
   screened every placement of that cuboid against the saved vehicle: the only ones a
   port off the trunk reaches without revising the route lie here, at 30–35° or 65–70°
   (`runs/20261009T140000Z-sp45`); the body aft of the ring bay has room but no access
   short of a hatch in the trunk floor and a bored spine. `Crew_Store_Port`, a new 0.90 m
-  clear branch (the refuge port's size) at X 108.10 m, runs from the trunk to the room's
+  clear branch (the refuge port's size) at X 77.11 m, runs from the trunk to the room's
   inner wall with its sill on the floor; the trunk's ends, ladder and boundaries do not
   move, the 75° light strip skips it and two `Crew_Trunk_Store_Rail_*` stand beside it, as
-  at the refuge port. The sill is 0.96 m below the thrust ladder's top, 1.18 m from the
+  at the refuge port. The thrust ladder passes the sill, 1.18 m from the
   ladder across the trunk. The sealed hatch is a round leaf on the room side, hinged on
   an axis along X, folding flat against the inner wall beside the door
   (`STOREROOM_CTRL['hatch_open']`, saved closed), so room pressure holds it if the trunk
@@ -2068,7 +2104,7 @@ from `look.runtime_grammar`) apply the same `[production.exterior]` data. Depict
   exterior lights' lenses). Hatches and closures stay proxy grey (physics-locked); the engines, tanks, shields and beams take the
   material they are made of (docs/MATERIALS.md "The ship's outside").
 - **Ram face** (`[production.exterior.ram_face]`, ILLUSTRATIVE, OWN-P4-LOCKED (b)): on the forward-facing faces of the disruptor layer and
-  the Bow Shield skin ahead of X 110 m, a running-bond tile pattern (1.6 × 0.8 m, dark 30 mm seams), each tile's value varied by ±4.5 % and 3 %
+  the Bow Shield skin, a running-bond tile pattern (1.6 × 0.8 m, dark 30 mm seams), each tile's value varied by ±4.5 % and 3 %
   of the tiles a fresh repair; no tile size, layer or repair-rate claim. `fractal_shield.pattern = "running_bond"` selects it; the
   default is the fractal shielding below.
 - **Fractal shielding** (`[production.exterior.fractal_shield]`, PROTOTYPE, user brief 2026-10-27; reference `fractal_shield.py`): the
@@ -2203,6 +2239,26 @@ rooms and the lookout), `open` or `closed`. All are open and furnished (packs `r
   opens the sky over the ship's own voyage and the course kept there waits at the helm.
 - **OPEN:** guides, drive, seals and latches of the fronts and of the roof hatch, air supply, cooling, fire protection, ring balance, the load path round a bay.
 
+## Second exit of the refuge (SPINE-WAYS), switched off
+
+`src/wayfarer/spine_ways.py` builds three parts from `data/spine_ways.toml` (PROTOTYPE, #455, plan: `lab/studies/spine-heart`). Each has its own
+switch there, and all three are off: the ship holds none of them, and nothing of it changes.
+
+- **`refuge_door`**: a round door on the refuge's side of its port at the trunk. It lies flat on the inner wall when open.
+- **`second_exit`**: a lock 1.70 m wide and 2.60 m long on the refuge's forward wall at 120 degrees, a vestibule, and a gallery 1.20 m wide that leads
+  back into the trunk at 30 degrees. The lock has two doors: the refuge's air holds the first shut, the gallery's air the second. The first carries
+  the storm shield. Rungs stand on one side and a rail on the other, for climbing under thrust.
+- **`airlock_opening`**: the opening between trunk and airlock, 1.10 m clear instead of 0.90 m. Its door is curved like the trunk and turns round it,
+  so under thrust it moves level.
+
+Every door has a control empty `SPINE_WAY_<DOOR>_CTRL` with `open`, `latch`, `valve` and `override` (0 to 1, saved 0). Hand wheel, levelling valve,
+latch override and gauge stand on both sides. A door opens on its display control alone: that pressure has to be level first is a rule for the
+integration (#460) and the practice (#458).
+
+With a switch on, the parts that stand in the way are shortened or left out (`past_ways`), and `spine_way_checks.py` and
+`validation/spine_way_sweep.py` check the result: walls, doors and cut openings by hand, then a suited person, a carried one and a rescuer through the
+built ship. Results and the list of parts that give way: `references/evidence/spine_ways.json`.
+
 ## Film sets
 
 The finished spaces double as film sets (issue 60, PROTOTYPE presentation; `film_sets.py`, `[look.film_sets]`): Garden and mess, Workshop and
@@ -2310,7 +2366,7 @@ the 40 kPa pure-O₂ case appears only as S&E 45's WORKING TRADE CASE. The inter
 beside SP-11 and serviced in SP-13 (43 EVA-040), and the legacy 0.70 m `suited_envelope_diameter_m` is the UNSUITED route-control envelope
 (EVA-041). The SP-11 door and chamber candidates (1.00/1.10/1.20 m, two-person and sequential) and the SP-12/13 rooms are a STUDY measured
 against the vehicle, never ship geometry (EVA-043). The exterior route is a TRAINING SIMULATION on the stationary forward collar along the
-SP-11 airlock's azimuth (X 105.6–116.0 m): every hold is SIMULATION_ONLY and FLIGHT_EVA is HOLD (locked, 45 O-07) because the ring,
+SP-11 airlock's azimuth: every hold is SIMULATION_ONLY and FLIGHT_EVA is HOLD (locked, 45 O-07) because the ring,
 thermal, debris, radiation and anchor gates have OPEN inputs; nothing in the vehicle changed. The old Godot drift scene is retired (commit
 038ae90); EVA Operations (below) is its playable successor.
 
@@ -2875,6 +2931,9 @@ geometry, Track F; the LOCKED one-core canon chain (`[propulsion]`) stays until 
   trunks, markers and fin manifolds stop at the cut (`thermal_geometry.chamfer_cells`): 380 m2 per blade, 7 cells, none in the root band,
   92.7 % of the HOT cell area kept. `radiators.physical_area` (canon) is unchanged; the candidate's HOT balance lives in the mass owner.
   R3 protects the blades from each crown's direct view only; it is not globally fail-safe. R1 and R2 stay research.
+- **What flies today.** The engines are drawn, and their mass is not flown yet: the operating point, mass model and every load above
+  use the WSI-1.1 ledger (16,356 t, with its 250 t drive row). The heavier ledger below is the decided ship's drive; goal #439 switches
+  the flown ship to it, together with 473 t rings.
 - **Mass and missions.** No mass is read from geometry. `data/architecture/fiji_crown.json` (written by
   `lab/studies/fiji-drive-architecture/phase6/fda6.py`) holds three configurations: ENGINEERING_REFERENCE (Track R, 3,725 t district,
   21,945 t departure, 0.0102 c four burns), FICTIONAL_PRODUCTION (selected; 1,100 t, 18,811 t, 0.0157 c) and LIGHTWEIGHT_DEVELOPMENT
@@ -3253,7 +3312,7 @@ inventory: `docs/FUEL_SYSTEM.md`. It joins the existing farm and the four feed r
   The feed and return now leave the hull aft of the mount block and clear the post, truss
   and block by at least 0.24 m with their chases (sampled screen). If the ~1.5 m aggregate
   free growth (Q12) accumulated from the aft-root datum rather than closing up at the joints,
-  the leading edge would move about 0.80 m forward, past the Q45 collar's 0.675 m, and the
+  the leading edge would move about 0.80 m forward, into the bulkhead 0.5 m ahead of it, and the
   trailing edge about 0.70 m aft against 1.0 m to the thrust ring; actual growth, CTE and
   the temperature map are OPEN (OD-007), and where the datum belongs is the owner question
   2026-10-09T15:05.
@@ -3303,11 +3362,11 @@ inventory: `docs/FUEL_SYSTEM.md`. It joins the existing farm and the four feed r
   selections, not anthropometric canon. The secondary port `Dock_Service` is still a
   solid proxy.
 - The docking corridor (3.0 m radius) is a PROTOTYPE keep-out; the 3 m corridor is a WORKING value, not a docking-loads analysis, and the capture-ring diameter and mechanism are OPEN.
-- The body is 245 m × 13 m; the radiators (r 37 m), rings (r 30 m) and forward
-  shield (r 45 m) are wider. The Lance tip is at 257.0 m overall (the envelope includes the Lance).
+- The body is 355.99 m × 13 m; the radiators (r 37 m), rings (r 30 m) and forward
+  shield (r 45 m) are wider. The overall lengths are in the Overview.
 - The shield's conical skin, truss, keels, ties, posts, disruptor layer, wells, load path and Lance are PROTOTYPE display geometry: the shield stack, mass and strength are OPEN (OD-014), and the spine column, struts, keels and ties carry no sized load. The disruptor layer's count, thickness, spacing and material are OPEN (Eye 40!E33), and its translucency is a display choice (checks treat it as opaque). The diversion-field zone is a display, not a field solution, and the damage cells show a state, not a repair rate.
 - The engaged Crown hardware stays within r 43.353 m (inside the 45 m limit); its stroke, shutters and ports are PROTOTYPE and the Crown's range, power closure and effector performance are OPEN.
-- **Bypass collar (Q45).** Its radii, depth, lacing and member sizes are PROTOTYPE and carry no sized load; the load split between collar and spine, the stiffness and the FEA are OPEN. Its aft frame stands in ring A's aft service gap in front of each blade's leading edge (0.675 m to each). The blade's datum stays at its aft root (AFT-009), so the gap holds only if the joints absorb the growth locally; the datum's place is the owner question 2026-10-09T15:05.
+- **Bypass collar (Q45).** Its radii, depth, lacing and member sizes are PROTOTYPE and carry no sized load; the load split between collar and spine, the stiffness and the FEA are OPEN. The blade's datum stays at its aft root (AFT-009), so the gap to the bulkhead holds only if the joints absorb the growth locally; the datum's place is the owner question 2026-10-09T15:05.
 - The ring cross-section, spokes, frame, lock sizing and flexible modes are OPEN
   (08!A53, OD-016): the frame, sector arc, spoke rails and hatch position are
   PROTOTYPE display geometry, and the 2.427 MN per-ring axial load is not carried by
@@ -3317,17 +3376,17 @@ inventory: `docs/FUEL_SYSTEM.md`. It joins the existing farm and the four feed r
 - The 1.5 m ring/spar clearance is nominal (cold); the blade's thermal growth is unknown. The capture ring keeps
   only ~8 mm to the 7 m body maximum, a proxy fit, not a soft-capture mechanism. The refuge's inner-bore streaming
   and full areal-density map are not checked, so its shell is no radiation certification.
-- HUM-001 zone 2 opens a 1.7 m hole in the 1.9 m spine core at X 109.40 m for the
+- HUM-001 zone 2 opens a 1.7 m hole in the 1.9 m spine core at X 98.41 m for the
   primary branch, so most of the spine section is cut there. That station is on the
   Bow Shield's hub load path, which the spine shares with the Q45 bypass collar. The framed spine opening or node frame that
   must carry the load around it is not sized (OPEN), and neither is the 0.10 m
   residual spine shell around the trunk.
-- HUM-001 zone 3 opens ring A's 1.7 m spine port at X 72.60 m, beside hub 1, across
+- HUM-001 zone 3 opens ring A's 1.7 m spine port at X 61.61 m, beside hub 1, across
   127° (35 %) of the spine core; that framed opening is not sized either. Its rim is a
   saddle on the 1.9 m core, so no hinged leaf fits; since Q46 a PROTOTYPE gate slides in a
   pocket of the 0.10 m spine shell, which slots the shell for 1.80 m forward of the port
   (3.5 m of slotted shell at ring A, 2.1 m at ring B; pocket framing, seal and drive
-  OPEN). Ring B's 0.90 m spine port opens 64° (18 %) of the core at X 78.95 m, between
+  OPEN). Ring B's 0.90 m spine port opens 64° (18 %) of the core at X 67.96 m, between
   the hubs; its framed opening is open in the same way. Ring B's port is the route's narrowest point
   (0.10 m around the suited envelope), and its guard ring sits exactly on the 0.15 m
   clearance to hub 1's withdrawal paths, so any growth of those paths or of the guards
@@ -3413,7 +3472,7 @@ inventory: `docs/FUEL_SYSTEM.md`. It joins the existing farm and the four feed r
   tube to the spine port, so nobody grabs a wall passing at 0.61 m/s; a controlled ring
   stop is the backup, whose spin-down duration is OPEN. The refuge port has no
   closure and the refuge has one egress: the hatch, its side and a second egress are OPEN
-  (OD-011; the Q46 answer leaves them OPEN; proposed places and sizes: `lab/studies/spine-heart`, #449). Its 64° opening in the spine core at X 105.55 m, between the hubs and
+  (OD-011; the Q46 answer leaves them OPEN; proposed places and sizes: `lab/studies/spine-heart`, #449). Its 64° opening in the spine core at X 74.56 m, between the hubs and
   the primary branch, is a third framed spine opening that is not sized. The
   inner wall is an unsized pressure wall on the unshielded inner face. The twelve occupant
   stations are a PROTOTYPE layout, not restraints: sleep and thrust restraints (under
