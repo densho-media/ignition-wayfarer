@@ -11,6 +11,10 @@ Kept work that is not part of the approved ship. Nothing here is canon. The mode
 
 Status: ACTIVE, PARKED, SUPERSEDED (by which entry) or PROMOTED (into which `main` commit).
 
+**Ships in this folder.** An entry keeps the ship it was made with; its header says "Which ship" when that is not today's. The ships so
+far: 4,426 t and 245 m, then 289.5 m (until 2026-12-03), WSI-1.1 with 16,356 t and 355.99 m (flown today), and the released drive's
+ledger with 18,811 t (the Fiji Crown, mission and protection entries). [one-ship](studies/one-ship/NOTES.md) counts the decided ship.
+
 ## Entries
 
 | Entry | Kind | Status | Question | Model base | Open owner question |

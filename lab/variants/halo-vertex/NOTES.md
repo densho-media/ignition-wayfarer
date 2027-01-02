@@ -9,6 +9,8 @@
 | Open owner questions | none for the baseline (rejected: 2 km exposed structure, ring dust exposure, compression booms, deployment, silhouette, 6.9 kt vs 4.6 kt); VBC stays a research hypothesis |
 | Review | REVIEW_VTX24.blend (local, not in Git) in the project files vertex-2-4/; figures/ here; report Claude Doc "Vertex 2.0 — Integrated Propulsion Closure" |
 
+**Which ship.** This variant uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # halo-vertex (Vertex 2.0-2.5): notes
 
 Archived unchanged from `work/vertex-2-0/` on 2026-11-17. Scripts run from the repository root (`python3 lab/variants/halo-vertex/ledger2.py`);

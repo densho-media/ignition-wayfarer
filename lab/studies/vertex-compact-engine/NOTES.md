@@ -9,6 +9,8 @@
 | Open owner questions | ENG-062 scanned (vertex-extraction): burn 4 m aft with closure x4 is the best interception; blade structural dynamics (ENG-058); Q-CMP-2 blade aft ends; R1 engine sized for the V4 ship |
 | Review | `vertex-*/REVIEW_*.blend` (local; final reference `vertex-pulse/REVIEW_PULSE.blend`) and the renders in the project files; the public view is `engineering/fusion-ignition/`; register `PROBLEMS.md` |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # vertex-compact-engine: notes
 
 The Vertex engine studies of one thread (2026-11-22 to 2026-11-25), moved here from `work/` at the squash. The subfolders import each

@@ -9,6 +9,8 @@
 | Open owner questions | Drawn Vertex mass against the 250 t drive allowance; CONSERVATIVE frame case; thrust-ring node joints; removal fixture. Kept numbers: references/evidence/fuel_propellant.json. |
 | Review | project files fuel-propellant/REVIEW_FUEL-PROPELLANT.blend (rebuild: make_review.py) |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # Fuel & Propellant System checks (FPS V1.1)
 
 The tools that validated the Fuel & Propellant System through V1.1 (docs/FUEL_SYSTEM.md sections 10 and 11). They read the approved

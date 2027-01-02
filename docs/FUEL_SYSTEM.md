@@ -43,15 +43,15 @@ Flows follow the B01 burn's proportions (`fuel_system.flows`); "per engine" divi
 
 | | Whole ship | Per engine | Liquid flow | Run-tank endurance | Mission load |
 | --- | --- | --- | --- | --- | --- |
-| D (fuel) | 0.296 kg/s | 74 g/s | 1.7 L/s | 12.1 h | 731 t |
-| He-3 (fuel) | 0.444 kg/s | 111 g/s | 7.6 L/s | 2.7 h | 1,094 t |
-| H2 (reaction mass) | 0.385 kg/s | 96 g/s | 5.4 L/s | 7.6 h | 972 t |
-| Total exhaust | 1.134 kg/s | 0.283 kg/s | | burn 9.99 days | |
+| D (fuel) | 0.296 kg/s | 74 g/s | 1.7 L/s | 12.1 h | 2,700 t |
+| He-3 (fuel) | 0.444 kg/s | 111 g/s | 7.6 L/s | 2.7 h | 4,043 t |
+| H2 (reaction mass) | 0.385 kg/s | 96 g/s | 5.4 L/s | 7.6 h | 3,591 t |
+| Total exhaust | 1.134 kg/s | 0.283 kg/s | | first burn 36.9 days | 10,334 t |
 
 - **Line size:** at 2 m/s the liquid bores are 16 mm (D), 35 mm (He-3) and 29 mm (H2, per engine). The 0.16 m display line is the vacuum
-  jacket. The run tanks hold hours, the burn lasts ten days, so the transfer trunks run continuously.
-- **Transfer head:** the farm deck is 200 m forward of the run tanks; under thrust (0.50 to 0.64 g) transfer is downhill, adding 173 to
-  222 kPa (D2), 58 to 74 kPa (He-3) and 70 to 90 kPa (H2) at the run tanks. In the coast there is no head: transfer needs tank pressure and
+  jacket. The run tanks hold hours, the four burns last 17 to 37 days, so the transfer trunks run continuously.
+- **Transfer head:** the farm deck is 200 m forward of the run tanks; under thrust (0.136 to 0.174 g in the first burn) transfer is downhill, adding 47 to
+  60 kPa (D2), 16 to 20 kPa (He-3) and 19 to 24 kPa (H2) at the run tanks. In the coast there is no head: transfer needs tank pressure and
   propellant management devices (OPEN). The aft RCS jets are canted aft and settle the run tanks before a start.
 - **Hydrogen conditioning:** 4.45 MJ/kg from 20 K liquid to 300 K gas, 1.7 MW at the peak flow, taken from the warm loop (a small heat
   sink, not a source). Ionising it outside the engine would cost 0.58 GW, so the injected gas is ionised by the exhaust (engine side).
@@ -59,8 +59,8 @@ Flows follow the B01 burn's proportions (`fuel_system.flows`); "per engine" divi
 - **Thrust regimes at the fixed 209 TW jet power:** H2 off gives 17.7 MN at 23,600 km/s (0.079 c); the operating point 21.8 MN at
   19,200 km/s; twice the hydrogen 25.2 MN at 16,600 km/s; three times 28.2 MN at 14,800 km/s. This assumes the jet keeps its directed
   efficiency with any hydrogen load. The coupling of MeV fusion products to cold hydrogen is SPECULATIVE and belongs to the engine.
-- **Centre of mass:** every vessel drains in proportion with zero lateral moment (docs/MODEL.md "Placed mass model"); the CG moves 11.4 m
-  aft over the first burn. The aft feed train holds under 0.5 t of fluid and does not move it measurably.
+- **Centre of mass:** helium-3 and hydrogen drain in step, because each alone would pull the ship sideways (docs/MODEL.md "Placed mass model"); the CG
+  moves 18.8 m aft over the first burn. Drained in plain proportion, one helium-3 vessel (O5) would need refilling during the burn (TODO F03). The aft feed train holds under 0.5 t of fluid and does not move it measurably.
 - **Recovery:** B01 assumes 80 % burnup with 95 % recovery of the unburned fuel (0.18 kg/s back to the feed). A pulsed target engine
   cannot return unburned fuel, so the Vertex cluster either reaches near-complete burnup or the lost feed grows; flagged to the engine thread.
 
@@ -158,37 +158,37 @@ Classification: **E** established physics and engineering, **P** plausible extra
 
 | Fuel | Specific energy | Fuel flow | Neutron share | Neutron power | Mission fuel | Supply | Class |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| D-T | 3.37e14 J/kg | 0.77 kg/s | 80 % | 209 TW | 1.9 kt | tritium decays 5.5 %/yr, bred from Li-6 in a blanket the ship would carry | physics E, reactor P; unfit for a six-year ship |
-| D-D (no product burn) | 8.7e13 J/kg | 2.99 kg/s | 34 % | 88 TW | 7.4 kt | D from any water | physics E, reactor S; the fuel alone exceeds the 1.13 kg/s exhaust: the mission does not close |
-| D-D catalysed (T and He-3 burned in place) | 3.45e14 J/kg | 0.76 kg/s | 38 % | 100 TW | 1.9 kt | D from any water | physics E, in-place burn S |
-| D-He-3 (canon) | 3.52e14 J/kg | 0.74 kg/s | ~1 % (D-D side) | 2.6 TW | 1.8 kt | lunar regolith at ~10 ppb: 110 Gt processed; or 65 Mt of ice-giant atmosphere gas | physics E, reactor S, supply S at this scale |
-| p-B11 | 7.0e13 J/kg | 3.75 kg/s | ~0 | ~0 | 9.2 kt | boron is common | net thermal burn U (bremsstrahlung) |
+| D-T | 3.37e14 J/kg | 0.77 kg/s | 80 % | 209 TW | 7.1 kt | tritium decays 5.5 %/yr, bred from Li-6 in a blanket the ship would carry | physics E, reactor P; unfit for a six-year ship |
+| D-D (no product burn) | 8.7e13 J/kg | 2.99 kg/s | 34 % | 88 TW | 27.2 kt | D from any water | physics E, reactor S; the fuel alone exceeds the 1.13 kg/s exhaust: the mission does not close |
+| D-D catalysed (T and He-3 burned in place) | 3.45e14 J/kg | 0.76 kg/s | 38 % | 100 TW | 6.9 kt | D from any water | physics E, in-place burn S |
+| D-He-3 (canon) | 3.52e14 J/kg | 0.74 kg/s | ~1 % (D-D side) | 2.6 TW | 6.8 kt | lunar regolith at ~10 ppb: 404 Gt processed; or 238 Mt of ice-giant atmosphere gas | physics E, reactor S, supply S at this scale |
+| p-B11 | 7.0e13 J/kg | 3.75 kg/s | ~0 | ~0 | 34.2 kt | boron is common | net thermal burn U (bremsstrahlung) |
 
 Findings: only D-He-3 and catalysed D-D give the fuel flow the mission needs. D-D is the cheapest fuel (deuterium from any water), but
 it puts 100 TW into neutrons, 38 times D-He-3's; the operating point lets the drive structure absorb only 10.4 GW, so the ship could
 intercept at most 1e-4 of the neutron power (D-He-3 allows ~0.4 %). That is the speculative breakthrough a D-D Wayfarer needs: a neutron
 standoff or shield far beyond today's, or a catalysed burn whose neutrons leave the ship almost entirely. Helium-3's difficulty is supply,
-not physics: 1.1 kt is about a century of a mature lunar or ice-giant industry at the scales usually discussed. V0 builds D-capable hardware
+not physics: 4.0 kt is several centuries of a mature lunar or ice-giant industry at the scales usually discussed. V0 builds D-capable hardware
 and leaves the choice to Phase 6.
 
-**Reaction masses** for the mission's 972 t (same jet power and ve, so the same mass; `fuel_system.reaction_masses`):
+**Reaction masses** for the mission's 3,591 t (same jet power and ve, so the same mass; `fuel_system.reaction_masses`):
 
 | Mass | Volume | First-order tankage | Storage | Exhaust and hardware | Class |
 | --- | --- | --- | --- | --- | --- |
-| Hydrogen (V0) | 13,700 m³ | 146 t | 20 K, boil-off | Z = 1, cleanest | E |
-| Water | 970 m³ | 29 t | room temperature, also shielding | oxygen (Z = 8) radiates and erodes in the mixing region | E storage, P exhaust |
-| Ammonia | 1,420 m³ | 49 t | 240 K | nitrogen, Z = 7 | E storage, P exhaust |
-| Methane | 2,300 m³ | 78 t | 112 K | carbon deposits on hot hardware | E storage, P exhaust |
+| Hydrogen (V0) | 50,700 m³ | 539 t | 20 K, boil-off | Z = 1, cleanest | E |
+| Water | 3,590 m³ | 108 t | room temperature, also shielding | oxygen (Z = 8) radiates and erodes in the mixing region | E storage, P exhaust |
+| Ammonia | 5,270 m³ | 180 t | 240 K | nitrogen, Z = 7 | E storage, P exhaust |
+| Methane | 8,510 m³ | 287 t | 112 K | carbon deposits on hot hardware | E storage, P exhaust |
 
 At 0.064 c the ionisation energy is about 1e-5 of the jet energy per kilogram, so the species hardly changes the energy budget: storage
-and what heavy nuclei do in the exhaust decide it. Water would cut the reaction-mass volume 14-fold and its tankage by about 117 t, and it
+and what heavy nuclei do in the exhaust decide it. Water would cut the reaction-mass volume 14-fold and its tankage by about 430 t, and it
 is already aboard as shielding and ordinary water; it is the strongest Phase 6 alternative, pending the engine's tolerance of oxygen.
 
 **Feedstock chain** (`fuel_system.feedstock`): water ice from C-type asteroids, Ceres, the Jovian and Saturnian moons, comets or the lunar
 poles is electrolysed (52 kWh/kg H2, oxygen sold or used), liquefied (about 10 kWh/kg), and its hydrogen cryogenically distilled for HD/D2.
-A mission's 731 t of deuterium needs about 26 Mt of Earth-ocean-like water at 80 % recovery, or about 14 Mt of comet-like water (D/H
-about twice VSMOW). The ship's 972 t of H2 is only about 9 kt of that water: the propellant is a by-product stream of the deuterium
-enrichment, which sets the refinery's size. H2 for one mission costs about 60 GWh of electrolysis and liquefaction. Abundance is not cost:
+A mission's 2,700 t of deuterium needs about 97 Mt of Earth-ocean-like water at 80 % recovery, or about 50 Mt of comet-like water (D/H
+about twice VSMOW). The ship's 3,591 t of H2 is only about 32 kt of that water: the propellant is a by-product stream of the deuterium
+enrichment, which sets the refinery's size. H2 for one mission costs about 220 GWh of electrolysis and liquefaction. Abundance is not cost:
 the deuterium refinery's throughput, not the ice, is the bottleneck. The ship carries no refinery: it receives processed D2, He-3 and H2.
 
 ## 7. Explore Ship: the Fuel drawer
@@ -427,8 +427,11 @@ held in every number below; only consequences move.
 
 ### 11.1 Mass, centre of mass, acceleration and mission
 
-The ship's canonical mass account (`physics.mass_budget`, the B02 placement in `mass_model.py`, `operating_point.py`) carries the drive
-as the 250 t `drive_package` allowance and reads no Vertex file. V1.1 therefore changes **no canonical number**: departure 4,426 t,
+**This section keeps the earlier ship** the V1.1 release was checked on (289.5 m, 4,426 t at departure). Today's ship departs at 16,356 t
+(docs/MODEL.md "First Ignition operating point"); its drive is the Fiji Crown, so the Vertex cluster below is not a mass case of it.
+
+At that release the ship's mass account (`physics.mass_budget`, the B02 placement in `mass_model.py`, `operating_point.py`) carried the
+drive as the 250 t `drive_package` allowance and read no Vertex file. V1.1 therefore changed **no canonical number**: departure 4,426 t,
 2,797 t propellant, 0.50 to 0.64 g, 9.99 days per burn, dry centre of mass X +35.1 m, departure X +89.6 m (identical at V1 and V1.1).
 
 The drawn cluster is an ENGINEERING_PROTOTYPE estimate (`vertex_structure.mass_rollup`): frame 1,353 t (V1) → **1,436 t (V1.1, +83 t:

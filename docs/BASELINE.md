@@ -1,25 +1,25 @@
-# Wayfarer baseline record (Baseline consolidation 2, issue #34)
+# Wayfarer baseline record
 
-The authoritative state of G.U. WAYFARER 001 on `main`, what is production, what is a candidate and what is history, and which goal
-owns each open item. Recorded 2026-12-08 against main `1b79fbf`; the consolidation itself changes no geometry, parameter, canon or
-Drive row. `docs/MODEL.md` describes the model in detail; TODO.md holds the open work; this file is the index between them.
+The state of G.U. WAYFARER 001 on `main`, what is production, what is a candidate and what is history, and which goal
+owns each open item. Recorded 2026-12-08 (Baseline consolidation 2, issue #34), section 1 to 3 brought up to date 2027-01-02 (#438).
+`docs/MODEL.md` describes the model in detail; TODO.md holds the open work; this file is the index between them.
 
 ## 1. Production configuration
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Revision | main `1b79fbf` (the #24 squash) plus this consolidation, which touches no model input | `git log` |
-| Geometry baseline | `references/baseline_hardening_reconcile_22` (accepted with #22); a fresh build of `1b79fbf` diffs 0 changed, 0 added, 0 removed against it | `references/baselines.json`; run `runs/b34-quick` (local) |
+| Geometry baseline | the entry named `current` in `references/baselines.json` (`references/baseline_shield_plates_2027_01_01`) | `references/baselines.json` |
 | Architecture | WSI-1.1, released d4fbf6e (2026-12-04), Track F / PROTOTYPE fiction development reference | `lab/studies/wsi-architecture/REPORT.md` |
-| Propulsion | Distributed Fiji Crown, configuration FICTIONAL_PRODUCTION (`WF-DFC 1.0.0`), released by #21 (d5869fd): four Fiji engines, hub district 1,100 t, 0.25 g sizing | `data/architecture/fiji_crown.json`; `lab/studies/fiji-drive-architecture` |
+| Propulsion, drawn | Distributed Fiji Crown, configuration FICTIONAL_PRODUCTION (`WF-DFC 1.0.0`), released by #21 (d5869fd): four Fiji engines, hub district 1,100 t, 0.25 g sizing | `data/architecture/fiji_crown.json`; `lab/studies/fiji-drive-architecture` |
 | Primary structure | the PSA hardened record `P4_WSI11i2h_byp` as drawn (SH-03 collar fix), verified at 21.77 MN: lambda 2.97, f1 0.106 Hz, bypass >= 1.50; released by #22 (72f6af6); outer beams, engine frame and heavier walls for 46.1 MN added by OF-1 (`data/architecture/outer_frame.json`) | `lab/studies/hardening-reconcile`, `references/evidence/hardening_reconcile_22.json` |
 | Crew systems | production acceleration couch (#6, b0e426c) on the burn stations (#24, 1b79fbf); burn care and habitability (#18, 23a3805); Burn Stack canon (#17, c25ba40) | docs/MODEL.md |
-| Ship figures | body 355.988 m drawn (render label), 13 m body diameter, three HOT blades 172.3 x 30.5 m, 4,978 m2 net hot area each; departure 18,811 t, dry 8,269 t (FICTIONAL_PRODUCTION ledger); design crew 12 | preview labels; `fiji_crown.json` ship |
-| Mission | 0.016 c intended maximum; release compromise four-burn full return at 0.0157 c with no emergency reserve left | `fiji_crown.json` missions; docs/MODEL.md "Distributed Fiji Crown" |
+| Ship figures | body 355.99 m, 390 m overall with the front pulled in and 430.5 m extended, 13 m body diameter, three HOT blades 172.3 x 30.5 m; design crew 12 | docs/MODEL.md "Overview" |
+| Mass and mission, flown | departure 16,356 t, dry 5,815 t, four burns at 0.016 c (36.9 / 28.7 / 22.4 / 17.4 days), WSI-1.1 ledger with its 250 t drive row | `references/p1_operating_point.json` |
+| Mass and mission, decided | the one ship of program #433: the drive's own ledger with the heavier rings and every drawn part, about 19,100 t, four burns a little over 0.015 c; 0.016 c stays the target. Goal #439 switches the flown ship to it, and the owner confirms it there | `lab/studies/one-ship` |
 
 Accepted assumptions that the production rests on (owner decisions, each recorded in its source): WSI-1.1 as the common baseline
 (2026-12-04); Concept D, treatment D2 and root R3 for the drive (2026-12-05); the 0.25 g sizing of the 1,100 t district (FT-P3-02,
-PROPOSED in the register); the structure calculated for the full 46.1 MN with three outer beams (OF-1, `lab/studies/outer-frame`; the burns of the mission replay stay at 21.77 MN); the 341.93 m /
+PROPOSED in the register); the structure calculated for the full 46.1 MN with three outer beams (OF-1, `lab/studies/outer-frame`; the flown burns stay at 21.77 MN); the 341.93 m /
 ~374 m length envelope as a working prototype (2026-12-03, DEV-10); crew 12 by design, 6 for the story only (2026-11-08); ship first,
 story adjusts later (2026-11-09). The four-engine canon amendment, the register revisions and the 0.0157 c compromise are not adopted.
 
@@ -43,7 +43,6 @@ story adjusts later (2026-11-09). The four-engine canon amendment, the register 
 | Canon amendment (four engines), register revisions FT-P3-02/03, FT-15, FT-P6-D, the 0.0157 c compromise, FT-15 ceiling, radiation gap 1,843x, field dump | owner; TODO A "Distributed Fiji Crown: open items after the release" (each needs its own authorized goal) |
 | Directional protection integration: Bow Shield closure B1-B5, options I1-I5 (EYE canon move, L4 mechanism, stern Lance, Fiction Delta rows), passive stern protection | #51 decision packet (lab/studies/dpa-integration); TODO H05, XR-2 |
 | WSI-1.1 engineering gaps (WSI-P09, P13/P15, P17, P18, P19, P21b, P28, D2 seats, T1-B) | TODO A |
-| Site ship thumbnails still show the pre-WSI-1.1 ship (01a58ff) | TODO O, WOS-UX follow-ups |
 | "Candidate" wording left in `fiji_crown.json` status and the public Fiji Crown heading | TODO A (next FDA data revision) |
 | FORTRESS carried-forward research XR-1..4, experiences XE-1..4, couch XP-2, burn care XP-3 | TODO X (each starts only as an authorized goal) |
 
@@ -66,7 +65,9 @@ branch. Documented exceptions, none of them actionable work: the mat2-evidence c
 commit 030fc14 and `fdp1-requirements/check.py` its record branch 8e13aa, both deleted before #34; `.blend` review files stay in the
 project files by rule. The branch retirement inventory is in `lab/README.md` "Branches".
 
-## 5. Decisions for the owner (on the consolidation pull request)
+## 5. Decisions of the consolidation (2026-12-08)
+
+Open decisions are in TODO.md, "Owner decisions".
 
 - **D1 Branch deletion.** Every remote branch in the inventory can be deleted without losing anything a kept result needs. Recommended:
   delete them all except `main` once this pull request is on `main`; deleting is the owner's action and is not done here.
@@ -74,9 +75,9 @@ project files by rule. The branch retirement inventory is in `lab/README.md` "Br
   request (their Engineering pages say so once deployed). Recommended: keep. The alternative is to leave them ACTIVE with their stale owner
   questions, or to mark them PARKED.
 
-## 6. Verification and review package
+## 6. Verification and review package (2026-12-08)
 
-Verification for this record: the full build of `1b79fbf` against the geometry baseline (0 changes); the PSA archive reruns
+Verification for the consolidation: the full build of `1b79fbf` against the geometry baseline (0 changes); the PSA archive reruns
 (`r3_mass` on the MAT2 closure: totals within 2e-8 t of the committed file; `fe_fda CUR S1`: every number identical; `diff_hardening`: identical member diff;
 `verify_fe 72f6af6 prod`: members 1,650.99 t identical, lambda and f1 within 2e-10, bypass 1.75 / 1.50 / 1.54; it checks out the named
 commit, so it needs main's history); the vertex-2-8 tests (8 OK); the unit tests (538 OK, 1 skipped).

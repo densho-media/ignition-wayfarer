@@ -37,14 +37,15 @@ one reproducible, AI-assisted production pipeline.
   subsystems and the whole vehicle.
 - A pipeline rebuilds the ship, diffs its geometry against the committed baseline
   (`references/baseline_*`), inspects clearances and interfaces, and renders previews.
-- Godot (`godot/`) loads the exported model for the walk: from the development station into the
-  ship and round a habitat ring, with crew physics in the ship's frames.
+- Godot (`godot/`) loads the exported model for the experiences: the walk through the ship and its
+  habitat rings, the spacewalk round the hull and the flight at the helm.
 - GitHub Actions rebuilds the ship from a clean checkout on every push to `main` or a task branch
   and checks a browser version of it. Each passing push to `main` publishes that version to the
-  **[Wayfarer website](https://densho-media.github.io/ignition-wayfarer/)**: Explore Ship (a 3D
-  engineering viewer for desktop and phone) or Explore Interior (the walk from the development station
-  round a habitat ring and back, under your own control),
-  each loaded only when chosen ([web/README.md](web/README.md)).
+  **[Wayfarer website](https://densho-media.github.io/ignition-wayfarer/)**. It has four destinations:
+  **Ship** (the 3D model and its systems), **Experience** (walk, spacewalk, helm and trainings),
+  **Equipment** (suits, drones and robots) and **Engineering** (the questions, studies, records and
+  Ship state). It works on desktop and phone, and each 3D experience loads only when chosen
+  ([web/README.md](web/README.md)).
 - Geometry is proxy-level. Passing checks and previews are not engineering proof.
 
 ## Build and explore
@@ -63,7 +64,7 @@ python3 tools/workflow.py status              # check the inputs
 python3 tools/workflow.py pipeline --quick    # build, selected tests, geometry diff, draft previews
 python3 tools/workflow.py pipeline            # full gate: all tests, whole-ship inspection, Cycles previews
 python3 tools/workflow.py runtime-export      # export the static model and check it in Godot
-godot-4 --path godot                          # the walk: WASD and the mouse, E use, O ship operations, M map
+godot-4 --path godot                          # the walk; its Controls menu shows the keys
 ```
 
 The `.blend` files, renders, runs and Godot imports are generated and are not in Git. Open
@@ -79,11 +80,12 @@ The `.blend` files, renders, runs and Godot imports are generated and are not in
 | `tools/` | Workflow command line, build pipeline, runtime export |
 | `tests/` | Unit tests for owner numbers and physical invariants, with their own synthetic fixtures |
 | `references/` | Current geometry baseline, generated validation reports and kept study results (`evidence/`) |
-| `godot/` | The walk and its runtime checks |
-| `web/`, `.github/workflows/` | Website (start page, viewer, Godot launcher and shell, status page) and the workflows that build, check, publish and roll it back |
+| `godot/` | The walk, the spacewalk and the helm, with their runtime checks |
+| `web/`, `.github/workflows/` | Website (the four destinations, the 3D viewer, the Godot launcher and shell) and the workflows that build, check, publish and roll it back |
 | `lab/` | Kept, unapproved variants, studies and engineering-problem maps ([lab/README.md](lab/README.md)) |
 | `work/` | Work in progress, one folder per task branch ([work/README.md](work/README.md)) |
-| `docs/` | [Model](docs/MODEL.md), [implementation](docs/IMPLEMENTATION.md) and subsystem notes |
+| `docs/` | [Model](docs/MODEL.md) (what the ship is today), [baseline](docs/BASELINE.md) (production, candidates, history), [implementation](docs/IMPLEMENTATION.md), [website standard](docs/WOS.md) and subsystem notes |
+| `TODO.md` | The owner's open decisions, then the unfinished work |
 
 [AGENTS.md](AGENTS.md) describes the development loop that human and AI contributors follow.
 
@@ -91,8 +93,11 @@ The `.blend` files, renders, runs and Godot imports are generated and are not in
 
 - `main` is the approved, validated baseline.
 - Work happens on `local/<task>` (workstation) or `claude/<task>` (Claude Code Cloud) branches.
-- After validation and the owner's approval, a branch is squashed onto `main` as one commit.
-  The project uses no pull requests, GitHub issues or tags.
+- Goals arrive as GitHub issues labelled `go` (Goal Driver,
+  [.claude/rules/goal-driver.md](.claude/rules/goal-driver.md)). A small fix is squashed onto `main`;
+  larger or sensitive work lands by pull request once every check is green.
+- Other work is squashed onto `main` as one commit after the owner's approval, without a pull request.
+- Every push to `main` is a release. The project uses no tags; an old state is a commit hash.
 
 ## Licence
 

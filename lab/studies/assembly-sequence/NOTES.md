@@ -76,7 +76,7 @@ nozzle steps.
 
 - All 5,287 exported parts of the Explore Ship model at `0aa94a3` land in a step by an explicit selector (none by the subsystem
   fallback, none unplaced), and every step has parts except the last, which adds none: commissioning is loading, spin-up and ignition.
-- Mass ledger: 1,670 t of hardware and stores plus 2,797 t of propellant = 4,466 t, which is the operating point's departure mass of
+- Mass ledger of the first version (the ship before WSI-1.1; today's 16,356 t count is above): 1,670 t of hardware and stores plus 2,797 t of propellant = 4,466 t, which is the operating point's departure mass of
   4,426 t plus the 40.2 t CIRC-001 ring corridors that the placed mass model carries and the operating point does not yet include.
 - The fixed main structure (125 t) is booked when the backbone is complete; the budget does not split it between the spine, the thrust
   ring and the collars, so the page shows it as one step.

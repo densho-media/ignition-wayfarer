@@ -9,6 +9,8 @@
 | Open owner questions | none (Q1-Q4 answered 2026-11-22: keep Vertex, carry selective fuelling and spin polarisation forward, canon numbers by default) |
 | Review | Claude Doc https://claude.ai/artifact/RycBWQ7mB16DmvnJAX9uYy |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # accelerator-fusion: notes
 
 Moved from `work/accelerator-fusion/` on 2026-11-22 when the owner accepted the result. Run `python3 lab/studies/accelerator-fusion/asf.py`.

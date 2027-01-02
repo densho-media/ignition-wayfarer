@@ -9,6 +9,8 @@
 | Open owner questions | none; WSI-1.1 superseded the ISSA numbers and its open items are TODO A entries |
 | Review | archive/NOTES.md (working notes); the review files REVIEW_ISSA_PHASE2-6 and REVIEW_I3D_* stay in the project files `review/` |
 
+**Which ship.** This study uses an earlier ship: WF-F1-C1.1, a 315 m ship of 9,078 t that WSI-1.1 replaced. Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # ISSA: integrated ship systems architecture (archive)
 
 ISSA was the ship-systems initiative of the ISSA / PSA / WSI convergence (2026-11-27 to 2026-12-02). WSI-1.1 integrated and superseded
