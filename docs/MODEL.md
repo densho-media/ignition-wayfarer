@@ -2653,6 +2653,9 @@ Beside the package `wf_ring_provisions.json` stand a 36 h coupled proof and a 60
 reproduce both at relative 10⁻⁹ (native check `ring_provisions`). The machine panels' one live ring carries it in the service log (`WfProvisionedServices`).
 Tests: `tests/test_ring_provisions.py` (14).
 
+**The ship's state.** `src/wayfarer/ship_state.py` joins flight, hot loop, power, both rings, spare parts and faults under one clock; the game does not
+run it yet. Guide, links and reference voyages: `docs/SHIP_STATE.md`. Tests: `tests/test_ship_state.py`.
+
 **Deadship DS-2C "Borrowed Air" and DS-3 "Dark Bus" (training challenges, unscored).** Both run on SYS-003 through one scenario machine,
 `src/wayfarer/ship_ops.py` (`Run`), mirrored by `godot/scripts/deadship/ship_ops.gd` (`WfShipOps`). The scenarios
 `data/deadship/ds2c_borrowed_air.toml` and `ds3_dark_bus.toml` own only training values (PROTOTYPE); `ship_ops.load` refuses

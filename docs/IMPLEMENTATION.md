@@ -499,6 +499,7 @@ timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/e
 timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/excursion.tscn --quit-after 400000 -- --dark-bus --check-ship-ops [--strategy=shed_garden|shed_dark_b|shed_economy|keep_garden|short_reserve]   # WF_GODOT_SHIP_OPS (DS-3 on SYS-003: 9-case parity)
 python3 src/wayfarer/ring_services.py; python3 src/wayfarer/ship_ops.py [ds2c|ds3]   # SYS-003's normal state and proof; every reference case's outcome
 python3 src/wayfarer/ring_provisions.py [<out.json>]   # SYS-004: water, waste and food for twelve, area per person, what the cooler carries; or the package
+python3 src/wayfarer/ship_state.py [--year]   # the joined ship state: both reference voyages to data/simulations/wf_ship_state_v1.json, or a year in orbit (docs/SHIP_STATE.md)
 timeout -s KILL 120 godot --headless --path godot --script res://scripts/systems/verify_ring_provisions.gd [-- <folder>]   # WF_GODOT_RING_PROVISIONS (both proofs)
 python3 lab/studies/deadship/ds3_sensitivity.py   # lab study (not the build): PROTOTYPE power values and a what-if hull path, one at a time (about 5 min)
 python3 tools/web_check.py <site> --out <dir> --part training [--training systems|deadship|airflow|shared-air[-purge|-separate|-separate-late|-nocontain]|borrowed-air[-pump|-relocate|-cannibalize]|dark-bus[-dark-b|-economy|-keep-garden|-short]] [--no-touch] [--rotate] [--desktop WxH]   # in Chrome, every action by the player's key or touch button; --rotate turns the phone upright mid-run
