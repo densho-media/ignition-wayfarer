@@ -79,6 +79,7 @@ class PlayShellTest(unittest.TestCase):
             (cls.root / folder).mkdir()
             (cls.root / folder / 'index.html').write_text(f'<!doctype html><title>{folder}</title>')
         (cls.root / 'play/engine.js').write_text(ENGINE)
+        shutil.copy2(ROOT / 'web/play/visit.js', cls.root / 'play')
         (cls.root / 'play/engine.wasm').write_bytes(WASM)
         (cls.root / 'play/core.pck').write_bytes(os.urandom(CORE_BYTES))
         cls.site = PhoneNetworkSite(cls.root, round_trip_s=0.05)

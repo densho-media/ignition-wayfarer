@@ -51,7 +51,7 @@ func kept() -> Dictionary:
 ## Goes on with a tour the session kept; one that was complete begins anew.
 func take_up(was: Dictionary) -> void:
 	var seen: Dictionary = was.get("done", {})
-	if seen.is_empty() or seen.size() >= checkpoints.size() and WfSession.perspective == "":
+	if seen.is_empty() or seen.size() >= checkpoints.size() and WfSession.perspective == "" and WfSession.goes_on_in == "":
 		return
 	for i in checkpoints.size():
 		var cp: Dictionary = checkpoints[i]
@@ -61,6 +61,8 @@ func take_up(was: Dictionary) -> void:
 			suggested = i
 	for ring in was["walked"]:
 		var bins := PackedByteArray(was["walked"][ring])
+		if not host.progress.has(ring) or bins.size() != host.progress[ring]["bins"].size():
+			continue
 		host.progress[ring]["bins"] = bins
 		host.progress[ring]["circuit"] = bins.count(1) == bins.size()
 	walked_m = float(was["walked_m"])

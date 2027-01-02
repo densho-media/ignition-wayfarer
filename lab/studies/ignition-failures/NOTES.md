@@ -8,6 +8,8 @@
 | Open owner questions | Is the training page right? Squash order with the engine studies (the import makes either order work). |
 | Review | the preview artifact "Ignition: what breaks" (thread "Simulate engine ignition failures on Pages"); Pages after the squash |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # ignition-failures: notes
 
 Owner idea 2026-11-16 17:17Z: show on the deployed Engineering site the current design beside what goes wrong at ignition, one

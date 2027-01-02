@@ -5,10 +5,10 @@
   "failures": [],
   "measurements": {
     "spine_x": [
-      -112.05,
-      140.75
+      -145.29379999999998,
+      173.9938
     ],
-    "spine_core_axial_gap_m": 2.700000000000003,
+    "spine_core_axial_gap_m": 2.700000000000017,
     "branch_max_off_axis_deg": 21.573398964863518,
     "branch_min_bend_radius_m": 4.742140694529086,
     "branch_end_angles_deg": [
@@ -43,16 +43,16 @@
     "bypass_plasma_min_gap_m": 1.0255303392174238,
     "bypass_rails": {
       "30.0": [
-        -135.25,
-        93.59936247723134
+        -168.4938,
+        60.355562477231345
       ],
       "150.0": [
-        -135.25,
-        93.59936247723134
+        -168.4938,
+        60.355562477231345
       ],
       "270.0": [
-        -135.25,
-        93.59936247723134
+        -168.4938,
+        60.355562477231345
       ]
     },
     "bore_spine_gap_m": 0.17500000000000004,
@@ -82,13 +82,13 @@
       "LASER_A": true,
       "LASER_B": true
     },
-    "exhaust_radiator_member_min_m": 39.82746247892403,
+    "exhaust_radiator_member_min_m": 37.85352984549263,
     "core_liner_layers": 1,
     "throat_liner_layers_per_module": 1,
     "core_liner_plasma_gap_m": 0.7999999999999998,
     "core_liner_envelope_gap_m": 0.6499999999999999,
-    "core_liner_end_gap_m": 0.3199999999999932,
-    "core_liner_feed_gap_m": 0.2628410820010305,
+    "core_liner_end_gap_m": 0.3200000000000216,
+    "core_liner_feed_gap_m": 0.26284108200105705,
     "throat_liner_plasma_gap_m": 0.0905883546599703,
     "throat_liner_seed_coil_gap_m": 0.29924929555354673,
     "throat_liner_manifold_gap_m": 0.2999999999999998,
@@ -145,16 +145,16 @@
       "id": "SPINE_TERMINATION",
       "detail": "Structural_Spine (r 0.875 m) ends on the PROTOTYPE terminated hub (r 2.00 m) on the forward face of the shadow shield; no structure crosses the core, common region or manifold, and the plasma is solid. Drive thrust reaches the forward ship through the 12-node thrust ring and the three outer sector rails around the core. The bulkhead structure, hub shielding and load shares are OPEN (07!H16, 15!G70).",
       "spine_x": [
-        -112.05,
-        140.75
+        -145.29379999999998,
+        173.9938
       ],
       "hub_x": [
-        -112.75,
-        -112.05
+        -145.9938,
+        -145.29379999999998
       ],
       "core_x": [
-        -121.75,
-        -114.75
+        -154.9938,
+        -147.9938
       ],
       "bypass_rails_deg": [
         30.0,
@@ -221,7 +221,7 @@
           "family": "deuterium",
           "terminus": "core",
           "shield_point": [
-            -113.25,
+            -146.4938,
             2.953553390593273,
             2.953553390593273
           ],
@@ -233,7 +233,7 @@
           "family": "helium-3",
           "terminus": "core",
           "shield_point": [
-            -113.25,
+            -146.4938,
             -2.953553390593273,
             2.953553390593273
           ],
@@ -245,7 +245,7 @@
           "family": "hydrogen",
           "terminus": "injection_ring",
           "shield_point": [
-            -113.25,
+            -146.4938,
             -2.953553390593273,
             -2.953553390593273
           ],
@@ -257,7 +257,7 @@
           "family": "hydrogen",
           "terminus": "injection_ring",
           "shield_point": [
-            -113.25,
+            -146.4938,
             3.8183766184073566,
             -3.8183766184073566
           ],
@@ -313,7 +313,7 @@
       "id": "H2_INJECTION_OPEN",
       "detail": "Hydrogen reaction mass enters a PROTOTYPE injection ring around the common region at h2_injection_x, downstream of the burn and ahead of the manifold. Injector ports, count, mixing and the heat load on the ring are OPEN; so are the nuclear and radiant heating and boil-off of the hydrogen run in the hot corridor (OD-026, 06!E46); only the ring station is drawn.",
       "ring": {
-        "x": -123.75,
+        "x": -156.9938,
         "radius_m": 3.8,
         "tube_m": 0.1
       },
@@ -334,7 +334,7 @@
             "coolant"
           ],
           "interface": [
-            -135.65,
+            -168.8938,
             1.45,
             0.5
           ]
@@ -347,7 +347,7 @@
             "coolant"
           ],
           "interface": [
-            -135.65,
+            -168.8938,
             -0.4999999999999999,
             1.45
           ]
@@ -360,7 +360,7 @@
             "coolant"
           ],
           "interface": [
-            -135.65,
+            -168.8938,
             0.4999999999999997,
             -1.45
           ]
@@ -373,7 +373,7 @@
             "coolant"
           ],
           "interface": [
-            -135.65,
+            -168.8938,
             -1.45,
             -0.49999999999999983
           ]

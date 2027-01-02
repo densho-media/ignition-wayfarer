@@ -30,7 +30,7 @@ const HELP := {"demo.autoplay": "Let the chapter's body actions run by themselve
 const MOUSE_AFTER_TOUCH_MS := 700   # a real mouse click this soon after a touch at the same place is the browser's echo of it
 const PAGE_FOOT_PX := 48.0     # the page's Exit link and the Controls button in the lower left corner, except on a touch-first device
 const SCENE_SETTLED_FRAMES := 3
-const ASSIGNMENT_MODES := ["assignments", "distance", "assignment", "reason"]
+const ASSIGNMENT_MODES := ["assignments", "distance", "assignment", "reason", "visit", "anew"]
 const PAGE_ROW := Vector2(100.0, 58.0)    # the web page's Exit button over the canvas (shell.html, top left)
 const CORNER_TOP := 8.0        # as the page's Exit, so Exit and Menu stand level
 const CORNER_TARGET := 44.0
@@ -850,10 +850,29 @@ func _list_the_assignments(group := "") -> void:
 		_panel_button("More missions", _open.bind("assignments"), "ship")
 	elif not WfAssignments.offered(WfAssignments.DISTANCE).is_empty():
 		_panel_button("Distance and speed", _open.bind(WfAssignments.DISTANCE), "distance", DISTANCE_SPOT, WfMenuPlace.Tone.PLAIN, "Five questions about the way ahead")
+	if group == "":
+		_offer_the_visit("")
 	if WfAssignments.under_way() == "":
 		_close_button()
 	else:
 		_close_button("Back", _open.bind("assignment"))
+
+## The kept visit (#442). A mission has to end first, for it runs on a ship of its own.
+func _offer_the_visit(spot: String) -> void:
+	if _assignments_fit_here() and WfAssignments.under_way() == "":
+		_panel_button("Your visit", _open.bind("visit"), "save", spot, WfMenuPlace.Tone.PLAIN, "" if spot != "" else "Continue or start anew")
+
+func _show_your_visit() -> void:
+	panel.begin("Your visit", WfWebPage.where_the_visit_is_kept(), WfListPicture.new())
+	_panel_button("Continue", close_panel, "run", "list", WfMenuPlace.Tone.MAIN)
+	_panel_button("Start anew", _open.bind("anew"), "again", "list")
+	_close_button()
+
+func _ask_to_start_anew() -> void:
+	panel.begin("Start anew?", "Your place, the voyage, the rings and the missions you did are given up. Your controls stay as they are.", WfListPicture.new())
+	_panel_button("Keep my visit", _open.bind("visit"), "previous", "list", WfMenuPlace.Tone.MAIN)
+	_panel_button("Yes, start anew", _answered.bind(WfSession.start_anew), "again", "list")
+	_close_button()
 
 func _show_the_assignment(with_the_reason: bool) -> void:
 	var job := WfAssignments.of(WfAssignments.under_way())
@@ -913,6 +932,12 @@ func _show_panel() -> void:
 				_list_the_assignments("" if mode == "assignments" else mode)
 			else:
 				_show_the_assignment(mode == "reason")
+			_hand_the_keyboard_the_first_button()
+		"visit":
+			_show_your_visit()
+			_hand_the_keyboard_the_first_button()
+		"anew":
+			_ask_to_start_anew()
 			_hand_the_keyboard_the_first_button()
 		"welcome":
 			panel.begin("Your controls", "Turn your phone for a wider view." if narrow() else "", WfWelcomePicture.new(_size(), seen_screen, _welcome_rows()))
@@ -1019,6 +1044,7 @@ func _show_settings() -> void:
 	_switch("Tips: %s" % ("on" if I.preference != "EXPERIENCED" else "off"), _cycle_tips, "tips", "list", I.preference != "EXPERIENCED")
 	if bool(_js("!!window.wayfarerCanFull && !document.fullscreenElement", false)):
 		_panel_button("Full screen", func(): close_panel(); _js("window.wayfarerFull()", null), "expand", "list")
+	_offer_the_visit("list")
 	_panel_button("More settings", _open.bind("more" if _expert_groups().size() > 1 else "controls"), "more", "list")
 	_back_to("menu")
 	_close_button()

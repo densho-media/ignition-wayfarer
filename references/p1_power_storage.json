@@ -274,56 +274,56 @@
    "name": "Main_Battery",
    "layer": "MAIN_BATTERY",
    "x_m": [
-    -92.65,
-    -89.85
+    -131.52679999999998,
+    -128.7268
    ],
    "angle_deg": 90.0,
    "radius_m": [
     1.3,
-    3.3
+    4.1
    ],
-   "width_m": 2.4,
-   "display_volume_m3": 13.440000000000053,
+   "width_m": 1.7,
+   "display_volume_m3": 13.327999999999918,
    "status": "PROTOTYPE"
   },
   {
    "name": "Pulse_Bank",
    "layer": "PULSE_BANK",
    "x_m": [
-    -92.65,
-    -89.85
+    -131.52679999999998,
+    -128.7268
    ],
    "angle_deg": 270.0,
    "radius_m": [
     1.3,
-    3.1
+    3.4
    ],
-   "width_m": 2.0,
-   "display_volume_m3": 10.080000000000041,
+   "width_m": 1.7,
+   "display_volume_m3": 9.995999999999938,
    "status": "PROTOTYPE"
   },
   {
    "name": "Survival_Reserve_1",
    "layer": "SURVIVAL_RESERVE",
    "x_m": [
-    131.65,
-    132.85
+    97.90616247723135,
+    99.10616247723135
    ],
    "angle_deg": 105.00000000000001,
    "radius_m": [
-    1.3,
-    2.5
+    1.7,
+    2.9
    ],
    "width_m": 1.2,
-   "display_volume_m3": 1.7279999999999835,
+   "display_volume_m3": 1.728000000000004,
    "status": "PROTOTYPE"
   },
   {
    "name": "Survival_Reserve_2",
    "layer": "SURVIVAL_RESERVE",
    "x_m": [
-    135.5,
-    136.9
+    102.25616247723136,
+    103.65616247723135
    ],
    "angle_deg": 150.0,
    "radius_m": [
@@ -331,33 +331,33 @@
     2.5
    ],
    "width_m": 1.2,
-   "display_volume_m3": 2.016000000000008,
+   "display_volume_m3": 2.0159999999999876,
    "status": "PROTOTYPE"
   }
  ],
  "clearances": {
   "Main_Battery": {
-   "nearest_member": "Structural_Spine",
-   "member_gap_m": 0.255,
-   "cage_gap_m": 1.3890092286996953,
-   "hull_gap_m": 2.388590026784113,
-   "pack_gap_m": 2.6076809620810595,
+   "nearest_member": "Feed_Run_Tank_01",
+   "member_gap_m": 0.21,
+   "cage_gap_m": 0.7381414378587616,
+   "hull_gap_m": 1.712817176191133,
+   "pack_gap_m": 2.6,
    "passed": true
   },
   "Pulse_Bank": {
-   "nearest_member": "Structural_Spine",
-   "member_gap_m": 0.2550000000000002,
-   "cage_gap_m": 1.6427214496587694,
-   "hull_gap_m": 2.642700505019534,
+   "nearest_member": "Feed_Run_Tank_03",
+   "member_gap_m": 0.20999999999999977,
+   "cage_gap_m": 1.4139108671595588,
+   "hull_gap_m": 2.395360218224989,
    "pack_gap_m": 2.5999999999999996,
    "passed": true
   },
   "Survival_Reserve_1": {
-   "nearest_member": "Airlock_EVA",
-   "member_gap_m": 0.23550742421553553,
+   "nearest_member": "Structural_Spine",
+   "member_gap_m": 0.6555086418974526,
    "cage_gap_m": Infinity,
-   "hull_gap_m": 3.829007973563512,
-   "pack_gap_m": 2.6499999999999915,
+   "hull_gap_m": 3.438581421007831,
+   "pack_gap_m": 3.1550149046928047,
    "passed": true
   },
   "Survival_Reserve_2": {
@@ -365,15 +365,15 @@
    "member_gap_m": 0.2555086418974527,
    "cage_gap_m": Infinity,
    "hull_gap_m": 3.829007973563512,
-   "pack_gap_m": 2.6500000000000057,
+   "pack_gap_m": 3.170108861464365,
    "passed": true
   }
  },
  "isolation": {
   "required_m": 2.0,
   "separation_m": {
-   "Survival_Reserve_1": 221.5,
-   "Survival_Reserve_2": 225.34999999999997
+   "Survival_Reserve_1": 226.63296247723136,
+   "Survival_Reserve_2": 230.98298448599408
   },
   "passed": true
  },
@@ -381,7 +381,7 @@
   {
    "name": "IF_RIDE_THROUGH_POWER_BUS_A",
    "at": [
-    -101.25,
+    -134.4938,
     -2.1,
     0.0
    ],
@@ -390,7 +390,7 @@
   {
    "name": "IF_RIDE_THROUGH_POWER_BUS_B",
    "at": [
-    -101.25,
+    -134.4938,
     2.1,
     0.0
    ],
@@ -399,7 +399,7 @@
   {
    "name": "IF_RIDE_THROUGH_ROTOR_TRANSFER_1",
    "at": [
-    97.29936247723134,
+    64.05556247723135,
     0.0,
     0.0
    ],
@@ -408,7 +408,7 @@
   {
    "name": "IF_RIDE_THROUGH_ROTOR_TRANSFER_2",
    "at": [
-    103.29936247723134,
+    70.05556247723135,
     0.0,
     0.0
    ],
@@ -417,7 +417,7 @@
   {
    "name": "IF_RIDE_THROUGH_EYE_MOUNT",
    "at": [
-    141.65,
+    174.8938,
     0.0,
     0.0
    ],
@@ -426,16 +426,16 @@
   {
    "name": "IF_RIDE_THROUGH_REACTOR_MOUNT",
    "at": [
-    -118.25,
+    -151.4938,
     0.0,
     0.0
    ],
-   "pairs_with": "WF_PROPULSION.blend:IF_REACTOR_MOUNT"
+   "pairs_with": "WF_PROPULSION_CLUSTER.blend:IF_REACTOR_MOUNT"
   },
   {
    "name": "IF_RIDE_THROUGH_CREW_REFUGE",
    "at": [
-    107.79936247723134,
+    74.55556247723135,
     0.0,
     0.0
    ],

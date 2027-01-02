@@ -404,14 +404,15 @@
   ],
   "clear_between_fixtures_m": 1.1012493144523212,
   "fixture_max_radius_m": 0.8009993757800316,
-  "handrail_pieces": 11,
-  "lights": 21,
+  "handrail_pieces": 12,
+  "lights": 20,
   "fixture_opening_gap_m": {
    "Crew_Connector_Airlock_EVA": 0.26369322022547387,
    "Crew_Connector_Dock_Primary": 0.11628269474059427,
    "Crew_Connector_Dock_Service": 0.2517409493538281,
    "Crew_Refuge_Port": 0.039241228783351234,
    "Crew_Store_Port": 0.200006596088527,
+   "Crew_Helm_Port": 0.18719696720858914,
    "Crew_Port_1_1": 0.19150836374014935,
    "Crew_Port_2_2": 0.021874006487762387
   },
@@ -478,6 +479,14 @@
      "sill_above_rung_m": 0.15000000000000568,
      "near_stile_gap_m": null,
      "rail_from_mouth_edge_m": 0.8408533644529276
+    },
+    "Crew_Helm_Port": {
+     "sill_x_m": 84.58556247723133,
+     "sill_above_floor_m": 23.929999999999993,
+     "served": true,
+     "sill_above_rung_m": 0.2799999999999869,
+     "near_stile_gap_m": null,
+     "rail_from_mouth_edge_m": 1.2295796601781803
     },
     "Crew_Port_1_1": {
      "sill_x_m": 60.80556247723135,

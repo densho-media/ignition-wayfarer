@@ -9,6 +9,8 @@
 | Open owner questions | Review of the live page; Q-CMP-2 blade aft ends; ENG-062 scanned (burn aft + closure x4 best, a geometry change); R1 engine sized for the V4 ship. Q-TH-1..3 answered 2026-11-24 (B adopted, thin blanket optional, source first) |
 | Review | engineering/fusion-ignition/ on the live site |
 
+**Which ship.** This study uses an earlier ship: the ship before WSI-1.1, 289.5 m long and 4,426 t at departure (1,629 t at the end of the mission). Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # fusion-ignition: notes
 
 **2026-11-24 09:49Z brief (Fusion Engineering: From Nucleus to Engine).** The page became one journey of six chapters and 24 stages

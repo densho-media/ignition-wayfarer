@@ -9,6 +9,8 @@
 | Open owner questions | none here (history). The 6.0 vs 6.35 y mission conflict moved to the First Ignition decision (#25); the drive topology question to the canon amendment of the Fiji Crown. |
 | Review | project files review/fdp1_2026-11-04/ |
 
+**Which ship.** This variant uses an earlier ship: the ship before WSI-1.1, 4,426 t at departure. Its results stay as they are. Today's ship is 355.99 m long and departs at 16,356 t (`docs/MODEL.md`, "First Ignition operating point").
+
 # FDP-1 notes
 
 ## Function

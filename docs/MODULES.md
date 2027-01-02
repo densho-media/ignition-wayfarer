@@ -280,6 +280,20 @@ asset split) follows the same proof, recorded before the change. An engineering 
 - Retired generated files are moved to `milestones/` by a full build. Detail assets are backed up there like every asset (newest three).
 - A failed integration is undone by resetting the integration branch to the last accepted commit and rebuilding (`all`).
 
+## The storm refuge, switched off (`spine_refuge`, #454)
+
+`SPINE.REFUGE` furnishes the refuge round the crew trunk for twelve people and 72 hours, on `WF-SPINE.SERVICE.ORIGIN` in the ship's frame. Places and sizes
+follow `lab/studies/spine-heart/plan.py` (#449). Pictures: `references/evidence/refuge-room/`.
+
+- **Places.** Twelve, one on each rail: a bag with a hood, two straps, hand loops, a reading lamp, a nozzle that moves the used air from the face, and a seat that folds
+  down 0.45 m above the aft wall for thrust. `seats_folded_down = true` shows the seats in use.
+- **Stores.** `stores_held` is what the bottles, cartridges, tanks and cartons hold; it must cover the 72-hour rows of `data/life_support.toml`.
+- **Free space.** The screen keeps furniture out of the way round the spine, of the swing and parking place of both doors, and of the way to the lock door. Only the
+  three bags in `Places_At_The_Lock` (75°, 105°, 135°) hang in the lock door's swing: they are unhooked before it opens.
+- **For the walk.** `Prod_SPINE_REFUGE_Radio`, `_Dose_Meter`, `_First_Aid`, `_Air_Fan`, `_Drinking_Water`, `_Food`, `_Oxygen_Bottles`, `_Wall_Pump` and `_Toilet` are
+  one object each. The dials show no value of their own. `_Soft_Light` and `_Reading_Lamps` glow but light nothing yet.
+- `refuge_shapes.py` holds the shapes for rooms round the spine: angle, x to the bow, t round the ship, r out from its axis.
+
 ## Rooms in the rings' bays
 
 `src/wayfarer/ring_rooms.py` is the shared kit for packs that furnish a bay of a habitat ring. `Room` works in the bay's own coordinates (u to the bow, h above

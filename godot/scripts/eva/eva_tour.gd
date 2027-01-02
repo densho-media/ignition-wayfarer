@@ -104,13 +104,15 @@ func kept() -> Dictionary:
 ## Goes on with a round the session kept, from the hatch the visitor comes out of; one that was complete begins anew.
 func take_up(was: Dictionary) -> void:
 	var seen: Dictionary = was.get("done", {})
-	if seen.is_empty() or seen.size() >= checkpoints.size():
+	if seen.is_empty() or seen.size() >= checkpoints.size() and WfSession.goes_on_in == "":
 		return
 	for cp in checkpoints:
 		if seen.has(cp["id"]):
 			cp["done_s"] = float(seen[cp["id"]])
 	flown_m = float(was["flown_m"])
 	started_s = float(was["started_s"])
+	if complete():
+		finished_s = WfSession.clock_s
 	suggested = _first_open_from(0)
 	_refresh()
 	_plan()
@@ -532,6 +534,9 @@ func stand_at(i: int) -> void:
 	host.place_suit(Transform3D(view_facing, cp["p"]))
 	host.suit_ctl.hold_pos = false
 	_look_at_stop(i)
+
+func go_on_from_here() -> void:
+	_plan()
 
 ## The round starts where the astronaut floats free before the open hatch, both in the picture.
 func wait_before_the_hatch() -> void:

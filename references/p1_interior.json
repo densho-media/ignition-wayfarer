@@ -30,43 +30,46 @@
     "HABITATION": {
       "component": "WF_INTERIOR_HABITATION",
       "sectors": 2,
-      "zones": 14,
-      "zone_volume_m3": 20.19207262785469,
-      "free_volume_m3": 19.80792737214531,
+      "zones": 15,
+      "zone_volume_m3": 20.38500757841183,
+      "free_volume_m3": 19.61499242158817,
       "by_zone_m3": {
         "bunk": 10.122247778698528,
-        "burn_couch": 1.2600000000000005,
+        "burn_couch": 1.3320000000000005,
         "hygiene": 4.4217736584882275,
-        "stowage": 4.388051190667933
+        "stowage": 4.388051190667933,
+        "thrust_hygiene": 0.1209349505571424
       }
     },
     "WORK_MEDICAL_OPS": {
       "component": "WF_INTERIOR_WORK",
       "sectors": 2,
-      "zones": 9,
-      "zone_volume_m3": 13.291674648303134,
-      "free_volume_m3": 26.708325351696864,
+      "zones": 10,
+      "zone_volume_m3": 13.484609598860276,
+      "free_volume_m3": 26.515390401139726,
       "by_zone_m3": {
-        "burn_couch": 1.2600000000000005,
+        "burn_couch": 1.3320000000000005,
         "laboratory": 1.2000000000000002,
         "medical": 1.68,
         "operations": 4.505082527469856,
         "stowage": 3.2465921208332773,
+        "thrust_hygiene": 0.1209349505571424,
         "workshop": 1.4000000000000004
       }
     },
     "LIFE_SUPPORT_GARDEN_COMMON": {
       "component": "WF_INTERIOR_GARDEN",
       "sectors": 2,
-      "zones": 7,
-      "zone_volume_m3": 11.956874082054098,
-      "free_volume_m3": 28.0431259179459,
+      "zones": 8,
+      "zone_volume_m3": 12.149809032611241,
+      "free_volume_m3": 27.85019096738876,
       "by_zone_m3": {
-        "burn_couch": 1.2600000000000005,
+        "burn_couch": 1.3320000000000005,
         "common": 4.112890960170579,
         "garden": 1.9999999999999998,
         "life_support": 2.2108868292441137,
-        "stowage": 2.3730962926394055
+        "stowage": 2.3730962926394055,
+        "thrust_hygiene": 0.1209349505571424
       }
     }
   },
