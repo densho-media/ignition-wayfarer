@@ -66,6 +66,7 @@ func _run() -> void:
 	S.begin("exterior")
 	await process_frame
 	ok("first_exterior_suggested_keys", S.overlay.state == "" and S.setup_missing("exterior").is_empty() and (key(KEY_V).is_action("evaops.boots") or key(KEY_V, true).is_action("evaops.boots")), S.setup_missing("exterior"))
+	ok("first_exterior_names_every_move", S.EXPERIENCES.keys().all(func(e): return S.setup_missing(e).is_empty()) and S.label("evaops.push") == "Space", S.label("evaops.push"))
 	await drop(S)
 	# ---- 1. the step-by-step setup (Controls menu): nothing configured, it asks Move forward first ---------------------------------
 	var I: Node = await fresh(path("a.cfg"))
@@ -135,6 +136,7 @@ func _run() -> void:
 	# ---- 3. the Controls menu ----------------------------------------------------------------------------------------------------
 	I.context = "evaops"
 	ov.open_codex()
+	_codex_lists_every_action(I)
 	ov.codex_pick = _index(I, "evaops.boots")
 	ov._rebind_pick()
 	press(I, key(KEY_APOSTROPHE))                                        # Turn right's key: both are active together
@@ -293,6 +295,27 @@ func _finger_on_a_relabelled_button(I: Node) -> void:
 		touch.claims.erase(1)
 	ok("relabelled_button_acts_once", pressed[0] == 1, pressed)
 	I.touch_provider = Callable()
+
+## The Controls menu: each experience lists all its actions once, moving first, whichever experience runs; Tab turns to the next one.
+func _codex_lists_every_action(I: Node) -> void:
+	var ov: Node = I.overlay
+	ok("codex_opens_on_the_running_experience", ov.codex_tab == I.experience and ov.codex_id() == "evaops.fwd", [ov.codex_tab, ov.codex_id()])
+	for experience in I.EXPERIENCES:
+		ov._show_tab(experience)
+		var listed: Array = ov._codex_ids().map(func(i): return I.ACTIONS[i].id)
+		var own: Array = I.ACTIONS.filter(func(a): return I.EXPERIENCES[experience].ctx in a.ctx).map(func(a): return a.id)
+		ok("codex_lists_" + experience, own.all(func(id): return listed.count(id) == 1), own.filter(func(id): return listed.count(id) != 1))
+		ok("codex_grouped_" + experience, not ov._codex_groups().any(func(group): return group[0] == WfActionGroups.LEFT_OVER[0]))
+	ov.handle(key(KEY_TAB))
+	ok("codex_settings_tab", ov.codex_tab == ov.SETTINGS and ov.codex_id() == "")
+	ov.handle(key(KEY_TAB))
+	ok("codex_tabs_go_round", ov.codex_tab == "interior" and ov.codex_id() == "player.move_forward", [ov.codex_tab, ov.codex_id()])
+	var at_w := {"t": "key", "k": KEY_W, "p": true}
+	var z_at_w := key(KEY_W, true)
+	z_at_w.keycode = KEY_Z
+	ok("labels_follow_the_printed_key", I.describe(at_w) == "W" and I.learn_printed(z_at_w) and I.describe(at_w) == "Z", I.describe(at_w))
+	I.learn_printed(key(KEY_W, true))
+	ov._show_tab("exterior")
 
 func _keys_that_meet(I: Node) -> Array:
 	var out := []

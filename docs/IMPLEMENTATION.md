@@ -660,7 +660,7 @@ and below, a tall one gets it upright with its places beside it. The ship in the
 | Touch welcome | which thumb and button does what | `welcome_picture.gd` |
 | Sound (touch and keyboard) | how each source reaches the ear | `sound_picture.gd` |
 | Short assignments, Distance and speed | where on the ship, how far out | `ship_picture.gd`, `distance_picture.gd` |
-| Controls (F10) | where the key is | `keyboard_picture.gd`; "every context" and small windows keep the list |
+| Controls (F10) | what a player can do, moving first, and what each action does | `actions_picture.gd`, a card an action with its input as a chip; `controls/action_groups.gd` the groups of each experience; `settings_picture.gd` what applies to all of them. Never a keyboard or a controller drawn: nobody's is known |
 | A space suit taken apart (suit-up point; any suit stand) | what each layer lies on, and what it keeps out or in | `scripts/suit/suit_picture.gd` round the suit itself (`suit_stage.gd`), with a moving cut through the layer (`suit_section.gd`) |
 | Out of a turning ring | how far out on the ring, and the weight there | `eva/ring_exit/ring_exit_picture.gd`: rim, roof, spoke, still hub, main airlock |
 | Trainings: the air unit, the ECLSS bay | the air and the coolant that pass through the machines | `machines_picture.gd`: the pipes' strokes travel while something flows |

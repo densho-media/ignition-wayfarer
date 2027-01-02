@@ -2892,11 +2892,12 @@ change which input triggers an action, never forces, speeds, propellant or permi
   contexts never active together (Interior Jump and EVA Push off are both suggested on Space). Confirm, Back and Controls and every
   essential action always keep a keyboard input, and Esc stays locked on Back.
 - **Controls menu** (the Control Codex). The Controls button at the bottom left (beside the page's Exit) or F10 opens it in both
-  experiences; it works with the mouse alone. It groups "Needed to move" for the running experience, the scene's other actions and
-  Everywhere (Tab: every context), shows each action's inputs, and changes one at once: change a key, add a second key, remove a key
-  (refused where a key is needed), the suggested key, hold or toggle, set the experience up again, use suggested for all, clear all.
+  experiences; it works with the mouse alone. It lists what a player can do, in groups with moving first, and says in a sentence what each
+  action does; its input stands beside it as a chip. No keyboard or controller is drawn, since layouts differ. Walk inside, Go outside, Helm
+  and Settings are its tabs; it opens on the running experience. A chosen action can be changed there: change a key, add a second key,
+  remove a key (refused where a key is needed), the suggested key, hold or toggle. Settings holds set up again, suggested for all, clear all.
   The tree pauses while a key is captured. Accessibility settings (latching holds, stick dead zone 0.2–0.65, sensitivity ×0.75–×2,
-  never past full speed, panel size 100/125/150 %) are set there.
+  never past full speed, panel size 100/125/150 %) are set under Settings.
 - **Labels.** Every HUD line, goal, prompt and key list prints the player's current binding (`WfInput.label`, `WfInput.keys("{id}")`)
   as coloured key chips (`controls/key_text.gd`); an unbound optional action reads "unassigned". The web shell and the launcher pages
   name actions, not keys. The web export's font has no arrows, ticks or warning signs, so keys are named in words ("Up arrow", "Full
@@ -2910,6 +2911,8 @@ change which input triggers an action, never forces, speeds, propellant or permi
 - **Cameras.** The walk's camera widens its field of view on an upright phone. The spacewalk camera swings past a part of the ship that comes between it and the astronaut until the visitor turns it; from then on only the visitor does. The helm's camera puts Mars to the right of the ship.
 - **Keyboard layouts.** Movement binds the key position (physical keycode), so a chosen key stays put on QWERTY, QWERTZ or AZERTY, and
   keeps the printed character the player pressed for its label (AZERTY's Z, not "W"); every other action binds the printed character.
+  A key nobody pressed yet takes its label from the system's layout, in the browser from `navigator.keyboard` (Chrome and Edge); where
+  neither is known it keeps the US name until the player presses it. Conflicts still compare key positions on the web.
 - **Profile and persistence.** `user://wayfarer_controls.cfg` (ConfigFile, schema 7): bindings, `[setup] confirmed`, lesson
   preference and progress, accessibility and touch settings. In the Web export every save also writes the same text into the page's localStorage in the same call
   (`keep_browser_copy`), and the next visit reads that copy first: Godot's own copy of `user://` to IndexedDB is asynchronous and can
@@ -2931,8 +2934,7 @@ change which input triggers an action, never forces, speeds, propellant or permi
   Space and Shift, shows W does nothing, changes Move forward to W in Controls, reloads with the same profile and finds no setup,
   then answers only the exterior's three questions. The physics checks drive the bodies through semantic requests, never keys.
 
-Controller prompts are text, not glyphs. The keyboard-layout labels were checked only on a US layout in a browser (the Web build
-reports the position's US name for keys it has no captured character for). The controller and accessibility review stays OPEN
+Controller prompts are text, not glyphs. The keyboard-layout labels were checked only on a US layout in a browser. The controller and accessibility review stays OPEN
 (49 NAV-019). Audit, library decision and stages: [references/ACI_PLAN_2026-10-17.md](../references/ACI_PLAN_2026-10-17.md).
 
 ## Distributed Fiji Crown (FDA Phase VI, released by #21)
