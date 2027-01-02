@@ -2,7 +2,7 @@
 
     python3 src/wayfarer/cooling_exercise.py      # writes the file
 
-One temperature stands for all the lithium that still flows (godot/scripts/flight/cooling_voyage.gd):
+One temperature stands for all the lithium that still flows (godot/scripts/systems/hot_loop.gd):
 heat capacity x dT/dt = the drive's heat - the fed blades' limit x (T / sheet temperature)^4.
 The share of the drive's power that reaches the ship is a design target, not a demonstrated value, and is taken from operating_point as it is.
 """

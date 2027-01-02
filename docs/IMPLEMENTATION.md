@@ -51,6 +51,7 @@ python3 src/wayfarer/power_loads.py               # EPS-A load ledger per state,
 python3 src/wayfarer/systems.py                   # systems registry (data/systems.toml) roll-up and consistency
 python3 src/wayfarer/rotor_interface.py           # hub mechanism, service-path and state checks -> references/p1_rotor_interface.json
 python3 src/wayfarer/crew_transfer.py             # crew route clearances, hatches, refuge reachability -> references/p1_crew_transfer.json
+python3 src/wayfarer/ship_body.py                 # engine, blades and power for the game, with their proof: writes data/simulations/wf_ship_body_v1.json (run ship_state.py first)
 python3 src/wayfarer/refuge_store.py              # #452 the walk's ways into the refuge and the storeroom: room round the body; writes data/simulations/wf_refuge_store.json
 python3 src/wayfarer/storeroom.py                 # HUM-002 SP-45 storeroom fit screen: clearances, port branches, ladder reach, program volume and aisle
 python3 src/wayfarer/burn_care.py                # Issue #18 burn care: litter routes to the refuge with aft down, loads, medical HOLD procedure, thrust hygiene station, burn day -> references/p1_burn_care.json
@@ -604,7 +605,8 @@ readings (`WfHeldPicture`) while it draws one part of each kind at a time.
 `--parts=none`, `--with-<part>`, `--without-<part>`, on the page as `?arg=--&arg=--without-kept-views`. On by themselves: `lists`, `kept-views`
 (computers), `carried-view`, `early-file`, `small-shadow`, `shut-hatch`, `held-picture`. Off: `kept-picture` (the helm draws the resting ship once),
 `sharp-walk` (at least one rendered pixel per CSS pixel indoors), `short-windows` (2 s quality windows), `dense-corridor` (the wall plates of #350:
-drawing only, no use or prompt), `refuge-store`, `start-at-refuge`, `start-under-thrust` (docs/MODEL.md, Visits to the refuge and the storeroom).
+drawing only, no use or prompt), `ship-body` (docs/SHIP_STATE.md),
+`refuge-store`, `start-at-refuge`, `start-under-thrust` (docs/MODEL.md, Visits to the refuge and the storeroom).
 `play/<page>.html?phone-test` loads `phone-probe.js` and `phone-test.js`, plays the visit by itself with and without
 the parts, and ends with one text to copy or photograph; without the switch neither file is loaded.
 After a change of perspective the touch buttons answer once the new scene has drawn a few frames and half a second has passed
@@ -841,8 +843,9 @@ camera's far plane), `voyage_helm.gd` puts the cradle and the sky's sample at th
 `hides_the_ship_from_the_yard()` and the command `skip`, which calls `step()` until the phase changes. Check: `scenes/helm.tscn -- --check-departure`
 (WF_GODOT_DEPARTURE), in `runtime-export` and the web package.
 
-**Cooling practice (#249).** `cooling_voyage.gd` (`WfCoolingVoyage` extends `WfVoyage`) adds the lithium's temperature, the blades that flow and
-the engine power they allow; `cooling_exercise.gd` directs the steps, the engineer's card and the drone's camera at the helm, and flies the
+**Cooling practice (#249).** `cooling_voyage.gd` (`WfCoolingVoyage`) is the practice flight; the lithium's temperature (`systems/hot_loop.gd`) and the engine
+power the blades allow (`cooled_voyage.gd`, `WfCooledVoyage` extends `WfVoyage`) are shared with the ship's own
+body (docs/SHIP_STATE.md); `cooling_exercise.gd` directs the steps, the engineer's card and the drone's camera at the helm, and flies the
 compared arrivals out on copies, a few milliseconds per frame; `blade_heat.gd` colours the blades. The record lives in `WfSession.practice`, apart from the
 flight. Numbers: `generated/wf_cooling_exercise_v1.json` (written by `python3 src/wayfarer/cooling_exercise.py`). Check:
 `scenes/helm.tscn -- --check-cooling-practice` (WF_GODOT_COOLING_PRACTICE), in `runtime-export` and the web package.

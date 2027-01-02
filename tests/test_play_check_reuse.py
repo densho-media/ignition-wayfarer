@@ -12,7 +12,7 @@ sys.path[:0] = [str(ROOT/'tools')]
 import web_play
 
 MARKERS = {'visit': 'WF_GODOT_VISIT', 'forward_tour': 'WF_GODOT_FORWARD', 'forward_from_a': 'WF_GODOT_FORWARD', 'forward_from_b': 'WF_GODOT_FORWARD', 'lap_a': 'WF_GODOT_LAP', 'lap_b': 'WF_GODOT_LAP', 'return': 'WF_GODOT_RETURN', 'ring_bays': 'WF_GODOT_BAYS', 'helm_lookout': 'WF_GODOT_HELM',
-           'shared_ship': 'WF_GODOT_SHARED_SHIP', 'shared_json': 'WF_GODOT_SHARED_JSON', 'service_log': 'WF_GODOT_SERVICE_LOG', 'ring_provisions': 'WF_GODOT_RING_PROVISIONS', 'refuge_life': 'WF_GODOT_REFUGE_LIFE',
+           'shared_ship': 'WF_GODOT_SHARED_SHIP', 'shared_json': 'WF_GODOT_SHARED_JSON', 'service_log': 'WF_GODOT_SERVICE_LOG', 'ring_provisions': 'WF_GODOT_RING_PROVISIONS', 'refuge_life': 'WF_GODOT_REFUGE_LIFE', 'ship_body': 'WF_GODOT_SHIP_BODY',
            **{f'refuge_store_{by}_{state}': 'WF_GODOT_REFUGE_STORE' for by in ('keys', 'touch') for state in ('weightless', 'thrust')},
            **{name: 'WF_GODOT_KEPT_VIEWS' for name in ('kept_views', 'kept_views_one_died', 'kept_views_two_died')},
            'machines': 'WF_GODOT_MACHINES', 'machines_b': 'WF_GODOT_MACHINES', 'sense_rooms': 'WF_GODOT_SENSE',
@@ -20,7 +20,7 @@ MARKERS = {'visit': 'WF_GODOT_VISIT', 'forward_tour': 'WF_GODOT_FORWARD', 'forwa
            'mentor_weight': 'WF_GODOT_MENTOR', 'mentor_life': 'WF_GODOT_MENTOR', 'crew_a': 'WF_GODOT_CREW_ROUNDS', 'crew_b': 'WF_GODOT_CREW_ROUNDS',
            'making': 'WF_GODOT_MAKING', **{f'response_{part}': 'WF_GODOT_RESPONSE' for part in ('walk', 'weightless', 'spacewalk', 'drone', 'helm')},
            'walk': 'WF_GODOT_EXCURSION', 'eva_ops': 'WF_GODOT_EVA_OPS', 'inspection': 'WF_GODOT_INSPECTION', 'worker': 'WF_GODOT_WORKER', 'assignments': 'WF_GODOT_ASSIGNMENTS', 'flight_exercises': 'WF_GODOT_FLIGHT_EXERCISES', 'first_shift': 'WF_GODOT_FIRST_SHIFT', 'first_shift_skipped': 'WF_GODOT_FIRST_SHIFT', 'journey': 'WF_GODOT_JOURNEY', 'airlock': 'WF_GODOT_AIRLOCK', 'suit_room': 'WF_GODOT_SUIT_ROOM', **{f'loop_{part}': 'WF_GODOT_LOOP' for part in ('touch', 'rooms', 'keys')}, 'ring_exit': 'WF_GODOT_RING_EXIT', 'sound': 'WF_GODOT_SOUND',
-           'flight': 'WF_GODOT_FLIGHT', 'voyage': 'WF_GODOT_VOYAGE', **{f'voyage_ends_{part}': 'WF_GODOT_VOYAGE' for part in range(4)}, 'voyage_helm': 'WF_GODOT_VOYAGE_HELM', 'cooling_practice': 'WF_GODOT_COOLING_PRACTICE', 'departure': 'WF_GODOT_DEPARTURE', 'locomotion': 'WF_GODOT_LOCOMOTION'}
+           'flight': 'WF_GODOT_FLIGHT', 'voyage': 'WF_GODOT_VOYAGE', **{f'voyage_ends_{part}': 'WF_GODOT_VOYAGE' for part in range(4)}, 'voyage_helm': 'WF_GODOT_VOYAGE_HELM', 'voyage_helm_ship_body': 'WF_GODOT_VOYAGE_HELM', 'cooling_practice': 'WF_GODOT_COOLING_PRACTICE', 'departure': 'WF_GODOT_DEPARTURE', 'locomotion': 'WF_GODOT_LOCOMOTION'}
 
 
 def passing_reference():

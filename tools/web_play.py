@@ -11,6 +11,7 @@ package the walk reads, all from the saved assets and tracked inputs:
   wf_ring_b_making.json                                        data/simulations/ (#402: src/wayfarer/ring_b_making.py)
   wf_cooling_exercise_v1.json                                  data/simulations/ (#249: src/wayfarer/cooling_exercise.py)
   wf_flight_exercises_v1.json                                  data/simulations/ (#253: src/wayfarer/flight_exercises.py)
+  wf_ship_body_v1.json                                         data/simulations/ (#444: src/wayfarer/ship_body.py)
   characters/                                                  `workflow.py play-characters` (LOCO-001/002): the player and the Y155
                                                                suit and drone, copied from the directory `--characters` names
 Without that directory the experiences show their CHARACTER MISSING labels and the browser check fails (no silent proxy). In the workspace copy
@@ -156,6 +157,7 @@ SHARED_JSON_CHECK = ['--script', 'res://scripts/check_shared_json.gd']   # #352:
 SERVICE_LOG_CHECK = ['--script', 'res://scripts/systems/verify_service_log.gd']   # #318: the training copy of the ring services
 RING_PROVISIONS_CHECK = ['--script', 'res://scripts/systems/verify_ring_provisions.gd']   # #395: water, waste and food against the module
 REFUGE_LIFE_CHECK = ['--script', 'res://scripts/systems/verify_refuge_life.gd']   # #450: the sealed refuge against the module
+SHIP_BODY_CHECK = ['--script', 'res://scripts/systems/verify_ship_body.gd']
 LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
@@ -382,6 +384,10 @@ def helm_result(log):
     return marked_result(log, 'WF_GODOT_HELM')
 
 
+def ship_body_result(log):
+    return marked_result(log, 'WF_GODOT_SHIP_BODY')
+
+
 def refuge_store_result(log):
     return marked_result(log, 'WF_GODOT_REFUGE_STORE')
 
@@ -594,6 +600,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('service_log', [], SERVICE_LOG_CHECK, service_log_result, False),
     NativeCheck('ring_provisions', [], RING_PROVISIONS_CHECK, ring_provisions_result, False),
     NativeCheck('refuge_life', [], REFUGE_LIFE_CHECK, refuge_life_result, False),
+    NativeCheck('ship_body', [], SHIP_BODY_CHECK, ship_body_result, False),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('assignments', [], ASSIGNMENTS_CHECK, assignments_result, True),
@@ -612,6 +619,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     *(NativeCheck(f'voyage_ends_{part}', [], [*VOYAGE_CHECK, '--only=ends', f'--share={part}/4'], voyage_result, False) for part in range(4)),
     NativeCheck('voyage', [], [*VOYAGE_CHECK, '--only=tracks,departure,tour,warp,hands,mishap,store'], voyage_result, False),
     NativeCheck('voyage_helm', [], VOYAGE_HELM_CHECK, voyage_helm_result, False),
+    NativeCheck('voyage_helm_ship_body', [], [*VOYAGE_HELM_CHECK, '--with-ship-body'], voyage_helm_result, False),
     NativeCheck('cooling_practice', [], COOLING_PRACTICE_CHECK, cooling_practice_result, False),
     NativeCheck('departure', [], DEPARTURE_CHECK, departure_result, False),
     NativeCheck('locomotion', [], LOCO_CHECK, loco_result, True),
@@ -712,6 +720,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
     shutil.copy2(root / 'data/simulations/wf_ring_b_making.json', generated / 'wf_ring_b_making.json')
     shutil.copy2(root / 'data/simulations/wf_cooling_exercise_v1.json', generated / 'wf_cooling_exercise_v1.json')
+    shutil.copy2(root / 'data/simulations/wf_ship_body_v1.json', generated / 'wf_ship_body_v1.json')
     shutil.copy2(root / 'data/simulations/wf_flight_exercises_v1.json', generated / 'wf_flight_exercises_v1.json')
     if (project / CORRIDOR_READER).exists():
         step('corridor-fittings', ['python3', root / 'src/wayfarer/corridor_fittings.py', generated])
