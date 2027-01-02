@@ -976,8 +976,9 @@ ledger gives continuous, peak and time-averaged load, load by supply level (L1 b
 (RING_COLD, WARM, LOW, HOT, TANKS), exported light and stored energy, and balances energy exactly: loops + exported + stored = electrical
 + heat lifted from the tanks. Burn heat pumps lift only the warm heat the WARM section cannot reject (work = lift x (1800/450 - 1)/0.5).
 Storage protects the black-start reserve (pulse-bank recharge plus one hour of restart services) inside the 2 MWh main battery; the rest is
-ride-through, and the 800 Wh/kg figure is pack-level (2.5 t pack, installed mass OPEN). Proactive coast is 3.2 MW nominal (2.0-4.9),
-ride-through about 10 minutes. Report `references/p1_power_loads.json`; `data/systems.toml` (`systems.py`) is the systems registry, EPS
+ride-through, and the 800 Wh/kg figure is pack-level (2.5 t pack, installed mass OPEN). Proactive coast is 4.0 MW nominal (2.5-6.2)
+at the generators. With today's coolers the black-start reserve exceeds the battery (DEV-08). Proposed rating, engine-off source, shedding order and
+store endurance: lab/studies/whole-ship-power (#441, PROTOTYPE). Report `references/p1_power_loads.json`; `data/systems.toml` (`systems.py`) is the systems registry, EPS
 and TMS first: one physical owner and one mass-budget owner per assembly (a `physics.mass_budget` line or a PROPOSED line), its load ids,
 heat loop, interfaces, failure domain, sources and maturity; OPEN masses are listed with their planning bands, never summed. Studies and
 the proposal: the ISSA workspace (Phase II in `phase2/`, Phase III in `phase3/`; archived in lab/studies/ship-systems-architecture/archive, record lab/studies/wsi-architecture). HIGH_THRUST_PROACTIVE (ISSA Phase III, DR-01 working doctrine) is the burn with defense proactive: 4.1 MW nominal on L1, warm heat inside the WARM section, no heat-pump lift. `storage()` splits the protected reserve into pulse-bank recharge and restart services and reports it in kWh; `engagement()` takes charge/discharge efficiencies and a discharge-power limit.

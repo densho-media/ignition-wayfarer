@@ -611,7 +611,7 @@ packet (Q_src, T_src; H2 mdot, p, T, phase, enthalpy in/out; field/plume/dose ke
       structure shielding, the hot-loop pressure boundary (Track R), the EPS-G1 generator after a district pick.
 
 - [ ] **F03 — Integrate electrical, black-start and survival power. AFTER B02; F02 architecture set 2026-10-31 (drive tap rated 210 MW; EPS-A running work ~82 MW nominal).** Size/place owner-released A/B distribution,
-  storage, survival reserve and drive-off generation; preserve category suballocations and failure domains.
+  storage, survival reserve and drive-off generation; preserve category suballocations and failure domains. Proposed values and open points: `lab/studies/whole-ship-power` (#441).
   **Done when:** required operating/black-start/failure states consume sourced budgets and endurance, with matching geometry and
   presentation. Finite batteries alone cannot become a six-year energy source.
 
