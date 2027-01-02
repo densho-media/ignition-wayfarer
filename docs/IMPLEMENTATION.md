@@ -827,7 +827,7 @@ phases MOORED, TOW, CLEAR, TURN, BURN, COAST, FLIP, BRAKE, PORT and LOST and rea
 scenario's file; written by `python3 src/wayfarer/voyage_scenario.py`). `orbit_tracks.gd` turns the solar catalogue into smooth tracks for the
 integration, `solar_view.gd` draws the voyage with `WfCelestialView`, `voyage_helm.gd` holds the voyage's part of the helm (desk, look ahead,
 yard, readings), `helm_camera.gd` the shot of each phase and the handover to the visitor, `voyage_desk.gd` the destinations on a chart of the Solar System (`scripts/menus/solar_chart.gd`), `voyage_preview.gd` the look ahead, `helm_yard.gd` the staged yard and tugs, `sky_names.gd` the names
-and `voyage_map.gd` the map. `warp()` is the chosen warp held down by `pace_limit()` while a scene is
+`voyage_map.gd` the map and `flight_corner.gd` the corner where it stands beside the ship's attitude (`heading.gd`, `ship_stance.gd`). `warp()` is the chosen warp held down by `pace_limit()` while a scene is
 shown or a near body sweeps the sky; the pacing sets only the tick's mission time, so the flight stays bit for bit the same. The saved state holds no list of
 pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`).
 A step places every body once, keeps its numbers in packed arrays and leaves a far body alone until the ship could be near enough for it to

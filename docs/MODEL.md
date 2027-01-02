@@ -2618,6 +2618,8 @@ under the utility row.
 - **The flight in stages.** From the tow to the arrival a strip shows the stages (tow, release, turn, engine on, turn round, brake, arrive),
   which one runs, how long until the next and why it happens. One slider sets how fast time runs. The countdown is exact, since a copy of
   the flight is flown ahead. The last ten seconds before the engine starts run in real time. PROTOTYPE presentation.
+- **Where the ship points.** Beside the solar map the ship is drawn as it stands against the plane of the planets' orbits, with up as north of that
+  plane, the Sun and the goal. The attitude is the flight's; the roll is PROTOTYPE (dorsal side toward up).
 - **One departure, watched from four places (#250).** *Watch from* takes the eye to the helm's forward picture, the lookout in ring A, a drone
   beside the hull and an observation post at the Luna Yard. All four show the one flight: the same clock, tugs and 1,000 km rule; only the camera
   changes, and steering works from each. The readings give the distance to the Yard, the time a signal takes over it (distance over the speed of
