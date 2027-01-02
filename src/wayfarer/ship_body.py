@@ -48,7 +48,7 @@ def package(parts, samples):
         raise ValueError(f'{ship_state.OUTPUT.name} was flown with other numbers: run python3 src/wayfarer/ship_state.py first')
     doc, heat, blades = parts['doc'], parts['cooling']['heat'], len(parts['cooling']['blades'])
     return dict(schema='WF_SHIP_BODY', version=1, notice=doc['ship_state']['notice'], source=parts['source'], heat=heat, blades=blades,
-                plant=doc['plant'], switch_off=doc['switch_off'], loads=parts['loads'], loss_share=parts['loss_share'], people=doc['people'], farms=doc['farms'],
+                plant=doc['plant'], switch_off=doc['switch_off'], loads=dict(sorted(parts['loads'].items())), loss_share=parts['loss_share'], people=doc['people'], farms=doc['farms'],
                 proof=dict(hot_loop=hot_loop_proof(heat, blades), lost_blade=lost_blade_proof(samples)))
 
 

@@ -46,6 +46,10 @@ func step_velocity(v_wished: Vector3, accel_max_m_s2: float, settle_s: float, r_
 	body.cmd_f = body.global_transform.basis.orthonormalized().transposed() * force
 	body.cmd_t = _stick_torque(r_in)
 
+func rest_against_it() -> void:
+	idle()
+	body.cmd_t = rate_torque(Vector3.ZERO)
+
 ## The stick values that push the body exactly along `push` (world, length up to 1) with the thrust its axes have.
 func stick_along(push: Vector3) -> Vector3:
 	var along := body.global_transform.basis.orthonormalized().transposed() * push

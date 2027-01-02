@@ -241,7 +241,7 @@ All 54 engineering gates are on HOLD.
   better plume model; a hot 350 W spacewalk ends at 6.1 h on water; docked-arm help; register entries for the suit's slimness;
   debris and heat protection of the 34 mm layers; joint torques. The saved airlock and SP-11 reports are on the old position (D04).
 - [ ] **EVA-OPS Spacewalk (docs/EVA_OPERATIONS.md).** Moving along a rail without thrust, hand over hand; Brow Games rules (also EVA-SYS);
-  the ship's nitrogen stock for refills; bottle masses; the transport drone's size, masses and nitrogen, and a job for its empty bed.
+  the ship's nitrogen stock for refills; bottle masses; the backpack's gas heater and battery (FT-19); the transport drone's size, masses and nitrogen, and a job for its empty bed.
 - [ ] **K04, K05 Art and review shots.** One zone at a time after its physical decisions; final tank and shield finish last. Review scenes
   never show an invented attitude, heat clock or position.
 
