@@ -2,12 +2,13 @@
 
 One clock and one state for everything that ages on a voyage: flight, hot loop and blades, electric supply, both habitat rings with their
 provisions, spare parts and faults. `src/wayfarer/ship_state.py` joins the models that exist and repeats none of them; its choices stand in
-`data/ship_state.toml`. The game does not run it yet. All values are PROTOTYPE unless a link says PHYSICS.
+`data/ship_state.toml`. The game runs engine, blades and power of it when asked (below), and nothing of it otherwise.
+All values are PROTOTYPE unless a link says PHYSICS.
 
 | Part | Its one calculation | In the game |
 | --- | --- | --- |
-| Flight, hot loop | `voyage_flight.py`, the Python twin | `voyage.gd`, `cooling_voyage.gd` |
-| Loads | `power_loads.py` | none yet |
+| Flight, hot loop | `voyage_flight.py`, the Python twin | `voyage.gd`, `cooled_voyage.gd`, `hot_loop.gd` |
+| Loads | `power_loads.py` | `ship_power.gd` |
 | Rings | `ring_services.py` | `ring_services.gd` |
 | Spare parts | counted in the storeroom, `data/detail/spine_storeroom.toml` | none yet |
 | Water, waste, food | `ring_provisions.py` | `ring_provisions.gd` |
@@ -65,6 +66,26 @@ The blade stops just as the ship turns to brake, its worst moment: it cannot bra
 
 `tests/test_ship_state.py` holds both against the game's own flight (`tests/fly_reference_voyage.gd`): every phase begins in the same second, the
 number of steps is the same, and the ship is never more than 50 m from where the game has it.
+
+## Engine, blades and power in the game
+
+Switched off for visitors; `--with-ship-body` (on the page `?arg=--&arg=--with-ship-body`) flies the visitor's voyage as `WfShipBody`
+(`godot/scripts/systems/ship_body.gd`). It is the plain voyage with a hot loop (`WfHotLoop`, shared with the helm's blade practice) and a plant
+(`WfShipPower`). Its numbers and proof stand in `data/simulations/wf_ship_body_v1.json`; after a change of the ship's numbers run
+`ship_state.py`, then `python3 src/wayfarer/ship_body.py`.
+
+- `stop_the_pumps_of_a_blade()`, `start_the_pumps_again()`, `ease_the_engine()`, `loads_off(step)` and `loads_back(step)` act at the next whole
+  second and return why they cannot: `LAST_BLADE`, `FROZEN`, `POWER`. `glance()` uses the names of `Ship.glance()`. Everything is kept in the
+  flight's own `save()`, and a voyage kept without a body goes on with one.
+- Whoever steps the rings calls `power.feed_the_rings(services, state)` before each step and ends the step at
+  `power.next_change_after(state.t_s)` at the latest. The plant remembers what was off when, so the rings may follow the clock later. What the crew
+  closed stays closed. `ship_W` of the ring services has to be 0, because the ship's other loads are counted here.
+- A blade whose pumps stand freezes after 2.4 hours. Until then it can be started again; afterwards nobody knows how (`FROZEN_BLADE`), and the ship
+  flies on slower with the two others.
+
+`verify_ship_body.gd` (native check `ship_body`, `WfShipBodyProof`) follows the lost blade to Mars beside the Python voyage: the same seconds for
+every phase and the arrival, thrust, loop temperature and power within 2e-5, ring temperatures within 0.5 K (0.12 K measured; the
+reference steps the rings in hours, the check in 300 s). The calm voyage is the plain one bit for bit.
 
 ## Building on it
 

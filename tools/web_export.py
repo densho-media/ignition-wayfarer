@@ -514,6 +514,11 @@ def publish_skin(root, viewer, skin):
     return {**skin, **files}
 
 
+def with_note_names_only(native):
+    """The native checks' record as every visitor downloads it in release.json: the browser check compares the names of their notes, the values stay in web.json."""
+    return native and {name: {**check, 'notes': sorted(check['notes'])} if isinstance(check, dict) and 'notes' in check else check for name, check in native.items()}
+
+
 def release_record(root, site, build, play, revision, dirty, built, engineering=None, shell=None, first_look=None):
     """release.json: what this site is, what it was built from and what each experience downloads (the checks add `tests`)."""
     files = {p.relative_to(site).as_posix(): {'bytes': p.stat().st_size, 'sha256': pipeline.sha256(p)}
@@ -562,7 +567,7 @@ def release_record(root, site, build, play, revision, dirty, built, engineering=
             **({'play': {'entry': 'play/', 'page': f"play/{play['entry']}", 'godot': play['godot'], 'godot_short': web_play.GODOT['version'],
                          'download_bytes': size([f'play/{f}' for f in play['files'].values()]), 'files': play['files'],
                          'variant': play['variant'], 'scene': play['scene'], 'package': play['package'],
-                         'reduced_fidelity': play['reduced_fidelity'], 'native_reference': play['native_reference'],
+                         'reduced_fidelity': play['reduced_fidelity'], 'native_reference': with_note_names_only(play['native_reference']),
                          'native_zip_sha256': play['native_zip_sha256'], 'input_key': play['input_key']}} if play else {}),
             'status': {'entry': 'status/'},
             **({'engineering': engineering} if engineering else {}),

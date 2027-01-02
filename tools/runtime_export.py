@@ -93,6 +93,7 @@ CHECKS = [
          scene='scenes/helm.tscn', marker='"result":"PASS"'),
     dict(name='cooling-practice', args=['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '40000', '--', '--check-cooling-practice'],
          scene='scenes/helm.tscn', marker='"result":"PASS"'),
+    dict(name='ship-body', args=['--script', 'res://scripts/systems/verify_ship_body.gd'], script='scripts/systems/verify_ship_body.gd', marker='"result":"PASS"'),
     dict(name='departure', args=['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after', '40000', '--', '--check-departure'],
          scene='scenes/helm.tscn', marker='"result":"PASS"'),
     # SYS-001 Phase 0: the ring A CO2 model reproduces its reference; Ops at the ECLSS bay isolates and restores it; WF_GODOT_SYSTEMS.
@@ -157,7 +158,7 @@ def package_inputs(root):
     paths = [*sorted(p for p in src.rglob('*.py') if '__pycache__' not in p.parts),
              root/'tools/runtime_export.py', *sorted((root/'data').glob('*.toml')), *sorted((root/'data/materials').glob('*.toml')), *sorted(p for p in (root/'data/detail').rglob('*') if p.is_file()),
              root/'godot/project.godot',
-             *(p for p in (root/'data/simulations/wf_route_v1.json', root/'data/simulations/wf_eva_ops.json', root/'data/simulations/wf_suit_room.json', root/'data/simulations/wf_refuge_store.json', root/'data/simulations/wf_flight_v1.json', root/'data/simulations/wf_cooling_exercise_v1.json', root/'data/simulations/wf_flight_exercises_v1.json', root/'data/simulations/wf_voyage_v1.json', root/'data/simulations/wf_ring_b_making.json') if p.exists()),
+             *(p for p in (root/'data/simulations/wf_route_v1.json', root/'data/simulations/wf_eva_ops.json', root/'data/simulations/wf_suit_room.json', root/'data/simulations/wf_refuge_store.json', root/'data/simulations/wf_flight_v1.json', root/'data/simulations/wf_cooling_exercise_v1.json', root/'data/simulations/wf_ship_body_v1.json', root/'data/simulations/wf_flight_exercises_v1.json', root/'data/simulations/wf_voyage_v1.json', root/'data/simulations/wf_ring_b_making.json') if p.exists()),
              *sorted((root/'assets/characters').glob('WF_CHAR_HUMAN_*.blend')), *sorted((root/'assets/characters').glob('WF_EVA_*.blend'))]
     return {str(p.relative_to(root)): pipeline.sha256(p) for p in paths}
 
@@ -242,6 +243,7 @@ def run(root, eye_layout=None):
                 shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', work / 'godot/generated/wf_voyage_v1.json')
                 shutil.copy2(root / 'data/simulations/wf_ring_b_making.json', work / 'godot/generated/wf_ring_b_making.json')
                 shutil.copy2(root / 'data/simulations/wf_cooling_exercise_v1.json', work / 'godot/generated/wf_cooling_exercise_v1.json')
+                shutil.copy2(root / 'data/simulations/wf_ship_body_v1.json', work / 'godot/generated/wf_ship_body_v1.json')
                 shutil.copy2(root / 'data/simulations/wf_flight_exercises_v1.json', work / 'godot/generated/wf_flight_exercises_v1.json')
             log = run_dir / f'{name}.log'
             code = pipeline.subprocess_runner(command, log, root, pipeline.STEP_TIMEOUT)
