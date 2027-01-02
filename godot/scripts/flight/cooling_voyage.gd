@@ -48,6 +48,9 @@ func limit_w(fed := blades_fed) -> float:
 func settled_k(fed: float, heat_w: float) -> float:
 	return loop.settled_k(fed, heat_w)
 
+func engine_allowed() -> float:
+	return loop.engine_allowed()
+
 func engine_off() -> void:
 	command_helm("throttle", 0.0)
 

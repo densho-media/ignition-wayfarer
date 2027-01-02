@@ -130,23 +130,23 @@ func arrives_met() -> float:
 # ---------------------------------------------------------------------------------------------------------------------------- persistence
 
 func save() -> Dictionary:
-	return super().merged({"protected": protected, "hot_loop": _enc(loop.record()), "hot_loop_before": _enc(loop.before_step),
-		"cooled_step": _enc(PackedFloat64Array([engine_limit, _engine_limit_in_step, _heat_w_in_step, _heated_from_t]))})
+	var cooling := loop.record() + loop.before_step + PackedFloat64Array([engine_limit, _engine_limit_in_step, _heat_w_in_step, _heated_from_t])
+	return super().merged({"protected": protected, "cooling": _enc(cooling)})
 
 func restore(d: Dictionary) -> bool:
 	if not super(d):
 		return false
-	var step_kept := _dec(d.get("cooled_step", ""))
-	var now := _dec(d.get("hot_loop", ""))
-	var before := _dec(d.get("hot_loop_before", ""))
-	if step_kept.size() == 4 and now.size() == WfHotLoop.FIELDS.size() and before.size() == now.size():
-		loop.put_back(now)
-		loop.before_step = before
+	var cooling := _dec(d.get("cooling", ""))
+	var fields := WfHotLoop.FIELDS.size()
+	if cooling.size() == 2 * fields + 4:
+		loop.put_back(cooling.slice(0, fields))
+		loop.before_step = cooling.slice(fields, 2 * fields)
+		var step_kept := cooling.slice(2 * fields)
 		_engine_limit_in_step = step_kept[1]
 		_heat_w_in_step = step_kept[2]
 		_heated_from_t = step_kept[3]
 		_limit_engine(step_kept[0])
-	elif not _restored_from_an_earlier_visit(_dec(d.get("cooling", ""))):
+	elif not _restored_from_an_earlier_visit(cooling):
 		return false
 	protected = bool(d.get("protected", false))
 	return true
