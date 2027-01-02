@@ -19,6 +19,7 @@ const LADDER_GAZE_TILT := 0.45
 
 var host: WfExcursion
 var hatch_wanted_open := false
+var storm: WfStormInside = null
 var _sees_outside_m := 0.0
 
 static func of(host_: WfExcursion, by_name: Dictionary) -> WfRefugeStoreVisit:
@@ -31,6 +32,9 @@ func _init(p_host: WfExcursion, by_name: Dictionary) -> void:
 	lay_the_ways(false)
 	for line_id in ROOMS:
 		_mark_the_port(line_id)
+	storm = WfStormInside.of(host)
+	if storm != null:
+		add_child(storm)
 
 func lay_the_ways(under_thrust_now: bool) -> void:
 	var dt := 1.0 / Engine.physics_ticks_per_second
@@ -114,6 +118,8 @@ func _leaf_can_turn() -> bool:
 
 ## How far the body may go along its way, either way: the loop passes the hatch twice, and while the leaf turns its whole swing stays free.
 func free_stretch() -> Array:
+	if storm != null and storm.holds_the_visitor():
+		return storm.free_stretch()
 	var free := [0.0, host.line.length()]
 	if storeroom_is_open() or not _on("STORE"):
 		return free
@@ -192,6 +198,8 @@ func gaze() -> Vector3:
 # ---- what the visitor does --------------------------------------------------------------------------------------------------------------------
 
 func use() -> String:
+	if storm != null and storm.use_label() != "":
+		return storm.use()
 	var port := port_in_reach()
 	if port != "":
 		if port == "STORE":
@@ -205,6 +213,8 @@ func use() -> String:
 	return ""
 
 func use_label() -> String:
+	if storm != null and storm.use_label() != "":
+		return storm.use_label()
 	var port := port_in_reach()
 	if port != "":
 		return "Use · into the %s" % TITLES[port].to_lower()
@@ -239,6 +249,8 @@ func goal_text() -> String:
 	return "The engines push: the floor is toward the stern" if under_thrust() else ""
 
 func step_text() -> String:
+	if storm != null and storm.step_text() != "":
+		return storm.step_text()
 	var on := host.key("player.move_forward")
 	if _on(LADDER):
 		return _ladder_step(on)

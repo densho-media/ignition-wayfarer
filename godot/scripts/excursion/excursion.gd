@@ -524,6 +524,10 @@ func _ready() -> void:
 		var assignments_check := WfAssignmentsCheck.new()
 		assignments_check.name = "WfAssignmentsCheck"
 		get_tree().root.add_child.call_deferred(assignments_check)
+	if "--check-storm-practice" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfStormPracticeCheck") == null:
+		var storm_check := WfStormPracticeCheck.new()
+		storm_check.name = "WfStormPracticeCheck"
+		get_tree().root.add_child.call_deferred(storm_check)
 	if "--check-first-shift" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfFirstShiftCheck") == null:
 		var first_shift_check := WfFirstShiftCheck.new()
 		first_shift_check.name = "WfFirstShiftCheck"
@@ -3515,11 +3519,18 @@ func _trunk_step() -> String:
 
 func _step_to_the_side_line() -> String:
 	var to_the_helm := side_line_wanted() == WfHelmVisit.LINE_ID
+	if side_line_wanted() == WfShipPlan.REFUGE:
+		return _step_to_the_refuge()
 	var visit: Node3D = helm_visit if to_the_helm else airlock_visit
 	var place := "helm room" if to_the_helm else "suit room" if WfSuitRoomPlan.on() else "EVA airlock"
 	if visit != null and visit.in_reach():
 		return "Press %s: into the %s." % [key("exc.use"), place]
 	return "Hold %s: float to the %s." % [_hold_key(signf(float(line.marks[side_line_wanted()]) - ls)), place]
+
+func _step_to_the_refuge() -> String:
+	if refuge_store.port_in_reach() == WfShipPlan.REFUGE:
+		return "Press %s: into the refuge." % key("exc.use")
+	return "Hold %s: float to the refuge." % _hold_key(signf(float(line.marks[WfShipPlan.REFUGE]) - ls))
 
 func ring_b_in_reach() -> bool:
 	return move == "LINE" and line.id == "BOARD" and branch_to < 0.0 and absf(ls - float(line.marks["RING_B"])) < BRANCH_REACH_S

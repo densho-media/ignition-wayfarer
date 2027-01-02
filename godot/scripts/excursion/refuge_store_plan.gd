@@ -2,7 +2,7 @@ class_name WfRefugeStorePlan
 extends RefCounted
 ## The ways into the storm refuge and the storeroom as src/wayfarer/refuge_store.py lays them (wf_refuge_store.json, PROTOTYPE), and the
 ## switches that start them: --with-refuge-store opens both rooms from the trunk; --with-start-at-refuge begins the walk beside them,
-## --with-start-under-thrust on the trunk ladder with the drive on.
+## --with-start-under-thrust on the trunk ladder with the drive on. The storm practice (WfStormPractice) opens them too.
 
 const PART := "refuge-store"
 const STARTS_BESIDE_THEM := "start-at-refuge"
@@ -12,7 +12,7 @@ const FILE := "res://generated/wf_refuge_store.json"
 static var _read := {}
 
 static func on() -> bool:
-	return [PART, STARTS_BESIDE_THEM, STARTS_UNDER_THRUST].any(WfTrial.on) and not plan().is_empty()
+	return [PART, STARTS_BESIDE_THEM, STARTS_UNDER_THRUST, WfStormPractice.PART].any(WfTrial.on) and not plan().is_empty()
 
 static func plan() -> Dictionary:
 	if _read.is_empty() and FileAccess.file_exists(FILE):

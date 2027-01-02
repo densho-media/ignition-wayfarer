@@ -85,6 +85,8 @@ VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #2
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 REFUGE_STORE_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-refuge-store', '--with-refuge-store']
+STORM_PRACTICE_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-storm-practice', '--with-storm-practice']
+STORM_PRACTICE_RUNS = {'ring-a': [], 'ring-b': ['--touch'], 'spine': ['--touch'], 'helm': [], 'outside': ['--touch']}
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
 MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-machines', '--tour']
 SENSE_ROOMS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sense-rooms', '--tour']
@@ -391,6 +393,10 @@ def refuge_store_result(log):
     return marked_result(log, 'WF_GODOT_REFUGE_STORE')
 
 
+def storm_practice_result(log):
+    return marked_result(log, 'WF_GODOT_STORM_PRACTICE')
+
+
 def lap_result(log):
     return marked_result(log, 'WF_GODOT_LAP')
 
@@ -576,6 +582,8 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('helm_lookout', [], HELM_CHECK, helm_result, True),
     *(NativeCheck(f'refuge_store_{by}_{state}', [], [*REFUGE_STORE_CHECK, f'--only={state}', switch_to_start, *switch], refuge_store_result, False)
       for by, switch in (('keys', []), ('touch', ['--touch'])) for state, switch_to_start in (('weightless', '--with-start-at-refuge'), ('thrust', '--with-start-under-thrust'))),
+    *(NativeCheck(f'storm_practice_{start}', [], [*STORM_PRACTICE_CHECK, f'--only=storm-{start}', *switch], storm_practice_result, False)
+      for start, switch in STORM_PRACTICE_RUNS.items()),
     *(NativeCheck(f'response_{part}', [], [*RESPONSE_CHECK, f'--only={part}'], response_result, True) for part in response_table.PARTS),
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
@@ -715,6 +723,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_eva_ops.json', generated / 'wf_eva_ops.json')
     shutil.copy2(root / 'data/simulations/wf_suit_room.json', generated / 'wf_suit_room.json')
     shutil.copy2(root / 'data/simulations/wf_refuge_store.json', generated / 'wf_refuge_store.json')
+    shutil.copy2(root / 'data/simulations/wf_storm_practice.json', generated / 'wf_storm_practice.json')
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
     shutil.copy2(root / 'data/simulations/wf_ring_b_making.json', generated / 'wf_ring_b_making.json')

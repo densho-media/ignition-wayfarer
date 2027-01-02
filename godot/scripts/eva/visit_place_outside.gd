@@ -7,7 +7,7 @@ const BODY_RADIUS_M := 0.6
 const CLEAR_OF_HAZARDS_M := 1.0
 
 static func of(ops: WfEvaOps) -> Dictionary:
-	if ops.start_kind != "TOUR" or not ops.backpack.worn or ops.airlock.inside() or ops.scenario.running or ops.transport.engaged() or WfAssignments.under_way() != "":
+	if ops.start_kind != "TOUR" or not ops.backpack.worn or ops.airlock.inside() or ops.scenario.running or ops.transport.engaged() or not WfAssignments.under_way() == "" and not WfStormPractice.under_way():
 		return {}
 	var frame := ops.suit_frame().orthonormalized()
 	var turned := frame.basis.get_rotation_quaternion()
@@ -15,7 +15,7 @@ static func of(ops: WfEvaOps) -> Dictionary:
 		"gas_kg": ops.backpack.tank.usable(), "reserve_kg": ops.reserve.usable()}
 
 static func goes_on() -> bool:
-	return WfSession.goes_on_in == "exterior" and WfSession.spacewalk.has("at")
+	return (WfSession.goes_on_in == "exterior" or WfStormPractice.under_way()) and WfSession.spacewalk.has("at")
 
 static func take_up(ops: WfEvaOps, at: Dictionary) -> void:
 	var q: Array = at["q"]

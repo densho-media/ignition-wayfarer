@@ -157,9 +157,11 @@ func use() -> String:
 func use_label() -> String:
 	if in_reach():
 		return "Use · into the helm room"
-	return "Use · fly the ship" if seated() else ""
+	return "Use · fly the ship" if seated() and not WfStormPractice.under_way() else ""
 
 func step_text() -> String:
+	if WfStormPractice.under_way():
+		return "Hold %s: float back to the trunk." % host.key("player.move_back")
 	if seated():
 		return "The helm seat. Look round; press %s to fly the ship, hold %s to float back to the trunk." % [host.key("exc.use"), host.key("player.move_back")]
 	if not hatch_open():

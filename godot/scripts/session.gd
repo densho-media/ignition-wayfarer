@@ -74,6 +74,8 @@ func _ready() -> void:
 		add_child(WfTrialPage.new())
 	fly("training" if "--training" in OS.get_cmdline_user_args() else "voyage")
 	WfAssignments.opened_by_the_page(_restore())
+	if WfStormPractice.on():
+		add_child(WfStormWatch.new())
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE and views != null:
@@ -249,7 +251,7 @@ func _take_up_parts(kept: Dictionary) -> void:
 func switch(to: String) -> void:
 	if to == perspective:
 		return
-	if WfAssignments.under_way() != "":
+	if WfAssignments.under_way() != "" and not WfStormPractice.is_on_the_way(to):
 		WfInput.touch.open_assignments()
 		return
 	if WfAssignments.goes_out_from_a_ship_at_rest():

@@ -6,6 +6,8 @@ extends RefCounted
 const OUTSIDE := "OUTSIDE"
 const HELM := "HELM"
 const SUITS := "AIRLOCK"
+const REFUGE := "REFUGE"
+const REFUGE_MIDDLE_R_M := 1.95
 const TRUNK := "SHIP"
 const JOIN_CANDIDATES := 14
 
@@ -40,6 +42,9 @@ func _init() -> void:
 		_side_ways[SUITS] = [port, port + outward * float(package["passage"]["suit_up_r_m"])]
 	if _side_ways.has(SUITS):
 		suit_room = _side_ways[SUITS][-1]
+	if WfStormPractice.on():
+		var port := WfRefugeStorePlan.middle_of_the_port("refuge")
+		_side_ways[REFUGE] = [port, port + WfRefugeStorePlan.outward("refuge") * REFUGE_MIDDLE_R_M]
 	_read_the_flight_lanes(package.get("tour", {}))
 
 func circuit(k: int) -> Dictionary:

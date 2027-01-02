@@ -262,6 +262,8 @@ func _begin() -> void:
 		start_tour()
 		if WfVisitPlaceOutside.goes_on():
 			WfVisitPlaceOutside.take_up(self, WfSession.spacewalk["at"])
+			if WfStormPractice.under_way():
+				flight_goal.head_home()
 			_look_toward_the_first_waypoint()
 		else:
 			tour.wait_before_the_hatch()
@@ -1475,6 +1477,9 @@ func do_action(id: String) -> void:
 	if id == "evaops.exit" and flight_goal.can_go_in():
 		way_in.begin()
 		return
+	if id == "evaops.exit" and WfStormPractice.under_way():
+		say("First to the airlock hatch: %s flies you there." % key("evaops.go"), false)
+		return
 	if id == "evaops.dock" and drone_station.use():
 		return
 	if drone_station.waits_for_the_astronaut() and id in NEEDS_DRONE:
@@ -2273,7 +2278,7 @@ static func requested_start() -> String:
 	if "--check-eva-ops" in args or "--hatch" in args or "--first-flight" in args or WfWebPage.start_variant() in ["hatch", "first_flight"]:
 		return "HATCH"
 	if WfAssignments.under_way() != "":
-		return "HATCH"
+		return "TOUR" if WfStormPractice.under_way() else "HATCH"
 	if WfAirlockPassage.arriving() and not "--walkway" in args and WfWebPage.start_variant() != "walkway":
 		return WfAirlockPassage.START
 	if WfInspection.wants_hatch():                   # WF-7 (#91): out through the EVA airlock for the inspection

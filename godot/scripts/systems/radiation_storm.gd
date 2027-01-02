@@ -1,7 +1,7 @@
 class_name WfRadiationStorm
 extends RefCounted
 ## A great solar storm, place by place (src/wayfarer/radiation_storm.py): the runtime copy. It adds up what a person gets on the way from place to
-## place and offers nothing unless it reproduces the packaged checkpoints. Nothing in the game shows it yet.
+## place and offers nothing unless it reproduces the packaged checkpoints. The storm practice (#457, excursion/storm) shows it.
 
 const FILE := "res://generated/wf_radiation_storm.json"
 const ORGANS := ["marrow", "skin"]
