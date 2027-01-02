@@ -1425,6 +1425,7 @@ Stills: `runs/20261017T2000Z-life-support`.
   - Storm refuge: an SP-48 service rack at each end of the annulus opposite the port (0.42 m³ with the rest; the refuge
     net becomes 53.43 m³), the SP-50 triage kit at the aft end, and the SP-54 / Eye A30 hazard alarm on the forward end
     cap. All are clear of the port leg (0.52 m), the hoop rails (0.17 m) and the twelve occupants' envelopes (0.19 m).
+    Places and stores for twelve people and 72 hours wait, switched off, in the pack `spine_refuge` (docs/MODULES.md).
   - Ring sectors: the SP-50 overhead medical unit above the treatment couch (in the overhead zone), the SP-47 sealed
     incubator on the lab shelf, the SP-46 sealed waste collection point as the workbench cabinet (its door and filter on
     the cabinet face; collection only, not processing: WK-HYBRID-2026-10-10, 15!I115), and an SP-54 hazard and cue panel high on every sector's aft bulkhead. None enters the aisle, well or strips.
