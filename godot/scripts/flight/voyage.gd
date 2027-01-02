@@ -79,6 +79,7 @@ var clear_since := 0.0
 var tug_x := 0.0
 var tug_y := 0.0
 var tug_z := 0.0
+var tick_budget_us := TICK_BUDGET_US     # less where the rings share the tick (WfRingVoyage)
 var last_port := {}                      # save() of the last time in port, for coming back after a mishap
 var why_waiting := ""
 var hit := ""
@@ -1210,7 +1211,7 @@ func tick(dt: float) -> void:
 	var steps := 0
 	var began := Time.get_ticks_usec()
 	warp_ended = false
-	while t < want and not warp_ended and Time.get_ticks_usec() - began < TICK_BUDGET_US:
+	while t < want and not warp_ended and Time.get_ticks_usec() - began < tick_budget_us:
 		_scene_entered = false
 		step()
 		steps += 1

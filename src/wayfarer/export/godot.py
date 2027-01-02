@@ -644,6 +644,9 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import ring_provisions
     ring_provisions.write(root, out / ring_provisions.FILE)
     packaged += [ring_provisions.FILE, ring_provisions.CASES_FILE]
+    import rings_under_way
+    rings_under_way.write(out)
+    packaged += [rings_under_way.FILE, rings_under_way.CASES_FILE]
     import ring_leak
     ring_leak.write(root, out / ring_leak.FILE)
     packaged.append(ring_leak.FILE)

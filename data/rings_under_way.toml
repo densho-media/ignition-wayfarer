@@ -1,0 +1,14 @@
+# The rings on a voyage (src/wayfarer/rings_under_way.py, godot/scripts/machines/rings_under_way.gd). When the rings take long or short steps and when
+# ship time stops for people stands in data/ship_state.toml ([clock], [people_wait]); what the rings do in ring_services.py and ring_provisions.toml.
+
+[rings_under_way]
+id = "WF.RINGS_UNDER_WAY"
+version = 1
+status = "PROTOTYPE"
+notice = "SIMULATION: the rings on a voyage, in whole hours while nothing changes. PROTOTYPE values, nothing here is canon."
+
+# The voyage slows before it stops, so that the visitor sees the water or the food run out.
+[slow_down]
+shown_s = 1.5                     # at the present pace the time left to the stop never passes faster than this
+slowest_s_per_s = 3600.0
+status = "PROTOTYPE"

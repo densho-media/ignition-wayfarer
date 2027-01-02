@@ -7,7 +7,7 @@ extends WfLearning
 const FOLDER := "res://scripts/machines/bays"
 
 var machines: Array = []                # of {"machine": WfMachine, "mesh": MeshInstance3D, "sign": WfMachineSign}; a WfSenseRoom has a "sheet" instead of a sign
-var live := WfLiveRing.new()
+var live := WfLiveRing.aboard()
 var sheet: WfMachineSheet = null
 var tells: WfRingTells = null
 
@@ -215,6 +215,8 @@ func update(p: Vector3, zone: String, size: Vector2) -> void:
 		tells.update(zone, not is_machine(open))
 
 func pass_time(frame_s: float) -> void:
+	if not is_machine(open) and live.unwatched_s_per_s == 1.0:
+		live.back_to_now()
 	var practices := machines.map(func(q): return q["machine"].fire_practice).filter(func(practice): return practice != null)
 	for practice: WfFireDrill in practices:
 		practice.step(frame_s)

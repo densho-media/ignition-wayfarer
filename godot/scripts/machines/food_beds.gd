@@ -67,9 +67,9 @@ static func set_level(live: WfLiveRing, id: String, to: int, ring := RING) -> vo
 
 ## Days that a food panel skips; the crew keeps house meanwhile, so nobody finds the water bay's membranes clogged by a harvest elsewhere.
 static func let_days_go_by(live: WfLiveRing, days: float) -> void:
-	live.provide(["ahead", days])
+	live.provide_in_days_ahead(["ahead", days])
 	for ring in WfRingProvisions.RINGS:
-		live.provide(["swap", ring])
+		live.provide_in_days_ahead(["swap", ring])
 
 ## The ring was too warm for people and has not cooled down enough for the lamps yet (WfProvisionedServices).
 static func lamps_rest(live: WfLiveRing, ring := RING) -> bool:
