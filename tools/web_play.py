@@ -43,6 +43,7 @@ import zipfile
 import godot_pck
 import pipeline
 import play_characters
+import response_table
 import shared_json
 import suit_surface
 import visibility
@@ -93,6 +94,7 @@ LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check
 BAYS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-bays']
 VISIT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-visit', '--tour']   # #442: a kept visit, whole, old and damaged
 RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
+RESPONSE_CHECK = ['--fixed-fps', '120', 'res://scripts/response/check_response.tscn', '--quit-after', '200000', '--']
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
 # The resource packs and the experiences that need them (godot/scripts/packs.gd mounts them; the shell downloads them).
 PACK_NEEDS = {'interior': ['ship', 'interior'], 'exterior': ['ship', 'eva'], 'helm': ['ship']}
@@ -152,6 +154,7 @@ KEPT_VIEWS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '
 SHARED_JSON_CHECK = ['--script', 'res://scripts/check_shared_json.gd']   # #352: the compact packages equal their JSON
 SERVICE_LOG_CHECK = ['--script', 'res://scripts/systems/verify_service_log.gd']   # #318: the training copy of the ring services
 RING_PROVISIONS_CHECK = ['--script', 'res://scripts/systems/verify_ring_provisions.gd']   # #395: water, waste and food against the module
+REFUGE_LIFE_CHECK = ['--script', 'res://scripts/systems/verify_refuge_life.gd']   # #450: the sealed refuge against the module
 LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
@@ -347,6 +350,10 @@ def ring_provisions_result(log):
     return marked_result(log, 'WF_GODOT_RING_PROVISIONS')
 
 
+def refuge_life_result(log):
+    return marked_result(log, 'WF_GODOT_REFUGE_LIFE')
+
+
 def loco_result(log):
     """The Explore Interior locomotion check (check_locomotion.gd) from its log: result, failures and its measured notes."""
     line = next((l for l in Path(log).read_text(errors='replace').splitlines() if l.startswith('WF_GODOT_LOCOMOTION ')), None)
@@ -479,6 +486,10 @@ def making_result(log):
     return marked_result(log, 'WF_GODOT_MAKING')
 
 
+def response_result(log):
+    return response_table.held_against_the_table(marked_result(log, response_table.MARKER))
+
+
 def flight_result(log):
     """The flight check (flight/check_flight.gd, WF-9) from its log: result, failures and its measured notes."""
     text = Path(log).read_text(errors='replace')
@@ -529,7 +540,7 @@ def input_key(project, tools, shell):
                 record['identity'] = {k: v for k, v in record['identity'].items() if k not in ('git_revision', 'git_dirty')}
                 data = json.dumps(record, sort_keys=True).encode()
         h.update(f'{rel}\0{hashlib.sha256(data).hexdigest()}\n'.encode())
-    for extra in (Path(shell), Path(__file__), Path(shared_json.__file__), *(p for p in (visibility.KEPT,) if p.exists())):
+    for extra in (Path(shell), Path(__file__), Path(shared_json.__file__), Path(response_table.__file__), response_table.PAGE, *(p for p in (visibility.KEPT,) if p.exists())):
         h.update(f'{extra.name}\0{sha(extra)}\n'.encode())
     h.update(json.dumps({'godot': tools['version'], 'templates': tools['templates']}, sort_keys=True).encode())
     return h.hexdigest()
@@ -553,6 +564,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('forward_from_a', [], [*FORWARD_CHECK, '--views-only', '--from=A'], forward_result, False),
     NativeCheck('forward_from_b', [], [*FORWARD_CHECK, '--views-only', '--from=B'], forward_result, False),
     NativeCheck('helm_lookout', [], HELM_CHECK, helm_result, True),
+    *(NativeCheck(f'response_{part}', [], [*RESPONSE_CHECK, f'--only={part}'], response_result, True) for part in response_table.PARTS),
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
     NativeCheck('ring_bays', [], BAYS_CHECK, bays_result, False),
@@ -574,6 +586,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('shared_json', [], SHARED_JSON_CHECK, shared_json_result, False),
     NativeCheck('service_log', [], SERVICE_LOG_CHECK, service_log_result, False),
     NativeCheck('ring_provisions', [], RING_PROVISIONS_CHECK, ring_provisions_result, False),
+    NativeCheck('refuge_life', [], REFUGE_LIFE_CHECK, refuge_life_result, False),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('assignments', [], ASSIGNMENTS_CHECK, assignments_result, True),

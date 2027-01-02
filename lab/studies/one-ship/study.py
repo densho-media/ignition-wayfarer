@@ -14,7 +14,6 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT/'src/wayfarer'))
 
 import architecture
-import cooling_exercise
 import engine_collar
 import exterior_hardware
 import flight_exercises
@@ -23,6 +22,7 @@ import habitat_ring
 import mass_model
 import operating_point
 import ring_bays
+import ship_record
 import spec
 import stern_shield
 
@@ -315,7 +315,7 @@ def heat(s, ship, working_K):
     burn, q = operating_point.burn(s), operating_point.p(s)
     fusion_W = ship['thrust_n']*ship['ve_m_s']/2/q['directed_efficiency']
     absorbed_W = q['absorbed_fraction']*fusion_W
-    store_J_K = cooling_exercise.HOT_LOOP_LITHIUM_KG*s['vertex_engine']['structure']['lithium_cp_J_kgK']*2/3
+    store_J_K = ship_record.value(s, 'hot_loop_lithium_t')*1e3*s['vertex_engine']['structure']['lithium_cp_J_kgK']*2/3
 
     def until_too_hot_s(highest_K):
         temperature, seconds, step = working_K, 0.0, 0.1

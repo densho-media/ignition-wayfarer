@@ -1467,7 +1467,8 @@ Stills: `runs/20261017T2000Z-life-support`.
   shelves at 0.10, 0.70, 1.30 and 1.90 m carry illustrative containers (no inventory),
   a retention net covers each rack face (0 g) and two tie-down rails run along the aisle
   floor. A panel above the door (fire and smoke detection, ventilation, pressure,
-  hatch) and a ceiling light strip. Net after racks 18.9 m³ (racks 11.1 m³, against the
+  hatch) and a ceiling light strip. Real spare parts wait, switched off, in the pack
+  `spine_storeroom` (docs/MODULES.md). Net after racks 18.9 m³ (racks 11.1 m³, against the
   owner's 12 m³ stowable and 18 m³ unobstructed). Least clearances: 0.18 m to survival
   pack 1, 0.28 m to the service dock, 0.63 m to sector keel 1, 0.35 m from the port to
   the service dock's branch. The figure `Human_Store_*` stands in the aisle with aft
@@ -2346,6 +2347,33 @@ moves the trainee through these frames; its colliders come from the shared route
 the visual meshes. Blender bakes recorded traces onto proxies
 (`shots/physics_traces.py`); a character there is an ARTISTIC layer.
 
+## Radiation storm (RAD-STORM)
+What a great solar storm gives a person in the refuge, a ring, the spine, at the helm and outside, hour by hour (#451; `radiation_storm.py`,
+`data/radiation_storm.toml`, PROTOTYPE, SIMULATION_ONLY). The game carries the numbers and shows none of them yet.
+
+- **Storms.** August 1972 in two published spectra and October 1989 in its three bursts. The course of 1972 is fitted to two measured points
+  (0.027 Gy at 1 cm depth 39 minutes after the flare, 10 Gy after 7.7 hours); that of 1989 is an ESTIMATE from its two measured peaks.
+- **Dose.** Protons slow down in water by the Bethe formula. Every dose is a range: spectra, undecided shielding, a real body against a slab,
+  fragments of nuclei. Seven of eight published doses lie inside it, the eighth 12 % above; neutrons are not followed, so behind 10 g/cm² and more it may be too low.
+
+| Dose to the marrow at the Earth, mSv | August 1972 | October 1989 |
+| --- | --- | --- |
+| Refuge, 20 g/cm² of water on every side | 17 to 154 | 54 to 190 |
+| Refuge, nothing counted along the open spine bore | up to 274 | up to 260 |
+| Ring, its water 25.1 or 3.3 g/cm² (OPEN) | 7 to 1,770 | 36 to 992 |
+| Helm (2.5 g/cm² of aluminium, ESTIMATE) | 514 to 2,665 | 432 to 1,249 |
+| Spine (2 g/cm², PROTOTYPE) | 570 to 3,010 | 466 to 1,341 |
+| Outside in a suit (1 g/cm²) | 713 to 3,881 | 548 to 1,563 |
+
+- **Measures.** NASA allows 250 mSv for one storm and 600 mSv for a career; a year on the Earth gives 3 mSv (UNSCEAR). The marrow stands for the
+  whole body.
+- **Time.** The first protons follow the flare's light by at least 14 minutes at the Earth, 26 at Mars, 74 at Ceres and 4 hours at Jupiter. In the
+  worst case of 1972 a person outside near the Earth has 250 mSv after 3.1 hours, near Mars after 6.5. Farther out a storm is weaker (distance to the
+  power -2 to -3) and longer; beyond Jupiter and inside the Earth's orbit the model gives nothing.
+- **OPEN.** What shields the spine bore beside the refuge: 6 % of the sky seen from the middle of the room goes out through it, and in the worst case
+  it adds 120 mSv to the 154 of 1972. Where the rings' water sits, the spine's wall, the suit, the ship's own shadow, the running engine's
+  dose, cosmic rays and storms larger than these two.
+
 ## Station-to-ring excursion (EXC-001)
 
 `godot/scenes/excursion.tscn` (`scripts/excursion/`) is one continuous, player-controlled run from the development station into Wayfarer,
@@ -2652,6 +2680,19 @@ lights off, ring B holds its bay, ring A only with the wheat dark. In an empty r
 Beside the package `wf_ring_provisions.json` stand a 36 h coupled proof and a 60-day one (`wf_ring_provisions_cases.json`); `godot/scripts/systems/ring_provisions.gd` (`WfRingProvisions`) must
 reproduce both at relative 10⁻⁹ (native check `ring_provisions`). The machine panels' one live ring carries it in the service log (`WfProvisionedServices`).
 Tests: `tests/test_ring_provisions.py` (14).
+
+**Refuge life (SYS-005, shown nowhere yet).** `src/wayfarer/refuge_life.py` keeps twelve people in the sealed storm refuge with the ship dark: 53.1 m³ of air, oxygen
+from bottles, carbon dioxide into lithium hydroxide, heat and damp into the water wall (88 m², 19.5 t), drinking water, food and the 72 kWh store. Laws and
+rates are those of SYS-001, SYS-003 and the life-support rows; the rest, its sources, ranges and OPEN list: `data/refuge_life.toml` (PROTOTYPE).
+Stores for 72 h (the owner's rows): 30.2 kg of oxygen, 47.8 kg of lithium hydroxide for 36 kg of CO₂, 90 kg of water, 65.9 kg of food. **The cold of the wall is a store too:**
+people, machines and cartridges give off about 2.1 kW of dry heat and 0.9 kg of vapour an hour (72 h mean). With the wall at 10 °C when the door shuts, the room is at 22 °C and 88 % humidity after 72 h;
+at 17 °C it just holds, or at 12.6 °C with poor contact and still water. At 20 °C the room passes the heat limit for miners' shelters (35 °C apparent) after
+47 h, at 23 °C after 21 h. So the wall must be kept cold in normal times; nothing in the ship does that yet.
+What ends the stay is carbon dioxide: 4.4 h after the last cartridge (76 h in all), two hours before the lack of oxygen would. A stopped fan does the same 4.4 h later,
+a shut oxygen valve after 6.7 h. Six people with the stores of twelve are stopped by the power at 75 h (the heater runs) and by the air at 84 h; with heater and lights off they
+pass 120 h. One of the two power modules gives 39 h, or 117 h for fan, air watch and wall pump alone. A day more for twelve takes 10.1 kg of oxygen, 15.9 kg of lithium hydroxide,
+30 kg of water and 22 kg of food, and a wall no warmer than 14 °C (9.7 °C with poor contact); the power then ends at 94 h unless something sleeps.
+`godot/scripts/systems/refuge_life.gd` (`WfRefugeLife`) must reproduce the packaged proof at relative 10⁻⁹; the native check `refuge_life` also replays all nine cases. Tests: `tests/test_refuge_life.py` (6).
 
 **Deadship DS-2C "Borrowed Air" and DS-3 "Dark Bus" (training challenges, unscored).** Both run on SYS-003 through one scenario machine,
 `src/wayfarer/ship_ops.py` (`Run`), mirrored by `godot/scripts/deadship/ship_ops.gd` (`WfShipOps`). The scenarios

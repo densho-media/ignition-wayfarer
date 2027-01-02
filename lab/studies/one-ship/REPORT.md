@@ -2,7 +2,7 @@
 
 **The ledger closes: 19,121 t at departure, 8,786 t with empty tanks. Four equal burns reach 0.0153 c, not 0.016 c.** The ship pushes twice as
 hard as the one in the game, so planet flights get about a quarter shorter, but its blades run at 2,227 K and a failed blade leaves 22 seconds
-instead of 76. One surprise needs a decision: the faster exhaust leaves no room for the hydrogen that a third of the tanks hold today.
+instead of 76. One surprise needed a decision (O1, taken): the faster exhaust leaves no room for the hydrogen that a third of the tanks hold today.
 
 | | Game and website today | Planned (`FICTIONAL_PRODUCTION`) | **One ship** | Range |
 | --- | --- | --- | --- | --- |
@@ -112,8 +112,8 @@ Research pages (Fortress, Fiji, the mission replay at 21.77 MN) keep their numbe
 
 Recommended: take 19,121 t, 46.1 MN and 23,623 km/s as the one ship, show 0.0153 c, and keep tanks and length. The owner chooses:
 
-- **O1, hydrogen.** Fill the tanks with helium-3 and deuterium and name "curtain hydrogen is caught and used again" as an assumption
-  (recommended, 0.0152 to 0.0153 c). Or keep today's filling and accept 0.0125 c.
+- **O1, hydrogen. Decided 2027-01-02: only helium-3 and deuterium.** "Curtain hydrogen is caught and used again" becomes a named assumption
+  (0.0152 to 0.0153 c). Today's filling would have given 0.0125 c.
 - **O2, collars.** Draw the walls hollow and save up to 60 t (recommended, later), or keep them solid.
 - **O3, hard burns.** Mark 1.5, 3 and 10 g as not verified (recommended), or plan a braced core and its mass.
 - **O4, blade limit.** Use 2,400 K as the limit in the cooling lesson (recommended), or keep "100 K above normal" and 22 seconds.

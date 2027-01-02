@@ -5,7 +5,7 @@
 | Status | ACTIVE; numbers for the one ship of #433, nothing on the ship or the website changed |
 | Question | What does the ship weigh when every drawn part is counted once, and how does it then fly, steer and cool? |
 | Model base | main 288b27c (`FICTIONAL_PRODUCTION`, outer frame OF-1, habitat-bays) |
-| Open owner questions | O1 to O4 (REPORT, last section) |
+| Open owner questions | O2 to O4 (REPORT, last section); O1 decided 2027-01-02: only helium-3 and deuterium |
 | Review | `REPORT.md`; every row and every changed number in `TABLES.md` |
 
 # One ship (#436)
