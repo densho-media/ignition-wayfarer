@@ -296,6 +296,8 @@ func _opening_card() -> String:
 	return ops.scenario.card()
 
 func _assignment_card() -> String:
+	if WfStormPractice.under_way():
+		return "%s\n%s" % [WfStormPractice.goal_line().to_upper(), ops.airlock.card() if ops.airlock.has_a_card() else ops.flight_goal.words() if ops.flight_goal.has_words() else ops.tour.card()]
 	if WfAssignments.finished():
 		return "%s · DONE\n%s\n%s goes on from here." % [WfAssignments.title().to_upper(), WfAssignments.words(), ops.key(WfAssignments.PANEL)]
 	return WfDroneRecovery.card(ops) if WfAssignments.running("drone") else WfInspection.card(ops)

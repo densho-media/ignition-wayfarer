@@ -54,7 +54,7 @@ static func of(id: String) -> Dictionary:
 	for job in LIST:
 		if job["id"] == id:
 			return job
-	return {}
+	return WfStormPractice.of(id)
 
 static func offered(group := "") -> Array:
 	return LIST.filter(func(job): return job.get("group", "") == group and _can_be_done(job))
@@ -105,7 +105,10 @@ static func _set_up(id: String) -> void:
 			all["free"]["perspective"] = of(id)["perspective"]
 	all["under_way"] = id
 	all.erase("seen")
+	all.erase(WfStormPractice.KEPT_AS)
 	WfSession.take_up_visit(_practice_visit(id))
+	if WfStormPractice.under_way():
+		WfStormPractice.begin()
 
 static func _give_back() -> void:
 	var all := WfSession.assignments
@@ -133,7 +136,7 @@ static func _practice_visit(id: String) -> Dictionary:
 		"air": return {"walk": _beside_the_levers()}
 		"fixture": return {"inspection": {"steps": {"select": 0.0, "suit": 0.0}, "egress": true}}
 		"cooling": return {"practice": {"runs": times_done(id)}}
-	return {}
+	return WfStormPractice.practice_visit(id) if of(id).get("group", "") == WfStormPractice.GROUP else {}
 
 const BESIDE_THE_ENGINEER_M := 1.6
 
@@ -167,7 +170,8 @@ static func _requested() -> String:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with(ARGUMENT):
 			asked = argument.trim_prefix(ARGUMENT)
-	return asked if WfWebPage.requested() in ["", of(asked).get("perspective", "none")] else ""
+	var opens_in := ["", of(asked).get("perspective", "none")] + (["interior"] if of(asked).get("group", "") == WfStormPractice.GROUP else [])
+	return asked if WfWebPage.requested() in opens_in else ""
 
 static func address(start_variant: String) -> String:
 	return IN_THE_ADDRESS.trim_prefix("-") + under_way() if under_way() != "" else start_variant
@@ -191,7 +195,7 @@ static func finish_outside(seen: String) -> void:
 
 ## An act that would leave the assignment or its start asks first.
 static func takes(id: String) -> bool:
-	if under_way() == "":
+	if under_way() == "" or WfStormPractice.is_on_the_way(id):
 		return false
 	if id in STARTS_AGAIN:
 		begin_again()
@@ -202,7 +206,7 @@ static func takes(id: String) -> bool:
 static func on_screen(state: Dictionary) -> Dictionary:
 	if under_way() == "" or state.is_empty():
 		return state
-	var stays := func(row): return not row[0] in LEADS_AWAY
+	var stays := func(row): return not row[0] in LEADS_AWAY or WfStormPractice.is_on_the_way(row[0])
 	if state.has("menu"):
 		state["menu"] = state["menu"].filter(stays)
 	return state
@@ -213,6 +217,8 @@ static func title() -> String:
 	return of(under_way()).get("title", "")
 
 static func goal_line() -> String:
+	if WfStormPractice.under_way():
+		return WfStormPractice.goal_line()
 	return "%s · %s   %s" % [title(), "done" if finished() else of(under_way())["asks"], "[" + WfInput.label(PANEL) + "]"]
 
 static func arrival_line() -> String:

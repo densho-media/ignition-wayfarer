@@ -4,6 +4,7 @@ extends RefCounted
 ## the suit room. A place outside leads to the suits; the spacewalk takes the goal over from there (WfFlightGoal).
 
 const REACH_M := 3.0
+const SIDE_ROOMS := [WfShipPlan.HELM, WfShipPlan.SUITS, WfShipPlan.REFUGE]
 
 var host
 var guide_on := true
@@ -27,13 +28,13 @@ func zone_here() -> String:
 		return WfShipPlan.TRUNK
 	if host.line.zone != "SHIP":
 		return "ACCESS_" + str(host.line.zone).right(1)
-	return host.line.id if host.line.id in [WfShipPlan.HELM, WfShipPlan.SUITS] else WfShipPlan.TRUNK
+	return host.line.id if host.line.id in SIDE_ROOMS else WfShipPlan.TRUNK
 
 func goal_zone() -> String:
 	return target()["zone"]
 
 func side_line() -> String:
-	return goal_zone() if goal_zone() in [WfShipPlan.HELM, WfShipPlan.SUITS] else ""
+	return goal_zone() if goal_zone() in SIDE_ROOMS else ""
 
 func wants_ring(k: int) -> bool:
 	return WfShipPlan.ring_of(goal_zone()) == k
@@ -49,6 +50,7 @@ func _is_there() -> bool:
 	match goal_zone():
 		WfShipPlan.HELM: return host.helm_visit.inside()
 		WfShipPlan.SUITS: return host.airlock_visit.inside()
+		WfShipPlan.REFUGE: return host.refuge_store.in_a_room()
 		WfShipPlan.TRUNK: return host.where() == "trunk"
 		"RING_A", "RING_B": return host.actor.global_position.distance_to(target()["p"]) <= REACH_M
 	return host.ls > float(host.line.marks["hold"])

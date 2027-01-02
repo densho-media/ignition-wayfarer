@@ -30,7 +30,7 @@ const HELP := {"demo.autoplay": "Let the chapter's body actions run by themselve
 const MOUSE_AFTER_TOUCH_MS := 700   # a real mouse click this soon after a touch at the same place is the browser's echo of it
 const PAGE_FOOT_PX := 48.0     # the page's Exit link and the Controls button in the lower left corner, except on a touch-first device
 const SCENE_SETTLED_FRAMES := 3
-const ASSIGNMENT_MODES := ["assignments", "distance", "assignment", "reason", "visit", "anew"]
+const ASSIGNMENT_MODES := ["assignments", "distance", "assignment", "reason", "visit", "anew"] + WfStormPages.MODES
 const PAGE_ROW := Vector2(100.0, 58.0)    # the web page's Exit button over the canvas (shell.html, top left)
 const CORNER_TOP := 8.0        # as the page's Exit, so Exit and Menu stand level
 const CORNER_TARGET := 44.0
@@ -851,6 +851,7 @@ func _list_the_assignments(group := "") -> void:
 	elif not WfAssignments.offered(WfAssignments.DISTANCE).is_empty():
 		_panel_button("Distance and speed", _open.bind(WfAssignments.DISTANCE), "distance", DISTANCE_SPOT, WfMenuPlace.Tone.PLAIN, "Five questions about the way ahead")
 	if group == "":
+		WfStormPages.offer(self)
 		_offer_the_visit("")
 	if WfAssignments.under_way() == "":
 		_close_button()
@@ -930,8 +931,13 @@ func _show_panel() -> void:
 		"assignments", "distance", "assignment", "reason":
 			if mode in ["assignments", "distance"]:
 				_list_the_assignments("" if mode == "assignments" else mode)
+			elif WfStormPractice.under_way():
+				WfStormPages.show(self, mode)
 			else:
 				_show_the_assignment(mode == "reason")
+			_hand_the_keyboard_the_first_button()
+		WfStormPages.STARTS, WfStormPages.WARNING, WfStormPages.KEEP:
+			WfStormPages.show(self, mode)
 			_hand_the_keyboard_the_first_button()
 		"visit":
 			_show_your_visit()

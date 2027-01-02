@@ -169,7 +169,7 @@ func step(dt: float) -> void:
 
 ## Nobody waits by the ladder for a visitor who has other plans: the engineer's round goes on, and Use beside them starts the talk again.
 func _back_to_work_when_idle(dt: float) -> void:
-	if WfAssignments.lesson() != "" or topic != "" or heading_for != "" or talk != "" or crew.member("engineer").on_shift:
+	if WfStormPractice.under_way() or WfAssignments.lesson() != "" or topic != "" or heading_for != "" or talk != "" or crew.member("engineer").on_shift:
 		_idle_s = 0.0
 		return
 	_idle_s += dt
@@ -244,7 +244,7 @@ func _lever_at_hand() -> String:
 
 ## {use, ops, at}: the labels of the two acts now ("" none) and where the first one is done (the engineer or the lever).
 func offer() -> Dictionary:
-	if engineer == null or host.learning != null and host.learning.open >= 0:
+	if engineer == null or WfStormPractice.under_way() or host.learning != null and host.learning.open >= 0:
 		return {"use": "", "ops": "", "at": Vector3.INF}
 	var at := engineer.here()
 	if heading_for != "":

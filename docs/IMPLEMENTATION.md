@@ -52,6 +52,7 @@ python3 src/wayfarer/systems.py                   # systems registry (data/syste
 python3 src/wayfarer/rotor_interface.py           # hub mechanism, service-path and state checks -> references/p1_rotor_interface.json
 python3 src/wayfarer/crew_transfer.py             # crew route clearances, hatches, refuge reachability -> references/p1_crew_transfer.json
 python3 src/wayfarer/refuge_store.py              # #452 the walk's ways into the refuge and the storeroom: room round the body; writes data/simulations/wf_refuge_store.json
+python3 src/wayfarer/storm_practice.py            # #457 the radiation storm practice: starts, the refuge's door, what has to run; writes data/simulations/wf_storm_practice.json
 python3 src/wayfarer/storeroom.py                 # HUM-002 SP-45 storeroom fit screen: clearances, port branches, ladder reach, program volume and aisle
 python3 src/wayfarer/burn_care.py                # Issue #18 burn care: litter routes to the refuge with aft down, loads, medical HOLD procedure, thrust hygiene station, burn day -> references/p1_burn_care.json
 python3 src/wayfarer/human_entry.py               # HUM-001 route fit screen: passage to the trunk, hull gap, both leaf swings, fixtures, trunk fixtures, neighbours, both rings' vestibules and crew tubes, sector landing, refuge leg, mannequins -> references/p1_human_entry.json
@@ -604,7 +605,7 @@ readings (`WfHeldPicture`) while it draws one part of each kind at a time.
 `--parts=none`, `--with-<part>`, `--without-<part>`, on the page as `?arg=--&arg=--without-kept-views`. On by themselves: `lists`, `kept-views`
 (computers), `carried-view`, `early-file`, `small-shadow`, `shut-hatch`, `held-picture`. Off: `kept-picture` (the helm draws the resting ship once),
 `sharp-walk` (at least one rendered pixel per CSS pixel indoors), `short-windows` (2 s quality windows), `dense-corridor` (the wall plates of #350:
-drawing only, no use or prompt), `refuge-store`, `start-at-refuge`, `start-under-thrust` (docs/MODEL.md, Visits to the refuge and the storeroom).
+drawing only, no use or prompt), `refuge-store`, `start-at-refuge`, `start-under-thrust` (docs/MODEL.md, Visits to the refuge and the storeroom), `storm-practice` (docs/MODEL.md, The storm practice).
 `play/<page>.html?phone-test` loads `phone-probe.js` and `phone-test.js`, plays the visit by itself with and without
 the parts, and ends with one text to copy or photograph; without the switch neither file is loaded.
 After a change of perspective the touch buttons answer once the new scene has drawn a few frames and half a second has passed
@@ -738,7 +739,7 @@ Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md).
 
 **Radiation storm (#451).** `radiation_storm.py` computes the doses from `data/radiation_storm.toml` and packs them as `wf_radiation_storm.json`;
 `WfRadiationStorm` (`systems/radiation_storm.gd`) only adds up stays from place to place. `load_package(storm, distance)` returns null unless the
-checkpoints of that pair come out the same. Nothing in the game calls it yet. The model alone is checked with
+checkpoints of that pair come out the same. Only the storm practice (#457, switched off) calls it. The model alone is checked with
 `godot --headless --path godot --script res://scripts/systems/verify_radiation_storm.gd -- <package>`; `python3 src/wayfarer/radiation_storm.py`
 prints every dose beside the published ones.
 

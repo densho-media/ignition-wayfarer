@@ -31,8 +31,11 @@ func step() -> void:
 		var stop := stop_of(WfMapGoal.place()["id"])
 		WfMapGoal.forget()
 		ops.tour.choose(stop)
-	elif not ops.tour.touring:
+	elif not ops.tour.touring or WfStormPractice.under_way() and _another_stop_draws_away():
 		head_home()
+
+func _another_stop_draws_away() -> bool:
+	return not can_go_in() and not ops.way_in.on and (ops.tour.viewing >= 0 or ops.tour.suggested != stop_of(HATCH_STOP))
 
 func lead_to(place: Dictionary) -> void:
 	WfMapGoal.lead_to(place)

@@ -2183,6 +2183,27 @@ on (LOW_THRUST, 0.1 g). On the page: `?arg=--&arg=--with-start-at-refuge`.
   under thrust is not kept. Under thrust the walk reaches from trunk hatch 2 to the storeroom port; the flight's own clock does not burn.
   Seals, air and pressure of both rooms are not part of this visit.
 
+## The storm practice (#457)
+
+Switched off in the published walk. `--with-storm-practice` (on the page `?arg=--&arg=--with-storm-practice`) puts "A radiation storm" among
+the short missions, on the set-aside practice ship. PROTOTYPE, SIMULATION_ONLY; the numbers are those of Radiation storm (RAD-STORM).
+
+- **Starts.** Ring A, ring B, the spine, the helm room or outside; the place the visitor is in comes first and begins exactly there,
+  outside with the gas the visitor has. Every other start has its usual place.
+- **Warning and way.** The storm is that of August 1972 as if the ship were near the Earth: 14 minutes until the first protons. The way runs in
+  the ship's own time and distances, through the decks, transfer drums, trunk, airlock and suit room that the walk has; outside the flight leads
+  to the airlock hatch. "Finish the work first" costs 3 hours (PROTOTYPE). The checked ways take 1 minute from the helm room, 3 to 4 from the far
+  side of a ring and 10 from outside beside the rings (219 m).
+- **Whom one meets.** The crew at work in the visitor's ring go to the ladder; four people float in the refuge. Roles, never named persons.
+- **What stays on.** Air and cooling, the tanks' coolers and the turning rings have to run (the priorities ESSENTIAL and MISSION of
+  `power.loads`); garden lamps, kitchen and workshop may sleep. The door stays open until what has to run is on. Nothing is switched in the
+  simulations of power, air or heat.
+- **Door and storm.** The door is the one of `spine_ways.py`, drawn by the game only. Behind it 72 hours pass in 12 seconds.
+- **Dose.** One picture shows outside, the ring and the visitor against the 250 mSv for one storm, each from least to most. Who is late sees
+  more dose, never a death. OPEN is what RAD-STORM leaves open; the ring's span is so wide because the place of its water is undecided.
+- **Runtime.** `excursion/storm/`, `src/wayfarer/storm_practice.py`, `data/simulations/wf_storm_practice.json`; check `--check-storm-practice`
+  (`WF_GODOT_STORM_PRACTICE`, `--touch`, `--only=storm-<start>`), pictures in `references/evidence/storm-practice/`. Not part of it: the refuge under thrust, seals and air of the refuge, a wounded person.
+
 ## Lookout (LOOK-001)
 
 A bay off ring A's corridor between the berths and the workshop, ring-local 30°, with a skylight and two recliners (PROTOTYPE;
@@ -2425,7 +2446,7 @@ the visual meshes. Blender bakes recorded traces onto proxies
 
 ## Radiation storm (RAD-STORM)
 What a great solar storm gives a person in the refuge, a ring, the spine, at the helm and outside, hour by hour (#451; `radiation_storm.py`,
-`data/radiation_storm.toml`, PROTOTYPE, SIMULATION_ONLY). The game carries the numbers and shows none of them yet.
+`data/radiation_storm.toml`, PROTOTYPE, SIMULATION_ONLY). The game shows them in the storm practice (#457), which is switched off.
 
 - **Storms.** August 1972 in two published spectra and October 1989 in its three bursts. The course of 1972 is fitted to two measured points
   (0.027 Gy at 1 cm depth 39 minutes after the flare, 10 Gy after 7.7 hours); that of 1989 is an ESTIMATE from its two measured peaks.

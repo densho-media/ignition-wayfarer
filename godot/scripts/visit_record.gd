@@ -168,6 +168,8 @@ func _assignments(kept) -> Dictionary:
 			out["seen"] = kept["seen"]
 		if fits(kept.get("drone_left"), {"gas_kg": NUMBER, "at_s": NUMBER}):
 			out["drone_left"] = kept["drone_left"]
+		if WfStormPractice.fits(kept.get(WfStormPractice.KEPT_AS)):
+			out[WfStormPractice.KEPT_AS] = kept[WfStormPractice.KEPT_AS]
 	else:
 		_leave_out("mission")
 	return out
