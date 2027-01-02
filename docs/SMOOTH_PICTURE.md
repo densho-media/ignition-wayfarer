@@ -66,6 +66,13 @@ How far the worst picture is off the usual distance, at steady speed. Before is 
 100 % means a picture that stands still, followed by one that moves twice as far. What is left of the walking camera's 5 % is the camera
 keeping its distance to walls that are not quite round. A walking crew member went from 50 % (45) and 141 % (144) to under 1 %, measured once by hand.
 
+## What stayed the same
+
+Every native check was run on main and with the change, and every number it records compared. The physics gives the same values. Without the
+jitter fix a check's scripted hand presses up to three steps (0.05 s) earlier or later, so that the inspection ends at 298.92 s instead of 298.97 s
+and uses 0.001 kg less gas; with the jitter fix switched back on its times are main's again. The cooling practice's temperatures, the voyage's
+warp hash and everything timed by the clock differ between two runs of main as well.
+
 ## What a physics step costs
 
 On the emulated phone: Chromium, 844 x 390, processor slowed four times, drawing switched off, all scripts and the physics engine. Medians of

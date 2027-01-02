@@ -87,7 +87,7 @@ func _peak_duty(body: WfEvaBody) -> float:
 func _jets_blow_against_the_push() -> void:
 	var suit := await _in_the_open()
 	await check._steps(30)
-	var jets: WfBodyJets = suit.get_node("ThrusterJets")
+	var jets: WfBodyJets = ops.smooth.picture_of(suit).get_node("ThrusterJets")
 	var before := jets.blows()
 	check.t_in = Vector3(0, 0, 1)
 	await check._steps(30)
