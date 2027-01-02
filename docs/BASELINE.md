@@ -37,13 +37,14 @@ story adjusts later (2026-11-09). The four-engine canon amendment, the register 
 
 | Item | Owner |
 | --- | --- |
+| The switch of model, game and website to the one decided ship | #439 |
 | MAT2-F adoption: option A keep / B adopt at 21.8 MN as its own protected goal (recommended) / C defer | #23 (decision packet; owner decision open) |
 | SR-22-1 joints, fatigue and creep of the outer frame at 46.1 MN, SR-22-2 f1 with the Fiji district, SR-22-3 pickups, R3 flange ends and the explicit-fittings shortfall | successor goals of #22 (TODO A) |
 | First Ignition canon (A1-A5) and the 6.0 vs 6.35 y conflict | #25 (author decision pending; not a dependency of #34) |
-| Canon amendment (four engines), register revisions FT-P3-02/03, FT-15, FT-P6-D, the 0.0157 c compromise, FT-15 ceiling, radiation gap 1,843x, field dump | owner; TODO A "Distributed Fiji Crown: open items after the release" (each needs its own authorized goal) |
+| Canon amendment (four engines), register revisions FT-P3-02/03, FT-15, FT-P6-D, the 0.0157 c compromise, FT-15 ceiling, radiation gap 1,843x, field dump | owner; TODO "Owner decisions" 2 and 3; TODO A "Distributed Fiji Crown" |
 | Directional protection integration: Bow Shield closure B1-B5, options I1-I5 (EYE canon move, L4 mechanism, stern Lance, Fiction Delta rows), passive stern protection | #51 decision packet (lab/studies/dpa-integration); TODO H05, XR-2 |
 | WSI-1.1 engineering gaps (WSI-P09, P13/P15, P17, P18, P19, P21b, P28, D2 seats, T1-B) | TODO A |
-| "Candidate" wording left in `fiji_crown.json` status and the public Fiji Crown heading | TODO A (next FDA data revision) |
+| "Candidate" wording left in the `fiji_crown.json` status | TODO A (next FDA data revision) |
 | FORTRESS carried-forward research XR-1..4, experiences XE-1..4, couch XP-2, burn care XP-3 | TODO X (each starts only as an authorized goal) |
 
 ## 4. Research archive and reproducibility

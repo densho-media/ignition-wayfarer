@@ -962,7 +962,7 @@ WSI-1.1").
 | Cold contraction | 0.374 m between the aft fixity and the forward links | 0.226 m of the 0.60 m slide, before guide dishing (WSI-P18) |
 
 **Drain.** With every store drained in proportion, `Fuel_Tank_O5_He3` would have to be refilled while the first burn runs. The report
-names this as a failure: the ship needs crossfeed between the helium-3 vessels or another loading (TODO F03). The ledger's trim rule loads and
+names this as a failure: the architecture's helium-3 transfer pumps are not in this model (DEV-03, TODO F03). The ledger's trim rule loads and
 drains helium-3 and hydrogen against each other.
 
 **Heat.** Uncooled, at 0.3 W/m² through MLI plus skirt conduction: ³He 5.95 kW (60.5 t/day at about 3 K), H2 4.66 kW (903 kg/day), D2
