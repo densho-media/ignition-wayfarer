@@ -8,6 +8,7 @@ import json
 from html import escape as esc
 
 import engine_picture
+import ship_record
 import story_fiji
 import story_fold
 
@@ -103,7 +104,7 @@ def publish(spec, out_dir):
     (out_dir / 'engine-live.json').write_text(json.dumps(live, separators=(',', ':')) + '\n')
     return {'manifest': manifest, 'groups': labelled, 'scene': drawn,
             'reach_m': story_fiji.data(spec)['geometry']['overall_length_m'],
-            'jet_percent': 100 * spec['physics']['operating_point']['exhaust_velocity_m_s'] / SPEED_OF_LIGHT_M_S}
+            'jet_percent': 100 * ship_record.value(spec, 'exhaust_speed_m_s') / SPEED_OF_LIGHT_M_S}
 
 
 def _pixels(points):

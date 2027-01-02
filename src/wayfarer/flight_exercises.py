@@ -132,7 +132,7 @@ def impact(speed_m_s):
 
 def exercises(s):
     voyage = json.loads(voyage_scenario.OUTPUT.read_text())
-    ship = voyage['ship']
+    ship = voyage_scenario.ship(s)
     cruise_m_s = voyage['guidance']['cruise_share_of_c']*voyage_scenario.C_M_S
     far_au = next(d['distance_au'] for d in voyage['destinations'] if d['id'] == RETURN_DESTINATION)
     return dict(

@@ -25,6 +25,7 @@ import habitat_ring
 import layout
 import copy
 import operating_point
+import ship_record
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT/'references/p1_mass_model.json'
@@ -198,24 +199,35 @@ def burn_states(s, steps=10, balanced=True):
     """Departure to burnout along the First Ignition burn (power-limited, operating_point): every store drained in proportion to the
     mission's propellant used. Each state: mass, CG, lateral offset, inertia, thrust and the steering the offset needs."""
     import architecture
+    s = ship_record.flown(s)
     arch = architecture.enabled(s)           # WSI-1.0: the architecture's placed bodies and PSA structure (one mass authority)
     b = operating_point.burn(s); m_ = operating_point.mission(s); dry = [] if arch else dry_parts(s)
     T = b['duration_s']; m0 = b['departure_mass_kg']; mf = b['burnout_mass_kg']; F = b['peak_thrust_N']
-    r_noz = s['prototype']['nozzle_offset_m']; out = []; P = m_['propellant_kg']; dep_dry = None
+    r_noz = s['prototype']['nozzle_offset_m']; out = []; P = m_['propellant_kg']; unplaced = unplaced_parts(s) if arch else []
     for i in range(steps+1):
         t = T*i/steps; m = m0-(m0-mf)*i/steps; left = 1-(m0-m)/P
         st = stores_at(s, left)
-        tot = totals(architecture.mass_parts(s, left) if arch else dry+propellant_parts(s, st['he3'], st['d2'], st['h2'], balanced))
+        tot = totals(architecture.mass_parts(s, left)+unplaced if arch else dry+propellant_parts(s, st['he3'], st['d2'], st['h2'], balanced))
         tot.update(t_s=t, thrust_N=F, steer_torque_N_m=F*tot['lateral_m'], differential_thrust=tot['lateral_m']/r_noz,
                    propellant_kg=st['he3']+st['d2']+st['h2'], mission_left=left)
         out.append(tot)
     return out
 
 
+def unplaced_parts(s):
+    """The flown ship's dry mass that no placed body carries yet, spread like the placed dry ship: its place is OPEN, so it moves no centre."""
+    import architecture
+    extra_kg = ship_record.unplaced_t(s)*1e3
+    if not extra_kg:
+        return []
+    dry = totals(architecture.mass_parts(s, 0.0)); share = extra_kg/dry['mass_kg']
+    return [dict(name='unplaced', m=extra_kg, c=tuple(dry['cg_m']), I=tuple(dry[k]*share for k in ('I_roll', 'I_pitch', 'I_yaw')), owner='OPEN')]
+
+
 def ring_balance(s):
     """Counter-rotating rings: momentum residual when people move between rings, the rpm trim that restores it, and the in-ring static
     imbalance of a full sector against the ring-water ballast."""
-    p = q(s); d = habitat_ring.dynamics(s); w = d['omega_rad_s']; r = habitat_ring.com(s); I = d['inertia_each_kg_m2']
+    s = ship_record.flown(s); p = q(s); d = habitat_ring.dynamics(s); w = d['omega_rad_s']; r = habitat_ring.com(s); I = d['inertia_each_kg_m2']
     if p['include_circulation']:
         import ring_circulation
         I += ring_circulation.budget(s)['mass_kg']['total']/2*r**2
@@ -236,7 +248,7 @@ def ring_balance(s):
 
 
 def spokes(s):
-    p = q(s); d = habitat_ring.dynamics(s); n = s['habitat_ring']['spokes_per_ring']; a = s['mission']['first_ignition']['max_accel']*G0
+    s = ship_record.flown(s); p = q(s); d = habitat_ring.dynamics(s); n = s['habitat_ring']['spokes_per_ring']; a = s['mission']['first_ignition']['max_accel']*G0
     base = d['mass_each_kg']; out = dict(spokes_per_ring=n, ring_mass_kg=base, axial_per_spoke_N=base*a/n)
     if p['include_circulation']:
         import ring_circulation
@@ -246,7 +258,7 @@ def spokes(s):
 
 
 def report(s):
-    trimmed = burn_states(s); untrimmed = burn_states(s, balanced=False); inv = fuel_storage.inventory(s)
+    s = ship_record.flown(s); trimmed = burn_states(s); untrimmed = burn_states(s, balanced=False); inv = fuel_storage.inventory(s)
     lim = q(s)['max_differential_thrust']
     worst = max(trimmed, key=lambda r: r['differential_thrust']); worst_u = max(untrimmed, key=lambda r: r['differential_thrust'])
     loads = {sp: dict(zip(('cells', 'residual_kg_m'), balance(s, sp, inv[k]))) for sp, k in fuel_storage.INV_KEY.items()}

@@ -2,7 +2,7 @@
 
     python3 src/wayfarer/voyage_scenario.py      # writes the scenario
 
-The ship is today's: departure, end mass, exhaust speed and thrust come from operating_point (the architecture ledger's four-burn mission).
+The ship is the one of ship_record: departure, end mass, exhaust speed and thrust of its four-burn mission (operating_point).
 Everything about the Yard, the arrival orbits and the guidance is a PROTOTYPE choice for flying it, not canon: the Luna Yard has no
 released orbit or capacity. Bodies move as godot/solar/solar_catalogue_v1.json says; this file adds only the masses that pull on the ship.
 """
@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 
 import operating_point
+import ship_record
 import spec
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,6 +63,7 @@ def destinations(radius_m):
 
 
 def ship(s):
+    s = ship_record.flown(s)
     mission = operating_point.mission(s)
     ve = operating_point.p(s)['exhaust_velocity_m_s']
     thrust = operating_point.power_cap_N(s)

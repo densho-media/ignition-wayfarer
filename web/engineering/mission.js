@@ -68,7 +68,7 @@ function paintHud(s) {
     hudRow('Mission time', missionTime(s.t)),
     hudRow('Speed', `${fmt(s.v / 1000)} km/s`, `${(s.v / C).toFixed(4)} c, departure frame`),
     hudRow('Acceleration', `${s.a.toFixed(3)} m/s²`, `${(s.a / G0).toFixed(3)} g`),
-    hudRow('Thrust', `${s.F.toFixed(2)} MN`, `${fmt(100 * s.F / D.drive.cap_MN)} % of this flight's 21.77 MN · ${fmt(100 * s.power)} % power`, s.F > D.drive.cap_MN + 1e-6 ? 'bad' : ''),
+    hudRow('Thrust', `${s.F.toFixed(2)} MN`, `${fmt(100 * s.F / D.drive.cap_MN)} % of this flight's ${fmt(D.drive.cap_MN, 2)} MN · ${fmt(100 * s.power)} % power`, s.F > D.drive.cap_MN + 1e-6 ? 'bad' : ''),
     hudRow('Distance', `${s.x.toFixed(2)} AU`, `${s.r.toFixed(2)} AU from the Sun`),
     hudRow('Mass', `${fmt(s.m)} t`, `${fmt(D.drive.departure_t - s.m)} t propellant used`),
     hudRow('Attitude', esc(s.attitude.replace('_', ' ').toLowerCase()), `bow ${fmt(s.body_deg)}° from the velocity`),

@@ -17,6 +17,7 @@ import explore_parts  # noqa: E402
 import habitat_ring  # noqa: E402
 import marks  # noqa: E402
 import operating_point  # noqa: E402
+import ship_record  # noqa: E402
 import spec as ship_spec  # noqa: E402
 
 OUTPUT = ROOT / 'web/play/mentor-facts.json'
@@ -54,7 +55,7 @@ def _flight(plan, ship):
 
 
 def facts():
-    spec = ship_spec.load(ROOT)[0]
+    spec = ship_record.flown(ship_spec.load(ROOT)[0])
     habitat, radiators, burn = spec['habitat'], spec['radiators'], operating_point.burn(spec)
     eva, flight = _record('wf_eva_ops.json'), _record('wf_flight_v1.json')
     plan = flight['plan']

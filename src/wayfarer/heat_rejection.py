@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 
 import operating_point
+import ship_record
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT/'references/p1_heat_rejection.json'
@@ -28,7 +29,7 @@ def q(s):
 
 
 def report(s, screen=None):
-    a = q(s); L = s['thermal']['loops']; eps = L['warm']['example']['emissivity']
+    s = ship_record.flown(s); a = q(s); L = s['thermal']['loops']; eps = L['warm']['example']['emissivity']
     Th = s['radiators']['temperature']['value']
     Tw = L['warm']['temperature_K']; eta = a['heat_pump_second_law_efficiency']
     b = operating_point.burn(s); allowance = b['ideal_rejection_W']-b['hot_budget_W']
