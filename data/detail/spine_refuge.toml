@@ -1,0 +1,105 @@
+# Detail pack spine_refuge (docs/MODULES.md): the storm refuge furnished for twelve people and three days (#454).
+# Switched off: #459 puts it into the ship. Places and sizes follow lab/studies/spine-heart (#449); every value is a PROTOTYPE choice.
+[pack]
+module = "WF-SPINE"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "l4_production_gate"
+detail_class = "PRODUCTION"
+inspect = ["hull", "route"]
+summary = "Storm refuge: twelve places to lie and hold on between cells of the water wall, air unit and oxygen, water and food, toilet with a screen, first aid, radio, dose meter and soft light."
+
+[assembly."SPINE.REFUGE"]
+anchor = "WF-SPINE.SERVICE.ORIGIN"
+zone = "storm refuge round the spine (ship frame: +X to the bow, +Z dorsal; angles from port toward dorsal)"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [73.355, -2.89, -2.89]
+envelope_max = [75.756, 2.89, 2.89]
+
+[params]
+seats_folded_down = false       # true shows the places as they are used with the aft wall as the floor
+name_height_m = 0.05
+
+# One box of the study: 1.00 m wide, under the people's places. Its depth is that of the built racks beside it.
+[params.box]
+half_width_m = 0.50
+radii_m = [1.35, 1.95]
+aft_deg = { food = 0.0, air = 60.0, oxygen = 120.0, toilet = 300.0 }
+forward_deg = { food = 26.0, water = 300.0 }   # the study's 0 degrees would cover the ship's hazard alarm there
+
+[params.place]
+middle_radius_m = 2.548
+half_width_m = 0.29
+half_depth_m = 0.235
+foot_x_m = 0.07                 # from the aft wall
+shoulder_x_m = 1.62
+head_x_m = 2.02
+seat_height_m = 0.45
+seat_length_m = 0.40
+at_the_lock_deg = [75.0, 105.0, 135.0]   # these three are unhooked before the second exit's door swings
+
+[params.wall]
+flat_faces = 32                 # the built wall's, hull.loft
+back_radius_m = 2.874
+skin_radius_m = 2.862
+bulge_radius_m = 2.846
+cells_along = 6
+free_for_the_lock_deg = [60.0, 148.0]
+
+# Filled for twelve people and 72 hours. Inside sizes of what holds the stores.
+[params.stores]
+cartridges = [4, 4]
+cartridge_m = [0.156, 0.145, 0.302]
+lithium_hydroxide_kg_l = 0.45
+lithium_hydroxide_used_share = 0.82
+bottles = [2, 4]
+bottle_bore_m = 0.139
+bottle_length_m = 0.84
+oxygen_kg_l = 0.40
+oxygen_spare = 1.25
+tanks = 3
+tank_bore_m = 0.276
+tank_length_m = 0.51
+food_cartons = [6, 3]
+food_carton_m = [0.150, 0.180, 0.275]
+food_kg_l = 0.30
+
+# What hangs from the forward wall when the engine pushes, and what one of its fixings holds.
+[params.hanging]
+loaded_kg = { food = 60.0, water = 130.0 }
+fixings_each = 4
+fixing_rated_N = 5000.0
+design_g = 1.5
+
+# Room that stays free: round the spine for a person, and for both doors (lab/studies/spine-heart, REFUGE, TRUNK_DOOR, GALLERY and LOCK).
+[params.free]
+way_round_x_m = [74.15, 74.95]
+way_round_r_m = [1.30, 2.05]
+trunk_door = { x_m = 74.556, seat_radius_m = 1.15, leaf_m = 1.00, thickness_m = 0.08, parked_to_deg = 67.0 }
+lock_door = { angle_deg = 120.0, parked_deg = 80.6, radius_m = 2.00, leaf_m = 1.30, clear_m = 1.20, approach_m = 0.75 }
+people_and_furniture_m = 0.02
+
+[materials]
+rf_water = [0.020, 0.150, 0.270, 0.10, 0.0, 0.10]
+rf_water_deep = [0.012, 0.095, 0.200, 0.10, 0.0, 0.06]
+rf_water_light = [0.060, 0.260, 0.380, 0.10, 0.0, 0.16]
+rf_frame = [0.66, 0.64, 0.57, 0.55, 0.0]
+rf_cabinet = [0.70, 0.68, 0.61, 0.58, 0.0]
+rf_oat = [0.60, 0.50, 0.37, 0.95, 0.0]
+rf_clay = [0.40, 0.17, 0.095, 0.95, 0.0]
+rf_linen = [0.74, 0.70, 0.60, 0.95, 0.0]
+rf_felt = [0.36, 0.32, 0.26, 0.97, 0.0]
+rf_mat = [0.25, 0.17, 0.10, 0.92, 0.0]
+rf_strap = [0.10, 0.11, 0.12, 0.80, 0.0]
+rf_steel = [0.62, 0.66, 0.70, 0.30, 0.85]
+rf_dark = [0.030, 0.034, 0.040, 0.60, 0.0]
+rf_oxygen = [0.12, 0.45, 0.24, 0.40, 0.0]
+rf_bottle = [0.78, 0.79, 0.78, 0.42, 0.0]
+rf_cartridge = [0.80, 0.74, 0.55, 0.60, 0.0]
+rf_lamp = [1.00, 0.78, 0.50, 0.50, 0.0, 2.0]
+rf_green = [0.05, 0.42, 0.20, 0.50, 0.0]
+rf_amber = [0.88, 0.50, 0.06, 0.50, 0.0]
+rf_red = [0.62, 0.06, 0.04, 0.50, 0.0]
