@@ -77,7 +77,6 @@ func _fly(case: Dictionary) -> void:
 	var watch := _rings(case)
 	var want: Array = case["looks"]
 	var tells := {"worst_share": 0.0, "worst_K": 0.0, "looks": 0}
-	var began := Time.get_ticks_msec()
 	var looks_s := want.map(func(look): return float(look["t_s"]))
 	if case["at_a_stop"].is_empty() and not case["stops"].is_empty():
 		looks_s.append(float(case["days"]) * WfRingProvisions.DAY_S)
@@ -85,10 +84,9 @@ func _fly(case: Dictionary) -> void:
 		if int(tells["looks"]) < want.size():
 			_compare(want[tells["looks"]], state, tells)
 		tells["looks"] += 1)
-	tells["ms"] = Time.get_ticks_msec() - began
-	tells["step_us"] = roundi(watch.step_us)
-	tells["stops"] = stops
-	notes[case["name"]] = tells
+	notes["voyages"] = int(notes.get("voyages", 0)) + 1
+	for worst in ["worst_share", "worst_K"]:
+		notes[worst] = maxf(notes.get(worst, 0.0), snappedf(tells[worst], 1e-9))
 	_check("%s: %d looks, the module %d" % [case["name"], tells["looks"], want.size()], int(tells["looks"]) == want.size())
 	_check("%s: the stocks are off by a share of %s" % [case["name"], tells["worst_share"]], tells["worst_share"] <= float(cases["tolerance"]["stocks_share"]))
 	_check("%s: the cabins are off by %s K" % [case["name"], tells["worst_K"]], tells["worst_K"] <= float(cases["tolerance"]["temperature_K"]))

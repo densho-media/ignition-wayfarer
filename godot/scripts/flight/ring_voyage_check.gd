@@ -52,7 +52,7 @@ func _hurry(voyage: WfRingVoyage, below_top := 0) -> void:
 ## Flies until `ends` says so, with the deeds done in the very second they are due.
 func _fly(voyage: WfRingVoyage, below_top: int, deeds: Array, ends: Callable) -> Dictionary:
 	var to_do := deeds.duplicate()
-	var told := {"ticks": 0, "longest_tick_ms": 0.0, "over_8_ms": 0, "highest_warp": 0.0}
+	var told := {"ticks": 0, "longest_tick_ms": 0.0, "over_8_ms": 0}
 	while int(told["ticks"]) < MOST_TICKS and not ends.call():
 		_hurry(voyage, below_top)
 		var due_s := float(to_do[0][0]) * DAY_S if not to_do.is_empty() else COMPARED_DAYS * DAY_S if voyage.met < COMPARED_DAYS * DAY_S else INF
@@ -62,7 +62,6 @@ func _fly(voyage: WfRingVoyage, below_top: int, deeds: Array, ends: Callable) ->
 		told["ticks"] += 1
 		told["longest_tick_ms"] = maxf(told["longest_tick_ms"], took_ms)
 		told["over_8_ms"] += int(took_ms > 8.0)
-		told["highest_warp"] = maxf(told["highest_warp"], voyage.warp())
 		while not to_do.is_empty() and voyage.met >= float(to_do[0][0]) * DAY_S - 1e-6 and voyage.rings.follow(voyage.met):
 			_live().operate(to_do[0][1], to_do[0][2])
 			to_do.pop_front()
@@ -78,12 +77,9 @@ func _any_speed() -> void:
 		var told := _fly(voyage, below_top, DEEDS, func(): return voyage.met >= COMPARED_DAYS * DAY_S or voyage.phase == "LOST")
 		expect(voyage.phase == "PORT", "the ship is at %s with %s below the highest speed, not %s on day %.1f (%s)" % [TO, below_top, voyage.phase, voyage.met / DAY_S, voyage.rings.why()])
 		voyage.rings.follow(voyage.met)
-		told["days"] = voyage.met / DAY_S
-		told["food_kg"] = WfFoodBeds.stored_kg(_live())
-		told["eaten_kg"] = food_before - float(told["food_kg"])
+		told["eaten_kg"] = food_before - WfFoodBeds.stored_kg(_live())
 		told["waste_kg"] = float(_live().stocks("A")["brick_s"]) - bricks_before
-		told["ring_hours_behind"] = (voyage.met + voyage.rings.ahead_s - _live().log.now_s) / 3600.0
-		notes["speed_%d" % below_top] = told
+		notes["tick_ms_%d" % below_top] = [snappedf(told["longest_tick_ms"], 0.1), told["over_8_ms"], told["ticks"]]
 		expect(told["eaten_kg"] > 0.0 and told["waste_kg"] > 0.0, "food goes and waste comes on the way")
 		ends.append([voyage.met, _bits()])
 	expect(ends[0][0] == ends[1][0], "both ships are at the same moment")
@@ -113,7 +109,7 @@ func _looks_ahead() -> void:
 func _stops_before_harm() -> void:
 	var voyage := _leaves_the_yard()
 	_fly(voyage, 0, [], func(): return voyage.people_wait() or voyage.met > STOPS_BY_DAY * DAY_S)
-	notes["stop"] = {"day": voyage.met / DAY_S, "why": voyage.rings.why(), "at": voyage.rings.helps_at().get("title", "")}
+	notes["stop_day"] = snappedf(voyage.met / DAY_S, 0.1)
 	expect(voyage.people_wait() and voyage.rings.short_of() == WfRingsWatch.WATER, "without fresh membranes the voyage stops for water")
 	expect(voyage.warp() == 1.0 and voyage.stop.is_shown(), "the clock is back at 1x and the page says why")
 	expect(voyage.rings.helps_at().get("title", "") == "Water bay", "the page leads to the water bay")
@@ -151,7 +147,6 @@ func _goes_on_after_a_reload() -> void:
 	WfSession.keeping.emit()
 	var kept := WfSession.record()
 	var bits := _bits()
-	notes["record_kB"] = kept.length() / 1024.0
 	WfSession.take_up_visit({})
 	WfSession.take_up_record(kept)
 	expect(WfSession.left_out == "", "the kept visit is taken up whole: " + WfSession.left_out)
