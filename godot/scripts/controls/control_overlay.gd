@@ -22,7 +22,9 @@ var setup_exp := ""                          # the experience the setup configur
 var setup_done: Array = []                   # the setup's answered actions, for Back
 var pending_mod: InputEventKey = null        # a modifier pressed alone: captured on its release (Run on Shift)
 var codex_pick := 0                          # index into I.ACTIONS
-var codex_all := false                       # false: the actions of this scene (and ui); true: every context
+var codex_tab := "interior"                  # the experience whose actions the Codex shows, or SETTINGS
+var codex_scrolled := 0.0
+var setting_pick := 0
 var codex_return := false                    # a rebind started from the Codex returns to it
 var was_paused := false
 var events: Array = []                          # [state, event] for the headless check
@@ -33,11 +35,8 @@ var col := VBoxContainer.new()
 var title := Label.new()
 var body := Label.new()
 var status := Label.new()
-var list := VBoxContainer.new()
-var scroll := ScrollContainer.new()
-var detail := Label.new()
 var buttons := HFlowContainer.new()
-var sheet := WfMenuSheet.new()                 # the drawn menus: the sound map, and the keyboard where the window has room for it
+var sheet := WfMenuSheet.new()                 # the drawn menus: the controls and the sound map
 var card := PanelContainer.new()
 var card_head := Label.new()
 var card_body := Label.new()
@@ -78,7 +77,6 @@ func _ready() -> void:
 	_style(title, 24, WfReviewGuide.C_TITLE)
 	_style(body, 16, WfReviewGuide.C_BODY)
 	_style(status, 15, WfReviewGuide.C_OK)
-	_style(detail, 14, WfReviewGuide.C_BODY)
 	for l in [title, body]:
 		col.add_child(l)
 	hints.add_theme_constant_override("h_separation", 14)
@@ -90,13 +88,6 @@ func _ready() -> void:
 	hints2.add_theme_constant_override("v_separation", 8)
 	col.add_child(hints2)
 	col.add_child(status)
-	scroll.custom_minimum_size = Vector2(680, 330)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 3)
-	scroll.add_child(list)
-	col.add_child(scroll)
-	col.add_child(detail)
 	buttons.add_theme_constant_override("h_separation", 8)
 	buttons.add_theme_constant_override("v_separation", 6)
 	col.add_child(buttons)
@@ -219,7 +210,9 @@ func open_codex() -> void:
 		return                                       # a capture in progress finishes first (its own buttons lead back)
 	_enter_modal()
 	state = "codex"
-	codex_pick = _codex_ids()[0]                     # the first row: what the running experience needs to move
+	codex_tab = I.experience if WfActionGroups.OF.has(I.experience) else WfActionGroups.OF.keys()[0]
+	codex_pick = _codex_ids()[0]                     # the first action: move forward
+	codex_scrolled = 0.0
 	message = ""
 	_show()
 
@@ -310,7 +303,6 @@ func _compact_layout() -> void:
 	if at != Vector2.INF:
 		stack.position = at
 	panel.custom_minimum_size.x = minf(720.0, vs.x - 24.0)
-	scroll.custom_minimum_size.x = minf(680.0, vs.x - 64.0)
 
 ## Slides a box of size down each column from the top until it clears every occupied rect; INF if no place is free.
 func _free_spot(size: Vector2, vs: Vector2, narrow: bool) -> Vector2:
@@ -563,62 +555,69 @@ func _suggested_text() -> String:
 
 # ---- Control Codex (ACI-08) -----------------------------------------------------------------------------------------------------------
 
-## CTRL-001: the Codex rows in groups: this scene shows what its experience needs to start, then the scene's other actions, then
-## Everywhere; "all contexts" shows every context in turn. Each group is [title, action indices].
+const SETTINGS := "settings"
+
+func _codex_tabs() -> Array:
+	return WfActionGroups.OF.keys() + [SETTINGS]
+
+## The actions of the shown experience by purpose, moving first: [name, icon, action indices].
 func _codex_groups() -> Array:
-	var groups := []
-	if codex_all:
-		for c in I.CONTEXTS:
-			var ids := []
-			for i in I.ACTIONS.size():
-				if I.ACTIONS[i].ctx[0] == c:
-					ids.append(i)
-			if not ids.is_empty():
-				groups.append([str(I.CONTEXTS[c]).to_upper(), ids])
-		return groups
-	var exp: String = I.experience
-	var ess := []
-	var same := []
-	var rest := []
-	var ui := []
+	if codex_tab == SETTINGS:
+		return []
+	var index_of := {}
 	for i in I.ACTIONS.size():
-		var a: Dictionary = I.ACTIONS[i]
-		if not I.available(a.id):
-			continue
-		if "ui" in a.ctx:
-			ui.append(i)
-		elif exp != "" and exp in a.get("setup", []):
-			ess.append(i)
-		elif a.has("share") or not I.sharers_of(a.id).is_empty():
-			same.append(i)
-		else:
-			rest.append(i)
-	if not ess.is_empty():
-		groups.append(["NEEDED TO MOVE · " + str(I.EXPERIENCES[exp].name).to_upper(), ess])
-	if not same.is_empty():
-		groups.append(["THE SAME INSIDE, OUTSIDE AND AT THE HELM", same])
-	if not rest.is_empty():
-		groups.append(["ONLY HERE · " + str(I.CONTEXTS.get(I.context, I.context)).to_upper(), rest])
-	groups.append(["EVERYWHERE", ui])
-	return groups
+		index_of.get_or_add(I.ACTIONS[i].id, i)
+	return WfActionGroups.of(codex_tab, I.EXPERIENCES[codex_tab].ctx, I.ACTIONS).map(func(group): return [group[0], group[1], group[2].map(func(id): return index_of[id])])
 
 func _codex_ids() -> Array:
 	var out := []
 	for g in _codex_groups():
-		out.append_array(g[1])
+		out.append_array(g[2])
 	return out
 
 ## The action the Codex has selected ("" when closed), for the page state.
 func codex_id() -> String:
-	return str(I.ACTIONS[codex_pick].id) if state == "codex" and codex_pick < I.ACTIONS.size() else ""
+	return str(I.ACTIONS[codex_pick].id) if state == "codex" and codex_tab != SETTINGS and codex_pick < I.ACTIONS.size() else ""
 
 func _codex_step(d: int) -> void:
+	if codex_tab == SETTINGS:
+		setting_pick += d
+		_show()
+		return
 	var ids := _codex_ids()
 	codex_pick = ids[(maxi(ids.find(codex_pick), 0) + d + ids.size()) % ids.size()]
 	_show()
 
-## Codex keys (modal, so plain keys): Up / Down choose, Confirm change, Insert add a key, Delete remove a key, Backspace suggested key,
-## Tab this scene / all, H hold or toggle, Z text size, D stick dead zone, S stick sensitivity, Esc close. Every one is also a button.
+func _codex_step_aside(d: int) -> void:
+	if sheet.map.picture is WfActionsPicture:
+		_pick(sheet.map.picture.beside_picked(d))
+
+func _show_tab(tab: String) -> void:
+	codex_tab = tab
+	codex_scrolled = 0.0
+	setting_pick = 0
+	message = ""
+	if not codex_pick in _codex_ids() and tab != SETTINGS:
+		codex_pick = _codex_ids()[0]
+	_show()
+
+func _turn_tab(d: int) -> void:
+	var tabs := _codex_tabs()
+	_show_tab(tabs[posmod(tabs.find(codex_tab) + d, tabs.size())])
+
+func _confirm_codex() -> void:
+	if codex_tab == SETTINGS:
+		_setting_picked().pressed.emit()
+	else:
+		_rebind_pick()
+
+func _setting_picked() -> WfMenuPlace:
+	var settings := sheet.map.places().filter(func(place): return SETTING_LINES.any(func(line): return line[0] == place.spot))
+	return settings[posmod(setting_pick, settings.size())]
+
+## Codex keys (modal, so plain keys; the D-pad, A, B and the shoulder buttons of a controller): arrows choose, Confirm changes, Tab the next
+## experience and the settings; on an action Insert adds a key, Delete removes one, Backspace takes the suggested one, H hold or toggle;
+## A sound, Esc close. Every one is also a button.
 func _on_codex(e: InputEvent) -> void:
 	var k := _key(e)
 	var jb: int = e.button_index if e is InputEventJoypadButton and e.pressed else -1
@@ -628,26 +627,27 @@ func _on_codex(e: InputEvent) -> void:
 		_codex_step(-1)
 	elif k == KEY_DOWN or jb == JOY_BUTTON_DPAD_DOWN:
 		_codex_step(1)
-	elif k == KEY_BACKSPACE:
-		_restore(I.ACTIONS[codex_pick].id)
-	elif k == KEY_DELETE:
-		_remove_pick()
-	elif k == KEY_INSERT:
-		_add_pick()
-	elif k == KEY_TAB or jb == JOY_BUTTON_LEFT_SHOULDER:
-		_toggle_all()
-	elif k == KEY_H:
-		_toggle_hold()
-	elif k == KEY_Z:
-		_cycle_scale()
-	elif k == KEY_D:
-		_cycle_deadzone()
-	elif k == KEY_S:
-		_cycle_sensitivity()
+	elif k == KEY_LEFT or jb == JOY_BUTTON_DPAD_LEFT:
+		_codex_step_aside(-1)
+	elif k == KEY_RIGHT or jb == JOY_BUTTON_DPAD_RIGHT:
+		_codex_step_aside(1)
+	elif k == KEY_TAB or jb == JOY_BUTTON_RIGHT_SHOULDER:
+		_turn_tab(-1 if I.shifted(e) else 1)
+	elif jb == JOY_BUTTON_LEFT_SHOULDER:
+		_turn_tab(-1)
 	elif k == KEY_A:
 		open_sound()
 	elif e.is_action_pressed("ui.confirm") and not e.is_echo():
-		_rebind(I.ACTIONS[codex_pick].id)
+		_confirm_codex()
+	elif codex_tab != SETTINGS:
+		_change_by_key(k)
+
+func _change_by_key(k: int) -> void:
+	match k:
+		KEY_BACKSPACE: _restore_pick()
+		KEY_DELETE: _remove_pick()
+		KEY_INSERT: _add_pick()
+		KEY_H: _toggle_hold()
 
 func _on_sound(e: InputEvent) -> void:
 	var k := _key(e)
@@ -668,12 +668,6 @@ func _pick_sound_row(i: int) -> void:
 func _press_sound_row(i: int) -> void:
 	sound_pick = i
 	WfSound.press(WfSound.ROWS[i][0])
-
-func _toggle_all() -> void:
-	codex_all = not codex_all
-	if not codex_pick in _codex_ids():
-		codex_pick = _codex_ids()[0]
-	_show()
 
 func _toggle_hold() -> void:
 	var s: Dictionary = I.ACTIONS[codex_pick]
@@ -794,7 +788,7 @@ func _show() -> void:
 		return
 	var modal := state != ""
 	dim.visible = modal
-	sheet.visible = state == "sound" or state == "codex" and _keyboard_fits()
+	sheet.visible = state in ["sound", "codex"]
 	panel.visible = modal and not sheet.visible
 	sound_button.visible = not modal and I.experience != "" and not I.compact()
 	controls_button.visible = sound_button.visible and not _stands_beside_a_map()
@@ -804,10 +798,6 @@ func _show() -> void:
 		c.queue_free()
 	body2.visible = false
 	hints2.visible = false
-	for c in list.get_children():
-		c.queue_free()
-	scroll.visible = state == "codex"
-	detail.visible = state == "codex"
 	status.text = message
 	status.add_theme_color_override("font_color", WfReviewGuide.C_OK if message_ok else WfReviewGuide.C_BAD)
 	status.visible = message != ""
@@ -857,10 +847,7 @@ func _show() -> void:
 			_hint("Backspace", "choose again")
 			_button("Choose again", _choose_again)
 		"codex":
-			if sheet.visible:
-				_show_the_keyboard()
-			else:
-				_show_codex()
+			_show_codex()
 		"sound":
 			_show_sound()
 
@@ -899,31 +886,50 @@ func _add_place(text: String, f: Callable, icon: String, spot: String, tone := W
 	place.pressed.connect(f)
 	sheet.add(place)
 
-func _keyboard_fits() -> bool:
-	return not I.compact() and not codex_all and WfKeyboardPicture.fits(get_viewport().get_visible_rect().size)
+const TAB_ICONS := {"interior": "inside", "exterior": "outside", "helm": "helm", SETTINGS: "settings"}
+const SETTING_LINES := [["inputs", "stick", "All controls"], ["read", "lessons", "Reading"], ["pad", "position", "Controller"], ["senses", "look", "See and hear"]]
 
-const KEYBOARD_LINES := [["keys", "keys", "Every key"], ["read", "lessons", "Reading"], ["pad", "stick", "Controller"], ["senses", "look", "See and hear"]]
-
-## The controls drawn as the keyboard they are on (WfKeyboardPicture); a small window and "every context" keep the list.
-func _show_the_keyboard() -> void:
-	var s: Dictionary = I.ACTIONS[codex_pick]
-	var board := WfKeyboardPicture.new(I, _codex_ids(), codex_pick, s.what, KEYBOARD_LINES)
-	board.chosen.connect(_pick)
-	board.redraw = sheet.map.queue_redraw
-	var kept := "" if I.persistent() and I.storage_ok else "Kept for this visit only."
-	sheet.begin("Controls", message if message != "" else kept if kept != "" else "Press a key on the board to see what it does. Amber edges: what you need to move.", board)
+## The controls as what the player can do (WfActionsPicture), an experience at a time, and the settings on lines.
+func _show_codex() -> void:
+	var on_settings := codex_tab == SETTINGS
+	var picture: WfMenuPicture = WfSettingsPicture.new(SETTING_LINES) if on_settings else WfActionsPicture.new(I, _codex_groups(), codex_pick, codex_scrolled)
+	var kept := "" if I.persistent() and I.storage_ok else " Kept for this visit only."
+	sheet.begin("Controls", message if message != "" else ("" if on_settings else "What you can do and what it does. Choose an action to change how you do it.") + kept, picture)
 	sheet.words.add_theme_color_override("font_color", WfMenuLook.QUIET.lightened(0.25) if message == "" else WfReviewGuide.C_OK if message_ok else WfReviewGuide.C_BAD)
-	_add_place("Change key", _rebind_pick, "keys", "picked", WfMenuPlace.Tone.MAIN)
-	_add_place("Add", _add_pick, "plus", "picked")
-	_add_place("Remove", _remove_pick, "minus", "picked")
-	_add_place("Suggested", _restore_pick, "again", "picked")
-	if s.kind == "hold":
-		_add_place("Hold or toggle: %s" % ("toggle" if I.toggles.has(s.id) else "hold"), _toggle_hold, "hands", "picked")
+	for tab in _codex_tabs():
+		_add_place("Settings" if tab == SETTINGS else I.EXPERIENCES[tab].name, _show_tab.bind(tab), TAB_ICONS[tab], WfActionsPicture.TAB, WfMenuPlace.Tone.MAIN if tab == codex_tab else WfMenuPlace.Tone.PLAIN)
+	if on_settings:
+		_add_the_settings()
+		var picked := _setting_picked()
+		picked.focus_mode = Control.FOCUS_ALL
+		picked.grab_focus()
+	else:
+		picture.chosen.connect(_pick)
+		picture.moved_to.connect(func(to: float): codex_scrolled = to)
+		_add_the_changes(I.ACTIONS[codex_pick])
+	_add_place("Close", _leave_modal, "close", WfMenuSheet.CLOSE)
+	if not I.compact():
+		sheet.tell_keys(_codex_keys())
+
+func _codex_keys() -> String:
+	if I.device == "joypad":
+		return "[D-pad] choose   [%s] change   [LB] [RB] inside, outside, helm, settings   [%s] close" % [I.label("ui.confirm"), I.label("ui.cancel")]
+	return "[Up arrow] [Down arrow] choose   [%s] change   [Tab] inside, outside, helm, settings   [Esc] close" % I.label("ui.confirm")
+
+func _add_the_changes(action: Dictionary) -> void:
+	_add_place("Change", _rebind_pick, "settings", WfActionsPicture.PICKED, WfMenuPlace.Tone.MAIN)
+	_add_place("Add", _add_pick, "plus", WfActionsPicture.PICKED)
+	if I.has_keyboard(I.events_of(action.id)):
+		_add_place("Remove", _remove_pick, "minus", WfActionsPicture.PICKED)
+	_add_place("Suggested", _restore_pick, "again", WfActionsPicture.PICKED)
+	if action.kind == "hold":
+		_add_place("Hold or toggle: %s" % ("toggle" if I.toggles.has(action.id) else "hold"), _toggle_hold, "hands", WfActionsPicture.PICKED)
+
+func _add_the_settings() -> void:
 	if I.experience != "":
-		_add_place("Set up again", _setup_again, "tasks", "keys")
-	_add_place("Suggested for all", _restore_all, "again", "keys")
-	_add_place("Clear all", _clear_all, "close", "keys")
-	_add_place("Show every context", _toggle_all, "more", "keys")
+		_add_place("Set up again", _setup_again, "tasks", "inputs")
+	_add_place("Suggested for all", _restore_all, "again", "inputs")
+	_add_place("Clear all", _clear_all, "close", "inputs")
 	_add_place("Text: %d %%" % roundi(I.ui_scale * 100.0), _cycle_scale, "expand", "read")
 	_add_place("Lessons: %s" % I.preference.to_lower(), _cycle_pref, "tips", "read")
 	_add_place("Replay lessons", _replay, "again", "read")
@@ -931,65 +937,6 @@ func _show_the_keyboard() -> void:
 	_add_place("Sensitivity: ×%.2f" % I.stick_sensitivity, _cycle_sensitivity, "speed", "pad")
 	_add_place("Graphics: %s" % I.quality.setting_label(), _cycle_graphics, "picture", "senses")
 	_add_place("Sound: %s" % WfSound.value_text("on"), open_sound, "sound" if WfSound.on else "silent", "senses", WfMenuPlace.Tone.ON if WfSound.on else WfMenuPlace.Tone.OFF)
-	_add_place("Close", _leave_modal, "close", WfMenuSheet.CLOSE)
-	sheet.tell_keys("[Up arrow] [Down arrow] choose   [%s] change   [Insert] add   [Delete] remove   [Backspace] suggested   [Tab] every context   [A] sound   [Esc] close" % I.label("ui.confirm"))
-
-func _show_codex() -> void:
-	title.text = "CONTROLS"
-	# the list takes what the window leaves (the visible rect is in UI units, so a larger text size gives it fewer rows)
-	scroll.custom_minimum_size.y = clampf(get_viewport().get_visible_rect().size.y - 480.0, 120.0, 420.0)
-	body.text = "Showing %s.   Saved in this browser%s.   Device: %s." % ["every context" if codex_all else "this experience",
-		"" if I.persistent() and I.storage_ok else " for this visit only", I.device]
-	_hint("Up / Down arrow", "choose")
-	_hint(I.label("ui.confirm"), "change", "next")
-	_hint("Insert", "add a key")
-	_hint("Delete", "remove a key")
-	_hint("Backspace", "suggested")
-	_hint("Tab", "this experience" if codex_all else "all contexts")
-	_hint("H", "hold / toggle")
-	_hint("A", "sound")
-	_hint("Esc", "close", "exit")
-	for g in _codex_groups():
-		var hl := Label.new()
-		hl.text = g[0]
-		hl.add_theme_font_size_override("font_size", 12)
-		hl.add_theme_color_override("font_color", WfReviewGuide.C_MUTED)
-		list.add_child(hl)
-		for i in g[1]:
-			var r := _codex_row(i)
-			list.add_child(r)
-			if i == codex_pick:
-				_scroll_to(r)                              # the rows no longer fit; keep the pick in view
-	var s: Dictionary = I.ACTIONS[codex_pick]
-	var lessons: Array = I.LESSONS.filter(func(l): return s.id in l.actions)
-	var state_text := "always available" if "ui" in s.ctx else ("learned" if lessons.any(func(l): return I.learned.has(l.id)) else ("discovered" if I.discovered.has(s.id) else "not yet met"))
-	var share_text := ""
-	if s.has("share"):
-		share_text = "Shares its key with %s (%s): changing one changes both.  " % [I.action(s.share).name, ", ".join(I.action(s.share).ctx.map(func(c): return I.CONTEXTS[c]))]
-	elif not I.sharers_of(s.id).is_empty():
-		share_text = "Its key also works as %s.  " % ", ".join(I.sharers_of(s.id).map(func(x): return "%s (%s)" % [I.action(x).name, I.CONTEXTS[I.action(x).ctx[0]]]))
-	detail.text = "%s — %s\nContext: %s.  %s.  %s  Input kind: %s.  %s%s\n%s" % [s.name, s.what, ", ".join(s.ctx.map(func(c): return I.CONTEXTS[c])),
-		"Available now" if I.available(s.id) else "Not available here", state_text[0].to_upper() + state_text.substr(1) + ".", s.kind,
-		"Needed to move. " if I.essential(I.source_of(s.id)) and not "ui" in s.ctx else "", share_text, s.get("why", "")]
-	_button("Change key", _rebind_pick, true)
-	_button("Add a key", _add_pick)
-	_button("Remove a key", _remove_pick)
-	_button("Suggested key", _restore_pick)
-	if s.kind == "hold":
-		_button("Hold / toggle: %s" % ("toggle" if I.toggles.has(s.id) else "hold"), _toggle_hold)
-	if I.experience != "":
-		_button("Set up %s again" % I.EXPERIENCES[I.experience].name, _setup_again)
-	_button("Use suggested for all", _restore_all)
-	_button("Clear all my controls", _clear_all)
-	_button("Show: %s" % ("all" if codex_all else "this experience"), _toggle_all)
-	_button("Lessons: %s" % I.preference.capitalize(), _cycle_pref)
-	_button("Text %d %%" % roundi(I.ui_scale * 100.0), _cycle_scale)
-	_button("Dead zone %.2f" % I.stick_deadzone, _cycle_deadzone)
-	_button("Sensitivity ×%.2f" % I.stick_sensitivity, _cycle_sensitivity)
-	_button("Graphics: %s" % I.quality.setting_label(), _cycle_graphics)
-	_button("Sound and captions (A)", open_sound)
-	_button("Replay lessons", _replay)
-	_button("Close (Esc)", _leave_modal)
 
 func _choose_again() -> void:
 	state = "listen"
@@ -1016,56 +963,6 @@ func _esc() -> InputEventKey:
 	e.keycode = KEY_ESCAPE
 	e.pressed = true
 	return e
-
-func _codex_row(i: int) -> Control:
-	var s: Dictionary = I.ACTIONS[i]
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(660, 32)
-	var sel := i == codex_pick
-	for st in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(st, WfReviewGuide._box(Color("2C2D31") if sel or st != "normal" else Color("1E1F22"), WfReviewGuide.C_NEXT if sel else Color("333333"), 6, 6))
-	var lessons: Array = I.LESSONS.filter(func(l): return s.id in l.actions)
-	var mark := "•" if "ui" in s.ctx else ("+" if lessons.any(func(l): return I.learned.has(l.id)) else ("-" if I.discovered.has(s.id) else "·"))
-	var row := HBoxContainer.new()
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 10
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var name: String = s.name + ("  (toggle)" if I.toggles.has(s.id) else "")
-	var where: String = ("shared · " + str(I.action(s.share).name)) if s.has("share") else ", ".join(s.ctx)
-	for c in [[mark, 22], [name, 190], [null, 280], [where, 140]]:
-		if c[0] == null:                                # the inputs as key chips, like everywhere else
-			var keys := HBoxContainer.new()
-			keys.custom_minimum_size = Vector2(c[1], 0)
-			keys.add_theme_constant_override("separation", 6)
-			keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			var evs: Array = I.events_of(s.id)
-			for d in evs:
-				keys.add_child(WfReviewGuide.chip(I.describe(d), "", "now"))
-			if evs.is_empty():
-				keys.add_child(WfReviewGuide.chip("unassigned", "", "exit"))
-			for n in keys.find_children("*", "Control", true, false):
-				n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			row.add_child(keys)
-			continue
-		var l := Label.new()
-		l.text = str(c[0])
-		l.custom_minimum_size = Vector2(c[1], 0)
-		l.clip_text = true
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		l.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		l.add_theme_font_size_override("font_size", 15)
-		l.add_theme_color_override("font_color", WfReviewGuide.C_TITLE if sel else WfReviewGuide.C_BODY)
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(l)
-	b.add_child(row)
-	b.pressed.connect(_pick.bind(i))
-	return b
-
-func _scroll_to(r: Control) -> void:
-	await get_tree().process_frame                  # after the new rows have their sizes
-	if is_instance_valid(r) and r.is_inside_tree():
-		scroll.ensure_control_visible(r)
 
 func _pick(i: int) -> void:
 	codex_pick = i

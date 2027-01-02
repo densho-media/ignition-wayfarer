@@ -82,7 +82,6 @@ func _process(dt: float) -> void:
 func _draw() -> void:
 	if voyage == null:
 		return
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.05, 0.72))
 	var centre := _to(Vector2.ZERO)
 	var px_per_au := minf(size.x, size.y) * 0.5 / span_au
 	var taken := []
@@ -110,17 +109,29 @@ func _draw() -> void:
 		if ship.distance_to(goal) > 8.0:
 			draw_dashed_line(ship, goal, Color(GOAL_COLOR, 0.7), 1.0, 5.0)
 		draw_arc(goal, 6.0, 0.0, TAU, 18, GOAL_COLOR, 1.5, true)
-	draw_circle(ship, 3.0, SHIP_COLOR)
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.45, 0.6, 0.75, 0.5), false, 1.0)
+	_draw_the_ship(ship)
+	if small:
+		return
 	var font := get_theme_default_font()
-	draw_string(font, Vector2(6, 16), "Ring: arrival" if voyage.target != "" else "Green: the ship",
+	draw_string(font, Vector2(6, 16), "Seen from above · ring: arrival" if voyage.target != "" else "Seen from above",
 		HORIZONTAL_ALIGNMENT_LEFT, size.x - 12.0, 12, TEXT_COLOR)
 	draw_string(font, Vector2(6, size.y - 6.0), "%s AU across" % (("%.1f" if span_au < 5.0 else "%.0f") % (2.0 * span_au)), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, TEXT_COLOR)
 
+func _draw_the_ship(at: Vector2) -> void:
+	var bow := voyage.bow()
+	var along := Vector2(bow[0], -bow[1]).normalized() * (4.0 if small else 6.0)
+	if along == Vector2.ZERO:
+		draw_circle(at, 3.0, SHIP_COLOR)
+		return
+	draw_colored_polygon(PackedVector2Array([at + along * 1.3, at - along + along.orthogonal() * 0.75, at - along * 0.5, at - along - along.orthogonal() * 0.75]), SHIP_COLOR)
+
 func _write_beside(at: Vector2, text: String, ink: Color, taken: Array) -> void:
 	var font := get_theme_default_font()
-	var box := Rect2(at + Vector2(6, -11), font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12) + Vector2(0, 2))
+	var box := Rect2(at + Vector2(6, -11), font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name_px()) + Vector2(0, 2))
 	if taken.any(func(other): return other.intersects(box)) or not Rect2(Vector2.ZERO, size).encloses(box):
 		return
 	taken.append(box)
-	draw_string(font, at + Vector2(6, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, ink)
+	draw_string(font, at + Vector2(6, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name_px(), ink)
+
+func _name_px() -> int:
+	return 10 if small else 12

@@ -27,10 +27,8 @@ func can_ride_to(place: Dictionary) -> bool:
 
 ## Why the drone cannot take the visitor there, or "" once it is on its way.
 func ride_to(place: Dictionary) -> String:
-	var why_not: String = host.transport.can_ride_to(place)
-	if why_not == "":
-		host.transport.ride_to({"id": place["id"], "title": place["title"], "p": place["p"], "look": place["look"]})
-	return why_not
+	host.transport.ride_to({"id": place["id"], "title": place["title"], "p": place["p"], "look": place["look"]})
+	return host.transport.refused
 
 ## Where the drone is that is on its way to the visitor or carries them, INF while none is.
 func drone_at() -> Vector3:

@@ -5,6 +5,7 @@ extends Control
 
 const AU := 149597870700.0
 var model: WfFlightModel = null
+var small := false
 var span_au := 1.75                     # half-width shown
 var orbits := {}                        # name -> PackedVector2Array (AU)
 var trail := PackedVector2Array()

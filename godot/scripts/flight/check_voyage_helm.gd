@@ -46,6 +46,7 @@ func _run() -> void:
 	await _until(func(): return voyage.phase == "BURN", 60.0)
 	expect(absf(voyage.clear_since - notes["engine_start_foreseen_s"]) < 0.5, "the engine starts at the second the countdown said (%s, %s)" % [voyage.clear_since, notes["engine_start_foreseen_s"]])
 	await _ticks(5)
+	_the_corner_shows_where_the_ship_points(helm)
 	expect(helm.voyage_helm.stages.final_count.text == "Engine on", "the picture says that the engine is on (%s)" % helm.voyage_helm.stages.final_count.text)
 	expect(voyage.phase == "BURN", "the engine lights once the ship is clear (%s)" % voyage.phase)
 	await _press(helm, "helm.pause")
@@ -201,6 +202,17 @@ func _steer_with_the_thumb(helm) -> void:
 
 func _bow() -> Vector3:
 	return WfHelmCamera._vector(voyage.bow())
+
+func _the_corner_shows_where_the_ship_points(helm) -> void:
+	var heading: WfHeading = helm.heading()
+	var told := heading.words()
+	expect(heading.goal_name == "Mars" and told[0] == "Bow points at Mars", "the corner says what the bow looks at (%s)" % told[0])
+	var drawn: Vector3 = heading.ship_to_ecliptic * Vector3.RIGHT
+	expect(drawn.angle_to(_bow()) < 0.001, "the small ship points where the flight's bow points")
+	expect((heading.ship_to_ecliptic * Vector3.UP).z > 0.0, "the small ship's upper side is toward the north of the orbits")
+	WfInput.touch.state = helm.touch_state()
+	for half in [helm.corner_map.map_button, helm.corner_map.picture]:
+		expect(WfInput.touch._gui_at((half as Button).get_global_rect().get_center()), "a finger reaches \"%s\"" % (half as Button).accessibility_name)
 
 func _stages_tell_the_flight(helm) -> void:
 	var stages: WfFlightStages = helm.voyage_helm.stages
