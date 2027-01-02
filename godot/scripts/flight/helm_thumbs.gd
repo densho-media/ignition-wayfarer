@@ -104,7 +104,7 @@ func touch_state() -> Dictionary:
 		return {"move": "", "look": false, "actions": [], "close": ["helm.go", "Close"], "panels": [_of.desk]}
 	if _of.table.visible:
 		return {"move": "", "look": false, "actions": [], "close": ["helm.table", "Close"], "panels": [_of.table]}
-	var panels := [_helm.hud, _helm.map, _helm.corner_map, _helm.note, _of.practice, readings_button] + ([_of.shift_over, _of.arrival].filter(func(card): return card.visible))
+	var panels := [_helm.hud, _helm.map, _helm.corner_map, _helm.note, _of.practice, readings_button, _of.stages] + ([_of.shift_over, _of.arrival].filter(func(card): return card.visible))
 	var state := {"move": "", "look": true, "actions": [], "panels": panels,
 		"local": {"helm.steer": take_the_controls, "helm.keep": _of.keep_the_voyage, "helm.onward": _of.go_on, "helm.home": _of.fly_home}}
 	if _of.preview != null:
@@ -116,7 +116,7 @@ func touch_state() -> Dictionary:
 		return state
 	state["actions"] = _of.arrival_actions() if _of.arrival.visible else _actions()
 	state["menu"] = _menu().filter(func(line): return state["actions"].all(func(shown): return shown[0] != line[0]))
-	if _voyage().phase in WfVoyage.UNDER_WAY + ["TOW", "HAND"]:
+	if _voyage().phase == "HAND":
 		state["time"] = _clock_buttons()
 	if _voyage().phase in ["CLEAR", "BURN", "COAST", "FLIP", "BRAKE"]:
 		state["left"] = [["helm.steer", "Steer"]]
@@ -185,7 +185,7 @@ func status() -> String:
 		return "Looking ahead to %s\n%s" % [_of.preview_name(), _of.preview_when()]
 	if _helm.watch.watching():
 		return _phase_words()
-	return "\n".join([_phase_words(), _second_line()].filter(func(line): return line != ""))
+	return "\n".join(["" if _of.stages.visible and not _voyage().paused else _phase_words(), _second_line()].filter(func(line): return line != ""))
 
 ## What a command's answer says that the words at the top do not say already.
 func news_in(what: String, answer: String) -> String:
@@ -227,9 +227,11 @@ func _second_line() -> String:
 	var days := voyage.days_left()
 	var parts := []
 	if days == days:
-		parts.append("%s to go" % WfVoyageHelm._time_left(days))
-	if voyage.warp() > 1.0:
+		parts.append("%s: %s to go" % [voyage.target_name(), WfVoyageHelm._time_left(days)] if _of.stages.visible else "%s to go" % WfVoyageHelm._time_left(days))
+	if voyage.warp() > 1.0 and not _of.stages.visible:
 		parts.append("time %s×" % WfFlightModel._num(WfVoyage.one_digit(voyage.warp())))
+	if parts.is_empty() and _of.stages.visible:
+		return "To %s" % voyage.target_name()
 	return " · ".join(parts)
 
 func _where_the_goal_is() -> String:

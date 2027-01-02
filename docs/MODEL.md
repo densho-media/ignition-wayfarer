@@ -2499,6 +2499,9 @@ under the utility row.
   takes the view over until a later phase. The clock slows by itself while the ship turns, lights its engines and arrives, and one turn round a
   planet takes at least 20 s on screen; the readings say so, and only the display is paced, never the integration. A destination whose way is still
   shut can be waited for at the Yard or in orbit. Ending a voyage by the buttons asks once more. PROTOTYPE presentation.
+- **The flight in stages.** From the tow to the arrival a strip shows the stages (tow, release, turn, engine on, turn round, brake, arrive),
+  which one runs, how long until the next and why it happens. One slider sets how fast time runs. The countdown is exact, since a copy of
+  the flight is flown ahead. The last ten seconds before the engine starts run in real time. PROTOTYPE presentation.
 - **One departure, watched from four places (#250).** *Watch from* takes the eye to the helm's forward picture, the lookout in ring A, a drone
   beside the hull and an observation post at the Luna Yard. All four show the one flight: the same clock, tugs and 1,000 km rule; only the camera
   changes, and steering works from each. The readings give the distance to the Yard, the time a signal takes over it (distance over the speed of

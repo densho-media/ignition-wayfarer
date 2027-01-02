@@ -193,7 +193,7 @@ func _back_to_follow(helm) -> void:
 
 func _press(helm, id: String, offered_as := "") -> void:
 	var state: Dictionary = helm.touch_state()
-	var offered: Array = (["actions", "left", "time", "menu"].reduce(func(all, group): return all + state.get(group, []), [state["close"]] if "close" in state else [])).map(func(entry): return entry[0])
+	var offered: Array = (["actions", "left", "time", "menu"].reduce(func(all, group): return all + state.get(group, []), [state["close"]] if "close" in state else [])).map(func(entry): return entry[0]) + (["helm.warp_up", "helm.warp_down", "helm.pause"] if helm.voyage_helm.stages.visible else [])
 	expect((id if offered_as == "" else offered_as) in offered, "a touch button offers %s in %s" % [id, voyage.phase])
 	WfInput.trigger(id)
 	await _ticks(3)

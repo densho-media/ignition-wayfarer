@@ -276,6 +276,7 @@ func _place_bottom_texts() -> void:
 	keys.size.y = 0.0
 	keys.position = Vector2(map.position.x + map.size.x + EDGE_PX, vs.y - PAGE_BUTTONS_PX - keys.get_combined_minimum_size().y)
 	note.visible = note.text != "" and not view_clear
+	_place_the_stages(vs)
 	if voyage_helm != null and voyage_helm.thumbs.short():
 		_place_note_under_the_status()
 		return
@@ -283,8 +284,28 @@ func _place_bottom_texts() -> void:
 	note.position.x = map.position.x + (map.size.x + EDGE_PX if beside_map else 0.0)
 	note.custom_minimum_size.x = clampf(_free_right_edge(vs) - note.position.x, 160.0, 620.0)
 	note.size = Vector2(note.custom_minimum_size.x, 0)
-	var bottom := keys.position.y - 8.0 if keys.visible else vs.y - EDGE_PX if beside_map else map.position.y - 8.0
+	var bottom := stages_top() - 8.0 if voyage_helm != null and voyage_helm.stages.visible else keys.position.y - 8.0 if keys.visible else vs.y - EDGE_PX if beside_map else map.position.y - 8.0
 	note.position.y = bottom - note.get_combined_minimum_size().y
+
+func stages_top() -> float:
+	return voyage_helm.stages.position.y
+
+func _place_the_stages(screen: Vector2) -> void:
+	if voyage_helm == null or not voyage_helm.stages.visible:
+		return
+	if not WfInput.compact():
+		var right := screen.x - EDGE_PX - (WfMentorCard.WIDE_PX + 48.0 if voyage_helm.shift_over.visible else 0.0)
+		voyage_helm.stages.lay_out(keys.position.x, right - keys.position.x, 0.0, keys.position.y - 8.0)
+		return
+	var lower: Array = WfInput.touch.buttons.map(func(button): return WfInput.touch._rect(button)).filter(func(area): return area.position.y > screen.y * 0.5)
+	if held_upright():
+		var left := EDGE_PX + float(WfInput.touch.safe[0])
+		var above: float = lower.reduce(func(least, area): return minf(least, area.position.y), screen.y)
+		voyage_helm.stages.lay_out(left, screen.x - EDGE_PX - float(WfInput.touch.safe[2]) - left, 0.0, above - 8.0)
+		return
+	var from: float = lower.reduce(func(most, area): return maxf(most, area.end.x) if area.get_center().x < screen.x * 0.35 else most, EDGE_PX) + 8.0
+	var to: float = lower.reduce(func(least, area): return minf(least, area.position.x) if area.get_center().x > screen.x * 0.5 else least, screen.x - EDGE_PX) - 8.0
+	voyage_helm.stages.lay_out(from, to - from, 0.0, screen.y - EDGE_PX - float(WfInput.touch.safe[3]))
 
 func _place_note_under_the_status() -> void:
 	note.custom_minimum_size.x = status_width()
@@ -676,7 +697,7 @@ func touch_state() -> Dictionary:
 	return {"move": "", "look": true, "actions": acts, "menu": menu, "probe": touch_probe, "panels": [hud, map, note, corner_map]}
 
 func touch_probe() -> Dictionary:
-	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear, "practice": practice.beat if practice != null else "", "chart": voyage_helm != null and voyage_helm.desk.visible, "next": voyage_helm.next_button() if voyage_helm != null else [],
+	return {"scene": "helm", "met": model.met, "warp": model.warp(), "mode": model.mode, "test": test.name if test != null else "", "clear": view_clear, "practice": practice.beat if practice != null else "", "chart": voyage_helm != null and voyage_helm.desk.visible, "next": voyage_helm.next_button() if voyage_helm != null else [], "pace": voyage_helm.stages.pace_slider_area() if voyage_helm != null else [],
 		"fps": snappedf(fps, 0.1)}
 
 ## Review stills (-- --shots=<dir>, needs a rendering display): the parking orbit, burn 1, the coast with the map, the Mars orbit and

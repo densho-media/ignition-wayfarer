@@ -38,6 +38,7 @@ const SWEEP_SHOWN_DEG_S := 18.0           # nothing large turns faster than this
 const SWEEP_MATTERS_FROM_RAD := 0.03
 const IGNITION_WARP := 60.0
 const IGNITION_SHOWN_S := 5.0
+const FINAL_COUNT_S := 10.0              # the last seconds before the main engine lights run in real time
 const APPROACH_SEEN_FROM_RAD := 0.002
 const APPROACH_SHARE_PER_S := 1.0 / 3.0
 const APPROACH_SLOWEST_WARP := 600.0
@@ -1274,6 +1275,8 @@ func pace_limit() -> float:
 	return minf(_sweep_pace(), _scene_pace())
 
 func _scene_pace() -> float:
+	if phase == "TURN" and met < turn_t1 and turn_t1 - met <= FINAL_COUNT_S:
+		return 1.0
 	if met < turn_t1 and (met >= turn_t0 or _still_in_the_turn_before(met)):
 		return SWEEP_SHOWN_DEG_S / float(guidance["turn_rate_deg_s"])
 	if phase in ["BURN", "BRAKE"] and met - clear_since < IGNITION_WARP * IGNITION_SHOWN_S:
