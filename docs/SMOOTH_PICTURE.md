@@ -40,3 +40,45 @@ less than usual, or when a jump of place shows anything on the way.
 ```
 godot --headless --fixed-fps 144 --path <project> res://scripts/smooth/check_smooth.tscn --quit-after 200000 -- --only=walk
 ```
+
+## Before and after
+
+How far the worst picture is off the usual distance, at steady speed. Before is main d9d2584. Measured by Godot's own clock without drawing
+(software, no phone, no real screen); real screens belong to #144.
+
+| Pictures a second | 45 | 60 | 90 | 120 | 144 |
+| --- | --- | --- | --- | --- | --- |
+| Visitor walking, before | 48 % | 0 % | 100 % | 102 % | 139 % |
+| now | 0 % | 0 % | 0 % | 0 % | 0 % |
+| Camera behind a walking visitor, before | 11 % | 9 % | 11 % | 15 % | 15 % |
+| now | 5 % | 5 % | 5 % | 5 % | 5 % |
+| Visitor floating free, before | 51 % | 0 % | 100 % | 102 % | 139 % |
+| now | 0 % | 0 % | 0 % | 0 % | 0 % |
+| Astronaut flying, and the camera, before | 51 % | 1 % | 100 % | 102 % | 139 % |
+| now | 1 % | 1 % | 1 % | 1 % | 1 % |
+| Drone flying, and the camera, before | 51 % | 1 % | 100 % | 102 % | 139 % |
+| now | 1 % | 1 % | 1 % | 1 % | 1 % |
+| View turned by the stick outside, before | 48 % | 0 % | 100 % | 101 % | 137 % |
+| now | 0 % | 0 % | 0 % | 0 % | 0 % |
+| Rings turning, before | 50 % | 1 % | 100 % | 102 % | 137 % |
+| now | 0 % | 0 % | 0 % | 0 % | 0 % |
+
+100 % means a picture that stands still, followed by one that moves twice as far. What is left of the walking camera's 5 % is the camera
+keeping its distance to walls that are not quite round. A walking crew member went from 50 % (45) and 141 % (144) to under 1 %, measured once by hand.
+
+## What a physics step costs
+
+On the emulated phone: Chromium, 844 x 390, processor slowed four times, drawing switched off, all scripts and the physics engine. Medians of
+two to three runs on a cloud machine. Emulation, good for comparing, not a phone's own times.
+
+| | One step, before | now | In a second of play: 60 steps | 45 steps | 30 steps |
+| --- | --- | --- | --- | --- | --- |
+| Walking on ring A | 15.5 ms | 6.8 ms | 440 ms | 400 ms | 290 ms |
+| Flying outside | 3.3 ms | 4.1 ms | 280 ms | 205 ms | 150 ms |
+
+- The walk's step costs less than half, because the rings now turn once for each picture instead of once for each step.
+- Outside, single runs lie between 3.1 and 4.1 ms at 60 steps a second. Timed by itself (native, same machine), the new drawing adds 0.05 ms to a step of
+  1 ms and 0.03 ms to a picture of 5 ms.
+- 45 steps a second would save about a tenth in the walk and a quarter outside, 30 steps about a third and nearly half. A step gets dearer the
+  longer it is, so fewer steps save less than their number says.
+- Nothing is changed here: 60 steps stay. #475 decides.
