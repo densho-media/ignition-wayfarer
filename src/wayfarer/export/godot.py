@@ -659,6 +659,9 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import radiation_storm
     radiation_storm.write(root, out / radiation_storm.FILE)
     packaged.append(radiation_storm.FILE)
+    import refuge_wall
+    refuge_wall.write(root, out / refuge_wall.FILE)
+    packaged.append(refuge_wall.FILE)
     import ring_trim
     ring_trim.write(root, out / ring_trim.FILE)
     packaged.append(ring_trim.FILE)

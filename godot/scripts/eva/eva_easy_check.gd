@@ -21,7 +21,9 @@ func run() -> void:
 	WfEasyFlight.on = true
 	var easy := await _stop(false)
 	check._ok("easy_stops_by_itself", easy["s"] > 0.0 and easy["s"] < 6.0 and real["s"] > 15.0, {"easy": easy, "real": real})
-	check._ok("easy_gas_is_not_free", absf(easy["kg"] / real["kg"] - 1.0) < 0.15, {"easy_kg": easy["kg"], "real_kg": real["kg"]})
+	var heated := float(ops.pkg["easy_flight"]["heated_exhaust_times_rated"])
+	check._ok("easy_gas_is_not_free", absf(easy["kg"] * heated / real["kg"] - 1.0) < 0.15, {"easy_kg": easy["kg"], "real_kg": real["kg"], "exhaust_times_rated": heated})
+	await _pushing_against_the_ship_burns_little()
 	await _flies_to_the_middle_of_the_picture()
 	await _jets_blow_against_the_push()
 	await _drone_flies_along_its_camera()
@@ -60,6 +62,21 @@ func _stop(by_key: bool) -> Dictionary:
 		await check._steps(1)
 	check.brake = false
 	return {"s": snappedf(ops.t_sim - began, 0.1), "kg": gas - ops.backpack.tank.n2_kg, "thrust_times_rated": snappedf(peak, 0.01)}
+
+const PUSHES_FOR_STEPS := 3000
+const PUSHING_MAY_BURN_SHARE := 0.25
+
+func _pushing_against_the_ship_burns_little() -> void:
+	await check._at_hatch_with_backpack()
+	ops.start_tour()
+	ops.let_go_for_flight()
+	ops.eye.start_afresh()
+	check.t_in = Vector3(0, 0, 1)
+	await check._steps(PUSHES_FOR_STEPS)
+	check.t_in = Vector3.ZERO
+	var burnt: float = 1.0 - ops.backpack.tank.fraction()
+	check._ok("pushing_against_the_ship_burns_little", burnt > 0.0 and burnt < PUSHING_MAY_BURN_SHARE and ops.suit.linear_velocity.length() < 0.15,
+		{"burnt_share": snappedf(burnt, 0.001), "v_m_s": snappedf(ops.suit.linear_velocity.length(), 0.01)})
 
 func _peak_duty(body: WfEvaBody) -> float:
 	var peak := 0.0
