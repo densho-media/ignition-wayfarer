@@ -1,0 +1,154 @@
+# SYS-005 the sealed storm refuge: what keeps twelve people alive behind its shut door with the ship dark (src/wayfarer/refuge_life.py, issue #450).
+# Not canon and not a ship inventory. The room, its water wall and its store's size come from data/wayfarer_3d.toml, the rates of oxygen, carbon dioxide,
+# drinking water and food from data/life_support.toml (owner study rows), people's heat and vapour from ring_services, the air unit's flow from cabin_air.
+# status: NASA, RULE (a published rule or agency test), LITERATURE, DERIVED, PROTOTYPE (a choice of this project). low / high: the range where the
+# design or the people decide. [[open]] has no defensible number and is never shown as one.
+
+[refuge_life]
+id = "WF.REFUGE_LIFE"
+version = 1
+status = "PROTOTYPE"
+notice = "SIMULATION: twelve people in the sealed storm refuge. Study and PROTOTYPE values, nothing here is canon."
+
+[stay]
+people = { value = 12, unit = "people", status = "WORKING", source = "shielding.refuge capacity_persons" }
+hours = { value = 72.0, unit = "h", status = "PROTOTYPE", source = "program #435, decision 1: twelve people for 72 hours on their own, with the ship dark" }
+
+[people]
+skin_K = { value = 308.15, unit = "K", status = "PROTOTYPE", source = "Warm skin: at this air temperature a person gives off no heat but by sweat; between it and ring_services' cabin the share falls in a straight line" }
+effort = { value = 1.0, low = 0.63, high = 1.0, unit = "-", status = "NASA", source = "Share of the owner's daily rates. Low: asleep all day (3.60e-4 kg of oxygen a minute, HIDH 2014 in OCHMO-TB-004 Rev D, against 0.82 kg a day with exercise); a day without exercise is 0.88" }
+
+[oxygen]
+valve_kg_h = { value = 1.0, unit = "kg/h", status = "PROTOTYPE", source = "Most the demand valve passes: about twice what twelve people breathe" }
+settles_s = { value = 600.0, unit = "s", status = "PROTOTYPE", source = "Time in which the valve brings the oxygen back to the cabin's pressure" }
+
+[cartridge]
+used_share = { value = 0.82, low = 0.7, high = 1.0, unit = "-", status = "PROTOTYPE", source = "Share of the lithium hydroxide that has reacted when a cartridge is changed: 0.75 kg of CO2 per kg, as lab/studies/wsi-architecture (separation.py); the chemistry ends at 0.92 kg per kg" }
+heat_J_kg = { value = 2.147e6, unit = "J/kg of CO2", status = "DERIVED", source = "2 LiOH + CO2 = Li2CO3 + H2O (vapour), enthalpies of formation -484.9, -393.5, -1216.0 and -241.8 kJ/mol. With the vapour's own heat about 50 W per person, as NIOSH uses in its refuge tests (stacks.cdc.gov/view/cdc/228405)" }
+
+[wall]
+start_K = { value = 283.15, low = 278.15, high = 296.15, unit = "K", status = "PROTOTYPE", source = "The water of the radiation shield when the door shuts. It is the room's only store of cold, so it is sized like the other stores" }
+room_to_wall_radiant_W_m2K = { value = 3.0, low = 2.0, high = 5.0, unit = "W/(m2 K)", status = "PROTOTYPE", source = "By radiation, averaged over the whole wall with people and racks in front of it; two bare dark surfaces exchange about 6" }
+room_to_wall_blown_W_m2K = { value = 3.0, low = 2.0, high = 5.0, unit = "W/(m2 K)", status = "PROTOTYPE", source = "By the air the fan moves along the wall, averaged the same way" }
+still_air_share = { value = 0.1, unit = "-", status = "PROTOTYPE", source = "What is left of the blown part when the fan stands still: without weight warm air does not rise" }
+stirred = { value = 20.0, unit = "x", status = "PROTOTYPE", source = "How much better the water carries heat while its pump stirs it; still water without weight only conducts" }
+outside_W_m2K = { value = 0.0, low = 0.0, high = 0.3, unit = "W/(m2 K)", status = "PROTOTYPE", source = "Heat the wall loses to the dark ship. None is counted on; high: a poorly insulated wall" }
+outside_K = { value = 273.15, unit = "K", status = "PROTOTYPE", source = "The dark ship around the wall" }
+layers = { value = 8, unit = "-", status = "PROTOTYPE", source = "Steps through the water of the wall" }
+
+[room]
+start_K = { value = 295.0, unit = "K", status = "PROTOTYPE", source = "Cabin air when the door shuts, cabin_air temperature_K" }
+start_humidity = { value = 0.45, unit = "-", status = "WORKING", source = "Middle of habitat.atmosphere.control" }
+furnishings_J_K = { value = 5.0e5, unit = "J/K", status = "PROTOTYPE", source = "Couches, racks and lining that follow the air over hours, about 0.5 t of aluminium or 0.3 t of plastic" }
+warm_to_K = { value = 291.15, unit = "K", status = "NASA", source = "The heater's thermostat: the lower cabin limit of HIDH 2014, as in ring_services" }
+
+[store]
+capacity_kWh = { value = 72.0, unit = "kWh", status = "PROTOTYPE", source = "Survival_Refuge_Energy_Store in docs/MODEL.md and data/wayfarer_3d.toml survival.refuge_store_deg (WSI-1.1)" }
+depth_of_discharge = { value = 0.85, unit = "-", status = "PROTOTYPE", source = "survival.refuge_store_deg note (WSI-1.1 SEP-04): 72 kWh in two modules, 85 % of it usable" }
+modules = { value = 2, unit = "-", status = "PROTOTYPE", source = "One module of 36 kWh at each end of the room (survival_fit.refuge)" }
+
+# What draws on the store. W from lab/studies/wsi-architecture (separation.py, refuge items, first order) but for the stirring pump.
+[[load]]
+id = "FAN"
+title = "Air unit's fan"
+W = 150.0
+keeps = "Carbon dioxide out of the air, and the air moving"
+
+[[load]]
+id = "WATCH"
+title = "Air watch"
+W = 80.0
+keeps = "Oxygen, carbon dioxide and pressure measured"
+
+[[load]]
+id = "LIGHT"
+title = "Lights"
+W = 100.0
+keeps = "Light"
+
+[[load]]
+id = "RADIO"
+title = "Survival radio"
+W = 200.0
+keeps = "A voice from outside"
+
+[[load]]
+id = "PUMP"
+title = "Wall pump"
+W = 30.0
+keeps = "The water of the wall stirred, so that all of it takes up heat"
+
+[[load]]
+id = "HEATER"
+title = "Heater"
+W = 320.0
+keeps = "The room above 18 degrees"
+
+# What ends a stay. Partial pressures, because the body answers to them and not to shares; one atmosphere is 101.325 kPa.
+[limits]
+co2_mean_kPa = { value = 1.01, unit = "kPa", status = "RULE", source = "30 CFR 7.508, shelters for miners: 1.0 % on average over the stay" }
+co2_kPa = { value = 2.53, unit = "kPa", status = "RULE", source = "30 CFR 7.508, shelters for miners: never above 2.5 %" }
+oxygen_kPa = { value = 16.0, unit = "kPa", status = "PROTOTYPE", source = "data/ring_leak.toml low_oxygen_kpa: people begin to fail" }
+feels_like_K = { value = 308.15, unit = "K", status = "RULE", source = "30 CFR 7.504, shelters for miners: apparent temperature at most 95 F in the fully occupied shelter" }
+wet_bulb_K = { value = 304.15, unit = "K", status = "LITERATURE", source = "Vecellio et al. 2022, pmc.ncbi.nlm.nih.gov/articles/PMC8799385 (read as an abstract only): in warm, humid air healthy young adults stop holding their temperature at a wet bulb of about 31 C" }
+
+# What each stop means for the people, in the order it is felt.
+[[stop]]
+id = "FAN"
+title = "The fan stops"
+means = "Breath stays where it is breathed. Headache within hours, then gasping and confusion."
+
+[[stop]]
+id = "CARTRIDGES"
+title = "The cartridges are used up"
+means = "Carbon dioxide builds up although there is oxygen. Headache, gasping, confusion, then unconsciousness."
+
+[[stop]]
+id = "OXYGEN"
+title = "The oxygen bottles are empty"
+means = "Nobody notices. Judgement goes first, then consciousness."
+
+[[stop]]
+id = "COLD"
+title = "The wall is warm"
+means = "Sweat no longer dries. Exhaustion, then heat stroke."
+
+[[stop]]
+id = "POWER"
+title = "The store of power is empty"
+means = "Dark and silent, and the fan stands still: the air is what ends the stay."
+
+[[stop]]
+id = "WATER"
+title = "The drinking water is gone"
+means = "Thirst at once, weakness after a day, danger to life after about three, sooner in the heat."
+
+[[stop]]
+id = "FOOD"
+title = "The food is gone"
+means = "Hunger and cold hands, but no danger for weeks."
+
+[[open]]
+id = "door_leak"
+title = "Air lost through the shut door and the walls"
+reason = "The seals are not designed. There is no store of nitrogen."
+
+[[open]]
+id = "pocket"
+title = "Used air around a sleeper"
+reason = "Without weight nothing carries breath away but the fan. The model mixes the room completely."
+
+[[open]]
+id = "by_hand"
+title = "Cartridges opened and hung up without the fan"
+reason = "Miners' shelters do this. How fast it works without weight is not known, so a stopped fan counts as no cleaning at all."
+
+[[open]]
+id = "fumes"
+title = "Carbon monoxide, smell and other fumes"
+reason = "No filter is designed."
+
+[[open]]
+id = "condensate"
+title = "Drinking what the wall collects"
+reason = "More water condenses than people drink. Whether it can be made drinkable here is not designed, so none is counted."

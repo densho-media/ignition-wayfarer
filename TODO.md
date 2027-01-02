@@ -187,6 +187,8 @@ No full rescue chain passes yet; studies release no opening, door, pin or rating
 - [ ] **G02 Life support and refuge (#450, #454).** ECLSS masses, volumes and powers, 98 % water recovery; a bottle farm beside the refuge
   (72 h: 30.24 kg O₂ for 12); refuge cartridges, water, dosimetry, radio and first-response kit; suppression and backup breathing;
   52 m³ of packaged food and a cold chain; medical diagnostics and samples; Seraph dock power; machinery mounts; a black box.
+  From the refuge's life model (docs/MODEL.md SYS-005): keep the refuge's water wall at about 10 °C while nobody needs it (72 h fail from
+  17 °C up), a small pump that stirs it, and somewhere for the 65 kg of water that condense in 72 h.
 - [ ] **G03 Workshop and service (#453).** Machines, process cell, spares, shield repair stock, the waste bay's quarantine and exhaust,
   suit support (SP-49). No machine list is selected, so no repair station is drawn.
 - [ ] **G04 Failure coverage (#446, #461).** Every required case of S&E 38, 39 and 41 against the installed systems. The ship keeps no
