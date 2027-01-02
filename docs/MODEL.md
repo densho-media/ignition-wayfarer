@@ -2467,7 +2467,7 @@ under the utility row.
   return trunks are not modelled. Display only: no part, area or parameter changes. The cut copies materials with a clipping plane.
 - **One visit through every part (#203).** The route goes on from the inspection to the habitat tour, three suggested simulations (dust,
   energy budget, Fiji Drive) and the helm, where the ship they followed stands moored at the Yard; its departure ends the route. The
-  walk, the spacewalk and the helm keep the visitor's place, tour, lessons and flight in the ship session of the browser tab, so
+  walk, the spacewalk and the helm keep the visitor's place, tour, lessons and flight in the one visit this browser keeps (#442), so
   another part, a simulation page or a reload leads back to them. Physical limits stay: nobody goes outside under tow, under thrust or in
   the ten minutes before a planned burn (PROTOTYPE margin), and a flight whose engine would light while somebody is outside waits for them.
 - **Voyage from the Yard (#202).** The helm starts moored at the Luna Yard and flies to Mercury, Venus, Mars, Ceres, Jupiter, Saturn,

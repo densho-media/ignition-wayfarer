@@ -189,7 +189,6 @@ test('actions leave the state they were given unchanged', () => {
 const { arriveAtStage, INSPECTION_LABELS, experimentAfter, habitatPlacesSeen, inspectionStepsDone, placeAboard, shipSession, stageToResume, takeOverSession } = await import(new URL('./trainee-route.mjs', pathToFileURL(process.env.TRAINEE_STATE_MODULE)));
 const trainee = () => { const t = visitBy(memoryStorage()); t.followRoute(); return t; };
 const sessionWith = (...steps) => ({ inspection: { steps: Object.fromEntries(steps.map(s => [s, 1])) } });
-const memoryStorageOf = (key, text) => ({ getItem: k => (k === key ? text : null) });
 
 test('riding from the Moon to the airlock leaves the lunar parts done and the inspection next', () => {
   const t = trainee();
@@ -234,17 +233,16 @@ test('the inspection of the ship session moves the route on, and a finished one 
   assert.equal(t.state.outcomes.inspection, 'done');
 });
 
-test('an unreadable or missing ship session reads as an empty one', () => {
-  for (const open of [() => { throw new Error('refused'); }, () => memoryStorageOf('wayfarerSession', '{broken'), () => memoryStorageOf('wayfarerSession', '7'), () => memoryStorage()]) {
-    const session = shipSession(open);
+test('a missing visit, or one with other contents, reads as an empty one', () => {
+  for (const visit of [null, {}, { assignments: 7, inspection: 'x', habitat: [] }]) {
+    const session = shipSession(visit);
     assert.deepEqual([inspectionStepsDone(session), habitatPlacesSeen(session), placeAboard(session)], [[], [], null]);
   }
 });
 
 test('while a short assignment runs, the pages read the visit set aside for it', () => {
   const own = { flight_kind: 'voyage', flight: { texts: { phase: 'CLEAR' } } };
-  const stored = JSON.stringify({ ...sessionWith('select', 'suit'), assignments: { under_way: 'fixture', free: own } });
-  assert.deepEqual(shipSession(() => memoryStorageOf('wayfarerSession', stored)), own);
+  assert.deepEqual(shipSession({ ...sessionWith('select', 'suit'), assignments: { under_way: 'fixture', free: own } }), own);
 });
 
 test('the habitat tour and the ship leaving the Yard move the route on; a moored ship and the training flight do not', () => {

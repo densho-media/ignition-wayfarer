@@ -91,6 +91,7 @@ LIVING_ROOMS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--',
 CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 BAYS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-bays']
+VISIT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-visit', '--tour']   # #442: a kept visit, whole, old and damaged
 RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
 # The resource packs and the experiences that need them (godot/scripts/packs.gd mounts them; the shell downloads them).
@@ -462,6 +463,10 @@ def suit_room_result(log):
     return marked_result(log, 'WF_GODOT_SUIT_ROOM')
 
 
+def visit_result(log):
+    return marked_result(log, 'WF_GODOT_VISIT')
+
+
 def loop_result(log):
     return marked_result(log, 'WF_GODOT_LOOP')
 
@@ -581,6 +586,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('suit_room', [], SUIT_ROOM_CHECK, suit_room_result, False),
     NativeCheck('sound', [], SOUND_CHECK, sound_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),
+    NativeCheck('visit', [], VISIT_CHECK, visit_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
     NativeCheck('flight', [], FLIGHT_CHECK, flight_result, False),
     *(NativeCheck(f'voyage_ends_{part}', [], [*VOYAGE_CHECK, '--only=ends', f'--share={part}/4'], voyage_result, False) for part in range(4)),
