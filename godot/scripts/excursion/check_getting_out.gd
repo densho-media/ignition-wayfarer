@@ -75,7 +75,10 @@ func _go_through_all() -> void:
 
 func _the_walk() -> String:
 	var kept := WfSession.habitat.duplicate()
-	kept.erase("tour")                  # the tour counts the deck under a visitor who only stands there
+	var engineer: Dictionary = kept.get("engineer", {})
+	for goes_on_with_time in ["tour", "crew", "engineer"]:
+		kept.erase(goes_on_with_time)
+	kept["lessons"] = [engineer.get("met"), engineer.get("done")]
 	return JSON.stringify([h.move, h.walk_zone, h.closures.keys().map(func(door): return h.closures[door]["target"]), kept])
 
 func _go_one_way(practice: String, route: String, does: Array, ending: String) -> String:
