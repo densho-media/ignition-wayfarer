@@ -43,6 +43,7 @@ function wayfarerLaunch({ hash = '', touch }) {
   addEventListener('pageshow', e => { if (e.persisted) showSize(); });
   showSize();
   offerNewFlight(document.getElementById('new-flight'));
+  showKeptVisit(size);
 }
 
 function wayfarerDoors(links) {
@@ -161,27 +162,44 @@ function capabilityNotes(touch) {
   return { blocked: !gl, text: notes.join(' ') };
 }
 
-// The flight outlives a visit in this browser tab (godot/scripts/session.gd): the button drops it, so the ship starts from the Yard again.
+// The flight is part of the kept visit (visit.js): the button drops it, so the ship starts from the Yard again.
 function offerNewFlight(button) {
-  if (!button) return;
-  let session = null;
-  try { session = JSON.parse(sessionStorage.getItem('wayfarerSession')); } catch (e) { return; }
-  const ownVisit = session?.assignments?.free ?? session;      // set aside while a short assignment runs on a practice ship
+  const visit = button && window.wayfarerVisit?.read().visit;
+  const ownVisit = visit?.assignments?.free ?? visit;      // set aside while a short assignment runs on a practice ship
   if (!(ownVisit?.flight_days >= 0.1)) return;
   button.hidden = false;
-  const question = Object.assign(document.createElement('span'), { className: 'sure', hidden: true, textContent: 'Are you sure? The voyage under way ends. ' });
-  const choice = (label, act) => Object.assign(document.createElement('button'), { type: 'button', className: 'secondary', textContent: label, onclick: act });
-  const ask = asking => { question.hidden = !asking; button.hidden = asking; };
-  const keep = choice('Keep flying', () => { ask(false); button.focus(); });
-  const bringBack = choice('Yes, bring it back', () => {
+  askFirst(button, 'Are you sure? The voyage under way ends. ', 'Yes, bring it back', 'Keep flying', () => {
     Object.assign(ownVisit, { flight: {}, flight_days: 0 });
-    sessionStorage.setItem('wayfarerSession', JSON.stringify(session));
-    ask(false);
+    wayfarerVisit.change(visit);
     button.textContent = 'The ship is back at the Yard';
     button.disabled = true;
   });
+}
+
+function askFirst(button, words, yes, no, act) {
+  const question = Object.assign(document.createElement('span'), { className: 'sure', hidden: true, textContent: words });
+  const choice = (label, onclick) => Object.assign(document.createElement('button'), { type: 'button', className: 'secondary', textContent: label, onclick });
+  const ask = asking => { question.hidden = !asking; button.hidden = asking; };
+  const keep = choice(no, () => { ask(false); button.focus(); });
   question.setAttribute('role', 'group');
-  question.append(bringBack, ' ', keep);
+  question.append(choice(yes, () => { ask(false); act(); }), ' ', keep);
   button.after(question);
   button.addEventListener('click', () => { ask(true); keep.focus(); });
+}
+
+// Under the start button: where the visit is kept, and the way to begin anew. Continue is the start button itself (trainee-route.js).
+function showKeptVisit(above) {
+  const { visit, isDamaged } = window.wayfarerVisit?.read() ?? {};
+  const line = Object.assign(document.createElement('p'), { className: 'note', id: 'kept-visit', hidden: !visit && !isDamaged });
+  above.before(line);
+  if (isDamaged) line.textContent = 'Your saved visit cannot be read. Your next start begins a new one.';
+  if (!visit) return;
+  const words = Object.assign(document.createElement('span'), { textContent: wayfarerVisit.where() });
+  const anew = Object.assign(document.createElement('button'), { type: 'button', className: 'secondary', id: 'start-anew', textContent: 'Start anew' });
+  line.append(words, document.createElement('br'), anew);
+  wayfarerVisit.look().then(where => { words.textContent = where; });
+  askFirst(anew, 'Your place, the voyage and the missions you did are given up. ', 'Yes, start anew', 'Keep my visit', () => {
+    wayfarerVisit.startAnew();
+    location.reload();
+  });
 }

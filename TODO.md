@@ -128,12 +128,13 @@ Gaps of the production configuration. Those that a production check reports are 
 No full rescue chain passes yet; studies release no opening, door, pin or rating.
 - [ ] **D02 Care in the rings.** Coverage passes (24 of 24). Open: 3-D litter sweep with attendants, anchor and capstan ratings, suited
   casualties (stabilize in place), medical acceptance of limits and postures (also XP-3). The pressure-suit route keeps the crew tubes.
-- [ ] **D03 Second exit from the refuge (#455, `lab/studies/spine-heart`).** The suit rooms it led to are gone: a lock and gallery at 120° now lead back
-  into the trunk. First: the undrawn frame that carries the refuge crosses its door and the exit's start; it has to change and the structure
+- [ ] **D03 Second exit from the refuge (#455, `lab/studies/spine-heart`).** The suit rooms it led to are gone: a lock and gallery at 120° lead back
+  into the trunk, built behind a switch that is off (`data/spine_ways.toml`, `references/evidence/spine_ways.json`); #460 switches it on. First: the undrawn frame that carries the refuge crosses its door and the exit's start; it has to change and the structure
   model to run again. Open: seals, latches, drives and hinges (pressure flight HOLD), the water jacket, the suited casualty, trials with
   real people. If the trunk forward of the refuge is lost, this exit leads nowhere.
 - [ ] **D04 Forward way (#455, `lab/studies/spine-heart`).** Not needed in today's ship once the opening from trunk to airlock is 1.10 m clear
-  (decision 12). Open: place and swing of that door's leaf, seals and dogs, tether loads. The saved airlock reports still use X 134.1 m; at 100.9 m
+  (decision 12). That opening and its door, which turns round the trunk, are built behind a switch that is off. Open: seals and dogs, tether loads, the
+  spine's load beside the opening. The saved airlock reports still use X 134.1 m; at 100.9 m
   the old chamber and neck cut keel arches, collar seams and the forward handrail. No casualty is moved under thrust.
 - [ ] **D05 Steps, arrest and closures under thrust. OWNER.** Newcomer step margin +0.049 m and always-held grip +0.030 to 0.033 m against
   the 0.05 m target; links above 0.206 m; two-way loads, seals and recovery for every closure family (CLOSURE-005, OD-034 to 040).
@@ -258,7 +259,7 @@ All 54 engineering gates are on HOLD.
   pull, oblateness, plume heating and a released Yard orbit; room windows do not show the voyage; epoch, orbits and guidance are PROTOTYPE;
   light delay is told, not drawn. The suit's grip on a turning spoke and the 125 N step are tested by nobody.
 - [ ] **Build sequence.** Parts checked against the Arch_ selectors in a `web` run; imported modules are INFERRED; canon gives the yard and
-  the freight chain no geometry (ISM-30, ISM-31). A new browser tab keeps the trainee's part but not the place aboard. No visitor has timed the first
+  the freight chain no geometry (ISM-30, ISM-31). The kept visit (#442) is checked in Chromium only; Safari, Firefox and their private windows are #144. No visitor has timed the first
   shift or tried the short assignments and the distance exercises; no page covers a ring's air.
 
 ## W — Web graphics (docs/WEB_GRAPHICS.md)

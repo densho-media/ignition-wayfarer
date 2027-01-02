@@ -52,6 +52,12 @@ body { color: #d9e0e6; background: #07090c; overflow: hidden; touch-action: none
 @keyframes going { to { transform: translateX(234%); } }
 @media (prefers-reduced-motion: reduce) { #going span { animation: none; width: 100%; } }
 #stay { min-height: 44px; margin-top: 12px; padding: 0 18px; font: inherit; color: #d9e0e6; background: none; border: 1px solid #7d8a96; border-radius: 6px; pointer-events: auto; }
+#tell { position: fixed; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(360px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto;
+  padding: 16px; margin: 0; text-align: center; color: inherit; background: rgba(12, 16, 21, 0.95); border: 1px solid #7d8a96; border-radius: 6px; font-size: 15px; touch-action: auto; }
+#tell[hidden] { display: none; }
+#tell p { margin: 0 0 12px; }
+#tell button { min-height: 44px; padding: 0 22px; font: inherit; color: #07090c; background: #e0a040; border: 0; border-radius: 6px; }
+#kept { font-size: 13px; }
 a { color: #e0a040; }
 </style>
 $GODOT_HEAD_INCLUDE
@@ -66,6 +72,7 @@ $GODOT_HEAD_INCLUDE
   <p id="detail">Loading the engine and the Wayfarer package…</p>
   <p id="hint"></p>
   <div id="bar"><span></span></div>
+  <p id="kept"></p>
   <button id="retry" type="button" hidden>Retry</button>
 </div>
 <div id="going" role="status" hidden>
@@ -74,6 +81,11 @@ $GODOT_HEAD_INCLUDE
   <small aria-hidden="true"></small>
   <button id="stay" type="button">Stay here</button>
 </div>
+<div id="tell" role="alertdialog" aria-labelledby="told" hidden>
+  <p id="told"></p>
+  <button type="button">Go on</button>
+</div>
+<script src="visit.js"></script>
 <script src="$GODOT_URL"></script>
 <script>
 // WEB-002 Godot shell: starts the chosen experience at once (the launcher pages interior/ and exterior/ are the click-to-load step).
@@ -105,7 +117,7 @@ const WAYFARER_SOUND = "sound.js";
   document.documentElement.classList.toggle('touch-first', touchFirst);   // one answer for the page and the game, also after the phone turns
   const experienceOf = h => /helm/i.test(h || '') ? 'helm' : (/eva|exterior/i.test(h || '') ? 'exterior' : 'interior');
   let experience = experienceOf(location.hash);
-  function showExperience(name, variant) {
+  function showExperience(name, variant, anew = false) {
     const x = EXPERIENCES[name] || EXPERIENCES.interior;
     experience = name in EXPERIENCES ? name : 'interior';
     document.getElementById('title').textContent = x.title;
@@ -114,7 +126,7 @@ const WAYFARER_SOUND = "sound.js";
     document.title = x.title.replace(/\w\S*/g, w => w[0] + w.slice(1).toLowerCase()) + ' · G.U. Wayfarer 001';
     document.getElementById('exit').href = x.back;
     // a start variant (#interior-excursion, #exterior-walkway, #exterior-hatch, #exterior-first-flight) is kept while it names this experience
-    if (experienceOf(location.hash) !== experience || !location.hash || variant || (variant === '' && /-assignment-/.test(location.hash))) history.replaceState(null, '', location.pathname + location.search + x.hash + (variant ? `-${variant}` : ''));
+    if (anew || experienceOf(location.hash) !== experience || !location.hash || variant || (variant === '' && /-assignment-/.test(location.hash))) history.replaceState(null, '', location.pathname + location.search + x.hash + (variant ? `-${variant}` : ''));
     if (window.wayfarerPlay) window.wayfarerPlay.experience = experience;
   }
   showExperience(experience);
@@ -139,6 +151,7 @@ const WAYFARER_SOUND = "sound.js";
   const TRIAL = /^--(parts=(none|lists)|with(out)?-[a-z-]{3,24}|probe)$/;   // for comparisons: godot/scripts/trial.gd
   // Godot's sound output, once started, wakes a hidden tab about 930 times a second (#291).
   const SOUND_COMES_FROM_THE_PAGE = ['--audio-driver', 'Dummy'];
+  let leaving = false, isElsewhere = false;
   const asked = new URLSearchParams(location.search).getAll('arg');
   const args = asked.filter(a => ALLOWED.includes(a) || TRIAL.test(a));
   function stopWith(text, label, action) {
@@ -157,13 +170,37 @@ const WAYFARER_SOUND = "sound.js";
     else stopWith(reason + '\n\nReload to try again, or go back and open the ship in 3D, which needs only WebGL.', 'Reload', () => location.reload());
     window.wayfarerPlay = { state: 'failed', error: reason };
   }
+  if (!window.wayfarerVisit) { fail(new Error('A part of the page did not download. Check your connection.')); return; }
+  const tell = document.getElementById('tell'), toTell = [];
+  function tellNext() {
+    tell.hidden = toTell.length === 0 || window.wayfarerPlay?.state !== 'running' || !status.hidden;
+    if (tell.hidden) return;
+    document.exitPointerLock?.();
+    document.getElementById('told').textContent = toTell[0];
+    tell.querySelector('button').focus({ preventScroll: true });
+  }
+  tell.querySelector('button').addEventListener('click', () => { toTell.shift(); tellNext(); if (tell.hidden) document.getElementById('canvas').focus(); });
+  window.wayfarerTell = words => { toTell.push(words); tellNext(); };
+  const showWhereItIsKept = words => { document.getElementById('kept').textContent = words; };
+  wayfarerVisit.play({
+    onlyThisTab: asked.length > 0,
+    onElsewhere() {
+      leaving = isElsewhere = true;
+      tell.hidden = true;
+      document.getElementById('going').hidden = true;
+      stopWith('Your visit goes on in another tab of this browser.', 'Go on here', () => location.reload());
+      if (window.wayfarerPlay?.state === 'running') engine.requestQuit();
+      window.wayfarerPlay = { ...window.wayfarerPlay, state: 'in another tab' };
+    },
+    onNoRoom: () => window.wayfarerTell(wayfarerVisit.where()),
+  });
+  if (!asked.length) wayfarerVisit.look().then(showWhereItIsKept);
   // A page the browser ends for its memory gets no farewell: the mark of the running visit is still there when the tab opens the page again.
   const VISIT = 'wayfarerVisitRunning', DIED = 'wayfarerVisitsDied';
   const inThisTab = (key, value) => { try { value === null ? sessionStorage.removeItem(key) : value !== undefined && sessionStorage.setItem(key, value); return sessionStorage.getItem(key); } catch (e) { return null; } };
   window.wayfarerVisitsDied = Number(inThisTab(DIED)) + (inThisTab(VISIT) ? 1 : 0);
   inThisTab(DIED, window.wayfarerVisitsDied || null);
   inThisTab(VISIT, null);
-  let leaving = false;
   document.getElementById('canvas').addEventListener('webglcontextlost', event => {
     event.stopImmediatePropagation();
     event.preventDefault();
@@ -419,7 +456,7 @@ const WAYFARER_SOUND = "sound.js";
   const engineFile = GODOT_CONFIG.executable + '.wasm';
   function packsOfTheVisit() {
     try {
-      const { engineer } = JSON.parse(inThisTab('wayfarerSession')).habitat;
+      const { engineer } = wayfarerVisit.read().visit.habitat;
       return engineer.off_the_round && fileOf('engineer') ? ['engineer'] : [];
     } catch (e) { return []; }
   }
@@ -437,7 +474,7 @@ const WAYFARER_SOUND = "sound.js";
       startMovedAt = performance.now();
       flights.filter(flight => flight.received < flight.size).forEach(flight => flight.stop());
     }
-    if (askedToRetry) return;
+    if (askedToRetry || isElsewhere) return;
     const percent = Math.round(100 * received / startSize);
     bar.style.width = percent + '%';
     detail.textContent = `${flights.some(flight => flight.broken) ? 'The connection was lost. Trying again…' : 'Loading the engine and the Wayfarer package…'} ${percent} % of ${(startSize / 1e6).toFixed(0)} MB`;
@@ -512,7 +549,7 @@ const WAYFARER_SOUND = "sound.js";
     const gl = document.getElementById('canvas').getContext('webgl2');
     if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
   });
-  window.addEventListener('pageshow', e => { if (e.persisted && ['running', 'graphics lost'].includes(window.wayfarerPlay?.state)) location.reload(); });
+  window.addEventListener('pageshow', e => { if (e.persisted && ['running', 'graphics lost', 'in another tab'].includes(window.wayfarerPlay?.state)) location.reload(); });
   const started = performance.now();
   window.wayfarerPlay = { state: 'loading', args, experience };
   const startWatch = setInterval(watchStart, START_SHOWN_EVERY_MS);
@@ -523,10 +560,12 @@ const WAYFARER_SOUND = "sound.js";
       packState[name] = 'ready with the engine';
       return startPack(fileOf(name), packPath(name));
     }),
-  ]).finally(() => clearInterval(startWatch)).then(() => engine.start({ args: ['--main-pack', GODOT_CONFIG.mainPack, ...SOUND_COMES_FROM_THE_PAGE, ...args] })).then(() => {
+  ]).finally(() => clearInterval(startWatch)).then(() => isElsewhere || engine.start({ args: ['--main-pack', GODOT_CONFIG.mainPack, ...SOUND_COMES_FROM_THE_PAGE, ...args] })).then(() => {
+    if (isElsewhere) { engine.requestQuit(); return; }
     status.hidden = true;
     if (!leaving) inThisTab(VISIT, 1);
     window.wayfarerPlay = { state: 'running', args, experience, start_ms: Math.round(performance.now() - started) };
+    tellNext();
     setTimeout(startFetchingAhead, AHEAD_AFTER_MS);
   }, fail);
 }());

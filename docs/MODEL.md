@@ -2164,6 +2164,25 @@ the raised deck, with a hatch that cabin pressure holds shut. In the walk the vi
 `helm_visit.gd`), sees live pictures of the outside on the screens, and Use at the seat opens the flight. Volume and mass (ESTIMATE 2.6 t) are
 outside the habitat envelope and unbudgeted. OPEN: shell structure, seals, air, cooling, fire protection, redundancy of the helm.
 
+## Visits to the refuge and the storeroom (#452)
+
+Switched off in the published walk. `--with-refuge-store` lets a visitor leave the trunk at the refuge port and at the storeroom port, go
+round the room and come back; `--with-start-at-refuge` begins beside the ports, `--with-start-under-thrust` on the trunk ladder with the drive
+on (LOW_THRUST, 0.1 g). On the page: `?arg=--&arg=--with-start-at-refuge`.
+
+- **Ways.** `src/wayfarer/refuge_store.py` lays a body (0.22 m radius, tucked to 1.0 m or standing 1.75 m) through the rooms of
+  `human_entry.py` and `storeroom.py` and writes `data/simulations/wf_refuge_store.json` (PROTOTYPE, SIMULATION_ONLY). Each way is a loop, so
+  on and back both end in the trunk. Weightless the visitor floats in head first along the rails; under thrust the aft wall is the floor and
+  the trunk ladder leads to both ports. Least free space round the body: 7.5 cm weightless, 2.6 cm under thrust (walls, rails, racks, ladder).
+- **Hatch.** The storeroom's leaf turns 180° about its built hinge. It opens for a visitor from the trunk, shuts behind them, and is worked
+  from inside; the body waits outside its swing until it stands still. The refuge port has no leaf in the model.
+- **Second way out of the refuge: OPEN.** The package marks its place in the forward wall, 120° and r 2.00 m, 1.20 m clear (the study of
+  #449); the way round the room passes it within arm's reach, so its branch can start there. Nothing is drawn or usable yet.
+- **Runtime.** `excursion/refuge_store_visit.gd`, `refuge_store_way.gd`, `refuge_store_plan.gd`; check `--check-refuge-store`
+  (`WF_GODOT_REFUGE_STORE`), by keys and by touch. A visitor who leaves the game inside comes back at the room's port in the trunk; a place
+  under thrust is not kept. Under thrust the walk reaches from trunk hatch 2 to the storeroom port; the flight's own clock does not burn.
+  Seals, air and pressure of both rooms are not part of this visit.
+
 ## Lookout (LOOK-001)
 
 A bay off ring A's corridor between the berths and the workshop, ring-local 30°, with a skylight and two recliners (PROTOTYPE;
@@ -2238,6 +2257,26 @@ rooms and the lookout), `open` or `closed`. All are open and furnished (packs `r
 - **Ways on.** From the exit room outside and back (`docs/EVA_OPERATIONS.md` "Out of a turning ring"); at the navigation room's chart table Use
   opens the sky over the ship's own voyage and the course kept there waits at the helm.
 - **OPEN:** guides, drive, seals and latches of the fronts and of the roof hatch, air supply, cooling, fire protection, ring balance, the load path round a bay.
+
+## Second exit of the refuge (SPINE-WAYS), switched off
+
+`src/wayfarer/spine_ways.py` builds three parts from `data/spine_ways.toml` (PROTOTYPE, #455, plan: `lab/studies/spine-heart`). Each has its own
+switch there, and all three are off: the ship holds none of them, and nothing of it changes.
+
+- **`refuge_door`**: a round door on the refuge's side of its port at the trunk. It lies flat on the inner wall when open.
+- **`second_exit`**: a lock 1.70 m wide and 2.60 m long on the refuge's forward wall at 120 degrees, a vestibule, and a gallery 1.20 m wide that leads
+  back into the trunk at 30 degrees. The lock has two doors: the refuge's air holds the first shut, the gallery's air the second. The first carries
+  the storm shield. Rungs stand on one side and a rail on the other, for climbing under thrust.
+- **`airlock_opening`**: the opening between trunk and airlock, 1.10 m clear instead of 0.90 m. Its door is curved like the trunk and turns round it,
+  so under thrust it moves level.
+
+Every door has a control empty `SPINE_WAY_<DOOR>_CTRL` with `open`, `latch`, `valve` and `override` (0 to 1, saved 0). Hand wheel, levelling valve,
+latch override and gauge stand on both sides. A door opens on its display control alone: that pressure has to be level first is a rule for the
+integration (#460) and the practice (#458).
+
+With a switch on, the parts that stand in the way are shortened or left out (`past_ways`), and `spine_way_checks.py` and
+`validation/spine_way_sweep.py` check the result: walls, doors and cut openings by hand, then a suited person, a carried one and a rescuer through the
+built ship. Results and the list of parts that give way: `references/evidence/spine_ways.json`.
 
 ## Film sets
 
@@ -2532,7 +2571,7 @@ under the utility row.
   return trunks are not modelled. Display only: no part, area or parameter changes. The cut copies materials with a clipping plane.
 - **One visit through every part (#203).** The route goes on from the inspection to the habitat tour, three suggested simulations (dust,
   energy budget, Fiji Drive) and the helm, where the ship they followed stands moored at the Yard; its departure ends the route. The
-  walk, the spacewalk and the helm keep the visitor's place, tour, lessons and flight in the ship session of the browser tab, so
+  walk, the spacewalk and the helm keep the visitor's place, tour, lessons and flight in the one visit this browser keeps (#442), so
   another part, a simulation page or a reload leads back to them. Physical limits stay: nobody goes outside under tow, under thrust or in
   the ten minutes before a planned burn (PROTOTYPE margin), and a flight whose engine would light while somebody is outside waits for them.
 - **Voyage from the Yard (#202).** The helm starts moored at the Luna Yard and flies to Mercury, Venus, Mars, Ceres, Jupiter, Saturn,
@@ -3450,7 +3489,7 @@ inventory: `docs/FUEL_SYSTEM.md`. It joins the existing farm and the four feed r
   tube to the spine port, so nobody grabs a wall passing at 0.61 m/s; a controlled ring
   stop is the backup, whose spin-down duration is OPEN. The refuge port has no
   closure and the refuge has one egress: the hatch, its side and a second egress are OPEN
-  (OD-011; the Q46 answer leaves them OPEN; proposed places and sizes: `lab/studies/spine-heart`, #449). Its 64° opening in the spine core at X 74.56 m, between the hubs and
+  (OD-011; the Q46 answer leaves them OPEN; a built proposal stands behind switches that are off: "Second exit of the refuge"). Its 64° opening in the spine core at X 74.56 m, between the hubs and
   the primary branch, is a third framed spine opening that is not sized. The
   inner wall is an unsized pressure wall on the unshielded inner face. The twelve occupant
   stations are a PROTOTYPE layout, not restraints: sleep and thrust restraints (under

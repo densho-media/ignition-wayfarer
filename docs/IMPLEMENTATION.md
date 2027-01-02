@@ -51,6 +51,7 @@ python3 src/wayfarer/power_loads.py               # EPS-A load ledger per state,
 python3 src/wayfarer/systems.py                   # systems registry (data/systems.toml) roll-up and consistency
 python3 src/wayfarer/rotor_interface.py           # hub mechanism, service-path and state checks -> references/p1_rotor_interface.json
 python3 src/wayfarer/crew_transfer.py             # crew route clearances, hatches, refuge reachability -> references/p1_crew_transfer.json
+python3 src/wayfarer/refuge_store.py              # #452 the walk's ways into the refuge and the storeroom: room round the body; writes data/simulations/wf_refuge_store.json
 python3 src/wayfarer/storeroom.py                 # HUM-002 SP-45 storeroom fit screen: clearances, port branches, ladder reach, program volume and aisle
 python3 src/wayfarer/burn_care.py                # Issue #18 burn care: litter routes to the refuge with aft down, loads, medical HOLD procedure, thrust hygiene station, burn day -> references/p1_burn_care.json
 python3 src/wayfarer/human_entry.py               # HUM-001 route fit screen: passage to the trunk, hull gap, both leaf swings, fixtures, trunk fixtures, neighbours, both rings' vestibules and crew tubes, sector landing, refuge leg, mannequins -> references/p1_human_entry.json
@@ -58,6 +59,7 @@ python3 src/wayfarer/human_entry.py               # HUM-001 route fit screen: pa
 /snap/bin/blender --background --factory-startup --python-exit-code 1 --python src/wayfarer/presentation/discover_preview.py -- --size 720   # About's life-aboard pair: the MPFB newcomer and instructor in ring A (crew_inside), the suited instructor and the drone on the hull (eva_outside); needs `workflow.py play-characters` (or characters + eva) -> runs/wos-thumbs/discover
 python3 tools/ride_film.py <package> --frames <dir>   # Experience's 60-second ride from the walk's scenes; <package> is a DOCKED export with characters/ -> web/ride (about 15 min on four cores)
 python3 tools/stop_cards.py <package>             # the ten spacewalk stops -> web/exterior/stops; python3 tools/thumbs.py sets <package>: the film sets; python3 tools/hero_sheet.py --help: one look in Blender, Godot and the viewer
+python3 src/wayfarer/spine_way_checks.py         # SPINE-WAYS: hand checks of the refuge's doors, second exit and wide airlock opening (switched off)
 python3 src/wayfarer/ring_bays.py                # RING-BAYS: all 48 places, clear volumes, latch load, finished mass and the fit check
 python3 src/wayfarer/ring_circulation.py         # CIRC-001 fit screen: section, doors, compartments, budget, conflicts, the walked circuit's clearance -> references/p1_ring_circulation.json + RING_CIRCULATION_PLAN.svg
 python3 src/wayfarer/station.py                  # STN-001 fit screen: the station boarding area and the boarding line into the trunk -> references/p1_station.json
@@ -545,12 +547,18 @@ capture, conflicts, Controls menu, the Controls button). A playable scene sets `
 `--controls-profile=<path>` points a run at another profile; the `controls` check (`scripts/check_controls.gd`) needs no package.
 
 **Ship session (WF-5, #89).** The `WfSession` autoload (`scripts/session.gd`) is what the walk and EVA Operations share: the session
-clock (ship time since boarding; it survives a perspective change and, in the browser, a reload through `sessionStorage`), the
+clock (ship time since boarding; it survives a perspective change and, in the browser, a reload or a closed browser), the
 visitor's place as the manifest `component_id` (and `WF_` node) of the nearest exported part, and the ship scene and manifest, loaded
 once by the first perspective (`WfSession.ship_scene()`, `manifest()`) and reused by the other. A scene calls
 `WfSession.enter(name, ship, locator)` in `_ready` and changes perspective only with `WfSession.switch("interior" | "exterior")`
 (the walk's Outside behind More on touch or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
 perspective, place, the place left from, switch times, loads); the `walk` part of `web_check.py` checks the round trip on a phone.
+
+**Kept visit (#442).** The same record is the one visit a browser keeps (`web/play/visit.js`, `localStorage`; the tab's `sessionStorage` only where
+the device has no room, and for pages opened with `?arg=`). `WfVisitRecord` (`scripts/visit_record.gd`) measures each part against the shape its owner
+reads: **a change of what `WfSession.visit()` holds needs the same change in its tables**, else that part is left out and named to the visitor. The game
+opened last holds the visit; an older tab stops writing. Checks: `--check-visit` (native, in CI), `tests/test_visit.py`, and on demand
+`node tests/verify_visit_browser.cjs <site> <pictures>` (closed browser, two tabs, older, damaged and full store on three screens).
 
 **Streaming (#122, #204).** `web/play/shell.html` downloads the resource packs and `WfPacks` (`scripts/packs.gd`) mounts them. Ten seconds after the
 start the page fetches the other perspectives' packs into the browser's cache only (one at a time, 16 MB at most, two tries, not on a metered,
@@ -596,7 +604,8 @@ readings (`WfHeldPicture`) while it draws one part of each kind at a time.
 `--parts=none`, `--with-<part>`, `--without-<part>`, on the page as `?arg=--&arg=--without-kept-views`. On by themselves: `lists`, `kept-views`
 (computers), `carried-view`, `early-file`, `small-shadow`, `shut-hatch`, `held-picture`. Off: `kept-picture` (the helm draws the resting ship once),
 `sharp-walk` (at least one rendered pixel per CSS pixel indoors), `short-windows` (2 s quality windows), `dense-corridor` (the wall plates of #350:
-drawing only, no use or prompt). `play/<page>.html?phone-test` loads `phone-probe.js` and `phone-test.js`, plays the visit by itself with and without
+drawing only, no use or prompt), `refuge-store`, `start-at-refuge`, `start-under-thrust` (docs/MODEL.md, Visits to the refuge and the storeroom).
+`play/<page>.html?phone-test` loads `phone-probe.js` and `phone-test.js`, plays the visit by itself with and without
 the parts, and ends with one text to copy or photograph; without the switch neither file is loaded.
 After a change of perspective the touch buttons answer once the new scene has drawn a few frames and half a second has passed
 (`wf_touch.gd arrive()`), so a second tap cannot press what then lies under the finger. A lost WebGL context shows the shell's own

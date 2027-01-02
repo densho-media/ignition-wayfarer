@@ -80,6 +80,9 @@ func _gather_the_ways() -> void:
 	_from_the_trunk("helm_room", "Helm room", "fly the ship", "helm", host.lines[WfHelmVisit.LINE_ID].p[0])
 	if host.airlock_visit != null:
 		_from_the_trunk("suit_room", "Suit room" if host.airlock_visit is WfSuitRoomVisit else "Airlock", "go outside", "outside", host.lines[WfAirlockVisit.LINE_ID].p[0])
+	if host.refuge_store != null:
+		_from_the_trunk("refuge", "Refuge", "go in", "place", host.lines["REFUGE"].p[0])
+		_from_the_trunk("store", "Storeroom", "go in", "place", host.lines["STORE"].p[0])
 
 func _from_the_trunk(id: String, title: String, invites: String, icon: String, at: Vector3) -> void:
 	add(WfThing.make(id, "way", title, invites, icon, WfThing.SHIP, at)).seen_from_m = TRUNK_SEEN_FROM_M
@@ -141,6 +144,8 @@ func _the_way_at_hand() -> WfThing:
 		return by_id("helm_room")
 	if host.airlock_visit != null and host.airlock_visit.in_reach():
 		return by_id("suit_room")
+	if host.refuge_store != null and host.refuge_store.port_in_reach() != "":
+		return by_id(host.refuge_store.port_in_reach().to_lower())
 	return null
 
 func rests() -> bool:
