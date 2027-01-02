@@ -42,6 +42,8 @@ CHECKS = [
     # HELM-001 and LOOK-001: trunk to the helm seat and back, ring A's corridor into the lookout bay and past it; WF_GODOT_HELM.
     dict(name='helm-lookout', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-helm'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    *(dict(name=f'refuge-store-{by}', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '90000', '--', '--check-refuge-store', '--with-refuge-store', *switch],
+           scene='scenes/excursion.tscn', marker='"result":"PASS"') for by, switch in (('keys', []), ('touch', ['--touch']))),
     # Issue 38: a lap through every room of a ring, no limb of the visible figure inside a drawn object; WF_GODOT_LAP.
     dict(name='lap-a', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-lap', '--ring=A'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
@@ -61,6 +63,8 @@ CHECKS = [
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     # #203: the visitor's place, the habitat tour, the engineer's lessons and the flight through walk, helm and spacewalk; WF_GODOT_JOURNEY.
     dict(name='journey', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-journey', '--tour'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='visit', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-visit', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     dict(name='assignments', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '400000', '--', '--check-assignments', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
@@ -153,7 +157,7 @@ def package_inputs(root):
     paths = [*sorted(p for p in src.rglob('*.py') if '__pycache__' not in p.parts),
              root/'tools/runtime_export.py', *sorted((root/'data').glob('*.toml')), *sorted((root/'data/materials').glob('*.toml')), *sorted(p for p in (root/'data/detail').rglob('*') if p.is_file()),
              root/'godot/project.godot',
-             *(p for p in (root/'data/simulations/wf_route_v1.json', root/'data/simulations/wf_eva_ops.json', root/'data/simulations/wf_suit_room.json', root/'data/simulations/wf_flight_v1.json', root/'data/simulations/wf_cooling_exercise_v1.json', root/'data/simulations/wf_flight_exercises_v1.json', root/'data/simulations/wf_voyage_v1.json', root/'data/simulations/wf_ring_b_making.json') if p.exists()),
+             *(p for p in (root/'data/simulations/wf_route_v1.json', root/'data/simulations/wf_eva_ops.json', root/'data/simulations/wf_suit_room.json', root/'data/simulations/wf_refuge_store.json', root/'data/simulations/wf_flight_v1.json', root/'data/simulations/wf_cooling_exercise_v1.json', root/'data/simulations/wf_flight_exercises_v1.json', root/'data/simulations/wf_voyage_v1.json', root/'data/simulations/wf_ring_b_making.json') if p.exists()),
              *sorted((root/'assets/characters').glob('WF_CHAR_HUMAN_*.blend')), *sorted((root/'assets/characters').glob('WF_EVA_*.blend'))]
     return {str(p.relative_to(root)): pipeline.sha256(p) for p in paths}
 
@@ -232,6 +236,7 @@ def run(root, eye_layout=None):
                 # EVA-OPS-001: the operations package (src/wayfarer/eva_ops.py output) travels with the walk's package
                 shutil.copy2(root / 'data/simulations/wf_eva_ops.json', work / 'godot/generated/wf_eva_ops.json')
                 shutil.copy2(root / 'data/simulations/wf_suit_room.json', work / 'godot/generated/wf_suit_room.json')
+                shutil.copy2(root / 'data/simulations/wf_refuge_store.json', work / 'godot/generated/wf_refuge_store.json')
                 # WF-9 (#93): the flight scenario (imported from the #88 study) the helm and the session fly
                 shutil.copy2(root / 'data/simulations/wf_flight_v1.json', work / 'godot/generated/wf_flight_v1.json')
                 shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', work / 'godot/generated/wf_voyage_v1.json')

@@ -259,7 +259,7 @@ All 54 engineering gates are on HOLD.
   pull, oblateness, plume heating and a released Yard orbit; room windows do not show the voyage; epoch, orbits and guidance are PROTOTYPE;
   light delay is told, not drawn. The suit's grip on a turning spoke and the 125 N step are tested by nobody.
 - [ ] **Build sequence.** Parts checked against the Arch_ selectors in a `web` run; imported modules are INFERRED; canon gives the yard and
-  the freight chain no geometry (ISM-30, ISM-31). A new browser tab keeps the trainee's part but not the place aboard. No visitor has timed the first
+  the freight chain no geometry (ISM-30, ISM-31). The kept visit (#442) is checked in Chromium only; Safari, Firefox and their private windows are #144. No visitor has timed the first
   shift or tried the short assignments and the distance exercises; no page covers a ring's air.
 
 ## W — Web graphics (docs/WEB_GRAPHICS.md)

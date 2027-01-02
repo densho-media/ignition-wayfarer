@@ -69,9 +69,32 @@ static func assignment() -> String:
 static func reduced_motion() -> bool:
 	return _web() and bool(JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches", true))
 
-## The page was opened again by a reload, not from a link: a visitor goes on in the airlock only then.
+## The page was opened again by a reload, not from a link.
 static func reloaded() -> bool:
 	return _web() and bool(JavaScriptBridge.eval("(performance.getEntriesByType('navigation')[0] || {}).type === 'reload'", true))
+
+## The visit left from `perspective` is opened there again, by a reload or by Continue, and not at another start of its own.
+static func goes_on(perspective: String) -> bool:
+	return requested() == perspective and (reloaded() or start_variant() == "")
+
+## The one visit the browser keeps (web/play/visit.js, #442).
+static func kept_visit() -> String:
+	var text = ask("window.wayfarerVisit ? window.wayfarerVisit.text() : ''")
+	return str(text) if text != null else ""
+
+static func keep_visit(record: String) -> void:
+	ask("window.wayfarerVisit && void window.wayfarerVisit.keep(%s);" % JSON.stringify(record))
+
+static func where_the_visit_is_kept() -> String:
+	var words = ask("window.wayfarerVisit ? window.wayfarerVisit.where() : ''")
+	return str(words) if words else "Kept while the game runs."
+
+static func begin_anew(experience: String) -> void:
+	ask("window.wayfarerScene && void window.wayfarerScene(%s, '', true);" % JSON.stringify(experience))
+
+## A line for the visitor that waits on the page until they have read it.
+static func tell(words: String) -> void:
+	ask("window.wayfarerTell && void window.wayfarerTell(%s);" % JSON.stringify(words))
 
 ## The room of ring A the page asked the walk to start in ("A1" for #interior-room-a1, Ship 3D's cut-away), or "".
 static func start_room() -> String:

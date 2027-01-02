@@ -1,0 +1,170 @@
+# The joined ship state (src/wayfarer/ship_state.py, docs/SHIP_STATE.md): the ship's clock, what each part gives the others, the spare parts and
+# the two reference voyages. Ship numbers are not here: the flight, the hot loop, the loads, the rings and the provisions keep their own owners.
+# status: PHYSICS (a law or a balance the models solve), PROTOTYPE (a choice of this project), OPEN (nobody knows yet: shown as OPEN).
+
+[ship_state]
+id = "WF.SHIP_STATE"
+version = 1
+status = "PROTOTYPE"
+notice = "SIMULATION: one state of the whole ship for a voyage. PROTOTYPE values, nothing here is canon."
+
+[people]
+ring_a = 6
+ring_b = 6
+
+# How the ship's hours follow the voyage.
+[clock]
+quiet_stride_s = 3600.0           # the rings pass whole hours while nothing changes
+careful_step_s = 300.0            # and ring_services' own steps after a change or near a limit
+careful_after_change_s = 7200.0
+careful_within_K = 1.0            # of the warmest a cabin may be
+careful_co2_share = 0.9           # of the carbon dioxide that brings headaches
+tick_budget_ms = 8.0              # what one picture may spend on steps; past it the clock lags, the steps stay the same
+status = "PROTOTYPE"
+
+# Ship time stops before people come to harm.
+[people_wait]
+co2_band = "DEGRADED"             # cabin_air.BANDS: headaches become likely
+over_warm_limit_K = 8.0           # above the 27 C limit, as the machine panels do
+water_left_days = 1.0             # of what the people of a ring drink
+food_left_days = 1.0
+status = "PROTOTYPE"
+
+# The plant that runs the ship while the engine is off, and beside it. PROTOTYPE, from the whole-ship power study (#441): power.rating and
+# power.hotel_source stay OPEN in the ship's parameters.
+[plant]
+units = 3
+units_running = 2
+unit_W = 3.5e6
+unit_reject_W = 19.04e6
+strip_W = 46.1e6                  # what the plants' strips on all blades give off together
+strip_leak_in_burn_W = 4.3e6      # heat of the hot blades that leaks into them while the engine burns
+source = "data/architecture/wsi_1_0.json equipment PWR-L2U-1..3; docs/MODEL.md Radiator; lab/studies/whole-ship-power (#441)"
+load_state = { MOORED = "DOCKED", BURN = "LOW_THRUST", BRAKE = "LOW_THRUST" }      # power_loads states; every other phase coasts
+load_state_otherwise = "COAST_LOW_V"
+engine_bus = "L1"                 # loads on it run on the engine's own generators
+open_loads = ["PROT.DEF_FIELD_SERVICES", "PROP.DRIVE_STANDBY"]                     # not settled, counted at their planning value
+in_rings = ["TMS.RING_HEAT_PUMPS", "ECLSS.RING_AIR", "HAB.HOTEL", "ECLSS.GARDEN", "ECLSS.WATER"]   # ring_services draws these itself
+
+# What goes off when the plant cannot carry everything, in this order. Nothing comes back by itself.
+[[switch_off]]
+id = "COMFORT"
+priorities = ["DISCRETIONARY", "NOMINAL"]
+ring_machines = ["LIGHT", "GALLEY", "LAB", "GARDEN", "LAMP_*"]
+costs = "no harm for a day; a long dark costs the harvest"
+[[switch_off]]
+id = "COOLERS"
+loads = ["TMS.CRYOCOOLERS"]
+rest_at_most_h = 58.0
+costs = "sealed helium-3 tanks hold 58 to 77 hours, then they vent"
+[[switch_off]]
+id = "DUST_FIELD"
+loads = ["PROT.DEF_PROACTIVE", "PROT.DEF_FIELD_SERVICES"]
+costs = "the front layer and the Bow Shield stay; they need no power"
+
+# Lamps of the farms at the start, as the game's ring begins (WfFoodBeds): level of each bed; the small garden trays stand dark.
+[farms]
+layout = "farms"
+ring_a = { farm_leaf = 3, farm_fruit = 3, farm_potato = 2, farm_wheat = 1 }
+ring_b = { farm_leaf = 3, farm_fruit = 3 }
+lamps_back_below_K = 1.0          # lamps rest in a cabin over the warm limit until it is this far below
+
+# Spare parts aboard: the storeroom counts them (data/detail/spine_storeroom.toml, #453); each part at work and the spare that mends it.
+[spares]
+FAN_ECLSS = "air_wheel"
+PUMP_ITCS = "cooling_pump"
+CONVERTER = "converter"
+MEMBRANES = "membrane"
+
+# ---------- what each part gives the others ------------------------------------------------------------------------------------------------
+
+[[link]]
+id = "ENGINE_HEATS_LOOP"
+from = "flight"
+to = "hot_loop"
+gives = "heat of the drive, by the share of full thrust"
+status = "PHYSICS"
+note = "The share of the fusion power that reaches the ship is a design target; no drive has shown it."
+[[link]]
+id = "BLADES_COOL_LOOP"
+from = "hot_loop"
+to = "hot_loop"
+gives = "heat radiated by the blades that are fed, with the fourth power of the temperature"
+status = "PHYSICS"
+[[link]]
+id = "LOOP_LIMITS_ENGINE"
+from = "hot_loop"
+to = "flight"
+gives = "the share of full thrust whose heat the fed blades carry, once the loop is at its highest temperature"
+status = "PHYSICS"
+note = "That the engine eases itself at 1,900 K, and not earlier, is PROTOTYPE."
+[[link]]
+id = "BLADES_COOL_PLANT"
+from = "hot_loop"
+to = "power"
+gives = "the plant's output: each blade carries a third of the strips that give off the plant's waste heat"
+status = "PROTOTYPE"
+note = "Carnot and the strips' area are physics; that a blade whose pumps stand gives off nothing at all is the choice."
+[[link]]
+id = "FLIGHT_SETS_NEED"
+from = "flight"
+to = "power"
+gives = "which loads run: docked, coasting or burning"
+status = "PROTOTYPE"
+[[link]]
+id = "POWER_RUNS_RINGS"
+from = "power"
+to = "rings"
+gives = "which machines and lamps of the rings have power"
+status = "PHYSICS"
+note = "The order in which they go off is PROTOTYPE."
+[[link]]
+id = "RINGS_DRAW_POWER"
+from = "rings"
+to = "power"
+gives = "what the rings' machines really draw"
+status = "PHYSICS"
+[[link]]
+id = "RINGS_FEED_PEOPLE"
+from = "rings"
+to = "people"
+gives = "air, water, food and a cabin temperature; ship time waits when one of them would harm"
+status = "PHYSICS"
+note = "The limits at which it waits are PROTOTYPE."
+[[link]]
+id = "SPARES_MEND"
+from = "spares"
+to = "rings"
+gives = "a whole part for a broken one of the same family, a fresh set of membranes"
+status = "PROTOTYPE"
+
+[[open]]
+id = "LOOP_WARMTH"
+what = "What keeps the lithium of the hot loop from freezing while the engine is off. The state holds it at 25 K above freezing and counts the heat that takes."
+[[open]]
+id = "FROZEN_BLADE"
+what = "How a blade whose lithium has frozen is thawed. The state marks it frozen and refuses to start its pumps."
+[[open]]
+id = "PLANT_RATING"
+what = "The rating and the source of the ship's power: 7 MW from two of three fission plants is the study's proposal."
+[[open]]
+id = "WARM_TANKS"
+what = "How fast the tanks warm while their coolers rest. Only the hours of rest are counted, against the study's 58."
+[[open]]
+id = "LITHIUM_PUMPS"
+what = "Spare pumps for a blade: the storeroom lists none, and nobody has said whether the ship should carry them."
+[[open]]
+id = "TURNING_RINGS"
+what = "What thrust does to the turning rings, and what the provisions weigh for the flight. Neither is joined."
+
+# ---------- the reference voyages ------------------------------------------------------------------------------------------------------------
+
+[voyage]
+destination = "MARS"
+home = "LUNA_YARD"
+stay_s = 259200.0                 # at Mars, before the ship leaves for home
+sample_every_s = 10800.0
+
+[voyage.blade]
+stops_at_share_of_calm_flight = 0.5
+crew_answers_after_s = 86400.0    # the dust field makes room for the coolers and the comfort loads, as the power study asks before the tanks warm

@@ -4,7 +4,7 @@ extends RefCounted
 ## work station, suits up at the trunk's EVA airlock connector, goes outside, moves along the handrail to its anchor, hands control to the
 ## drone, observes the selected Bow Shield fixture from behind its panel with the drone's sensor, takes control back, recovers the drone
 ## onto the suit and re-enters. Every step is stamped with the session clock and the result is kept in the session (WfSession.inspection,
-## the page's sessionStorage), so it survives perspective switches and a reload; so do the places of suit and drone and the gas they used.
+## the page's store), so it survives perspective switches and a reload; so do the places of suit and drone and the gas they used.
 ## Presentation and task state only: the motion is the walk's and EVA Operations' own physics, the target comes from the EVA
 ## package (data/simulations/wf_eva_ops.json), its component ID from the exported ship's manifest. SIMULATION_ONLY: FLIGHT_EVA is HOLD
 ## (45 O-07); the suit-up point and the task are PROTOTYPE, the finding is a visual check, never a load test.

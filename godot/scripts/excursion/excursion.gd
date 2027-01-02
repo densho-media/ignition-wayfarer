@@ -160,6 +160,7 @@ var lap_check: WfLapCheck = null
 var bays_check: WfBaysCheck = null
 var return_check: WfReturnCheck = null
 var helm_check: WfHelmLookoutCheck = null
+var refuge_store_check: WfRefugeStoreCheck = null
 var forward_check: WfForwardCheck = null
 # LOCO-001 (docs/LOCOMOTION.md): the start (RING: on ring A's deck with the rings turning, the default; STATION: the full excursion from the
 # development station), the trainee's visible MPFB body and its locomotion on the decks.
@@ -335,6 +336,9 @@ func _ready() -> void:
 	if lines.has(WfAirlockVisit.LINE_ID):
 		airlock_visit = WfAirlockVisit.of(self)
 		add_child(airlock_visit)
+	refuge_store = WfRefugeStoreVisit.of(self, by_name)
+	if refuge_store != null:
+		add_child(refuge_store)
 	living_rooms = WfRoomsOfBothRings.open(self, by_name)
 	ring_places = WfRingPlaces.open(self, by_name)
 	_environment(by_name)
@@ -358,6 +362,8 @@ func _ready() -> void:
 			airlock_x = float(o["x_m"])
 	if start_mode == "RING":
 		_start_where_left()
+		if refuge_store != null:
+			refuge_store.begin()
 	elif start_mode in ["EVA_AIRLOCK", "TRUNK_STATION"]:
 		_trunk_start(start_mode)
 	bay_fronts.begin()
@@ -463,6 +469,9 @@ func _ready() -> void:
 	elif "--check-helm" in OS.get_cmdline_user_args():
 		helm_check = WfHelmLookoutCheck.new()
 		helm_check.run(self)
+	elif "--check-refuge-store" in OS.get_cmdline_user_args():
+		refuge_store_check = WfRefugeStoreCheck.new()
+		refuge_store_check.run(self)
 	elif "--check-mentor" in OS.get_cmdline_user_args():
 		mentor_check = WfMentorCheck.new()
 		mentor_check.run(self)
@@ -503,6 +512,10 @@ func _ready() -> void:
 		var journey_check := WfJourneyCheck.new()
 		journey_check.name = "WfJourneyCheck"
 		get_tree().root.add_child.call_deferred(journey_check)
+	if "--check-visit" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfVisitCheck") == null:
+		var visit_check := WfVisitCheck.new()
+		visit_check.name = "WfVisitCheck"
+		get_tree().root.add_child.call_deferred(visit_check)
 	if "--check-flight-exercises" in OS.get_cmdline_user_args() and get_tree().root.get_node_or_null("WfFlightExercisesCheck") == null:
 		var exercises_check := WfFlightExercisesCheck.new()
 		exercises_check.name = "WfFlightExercisesCheck"
@@ -1170,8 +1183,8 @@ func _trunk_start(kind: String) -> void:
 				x = float(o["x_m"])
 	_trunk_at("BOARD", lines["BOARD"].nearest_s(Vector3(x, 0, 0)))
 
-func _trunk_at(line_id: String, s0: float) -> void:
-	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), "COAST")
+func _trunk_at(line_id: String, s0: float, mode := "COAST") -> void:
+	ctl = WfModeController.new(dyn, WfFrameField.new(dyn, "SHIP", "DOCKED"), mode)
 	for k in 2:
 		frames[ring_ids[k]]["angle"] = fposmod(float(frames[ring_ids[k]]["rate"]) * WfSession.clock_s, TAU)
 	station_offset = 1.0
@@ -1212,7 +1225,7 @@ suits · go outside"
 
 ## In the trunk's way to a room of its own (the helm, the EVA airlock), or null.
 func _side_visit() -> Node3D:
-	for visit in [helm_visit, airlock_visit]:
+	for visit in [helm_visit, airlock_visit, refuge_store]:
 		if visit != null and visit.on_the_way():
 			return visit
 	return null
@@ -1276,6 +1289,8 @@ func _set_body_height(id: String) -> void:
 		h = float(stages["helm"]["body_height_m"])
 	if id == WfAirlockVisit.LINE_ID:
 		h = WfAirlockVisit.BODY_HEIGHT_M
+	if refuge_store != null and refuge_store.has_line(id):
+		h = WfRefugeStoreVisit.BODY_HEIGHT_M
 	if id == "ACCESS_B" and stages["access_b"].get("tucked", false) and ls < float(lines[id].marks["run"]) - 1e-6:
 		h = float(stages["access_b"]["body_height_m"])
 	var r: float = WALK_RADIUS_M if _clear_of_ladder else float(actor.profile["radius_m"])
@@ -1286,7 +1301,7 @@ func _set_body_height(id: String) -> void:
 				capsule.height = h
 			if absf(capsule.radius - r) > 1e-6:
 				capsule.radius = r
-	actor.collision_mask = 0 if id in [WfHelmVisit.LINE_ID, WfAirlockVisit.LINE_ID] else (LAYER | OBSTACLE_LAYER) if _clear_of_ladder else LAYER
+	actor.collision_mask = 0 if id in [WfHelmVisit.LINE_ID, WfAirlockVisit.LINE_ID] or refuge_store != null and refuge_store.has_line(id) else (LAYER | OBSTACLE_LAYER) if _clear_of_ladder else LAYER
 
 ## Off the ladder's foot the body stands among the rungs: it takes its walking width, and the fittings become solid, once it has stepped clear.
 func _step_clear_of_ladder() -> void:
@@ -1751,6 +1766,9 @@ func _limits() -> Array:
 			hi = minf(hi, float(line.marks["hatch"]))
 		else:
 			lo = maxf(lo, float(line.marks["hatch"]))
+	if refuge_store != null and refuge_store.on_the_way():
+		lo = refuge_store.free_stretch()[0]
+		hi = refuge_store.free_stretch()[1]
 	if line.zone != "SHIP":
 		var k := WfFrames.ring_index(line.zone)
 		var hold: float = line.marks["hold"]
@@ -1927,6 +1945,8 @@ func _place_wanted_on_the_rail() -> float:
 ## The line graph: the boarding line runs on into ring A's access at its aft end; an access line runs back into the boarding line at its start
 ## (its junction) and onto the deck at its end.
 func _line_transitions(cmd: float) -> void:
+	if refuge_store != null and refuge_store.changes_line(cmd):
+		return
 	if line.id == "BOARD" and branch_to >= 0.0:
 		if absf(ls - branch_to) < 1e-6 and absf(lv) < 1e-9:
 			branch_to = -1.0
@@ -2055,6 +2075,8 @@ func _step_walk(dt: float) -> void:
 func _go_outside() -> void:
 	if WfSession.eva_hold() != "":            # WF-9: no spacewalk while the main engine thrusts
 		say(WfSession.eva_hold())
+	elif refuge_store != null and refuge_store.under_thrust():
+		say("Nobody goes outside while the engines push.")
 	else:
 		WfFirstShift.go_straight_outside()
 		WfSession.switch("exterior")             # WF-5: one session; the clock, the loaded ship and the place carry over
@@ -2090,6 +2112,9 @@ func use() -> String:
 		var av := airlock_visit.use() if airlock_visit != null else ""
 		if av != "":
 			return av
+		var rv := refuge_store.use() if refuge_store != null else ""
+		if rv != "":
+			return rv
 		if ring_b_in_reach():
 			branch_to = float(line.marks["RING_B"])     # the hands carry the body to the opening (_step_line), then it turns in
 			return "branch RING_B"
@@ -2683,6 +2708,8 @@ func _turn_view_along_the_path(dt: float) -> void:
 		travel = line.tangent(ls) * way
 	if helm_visit.faces_forward():
 		travel = Vector3.RIGHT
+	if refuge_store != null and refuge_store.on_the_way():
+		travel = refuge_store.gaze()
 	var view := _look_along(travel)
 	if on_ladder():
 		view = Vector2(_look_along(_toward_ladder()).x, -way * LADDER_VIEW_PITCH)
@@ -2813,6 +2840,7 @@ var branch_to := -1.0             # s of the junction on the boarding line while
 var branch_line := "ACCESS_B"
 var helm_visit: WfHelmVisit = null
 var airlock_visit: WfAirlockVisit = null
+var refuge_store: WfRefugeStoreVisit = null
 var max_jump_at := ""
 func _record() -> void:
 	# a frame change never moves the body: the step from the last physics position (the check reads max_jump)
@@ -3328,6 +3356,8 @@ func where() -> String:
 		return "helm" if helm_visit.inside() else "trunk"
 	if line.id == WfAirlockVisit.LINE_ID:
 		return airlock_visit.place()
+	if refuge_store != null and refuge_store.on_the_way():
+		return refuge_store.place()
 	if line.id == "BOARD":
 		var s1: float = hatch["STATION_HATCH"]["gate"][0]
 		if ls < s1:
@@ -3357,6 +3387,8 @@ func _goal_text() -> String:
 		return deadship.goal_text()
 	if equipment != null and equipment.goal_text() != "":
 		return equipment.goal_text()
+	if refuge_store != null and refuge_store.goal_text() != "":
+		return refuge_store.goal_text()
 	if ctl.busy():
 		return "Undocking and spinning up the rings" if ctl.target == "COAST" else "Stopping the rings and docking"
 	if WfAssignments.under_way() != "":
@@ -3461,6 +3493,8 @@ func _hatches_ahead(way: float) -> Array:
 
 func _trunk_step() -> String:
 	if branch_to >= 0.0:
+		if refuge_store != null and refuge_store.on_the_rail_to_it() != "":
+			return refuge_store.on_the_rail_to_it()
 		return "Into the helm room." if branch_line == WfHelmVisit.LINE_ID else airlock_visit.on_the_rail_to_it() if branch_line == WfAirlockVisit.LINE_ID else "Into ring B's violet opening."
 	if ctl.mode == "DOCKED":
 		return "Float back through the airlock to the station: hold %s." % _hold_key(-1.0) if _homeward() \
@@ -3551,6 +3585,8 @@ func use_label() -> String:
 			return helm_visit.use_label()
 		if airlock_visit != null and airlock_visit.use_label() != "":
 			return airlock_visit.use_label()
+		if refuge_store != null and refuge_store.use_label() != "":
+			return refuge_store.use_label()
 		if ring_b_in_reach():
 			return RING_B_LABEL
 		if line.zone != "SHIP" and ls < float(line.marks["port"]) + 1e-6 and float(line.marks["port"]) - ls < USE_REACH_S \

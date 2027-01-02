@@ -755,7 +755,7 @@ def run_equivalence(url, play_release, binary, sandbox, out, play_seconds, recor
 def forget_the_ship_session(page, url):
     page.send('Page.navigate', {'url': url + 'release.json'})
     page.wait("location.pathname.endsWith('/release.json') && document.readyState === 'complete'", 60)
-    page.js('sessionStorage.clear()')
+    page.js("sessionStorage.clear(); localStorage.removeItem('wayfarerSession')")
 
 
 NATIVE_PAIRED_LEGS = (('worker route', ('--check-worker',), 'WF_GODOT_WORKER ', 'worker', 1200),

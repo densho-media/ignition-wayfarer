@@ -87,6 +87,7 @@ function wosNoPlay(why) {
 <script>
 if (['#helm', '#distance', '#map-credits'].includes(location.hash)) location.replace(`../helm/${{ '#distance': '#missions', '#map-credits': '#map-credits' }[location.hash] ?? ''}`);
 </script>
+<script src="../play/visit.js"></script>
 <script src="../play/launch.js"></script>
 <script>if (window.wayfarerLaunch) wayfarerLaunch({ hash: '#exterior', touch: true }); else wosNoPlay('the interactive build is not part of this release');</script>
 <script type="module">

@@ -100,7 +100,25 @@ func state_at(t_s: float) -> Dictionary:
 func save() -> String:
 	var kept := [marks[0]] if marks.size() == 1 else [marks[0], marks[-1]]
 	return Marshalls.variant_to_base64({"step_s": step_s, "now_s": now_s, "orders_given": orders_given, "entries": entries,
-		"events": play.events.slice(0, int(marks[-1]["events"])), "marks": kept})
+		"events": play.events.slice(0, int(marks[-1]["events"])), "marks": kept, MADE_FOR: _packages()})
+
+const MADE_FOR := "made_for"
+const PACKAGES := ["res://generated/wf_ring_services.json", "res://generated/wf_ring_provisions.json"]
+static var _packages_read := ""
+
+static func _packages() -> String:
+	if _packages_read == "":
+		_packages_read = "".join(PACKAGES.map(func(path): return FileAccess.get_md5(path) if FileAccess.file_exists(path) else "-")).md5_text()
+	return _packages_read
+
+## A saved log goes on only in the ship it was made for: another release has other machines and stores in the rings.
+static func goes_on(saved: String) -> bool:
+	var bytes := Marshalls.base64_to_raw(saved) if saved.length() % 4 == 0 and RegEx.create_from_string("^[A-Za-z0-9+/]+=*$").search(saved) != null else PackedByteArray()
+	if bytes.size() < 8 or bytes.decode_u32(0) != TYPE_DICTIONARY:
+		return false
+	var d = Marshalls.base64_to_variant(saved)
+	return d is Dictionary and d.has_all(["step_s", "now_s", "orders_given", "entries", "events", "marks"]) and d["marks"] is Array and not d["marks"].is_empty() \
+		and d.get(MADE_FOR, _packages()) == _packages()
 
 static func restore(model: WfRingServices, saved: String) -> WfServiceLog:
 	var d: Dictionary = Marshalls.base64_to_variant(saved)

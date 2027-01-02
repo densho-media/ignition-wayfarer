@@ -109,7 +109,7 @@ measurements and the open items are in [docs/wayfarer-web-experience-plan.md](..
   them and the hash in step with the running scene. The scenes publish `window.wayfarerWalk` and `window.wayfarerEva` once a second
   for the browser check. Interior and exterior are one ship session (WF-5, `godot/scripts/session.gd`): the walk's **Outside** and
   EVA's **Inside** touch buttons (F9, F8) change perspective without leaving the page, the ship clock keeps running (a reload keeps
-  it through `sessionStorage`), each side names the part the visitor left by its component ID, and the ship is loaded once;
+  it, and so does a closed browser: `play/visit.js`, #442), each side names the part the visitor left by its component ID, and the ship is loaded once;
   `window.wayfarerSession` publishes that state. WF-9 (#93): `#helm` (the start page `helm/`, or **Helm** in the menu inside and
   outside) opens the helm at the Luna Yard (#202), the third perspective of the same session; the flight it sets keeps flying at 1x while the visitor walks
   or goes outside (`window.wayfarerSession.flight`); time warp belongs to the helm. `window.wayfarerFull()` is the page's full screen,
