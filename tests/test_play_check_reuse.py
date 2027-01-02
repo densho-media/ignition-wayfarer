@@ -15,6 +15,7 @@ MARKERS = {'visit': 'WF_GODOT_VISIT', 'forward_tour': 'WF_GODOT_FORWARD', 'forwa
            'shared_ship': 'WF_GODOT_SHARED_SHIP', 'shared_json': 'WF_GODOT_SHARED_JSON', 'service_log': 'WF_GODOT_SERVICE_LOG', 'ring_provisions': 'WF_GODOT_RING_PROVISIONS', 'refuge_life': 'WF_GODOT_REFUGE_LIFE',
            'refuge_machines': 'WF_GODOT_REFUGE_MACHINES', 'refuge_machines_touch': 'WF_GODOT_REFUGE_MACHINES',
            **{f'refuge_store_{by}_{state}': 'WF_GODOT_REFUGE_STORE' for by in ('keys', 'touch') for state in ('weightless', 'thrust')},
+           **{f'getting_out_{by}': 'WF_GODOT_GETTING_OUT' for by in ('keys', 'touch')},
            **{name: 'WF_GODOT_KEPT_VIEWS' for name in ('kept_views', 'kept_views_one_died', 'kept_views_two_died')},
            'machines': 'WF_GODOT_MACHINES', 'machines_b': 'WF_GODOT_MACHINES', 'sense_rooms': 'WF_GODOT_SENSE',
            'atlas': 'WF_GODOT_ATLAS', 'living_rooms': 'WF_GODOT_LIVING_ROOMS',

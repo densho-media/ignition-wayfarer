@@ -44,6 +44,8 @@ CHECKS = [
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     *(dict(name=f'refuge-store-{by}', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '90000', '--', '--check-refuge-store', '--with-refuge-store', *switch],
            scene='scenes/excursion.tscn', marker='"result":"PASS"') for by, switch in (('keys', []), ('touch', ['--touch']))),
+    *(dict(name=f'getting-out-{by}', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '90000', '--', '--check-getting-out', '--with-getting-out', *switch],
+           scene='scenes/excursion.tscn', marker='"result":"PASS"') for by, switch in (('keys', []), ('touch', ['--touch']))),
     # Issue 38: a lap through every room of a ring, no limb of the visible figure inside a drawn object; WF_GODOT_LAP.
     dict(name='lap-a', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-lap', '--ring=A'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),

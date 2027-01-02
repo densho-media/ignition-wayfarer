@@ -604,7 +604,8 @@ readings (`WfHeldPicture`) while it draws one part of each kind at a time.
 `--parts=none`, `--with-<part>`, `--without-<part>`, on the page as `?arg=--&arg=--without-kept-views`. On by themselves: `lists`, `kept-views`
 (computers), `carried-view`, `early-file`, `small-shadow`, `shut-hatch`, `held-picture`. Off: `kept-picture` (the helm draws the resting ship once),
 `sharp-walk` (at least one rendered pixel per CSS pixel indoors), `short-windows` (2 s quality windows), `dense-corridor` (the wall plates of #350:
-drawing only, no use or prompt), `refuge-store`, `start-at-refuge`, `start-under-thrust` (docs/MODEL.md, Visits to the refuge and the storeroom).
+drawing only, no use or prompt), `refuge-store`, `start-at-refuge`, `start-under-thrust` (docs/MODEL.md, Visits to the refuge and the storeroom),
+`getting-out` (docs/MODEL.md, Practising the way out).
 `play/<page>.html?phone-test` loads `phone-probe.js` and `phone-test.js`, plays the visit by itself with and without
 the parts, and ends with one text to copy or photograph; without the switch neither file is loaded.
 After a change of perspective the touch buttons answer once the new scene has drawn a few frames and half a second has passed

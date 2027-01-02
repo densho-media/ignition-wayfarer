@@ -85,6 +85,7 @@ VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #2
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
 REFUGE_STORE_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-refuge-store', '--with-refuge-store']
+GETTING_OUT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-getting-out', '--with-getting-out']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
 MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-machines', '--tour']
 SENSE_ROOMS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sense-rooms', '--tour']
@@ -391,6 +392,10 @@ def refuge_store_result(log):
     return marked_result(log, 'WF_GODOT_REFUGE_STORE')
 
 
+def getting_out_result(log):
+    return marked_result(log, 'WF_GODOT_GETTING_OUT')
+
+
 def lap_result(log):
     return marked_result(log, 'WF_GODOT_LAP')
 
@@ -577,6 +582,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     *(NativeCheck(f'refuge_store_{by}_{state}', [], [*REFUGE_STORE_CHECK, f'--only={state}', switch_to_start, *switch], refuge_store_result, False)
       for by, switch in (('keys', []), ('touch', ['--touch'])) for state, switch_to_start in (('weightless', '--with-start-at-refuge'), ('thrust', '--with-start-under-thrust'))),
     *(NativeCheck(f'response_{part}', [], [*RESPONSE_CHECK, f'--only={part}'], response_result, True) for part in response_table.PARTS),
+    *(NativeCheck(f'getting_out_{by}', [], [*GETTING_OUT_CHECK, *switch], getting_out_result, False) for by, switch in (('keys', []), ('touch', ['--touch']))),
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
     NativeCheck('ring_bays', [], BAYS_CHECK, bays_result, False),

@@ -161,6 +161,7 @@ var bays_check: WfBaysCheck = null
 var return_check: WfReturnCheck = null
 var helm_check: WfHelmLookoutCheck = null
 var refuge_store_check: WfRefugeStoreCheck = null
+var getting_out_check: WfGettingOutCheck = null
 var forward_check: WfForwardCheck = null
 # LOCO-001 (docs/LOCOMOTION.md): the start (RING: on ring A's deck with the rings turning, the default; STATION: the full excursion from the
 # development station), the trainee's visible MPFB body and its locomotion on the decks.
@@ -371,6 +372,7 @@ func _ready() -> void:
 		ring_places.arrive()
 	_hud()
 	learning = WfMakingPoints.of(by_name, layer, self, manifest)
+	getting_out = WfGettingOut.of(layer)
 	if deadship_requested():
 		deadship = WfDeadship.new(by_name, manifest, self, layer)
 		equipment = deadship.eq
@@ -472,6 +474,9 @@ func _ready() -> void:
 	elif "--check-refuge-store" in OS.get_cmdline_user_args():
 		refuge_store_check = WfRefugeStoreCheck.new()
 		refuge_store_check.run(self)
+	elif "--check-getting-out" in OS.get_cmdline_user_args():
+		getting_out_check = WfGettingOutCheck.new()
+		getting_out_check.run(self)
 	elif "--check-mentor" in OS.get_cmdline_user_args():
 		mentor_check = WfMentorCheck.new()
 		mentor_check.run(self)
@@ -2086,6 +2091,9 @@ func move_input() -> Vector2:
 	return Vector2(WfInput.strength("player.move_right") - WfInput.strength("player.move_left"), WfInput.strength("player.move_forward") - WfInput.strength("player.move_back"))
 
 func use() -> String:
+	if getting_out != null and getting_out.visible:
+		getting_out.press_the_chosen()
+		return "getting out"
 	var goes_outside := ending.showing
 	ending.close()
 	if goes_outside:
@@ -2333,6 +2341,8 @@ func _tell_the_automatic_doors(id: String) -> void:
 
 ## O: the ship's operating change, asked at a trunk panel (the trainee holding still on a rail inside Wayfarer, in the SHIP frame).
 func ops() -> String:
+	if getting_out != null and getting_out.visible:
+		return ""
 	if ending.showing:
 		ending.close()
 		return "back inside"
@@ -2841,6 +2851,7 @@ var branch_line := "ACCESS_B"
 var helm_visit: WfHelmVisit = null
 var airlock_visit: WfAirlockVisit = null
 var refuge_store: WfRefugeStoreVisit = null
+var getting_out: WfGettingOut = null
 var max_jump_at := ""
 func _record() -> void:
 	# a frame change never moves the body: the step from the last physics position (the check reads max_jump)
@@ -3273,6 +3284,8 @@ static func _without_numbers(text: String) -> String:
 
 ## The open training page (a learning station or Deadship), or null.
 func _page() -> Control:
+	if getting_out != null and getting_out.visible:
+		return getting_out
 	if airlock_visit != null and airlock_visit.suit_view != null:
 		return airlock_visit.suit_view
 	if ring_places != null and ring_places.page() != null:

@@ -653,6 +653,9 @@ def export(root, preset='COAST', out=None, identity=None, draco=False):
     import bay_fire
     bay_fire.write(root, out / bay_fire.FILE)
     packaged.append(bay_fire.FILE)
+    import getting_out
+    getting_out.write(root, out / getting_out.FILE)
+    packaged.append(getting_out.FILE)
     import radiation_storm
     radiation_storm.write(root, out / radiation_storm.FILE)
     packaged.append(radiation_storm.FILE)
