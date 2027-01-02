@@ -1,0 +1,1978 @@
+{
+ "status": "STUDY (#436), Track F (FICTIONAL); changes no ship value",
+ "rows": [
+  {
+   "group": "released ship",
+   "item": "forward_impact_shielding",
+   "t": 100.0,
+   "low": 100.0,
+   "high": 100.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "eye_sensors",
+   "t": 25.0,
+   "low": 25.0,
+   "high": 25.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "water_radiation_shielding@refuge",
+   "t": 20.0,
+   "low": 20.0,
+   "high": 20.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "workshop_spares_cargo",
+   "t": 53.9,
+   "low": 53.9,
+   "high": 53.9,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger, less 6.1 t that now turns with the rings",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "radiators_thermal",
+   "t": 100.0,
+   "low": 100.0,
+   "high": 100.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "power_computers_steering_comms",
+   "t": 37.1,
+   "low": 37.1,
+   "high": 37.1,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger, less 12.9 t that now turns with the rings",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "food_consumables",
+   "t": 5.0,
+   "low": 5.0,
+   "high": 5.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger, less 5.0 t that now turns with the rings",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "design_margin",
+   "t": 30.0,
+   "low": 30.0,
+   "high": 30.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "operating_inventory",
+   "t": 200.0,
+   "low": 200.0,
+   "high": 200.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "L1 (derived)",
+   "t": 70.0,
+   "low": 70.0,
+   "high": 70.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "L3",
+   "t": 12.0,
+   "low": 12.0,
+   "high": 12.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "storage (buffer + restart)",
+   "t": 21.5,
+   "low": 21.5,
+   "high": 21.5,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "distribution",
+   "t": 8.0,
+   "low": 8.0,
+   "high": 8.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "scatter allowance (OPEN)",
+   "t": 3.0,
+   "low": 3.0,
+   "high": 3.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "ECLSS modular increment",
+   "t": 4.800000000000001,
+   "low": 4.800000000000001,
+   "high": 4.800000000000001,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "bulkhead relocation",
+   "t": 2.0,
+   "low": 2.0,
+   "high": 2.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "LOG-G1 tare (3 t containers, 12 months)",
+   "t": 4.807860357015053,
+   "low": 4.807860357015053,
+   "high": 4.807860357015053,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "L2 (3 x 3.5 MWe, FT-03 1500 K inlet) (restart packs moved to the storage line)",
+   "t": 284.13635002784906,
+   "low": 284.13635002784906,
+   "high": 284.13635002784906,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "L2 sections 950 K cross-strapped + dual headers",
+   "t": 7.311025602664686,
+   "low": 7.311025602664686,
+   "high": 7.311025602664686,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "hot loop H6a",
+   "t": 565.1967819858065,
+   "low": 565.1967819858065,
+   "high": 565.1967819858065,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "L2 NaK transport loops + pumps (Stage E)",
+   "t": 46.69641381738595,
+   "low": 46.69641381738595,
+   "high": 46.69641381738595,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "L2 section hardware above the Phase VI header line (Stage E)",
+   "t": 31.688394230366477,
+   "low": 31.688394230366477,
+   "high": 31.688394230366477,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "robots, crawlers, MRU carriage + rail (Stage H)",
+   "t": 10.610128489466721,
+   "low": 10.610128489466721,
+   "high": 10.610128489466721,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "body-bay module 10 racks (relocated dry store, Stage H)",
+   "t": 4.0,
+   "low": 4.0,
+   "high": 4.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "cryocooler stations (final T-A, increment over the existing coolers)",
+   "t": 11.86161397488031,
+   "low": 11.86161397488031,
+   "high": 11.86161397488031,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "HOT forward-pointing fin manifolds (DR-3D-04)",
+   "t": 17.879208593459555,
+   "low": 17.879208593459555,
+   "high": 17.879208593459555,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "LOW forward tip extensions (3 blades)",
+   "t": 7.164449999999999,
+   "low": 7.164449999999999,
+   "high": 7.164449999999999,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "WARM pump upgrade (451 K, +mass flow)",
+   "t": 0.15,
+   "low": 0.15,
+   "high": 0.15,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "MRU fixtures (MIF-A/C)",
+   "t": 1.1,
+   "low": 1.1,
+   "high": 1.1,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "MRU second rail (twin rails clear of bus 3)",
+   "t": 4.0634,
+   "low": 4.0634,
+   "high": 4.0634,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "MRU burn restraints (two park stations)",
+   "t": 0.6,
+   "low": 0.6,
+   "high": 0.6,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "EXT-TA external transfer arm (H6a EM pumps)",
+   "t": 2.5,
+   "low": 2.5,
+   "high": 2.5,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "PSA: protective casing (secondary)",
+   "t": 22.446051191368355,
+   "low": 22.446051191368355,
+   "high": 22.446051191368355,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "tankage (all vessels: shells, insulation, supports; re-solved for this propellant)",
+   "t": 1458.0935437013604,
+   "low": 1458.0935437013604,
+   "high": 1458.0935437013604,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "payload: ECLSS CO2 reserve",
+   "t": 0.16,
+   "low": 0.16,
+   "high": 0.16,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "dedicated shutdown store (WSI-D7): high-power Li-ion / hybrid capacitor pack, services bus x -92..-80",
+   "t": 2.95,
+   "low": 2.95,
+   "high": 2.95,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "LOW growth (WSI-D8): 557 m2 planform (1113 m2 faces) one-loop-lost, LOW/WARM boundary aft; allowance 5 kg/m2 planform (panels converted from WARM, WARM loop pressure upgrade)",
+   "t": 2.783,
+   "low": 2.783,
+   "high": 2.783,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "He-3 destratification pumps (WSI-D6), 6 vessels",
+   "t": 0.3,
+   "low": 0.3,
+   "high": 0.3,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "LOW tab split panels (radiator correction): second single-face panel per blade straddling the bypass collar truss",
+   "t": 7.16,
+   "low": 7.16,
+   "high": 7.16,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "PSA R3 explicit fittings over the generic joints",
+   "t": 110.0,
+   "low": 110.0,
+   "high": 110.0,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "Storm-shelter shear path (SH-03): 24 links at X 83.03 + 6 spokes at X 81.43 (PSA P4_WSI11)",
+   "t": 10.4,
+   "low": 10.4,
+   "high": 10.4,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "Casing penetration sleeves (WSI-P23)",
+   "t": 22.608,
+   "low": 22.608,
+   "high": 22.608,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "Hub services: risers, manifolds, trays, ECLSS bundles (WSI-P25)",
+   "t": 3.952,
+   "low": 3.952,
+   "high": 3.952,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "H6a section S0 on the aft HOT sheet (WSI-P21)",
+   "t": 33.121,
+   "low": 33.121,
+   "high": 33.121,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "Skirt struts re-sized to r 0.135 m (WSI-P18)",
+   "t": 1.807,
+   "low": 1.807,
+   "high": 1.807,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "WSI-1.1 utility separation SEP-01..08 (hatches, manifold isolation, shelter and ring stores, caches, survival comms)",
+   "t": 4.29028,
+   "low": 4.29028,
+   "high": 4.29028,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "Spine thermal owner: MLI, LOW-loop trace lines, heaters and sensors (WSI-1.1)",
+   "t": 1.7026571986470653,
+   "low": 1.7026571986470653,
+   "high": 1.7026571986470653,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "R9-A crushable tie stops, 144 units (PSA R9, provisional)",
+   "t": 2.5,
+   "low": 2.5,
+   "high": 2.5,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "released ship",
+   "item": "R9-D S-HUB protective sleeve (provisional, owner R9-OD1)",
+   "t": 2.25,
+   "low": 2.25,
+   "high": 2.25,
+   "class": "LEDGER",
+   "source": "WSI-1.1 ledger",
+   "x_m": null
+  },
+  {
+   "group": "rings",
+   "item": "ring A, finished",
+   "t": 235.5197247388291,
+   "low": 217.19385462465408,
+   "high": 255.55148491387052,
+   "class": "CALCULATED",
+   "source": "ring_bays.finished_mass: turning allowance, corridors and every bay",
+   "x_m": null
+  },
+  {
+   "group": "rings",
+   "item": "ring B, finished",
+   "t": 237.2680535507014,
+   "low": 218.80614537534586,
+   "high": 257.4485150861294,
+   "class": "CALCULATED",
+   "source": "ring_bays.finished_mass: turning allowance, corridors and every bay",
+   "x_m": null
+  },
+  {
+   "group": "drive",
+   "item": "four engines: fusion region field system",
+   "t": 214.4828826528991,
+   "low": 214.4828826528991,
+   "high": 214.4828826528991,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -184.0
+  },
+  {
+   "group": "drive",
+   "item": "four engines: shield core",
+   "t": 244.33990002096868,
+   "low": 244.33990002096868,
+   "high": 244.33990002096868,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -184.0
+  },
+  {
+   "group": "drive",
+   "item": "four engines: shield ring",
+   "t": 283.58778648420395,
+   "low": 283.58778648420395,
+   "high": 283.58778648420395,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -184.0
+  },
+  {
+   "group": "drive",
+   "item": "four engines: local shadow crown",
+   "t": 125.56102011654994,
+   "low": 125.56102011654994,
+   "high": 125.56102011654994,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -184.0
+  },
+  {
+   "group": "drive",
+   "item": "four engines: nozzle coils",
+   "t": 25.68060628961888,
+   "low": 25.68060628961888,
+   "high": 25.68060628961888,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -184.0
+  },
+  {
+   "group": "drive",
+   "item": "four engines: thrust structure",
+   "t": 36.472253472400205,
+   "low": 36.472253472400205,
+   "high": 36.472253472400205,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -184.0
+  },
+  {
+   "group": "drive",
+   "item": "four engines: reaction mass injection",
+   "t": 63.06273617949342,
+   "low": 63.06273617949342,
+   "high": 63.06273617949342,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -184.0
+  },
+  {
+   "group": "drive",
+   "item": "four engines: local services",
+   "t": 42.99732012238188,
+   "low": 42.99732012238188,
+   "high": 42.99732012238188,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -184.0
+  },
+  {
+   "group": "drive",
+   "item": "four engines: hub trunk lines",
+   "t": 12.899196036714564,
+   "low": 12.899196036714564,
+   "high": 12.899196036714564,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -184.0
+  },
+  {
+   "group": "drive",
+   "item": "drive hub",
+   "t": 37.209219336676625,
+   "low": 37.209219336676625,
+   "high": 37.209219336676625,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -172.0
+  },
+  {
+   "group": "drive",
+   "item": "surge injection",
+   "t": 50.0,
+   "low": 50.0,
+   "high": 50.0,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -175.0
+  },
+  {
+   "group": "heat",
+   "item": "hotter radiators (FT-15)",
+   "t": 493.3579234858727,
+   "low": 493.3579234858727,
+   "high": 493.3579234858727,
+   "class": "LEDGER",
+   "source": "fiji_crown.json, FICTIONAL_PRODUCTION",
+   "x_m": -69.5
+  },
+  {
+   "group": "structure",
+   "item": "ship structure with outer frame: tubes",
+   "t": 2683.19514016562,
+   "low": 2683.19514016562,
+   "high": 2683.19514016562,
+   "class": "CALCULATED",
+   "source": "outer_frame.json",
+   "x_m": null
+  },
+  {
+   "group": "structure",
+   "item": "ship structure with outer frame: joints",
+   "t": 204.21158461595257,
+   "low": 204.21158461595257,
+   "high": 286.2115846159526,
+   "class": "CALCULATED",
+   "source": "outer_frame.json",
+   "x_m": null
+  },
+  {
+   "group": "structure",
+   "item": "hull sleeves of the outer frame",
+   "t": 7.4,
+   "low": 7.4,
+   "high": 7.4,
+   "class": "CALCULATED",
+   "source": "lab/studies/outer-frame",
+   "x_m": -30.0
+  },
+  {
+   "group": "protection",
+   "item": "engine armour (collars), solid as drawn",
+   "t": 135.3792991494264,
+   "low": 75.07,
+   "high": 135.3792991494264,
+   "class": "CALCULATED",
+   "source": "engine_collar.py: 75.2 m3 of carbon-carbon; the earlier form weighed 75 t",
+   "x_m": -195.0
+  },
+  {
+   "group": "protection",
+   "item": "stern shield plates",
+   "t": 1.576377038763739,
+   "low": 1.0,
+   "high": 3.8,
+   "class": "CALCULATED",
+   "source": "stern_shield.py: 2,557 m2 of the front layer's plate",
+   "x_m": -189.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "stern shield: supports, port and cowl frames in C/SiC, strike net",
+   "t": 11.59,
+   "low": 9.9,
+   "high": 20.0,
+   "class": "ESTIMATE",
+   "source": "whole-ship-dust-protection (#66): supports 3.78, cowl frames 6.0, net 0.14; reconciled-wayfarer (#79): +1.67. The drawn frames are envelopes, not walls.",
+   "x_m": -188.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "Bow Shield closure, telescope arms and stern lance, net of the old telescope wells",
+   "t": 7.4,
+   "low": -0.83,
+   "high": 15.58,
+   "class": "ESTIMATE",
+   "source": "reconciled-wayfarer (#79), middle of its band; stern lance 2.9 to 3.4 t inside it (eye-lance-modes)",
+   "x_m": 171.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "two front layers, their frames, seven lances and the larger shield, net of today's layer",
+   "t": 34.19,
+   "low": 30.0,
+   "high": 45.0,
+   "class": "CALCULATED",
+   "source": "front-protection, form G: layers 6.0, frames 8.7, lances 13.2, shield growth 6.8, less 0.5",
+   "x_m": 200.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "near front layer built from the same plates as the far one",
+   "t": 1.9,
+   "low": 1.0,
+   "high": 2.5,
+   "class": "CALCULATED",
+   "source": "349 plates per layer as drawn, 0.62 kg/m2 on both layers",
+   "x_m": 190.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "rim cover and turret sleeves, net of the old ring",
+   "t": 0.61,
+   "low": 0.4,
+   "high": 1.2,
+   "class": "CALCULATED",
+   "source": "front-protection, braking.json: 2.62 + 1.29 - 3.30",
+   "x_m": 171.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "spare front plates with their racks",
+   "t": 1.14,
+   "low": 0.8,
+   "high": 1.5,
+   "class": "CALCULATED",
+   "source": "60 plates and racks (front-protection, plate_magazine)",
+   "x_m": 165.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "film of the dust guns, one filling",
+   "t": 3.1,
+   "low": 0.0,
+   "high": 6.2,
+   "class": "ESTIMATE",
+   "source": "front-protection; the guns themselves are inside forward_impact_shielding (about 16 t as drawn, 26 t before)",
+   "x_m": 171.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "six scouts",
+   "t": 2.9,
+   "low": 1.5,
+   "high": 6.0,
+   "class": "ESTIMATE",
+   "source": "drawn bodies r 0.55 x 1.7 m at 300 kg/m3; no study gives a mass",
+   "x_m": 172.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "helm room",
+   "t": 2.6,
+   "low": 1.5,
+   "high": 4.0,
+   "class": "ESTIMATE",
+   "source": "helm_room design note, 2.6 t",
+   "x_m": 76.0
+  },
+  {
+   "group": "protection and rooms",
+   "item": "suit room with its stands",
+   "t": 1.2,
+   "low": 0.8,
+   "high": 2.0,
+   "class": "ESTIMATE",
+   "source": "drum of 2.7 m and 13 m3 at 25 kg/m2, 0.4 t of stands; no study gives a mass. The suits are in operating_inventory.",
+   "x_m": 101.0
+  }
+ ],
+ "removed": [
+  {
+   "item": "drive_package",
+   "t": 250.0,
+   "why": "The Fiji Crown's own rows replace the lump."
+  },
+  {
+   "item": "PSA: FE members (bypass HM, by family)",
+   "t": 1664.5339257347362,
+   "why": "The outer frame's calculation sized the whole ship structure again, hardening members included; its total replaces all three."
+  },
+  {
+   "item": "PSA: explicit joints and fittings (Ti-6Al-4V)",
+   "t": 99.7533026507512,
+   "why": "The outer frame's calculation sized the whole ship structure again, hardening members included; its total replaces all three."
+  },
+  {
+   "item": "Hardening members SH-01..10 (frames, rings, portal cages, CL-09 K-braces; PSA portal resizes +0.1 t)",
+   "t": 27.701847693855445,
+   "why": "The outer frame's calculation sized the whole ship structure again, hardening members included; its total replaces all three."
+  },
+  {
+   "item": "circ001@ring_A",
+   "t": 20.116935625983785,
+   "why": "The corridors are inside the finished rings' 473 t."
+  },
+  {
+   "item": "circ001@ring_B",
+   "t": 20.116935625983785,
+   "why": "The corridors are inside the finished rings' 473 t."
+  },
+  {
+   "item": "habitat_pressure_structure@ring_A",
+   "t": 45.0,
+   "why": "These rows are the 330 t turning allowance; the finished rings' 473 t hold it."
+  },
+  {
+   "item": "habitat_pressure_structure@ring_B",
+   "t": 45.0,
+   "why": "These rows are the 330 t turning allowance; the finished rings' 473 t hold it."
+  },
+  {
+   "item": "life_support_garden_medical@ring_A",
+   "t": 27.5,
+   "why": "These rows are the 330 t turning allowance; the finished rings' 473 t hold it."
+  },
+  {
+   "item": "life_support_garden_medical@ring_B",
+   "t": 27.5,
+   "why": "These rows are the 330 t turning allowance; the finished rings' 473 t hold it."
+  },
+  {
+   "item": "water_radiation_shielding@ring_A",
+   "t": 80.0,
+   "why": "These rows are the 330 t turning allowance; the finished rings' 473 t hold it."
+  },
+  {
+   "item": "water_radiation_shielding@ring_B",
+   "t": 80.0,
+   "why": "These rows are the 330 t turning allowance; the finished rings' 473 t hold it."
+  },
+  {
+   "item": "PSA: rotating ring structure (2 rings)",
+   "t": 24.782270256551865,
+   "why": "These rows are the 330 t turning allowance; the finished rings' 473 t hold it."
+  },
+  {
+   "item": "workshop_spares_cargo (part)",
+   "t": 6.1,
+   "why": "This equipment stands in the ring rooms and is counted there."
+  },
+  {
+   "item": "power_computers_steering_comms (part)",
+   "t": 12.9,
+   "why": "This equipment stands in the ring rooms and is counted there."
+  },
+  {
+   "item": "food_consumables (part)",
+   "t": 5.0,
+   "why": "This equipment stands in the ring rooms and is counted there."
+  },
+  {
+   "item": "fortress_f_net",
+   "t": 1061.5347725565832,
+   "why": "1,061.5 t reserved for the braced core, tank compartments, equipment mounts and burn stays. The outer frame uses the whole reserve; the last three were never drawn."
+  },
+  {
+   "item": "cradle",
+   "t": 13.707079288092782,
+   "why": "The engine frame of the outer frame carries the engines where the cradle stood (#79: the frame replaces the cradle row)."
+  }
+ ],
+ "open": {
+  "R3 fittings": "110 t are booked; with flange ends the same fittings need 192 t (hardening-reconcile). Could add 82 t.",
+  "ring pressure walls": "The rings need about 121 t of pressure structure against 90 t booked, corridor walls perhaps 21 t more (habitat-bays); inside the rings' band 436 to 513 t.",
+  "braced core for hard burns": "1.5 g, 3 g and 10 g have no structure any more. The reserve that held it is used by the outer frame, which is sized for 46.1 MN only.",
+  "dust gun stores, robots' entries, drone stations, frame coatings": "Drawn or planned, no mass; expected below 5 t together.",
+  "vapour loop": "493 t for the hotter radiators is a scaling rule (fda3.hot_upgrade), not a design."
+ },
+ "notes": {
+  "moved_t": {
+   "life_support_garden_medical (already rotating)": 47.9,
+   "power_computers_steering_comms (not rotating today)": 12.9,
+   "workshop_spares_cargo (not rotating today)": 6.1,
+   "food_consumables (not rotating today)": 5.0,
+   "no line today, falls on design_margin": 14.0
+  },
+  "collar_m3": {
+   "petals_mesh": 50.85914306040471,
+   "rim_mesh": 11.178829693230293,
+   "throat_mesh": 7.1859559268466695,
+   "inner_face_mesh": 5.98679306919965
+  }
+ },
+ "mass": {
+  "dry_t": {
+   "low": 8460.186728149623,
+   "t": 8579.420182627344,
+   "high": 8741.20602729905
+  },
+  "loaded_t": 10541.336706876618,
+  "usable_t": 10334.386858375448,
+  "residual_t": 206.94984850116998,
+  "departure_t": {
+   "low": 19001.52343502624,
+   "t": 19120.756889503962,
+   "high": 19282.542734175666
+  },
+  "end_t": {
+   "low": 8667.136576650793,
+   "t": 8786.370031128514,
+   "high": 8948.15587580022
+  },
+  "before_t": 16355.927779217669,
+  "planned_t": 18810.819149581504,
+  "placed_parts_t": 19120.456887936063
+ },
+ "flight": {
+  "ship": {
+   "m0_kg": 19120756.889503963,
+   "dry_kg": 8786370.031128515,
+   "ve_m_s": 23622924.73313831,
+   "thrust_n": 46117779.90331086,
+   "mdot_kg_s": 1.9522468290565518
+  },
+  "before": {
+   "m0_kg": 16355927.77921767,
+   "dry_kg": 6021540.920842221,
+   "ve_m_s": 19201172.08,
+   "thrust_n": 21770763.000706356,
+   "mdot_kg_s": 1.1338246910136727,
+   "source": "architecture WSI-1.1 ledger"
+  },
+  "planned": {
+   "m0_kg": 18810819.149581503,
+   "dry_kg": 8476464.183719562,
+   "ve_m_s": 23622924.73313831,
+   "thrust_n": 46117779.90331086,
+   "mdot_kg_s": 1.9522468290565518
+  },
+  "four_burn_share_of_c": {
+   "low": 0.015463647621892684,
+   "t": 0.015317717311861627,
+   "high": 0.015124266633780949
+  },
+  "with_emergency_reserve": {
+   "reserve_t": 260.0101579324114,
+   "share_of_c": 0.014743222997891632
+  },
+  "burns": [
+   {
+    "days": 20.026697774360446,
+    "start_g": 0.2459476272080448,
+    "end_g": 0.29872153663670886,
+    "start_t": 19120.756889503962,
+    "propellant_t": 3377.985744366929
+   },
+   {
+    "days": 16.48866316728536,
+    "start_g": 0.29872153663670886,
+    "end_g": 0.3628193427339468,
+    "start_t": 15742.771145137034,
+    "propellant_t": 2781.2108491529243
+   },
+   {
+    "days": 13.575678631964326,
+    "start_g": 0.3628193427339468,
+    "end_g": 0.4406708566914777,
+    "start_t": 12961.560295984109,
+    "propellant_t": 2289.8657285173276
+   },
+   {
+    "days": 11.177319134278575,
+    "start_g": 0.4406708566914777,
+    "end_g": 0.5352272634471967,
+    "start_t": 10671.694567466782,
+    "propellant_t": 1885.3245363382678
+   }
+  ],
+  "burns_before": [
+   {
+    "days": 36.90721041758282,
+    "start_g": 0.13573060666682735,
+    "end_g": 0.1742487517963545,
+    "start_t": 16355.927779217669,
+    "propellant_t": 3615.5208770979066
+   },
+   {
+    "days": 28.748774431470952,
+    "start_g": 0.1742487517963545,
+    "end_g": 0.2236977218934674,
+    "start_t": 12740.406902119763,
+    "propellant_t": 2816.300472778166
+   },
+   {
+    "days": 22.39378218945133,
+    "start_g": 0.2236977218934674,
+    "end_g": 0.2871795078268905,
+    "start_t": 9924.106429341597,
+    "propellant_t": 2193.749842024697
+   },
+   {
+    "days": 17.443577706033302,
+    "start_g": 0.2871795078268905,
+    "end_g": 0.3686763951712083,
+    "start_t": 7730.356587316901,
+    "propellant_t": 1708.8156664746796
+   }
+  ],
+  "burns_planned": [
+   {
+    "days": 20.150113001829293,
+    "start_g": 0.25,
+    "end_g": 0.3051323493443841,
+    "start_t": 18810.819149581504,
+    "propellant_t": 3398.8026999990902
+   },
+   {
+    "days": 16.509322139331008,
+    "start_g": 0.3051323493443841,
+    "end_g": 0.3724230024656931,
+    "start_t": 15412.016449582412,
+    "propellant_t": 2784.695483207412
+   },
+   {
+    "days": 13.526361736803233,
+    "start_g": 0.3724230024656931,
+    "end_g": 0.4545532227689854,
+    "start_t": 12627.320966375,
+    "propellant_t": 2281.547244327493
+   },
+   {
+    "days": 11.08237275223877,
+    "start_g": 0.4545532227689854,
+    "end_g": 0.5547955710622469,
+    "start_t": 10345.773722047508,
+    "propellant_t": 1869.3095383279472
+   }
+  ],
+  "at_a_quarter_g_MN": 46.877642637613505,
+  "first_burn_to_cruise_days": {
+   "before": 36.90721041758283,
+   "one_ship": 20.83134450605316
+  },
+  "oort_trips": {
+   "before": [
+    {
+     "out": {
+      "speed_share_of_c": 0.008,
+      "faster_s": 1693836.6839544477,
+      "coast_s": 185534472.12563935,
+      "slower_s": 1494946.296124709,
+      "faster_share": 0.004431712090881335,
+      "slower_share": 0.004077608137424002,
+      "start_kg": 16355927.77921767,
+      "cruising_kg": 14435413.924405394,
+      "stopped_kg": 12740406.902119761
+     },
+     "home": {
+      "speed_share_of_c": 0.008,
+      "faster_s": 1319409.6275441682,
+      "coast_s": 185886459.05266547,
+      "slower_s": 1164484.4833349239,
+      "faster_share": 0.00345207047090379,
+      "slower_share": 0.0031762421282017406,
+      "start_kg": 12740406.902119761,
+      "cruising_kg": 11244427.68884903,
+      "stopped_kg": 9924106.429341594
+     },
+     "years": 11.949375372945441,
+     "left_share": 0.3776291290408351
+    },
+    {
+     "out": {
+      "speed_share_of_c": 0.016,
+      "faster_s": 3188782.980079157,
+      "coast_s": 90741717.31356834,
+      "slower_s": 2483894.110879092,
+      "faster_share": 0.01633200070100233,
+      "slower_share": 0.013825942972606038,
+      "start_kg": 16355927.77921767,
+      "cruising_kg": 12740406.902119761,
+      "stopped_kg": 9924106.429341594
+     },
+     "home": {
+      "speed_share_of_c": 0.01599999999999998,
+      "faster_s": 1934822.7811685924,
+      "coast_s": 91851317.43513252,
+      "slower_s": 1507125.1138012765,
+      "faster_share": 0.009909588459223505,
+      "slower_share": 0.008389015370958847,
+      "start_kg": 9924106.429341594,
+      "cruising_kg": 7730356.5873169,
+      "stopped_kg": 6021540.920842221
+     },
+     "years": 6.074849156292905,
+     "left_share": 0.0
+    },
+    {
+     "out": {
+      "speed_share_of_c": 0.024,
+      "faster_s": 4508192.607623323,
+      "coast_s": 58615739.952138096,
+      "slower_s": 3099307.264503518,
+      "faster_share": 0.033885842487214206,
+      "slower_share": 0.026391864647809453,
+      "start_kg": 16355927.77921767,
+      "cruising_kg": 11244427.688849032,
+      "stopped_kg": 7730356.5873169
+     },
+     "home": {
+      "speed_share_of_c": 0.007999999999999991,
+      "faster_s": 800563.6699058948,
+      "coast_s": 186374209.58004454,
+      "slower_s": 706561.4438953825,
+      "faster_share": 0.002094574836553576,
+      "slower_share": 0.0019272135063890569,
+      "start_kg": 7730356.5873169,
+      "cruising_kg": 6822657.731649077,
+      "stopped_kg": 6021540.92084222
+     },
+     "years": 8.052088071276357,
+     "left_share": 0.0
+    },
+    {
+     "out": {
+      "speed_share_of_c": 0.032,
+      "faster_s": 5672677.090958247,
+      "coast_s": 42316878.9472961,
+      "slower_s": 3441947.894969872,
+      "faster_share": 0.05560148160862703,
+      "slower_share": 0.03983796761978329,
+      "start_kg": 16355927.77921767,
+      "cruising_kg": 9924106.429341596,
+      "stopped_kg": 6021540.920842219
+     },
+     "home": null,
+     "years": null,
+     "left_share": 0.0
+    }
+   ],
+   "one_ship": [
+    {
+     "out": {
+      "speed_share_of_c": 0.008,
+      "faster_s": 945557.1958544314,
+      "coast_s": 186227652.04992014,
+      "slower_s": 854270.9694685626,
+      "faster_share": 0.0024837709240455317,
+      "slower_share": 0.002321216484298199,
+      "start_kg": 19120756.889503963,
+      "cruising_kg": 17274795.852205545,
+      "stopped_kg": 15607048.060905477
+     },
+     "home": {
+      "speed_share_of_c": 0.008,
+      "faster_s": 771797.7214665574,
+      "coast_s": 186392882.05679324,
+      "slower_s": 697286.6270189814,
+      "faster_share": 0.0020273429764246474,
+      "slower_share": 0.0018946602082522475,
+      "start_kg": 15607048.060905477,
+      "cruising_kg": 14100308.406499319,
+      "stopped_kg": 12739032.799957974
+     },
+     "years": 11.911217792877846,
+     "left_share": 0.3824767567730489
+    },
+    {
+     "out": {
+      "speed_share_of_c": 0.016,
+      "faster_s": 1799828.165322993,
+      "coast_s": 91934533.38327852,
+      "slower_s": 1469084.3484855378,
+      "faster_share": 0.009292951551654815,
+      "slower_share": 0.008116245193688277,
+      "start_kg": 19120756.889503963,
+      "cruising_kg": 15607048.060905479,
+      "stopped_kg": 12739032.799957978
+     },
+     "home": {
+      "speed_share_of_c": 0.014635434623723258,
+      "faster_s": 1106080.457755562,
+      "coast_s": 101277539.49398114,
+      "slower_s": 918593.2207974916,
+      "faster_share": 0.005239477264391955,
+      "slower_share": 0.0046291945875988425,
+      "start_kg": 12739032.799957978,
+      "cruising_kg": 10579690.733623262,
+      "stopped_kg": 8786370.031128515
+     },
+     "years": 6.29026475617985,
+     "left_share": 0.0
+    },
+    {
+     "out": {
+      "speed_share_of_c": 0.024,
+      "faster_s": 2571625.8867895515,
+      "coast_s": 60158693.6799085,
+      "slower_s": 1896406.0010498182,
+      "faster_share": 0.019569222489940075,
+      "slower_share": 0.015971988679513497,
+      "start_kg": 19120756.889503963,
+      "cruising_kg": 14100308.406499319,
+      "stopped_kg": 10398055.804345995
+     },
+     "home": {
+      "speed_share_of_c": 0.006635434623723246,
+      "faster_s": 430146.58108248207,
+      "coast_s": 225196554.22807238,
+      "slower_s": 395407.72343973175,
+      "faster_share": 0.0009399228827459708,
+      "slower_share": 0.0008886089797508714,
+      "start_kg": 10398055.804345995,
+      "cruising_kg": 9558303.505398203,
+      "stopped_kg": 8786370.031128516
+     },
+     "years": 9.210105778016784,
+     "left_share": 0.0
+    },
+    {
+     "out": {
+      "speed_share_of_c": 0.032,
+      "faster_s": 3268912.5138085317,
+      "coast_s": 44095121.89096013,
+      "slower_s": 2177883.6462514256,
+      "faster_share": 0.03257967794883121,
+      "slower_share": 0.02484826247880538,
+      "start_kg": 19120756.889503963,
+      "cruising_kg": 12739032.799957976,
+      "stopped_kg": 8487266.357509509
+     },
+     "home": null,
+     "years": null,
+     "left_share": 0.0
+    }
+   ]
+  }
+ },
+ "fuel": {
+  "pure_fuel_ve_m_s": 23622924.73313831,
+  "hydrogen_share_before": 0.33932458360942075,
+  "curtain_share_of_flow": 0.26123745850644514,
+  "ve_with_curtain_m_s": 20304210.141059678,
+  "four_burn_with_curtain": 0.013165776663763172,
+  "ve_with_curtain_caught_m_s": 23468137.799424082,
+  "four_burn_with_curtain_caught": 0.015217349447975644,
+  "keeping_the_curtains_hydrogen": {
+   "helium-3": {
+    "wanted_t": 6238.051624947379,
+    "room_t": 6180.520722883907
+   },
+   "deuterium": {
+    "wanted_t": 4165.595481400983,
+    "room_t": 4412.703244148944
+   },
+   "hydrogen": {
+    "wanted_t": 137.68960052825753,
+    "room_t": 594.4052315177801
+   }
+  },
+  "four_burn_with_todays_mix": 0.012450538165803842,
+  "tanks": {
+   "hydrogen_share": 0.0,
+   "wanted_t": {
+    "helium-3": 6320.610637910202,
+    "deuterium": 4220.726068966416,
+    "hydrogen": 0.0
+   },
+   "capacity_today_t": {
+    "helium-3": 4120.3471485892715,
+    "deuterium": 2941.8021627659623,
+    "hydrogen": 3677.4692083019004
+   },
+   "needed_m3": {
+    "helium-3": 111077.10215061437,
+    "deuterium": 24813.62928673179,
+    "hydrogen": 0.0
+   },
+   "volume_today_m3": {
+    "helium-3": 72410.12733402064,
+    "deuterium": 17294.841482014504,
+    "hydrogen": 53499.905149024824
+   },
+   "all_vessels_m3": 143204.87396505996,
+   "arrangements_that_hold_it": 58,
+   "best": {
+    "side_moment_t_m": 1.2343455691997867e-11,
+    "vessels": [
+     {
+      "name": "O1_He3",
+      "holds": "helium-3",
+      "t": 686.7245247648785,
+      "full": 0.970873786407767
+     },
+     {
+      "name": "O2_He3",
+      "holds": "helium-3",
+      "t": 661.2446620529723,
+      "full": 0.9348510001286136
+     },
+     {
+      "name": "O3_H2",
+      "holds": "helium-3",
+      "t": 639.7487643413317,
+      "full": 0.9044606429316282
+     },
+     {
+      "name": "O4_He3",
+      "holds": "deuterium",
+      "t": 1429.0038010562714,
+      "full": 0.6758514055885474
+     },
+     {
+      "name": "O5_He3",
+      "holds": "helium-3",
+      "t": 640.9852019793767,
+      "full": 0.9062086872318036
+     },
+     {
+      "name": "O6_H2",
+      "holds": "helium-3",
+      "t": 684.2814772374543,
+      "full": 0.9674198675250292
+     },
+     {
+      "name": "O7_He3",
+      "holds": "helium-3",
+      "t": 686.7245247006903,
+      "full": 0.9708737863170193
+     },
+     {
+      "name": "O8_He3",
+      "holds": "helium-3",
+      "t": 686.7245247548641,
+      "full": 0.9708737863936088
+     },
+     {
+      "name": "O9_H2",
+      "holds": "helium-3",
+      "t": 686.7245247648785,
+      "full": 0.970873786407767
+     },
+     {
+      "name": "I1_D2",
+      "holds": "helium-3",
+      "t": 475.93461169411614,
+      "full": 0.9390505641088545
+     },
+     {
+      "name": "I2_H2",
+      "holds": "helium-3",
+      "t": 471.51782101881355,
+      "full": 0.9303359430804949
+     },
+     {
+      "name": "I3_D2",
+      "holds": "deuterium",
+      "t": 1397.3397125976683,
+      "full": 0.9223193284976641
+     },
+     {
+      "name": "I4_H2",
+      "holds": "deuterium",
+      "t": 1394.382554345405,
+      "full": 0.9203674450802677
+     }
+    ]
+   },
+   "todays_mix_loaded_together": {
+    "side_moment_t_m": 6.156818858430419e-12,
+    "vessels": [
+     {
+      "name": "O1_He3",
+      "holds": "helium-3",
+      "t": 678.2430902275828,
+      "full": 0.9588829485005098
+     },
+     {
+      "name": "O2_He3",
+      "holds": "helium-3",
+      "t": 676.3211498361954,
+      "full": 0.9561657577235018
+     },
+     {
+      "name": "O3_H2",
+      "holds": "hydrogen",
+      "t": 810.1903470447689,
+      "full": 0.9482126524288028
+     },
+     {
+      "name": "O4_He3",
+      "holds": "helium-3",
+      "t": 671.9894420071478,
+      "full": 0.9500416986140073
+     },
+     {
+      "name": "O5_He3",
+      "holds": "helium-3",
+      "t": 669.939204563318,
+      "full": 0.9471431247050478
+     },
+     {
+      "name": "O6_H2",
+      "holds": "hydrogen",
+      "t": 805.6075917670174,
+      "full": 0.9428491887030264
+     },
+     {
+      "name": "O7_He3",
+      "holds": "helium-3",
+      "t": 672.1069224165998,
+      "full": 0.950207789449328
+     },
+     {
+      "name": "O8_He3",
+      "holds": "helium-3",
+      "t": 674.7487573891142,
+      "full": 0.9539427490005508
+     },
+     {
+      "name": "O9_H2",
+      "holds": "hydrogen",
+      "t": 814.0720064027246,
+      "full": 0.9527555830241347
+     },
+     {
+      "name": "I1_D2",
+      "holds": "deuterium",
+      "t": 1350.809196724938,
+      "full": 0.8916066866343586
+     },
+     {
+      "name": "I2_H2",
+      "holds": "hydrogen",
+      "t": 579.0382608376666,
+      "full": 0.9457740931030444
+     },
+     {
+      "name": "I3_D2",
+      "holds": "deuterium",
+      "t": 1349.2252898633785,
+      "full": 0.8905612229580699
+     },
+     {
+      "name": "I4_H2",
+      "holds": "hydrogen",
+      "t": 582.0955993125712,
+      "full": 0.9507678071958382
+     }
+    ]
+   }
+  }
+ },
+ "keep_speed": {
+  "0.0157 c": {
+   "propellant_t": 454.43541859961084,
+   "tanks_t": 62.85819040929277,
+   "longer_tanks_m": 4.099213559236629
+  },
+  "0.016 c": {
+   "propellant_t": 815.0999757051997,
+   "tanks_t": 112.74585425884149,
+   "longer_tanks_m": 7.352571423329333
+  }
+ },
+ "steering": [
+  {
+   "propellant_left": 1.0,
+   "mass_t": 19120.456887936063,
+   "x_m": 56.079820670110195,
+   "side_mm": 33.02840014834226,
+   "torque_MN_m": 1.5231964885997278,
+   "engine_difference": 0.012703230826285482,
+   "flip_min": 156.0033131698456
+  },
+  {
+   "propellant_left": 0.75,
+   "mass_t": 16536.86017372648,
+   "x_m": 41.209418685080685,
+   "side_mm": 38.18851308407512,
+   "torque_MN_m": 1.7611694412460834,
+   "engine_difference": 0.0146878896477212,
+   "flip_min": 145.91214390279836
+  },
+  {
+   "propellant_left": 0.5,
+   "mass_t": 13953.263459516898,
+   "x_m": 24.70880695335457,
+   "side_mm": 45.259526772795525,
+   "torque_MN_m": 2.087268894235789,
+   "engine_difference": 0.017407510297229048,
+   "flip_min": 136.1951843471284
+  },
+  {
+   "propellant_left": 0.25,
+   "mass_t": 11369.666745307315,
+   "x_m": 5.466658826740642,
+   "side_mm": 55.54411710215886,
+   "torque_MN_m": 2.5615713674410867,
+   "engine_difference": 0.02136312196236879,
+   "flip_min": 126.43011883663387
+  },
+  {
+   "propellant_left": 0.0,
+   "mass_t": 8786.070031097732,
+   "x_m": -18.93552147159243,
+   "side_mm": 71.87719866546132,
+   "torque_MN_m": 3.3148168281202945,
+   "engine_difference": 0.02764507640979282,
+   "flip_min": 115.72225805714157
+  }
+ ],
+ "steering_before": [
+  {
+   "propellant_left": 1.0,
+   "mass_t": 16355.63112694757,
+   "x_m": 84.91636161989159,
+   "side_mm": 44.602596782366135,
+   "torque_MN_m": 0.9710325637649609,
+   "engine_difference": 0.017154844916294664,
+   "flip_min": 110.27657467802766
+  },
+  {
+   "propellant_left": 0.75,
+   "mass_t": 13772.042043234225,
+   "x_m": 71.65318225156838,
+   "side_mm": 43.175054903840774,
+   "torque_MN_m": 0.9399538878540021,
+   "engine_difference": 0.016605790347631065,
+   "flip_min": 101.95918821314142
+  },
+  {
+   "propellant_left": 0.5,
+   "mass_t": 11188.45295952088,
+   "x_m": 57.399583938374626,
+   "side_mm": 41.089125207650326,
+   "torque_MN_m": 0.8945416068021045,
+   "engine_difference": 0.015803509695250125,
+   "flip_min": 94.76332201438281
+  },
+  {
+   "propellant_left": 0.25,
+   "mass_t": 8604.863875807536,
+   "x_m": 41.263454168874325,
+   "side_mm": 37.753220562518756,
+   "torque_MN_m": 0.8219164173799898,
+   "engine_difference": 0.014520469447122599,
+   "flip_min": 88.4680950078038
+  },
+  {
+   "propellant_left": 0.0,
+   "mass_t": 6021.274792094188,
+   "x_m": 20.821541444906423,
+   "side_mm": 31.566292680381775,
+   "torque_MN_m": 0.6872222767555234,
+   "engine_difference": 0.012140881800146835,
+   "flip_min": 82.5631205547829
+  }
+ ],
+ "ring_loads": {
+  "locks_per_ring": 3,
+  "spokes_per_ring": 6,
+  "cases": {
+   "allowance, 165 t": {
+    "t": 165.0,
+    "turning_MN_m_s": 50.3848629782731,
+    "spin_MJ": 10.55258102564474,
+    "spin_up_kN_m": 27.991590543485056,
+    "0.25 g": {
+     "ring_MN": 0.4045243125,
+     "spoke_kN": 67.42071875,
+     "lock_pin_MN": 0.1348414375,
+     "lock_pin_MPa": 2.1898654399736595
+    },
+    "0.6 g": {
+     "ring_MN": 0.97085835,
+     "spoke_kN": 161.80972500000001,
+     "lock_pin_MN": 0.32361945000000003,
+     "lock_pin_MPa": 5.255677055936783
+    },
+    "1.5 g": {
+     "ring_MN": 2.427145875,
+     "spoke_kN": 404.5243125,
+     "lock_pin_MN": 0.809048625,
+     "lock_pin_MPa": 13.139192639841955
+    }
+   },
+   "with corridors, 185 t": {
+    "t": 185.11693562598379,
+    "turning_MN_m_s": 56.527826887715115,
+    "spin_MJ": 11.839160378256091,
+    "spin_up_kN_m": 31.404348270952845,
+    "0.25 g": {
+     "ring_MN": 0.4538442491891384,
+     "spoke_kN": 75.64070819818974,
+     "lock_pin_MN": 0.15128141639637946,
+     "lock_pin_MPa": 2.456855634431336
+    },
+    "0.6 g": {
+     "ring_MN": 1.0892261980539324,
+     "spoke_kN": 181.53769967565538,
+     "lock_pin_MN": 0.3630753993513107,
+     "lock_pin_MPa": 5.896453522635207
+    },
+    "1.5 g": {
+     "ring_MN": 2.723065495134831,
+     "spoke_kN": 453.84424918913845,
+     "lock_pin_MN": 0.9076884983782769,
+     "lock_pin_MPa": 14.74113380658802
+    }
+   },
+   "ring A, finished": {
+    "t": 235.5197247388291,
+    "turning_MN_m_s": 71.91896399785759,
+    "spin_MJ": 15.062672596630547,
+    "spin_up_kN_m": 39.954979998809776,
+    "0.25 g": {
+     "ring_MN": 0.5774148771525095,
+     "spoke_kN": 96.23581285875159,
+     "lock_pin_MN": 0.19247162571750318,
+     "lock_pin_MPa": 3.125797003864673
+    },
+    "0.6 g": {
+     "ring_MN": 1.385795705166023,
+     "spoke_kN": 230.96595086100382,
+     "lock_pin_MN": 0.46193190172200765,
+     "lock_pin_MPa": 7.501912809275216
+    },
+    "1.5 g": {
+     "ring_MN": 3.4644892629150577,
+     "spoke_kN": 577.4148771525097,
+     "lock_pin_MN": 1.1548297543050192,
+     "lock_pin_MPa": 18.75478202318804
+    }
+   },
+   "ring B, finished": {
+    "t": 237.2680535507014,
+    "turning_MN_m_s": 72.45283858953731,
+    "spin_MJ": 15.174487029641165,
+    "spin_up_kN_m": 40.251576994187396,
+    "0.25 g": {
+     "ring_MN": 0.5817011893382464,
+     "spoke_kN": 96.95019822304108,
+     "lock_pin_MN": 0.19390039644608215,
+     "lock_pin_MPa": 3.1490006695787907
+    },
+    "0.6 g": {
+     "ring_MN": 1.3960828544117914,
+     "spoke_kN": 232.68047573529856,
+     "lock_pin_MN": 0.46536095147059714,
+     "lock_pin_MPa": 7.557601606989097
+    },
+    "1.5 g": {
+     "ring_MN": 3.490207136029479,
+     "spoke_kN": 581.7011893382464,
+     "lock_pin_MN": 1.1634023786764929,
+     "lock_pin_MPa": 18.894004017472746
+    }
+   }
+  },
+  "untrimmed": {
+   "A": {
+    "bays_kg": 74352.78911284532,
+    "imbalance_kg_m": 353283.84089769144,
+    "direction_deg": 192.4990188201893
+   },
+   "B": {
+    "bays_kg": 76101.11792471765,
+    "imbalance_kg_m": 181430.11543341287,
+    "direction_deg": 252.032126838248
+   }
+  }
+ },
+ "heat": {
+  "fusion_TW": 680.8980271970944,
+  "jet_TW": 544.7184217576755,
+  "absorbed_GW": 27.235921087883778,
+  "absorbed_before_GW": 10.450604167236499,
+  "working_K": 2226.603391703817,
+  "before_K": 1800.0,
+  "limit_K": 2400.0,
+  "two_blades_settle_at_K": 2464.141715942027,
+  "blade_fault_s": {
+   "before": 75.89999999999996,
+   "rise_100_K": 21.90000000000004,
+   "to_2400_K": 50.80000000000045
+  },
+  "seen_brightness_ratio": 15.78984180135628,
+  "heat_per_m2_ratio": 2.341431434997169
+ },
+ "changes": [
+  {
+   "where": "Helm and website",
+   "what": "mass at departure",
+   "before": "16,356 t",
+   "one_ship": "19,121 t",
+   "source": "`wf_voyage_v1.json` (voyage_scenario.py), mentor-facts.json, science_values.py"
+  },
+  {
+   "where": "Helm and website",
+   "what": "mass with empty tanks",
+   "before": "6,022 t",
+   "one_ship": "8,786 t",
+   "source": "`wf_voyage_v1.json` (voyage_scenario.py)"
+  },
+  {
+   "where": "Helm and website",
+   "what": "push",
+   "before": "21.8 MN",
+   "one_ship": "46.1 MN",
+   "source": "`wf_voyage_v1.json` (voyage_scenario.py), science_values.py, story_mission.py and mission.js (\"21.77 MN\")"
+  },
+  {
+   "where": "Helm and website",
+   "what": "exhaust speed",
+   "before": "19,201 km/s",
+   "one_ship": "23,623 km/s",
+   "source": "`wf_voyage_v1.json` (voyage_scenario.py), mentor-facts.json"
+  },
+  {
+   "where": "Helm and website",
+   "what": "propellant used per second",
+   "before": "1.13 kg",
+   "one_ship": "1.95 kg",
+   "source": "`wf_voyage_v1.json` (voyage_scenario.py)"
+  },
+  {
+   "where": "Helm and website",
+   "what": "push felt, first to last burn",
+   "before": "0.14 to 0.37 g",
+   "one_ship": "0.25 to 0.54 g",
+   "source": "helm gauges, MODEL.md"
+  },
+  {
+   "where": "Burn exercise",
+   "what": "first burn to 0.016 c",
+   "before": "36.9 days",
+   "one_ship": "20.8 days",
+   "source": "`wf_flight_exercises_v1.json`, burn_exercise.gd"
+  },
+  {
+   "where": "Burn exercise",
+   "what": "speed after 1 h",
+   "before": "4.8 km/s",
+   "one_ship": "8.7 km/s",
+   "source": "`wf_flight_exercises_v1.json`"
+  },
+  {
+   "where": "Burn exercise",
+   "what": "speed after 6 h",
+   "before": "28.8 km/s",
+   "one_ship": "52.2 km/s",
+   "source": "`wf_flight_exercises_v1.json`"
+  },
+  {
+   "where": "Burn exercise",
+   "what": "speed after 24 h",
+   "before": "115.3 km/s",
+   "one_ship": "209.3 km/s",
+   "source": "`wf_flight_exercises_v1.json`"
+  },
+  {
+   "where": "Way home exercise",
+   "what": "four equal burns",
+   "before": "0.0160 c",
+   "one_ship": "0.0153 c",
+   "source": "`wf_flight_exercises_v1.json`, return_exercise.gd"
+  },
+  {
+   "where": "Way home exercise",
+   "what": "Oort cloud, out at 0.008 c",
+   "before": "home at 0.0080 c, 11.9 years, 38% left",
+   "one_ship": "home at 0.0080 c, 11.9 years, 38% left",
+   "source": "`wf_flight_exercises_v1.json`"
+  },
+  {
+   "where": "Way home exercise",
+   "what": "Oort cloud, out at 0.016 c",
+   "before": "home at 0.0160 c, 6.1 years, 0% left",
+   "one_ship": "home at 0.0146 c, 6.3 years, 0% left",
+   "source": "`wf_flight_exercises_v1.json`"
+  },
+  {
+   "where": "Way home exercise",
+   "what": "Oort cloud, out at 0.024 c",
+   "before": "home at 0.0080 c, 8.1 years, 0% left",
+   "one_ship": "home at 0.0066 c, 9.2 years, 0% left",
+   "source": "`wf_flight_exercises_v1.json`"
+  },
+  {
+   "where": "Way home exercise",
+   "what": "Oort cloud, out at 0.032 c",
+   "before": "no way home",
+   "one_ship": "no way home",
+   "source": "`wf_flight_exercises_v1.json`"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Arrokoth",
+   "before": "50.7 days",
+   "one_ship": "37.6 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Ceres",
+   "before": "12.9 days",
+   "one_ship": "9.7 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Jupiter",
+   "before": "16.4 days",
+   "one_ship": "12.3 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Mars",
+   "before": "4.9 days",
+   "one_ship": "3.6 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Mercury",
+   "before": "7.2 days",
+   "one_ship": "5.4 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Neptune",
+   "before": "42.0 days",
+   "one_ship": "31.2 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Oort",
+   "before": "1203.6 days",
+   "one_ship": "1186.1 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Pluto",
+   "before": "47.6 days",
+   "one_ship": "35.4 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Saturn",
+   "before": "24.6 days",
+   "one_ship": "18.3 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Uranus",
+   "before": "34.2 days",
+   "one_ship": "25.5 days",
+   "source": "voyage.gd, chart table"
+  },
+  {
+   "where": "Helm, flight times",
+   "what": "Venus on day 0",
+   "before": "way opens in 6 days",
+   "one_ship": "way opens in 12 days",
+   "source": "voyage.gd, Sun clearance"
+  },
+  {
+   "where": "Cooling practice",
+   "what": "a blade stops: time until 100 K too hot",
+   "before": "76 s",
+   "one_ship": "22 s",
+   "source": "`wf_cooling_exercise_v1.json`, `wf_flight_exercises_v1.json`"
+  },
+  {
+   "where": "Cooling practice",
+   "what": "the same, until the 2,400 K limit",
+   "before": "no such limit",
+   "one_ship": "51 s",
+   "source": "`wf_cooling_exercise_v1.json`"
+  },
+  {
+   "where": "Radiators",
+   "what": "temperature of the hot blades",
+   "before": "1,800 K",
+   "one_ship": "2,227 K",
+   "source": "home_ignition.py, heat_rejection.py, mentor-facts.json, materials"
+  },
+  {
+   "where": "Radiators",
+   "what": "brightness to the eye",
+   "before": "1",
+   "one_ship": "about 16 times",
+   "source": "same; colour moves from orange to yellow-white"
+  },
+  {
+   "where": "Radiators",
+   "what": "heat the drive leaves in the ship",
+   "before": "10.5 GW",
+   "one_ship": "27.2 GW",
+   "source": "`wf_cooling_exercise_v1.json`, mentor-facts.json"
+  },
+  {
+   "where": "Engine pages",
+   "what": "jet power",
+   "before": "209 TW",
+   "one_ship": "545 TW",
+   "source": "mentor-facts.json, story_ignite.py, story_fortress.py"
+  },
+  {
+   "where": "Engine pages",
+   "what": "fusion power",
+   "before": "261 TW",
+   "one_ship": "681 TW",
+   "source": "science_values.py"
+  },
+  {
+   "where": "Fuel pages and tanks",
+   "what": "helium-3 aboard",
+   "before": "4,124 t",
+   "one_ship": "6,321 t",
+   "source": "FUEL_SYSTEM.md, fuel_storage.py, tank names and signs"
+  },
+  {
+   "where": "Fuel pages and tanks",
+   "what": "deuterium aboard",
+   "before": "2,754 t",
+   "one_ship": "4,221 t",
+   "source": "FUEL_SYSTEM.md, fuel_storage.py, tank names and signs"
+  },
+  {
+   "where": "Fuel pages and tanks",
+   "what": "hydrogen aboard",
+   "before": "3,663 t",
+   "one_ship": "0 t",
+   "source": "FUEL_SYSTEM.md, fuel_storage.py, tank names and signs"
+  },
+  {
+   "where": "Fuel pages and tanks",
+   "what": "helium-3 flow",
+   "before": "0.44 kg/s",
+   "one_ship": "1.17 kg/s",
+   "source": "fuel_system.py, pipe bores"
+  },
+  {
+   "where": "Fuel pages and tanks",
+   "what": "deuterium flow",
+   "before": "0.30 kg/s",
+   "one_ship": "0.78 kg/s",
+   "source": "fuel_system.py, pipe bores"
+  },
+  {
+   "where": "Rings",
+   "what": "turning mass of both rings",
+   "before": "330 t (370 t with corridors)",
+   "one_ship": "473 t",
+   "source": "habitat_ring.py, rotor_sizing, habitat_mentor.py"
+  },
+  {
+   "where": "Steering",
+   "what": "half turn on the small jets, at departure",
+   "before": "110 min",
+   "one_ship": "156 min",
+   "source": "attitude.py, Manual (the helm turns at a chosen 0.6 deg/s)"
+  }
+ ]
+}

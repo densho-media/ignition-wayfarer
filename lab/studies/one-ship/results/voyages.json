@@ -1,0 +1,203 @@
+{
+ "how": "fly.gd in a copy of the game project, main 288b27c, Godot 4.7.2, no ship model",
+ "before": {
+  "promised": {
+   "ARROKOTH": {
+    "days": 50.67,
+    "burn_days": 25.012,
+    "coast_days": 0.0,
+    "propellant_t": 4225.537,
+    "peak_km_s": 2862.2
+   },
+   "CERES": {
+    "days": 12.95,
+    "burn_days": 6.275,
+    "coast_days": 0.0,
+    "propellant_t": 1202.781,
+    "peak_km_s": 744.6
+   },
+   "JUPITER": {
+    "days": 16.442,
+    "burn_days": 8.02,
+    "coast_days": 0.0,
+    "propellant_t": 1511.552,
+    "peak_km_s": 939.6
+   },
+   "LUNA_YARD": {
+    "why": "You are here."
+   },
+   "MARS": {
+    "days": 4.855,
+    "burn_days": 2.381,
+    "coast_days": 0.0,
+    "propellant_t": 461.719,
+    "peak_km_s": 276.0
+   },
+   "MERCURY": {
+    "days": 7.228,
+    "burn_days": 3.46,
+    "coast_days": 0.0,
+    "propellant_t": 682.413,
+    "peak_km_s": 420.3
+   },
+   "NEPTUNE": {
+    "days": 41.982,
+    "burn_days": 20.607,
+    "coast_days": 0.0,
+    "propellant_t": 3587.437,
+    "peak_km_s": 2384.5
+   },
+   "OORT": {
+    "days": 1203.627,
+    "burn_days": 38.563,
+    "coast_days": 1125.076,
+    "propellant_t": 6064.638,
+    "peak_km_s": 4460.9
+   },
+   "PLUTO": {
+    "days": 47.637,
+    "burn_days": 23.504,
+    "coast_days": 0.0,
+    "propellant_t": 4006.587,
+    "peak_km_s": 2692.1
+   },
+   "SATURN": {
+    "days": 24.585,
+    "burn_days": 12.081,
+    "coast_days": 0.0,
+    "propellant_t": 2208.107,
+    "peak_km_s": 1394.8
+   },
+   "URANUS": {
+    "days": 34.216,
+    "burn_days": 16.766,
+    "coast_days": 0.0,
+    "propellant_t": 2989.019,
+    "peak_km_s": 1946.7
+   },
+   "VENUS": {
+    "why": "The Sun is in the way. The way opens in 6 days."
+   }
+  },
+  "flown": {
+   "JUPITER": {
+    "ends": "PORT",
+    "days": 16.585,
+    "propellant_t": 1521.3,
+    "days_home": 15.386
+   },
+   "MARS": {
+    "ends": "PORT",
+    "days": 5.094,
+    "propellant_t": 457.6,
+    "days_home": 4.77
+   },
+   "PLUTO": {
+    "ends": "PORT",
+    "days": 46.248,
+    "propellant_t": 4184.9,
+    "days_home": 41.527
+   }
+  }
+ },
+ "one_ship": {
+  "promised": {
+   "ARROKOTH": {
+    "days": 37.618,
+    "burn_days": 18.557,
+    "coast_days": 0.0,
+    "propellant_t": 5330.392,
+    "peak_km_s": 3852.9
+   },
+   "CERES": {
+    "days": 9.656,
+    "burn_days": 4.699,
+    "coast_days": 0.0,
+    "propellant_t": 1538.448,
+    "peak_km_s": 1001.9
+   },
+   "JUPITER": {
+    "days": 12.265,
+    "burn_days": 5.997,
+    "coast_days": 0.0,
+    "propellant_t": 1932.268,
+    "peak_km_s": 1266.9
+   },
+   "LUNA_YARD": {
+    "why": "You are here."
+   },
+   "MARS": {
+    "days": 3.613,
+    "burn_days": 1.774,
+    "coast_days": 0.0,
+    "propellant_t": 590.744,
+    "peak_km_s": 371.6
+   },
+   "MERCURY": {
+    "days": 5.416,
+    "burn_days": 2.609,
+    "coast_days": 0.0,
+    "propellant_t": 878.545,
+    "peak_km_s": 567.3
+   },
+   "NEPTUNE": {
+    "days": 31.229,
+    "burn_days": 15.341,
+    "coast_days": 0.0,
+    "propellant_t": 4543.079,
+    "peak_km_s": 3211.6
+   },
+   "OORT": {
+    "days": 1186.077,
+    "burn_days": 21.281,
+    "coast_days": 1142.727,
+    "propellant_t": 5999.923,
+    "peak_km_s": 4460.9
+   },
+   "PLUTO": {
+    "days": 35.371,
+    "burn_days": 17.443,
+    "coast_days": 0.0,
+    "propellant_t": 5058.515,
+    "peak_km_s": 3623.9
+   },
+   "SATURN": {
+    "days": 18.294,
+    "burn_days": 8.994,
+    "coast_days": 0.0,
+    "propellant_t": 2809.722,
+    "peak_km_s": 1879.7
+   },
+   "URANUS": {
+    "days": 25.464,
+    "burn_days": 12.493,
+    "coast_days": 0.0,
+    "propellant_t": 3794.39,
+    "peak_km_s": 2621.9
+   },
+   "VENUS": {
+    "why": "The Sun is in the way. The way opens in 12 days."
+   }
+  },
+  "flown": {
+   "JUPITER": {
+    "ends": "PORT",
+    "days": 12.393,
+    "propellant_t": 1949.1,
+    "days_home": 11.459
+   },
+   "MARS": {
+    "ends": "PORT",
+    "days": 3.837,
+    "propellant_t": 586.1,
+    "days_home": 3.547
+   },
+   "PLUTO": {
+    "ends": "PORT",
+    "days": 34.4,
+    "propellant_t": 5305.1,
+    "days_home": 30.267
+   }
+  }
+ }
+}

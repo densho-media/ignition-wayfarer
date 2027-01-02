@@ -1,0 +1,136 @@
+# Changes that turn the WSI-1.1 ledger rows into the one ship's ledger. Tonnes. study.py adds the rows it can calculate itself (marked `from`).
+# class: LEDGER (a released row), CALCULATED, ESTIMATE, OPEN. low and high bound the value.
+
+[[remove]]
+items = ["drive_package"]
+why = "The Fiji Crown's own rows replace the lump."
+
+[[remove]]
+items = ["PSA: FE members (bypass HM, by family)", "PSA: explicit joints and fittings (Ti-6Al-4V)", "Hardening members SH-01..10"]
+why = "The outer frame's calculation sized the whole ship structure again, hardening members included; its total replaces all three."
+
+[[remove]]
+items = ["circ001@ring_A", "circ001@ring_B"]
+why = "The corridors are inside the finished rings' 473 t."
+
+[[remove]]
+items = ["habitat_pressure_structure@ring_A", "habitat_pressure_structure@ring_B", "life_support_garden_medical@ring_A", "life_support_garden_medical@ring_B",
+         "water_radiation_shielding@ring_A", "water_radiation_shielding@ring_B", "PSA: rotating ring structure (2 rings)"]
+why = "These rows are the 330 t turning allowance; the finished rings' 473 t hold it."
+
+[[remove_production]]
+item = "fortress_f_net"
+why = "1,061.5 t reserved for the braced core, tank compartments, equipment mounts and burn stays. The outer frame uses the whole reserve; the last three were never drawn."
+
+[[remove_production]]
+item = "cradle"
+why = "The engine frame of the outer frame carries the engines where the cradle stood (#79: the frame replaces the cradle row)."
+
+[[moved]]
+row = "power_computers_steering_comms"
+paid_by = "power_computers_steering_comms (not rotating today)"
+
+[[moved]]
+row = "workshop_spares_cargo"
+paid_by = "workshop_spares_cargo (not rotating today)"
+
+[[moved]]
+row = "food_consumables"
+paid_by = "food_consumables (not rotating today)"
+
+[[add]]
+item = "stern shield: supports, port and cowl frames in C/SiC, strike net"
+t = 11.59
+low = 9.9
+high = 20.0
+class = "ESTIMATE"
+source = "whole-ship-dust-protection (#66): supports 3.78, cowl frames 6.0, net 0.14; reconciled-wayfarer (#79): +1.67. The drawn frames are envelopes, not walls."
+x_m = -188.0
+
+[[add]]
+item = "Bow Shield closure, telescope arms and stern lance, net of the old telescope wells"
+t = 7.4
+low = -0.83
+high = 15.58
+class = "ESTIMATE"
+source = "reconciled-wayfarer (#79), middle of its band; stern lance 2.9 to 3.4 t inside it (eye-lance-modes)"
+x_m = 171.0
+
+[[add]]
+item = "two front layers, their frames, seven lances and the larger shield, net of today's layer"
+t = 34.19
+low = 30.0
+high = 45.0
+class = "CALCULATED"
+source = "front-protection, form G: layers 6.0, frames 8.7, lances 13.2, shield growth 6.8, less 0.5"
+x_m = 200.0
+
+[[add]]
+item = "near front layer built from the same plates as the far one"
+t = 1.9
+low = 1.0
+high = 2.5
+class = "CALCULATED"
+source = "349 plates per layer as drawn, 0.62 kg/m2 on both layers"
+x_m = 190.0
+
+[[add]]
+item = "rim cover and turret sleeves, net of the old ring"
+t = 0.61
+low = 0.4
+high = 1.2
+class = "CALCULATED"
+source = "front-protection, braking.json: 2.62 + 1.29 - 3.30"
+x_m = 171.0
+
+[[add]]
+item = "spare front plates with their racks"
+t = 1.14
+low = 0.8
+high = 1.5
+class = "CALCULATED"
+source = "60 plates and racks (front-protection, plate_magazine)"
+x_m = 165.0
+
+[[add]]
+item = "film of the dust guns, one filling"
+t = 3.1
+low = 0.0
+high = 6.2
+class = "ESTIMATE"
+source = "front-protection; the guns themselves are inside forward_impact_shielding (about 16 t as drawn, 26 t before)"
+x_m = 171.0
+
+[[add]]
+item = "six scouts"
+t = 2.9
+low = 1.5
+high = 6.0
+class = "ESTIMATE"
+source = "drawn bodies r 0.55 x 1.7 m at 300 kg/m3; no study gives a mass"
+x_m = 172.0
+
+[[add]]
+item = "helm room"
+t = 2.6
+low = 1.5
+high = 4.0
+class = "ESTIMATE"
+source = "helm_room design note, 2.6 t"
+x_m = 76.0
+
+[[add]]
+item = "suit room with its stands"
+t = 1.2
+low = 0.8
+high = 2.0
+class = "ESTIMATE"
+source = "drum of 2.7 m and 13 m3 at 25 kg/m2, 0.4 t of stands; no study gives a mass. The suits are in operating_inventory."
+x_m = 101.0
+
+[open]
+"R3 fittings" = "110 t are booked; with flange ends the same fittings need 192 t (hardening-reconcile). Could add 82 t."
+"ring pressure walls" = "The rings need about 121 t of pressure structure against 90 t booked, corridor walls perhaps 21 t more (habitat-bays); inside the rings' band 436 to 513 t."
+"braced core for hard burns" = "1.5 g, 3 g and 10 g have no structure any more. The reserve that held it is used by the outer frame, which is sized for 46.1 MN only."
+"dust gun stores, robots' entries, drone stations, frame coatings" = "Drawn or planned, no mass; expected below 5 t together."
+"vapour loop" = "493 t for the hotter radiators is a scaling rule (fda3.hot_upgrade), not a design."
