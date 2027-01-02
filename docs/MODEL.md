@@ -2757,7 +2757,7 @@ Beside the package `wf_ring_provisions.json` stand a 36 h coupled proof and a 60
 reproduce both at relative 10⁻⁹ (native check `ring_provisions`). The machine panels' one live ring carries it in the service log (`WfProvisionedServices`).
 Tests: `tests/test_ring_provisions.py` (14).
 
-**Refuge life (SYS-005, shown nowhere yet).** `src/wayfarer/refuge_life.py` keeps twelve people in the sealed storm refuge with the ship dark: 53.1 m³ of air, oxygen
+**Refuge life (SYS-005).** `src/wayfarer/refuge_life.py` keeps twelve people in the sealed storm refuge with the ship dark: 53.1 m³ of air, oxygen
 from bottles, carbon dioxide into lithium hydroxide, heat and damp into the water wall (88 m², 19.5 t), drinking water, food and the 72 kWh store. Laws and
 rates are those of SYS-001, SYS-003 and the life-support rows; the rest, its sources, ranges and OPEN list: `data/refuge_life.toml` (PROTOTYPE).
 Stores for 72 h (the owner's rows): 30.2 kg of oxygen, 47.8 kg of lithium hydroxide for 36 kg of CO₂, 90 kg of water, 65.9 kg of food. **The cold of the wall is a store too:**
@@ -2769,6 +2769,10 @@ a shut oxygen valve after 6.7 h. Six people with the stores of twelve are stoppe
 pass 120 h. One of the two power modules gives 39 h, or 117 h for fan, air watch and wall pump alone. A day more for twelve takes 10.1 kg of oxygen, 15.9 kg of lithium hydroxide,
 30 kg of water and 22 kg of food, and a wall no warmer than 14 °C (9.7 °C with poor contact); the power then ends at 94 h unless something sleeps.
 `godot/scripts/systems/refuge_life.gd` (`WfRefugeLife`) must reproduce the packaged proof at relative 10⁻⁹; the native check `refuge_life` also replays all nine cases. Tests: `tests/test_refuge_life.py` (6).
+**Shown in four panels (#456, not yet in the room):** water wall, air unit, store of power, storm watch. Less water in the wall (`refuge_wall.py`, August 1972 near
+the Earth, marrow) means 17 to 274 mSv and 129 h of cold with the full 20 cm, 47 to 365 and 97 h with 15, 110 to 557 and 65 h with 10, 256 to 1,223 and 33 h with 5,
+915 to 4,962 and no cold without any. So the wall could lose a quarter and still be cool for 72 h. The upper end is over NASA's 250 mSv even with a full wall, because nothing is counted along
+the open spine bore (OPEN, RAD-STORM). Near Jupiter the storm outlasts the stores (82 h to its last hundredth), but there a person outside gets 144 mSv at most.
 
 **Deadship DS-2C "Borrowed Air" and DS-3 "Dark Bus" (training challenges, unscored).** Both run on SYS-003 through one scenario machine,
 `src/wayfarer/ship_ops.py` (`Run`), mirrored by `godot/scripts/deadship/ship_ops.gd` (`WfShipOps`). The scenarios

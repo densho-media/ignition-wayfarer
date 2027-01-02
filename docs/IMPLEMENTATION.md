@@ -742,6 +742,14 @@ checkpoints of that pair come out the same. Nothing in the game calls it yet. Th
 `godot --headless --path godot --script res://scripts/systems/verify_radiation_storm.gd -- <package>`; `python3 src/wayfarer/radiation_storm.py`
 prints every dose beside the published ones.
 
+**Refuge machines (#456).** The storm refuge has four panels of its own in `scripts/machines/refuge/`: water wall, air unit, store of power and storm watch,
+with their pictures in `pictures/refuge_*.gd`. Nothing in a visit opens them yet. To hang them in the room, make one `WfRefugePanels` (layer, live ring), hang a
+`WfMachineSign` on each machine's `bay` and call `open(index)`; the models load with the first panel. They are no files of `bays/`, because they do not
+live on the rings' state: all four share one `WfRefugeStay` on `WfRefugeLife`, and wall and watch read `WfRadiationStorm`. A panel begins with the door just
+shut and keeps nothing when it closes; the rings go on meanwhile. What less water in the wall means comes ready from `refuge_wall.py`, which only asks the two
+models (`wf_refuge_wall.json`). Check: `scenes/refuge_machines_check.tscn` (WF_GODOT_REFUGE_MACHINES) goes through every lever, story and part by the
+keys, or with `-- --touch --upright` by a finger; `--shots=<dir>` saves the pictures and needs `--fixed-fps 60`.
+
 **Food (#387).** `bays/food_*.gd` are the culture bay (A 225°), leaf and fruit farm (255°), staple farm (270°), mushroom bay (285°) and pantry (300°).
 They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. `WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
 its own. Its `join()` turns the live ring to the layout "farms" as soon as one of these bays stands in the ship: ring A's Garden lamps rest, salad and
