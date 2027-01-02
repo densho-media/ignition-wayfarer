@@ -345,7 +345,8 @@ def trunk_elements(s, scheme=None):
             if hi-lo >= 15.0:
                 out.append(element(f'Trunk_Fit_Frame_{i}_{j}', 'SPACER', 'ring frame carrying the replaceable trunk wall panels', 'ENGINEERING_FLEXIBLE',
                                    'frame', 'xarc', x=(x-w/2, x+w/2), rho=(tr-p['frame_depth_m'], tr), phi=(lo, hi)))
-    return out
+    import spine_ways
+    return spine_ways.past_ways(s, out)
 
 
 def crew_transfer_radial(x, r, deg):

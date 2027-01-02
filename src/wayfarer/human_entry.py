@@ -319,7 +319,8 @@ def trunk_fixtures(s):
     out.append(dict(name='Crew_Trunk_Arrest_Rail_Brackets', shape='rods', role='fall-arrest rail bracket', radius=r*.7,
                     segments=[(R(x, ra+rr, L['th']), R(x, tr, L['th'])) for p0, p1 in L['rail_pieces'] for x in (p0+.05, p1-.05)]))
     out += hatch_fixtures(s)
-    return out
+    import spine_ways
+    return spine_ways.past_ways(s, out)
 
 
 def hatch_fixtures(s):
@@ -854,7 +855,9 @@ def route(s):
                     stops.append((q['key'], [(point((x0+(x1-x0)*i/m, -R, 0.0)), point((x0+(x1-x0)*i/m, R-H, 0.0))) for i in range(m+1)])); x0 = x1
                 out[f'{tag}{k}' if n == 0 else f'{tag}{order[n-1]}-{tag}{k}']['stops'] = stops
     r = refuge_station(s); sg = 1 if s['human_entry']['refuge_panel_deg'] >= 0 else -1; n = 36
-    rise = lambda d: [(2, (r['x'], 0.0, 0.0))]+[('R', crew_transfer.radial(r['x'], r['circulation_r'], r['th']+d*math.pi*i/n)) for i in range(n+1)]
+    import spine_ways
+    over_door = spine_ways.way_over_open_refuge_door_m()
+    rise = lambda d: [(2, (r['x'], 0.0, 0.0))]+[('R', crew_transfer.radial(r['x'], r['circulation_r']+over_door, r['th']+d*math.pi*i/n)) for i in range(n+1)]
     out['R'] = dict(path=entry+rise(sg), walk=[])
     aft = max(x for x in (rot['x']+v['port_u'] for rot, v, _ in map(lambda j: vestibule_station(s, j), s['human_entry']['vestibule_rotors'])) if x < r['x'])
     out['E'] = dict(path=[(2, (aft, 0.0, 0.0))]+rise(-sg), walk=[])

@@ -625,8 +625,13 @@ def pose_transfer(s, value=1.0, sync=None):
     helm = bpy.data.objects.get('HELM_CTRL')
     if helm is not None:
         helm['hatch_open'] = float(value); helm.update_tag(); bpy.data.objects['Helm_Hatch_Hinge'].update_tag()
+    import spine_ways
+    for door in spine_ways.doors(s):
+        control = bpy.data.objects[f'SPINE_WAY_{door.upper()}_CTRL']
+        control['open'] = float(value)
+        control.update_tag()
     for obj in bpy.data.objects:
-        if obj.get('kind') in ('transfer_closure', 'transfer_drum'):
+        if obj.get('kind') in ('transfer_closure', 'transfer_drum', 'hatch_hinge'):
             obj.update_tag()
 
 

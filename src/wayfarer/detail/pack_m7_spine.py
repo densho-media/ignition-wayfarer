@@ -255,6 +255,7 @@ def trunk_elements(s):
     import crew_transfer as ct
     import human_entry as he
     import route_fitout as rf
+    import spine_ways
     q = s['production']['entry']; R, X0, X1 = rf.trunk_extent(s); at = lambda x, r, a: ct.radial(x, r, a); out = []
     keep = trunk_keepouts(s); gap = math.degrees(q['seam_m']/R)
     for b, (a0, a1) in enumerate(trunk_bays(s), 1):
@@ -264,7 +265,7 @@ def trunk_elements(s):
             n = max(1, math.ceil((p1-p0)/q['panel_max_deg']))
             for i in range(n):
                 lo, hi = p0+(p1-p0)*i/n, p0+(p1-p0)*(i+1)/n
-                if not opening_clear(s, R, a0, a1, lo, hi):
+                if not opening_clear(s, R, a0, a1, lo, hi) or spine_ways.patch_in_mouth(s, R, a0, a1, lo, hi):
                     continue
                 deck = 160.0 <= (lo+hi)/2 % 360.0 <= 200.0
                 out += pd.clad_bay('M7.TRK', f'TRK_B{b}_P{k}_{i+1}', at, R, a0, a1, lo, hi, q, 'panel_service' if deck else 'panel_inhabited')
