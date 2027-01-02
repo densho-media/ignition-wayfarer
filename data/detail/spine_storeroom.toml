@@ -1,0 +1,276 @@
+# Detail pack spine_storeroom (docs/MODULES.md): the ship's spare parts in the two racks of the storeroom beside the crew trunk (issue #453).
+# Switched off until the storeroom opens (#459). Every value is a PROTOTYPE choice; the weights are estimates from size and material, for #459 to book.
+# A whole front plate is 5 m wide and passes no hatch: the whole ones stay in the three racks behind the shield, here are pieces that close a hole in one.
+[pack]
+module = "WF-SPINE"
+version = 1
+scope = "pack"
+enabled = false
+maturity = "L4_VISUAL_CANDIDATE"
+status = "PROTOTYPE"
+evidence_ref = "general_storeroom"
+detail_class = "PRODUCTION"
+inspect = ["hull", "route"]
+summary = "Spare parts of the whole ship in the storeroom's racks: each part has a place of its own that shows when it is gone, behind nets and latches, the heavy ones at the aft wall."
+
+[assembly."SPN.STORE"]
+anchor = "WF-SPINE.SERVICE.ORIGIN"
+zone = "storeroom, racks along both long walls"
+classes = ["ENGINEERING_FLEXIBLE", "ARTISTIC"]
+envelope_min = [76.60, -0.13, -1.14]
+envelope_max = [79.11, 4.88, 4.47]
+
+[params]
+bed_m = 0.022
+behind_net_m = 0.010
+back_board_m = 0.008
+net_mesh_m = 0.15
+net_cord_m = 0.004
+name_height_m = 0.034
+heavy_from_kg = 30.0
+latches_per_part = 2
+latch_rated_N = 2000.0
+# The five faults of #446, and the trainings that already ask for a part: a fan in ds1_scrubber, plate and foam in ring_leak.
+must_mend = ["fault.pump", "fault.fan", "fault.membrane", "fault.converter", "fault.plate", "training.scrubber_fan", "training.ring_leak_plate", "training.ring_leak_foam"]
+
+# cell = row, segment, bay, shelf (storeroom.fixtures); places = one part each: middle along the rack to the visitor's left, front, lift above the shelf. hollow = open share of a ring's shadow; traced = the shadow follows each limb.
+[[params.spares]]
+id = "water_pump"
+title = "PUMP"
+cell = ["Outer", 1, 3, 1]
+places = [[0.0, 0.05, 0.022]]
+each_kg = 55.0
+mends = ["ring water pump"]
+
+[[params.spares]]
+id = "fan"
+title = "FAN"
+cell = ["Outer", 1, 3, 2]
+places = [[0.42, 0.10, 0.022], [0.09, 0.10, 0.022]]
+each_kg = 4.0
+mends = ["training.scrubber_fan", "small fans"]
+
+[[params.spares]]
+id = "air_wheel"
+title = "AIR WHEEL"
+cell = ["Outer", 1, 3, 2]
+places = [[-0.33, 0.06, 0.022]]
+each_kg = 11.0
+mends = ["fault.fan"]
+
+[[params.spares]]
+id = "membrane"
+title = "MEMBRANE"
+cell = ["Outer", 1, 3, 3]
+places = [[0.20, 0.010, 0.022], [0.20, 0.300, 0.250]]
+each_kg = 20.0
+mends = ["fault.membrane"]
+
+[[params.spares]]
+id = "circuit_cards"
+title = "CARDS"
+cell = ["Outer", 1, 3, 3]
+places = [[-0.38, 0.06, 0.022]]
+each_kg = 3.0
+mends = ["controls"]
+
+[[params.spares]]
+id = "hose"
+title = "HOSE"
+cell = ["Outer", 1, 3, 4]
+places = [[0.30, 0.06, 0.022], [-0.30, 0.06, 0.022]]
+each_kg = 4.0
+hollow = 0.86
+mends = ["water and coolant lines"]
+
+[[params.spares]]
+id = "converter"
+title = "CONVERTER"
+cell = ["Outer", 1, 4, 1]
+places = [[0.355, 0.05, 0.022]]
+each_kg = 40.0
+mends = ["fault.converter"]
+
+[[params.spares]]
+id = "cooling_pump"
+title = "COOLING PUMP"
+cell = ["Outer", 1, 4, 1]
+places = [[-0.21, 0.08, 0.022]]
+each_kg = 38.0
+mends = ["fault.pump", "ring cooling loops"]
+
+[[params.spares]]
+id = "shield_piece"
+title = "SHIELD PIECE"
+cell = ["Outer", 1, 4, 2]
+places = [[0.28, 0.05, 0.022], [0.28, 0.135, 0.022], [0.28, 0.22, 0.022], [-0.28, 0.05, 0.022], [-0.28, 0.135, 0.022], [-0.28, 0.22, 0.022]]
+front_plate_side_m = 0.255
+mends = ["fault.plate"]
+
+[[params.spares]]
+id = "trace_filter"
+title = "TRACE FILTER"
+cell = ["Outer", 1, 4, 3]
+places = [[0.35, 0.06, 0.022], [-0.09, 0.06, 0.022]]
+each_kg = 6.0
+mends = ["air unit's trace filter"]
+
+[[params.spares]]
+id = "valve"
+title = "VALVE"
+cell = ["Outer", 1, 4, 3]
+places = [[-0.42, 0.06, 0.022]]
+each_kg = 9.0
+mends = ["pipe lines"]
+
+[[params.spares]]
+id = "hatch_seal"
+title = "HATCH SEAL"
+cell = ["Outer", 1, 4, 4]
+places = [[0.37, 0.06, 0.022], [0.0, 0.06, 0.022], [-0.37, 0.06, 0.022]]
+each_kg = 0.9
+hollow = 0.66
+mends = ["doors and hatches"]
+
+[[params.spares]]
+id = "dust_filter"
+title = "DUST FILTER"
+cell = ["Outer", 1, 1, 4]
+places = [[0.28, 0.05, 0.022], [0.28, 0.12, 0.022], [0.28, 0.19, 0.022], [-0.28, 0.05, 0.022], [-0.28, 0.12, 0.022], [-0.28, 0.19, 0.022]]
+each_kg = 1.2
+mends = ["corridor air"]
+
+[[params.spares]]
+id = "battery"
+title = "BATTERY"
+cell = ["Inner", 1, 1, 1]
+places = [[0.19, 0.012, 0.022], [-0.19, 0.012, 0.022]]
+each_kg = 30.0
+mends = ["survival power"]
+
+[[params.spares]]
+id = "leak_plate"
+title = "LEAK PLATE"
+cell = ["Inner", 1, 1, 2]
+places = [[0.18, 0.05, 0.022], [0.06, 0.11, 0.022], [-0.06, 0.17, 0.022], [-0.18, 0.23, 0.022]]
+each_kg = 5.7
+mends = ["training.ring_leak_plate"]
+
+[[params.spares]]
+id = "foam"
+title = "FOAM"
+cell = ["Inner", 1, 1, 3]
+places = [[0.27, 0.05, 0.022], [0.0, 0.05, 0.022], [-0.27, 0.05, 0.022]]
+each_kg = 2.5
+mends = ["training.ring_leak_foam"]
+
+[[params.spares]]
+id = "cable"
+title = "CABLE"
+cell = ["Inner", 1, 1, 4]
+places = [[0.0, 0.06, 0.022]]
+each_kg = 12.0
+mends = ["power lines"]
+
+[[params.spares]]
+id = "tool_chest"
+title = "TOOL CHEST"
+cell = ["Inner", 1, 2, 1]
+places = [[0.0, 0.05, 0.022]]
+each_kg = 32.0
+mends = ["every repair"]
+
+[[params.spares]]
+id = "helmet"
+title = "HELMET"
+cell = ["Inner", 1, 2, 2]
+places = [[0.19, 0.06, 0.022]]
+each_kg = 4.0
+mends = ["space suit"]
+
+[[params.spares]]
+id = "gloves"
+title = "GLOVES"
+cell = ["Inner", 1, 2, 2]
+places = [[-0.20, 0.10, 0.022]]
+each_kg = 1.2
+traced = true
+mends = ["space suit"]
+
+[[params.spares]]
+id = "suit_gas"
+title = "SUIT GAS"
+cell = ["Inner", 1, 2, 3]
+places = [[0.24, 0.08, 0.022], [0.0, 0.08, 0.022], [-0.24, 0.08, 0.022]]
+each_kg = 1.6
+mends = ["space suit"]
+
+[[params.spares]]
+id = "suit_seals"
+title = "SUIT SEALS"
+cell = ["Inner", 1, 2, 4]
+places = [[0.20, 0.06, 0.022], [-0.20, 0.06, 0.022]]
+each_kg = 0.3
+hollow = 0.3
+mends = ["space suit"]
+
+[[params.spares]]
+id = "suit_battery"
+title = "SUIT BATTERY"
+cell = ["Inner", 2, 1, 1]
+places = [[0.18, 0.06, 0.022], [-0.18, 0.06, 0.022]]
+each_kg = 6.5
+mends = ["space suit", "drones"]
+
+[[params.spares]]
+id = "wrench"
+title = "WRENCH"
+cell = ["Inner", 2, 1, 2]
+places = [[0.22, 0.10, 0.022]]
+each_kg = 1.5
+traced = true
+mends = ["every repair"]
+
+[[params.spares]]
+id = "driver"
+title = "DRIVER"
+cell = ["Inner", 2, 1, 2]
+places = [[-0.12, 0.10, 0.022]]
+each_kg = 2.2
+traced = true
+mends = ["every repair"]
+
+[[params.spares]]
+id = "cutter"
+title = "CUTTER"
+cell = ["Inner", 2, 1, 3]
+places = [[0.20, 0.10, 0.022]]
+each_kg = 1.8
+traced = true
+mends = ["every repair"]
+
+[[params.spares]]
+id = "tape"
+title = "TAPE"
+cell = ["Inner", 2, 1, 3]
+places = [[-0.15, 0.10, 0.022]]
+each_kg = 0.4
+mends = ["every repair"]
+
+[[params.spares]]
+id = "lamp"
+title = "LAMP"
+cell = ["Inner", 2, 1, 4]
+places = [[0.0, 0.05, 0.022], [0.0, 0.18, 0.105], [0.0, 0.31, 0.188]]
+each_kg = 1.6
+mends = ["rooms and farms"]
+
+[materials]
+st_cord = [0.20, 0.42, 0.40, 0.80, 0.0]
+st_foam = [0.075, 0.085, 0.095, 0.90, 0.0]
+st_plate = [0.66, 0.65, 0.61, 0.42, 0.4]
+st_core = [0.30, 0.25, 0.19, 0.75, 0.0]
+st_pleat = [0.86, 0.85, 0.80, 0.85, 0.0]
+st_seal = [0.10, 0.28, 0.34, 0.70, 0.0]
+st_suit = [0.86, 0.87, 0.88, 0.70, 0.0]
+st_grip = [0.18, 0.20, 0.23, 0.65, 0.0]
