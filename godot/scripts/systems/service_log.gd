@@ -3,6 +3,7 @@ extends RefCounted
 ## Event-ordered time for the ring services (src/wayfarer/service_log.py, which explains the order, the steps and the marks): the runtime
 ## copy, in the same order of operations. A log of what people and faults do, played on WfRingServices with every step ending exactly
 ## where something happens. Live play, replay, reload and any time warp end in the same bits. It knows nothing of games or input.
+## With a quiet clock (quiet_clock()) it passes whole hours while nothing changes, as src/wayfarer/ship_state.py and ring_strides.py do.
 
 const STEP_S := 300.0
 const CROSSING_S := 1e-3
@@ -16,11 +17,13 @@ const TIMED_LIMITS := 4
 const RANGE_K := 8.0
 const OVERLOAD := 16
 const GUARDS := 20
+const CAREFUL_UNTIL_S := "careful_until_s"     # of a state under a quiet clock: short steps until then
 const OPERATIONS := {"fail": 1, "repair": 1, "move": 2, "switch": 3, "isolate": 3, "shed": 1, "economy": 2, "occupants": 2, "fusion": 1, "restart": 0,
 	"tie": 1, "reset": 1, "open": 1, "converter": 2, "provide": 1}          # operation -> number of arguments
 
 var rs: WfRingServices
 var step_s := STEP_S
+var quiet := {}                     # quiet_clock(), or empty: then no step is longer than step_s
 var entries: Array = []             # [ship time, order number, operation, arguments ...]
 var orders_given := 0
 var now_s := 0.0
@@ -32,13 +35,19 @@ var events: Array:
 	get:
 		return play.events
 
-func _init(model: WfRingServices, st := {}, longest_step_s := STEP_S) -> void:
+func _init(model: WfRingServices, st := {}, longest_step_s := STEP_S, hours_when := {}) -> void:
 	rs = model
 	step_s = longest_step_s
+	quiet = hours_when
 	var first := copy_state(st if not st.is_empty() else rs.start())
 	now_s = float(first["t_s"])
 	marks = [{"applied": 0, "events": 0, "st": first}]
 	_play_from(marks[0], [])
+
+## When the rings pass whole hours: `clock` is [clock] of data/ship_state.toml, `headache_co2` the share at which heads ache.
+static func quiet_clock(clock: Dictionary, headache_co2: float) -> Dictionary:
+	return {"stride_s": float(clock["quiet_stride_s"]), "after_change_s": float(clock["careful_after_change_s"]), "within_K": float(clock["careful_within_K"]),
+		"co2_above": float(clock["careful_co2_share"]) * headache_co2}
 
 ## Logs an operation at a ship time, which may lie in the past or ahead; returns its order number, or -1 when it cannot be logged.
 func add(t_s: float, operation: String, arguments := []) -> int:
@@ -68,8 +77,7 @@ func advance_to(t_s: float, max_steps := -1) -> bool:
 
 ## The next moment something happens by itself, as far as the step ahead shows; INF while it is quiet.
 func next_event_s() -> float:
-	if play.attempt == null:
-		play.attempt = Attempt.new(rs, play.st, step_s)
+	play.look_at_the_next_step()
 	return play.attempt.end_s if play.attempt.ends_in_crossing else INF
 
 ## The model's state now, a copy: exactly what an entry at this moment would meet.
@@ -92,7 +100,7 @@ func state_at(t_s: float) -> Dictionary:
 		if float(marks[i]["st"]["t_s"]) <= t_s:
 			from = i
 			break
-	var look := Play.new(rs, step_s, marks[from]["st"], int(marks[from]["applied"]), [])
+	var look := Play.new(rs, step_s, quiet, marks[from]["st"], int(marks[from]["applied"]), [])
 	look.advance(entries, t_s)
 	return look.state(t_s)
 
@@ -100,7 +108,7 @@ func state_at(t_s: float) -> Dictionary:
 func save() -> String:
 	var kept := [marks[0]] if marks.size() == 1 else [marks[0], marks[-1]]
 	return Marshalls.variant_to_base64({"step_s": step_s, "now_s": now_s, "orders_given": orders_given, "entries": entries,
-		"events": play.events.slice(0, int(marks[-1]["events"])), "marks": kept, MADE_FOR: _packages()})
+		"events": play.events.slice(0, int(marks[-1]["events"])), "marks": kept, "quiet": quiet, MADE_FOR: _packages()})
 
 const MADE_FOR := "made_for"
 const PACKAGES := ["res://generated/wf_ring_services.json", "res://generated/wf_ring_provisions.json"]
@@ -122,7 +130,7 @@ static func goes_on(saved: String) -> bool:
 
 static func restore(model: WfRingServices, saved: String) -> WfServiceLog:
 	var d: Dictionary = Marshalls.base64_to_variant(saved)
-	var log := WfServiceLog.new(model, d["marks"][0]["st"], d["step_s"])
+	var log := WfServiceLog.new(model, d["marks"][0]["st"], d["step_s"], d.get("quiet", {}))
 	log.entries = d["entries"]
 	log.orders_given = d["orders_given"]
 	log.marks = d["marks"]
@@ -141,7 +149,7 @@ static func copy_state(st: Dictionary) -> Dictionary:
 	return out
 
 func _play_from(mark: Dictionary, happened: Array) -> void:
-	play = Play.new(rs, step_s, mark["st"], int(mark["applied"]), happened)
+	play = Play.new(rs, step_s, quiet, mark["st"], int(mark["applied"]), happened)
 	since_mark = 0
 
 func _keep_mark() -> void:
@@ -164,6 +172,7 @@ static func _changed(before: PackedFloat64Array, after: PackedFloat64Array) -> b
 class Play:
 	var rs: WfRingServices
 	var step_s := 0.0
+	var quiet := {}
 	var st := {}
 	var applied := 0
 	var events: Array = []
@@ -171,9 +180,10 @@ class Play:
 	var answered := false           # the switchboard's answer at the last boundary is already among the events
 	var steps := 0
 
-	func _init(model: WfRingServices, longest_step_s: float, from: Dictionary, entries_applied: int, happened: Array) -> void:
+	func _init(model: WfRingServices, longest_step_s: float, hours_when: Dictionary, from: Dictionary, entries_applied: int, happened: Array) -> void:
 		rs = model
 		step_s = longest_step_s
+		quiet = hours_when
 		st = WfServiceLog.copy_state(from)
 		applied = entries_applied
 		events = happened
@@ -187,7 +197,7 @@ class Play:
 			if attempt == null:
 				if max_steps >= 0 and steps >= max_steps:
 					return false
-				attempt = Attempt.new(rs, st, step_s)
+				look_at_the_next_step()
 			var entry_s := float(entries[applied][0]) if applied < entries.size() else INF
 			_answer()
 			if to_s < minf(entry_s, attempt.end_s):
@@ -199,6 +209,30 @@ class Play:
 			steps += 1
 			if on_boundary.is_valid():
 				on_boundary.call()
+		return true
+
+	## Tries the step ahead: a whole hour where it is quiet, else one of step_s at most. Where an hour does not suit, the rest of that hour is passed
+	## in short steps, and the state says so, so that every play of the log decides alike.
+	func look_at_the_next_step() -> void:
+		if attempt != null:
+			return
+		if is_quiet():
+			var hour_ends_s := (floorf(float(st["t_s"]) / float(quiet["stride_s"]) + 1e-9) + 1.0) * float(quiet["stride_s"])
+			var hour := Stride.new(rs, st, hour_ends_s)
+			if hour.holds:
+				attempt = hour
+				return
+			st[CAREFUL_UNTIL_S] = hour_ends_s
+		attempt = Attempt.new(rs, st, step_s)
+
+	## Nothing changed lately and nothing is near a limit (Ship._must_be_careful of ship_state.py).
+	func is_quiet() -> bool:
+		if quiet.is_empty() or float(st["t_s"]) < float(st.get(CAREFUL_UNTIL_S, 0.0)) or not bool(st["fusion"]) or not st["breaker"].values().all(func(closed): return closed):
+			return false
+		for ring in WfRingServices.RINGS:
+			var rr: Dictionary = st["ring"][ring]
+			if float(rr["T"]) > float(rs.p["T_max"]) - float(quiet["within_K"]) or rs.x_co2(float(rr["T"]), float(rr["m_c"])) > float(quiet["co2_above"]):
+				return false
 		return true
 
 	func state(now_s: float) -> Dictionary:
@@ -220,6 +254,8 @@ class Play:
 			var e: Array = entries[applied]
 			var refusal := _operate(str(e[2]), e.slice(3))
 			st["log"].clear()
+			if not quiet.is_empty():
+				st[CAREFUL_UNTIL_S] = float(st["t_s"]) + float(quiet["after_change_s"])
 			if refusal != "":
 				events.append([e[0], "refused", e[1]])
 			applied += 1
@@ -441,3 +477,130 @@ class Attempt:
 			low = high
 			before = after
 		return INF
+
+
+## The step to the end of a quiet hour (src/wayfarer/ring_strides.py, which explains it): the state at which the same equations balance at its end.
+class Stride extends Attempt:
+	const TOLERANCE_K := 1e-9
+	const TOLERANCE_KG := 1e-10
+	const NUDGE_K := 1e-4
+	const NUDGE_KG := 1e-5
+	const ROUNDS := 40
+	const HALVINGS := 12
+
+	var holds := false              # false: this stretch needs the short steps
+
+	func _init(model: WfRingServices, from: Dictionary, ends_s: float) -> void:
+		super(model)
+		start_s = float(from["t_s"])
+		end_s = ends_s
+		h = ends_s - start_s
+		st = from.duplicate()
+		st["breaker"] = from["breaker"].duplicate()
+		st["trips"] = []
+		st["log"] = []
+		rs.before_step(st)
+		plan = rs.settle(st)
+		if not st["trips"].is_empty():
+			return
+		y0 = rs.pack_y(st)
+		flows = rs.flows_over(st, plan, h)
+		var balanced := y0.duplicate()
+		for kr in WfRingServices.RINGS.size():
+			var ring: String = WfRingServices.RINGS[kr]
+			var given: Dictionary = flows["given"][ring] if not flows.is_empty() else {"heat_W": 0.0, "vapour": 0.0, "co2": 0.0}
+			var ends := _balance(ring, given)
+			var co2_kg := _co2_kg(ring, given)
+			if ends.is_empty() or co2_kg <= 0.0:
+				return
+			balanced[kr * Y] = ends[0]
+			balanced[kr * Y + 1] = ends[1]
+			balanced[kr * Y + 2] = co2_kg
+		k0 = _slope(balanced)
+		k1 = k0
+		y1 = WfRingServices._axpy(y0, h, k0)
+		holds = range(3).all(func(j): return y1[STORES + j] >= 0.0) and Array(y1).all(is_finite)
+
+	func cut(at_s: float) -> Attempt:
+		var shorter := Stride.new(rs, st, at_s)
+		return shorter if shorter.holds else Attempt.new(rs, st, at_s - start_s).cut(at_s)
+
+	func write_to(to: Dictionary) -> Array:
+		rs.unpack_y(to, y1)
+		if not flows.is_empty():
+			rs.take_in(to, flows, y0, h)
+		to["t_s"] = end_s
+		return []
+
+	## The cabin's temperature and vapour at the end, or nothing where no balance is found.
+	func _balance(ring: String, given: Dictionary) -> PackedFloat64Array:
+		var p := rs.p
+		var rr: Dictionary = st["ring"][ring]
+		var people := int(st["occ"][ring])
+		var run: Dictionary = plan["run"][ring]
+		var heat_W := people * float(p["q_sens"]) - float(given["heat_W"])
+		for e in rs.equipment:
+			if str(e["id"]) != "HP" and WfRingServices._powered(run, e["id"]):
+				heat_W += float(e["W"])
+		var vapour_kg_s := people * float(p["g_w"]) + float(given["vapour"])
+		var T := float(rr["T"])
+		var m_w := float(rr["m_w"])
+		var pumps := int(WfRingServices._powered(run, "P1")) + int(WfRingServices._powered(run, "P2"))
+		if not (WfRingServices._powered(run, "CHX") and WfRingServices._powered(run, "HP") and pumps > 0):
+			return PackedFloat64Array([T + h * heat_W / float(p["C"]), m_w + h * vapour_kg_s])
+		var supply_K := rs.supply(st, ring)
+		var C := float(p["C"])
+		var T_before := T
+		var m_w_before := m_w
+		var missing := func(at_K: float, at_kg: float) -> Off:
+			var c := rs.coil(at_K, at_kg, true, pumps, true, supply_K)
+			return Off.new(at_K - T_before - h * (heat_W - float(c["Q_s"])) / C, at_kg - m_w_before - h * (vapour_kg_s - float(c["cond"])))
+		var off: Off = missing.call(T, m_w)
+		for _round in ROUNDS:
+			var by_T: Off = missing.call(T + NUDGE_K, m_w)
+			var by_w: Off = missing.call(T, m_w + NUDGE_KG)
+			var a := (by_T.heat - off.heat) / NUDGE_K
+			var c := (by_T.water - off.water) / NUDGE_K
+			var b := (by_w.heat - off.heat) / NUDGE_KG
+			var d := (by_w.water - off.water) / NUDGE_KG
+			var determinant := a * d - b * c
+			if determinant == 0.0:
+				return PackedFloat64Array()
+			var step_K := (b * off.water - d * off.heat) / determinant
+			var step_kg := (c * off.heat - a * off.water) / determinant
+			var nearer: Off = null
+			for _halving in HALVINGS:
+				var tried: Off = missing.call(T + step_K, m_w + step_kg) if m_w + step_kg > 0.0 else null
+				if tried != null and tried.size() < off.size():
+					nearer = tried
+					break
+				step_K *= 0.5
+				step_kg *= 0.5
+			if nearer == null:
+				return PackedFloat64Array([T, m_w]) if off.is_nothing() else PackedFloat64Array()
+			T += step_K
+			m_w += step_kg
+			off = nearer
+			if off.is_nothing():
+				return PackedFloat64Array([T, m_w])
+		return PackedFloat64Array()
+
+	func _co2_kg(ring: String, given: Dictionary) -> float:
+		var removal_s := float(rs.p["k_m3_s"]) / float(rs.p["V_m3"]) if WfRingServices._powered(plan["run"][ring], "CO2") else 0.0
+		return (float(st["ring"][ring]["m_c"]) + h * (int(st["occ"][ring]) * float(rs.p["g_c"]) - float(given["co2"]))) / (1.0 + h * removal_s)
+
+
+## What a tried balance of a cabin is off by, in kelvin and kilograms.
+class Off:
+	var heat := 0.0
+	var water := 0.0
+
+	func _init(off_K: float, off_kg: float) -> void:
+		heat = off_K
+		water = off_kg
+
+	func size() -> float:
+		return absf(heat) + absf(water)
+
+	func is_nothing() -> bool:
+		return absf(heat) < Stride.TOLERANCE_K and absf(water) < Stride.TOLERANCE_KG

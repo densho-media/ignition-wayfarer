@@ -90,7 +90,7 @@ func _physics_process(dt: float) -> void:
 
 ## Begins a new flight: "voyage" (moored at the Luna Yard) or "training" (the flight check's path from the Earth parking orbit to Mars).
 func fly(kind: String) -> void:
-	flight = WfFlightModel.new().setup(WfFlightModel.load_scenario()) if kind == "training" else WfVoyage.new().setup(WfVoyage.load_voyage())
+	flight = WfFlightModel.new().setup(WfFlightModel.load_scenario()) if kind == "training" else WfRingVoyage.or_without().setup(WfVoyage.load_voyage())
 	flight_held = false
 
 func flight_kind() -> String:

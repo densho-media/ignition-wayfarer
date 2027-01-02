@@ -502,6 +502,9 @@ timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/e
 python3 src/wayfarer/ring_services.py; python3 src/wayfarer/ship_ops.py [ds2c|ds3]   # SYS-003's normal state and proof; every reference case's outcome
 python3 src/wayfarer/ring_provisions.py [<out.json>]   # SYS-004: water, waste and food for twelve, area per person, what the cooler carries; or the package
 timeout -s KILL 120 godot --headless --path godot --script res://scripts/systems/verify_ring_provisions.gd [-- <folder>]   # WF_GODOT_RING_PROVISIONS (both proofs)
+python3 src/wayfarer/rings_under_way.py <folder>   # #443: the rings' months on a voyage for the game's package (about 13 s); docs/SHIP_STATE.md
+timeout -s KILL 120 godot --headless --path godot --script res://scripts/systems/verify_rings_under_way.gd [-- <folder>]   # WF_GODOT_RINGS_UNDER_WAY
+timeout -s KILL 120 godot --headless --path godot --script res://scripts/flight/check_ring_voyage.gd -- --with-living-rings   # WF_GODOT_RING_VOYAGE
 python3 src/wayfarer/refuge_life.py [<out.json>]   # SYS-005: twelve people in the sealed refuge: stores, what runs out first, failures, ranges (about 25 s); or the package
 timeout -s KILL 120 godot --headless --path godot --script res://scripts/systems/verify_refuge_life.gd [-- <folder>]   # WF_GODOT_REFUGE_LIFE (the proof and every case)
 python3 lab/studies/deadship/ds3_sensitivity.py   # lab study (not the build): PROTOTYPE power values and a what-if hull path, one at a time (about 5 min)
@@ -516,7 +519,7 @@ hangs it otherwise. Godot's version comes from `WAYFARER_GODOT` (default `/snap/
 
 **Package.** `runtime-export` exports `wayfarer.glb` + `manifest.json` (COAST) and `wayfarer_docked.glb` + `manifest_docked.json`
 (DOCKED, with the characters asset appended in memory: the `Characters` group, records with `layer` and `scene`), the rig
-`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the rings' water, waste and food `wf_ring_provisions.json` and its cases `wf_ring_provisions_cases.json` (`ring_provisions.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
+`wf_sim_rig.json`, the learning stations `wf_learning.json` (`learning_stations.py`), the engineer's places `wf_habitat_mentor.json` (`habitat_mentor.py`), the crew's rounds `wf_crew_routines.json` (`crew_routines.py`), the service log's cases `wf_service_log_cases.json` (`service_log.py`), the rings' water, waste and food `wf_ring_provisions.json` and its cases `wf_ring_provisions_cases.json` (`ring_provisions.py`), the limits of the rings on a voyage `wf_rings_under_way.json` and its cases `wf_rings_under_way_cases.json` (`rings_under_way.py`), the route and `wf_first_ignition_timeline.json`. The manifests record source-code and input hashes, Git
 revision/dirty state, Blender version, node provenance, exclusions, triangle count, measured bounds, package checksums, `look` (changed
 materials, light count) and per emitter `light` (class, colour, energy, range, emitter centre). Geometry uses metres and Blender's glTF
 basis `(x,y,z) -> (x,z,-y)`: bow +X, dorsal +Y. The rig keeps its canonical Blender coordinates and declares them; unknown physics stays

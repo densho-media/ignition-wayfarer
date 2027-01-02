@@ -2754,7 +2754,7 @@ per m² averaged over the day. The water loop needs no makeup while the dryer ru
 the missing oxygen would take, which is OPEN and not drawn. The farm lamps pass what a ring's one 16 kW heat pump can carry: with the Garden and Lab
 lights off, ring B holds its bay, ring A only with the wheat dark. In an empty ring the plants use up the CO₂ and stop.
 Beside the package `wf_ring_provisions.json` stand a 36 h coupled proof and a 60-day one (`wf_ring_provisions_cases.json`); `godot/scripts/systems/ring_provisions.gd` (`WfRingProvisions`) must
-reproduce both at relative 10⁻⁹ (native check `ring_provisions`). The machine panels' one live ring carries it in the service log (`WfProvisionedServices`).
+reproduce both at relative 10⁻⁹ (native check `ring_provisions`). The machine panels' one live ring carries it in the service log (`WfProvisionedServices`), and on a voyage, switched off for visitors, for months (docs/SHIP_STATE.md).
 Tests: `tests/test_ring_provisions.py` (14).
 
 **Refuge life (SYS-005, shown nowhere yet).** `src/wayfarer/refuge_life.py` keeps twelve people in the sealed storm refuge with the ship dark: 53.1 m³ of air, oxygen

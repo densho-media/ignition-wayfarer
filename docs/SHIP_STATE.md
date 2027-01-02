@@ -2,7 +2,7 @@
 
 One clock and one state for everything that ages on a voyage: flight, hot loop and blades, electric supply, both habitat rings with their
 provisions, spare parts and faults. `src/wayfarer/ship_state.py` joins the models that exist and repeats none of them; its choices stand in
-`data/ship_state.toml`. The game does not run it yet. All values are PROTOTYPE unless a link says PHYSICS.
+`data/ship_state.toml`. In the game only the rings follow it so far, switched off for visitors. All values are PROTOTYPE unless a link says PHYSICS.
 
 | Part | Its one calculation | In the game |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ provisions, spare parts and faults. `src/wayfarer/ship_state.py` joins the model
 | Rings | `ring_services.py` | `ring_services.gd` |
 | Spare parts | counted in the storeroom, `data/detail/spine_storeroom.toml` | none yet |
 | Water, waste, food | `ring_provisions.py` | `ring_provisions.gd` |
-| Hour strides of the rings | `ring_strides.py` | none yet |
+| Hour strides of the rings | `ring_strides.py` | `service_log.gd` (`Stride`), switched off |
 
 ## The clock
 
@@ -32,12 +32,26 @@ Measured in the cloud on one CPU core; a phone is not measured.
 | Step | Python | Game scripts, no graphics |
 | --- | --- | --- |
 | Both rings, 300 s | 0.36 ms | 0.70 ms |
-| Both rings, one hour | 0.52 ms | not written; about 1 ms if the same ratio holds |
+| Both rings, one hour | 0.52 ms | 0.9 ms |
 | Flight, one step under way / in orbit | | 0.051 / 0.041 ms |
 
-A year is 8,760 hours of the rings, about 9 s of calculation in the game at that ratio, or some 1,100 pictures of 8 ms. The same year in orbit
+A year is 8,760 hours of the rings, about 9 s of calculation in the game, or some 1,100 pictures of 8 ms. The same year in orbit
 takes 525,600 flight steps of 60 s and about 21 s, so the flight, not the rings, sets the pace there. `ship_state.py --year` flies it in Python: every
 ledger closes within 4e-11 of its scale. Hour strides stay within about 1 % of the stocks and 0.4 K of the temperatures of 300 s steps over 14 days.
+
+## The rings in the game
+
+`WfRingVoyage` (`flight/ring_voyage.gd`, #443) flies the helm's voyage and carries both rings along. It is off for visitors; `--with-living-rings` switches it on.
+
+- The flight goes first, the rings follow to its mission time in the same picture, and both share the 8 ms. At the Yard only the visitor's own
+  time passes in the rings, so a wait for a departure does not empty the stores (PROTOTYPE).
+- The clock slows when water or food run short, and stands before the step that would harm people. A page shows the ring, why, and the way to the
+  bay that helps; the other way out is the last port, whose rings come back with it.
+- A machine panel looks ahead on a copy at its own pace. What the visitor does there happens to the rings; the days it skips do not.
+- `src/wayfarer/rings_under_way.py` flies five voyages of the rings in Python: half a year, clogged membranes, a stopped carbon dioxide trap, a stopped
+  heat pump, an empty store. The game holds their stocks within a share of 2e-4 and 0.001 K and stops for the same people within 300 s, the
+  module's step (check `rings_under_way`). Check `ring_voyage` flies to Saturn and stays, 40 days, at 1,000,000x and 100,000x: the same bits.
+- Without fresh membranes ring B has one day of clean water left on day 61, with the farms full. Half a year needs a swap in each ring about every 40 days.
 
 ## Links
 
