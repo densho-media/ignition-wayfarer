@@ -23,7 +23,7 @@ Everything that only the owner can decide, each with the recommendation. Nothing
 | 9 | **First Ignition story** (#25, A1 to A5), with the 6.0 or 6.35 year mission | Author's choice; no day number becomes canon before it |
 | 10 | **Ring corridors** (CIRC-001): make the built circulation canon or reject it | Canon; it has been built on since 2026-10 |
 | 11 | **Placed mass model** as the source of centre of mass and inertia for the simulation rig (B02) | Yes, after #439 |
-| 12 | **Main airlock fitting** 2.2 to 2.5 m outside, hull opening 1.5 to 1.65 m (D04) | Yes, if the Safe Heart check (#449) confirms it on today's ship |
+| 12 | **Main airlock fitting** 2.2 to 2.5 m outside (D04), or the opening between trunk and airlock widened to 1.10 m instead (#449) | The 1.10 m opening; drop the larger fitting and the old forward way |
 | 13 | **A still structure from the hub to the airlock** for leaving a turning ring: handrails and hoop exist only in the game | Build it after its loads are calculated |
 | 14 | **Suit, drones and boots as Y155 equipment:** suit life support values, companion drone, its N₂ working case, refill and transport drones, dock cartridge, magnetic boots and walkway | Adopt as PROTOTYPE equipment; operational flight EVA stays on HOLD |
 | 15 | **Drone interface** GU-SIF (DGT-012) and the nine drone body forms (DGT-017) | Accept as prototypes, then run the placement study (I04) |
@@ -128,11 +128,13 @@ Gaps of the production configuration. Those that a production check reports are 
 No full rescue chain passes yet; studies release no opening, door, pin or rating.
 - [ ] **D02 Care in the rings.** Coverage passes (24 of 24). Open: 3-D litter sweep with attendants, anchor and capstan ratings, suited
   casualties (stabilize in place), medical acceptance of limits and postures (also XP-3). The pressure-suit route keeps the crew tubes.
-- [ ] **D03 Second exit from the refuge (#455).** Topology decided: side gallery and antechamber with two opposed plugs. Open: leaf and
-  dog ratings and seals (pressure flight HOLD), the water jacket, routing past survival reserve 1, the suited casualty (+0.021 m).
-- [ ] **D04 Forward way SP-11, SP-12 (#449, #455).** Path decided on the older ship. Open: today's position (the airlock study still uses
-  X 134.1 m; at 100.9 m its chamber and neck cut keel arches, collar seams and the forward handrail), rescuers during the turn (+0.003 m),
-  a limp casualty, seals, dogs, pins and the 132 kN reverse load, tether loads and the rail bends at L1-A, and the geometry under spin and 1.5 g.
+- [ ] **D03 Second exit from the refuge (#455, `lab/studies/spine-heart`).** The suit rooms it led to are gone: a lock and gallery at 120° now lead back
+  into the trunk. First: the undrawn frame that carries the refuge crosses its door and the exit's start; it has to change and the structure
+  model to run again. Open: seals, latches, drives and hinges (pressure flight HOLD), the water jacket, the suited casualty, trials with
+  real people. If the trunk forward of the refuge is lost, this exit leads nowhere.
+- [ ] **D04 Forward way (#455, `lab/studies/spine-heart`).** Not needed in today's ship once the opening from trunk to airlock is 1.10 m clear
+  (decision 12). Open: place and swing of that door's leaf, seals and dogs, tether loads. The saved airlock reports still use X 134.1 m; at 100.9 m
+  the old chamber and neck cut keel arches, collar seams and the forward handrail. No casualty is moved under thrust.
 - [ ] **D05 Steps, arrest and closures under thrust. OWNER.** Newcomer step margin +0.049 m and always-held grip +0.030 to 0.033 m against
   the 0.05 m target; links above 0.206 m; two-way loads, seals and recovery for every closure family (CLOSURE-005, OD-034 to 040).
 - [ ] **D06 Integrate the chosen access forms.** After D02 to D05: only selected forms enter the generators, and the full route cases
