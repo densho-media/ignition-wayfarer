@@ -157,6 +157,7 @@ SHARED_JSON_CHECK = ['--script', 'res://scripts/check_shared_json.gd']   # #352:
 SERVICE_LOG_CHECK = ['--script', 'res://scripts/systems/verify_service_log.gd']   # #318: the training copy of the ring services
 RING_PROVISIONS_CHECK = ['--script', 'res://scripts/systems/verify_ring_provisions.gd']   # #395: water, waste and food against the module
 REFUGE_LIFE_CHECK = ['--script', 'res://scripts/systems/verify_refuge_life.gd']   # #450: the sealed refuge against the module
+REFUGE_MACHINES_CHECK = ['--fixed-fps', '60', 'res://scenes/refuge_machines_check.tscn', '--quit-after', '60000']   # #456: the refuge's four panels, without the walk
 LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
@@ -354,6 +355,10 @@ def ring_provisions_result(log):
 
 def refuge_life_result(log):
     return marked_result(log, 'WF_GODOT_REFUGE_LIFE')
+
+
+def refuge_machines_result(log):
+    return marked_result(log, 'WF_GODOT_REFUGE_MACHINES')
 
 
 def loco_result(log):
@@ -599,6 +604,8 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('service_log', [], SERVICE_LOG_CHECK, service_log_result, False),
     NativeCheck('ring_provisions', [], RING_PROVISIONS_CHECK, ring_provisions_result, False),
     NativeCheck('refuge_life', [], REFUGE_LIFE_CHECK, refuge_life_result, False),
+    NativeCheck('refuge_machines', [], REFUGE_MACHINES_CHECK, refuge_machines_result, False),
+    NativeCheck('refuge_machines_touch', [], [*REFUGE_MACHINES_CHECK, '--', '--touch', '--upright'], refuge_machines_result, False),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('assignments', [], ASSIGNMENTS_CHECK, assignments_result, True),

@@ -2,7 +2,8 @@ class_name WfEasyFlight
 extends RefCounted
 ## The easy way to fly (docs/EVA_OPERATIONS.md "Easy and real flight", package `easy_flight`, PROTOTYPE): the stick asks for a speed along
 ## the view, no stick means stop, and boots switched on near the walkway bring the astronaut down. It only commands thrust; the thrusters
-## are assumed `thruster_strength` times stronger than the published ones, and the gas is what that thrust burns.
+## are assumed `thruster_strength` times stronger than the published ones, the backpack heats its nitrogen so that it leaves
+## `heated_exhaust_times_rated` times as fast, and the gas is what that thrust burns.
 
 static var on := true
 
@@ -20,6 +21,10 @@ func flies(ctl: WfEvaControl) -> bool:
 func top_speed_m_s(body: WfEvaBody) -> float:
 	var wanted := float(spec["top_speed_m_s" if body == ops.suit else "drone_top_speed_m_s"])
 	return minf(wanted, (body.dv_left() + body.linear_velocity.length()) * float(spec["top_speed_share_of_dv"]))
+
+func exhaust_m_s(body: WfEvaBody) -> float:
+	var rated := float(ops.pkg["gas"]["ve_m_s"])
+	return rated * float(spec["heated_exhaust_times_rated"]) if on and body == ops.suit and ops.backpack.worn else rated
 
 ## One step: `push` is the wished direction (world, length up to 1). While the view turns the flight follows it gently: chasing every
 ## direction the picture sweeps through would burn the tank.
@@ -41,6 +46,44 @@ func step(ctl: WfEvaControl, push: Vector3, r_in: Vector3, view_turns := false) 
 	if push != Vector3.ZERO and view_turns:
 		accel_m_s2 *= float(spec["thrust_share_while_turning"])
 	ctl.step_velocity(wished, accel_m_s2, float(spec["settle_s"]), r_in)
+	if body == ops.suit and _pushes_against_something(body, push):
+		ctl.rest_against_it()
+
+# ---- blocked ----------------------------------------------------------------------------------------------------------------------------------
+
+const MOVED_BY_ITS_THRUST_SHARE := 0.3
+const FAINT_THRUST_M_S2 := 0.03
+const ANOTHER_WAY_COS := 0.9
+
+var _velocity_before := Vector3.ZERO
+var _asked_m_s2 := Vector3.ZERO
+var _in_vain_s := 0.0
+var _rests_s := 0.0
+var _blocked_way := Vector3.ZERO
+
+## Thrusters that move nothing only burn nitrogen: after `in_vain_s` they close, and open again on another way or after `rest_s`.
+func _pushes_against_something(body: WfEvaBody, push: Vector3) -> bool:
+	var dt := 1.0 / Engine.physics_ticks_per_second
+	var gained_m_s2 := (body.linear_velocity - _velocity_before).dot(_asked_m_s2.normalized()) / dt
+	var moves_nothing := body.contacts > 0 and _asked_m_s2.length() > FAINT_THRUST_M_S2 and gained_m_s2 < MOVED_BY_ITS_THRUST_SHARE * _asked_m_s2.length()
+	_velocity_before = body.linear_velocity
+	_asked_m_s2 = body.global_transform.basis.orthonormalized() * body.cmd_f / body.total_mass()
+	if push == Vector3.ZERO or _blocked_way != Vector3.ZERO and push.normalized().dot(_blocked_way) < ANOTHER_WAY_COS:
+		_rests_s = 0.0
+		_in_vain_s = 0.0
+		_blocked_way = Vector3.ZERO
+		return false
+	_rests_s = maxf(0.0, _rests_s - dt)
+	if _rests_s > 0.0:
+		_asked_m_s2 = Vector3.ZERO
+		return true
+	_in_vain_s = _in_vain_s + dt if moves_nothing else maxf(0.0, _in_vain_s - dt)
+	if _in_vain_s < float(spec["in_vain_s"]):
+		return false
+	_in_vain_s = 0.0
+	_rests_s = float(spec["rest_s"])
+	_blocked_way = push.normalized()
+	return true
 
 # ---- near the ship ----------------------------------------------------------------------------------------------------------------------------
 
