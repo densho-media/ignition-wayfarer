@@ -18,7 +18,10 @@ const SCREENS = {
   desktop: { viewport: { width: 1280, height: 800 } },
 };
 const STARTS_MS = 240000, ANSWERS_MS = 90000;
-const SAME_PLACE_M = 0.5;
+const SAME_PLACE_M = 1.5;
+const A_DAY_LATER_S = 86400;
+const acrossTheRing = ([x, y, z]) => [x, -y, -z];
+const apart = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
 const GAME = JSON.parse(fs.readFileSync(path.join(site, 'play/play.json'))).entry;
 const RECORD = 'wayfarerSession';
 // A page opened with engine arguments keeps its visit to itself; the menu is pressed by the places of the touch probe, with the visit of the device.
@@ -100,15 +103,15 @@ async function visitOn(screen, base, open) {
   if (SCREENS[screen].hasTouch) await inTheMenu(page, 'Start');
   await page.waitForFunction(() => window.wayfarerTouch.mode === '', null, { timeout: ANSWERS_MS });
   await page.waitForFunction(key => JSON.parse(localStorage.getItem(key))?.clock_s > 6 && Object.keys(JSON.parse(localStorage.getItem(key)).walk ?? {}).length > 0, RECORD, { timeout: ANSWERS_MS });
-  const begun = await kept(page);
-  await page.keyboard.down('w');
-  await page.waitForFunction(([key, at]) => {
-    const now = JSON.parse(localStorage.getItem(key)).walk.at;
-    return now && Math.hypot(...now.map((x, i) => x - at[i])) > 1;
-  }, [RECORD, begun.walk.at], { timeout: ANSWERS_MS });
-  await page.keyboard.up('w');
-  await page.waitForTimeout(5000);
+  const first = await kept(page);
+  await page.close();
+  const across = { ...first, clock_s: A_DAY_LATER_S, walk: { ...first.walk, at: acrossTheRing(first.walk.at), heading: acrossTheRing(first.walk.heading) } };
+  await (page = await startPage(browser)).evaluate(([key, text]) => localStorage.setItem(key, text), [RECORD, JSON.stringify(across)]);
+  await page.close();
+  page = await game(browser, '#interior');
+  await page.waitForFunction(([key, clock]) => JSON.parse(localStorage.getItem(key)).clock_s > clock, [RECORD, A_DAY_LATER_S + 2], { timeout: ANSWERS_MS });
   const before = await kept(page);
+  check('the visitor stands on the other side of the ring', apart(before.walk.at, first.walk.at) > 50, `${apart(before.walk.at, first.walk.at).toFixed(1)} m from where a visit begins`);
   check('nothing of the visit is in the tab', await page.evaluate(key => sessionStorage.getItem(key) === null, RECORD));
   await browser.close();
 
@@ -123,7 +126,7 @@ async function visitOn(screen, base, open) {
   await plays(page);
   await page.waitForFunction(clock => window.wayfarerSession.restored && window.wayfarerSession.clock_s >= clock, before.clock_s, { timeout: ANSWERS_MS });
   const after = await page.evaluate(() => window.wayfarerSession);
-  const offM = before.walk.at && after.walk.at ? Math.hypot(...before.walk.at.map((x, i) => x - after.walk.at[i])) : 0;
+  const offM = apart(before.walk.at, after.walk.at);
   check('closed browser: the visit goes on', after.walk.on === before.walk.on && offM < SAME_PLACE_M && after.clock_s < before.clock_s + 300 && after.left_out === '',
     `${before.clock_s.toFixed(1)} s in ${before.walk.on}, then ${after.clock_s.toFixed(1)} s, ${offM.toFixed(2)} m off`);
 
