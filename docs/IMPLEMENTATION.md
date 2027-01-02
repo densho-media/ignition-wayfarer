@@ -501,6 +501,8 @@ timeout -s KILL 1800 godot --headless --fixed-fps 60 --path godot res://scenes/e
 python3 src/wayfarer/ring_services.py; python3 src/wayfarer/ship_ops.py [ds2c|ds3]   # SYS-003's normal state and proof; every reference case's outcome
 python3 src/wayfarer/ring_provisions.py [<out.json>]   # SYS-004: water, waste and food for twelve, area per person, what the cooler carries; or the package
 timeout -s KILL 120 godot --headless --path godot --script res://scripts/systems/verify_ring_provisions.gd [-- <folder>]   # WF_GODOT_RING_PROVISIONS (both proofs)
+python3 src/wayfarer/refuge_life.py [<out.json>]   # SYS-005: twelve people in the sealed refuge: stores, what runs out first, failures, ranges (about 25 s); or the package
+timeout -s KILL 120 godot --headless --path godot --script res://scripts/systems/verify_refuge_life.gd [-- <folder>]   # WF_GODOT_REFUGE_LIFE (the proof and every case)
 python3 lab/studies/deadship/ds3_sensitivity.py   # lab study (not the build): PROTOTYPE power values and a what-if hull path, one at a time (about 5 min)
 python3 tools/web_check.py <site> --out <dir> --part training [--training systems|deadship|airflow|shared-air[-purge|-separate|-separate-late|-nocontain]|borrowed-air[-pump|-relocate|-cannibalize]|dark-bus[-dark-b|-economy|-keep-garden|-short]] [--no-touch] [--rotate] [--desktop WxH]   # in Chrome, every action by the player's key or touch button; --rotate turns the phone upright mid-run
 timeout -s KILL 120 godot --headless --path godot --script res://scripts/check_route.gd    # WF_GODOT_ROUTE (route playback against all rows)
@@ -726,6 +728,12 @@ counts for itself and is compared with that run in the check. A machine with a m
 | `ring_match.py`, `systems/ring_match.gd` (`WfRingMatch`), `[match]` in `data/ring_trim.toml` | the two rings against each other: the heavier ring's extra momentum turns the ship until water in the lighter ring or a slower heavier ring takes it away. One state for the balance bays of both rings; without a visitor the pumps keep them matched |
 
 Their bays are the packs `ring_a_balance` and `ring_a_safety` (docs/MODULES.md).
+
+**Radiation storm (#451).** `radiation_storm.py` computes the doses from `data/radiation_storm.toml` and packs them as `wf_radiation_storm.json`;
+`WfRadiationStorm` (`systems/radiation_storm.gd`) only adds up stays from place to place. `load_package(storm, distance)` returns null unless the
+checkpoints of that pair come out the same. Nothing in the game calls it yet. The model alone is checked with
+`godot --headless --path godot --script res://scripts/systems/verify_radiation_storm.gd -- <package>`; `python3 src/wayfarer/radiation_storm.py`
+prints every dose beside the published ones.
 
 **Food (#387).** `bays/food_*.gd` are the culture bay (A 225°), leaf and fruit farm (255°), staple farm (270°), mushroom bay (285°) and pantry (300°).
 They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. `WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
