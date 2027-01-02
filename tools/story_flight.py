@@ -8,6 +8,7 @@ from html import escape as esc
 from pathlib import Path
 from wos import SIM_NAME
 
+import science_values as values
 import story_fold
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +84,7 @@ def build(hum, out_dir, revision, built, page):
                    f'<td class="num">{x["y_cross_km"]:.0f} km</td><td>{"clears by" if x["clears"] else "hit, short by"} {abs(x["clear_m"]) / 1e3:.0f} km</td>'
                    f'<td class="num">{x["lowest_capability"]:.2f}</td><td>{"pilot" if x["pilot_extended"] else "flight computer" if x["guardian"] else "nobody"}</td>'
                    f'<td class="num">{x["propellant_t"]:.0f} t</td><td class="num">{100 * x["peak_structure_use"]:.0f} %</td></tr>' for x in d['runs'])
+    today, full_MN = values.ship(), values.engines_full_push_MN()
     ships = ''.join(f'<option value="{k}"{" selected" if k == "fortress_f" else ""}>{esc(v["name"])}</option>' for k, v in C.items())
     body = f'''<header><p class="eyebrow">Simulation · ship and pilot</p><h1>{SIM_NAME["flight"]}</h1>
 <p class="lead">Fly Wayfarer out of the path of a debris cloud from the pilot's couch. The ship sets the acceleration, the acceleration sets what your body can do, and what you can still do sets what the ship does next. It is a what-if, not part of the official design.</p></header>
@@ -115,8 +117,8 @@ def build(hum, out_dir, revision, built, page):
 <p><b>Turning is not changing course.</b> The ship first rotates a quarter turn: its nose points across the corridor, but it still moves the way it did. Only thrust along the new
 direction changes the velocity, and only velocity held over time moves the path. A 356 m ship turns slowly, because its ends may feel at most {A["lateral_end_g"]:g} g sideways
 (radiator blades and rings): a quarter turn takes about half a minute {cls("THEORY")}.</p>
-<p><b>The structure decides what thrust is allowed.</b> Today's ship flies at 0.14 to 0.37 g; its outer beams would also carry the engines' full
-46 MN, about 0.3 g with full tanks. Only a research version with a
+<p><b>The structure decides what thrust is allowed.</b> Today's ship flies at {today["start_g"]:.2f} to {today["home_g"]:.2f} g; its outer beams would also carry the engines' full
+{full_MN:.0f} MN, about {full_MN * 1e3 / today["departure_t"] / values.G0:.1f} g with full tanks. Only a research version with a
 braced core and a surge reserve flies 3 g for an hour or 10 g for a minute {cls("FICTION")}; the emergency costs {nat["propellant_t"]:.0f} to {stk["propellant_t"]:.0f} t of
 reaction mass and loads the core to about {100 * nat["peak_structure_use"]:.0f} % of its limit, the ramp's dynamic load included.</p>
 <p><b>The body decides who flies.</b> At 10 g a natural pilot on the couch keeps a capability of about {nat["lowest_capability"]:.2f}: conscious, but below the {d["operate_cap"]:g} the model

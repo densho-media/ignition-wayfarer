@@ -348,11 +348,13 @@ def ship_numbers(spec):
     import first_ignition
     import habitat_ring
     import operating_point
+    import ship_record
+    spec = ship_record.flown(spec)
     op = operating_point.report(spec)
     fi = first_ignition.result(spec)
     burn = op['operating_point']
     mission = op['mission']
-    return {'op': op, 'fi': fi, 'burn': burn, 'mission': mission, 'spin_g': habitat_ring.floor_gravity_g(spec), 'floor_r': habitat_ring.floor(spec),
+    return {'spec': spec, 'op': op, 'fi': fi, 'burn': burn, 'mission': mission, 'spin_g': habitat_ring.floor_gravity_g(spec), 'floor_r': habitat_ring.floor(spec),
             'dv_m_s': burn['delta_v_m_s'], 've_m_s': burn['exhaust_velocity_m_s']}
 
 
@@ -2724,10 +2726,8 @@ def lab_ship(spec):
             'length_m': spec['ship']['length']['value']}
 
 
-# The Fiji Crown production candidate (FDA Phase VI) lives on its own branch until its release review (issue #21), so its numbers
-# cannot be read from main: they are quoted here with the commit that holds them, and the page labels them CANDIDATE.
-FIJI_CROWN = {'commit': '5ec0568', 'report': 'lab/studies/fiji-drive-architecture/phase6/REPORT_P6.md', 'four_burn_c': 0.0157,
-              'district_t': 1100}
+# The report of the Fiji Crown production candidate (FDA Phase VI), at the commit the page links; its numbers come from the configurations.
+FIJI_CROWN = {'commit': '5ec0568', 'report': 'lab/studies/fiji-drive-architecture/phase6/REPORT_P6.md'}
 EMERGENCY_G = 10            # the design case of issue #27: an emergency acceleration, no duration and no sustained capability implied
 
 
@@ -2744,6 +2744,7 @@ def targets_section(spec, revision):
     hg = json.loads((ROOT / 'lab/studies/human-acceleration/results/human_g.json').read_text())['headline']
     reg = {e['id']: e for e in tomllib.loads((ROOT / 'data/technology_register.toml').read_text()).get('technology', [])}
     fc = FIJI_CROWN
+    fiji = json.loads((ROOT / spec['fiji_crown']['configurations']).read_text())['configurations'][spec['fiji_crown']['selected_configuration']]
     fc_link = f'{REPO}/blob/{fc["commit"]}/{fc["report"]}'
     reg_link = f'{REPO}/blob/{revision}/data/technology_register.toml'
     mass = f'{min(nat["propellant_t"], stack["propellant_t"]):.0f}–{max(nat["propellant_t"], stack["propellant_t"]):.0f} t'
@@ -2756,8 +2757,8 @@ def targets_section(spec, revision):
       <dt>What our models reach</dt>
       <dd>The <a href="studies/wsi-architecture/">ship shown today</a> carries the propellant for {v} c with the drive as designed, and that
         drive is itself fiction.</dd>
-      <dd>With the <a href="{fc_link}" rel="noopener">four-engine Fiji Drive</a> ({fc["district_t"]:,} t with its frame) the study reached
-        <strong>{fc["four_burn_c"]} c</strong> on a full return, close to the target but not proof of it. One way, {v} c works.</dd>
+      <dd>With the <a href="{fc_link}" rel="noopener">four-engine Fiji Drive</a> ({fiji["district_t"]:,.0f} t with its frame) the study reached
+        <strong>{fiji["verdicts"]["four_burn_v_c"]:.4f} c</strong> on a full return, close to the target but not proof of it. One way, {v} c works.</dd>
       <dt>Fiction</dt>
       <dd>The Fiji Drive is a declared advance beyond today's technology: <a href="fusion/">where its energy goes</a>.
         In today's physics its machinery takes {science_values.fiji_radiation_gap():,.0f}× the radiation it is allowed.
@@ -2804,6 +2805,7 @@ RESEARCH_ANCHORS = 'state targets target-speed target-acceleration records goal 
 def main_page(site, spec, engine, entries, dropped, problem, revision, built, play=True, lab2=None, seq=None, vertex=False):
     import story_lab
     n = ship_numbers(spec)
+    spec = n['spec']
     b, m, fi = n['burn'], n['mission'], n['fi']
     sh = spec['ship']
     ve_c = n['ve_m_s'] / C

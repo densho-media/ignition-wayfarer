@@ -18,7 +18,8 @@ model. Studies there that keep an older ship say so in their header.
 **Which ship the numbers describe.** One ship: body 355.99 m, departure 16,356 t, dry 5,815 t, the WSI-1.1 ledger that the code flies.
 The engines drawn on it are the Distributed Fiji Crown, whose own ledger is heavier (18,811 t, "Distributed Fiji Crown" below). The
 decided ship carries that drive and heavier rings in its mass; the change of the flown ledger is goal #439, and until it lands every
-mass, flight time and load below is the 16,356 t ship. `lab/studies/one-ship` holds the comparison.
+mass, flight time and load below is the 16,356 t ship. `ship_record.py` is where the code
+reads them ("The ship record" below). `lab/studies/one-ship` holds the comparison.
 
 ## Blender development previews
 
@@ -829,6 +830,17 @@ the rig. It is data for the flight animation; it changes no geometry.
   source, degraded modes and the plume boundary stay `known = false` in the JSON's `unknown` block. The durations and release thresholds
   stay with S4, S6, S7 and 20!E25:E26.
 
+## The ship record
+
+`src/wayfarer/ship_record.py` is the one place the ship's figures are read from: masses, propellant by kind, push, exhaust speed, hot-loop
+limits and ring masses, each row with its source and status (`python3 src/wayfarer/ship_record.py [configuration]` prints it). It types no figure;
+every row reads the file that owns it. `FLOWN` names the ship that flies, today the released WSI-1.1 ledger; the configurations of
+`data/architecture/fiji_crown.json` can be chosen instead. `flown(s)` returns the parameters with the record's values in them, and the mission,
+mass, steering and heat calculations, the helm's data files and the website read that. Dry mass that no placed body carries yet is spread like the
+placed dry ship (its place is OPEN). The rings as built stand in the record beside the allowance that every budget still counts.
+The vertex studies, `operating_point.research_mission` and everything in `lab/` keep their own inputs. `tests/test_ship_record.py` switches the
+ship and fails when a ship figure is typed anywhere else.
+
 ## First Ignition operating point (B01)
 
 **WORKING (Claude under the owner's delegation of 2026-10-31; S&E 15 OWN-B01-OPERATING-POINT-2026-10-31 and
@@ -1007,9 +1019,10 @@ ledger gives continuous, peak and time-averaged load, load by supply level (L1 b
 (RING_COLD, WARM, LOW, HOT, TANKS), exported light and stored energy, and balances energy exactly: loops + exported + stored = electrical
 + heat lifted from the tanks. Burn heat pumps lift only the warm heat the WARM section cannot reject (work = lift x (1800/450 - 1)/0.5).
 Storage protects the black-start reserve (pulse-bank recharge plus one hour of restart services) inside the 2 MWh main battery.
-**The reserve does not fit:** it needs 2,471 kWh of the 2,000 kWh, so there is no ride-through, and the report names the failure (TODO
-F03). The 800 Wh/kg figure is pack-level (2.5 t pack, installed mass OPEN). Coast draws 3.8 MW nominal (2.5–5.8) against 3.99 MW
-generated; HIGH_THRUST 104 MW (60–148). Report `references/p1_power_loads.json`; `data/systems.toml` (`systems.py`) is the systems registry, EPS
+**The reserve does not fit:** it needs 2,471 kWh of the 2,000 kWh, so there is no ride-through, and the report names the failure (DEV-08,
+TODO F03). The 800 Wh/kg figure is pack-level (2.5 t pack, installed mass OPEN). Proactive coast is 4.0 MW nominal (2.5–6.2)
+at the generators; HIGH_THRUST 104 MW (60–148). Proposed rating, engine-off source, shedding order and store endurance:
+`lab/studies/whole-ship-power` (#441, PROTOTYPE). Report `references/p1_power_loads.json`; `data/systems.toml` (`systems.py`) is the systems registry, EPS
 and TMS first: one physical owner and one mass-budget owner per assembly (a `physics.mass_budget` line or a PROPOSED line), its load ids,
 heat loop, interfaces, failure domain, sources and maturity; OPEN masses are listed with their planning bands, never summed. Studies and
 the proposal: the ISSA workspace (Phase II in `phase2/`, Phase III in `phase3/`; archived in lab/studies/ship-systems-architecture/archive, record lab/studies/wsi-architecture). HIGH_THRUST_PROACTIVE (ISSA Phase III, DR-01 working doctrine) is the burn with defense proactive: 4.7 MW nominal, warm heat inside the WARM section, no heat-pump lift. `storage()` splits the protected reserve into pulse-bank recharge and restart services and reports it in kWh; `engagement()` takes charge/discharge efficiencies and a discharge-power limit.

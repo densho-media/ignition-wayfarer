@@ -13,6 +13,7 @@ from pathlib import Path
 import architecture
 import blade_inspection
 import operating_point
+import ship_record
 import spec
 import voyage_scenario
 
@@ -20,7 +21,6 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT/'data/simulations/wf_cooling_exercise_v1.json'
 EVA_OPERATIONS = ROOT/'data/simulations/wf_eva_ops.json'
 
-HOT_LOOP_LITHIUM_KG = 565e3
 RISE_ALLOWED_K = 100.0
 LITHIUM_FREEZES_K = 453.65
 CLOCK_WAITS_ABOVE_FREEZING_K = 25.0
@@ -58,13 +58,14 @@ def drone(s, eva):
 
 
 def exercise(s, eva):
+    s = ship_record.flown(s)
     burn = operating_point.burn(s)
     sheet_K = s['radiators']['temperature']['value']
     return dict(schema='WF_COOLING_EXERCISE', version=1, status='PROTOTYPE: a practice fault on released ship numbers; no real fault, date or crew is named',
                 classes=CLASSES,
                 heat=dict(thrust_n=voyage_scenario.ship(s)['thrust_n'], drive_W=burn['peak_absorbed_heat_W'], limit_W=burn['hot_budget_W'], sheet_K=sheet_K,
                           highest_K=sheet_K+RISE_ALLOWED_K, freezes_K=LITHIUM_FREEZES_K, clock_waits_K=LITHIUM_FREEZES_K+CLOCK_WAITS_ABOVE_FREEZING_K,
-                          lithium_kg=HOT_LOOP_LITHIUM_KG,
+                          lithium_kg=ship_record.value(s, 'hot_loop_lithium_t')*1e3,
                           lithium_J_kgK=s['vertex_engine']['structure']['lithium_cp_J_kgK']),
                 blades=blades(s), drone=drone(s, eva), flight=dict(destination=DESTINATION, burn_before_the_fault_s=BURN_BEFORE_THE_FAULT_S))
 

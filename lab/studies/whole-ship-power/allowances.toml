@@ -1,0 +1,208 @@
+# Whole-ship power (#441). Average draw over a day in W, [low, nominal, high]. Every value is a PROTOTYPE allowance of this study.
+# A room whose draw the load model already carries has W = [0, 0, 0] and names the line in covered_by.
+
+[counts]
+new_bays_ring_a = 20
+new_bays_ring_b = 21
+firm_units = 2
+
+[sources]
+eos = "EOS M 290 data sheet: 2.4 kW on average, 8.5 kW at most (eos.info)"
+melfi = "ESA fact sheet 16, MELFI: freezer rack at -80 C, 550 to 900 W"
+laundry = "NASA SBIR 2022 H3.09-1873: washes and dries 4.5 kg in 3 h at 300 W"
+judgment = "judgment, no source"
+
+[[room]]
+id = "BAY_LIGHT"
+title = "Light and signs in 41 bays"
+where = "both rings"
+W = [1230, 2460, 4920]
+priority = "NOMINAL"
+source = "judgment"
+
+[[room]]
+id = "BAY_AIR"
+title = "Small fans in 41 bays"
+where = "both rings"
+W = [410, 1030, 2050]
+priority = "ESSENTIAL"
+source = "judgment"
+
+[[room]]
+id = "FREEZERS"
+title = "One freezer in each pantry"
+where = "both rings"
+W = [550, 1450, 1800]
+priority = "NOMINAL"
+source = "melfi"
+
+[[room]]
+id = "WASH"
+title = "Showers and laundry, 2 to 4 loads a day"
+where = "both rings"
+W = [100, 400, 1000]
+priority = "NOMINAL"
+source = "laundry"
+
+[[room]]
+id = "GYM"
+title = "Belt runner"
+where = "ring A"
+W = [100, 300, 800]
+priority = "DISCRETIONARY"
+source = "judgment"
+
+[[room]]
+id = "CULTURES"
+title = "Culture bays and mushroom bay: lamps, pumps, steam"
+where = "both rings"
+W = [1000, 3500, 9000]
+priority = "DISCRETIONARY"
+source = "judgment"
+
+[[room]]
+id = "LATTICE_LAB"
+title = "Lattice lab magnets"
+where = "ring B"
+W = [200, 1000, 4000]
+priority = "DISCRETIONARY"
+source = "judgment"
+
+[[room]]
+id = "CONSOLES"
+title = "Navigation, signal room, burn deck, spin lab"
+where = "ring B"
+W = [300, 1000, 2500]
+priority = "NOMINAL"
+source = "judgment"
+
+[[room]]
+id = "ROBOCRAT"
+title = "Robocrat dock, charging"
+where = "ring B"
+W = [100, 400, 1500]
+priority = "DISCRETIONARY"
+source = "judgment"
+
+[[room]]
+id = "FARMS"
+title = "Lamps of the leaf and staple farms"
+where = "both rings"
+W = [0, 0, 0]
+priority = "DISCRETIONARY"
+covered_by = "ECLSS.GARDEN"
+source = "judgment"
+
+[[room]]
+id = "WATER_WASTE"
+title = "Membranes and dryers of the water and waste bays"
+where = "both rings"
+W = [0, 0, 0]
+priority = "MISSION"
+covered_by = "ECLSS.WATER"
+source = "judgment"
+
+[[room]]
+id = "GALLEY"
+title = "Hob, oven and soup station"
+where = "ring A"
+W = [0, 0, 0]
+priority = "NOMINAL"
+covered_by = "HAB.HOTEL"
+source = "judgment"
+
+[[room]]
+id = "FABRICATION"
+title = "Metal printer, mill and scanner, drone dock"
+where = "ring B"
+W = [0, 0, 0]
+priority = "DISCRETIONARY"
+covered_by = "MRO.DRONES_WORKSHOP"
+source = "eos"
+
+[[room]]
+id = "SHIP_BRAIN"
+title = "Ship brain"
+where = "ring B"
+W = [0, 0, 0]
+priority = "ESSENTIAL"
+covered_by = "CDH.COMPUTE"
+source = "judgment"
+
+[[room]]
+id = "CLINIC"
+title = "Clinic with scanner"
+where = "ring A"
+W = [0, 0, 0]
+priority = "ESSENTIAL"
+covered_by = "SAFETY.MEDICAL"
+source = "judgment"
+
+[[room]]
+id = "SPINE_AIR"
+title = "Fans and air cleaning in trunk, refuge, storeroom, helm, suit room and airlock"
+where = "spine"
+W = [300, 800, 2000]
+priority = "ESSENTIAL"
+source = "judgment"
+
+[[room]]
+id = "SPINE_LIGHT"
+title = "Spine lights"
+where = "spine"
+W = [200, 600, 1500]
+priority = "NOMINAL"
+source = "judgment"
+
+[[room]]
+id = "HELM"
+title = "Helm consoles and displays"
+where = "spine"
+W = [500, 1500, 3000]
+priority = "MISSION"
+source = "judgment"
+
+[[room]]
+id = "SUITS_AIRLOCK"
+title = "Suit charging and drying, airlock and dock standby"
+where = "spine"
+W = [250, 800, 3000]
+priority = "NOMINAL"
+source = "judgment"
+
+[shedding]
+steps = [
+  { id = "COMFORT", title = "Garden, workshop, comfort, laundry", priorities = ["DISCRETIONARY", "NOMINAL"], ids = [], note = "no harm for a day; a long dark costs the harvest" },
+  { id = "COOLERS", title = "Tank coolers", priorities = [], ids = ["TMS.CRYOCOOLERS"], note = "sealed helium-3 tanks hold 58 to 77 hours, then they vent" },
+  { id = "DUST_FIELD", title = "Dust defence field", priorities = [], ids = ["PROT.DEF_PROACTIVE"], note = "front layer and Bow Shield stay; they never need power" },
+  { id = "QUIET", title = "Everything but air, heat, computers, radio and medical", priorities = ["MISSION"], ids = [], note = "SURVIVAL_CREW of the load model; rings slow down, oxygen comes from stores" },
+]
+
+[restart]
+pack_kWh_per_unit = 500.0
+unit_start_kWh = 250.0
+pack_source = "lab/studies/ship-systems-architecture/archive/phase5/study5.py stores (R1b); integration3d/electrical3d.py storage()"
+
+[spine]
+heat_W = 10700.0
+source = "lab/studies/wsi-architecture/results/spine_thermal.json: trace heat in deep space, normally waste heat"
+
+[survival_proposal]
+depth_of_discharge = 0.85
+ring_store_t = 0.864
+refuge_store_t = 0.45
+source = "lab/studies/wsi-architecture/results/separation.json"
+endurance_h = 72.0
+packs = 3
+
+[engine_idle]
+hot_loop_keep_liquid_W = 0.25e9
+source = "data/technology_register.toml FDA-RQ-04: HOT faces at 500 K radiate about 0.25 GW"
+
+[l2_plant]
+units = 3
+unit_We = 3.5e6
+unit_reject_W = 19.04e6
+radiator_W = 46.1e6
+bulkhead_leak_W = 4.3e6
+source = "data/architecture/wsi_1_0.json equipment PWR-L2U-1..3; docs/MODEL.md Radiator; lab/studies/wsi-architecture/results/p13.json"

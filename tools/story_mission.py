@@ -167,7 +167,7 @@ the 0.25 g sizing. The drive's own 0.25 g rating needs {num(rat["max_thrust_MN"]
 calculated for that full push too; this leg keeps the gentler burn, for which its dust and braking were calculated.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Accelerate</th><th scope="col">Coast</th><th scope="col">Brake</th>
 <th scope="col">Trip</th><th scope="col">Distance</th><th scope="col">Peak thrust</th><th scope="col">Acceleration</th><th scope="col">Propellant</th>
-<th scope="col">End mass</th><th scope="col">At or below 21.77 MN</th></tr></thead><tbody>{rows}</tbody></table></div>
+<th scope="col">End mass</th><th scope="col">At or below {num(dr["cap_MN"], 2)} MN</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="meta">The flip takes {num(ref["flip_s"])} s with the engines off (a candidate timing, not verified attitude performance).
 The table shows propellant closing for one modeled leg, not that the ship survives it. The reference leg ends at {num(ref["r_end_AU"], 1)} AU, and its ship clock runs
 {num(ref["ship_clock_behind_min"], 0)} min behind the departure frame (special relativity at 0.016 c). The leg uses {energy}. Propellant left: {num(ref["propellant_left_t"])} t

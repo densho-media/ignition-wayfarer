@@ -2164,7 +2164,7 @@ def run_main(url, release, build, binary, sandbox, out, record_check, metrics, s
                                  "cap: S.summary.max_thrust_MN <= M.data.drive.cap_MN + 1e-6, overflow: document.documentElement.scrollWidth > innerWidth}; })()")
                     ok = bool(mr) and all(v for k, v in mr.items() if k != 'overflow') and not mr['overflow']
                     page.screenshot(out / 'phone_mission.png')
-                    record_check('mission leg: brakes engine first within 21.77 MN, ends at rest, scenarios switch, no overflow', ok, **(mr or {}))
+                    record_check('mission leg: brakes engine first within its push limit, ends at rest, scenarios switch, no overflow', ok, **(mr or {}))
                 else:
                     record_check('mission leg: the page starts', False)
             # Dust Protection System (DUST-6, #67): eight states from the DUST-5 track, braking engine first with the Stern Shield leading,

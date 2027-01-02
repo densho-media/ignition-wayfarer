@@ -42,6 +42,7 @@ Everything that only the owner can decide, each with the recommendation. Nothing
 | 28 | **Radiation shielding as its own colour** on the site (WEB-005); a mission clock needs a canon start date (B04) | Keep it under SHIELD; no clock until the date exists |
 | 29 | **The review release WF-R1** (2026-10) as finish line: one candidate, one integrated review, explicit acceptance (R01 to R03) | Replace it by the acceptance of programs #433 to #435, then one review of the live site |
 | 30 | **Old branches** on GitHub, and the 869 MB capture of 2026-10-19 on the workstation | Delete all except `main` and branches of open pull requests; delete the capture |
+| 31 | **Power of the whole ship** (#441, `lab/studies/whole-ship-power` O1 to O4): 7 MW with one of three units resting; coolers rest first in an emergency; 138 kWh in each ring; the engines' start store, which would weigh 986 t | Yes to the first three; the start store needs a register entry or an engine with a smaller field |
 
 ## How to work with this list
 
@@ -149,8 +150,9 @@ No full rescue chain passes yet; studies release no opening, door, pin or rating
 - [ ] **F02 Warm and cold cooling.** Heat pumps, exchangers and drain-back hardware and where they fit (SP-52); the blade channels; the
   drive's electric tap (210 MW at burnout); a buffer for 50 to 80 MW bursts; the hot coolant; coils' services past the thrust hub, their
   supports and loads (OD-024), coolant of the strike modules (OD-025).
-- [ ] **F03 Power, black start and survival (#441).** Whole-ship loads, storage, survival reserve and generation with the drive off; batteries
-  alone are no six-year source. Two failures the reports show: restarting needs 2,471 kWh against a 2,000 kWh battery (DEV-08: the
+- [ ] **F03 Power, black start and survival.** Values are proposed in `lab/studies/whole-ship-power` (#441, decision 31). Open there: 240 kW more cooler
+  heat with one loop lost, hot-loop pumping after a burn, battery output (4.3 MW against 2), fission strip heat beside hotter blades, ring heat pumps
+  (16 kW against 30), battery ageing. Batteries alone are no six-year source. Two failures the reports show: restarting needs 2,471 kWh against a 2,000 kWh battery (DEV-08: the
   architecture's store is not in the production model), and `Fuel_Tank_O5_He3` would need refilling during a burn (DEV-03: the transfer
   pumps are not in the production model either).
 - [ ] **F04 Radiator expansion. OWNER.** Wider seams or bellows, shadowing and net area once the thermal case exists (CALC-R07, OD-039,
