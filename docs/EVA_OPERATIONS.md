@@ -165,7 +165,10 @@ goes to the next stop.
   round drone and rider keeps clear in every attitude; bends become curves that are tested the same way. It passes the free astronaut at 3.4 m.
 - **Flight** (`transport_flight.gd`). One mass held on its curve, no faster than 60 % of its thrust can bend or stop it. Every change of
   speed, course and attitude burns its nitrogen. A ride is flown ahead in 0.1 s steps first and refused unless 1.2 times its nitrogen, with the way home, is on board.
-- **Refusals.** While the ship thrusts, inside the airlock, during a task, while the companion or refill drone is out, and where it does not fit.
+- **With the refill drone.** A call never waits for it to fly home. One on its way to the astronaut turns back and brings full bottles to where
+  the ride ends; only a change of bottles that has begun is finished first.
+- **Refusals.** While the ship thrusts, inside the airlock, during a task, while the companion drone is out, and where it does not fit. The map
+  then stays open and keeps the reason over the button.
 - **For repairs, later.** The bed behind the rider (1.7 × 2.0 m, 400 kg, four latches) is empty: no repair part or mission exists yet, and
   the flight does not count a load there.
 
@@ -365,7 +368,7 @@ turns, and what happens to somebody who lets go. Emergency and practice only, SI
   - finite resupply and the regulator order;
   - burn presets that cold gas cannot fly off.
 - `godot --headless --fixed-fps 60 --path godot res://scenes/eva_ops.tscn -- --check-eva-ops` (`eva_check.gd`; runtime-export check
-  `eva-ops`; the web build's native reference and the browser equivalence session) runs 85 checks in the real scene (10 of them
+  `eva-ops`; the web build's native reference and the browser equivalence session) runs 87 checks in the real scene (10 of them
   for the magnetic boots: [LOCOMOTION.md](LOCOMOTION.md)). It prints one
   `WF_GODOT_EVA_OPS` line:
   - **Physics:** momentum and angular momentum conserved, F = m a with the rocket equation at the allocation efficiency, Euler
