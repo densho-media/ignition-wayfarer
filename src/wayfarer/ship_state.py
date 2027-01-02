@@ -571,7 +571,8 @@ def samples(parts):
     calm, blade = voyages(parts)
     doc = parts['doc']
     return dict(schema=SCHEMA + '_SAMPLES', version=VERSION, source=parts['source'], notice=doc['ship_state']['notice'], links=doc['link'],
-                open=doc['open'], clock=doc['clock'], people_wait=doc['people_wait'], spares=parts['spares'], plant=doc['plant'], switch_off=doc['switch_off'], loads=parts['loads'], voyages=dict(calm=calm.told(), blade=blade.told()))
+                open=doc['open'], clock=doc['clock'], people_wait=doc['people_wait'], spares=parts['spares'], plant=doc['plant'],
+                switch_off=doc['switch_off'], loads=parts['loads'], voyages=dict(calm=calm.told(), blade=blade.told()))
 
 
 def report_year(parts):

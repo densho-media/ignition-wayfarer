@@ -165,22 +165,21 @@ class OneClock(unittest.TestCase):
 
 class People(unittest.TestCase):
     def test_ship_time_stops_before_the_air_harms_anyone_and_goes_on_after_repair(self):
-        ship = ship_at(CALM, 'arrived_mars')
-        failed = [name for name, part in ship.rings['parts'].items() if part['lru'] == 'FAN_ECLSS' and part['at'].startswith('A.')]
-        for part in failed:
-            self.assertEqual(ship.operate('part_fails', part), '')
-        ship.advance(ship.now_s + 10*ship_state.DAY_S)
-        self.assertIn(ship.waits_for, ('AIR.A', 'COOLING.A'))
-        stopped_s = ship.now_s
-        ship.advance(stopped_s + HOUR_S)
-        self.assertEqual(ship.now_s, stopped_s)
-        self.assertLess(ship.rings_now()[0]['ring']['A']['T'], PARTS['services']['T_max'] + PARTS['doc']['people_wait']['over_warm_limit_K'] + 2.0)
-        for slot in {ship.rings['parts'][part]['at'] for part in failed}:
-            self.assertEqual(ship.operate('part_replaced', slot), '')
-        ship.advance(stopped_s + 12*HOUR_S)
-        self.assertEqual(ship.waits_for, '')
-        self.assertEqual(ship.now_s, stopped_s + 12*HOUR_S)
-        self.assertLess(ship.worst_ledger(), 1e-9)
+        for fan, reason in (('A.CO2.FAN', 'AIR.A'), ('A.CHX.FAN', 'COOLING.A')):
+            ship = ship_at(CALM, 'arrived_mars')
+            self.assertEqual(ship.operate('part_fails', fan), '')
+            ship.advance(ship.now_s + 10*ship_state.DAY_S)
+            self.assertEqual(ship.waits_for, reason)
+            stopped_s = ship.now_s
+            ship.advance(stopped_s + HOUR_S)
+            self.assertEqual(ship.now_s, stopped_s)
+            self.assertLess(ship.rings_now()[0]['ring']['A']['T'],
+                            PARTS['services']['T_max'] + PARTS['doc']['people_wait']['over_warm_limit_K'] + 2.0)
+            self.assertEqual(ship.operate('part_replaced', fan), '')
+            self.assertEqual(ship.operate('part_replaced', fan), 'NO_SPARE')
+            ship.advance(stopped_s + 12*HOUR_S)
+            self.assertEqual((ship.waits_for, ship.now_s), ('', stopped_s + 12*HOUR_S))
+            self.assertLess(ship.worst_ledger(), 1e-9)
 
     def test_the_last_port_can_be_taken_up_again(self):
         ship = ship_at(CALM, 'at_the_yard')
