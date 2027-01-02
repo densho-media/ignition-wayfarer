@@ -1,10 +1,10 @@
 // The bridge between the visitor's optional route (trainee-state.js) and the pages it runs through: the visit to Luna Yard on the Build
 // page, the start pages of the walk and the spacewalk, and the simulations. It shows where the trainee is, what comes next and how to
-// skip or leave, offers the habitats and the experiments as trips beside the shift, reads from the ship session what was done aboard, leads back to the place left there, and brings the systems engineer
+// skip or leave, offers the habitats and the experiments as trips beside the shift, reads from the kept visit (visit.js) what was done aboard, leads back to the place left there, and brings the systems engineer
 // (mentor.js) when a page needs them. A visitor who never joins sees one question on the Moon, and nothing is stored.
+import './visit.js';
 import { CHECKPOINTS, SHIFT, destination, openTrainee } from './trainee-state.js';
 
-const SHIP_SESSION_KEY = 'wayfarerSession';                  // godot/scripts/session.gd writes it for this browser tab; nothing here does
 const FIRST_ABOARD = 'inspection';
 const NAMES = { luna: 'On the Moon', lift: 'Up Luna Lift', harbor: 'Through Luna Harbor', yard: 'At Luna Yard', inspection: 'Aboard, and your first inspection',
   habitats: 'The habitats', experiments: 'The experiments', flight: 'Flying the ship' };
@@ -49,11 +49,9 @@ export function stageToResume(trainee) {
 const record = value => (value && typeof value === 'object' ? value : {});
 
 // A short assignment runs on a practice ship: the visitor's own visit is the one set aside meanwhile (godot/scripts/assignments.gd).
-export function shipSession(openStorage = () => globalThis.sessionStorage) {
-  try {
-    const session = record(JSON.parse(openStorage().getItem(SHIP_SESSION_KEY)));
-    return record(session.assignments).free ?? session;
-  } catch { return {}; }
+export function shipSession(visit = globalThis.wayfarerVisit.read().visit) {
+  const kept = record(visit);
+  return record(record(kept.assignments).free ?? kept);
 }
 
 export function inspectionStepsDone(session) {
@@ -76,7 +74,7 @@ export function fliesFree(session) {
   return hasLeftTheYard(session) && session.flight.texts.phase !== 'TOW';
 }
 
-// Where the visitor left the ship in this tab: the start page, the button that goes on from there, and the place in words.
+// Where the visitor left the ship: the start page, the button that goes on from there, and the place in words.
 export function placeAboard(session) {
   const left = Object.hasOwn(ABOARD, session.perspective) ? ABOARD[session.perspective] : null;
   if (!left || session.perspective !== 'interior') return left;
@@ -199,7 +197,7 @@ export function createVisitRoute({ root, engineerRoot, siteRoot, goToStage, paus
 // ---- on a start page --------------------------------------------------------------------------------------------------------------------
 function inspectionWords(stepsDone, remembered, yard) {
   if (stepsDone.length) return `Your inspection is open: ${stepsDone.length} of ${INSPECTION_STEPS.length} steps are done. Next: ${INSPECTION_LABELS[INSPECTION_STEPS[stepsDone.length]]}.`;
-  const again = remembered ? ` Last time you got as far as “${INSPECTION_LABELS[remembered]}”. That was in another browser tab, so the shift starts from the ring again.` : '';
+  const again = remembered ? ` Last time you got as far as “${INSPECTION_LABELS[remembered]}”. That visit is no longer kept here, so the shift starts from the ring again.` : '';
   const part = yard ? `fixture ${yard.fixture}, the one you saw ${yard.scan === 'repair' ? 'repaired and scanned again' : 'scanned'} at the Yard` : 'a fixture behind the Bow Shield';
   return `The systems engineer meets you on ring A. Feel the ring’s weight, climb out of it, then suit up and send your drone to ${part}.${again}`;
 }

@@ -152,8 +152,11 @@ static func opened_by_the_page(left_from: String) -> void:
 	if asked == under_way() and (asked == "" or WfWebPage.reloaded() and not finished()):
 		return
 	if asked == "":
+		var own_visit_left_from: String = WfSession.assignments["free"]["perspective"]
 		_give_back()
-		WfSession.airlock = {}
+		WfSession.goes_on_in = own_visit_left_from if WfWebPage.goes_on(own_visit_left_from) else ""
+		if WfSession.goes_on_in == "":
+			WfSession.airlock = {}
 		return
 	if left_from != "" and not WfSession.assignments.has("free"):
 		WfSession.assignments["free"] = WfSession.visit().merged({"perspective": left_from}, true)

@@ -84,6 +84,7 @@ DEPARTURE_CHECK = ['--fixed-fps', '60', 'res://scenes/helm.tscn', '--quit-after'
 VOYAGE_CHECK = ['--script', 'res://scripts/flight/check_voyage.gd', '--']   # #202: encounter geometry and continuity of the flight itself
 FORWARD_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '120000', '--', '--check-forward', '--tour']
 HELM_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-helm']
+REFUGE_STORE_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-refuge-store', '--with-refuge-store']
 MENTOR_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-mentor']
 MACHINES_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '200000', '--', '--check-machines', '--tour']
 SENSE_ROOMS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-sense-rooms', '--tour']
@@ -92,6 +93,7 @@ LIVING_ROOMS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--',
 CREW_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '90000', '--', '--check-crew-routines']
 LAP_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-lap']
 BAYS_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-bays']
+VISIT_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-visit', '--tour']   # #442: a kept visit, whole, old and damaged
 RETURN_CHECK = ['--fixed-fps', '60', SCENE, '--quit-after', '60000', '--', '--check-return']
 RESPONSE_CHECK = ['--fixed-fps', '120', 'res://scripts/response/check_response.tscn', '--quit-after', '200000', '--']
 SPLIT_PACKS = True                # #122: the Web package as a core pack and resource packs named by their inputs; False builds one pack
@@ -154,6 +156,7 @@ SHARED_JSON_CHECK = ['--script', 'res://scripts/check_shared_json.gd']   # #352:
 SERVICE_LOG_CHECK = ['--script', 'res://scripts/systems/verify_service_log.gd']   # #318: the training copy of the ring services
 RING_PROVISIONS_CHECK = ['--script', 'res://scripts/systems/verify_ring_provisions.gd']   # #395: water, waste and food against the module
 REFUGE_LIFE_CHECK = ['--script', 'res://scripts/systems/verify_refuge_life.gd']   # #450: the sealed refuge against the module
+REFUGE_MACHINES_CHECK = ['--fixed-fps', '60', 'res://scenes/refuge_machines_check.tscn', '--quit-after', '60000']   # #456: the refuge's four panels, without the walk
 LINUX_PRESET = '''[preset.{index}]
 
 name="Linux"
@@ -353,6 +356,10 @@ def refuge_life_result(log):
     return marked_result(log, 'WF_GODOT_REFUGE_LIFE')
 
 
+def refuge_machines_result(log):
+    return marked_result(log, 'WF_GODOT_REFUGE_MACHINES')
+
+
 def loco_result(log):
     """The Explore Interior locomotion check (check_locomotion.gd) from its log: result, failures and its measured notes."""
     line = next((l for l in Path(log).read_text(errors='replace').splitlines() if l.startswith('WF_GODOT_LOCOMOTION ')), None)
@@ -378,6 +385,10 @@ def forward_result(log):
 
 def helm_result(log):
     return marked_result(log, 'WF_GODOT_HELM')
+
+
+def refuge_store_result(log):
+    return marked_result(log, 'WF_GODOT_REFUGE_STORE')
 
 
 def lap_result(log):
@@ -467,6 +478,10 @@ def airlock_result(log):
 
 def suit_room_result(log):
     return marked_result(log, 'WF_GODOT_SUIT_ROOM')
+
+
+def visit_result(log):
+    return marked_result(log, 'WF_GODOT_VISIT')
 
 
 def loop_result(log):
@@ -559,6 +574,8 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('forward_from_a', [], [*FORWARD_CHECK, '--views-only', '--from=A'], forward_result, False),
     NativeCheck('forward_from_b', [], [*FORWARD_CHECK, '--views-only', '--from=B'], forward_result, False),
     NativeCheck('helm_lookout', [], HELM_CHECK, helm_result, True),
+    *(NativeCheck(f'refuge_store_{by}_{state}', [], [*REFUGE_STORE_CHECK, f'--only={state}', switch_to_start, *switch], refuge_store_result, False)
+      for by, switch in (('keys', []), ('touch', ['--touch'])) for state, switch_to_start in (('weightless', '--with-start-at-refuge'), ('thrust', '--with-start-under-thrust'))),
     *(NativeCheck(f'response_{part}', [], [*RESPONSE_CHECK, f'--only={part}'], response_result, True) for part in response_table.PARTS),
     NativeCheck('lap_a', [], [*LAP_CHECK, '--ring=A'], lap_result, True),
     NativeCheck('lap_b', [], [*LAP_CHECK, '--ring=B'], lap_result, True),
@@ -582,6 +599,8 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('service_log', [], SERVICE_LOG_CHECK, service_log_result, False),
     NativeCheck('ring_provisions', [], RING_PROVISIONS_CHECK, ring_provisions_result, False),
     NativeCheck('refuge_life', [], REFUGE_LIFE_CHECK, refuge_life_result, False),
+    NativeCheck('refuge_machines', [], REFUGE_MACHINES_CHECK, refuge_machines_result, False),
+    NativeCheck('refuge_machines_touch', [], [*REFUGE_MACHINES_CHECK, '--', '--touch', '--upright'], refuge_machines_result, False),
     NativeCheck('eva_ops', ['--fixed-fps', '60'], EVA_CHECK, eva_result, False),
     NativeCheck('inspection', [], INSPECTION_CHECK, inspection_result, False),
     NativeCheck('assignments', [], ASSIGNMENTS_CHECK, assignments_result, True),
@@ -594,6 +613,7 @@ NATIVE_CHECKS_LONGEST_FIRST = (
     NativeCheck('suit_room', [], SUIT_ROOM_CHECK, suit_room_result, False),
     NativeCheck('sound', [], SOUND_CHECK, sound_result, False),
     NativeCheck('journey', [], JOURNEY_CHECK, journey_result, False),
+    NativeCheck('visit', [], VISIT_CHECK, visit_result, False),
     NativeCheck('worker', [], WORKER_CHECK, worker_result, False),
     NativeCheck('flight', [], FLIGHT_CHECK, flight_result, False),
     *(NativeCheck(f'voyage_ends_{part}', [], [*VOYAGE_CHECK, '--only=ends', f'--share={part}/4'], voyage_result, False) for part in range(4)),
@@ -694,6 +714,7 @@ def build(root, run_dir, out, identity, native=False, native_check=True, charact
     shutil.copy2(root / 'data/simulations/wf_route_v1.json', generated / 'wf_route_v1.json')
     shutil.copy2(root / 'data/simulations/wf_eva_ops.json', generated / 'wf_eva_ops.json')
     shutil.copy2(root / 'data/simulations/wf_suit_room.json', generated / 'wf_suit_room.json')
+    shutil.copy2(root / 'data/simulations/wf_refuge_store.json', generated / 'wf_refuge_store.json')
     shutil.copy2(root / 'data/simulations/wf_flight_v1.json', generated / 'wf_flight_v1.json')
     shutil.copy2(root / 'data/simulations/wf_voyage_v1.json', generated / 'wf_voyage_v1.json')
     shutil.copy2(root / 'data/simulations/wf_ring_b_making.json', generated / 'wf_ring_b_making.json')

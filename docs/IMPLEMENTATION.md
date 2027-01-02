@@ -51,6 +51,7 @@ python3 src/wayfarer/power_loads.py               # EPS-A load ledger per state,
 python3 src/wayfarer/systems.py                   # systems registry (data/systems.toml) roll-up and consistency
 python3 src/wayfarer/rotor_interface.py           # hub mechanism, service-path and state checks -> references/p1_rotor_interface.json
 python3 src/wayfarer/crew_transfer.py             # crew route clearances, hatches, refuge reachability -> references/p1_crew_transfer.json
+python3 src/wayfarer/refuge_store.py              # #452 the walk's ways into the refuge and the storeroom: room round the body; writes data/simulations/wf_refuge_store.json
 python3 src/wayfarer/storeroom.py                 # HUM-002 SP-45 storeroom fit screen: clearances, port branches, ladder reach, program volume and aisle
 python3 src/wayfarer/burn_care.py                # Issue #18 burn care: litter routes to the refuge with aft down, loads, medical HOLD procedure, thrust hygiene station, burn day -> references/p1_burn_care.json
 python3 src/wayfarer/human_entry.py               # HUM-001 route fit screen: passage to the trunk, hull gap, both leaf swings, fixtures, trunk fixtures, neighbours, both rings' vestibules and crew tubes, sector landing, refuge leg, mannequins -> references/p1_human_entry.json
@@ -546,12 +547,18 @@ capture, conflicts, Controls menu, the Controls button). A playable scene sets `
 `--controls-profile=<path>` points a run at another profile; the `controls` check (`scripts/check_controls.gd`) needs no package.
 
 **Ship session (WF-5, #89).** The `WfSession` autoload (`scripts/session.gd`) is what the walk and EVA Operations share: the session
-clock (ship time since boarding; it survives a perspective change and, in the browser, a reload through `sessionStorage`), the
+clock (ship time since boarding; it survives a perspective change and, in the browser, a reload or a closed browser), the
 visitor's place as the manifest `component_id` (and `WF_` node) of the nearest exported part, and the ship scene and manifest, loaded
 once by the first perspective (`WfSession.ship_scene()`, `manifest()`) and reused by the other. A scene calls
 `WfSession.enter(name, ship, locator)` in `_ready` and changes perspective only with `WfSession.switch("interior" | "exterior")`
 (the walk's Outside behind More on touch or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
 perspective, place, the place left from, switch times, loads); the `walk` part of `web_check.py` checks the round trip on a phone.
+
+**Kept visit (#442).** The same record is the one visit a browser keeps (`web/play/visit.js`, `localStorage`; the tab's `sessionStorage` only where
+the device has no room, and for pages opened with `?arg=`). `WfVisitRecord` (`scripts/visit_record.gd`) measures each part against the shape its owner
+reads: **a change of what `WfSession.visit()` holds needs the same change in its tables**, else that part is left out and named to the visitor. The game
+opened last holds the visit; an older tab stops writing. Checks: `--check-visit` (native, in CI), `tests/test_visit.py`, and on demand
+`node tests/verify_visit_browser.cjs <site> <pictures>` (closed browser, two tabs, older, damaged and full store on three screens).
 
 **Streaming (#122, #204).** `web/play/shell.html` downloads the resource packs and `WfPacks` (`scripts/packs.gd`) mounts them. Ten seconds after the
 start the page fetches the other perspectives' packs into the browser's cache only (one at a time, 16 MB at most, two tries, not on a metered,
@@ -597,7 +604,8 @@ readings (`WfHeldPicture`) while it draws one part of each kind at a time.
 `--parts=none`, `--with-<part>`, `--without-<part>`, on the page as `?arg=--&arg=--without-kept-views`. On by themselves: `lists`, `kept-views`
 (computers), `carried-view`, `early-file`, `small-shadow`, `shut-hatch`, `held-picture`. Off: `kept-picture` (the helm draws the resting ship once),
 `sharp-walk` (at least one rendered pixel per CSS pixel indoors), `short-windows` (2 s quality windows), `dense-corridor` (the wall plates of #350:
-drawing only, no use or prompt). `play/<page>.html?phone-test` loads `phone-probe.js` and `phone-test.js`, plays the visit by itself with and without
+drawing only, no use or prompt), `refuge-store`, `start-at-refuge`, `start-under-thrust` (docs/MODEL.md, Visits to the refuge and the storeroom).
+`play/<page>.html?phone-test` loads `phone-probe.js` and `phone-test.js`, plays the visit by itself with and without
 the parts, and ends with one text to copy or photograph; without the switch neither file is loaded.
 After a change of perspective the touch buttons answer once the new scene has drawn a few frames and half a second has passed
 (`wf_touch.gd arrive()`), so a second tap cannot press what then lies under the finger. A lost WebGL context shows the shell's own
@@ -734,6 +742,14 @@ checkpoints of that pair come out the same. Nothing in the game calls it yet. Th
 `godot --headless --path godot --script res://scripts/systems/verify_radiation_storm.gd -- <package>`; `python3 src/wayfarer/radiation_storm.py`
 prints every dose beside the published ones.
 
+**Refuge machines (#456).** The storm refuge has four panels of its own in `scripts/machines/refuge/`: water wall, air unit, store of power and storm watch,
+with their pictures in `pictures/refuge_*.gd`. Nothing in a visit opens them yet. To hang them in the room, make one `WfRefugePanels` (layer, live ring), hang a
+`WfMachineSign` on each machine's `bay` and call `open(index)`; the models load with the first panel. They are no files of `bays/`, because they do not
+live on the rings' state: all four share one `WfRefugeStay` on `WfRefugeLife`, and wall and watch read `WfRadiationStorm`. A panel begins with the door just
+shut and keeps nothing when it closes; the rings go on meanwhile. What less water in the wall means comes ready from `refuge_wall.py`, which only asks the two
+models (`wf_refuge_wall.json`). Check: `scenes/refuge_machines_check.tscn` (WF_GODOT_REFUGE_MACHINES) goes through every lever, story and part by the
+keys, or with `-- --touch --upright` by a finger; `--shots=<dir>` saves the pictures and needs `--fixed-fps 60`.
+
 **Food (#387).** `bays/food_*.gd` are the culture bay (A 225°), leaf and fruit farm (255°), staple farm (270°), mushroom bay (285°) and pantry (300°).
 They extend `WfFoodMachine`, where `lever_after()` keeps Use on the main lever. `WfFoodBeds` reads lamps, water, oxygen, harvest, calories and days left bed by bed from the live ring; it counts nothing twice and has no growth of
 its own. Its `join()` turns the live ring to the layout "farms" as soon as one of these bays stands in the ship: ring A's Garden lamps rest, salad and
@@ -811,7 +827,7 @@ phases MOORED, TOW, CLEAR, TURN, BURN, COAST, FLIP, BRAKE, PORT and LOST and rea
 scenario's file; written by `python3 src/wayfarer/voyage_scenario.py`). `orbit_tracks.gd` turns the solar catalogue into smooth tracks for the
 integration, `solar_view.gd` draws the voyage with `WfCelestialView`, `voyage_helm.gd` holds the voyage's part of the helm (desk, look ahead,
 yard, readings), `helm_camera.gd` the shot of each phase and the handover to the visitor, `voyage_desk.gd` the destinations on a chart of the Solar System (`scripts/menus/solar_chart.gd`), `voyage_preview.gd` the look ahead, `helm_yard.gd` the staged yard and tugs, `sky_names.gd` the names
-and `voyage_map.gd` the map. `warp()` is the chosen warp held down by `pace_limit()` while a scene is
+`voyage_map.gd` the map and `flight_corner.gd` the corner where it stands beside the ship's attitude (`heading.gd`, `ship_stance.gd`). `warp()` is the chosen warp held down by `pace_limit()` while a scene is
 shown or a near body sweeps the sky; the pacing sets only the tick's mission time, so the flight stays bit for bit the same. The saved state holds no list of
 pulling bodies: `_cut_step_for_command()` surveys them at the start of the step it cuts (part `reload`).
 A step places every body once, keeps its numbers in packed arrays and leaves a far body alone until the ship could be near enough for it to

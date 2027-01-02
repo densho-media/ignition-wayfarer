@@ -76,6 +76,7 @@ function wosNoPlay(why) {
   for (const b of document.querySelectorAll('#start, [data-start-hash]')) { b.disabled = true; b.dataset.blocked = '1'; b.closest('.wos-starts').hidden = true; }
 }
 </script>
+<script src="../play/visit.js"></script>
 <script src="../play/launch.js"></script>
 <script>if (window.wayfarerLaunch) wayfarerLaunch({ hash: '#interior', touch: true }); else wosNoPlay('the interactive build is not part of this release');</script>
 <script type="module">

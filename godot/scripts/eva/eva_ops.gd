@@ -260,8 +260,12 @@ func _begin() -> void:
 		start_walkway(false)
 	elif start_kind == "TOUR":
 		start_tour()
-		tour.wait_before_the_hatch()
-		opening.begin()
+		if WfVisitPlaceOutside.goes_on():
+			WfVisitPlaceOutside.take_up(self, WfSession.spacewalk["at"])
+			_look_toward_the_first_waypoint()
+		else:
+			tour.wait_before_the_hatch()
+			opening.begin()
 	elif start_kind == WfRingExit.START:
 		if WfRingExit.came_through_the_roof():
 			ring_exit.come_out(WfSession.ring_exit["outside"])
@@ -386,6 +390,10 @@ func _guidance() -> void:
 	thing_marks = WfThingMarks.over(layer, WfThingsOutside.new(self), cam, marks_obstacles)
 	opening = WfOpeningPicture.new(self)
 	layer.add_child(opening)
+
+## Where the next stop's mark and its words may not stand.
+func pointer_obstacles() -> Array:
+	return WfInput.touch.occupied() if WfInput.compact() else hud.covers()
 
 func marks_obstacles() -> Array:
 	return hud.panels().filter(func(panel): return panel.is_visible_in_tree()).map(func(panel): return panel.get_global_rect()) + [pointer.text_box] \
@@ -972,6 +980,7 @@ func _physics_process(dt: float) -> void:
 	var braking := WfInput.held("evaops.brake")
 	suit.alloc.strength = 1.0
 	drone.alloc.strength = 1.0
+	suit.ve = easy.exhaust_m_s(suit)
 	if t_in != Vector3.ZERO or r_in != Vector3.ZERO or braking:
 		hud.begin()
 	stick_out = maxf(t_in.length(), r_in.length())
@@ -2322,6 +2331,9 @@ func _keep_in_session() -> void:
 		WfSession.airlock = {} if kept.is_empty() else {"outside": kept}
 	if tour != null and tour.touring:
 		WfSession.spacewalk = tour.kept()
+		var at := WfVisitPlaceOutside.of(self)
+		if not at.is_empty():
+			WfSession.spacewalk["at"] = at
 	if ring_exit != null and ring_exit.on() and suit.is_inside_tree() and not ring_exit.record().is_empty():
 		WfSession.ring_exit["outside"] = ring_exit.record()
 

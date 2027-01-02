@@ -2164,6 +2164,25 @@ the raised deck, with a hatch that cabin pressure holds shut. In the walk the vi
 `helm_visit.gd`), sees live pictures of the outside on the screens, and Use at the seat opens the flight. Volume and mass (ESTIMATE 2.6 t) are
 outside the habitat envelope and unbudgeted. OPEN: shell structure, seals, air, cooling, fire protection, redundancy of the helm.
 
+## Visits to the refuge and the storeroom (#452)
+
+Switched off in the published walk. `--with-refuge-store` lets a visitor leave the trunk at the refuge port and at the storeroom port, go
+round the room and come back; `--with-start-at-refuge` begins beside the ports, `--with-start-under-thrust` on the trunk ladder with the drive
+on (LOW_THRUST, 0.1 g). On the page: `?arg=--&arg=--with-start-at-refuge`.
+
+- **Ways.** `src/wayfarer/refuge_store.py` lays a body (0.22 m radius, tucked to 1.0 m or standing 1.75 m) through the rooms of
+  `human_entry.py` and `storeroom.py` and writes `data/simulations/wf_refuge_store.json` (PROTOTYPE, SIMULATION_ONLY). Each way is a loop, so
+  on and back both end in the trunk. Weightless the visitor floats in head first along the rails; under thrust the aft wall is the floor and
+  the trunk ladder leads to both ports. Least free space round the body: 7.5 cm weightless, 2.6 cm under thrust (walls, rails, racks, ladder).
+- **Hatch.** The storeroom's leaf turns 180° about its built hinge. It opens for a visitor from the trunk, shuts behind them, and is worked
+  from inside; the body waits outside its swing until it stands still. The refuge port has no leaf in the model.
+- **Second way out of the refuge: OPEN.** The package marks its place in the forward wall, 120° and r 2.00 m, 1.20 m clear (the study of
+  #449); the way round the room passes it within arm's reach, so its branch can start there. Nothing is drawn or usable yet.
+- **Runtime.** `excursion/refuge_store_visit.gd`, `refuge_store_way.gd`, `refuge_store_plan.gd`; check `--check-refuge-store`
+  (`WF_GODOT_REFUGE_STORE`), by keys and by touch. A visitor who leaves the game inside comes back at the room's port in the trunk; a place
+  under thrust is not kept. Under thrust the walk reaches from trunk hatch 2 to the storeroom port; the flight's own clock does not burn.
+  Seals, air and pressure of both rooms are not part of this visit.
+
 ## Lookout (LOOK-001)
 
 A bay off ring A's corridor between the berths and the workshop, ring-local 30°, with a skylight and two recliners (PROTOTYPE;
@@ -2552,7 +2571,7 @@ under the utility row.
   return trunks are not modelled. Display only: no part, area or parameter changes. The cut copies materials with a clipping plane.
 - **One visit through every part (#203).** The route goes on from the inspection to the habitat tour, three suggested simulations (dust,
   energy budget, Fiji Drive) and the helm, where the ship they followed stands moored at the Yard; its departure ends the route. The
-  walk, the spacewalk and the helm keep the visitor's place, tour, lessons and flight in the ship session of the browser tab, so
+  walk, the spacewalk and the helm keep the visitor's place, tour, lessons and flight in the one visit this browser keeps (#442), so
   another part, a simulation page or a reload leads back to them. Physical limits stay: nobody goes outside under tow, under thrust or in
   the ten minutes before a planned burn (PROTOTYPE margin), and a flight whose engine would light while somebody is outside waits for them.
 - **Voyage from the Yard (#202).** The helm starts moored at the Luna Yard and flies to Mercury, Venus, Mars, Ceres, Jupiter, Saturn,
@@ -2599,6 +2618,8 @@ under the utility row.
 - **The flight in stages.** From the tow to the arrival a strip shows the stages (tow, release, turn, engine on, turn round, brake, arrive),
   which one runs, how long until the next and why it happens. One slider sets how fast time runs. The countdown is exact, since a copy of
   the flight is flown ahead. The last ten seconds before the engine starts run in real time. PROTOTYPE presentation.
+- **Where the ship points.** Beside the solar map the ship is drawn as it stands against the plane of the planets' orbits, with up as north of that
+  plane, the Sun and the goal. The attitude is the flight's; the roll is PROTOTYPE (dorsal side toward up).
 - **One departure, watched from four places (#250).** *Watch from* takes the eye to the helm's forward picture, the lookout in ring A, a drone
   beside the hull and an observation post at the Luna Yard. All four show the one flight: the same clock, tugs and 1,000 km rule; only the camera
   changes, and steering works from each. The readings give the distance to the Yard, the time a signal takes over it (distance over the speed of
@@ -2738,7 +2759,7 @@ Beside the package `wf_ring_provisions.json` stand a 36 h coupled proof and a 60
 reproduce both at relative 10⁻⁹ (native check `ring_provisions`). The machine panels' one live ring carries it in the service log (`WfProvisionedServices`).
 Tests: `tests/test_ring_provisions.py` (14).
 
-**Refuge life (SYS-005, shown nowhere yet).** `src/wayfarer/refuge_life.py` keeps twelve people in the sealed storm refuge with the ship dark: 53.1 m³ of air, oxygen
+**Refuge life (SYS-005).** `src/wayfarer/refuge_life.py` keeps twelve people in the sealed storm refuge with the ship dark: 53.1 m³ of air, oxygen
 from bottles, carbon dioxide into lithium hydroxide, heat and damp into the water wall (88 m², 19.5 t), drinking water, food and the 72 kWh store. Laws and
 rates are those of SYS-001, SYS-003 and the life-support rows; the rest, its sources, ranges and OPEN list: `data/refuge_life.toml` (PROTOTYPE).
 Stores for 72 h (the owner's rows): 30.2 kg of oxygen, 47.8 kg of lithium hydroxide for 36 kg of CO₂, 90 kg of water, 65.9 kg of food. **The cold of the wall is a store too:**
@@ -2750,6 +2771,10 @@ a shut oxygen valve after 6.7 h. Six people with the stores of twelve are stoppe
 pass 120 h. One of the two power modules gives 39 h, or 117 h for fan, air watch and wall pump alone. A day more for twelve takes 10.1 kg of oxygen, 15.9 kg of lithium hydroxide,
 30 kg of water and 22 kg of food, and a wall no warmer than 14 °C (9.7 °C with poor contact); the power then ends at 94 h unless something sleeps.
 `godot/scripts/systems/refuge_life.gd` (`WfRefugeLife`) must reproduce the packaged proof at relative 10⁻⁹; the native check `refuge_life` also replays all nine cases. Tests: `tests/test_refuge_life.py` (6).
+**Shown in four panels (#456, not yet in the room):** water wall, air unit, store of power, storm watch. Less water in the wall (`refuge_wall.py`, August 1972 near
+the Earth, marrow) means 17 to 274 mSv and 129 h of cold with the full 20 cm, 47 to 365 and 97 h with 15, 110 to 557 and 65 h with 10, 256 to 1,223 and 33 h with 5,
+915 to 4,962 and no cold without any. So the wall could lose a quarter and still be cool for 72 h. The upper end is over NASA's 250 mSv even with a full wall, because nothing is counted along
+the open spine bore (OPEN, RAD-STORM). Near Jupiter the storm outlasts the stores (82 h to its last hundredth), but there a person outside gets 144 mSv at most.
 
 **Deadship DS-2C "Borrowed Air" and DS-3 "Dark Bus" (training challenges, unscored).** Both run on SYS-003 through one scenario machine,
 `src/wayfarer/ship_ops.py` (`Run`), mirrored by `godot/scripts/deadship/ship_ops.gd` (`WfShipOps`). The scenarios
@@ -3472,7 +3497,7 @@ inventory: `docs/FUEL_SYSTEM.md`. It joins the existing farm and the four feed r
   tube to the spine port, so nobody grabs a wall passing at 0.61 m/s; a controlled ring
   stop is the backup, whose spin-down duration is OPEN. The refuge port has no
   closure and the refuge has one egress: the hatch, its side and a second egress are OPEN
-  (OD-011; the Q46 answer leaves them OPEN; proposed places and sizes: `lab/studies/spine-heart`, #449). Its 64° opening in the spine core at X 74.56 m, between the hubs and
+  (OD-011; the Q46 answer leaves them OPEN; a built proposal stands behind switches that are off: "Second exit of the refuge"). Its 64° opening in the spine core at X 74.56 m, between the hubs and
   the primary branch, is a third framed spine opening that is not sized. The
   inner wall is an unsized pressure wall on the unshielded inner face. The twelve occupant
   stations are a PROTOTYPE layout, not restraints: sleep and thrust restraints (under

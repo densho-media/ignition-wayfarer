@@ -28,6 +28,7 @@ class TraineeState(unittest.TestCase):
         cls.addClassCleanup(folder.cleanup)
         cls.module = Path(folder.name) / 'trainee-state.mjs'
         shutil.copy2(ROOT / 'web/play/trainee-state.js', cls.module)
+        shutil.copy2(ROOT / 'web/play/visit.js', folder.name)
         route = (ROOT / 'web/play/trainee-route.js').read_text()
         (Path(folder.name) / 'trainee-route.mjs').write_text(route.replace("'./trainee-state.js'", "'./trainee-state.mjs'"))
         listed = subprocess.run([NODE, '--input-type=module', '-e', LIST_CHECKPOINTS, cls.module.as_uri()], check=True, capture_output=True, text=True)
