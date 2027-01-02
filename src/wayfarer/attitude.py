@@ -20,6 +20,7 @@ from pathlib import Path
 import body_equipment
 import exterior_hardware as eh
 import mass_model
+import ship_record
 from habitat_ring import G0
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,7 +38,7 @@ def flip(I, tau, F, isp):
 
 
 def report(s):
-    z = eh.sizing(s); r = z['rcs']; ht = eh.table(s); F = ht['rcs_thrust_N']; tau = r['pitch_yaw_couple_N_m']
+    s = ship_record.flown(s); z = eh.sizing(s); r = z['rcs']; ht = eh.table(s); F = ht['rcs_thrust_N']; tau = r['pitch_yaw_couple_N_m']
     states = mass_model.burn_states(s); dep, end = states[0], states[-1]
     mp = s['physics']['mass_placement']; lim = mp['max_differential_thrust']; r_noz = s['prototype']['nozzle_offset_m']
     x_thrust = eh.rcs_aft_x(s); storage = z['momentum']['storage_N_m_s']; rd = s['physics']['rotor_dynamics']

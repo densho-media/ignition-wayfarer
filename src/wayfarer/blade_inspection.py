@@ -2,6 +2,7 @@
 budget says when one section is shut off. Everything is read from the generators' own inputs; nothing here places geometry."""
 import architecture
 import operating_point
+import ship_record
 import thermal_geometry
 
 PAIR_SIDES = (('A', -1), ('B', 1))
@@ -51,7 +52,7 @@ def with_section_shut(burn, temperature_K, share):
 
 
 def web(s):
-    radiators = s['radiators']; h6a = architecture.config(s)['radiators']['h6a']; azimuths_deg = architecture.blades(s)
+    s = ship_record.flown(s); radiators = s['radiators']; h6a = architecture.config(s)['radiators']['h6a']; azimuths_deg = architecture.blades(s)
     burn = operating_point.burn(s); temperature_K = radiators['temperature']['value']; areas_m2 = section_areas_m2(s)
     blade = thermal_geometry.blade_of(s); every_blade_m2 = len(azimuths_deg)*thermal_geometry.emitting_planform(s)
     trunks = {(t['pair'], t['leg']): t for t in h6a['trunks']}; lift_m = h6a['r_outer_m']; header_r = blade['root_radius_m']+HEADER_LIFT_M

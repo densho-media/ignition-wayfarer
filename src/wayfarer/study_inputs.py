@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUT_FILES = ('data/wayfarer_3d.toml', 'src/wayfarer/operating_point.py', 'src/wayfarer/architecture.py', 'src/wayfarer/first_ignition.py',
-               'src/wayfarer/thermal_budget.py')
+               'src/wayfarer/thermal_budget.py', 'src/wayfarer/ship_record.py')
 INPUT_DIRS = ('data/architecture',)
 
 
