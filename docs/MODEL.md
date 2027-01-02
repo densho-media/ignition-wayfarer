@@ -2183,6 +2183,26 @@ on (LOW_THRUST, 0.1 g). On the page: `?arg=--&arg=--with-start-at-refuge`.
   under thrust is not kept. Under thrust the walk reaches from trunk hatch 2 to the storeroom port; the flight's own clock does not burn.
   Seals, air and pressure of both rooms are not part of this visit.
 
+## Practising the way out (#458)
+
+Switched off in the published walk. `--with-getting-out` (on the page `?arg=--&arg=--with-getting-out`) opens four short practices over the
+walk: a cut-open, to-scale drawing of the spine's heart on which the visitor picks a door, a valve or a way. SIMULATION_ONLY on a practice
+ship; nothing reaches the walk's doors or a kept visit. The visitor moves on the drawing, not through the 3D ship: the second exit is not
+built there yet (#460).
+
+- **Air, smoke, doors.** `src/wayfarer/getting_out.py` with `data/getting_out.toml` (PROTOTYPE). Rooms and doors come from `spine_ways`,
+  `human_entry`, `storeroom` and `pressure_volumes`; hole, hand force and oxygen limits from `ring_leak`; the share of oxygen a fire dies at
+  from `bay_fire`. New: a levelling valve (the 50 mm bore of `spine_ways`), a 40 mm hole, a 1 g/s fire whose soot dims the sight. A door is
+  opened only where at most 250 N press on it. The clock runs only while the visitor does something. Between uses the lock rests at 40 kPa, so
+  both doors are pressed onto their seats; bringing it up costs the refuge 4 kPa.
+- **Good and bad answers.** Judged by what the air does, not by a fixed order: out at the front, refuge cut off from hole or fire, and at
+  least one lock door shut. Bad: a door left open, both lock doors open, into the smoke, a valve that cannot keep up with the hole, waiting.
+- **Dummy.** 230 kg in a suit and a rescuer of 80 kg: 0.3 m/s stops in 6 cm with one hand, 1.5 m/s does not. At LOW_THRUST (0.1 g) both
+  weigh 304 N on a hand that holds 250 N, and a fall down the trunk is 10 m. Right: tie it to the rail, have the engine eased, then go on.
+- **OPEN:** real fire size and smoke drift, the lock's resting pressure, the warning before the engine starts, seals, suits and masks.
+- **Runtime.** `excursion/getting_out.gd` (pages), `getting_out_air.gd` (repeats the module and must reproduce its checkpoints),
+  `getting_out_carry.gd`, `getting_out_picture.gd`; check `--check-getting-out` (`WF_GODOT_GETTING_OUT`), by keys and by touch.
+
 ## Lookout (LOOK-001)
 
 A bay off ring A's corridor between the berths and the workshop, ring-local 30°, with a skylight and two recliners (PROTOTYPE;

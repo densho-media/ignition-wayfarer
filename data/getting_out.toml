@@ -1,0 +1,58 @@
+# Four practices of getting out of the spine's heart (issue #458): a blocked trunk, smoke next door, lost air, and bringing out a dummy.
+# SIMULATION_ONLY. Every value is PROTOTYPE unless its source says otherwise; sizes of rooms and doors come from the ship's own modules.
+status = "PROTOTYPE"
+
+[lock]
+rests_at_kpa = 40.0
+source = "half the cabin's pressure, so that the air on both sides presses its two doors onto their seats while nobody uses it"
+
+[hands]
+door_s = 5.0
+float_m_s = 0.5
+level_to_share = 0.25
+level_at_most_s = 240.0
+wait_s = 60.0
+source = "one turn of the wheel and a push; a calm pace hand over hand along a rail; level means a quarter of what a hand can still pull open"
+
+[hole]
+diameter_m = 0.040
+source = "larger than the ring's 6 mm hole, so that the practice is decided within minutes; flow as data/ring_leak.toml"
+
+[fire]
+burns_kg_s = 0.001
+soot_share = 0.10
+oxygen_per_kg = 1.9
+burned_before_s = 300.0
+air_through_an_open_door_m_s = 0.10
+soot_dims_m2_kg = 8700.0
+lit_sign_contrast = 3.0
+lost_below_m = 4.0
+source = "burning plastic: heat of 25 MJ/kg over 13.1 MJ per kg of oxygen; soot 8.7 m2/g (Mulholland and Croarkin 2000); sight = 3/(8.7 C) for things that reflect light, and 4 m for people who know the place (Jin); drift and size of the fire are PROTOTYPE"
+
+[carry]
+rescuer_kg = 80.0
+gentle_m_s = 0.3
+hard_m_s = 1.5
+brakes_within_m = 0.7
+engine_warns_s = 20.0
+source = "one hand on the rail brakes both over an arm's length; its pull is data/ring_leak.toml's pull_by_hand_n; the warning before the engine starts is OPEN in the ship"
+
+[[practices]]
+id = "blocked"
+at = "REFUGE"
+open = []
+jammed = ["H3"]
+kpa = { FRONT = 74.0 }
+source = "the front stands a little lower after a small leak that is already closed: 18.5 kPa of oxygen, above the line for masks"
+
+[[practices]]
+id = "smoke"
+at = "REFUGE"
+open = ["R", "S"]
+fire = "STORE"
+
+[[practices]]
+id = "air"
+at = "REFUGE"
+open = ["R"]
+hole = "MIDDLE"
