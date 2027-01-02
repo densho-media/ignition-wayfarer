@@ -104,7 +104,7 @@ func touch_state() -> Dictionary:
 		return {"move": "", "look": false, "actions": [], "close": ["helm.go", "Close"], "panels": [_of.desk]}
 	if _of.table.visible:
 		return {"move": "", "look": false, "actions": [], "close": ["helm.table", "Close"], "panels": [_of.table]}
-	var panels := [_helm.hud, _helm.map, _helm.corner_map, _helm.note, _of.practice, readings_button, _of.stages] + ([_of.shift_over, _of.arrival].filter(func(card): return card.visible))
+	var panels := [_helm.hud, _helm.corner_map, _helm.note, _of.practice, readings_button, _of.stages] + ([_of.shift_over, _of.arrival].filter(func(card): return card.visible))
 	var state := {"move": "", "look": true, "actions": [], "panels": panels,
 		"local": {"helm.steer": take_the_controls, "helm.keep": _of.keep_the_voyage, "helm.onward": _of.go_on, "helm.home": _of.fly_home}}
 	if _of.preview != null:
@@ -158,7 +158,7 @@ func _menu() -> Array:
 	var standing: bool = voyage.phase in WfVoyage.STANDING
 	var menu := [["helm.table", "Star map"]] + ([["helm.outside", "Outside"]] if WfSession.eva_hold() == "" and not _turning else []) + [["helm.inside", "Inside"],
 		["helm.go", "Choose where to go" if standing else "Fly somewhere else"], ["helm.preview", "Look ahead"], ["helm.view", "Watch from another place"],
-		["helm.camera", "Camera"], ["helm.ship_map", "Ship map"], ["helm.map", "Sky map and readings: %s" % ("on" if map_shown() else "off")], ["helm.clear", "Clear view"]]
+		["helm.camera", "Camera"], ["helm.ship_map", "Ship map"], ["helm.map", "%s: %s" % ["Readings" if WfInput.compact() else "Flight map", "on" if map_shown() else "off"]], ["helm.clear", "Clear view"]]
 	if WfCoolingExercise.available():
 		menu.append(["helm.practice", _of.practice_words()])
 	if voyage.phase != "LOST" and not voyage.last_port.is_empty() and not standing:
@@ -172,7 +172,6 @@ func map_shown() -> bool:
 
 func show_details() -> void:
 	details = not details
-	_helm.map.visible = details
 	_helm._layout()
 
 # ----------------------------------------------------------------------------------------------------------------------- the flight in few words
@@ -250,20 +249,26 @@ static func beside_the_bow(toward: Vector3) -> String:
 		parts.append("%d° %s" % [roundi(absf(up_deg)), "up" if up_deg > 0.0 else "down"])
 	return ", ".join(parts)
 
-## The words take the room they need, and the whole field is the button that opens the readings and the map.
+## The words take the room they need, and the whole field is the button that opens the readings.
 func fit_the_status() -> void:
 	var hud: Label = _helm.hud
 	readings_button.visible = hud.visible and WfInput.compact() and _helm.practice == null and _of.preview == null
 	if short():
 		var style := hud.get_theme_stylebox("normal")
 		var most: float = _helm.status_width()
-		var words := hud.get_theme_font("font").get_multiline_string_size(hud.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hud.get_theme_font_size("font_size"))
+		var words := _room_for(hud)
+		if words.x + style.get_minimum_size().x + CHEVRON_ROOM_PX > most:
+			hud.text = hud.text.replace(": ", ":\n")
+			words = _room_for(hud)
 		hud.custom_minimum_size = Vector2(minf(ceilf(words.x) + style.get_minimum_size().x + CHEVRON_ROOM_PX, most), STATUS_LEAST_PX)
 		hud.size = hud.custom_minimum_size
 	else:
 		hud.custom_minimum_size.y = 0.0
 	readings_button.position = hud.position
 	readings_button.size = hud.size
+
+static func _room_for(words: Label) -> Vector2:
+	return words.get_theme_font("font").get_multiline_string_size(words.text, HORIZONTAL_ALIGNMENT_LEFT, -1, words.get_theme_font_size("font_size"))
 
 func _draw_the_chevron() -> void:
 	WfMenuIcons.put(readings_button, "close" if details else "readings", Vector2(readings_button.size.x - CHEVRON_ROOM_PX * 0.5 - 4.0, CHEVRON_ROOM_PX * 0.5 + 4.0), CHEVRON_PX, WfMenuLook.QUIET)

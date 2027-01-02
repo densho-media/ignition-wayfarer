@@ -38,8 +38,8 @@ physics while the other is controlled, and switching control resets nothing. It 
 - **Allocation.** Per signed pure axis, `eva_ops.py` solves the duty cycles with the canonical NNLS (`eva_system.nnls`). Godot mixes
   them linearly. When any duty would pass 1, all duties scale down together. Failed valves are forced shut. The body receives the
   wrench the duties actually produce, never the one commanded.
-- **Gas.** Each step draws ṁ = Σ Fᵢ / ve (ve = Isp·g₀ = 637 m/s) from the body's feeds. A body short of gas gets the scaled-down
-  wrench, never a refill. Canted nozzles waste part of every pulse. The drone's free-flight set turns about 0.67 of its valve thrust
+- **Gas.** Each step draws ṁ = Σ Fᵢ / ve (ve = Isp·g₀ = 637 m/s cold, 1,912 m/s from the backpack in easy flight) from the body's feeds. A body
+  short of gas gets the scaled-down wrench, never a refill. Canted nozzles waste part of every pulse. The drone's free-flight set turns about 0.67 of its valve thrust
   into net force, and delta-v planning uses that figure.
 - **Easy and real flight** (`eva_easy_flight.gd`, `data/eva_ops.toml [easy_flight]`, PROTOTYPE). M goes round three ways to fly. Forward is
   the middle of the picture in all of them, for the astronaut and for the drone in each of its cameras.
@@ -55,8 +55,11 @@ physics while the other is controlled, and switching control resets nothing. It 
   - **By hand** (MANUAL): the keys are direct thrust and torque.
 
   Science Baseline: the backpack's thrusters give this suit about 0.09 m/s². Assumed for easy flight only: thrusters up to twelve times as
-  strong (`thruster_strength`). The gas for a given speed change is the same, so easy flight is not cheaper. All ways fire the same valves;
-  nothing is damped unless gas is spent to damp it.
+  strong (`thruster_strength`), and the backpack heats its nitrogen, which leaves three times as fast (`heated_exhaust_times_rated`,
+  technology register FT-19): the same speed change takes a third of the gas, 70 m/s from full tanks instead of 23 m/s. Travel assist flies
+  on heated gas too while easy flight is chosen. All ways fire the same valves; nothing is damped unless gas is spent to damp it.
+  Thrusters that push against the ship without moving the astronaut close after `in_vain_s` and try again after `rest_s`, or at once
+  when the stick asks for another way: held against the hull, forward used to empty the tanks within a minute.
 - **What shows the flight** (display only, PROTOTYPE; it reads the simulation and changes nothing in it).
   - `eva_jets.gd` draws the gas at every valve that is open now, as strongly as it blows, on the nozzles of the configuration that flies
     (`eva_body_jets.gd` for the astronaut and the drone). So forward shows jets to the rear, braking shows them ahead, and coasting shows
@@ -197,7 +200,8 @@ within 9 m, and the player may fly anywhere.
   simulation runs on, with the readings and pointers hidden. A place picked in the walk goes on here: the go key puts the flight backpack
   on at the station, then flies there. A place inside leads back to the hatch and in.
 
-At 0.5 m/s the assisted round trip is about 1,060 m, 38 minutes of simulated time and 9.4 kg of the 10.6 kg of usable nitrogen.
+At 0.5 m/s the assisted round trip is about 1,060 m, 38 minutes of simulated time and 9.4 kg of the 10.6 kg of usable nitrogen on cold
+gas, about a third of that in easy flight.
 
 ## Where a spacewalk starts, and the work site
 
@@ -364,7 +368,7 @@ turns, and what happens to somebody who lets go. Emergency and practice only, SI
   - finite resupply and the regulator order;
   - burn presets that cold gas cannot fly off.
 - `godot --headless --fixed-fps 60 --path godot res://scenes/eva_ops.tscn -- --check-eva-ops` (`eva_check.gd`; runtime-export check
-  `eva-ops`; the web build's native reference and the browser equivalence session) runs 86 checks in the real scene (10 of them
+  `eva-ops`; the web build's native reference and the browser equivalence session) runs 87 checks in the real scene (10 of them
   for the magnetic boots: [LOCOMOTION.md](LOCOMOTION.md)). It prints one
   `WF_GODOT_EVA_OPS` line:
   - **Physics:** momentum and angular momentum conserved, F = m a with the rocket equation at the allocation efficiency, Euler
