@@ -1,0 +1,163 @@
+{
+ "doors": {
+  "lock, inner (refuge side)": {
+   "seal_m": 1.3,
+   "force_kN": 106,
+   "rim_kN_per_m": 26.0,
+   "plate_strong_mm": 23.0,
+   "plate_stiff_mm": 34.8,
+   "plain_plate_kg": 125,
+   "ribbed_leaf_kg": 62,
+   "seats_when": "the lock or the gallery loses its air",
+   "other_way": "latches"
+  },
+  "lock, outer (gallery side)": {
+   "seal_m": 1.3,
+   "force_kN": 106,
+   "rim_kN_per_m": 26.0,
+   "plate_strong_mm": 23.0,
+   "plate_stiff_mm": 34.8,
+   "plain_plate_kg": 125,
+   "ribbed_leaf_kg": 62,
+   "seats_when": "the refuge or the lock loses its air",
+   "other_way": "latches"
+  },
+  "refuge, at the trunk": {
+   "seal_m": 1.0,
+   "force_kN": 63,
+   "rim_kN_per_m": 20.0,
+   "plate_strong_mm": 17.7,
+   "plate_stiff_mm": 26.7,
+   "plain_plate_kg": 57,
+   "ribbed_leaf_kg": 28,
+   "seats_when": "the trunk loses its air",
+   "other_way": "latches"
+  },
+  "airlock, at the trunk": {
+   "seal_m": 1.2000000000000002,
+   "force_kN": 90,
+   "rim_kN_per_m": 24.0,
+   "plate_strong_mm": 21.2,
+   "plate_stiff_mm": 32.1,
+   "plain_plate_kg": 98,
+   "ribbed_leaf_kg": 49,
+   "seats_when": "the airlock is empty (leaf in the trunk)",
+   "other_way": "latches"
+  },
+  "trunk hatches": {
+   "seal_m": 1.2000000000000002,
+   "force_kN": 90,
+   "rim_kN_per_m": 24.0,
+   "plate_strong_mm": 21.2,
+   "plate_stiff_mm": 32.1,
+   "plain_plate_kg": 98,
+   "ribbed_leaf_kg": 49,
+   "seats_when": "the trunk aft of it loses its air",
+   "other_way": "latches"
+  }
+ },
+ "spine_openings": {
+  "refuge port, as built": {
+   "share_of_wall_percent": 18,
+   "load_today_MN": 13.2,
+   "stress_whole_MPa": 59,
+   "stress_beside_MPa": 71,
+   "wall_cut_out_kg": 107
+  },
+  "gallery mouth": {
+   "share_of_wall_percent": 24,
+   "load_today_MN": 0.01,
+   "stress_whole_MPa": 0,
+   "stress_beside_MPa": 0,
+   "wall_cut_out_kg": 298,
+   "length_m": 2.6
+  },
+  "airlock opening, 1.10 m": {
+   "share_of_wall_percent": 22,
+   "load_today_MN": 0.01,
+   "stress_whole_MPa": 0,
+   "stress_beside_MPa": 0,
+   "wall_cut_out_kg": 159
+  }
+ },
+ "shelter_links": {
+  "links": 24,
+  "cut": 3,
+  "shear_MN": 16.9,
+  "stress_all_MPa": 131,
+  "stress_evenly_over_the_rest_MPa": 149,
+  "stress_if_the_two_neighbours_take_all_MPa": 327
+ },
+ "under_thrust": {
+  "g_at_departure": 0.25,
+  "g_with_empty_tanks": 0.54,
+  "design_g": 1.5,
+  "climb_from_refuge_floor_to_trunk_m": 9.2,
+  "ladder_slant_from_vertical_deg": 30.0,
+  "inner_leaf_kg": 327,
+  "inner_leaf_hangs_with_kN_at_design_g": 4.8,
+  "suited_person_weighs_kN_at_design_g": 3.4,
+  "fall_through_refuge_m_s": 8.4
+ },
+ "stores": {
+  "box_litres": 198,
+  "people": 12,
+  "hours": 72.0,
+  "spare_factor_oxygen": 1.25,
+  "oxygen": {
+   "used_kg": 30.24,
+   "carried_kg": 37.8,
+   "litres_at_300_bar": 94,
+   "with_bottles_kg": 113
+  },
+  "carbon_dioxide": {
+   "taken_out_kg": 36.0,
+   "lithium_hydroxide_kg": 49.0,
+   "litres": 109,
+   "hours_to_2_percent_without_it": 2.9
+  },
+  "water": {
+   "drunk_kg": 90.0,
+   "litres": 90
+  },
+  "food": {
+   "kg": 65.88,
+   "litres_at_300_kg_m3": 220
+  },
+  "toilet": {
+   "waste_kg": 61
+  },
+  "heat": {
+   "kW": 1.45,
+   "warms_the_shell_by_K": 4.6
+  },
+  "power": {
+   "store_kWh": 72.0,
+   "mean_kW_for_72_h": 1.0,
+   "load_kW": 0.85
+  }
+ },
+ "masses": {
+  "rows_kg": {
+   "lock and vestibule shell": 557,
+   "gallery shell": 187,
+   "two lock leaves with frames": 198,
+   "shield on the inner leaf": 265,
+   "water removed for the lock door": -265,
+   "refuge door at the trunk with frame": 45,
+   "rails, lights, valves, ladder": 99,
+   "metal put back round the gallery mouth, 1.5 times what is cut": 149,
+   "metal put back round the airlock opening, 1.5 times": 80,
+   "collars that close the gap round the spine": 386,
+   "oxygen and its bottles": 113,
+   "air unit with lithium hydroxide": 79,
+   "drinking water and tank": 103,
+   "food and its boxes": 76,
+   "toilet, screen, first aid, radio, dose meter": 60
+  },
+  "total_kg": 2132,
+  "share_of_departure_percent": 0.011,
+  "lock_volume_m3": 5.9,
+  "air_per_cycle_kg": 5.6
+ }
+}

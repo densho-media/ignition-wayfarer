@@ -3369,7 +3369,7 @@ inventory: `docs/FUEL_SYSTEM.md`. It joins the existing farm and the four feed r
   tube to the spine port, so nobody grabs a wall passing at 0.61 m/s; a controlled ring
   stop is the backup, whose spin-down duration is OPEN. The refuge port has no
   closure and the refuge has one egress: the hatch, its side and a second egress are OPEN
-  (OD-011; the Q46 answer leaves them OPEN). Its 64° opening in the spine core at X 105.55 m, between the hubs and
+  (OD-011; the Q46 answer leaves them OPEN; proposed places and sizes: `lab/studies/spine-heart`, #449). Its 64° opening in the spine core at X 105.55 m, between the hubs and
   the primary branch, is a third framed spine opening that is not sized. The
   inner wall is an unsized pressure wall on the unshielded inner face. The twelve occupant
   stations are a PROTOTYPE layout, not restraints: sleep and thrust restraints (under
