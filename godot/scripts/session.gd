@@ -2,7 +2,7 @@ extends Node
 ## WF-5 (#89): the one ship session the visitor's perspectives share (autoload WfSession). The walk (interior) and EVA Operations
 ## (exterior) are separate scenes of one package; this node outlives the scene change, so both read the same:
 ##  - clock: ship time since boarding, seconds. It runs in both perspectives, survives a switch and, in the browser, a reload of the
-##    page (sessionStorage), so a visitor who steps outside and back finds the time moved on, not reset.
+##    page or a closed browser (web/play/visit.js, #442), so a visitor who steps outside and back finds the time moved on, not reset.
 ##  - component IDs: where the visitor is, as the component ID (and export node WF_...) of the nearest part of the one exported
 ##    ship, resolved against the same manifest in either perspective.
 ##  - loading: the ship scene and its manifest are loaded once, on the first perspective that needs them, and kept while the session
@@ -12,12 +12,10 @@ extends Node
 const SHIP := "res://generated/wayfarer_docked.glb"
 const MANIFEST := "res://generated/manifest_docked.json"
 const SCENES := {"interior": "res://scenes/excursion.tscn", "exterior": "res://scenes/eva_ops.tscn", "helm": "res://scenes/helm.tscn"}
-const STORE := "wayfarerSession"        # sessionStorage key (web): the clock, place and switches survive a page reload
 const VISIT_PARTS := ["worker", "inspection", "walk", "habitat", "spacewalk", "airlock", "practice", "first_shift", "ring_exit"]
 const EVA_CLEAR_OF_BURNS_S := 600.0
 const PUBLISH_S := 2.0                  # window.wayfarerSession and the place lookup, every two seconds
 const PLACE_SCAN_S := 0.5               # the lookup reads ~6k parts: spread over this time, so that no single frame pays for it
-const SCHEMA := 1
 const NOT_A_PLACE := ["character", "drone_proxy"]   # the visitor's own body and the drones move with them: never "where" they are
 
 var clock_s := 0.0                      # ship time since boarding (s), shared by every perspective
@@ -26,7 +24,9 @@ var switches: Array = []                # [{from, to, clock_s, ms}] one per pers
 var loads: Array = []                   # [{what, ms, reused}] the shared ship resources: loaded once, reused afterwards
 var place := {}                         # {id, label, perspective, clock_s}: the nearest exported part to the visitor
 var arrived_from := {}                  # the place the last perspective was left from (the new perspective names it on arrival)
-var restored := false                   # the clock came back from the page's session store (a reload)
+var restored := false                   # the visit came back from the page's store
+var left_out := ""                      # what of that visit this game could not take up, in words
+var goes_on_in := ""                    # the perspective the kept visit was left in and is opened in again, until the visitor leaves it
 var worker := {}                        # WF-6 (#90): the worker's shift steps and measured gravity profile (WfWorker), kept across perspectives
 ## #203: what the perspectives leave here, so that a trip to another one, to another page or a reload loses nothing
 signal engine_waits
@@ -276,6 +276,7 @@ func leave_for(to: String, take_up := Callable()) -> void:
 	if not WfTrial.on(WfTrial.KEPT_VIEWS):
 		_locate()
 	keeping.emit()
+	goes_on_in = ""
 	_switch_from = perspective
 	if not take_up.is_valid():
 		_run_at_ship_time()
@@ -311,6 +312,8 @@ func _run_at_ship_time() -> void:
 func arrival_line() -> String:
 	if arrived_from.has("assignment"):
 		return WfAssignments.arrival_line()
+	if arrived_from.has("anew"):
+		return "A new visit begins."
 	var t := "Ship time %s." % clock_text()
 	if not arrived_from.is_empty():
 		if arrived_from.get("perspective") == "helm":
@@ -415,33 +418,53 @@ func part_at(p: Vector3, prefix := "") -> Dictionary:
 ## window.wayfarerSession for the page and the checks, and the page's session store (the clock and place outlive a reload).
 func publish() -> void:
 	keeping.emit()
-	var rec := {"schema": SCHEMA, "clock_s": snappedf(clock_s, 0.01), "perspective": perspective, "place": place,
-		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1),
+	var rec := {"schema": WfVisitRecord.SCHEMA, "clock_s": snappedf(clock_s, 0.01), "perspective": perspective, "place": place,
+		"arrived_from": arrived_from, "switches": switches, "loads": loads, "restored": restored, "left_out": left_out, "parts": _index.size(), "locate_ms": snappedf(locate_ms, 0.1),
 		"worker_steps": (worker.get("done", {}) as Dictionary).keys(), "inspection": inspection, "flight": flight_record(),
 		"walk": walk, "habitat": habitat, "spacewalk": spacewalk, "airlock": airlock, "on_shift": on_shift, "first_shift": first_shift, "assignments": assignments,
 		"flight_waits": flight_waits, "parts_on": WfTrial.chosen(), "kept_views": views.parked.keys(), "changes": views.log, "seen": seen.record()}
 	WfWebPage.publish("wayfarerSession", rec)
 	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
-		var record := visit().merged({"schema": SCHEMA, "place": place, "switches": switches.size(), "assignments": assignments})
-		var keep := JSON.stringify(record, "", true, true)   # full precision: the flight resumes bit for bit
-		JavaScriptBridge.eval("try { sessionStorage.setItem(%s, %s); } catch (e) {}" % [JSON.stringify(STORE), JSON.stringify(keep)], true)
+		WfWebPage.keep_visit(record())
+
+## The whole visit as the page's store keeps it, in full precision: the flight resumes bit for bit.
+func record() -> String:
+	return JSON.stringify(visit().merged({"schema": WfVisitRecord.SCHEMA, "saved_at": Time.get_unix_time_from_system(), "place": place, "switches": switches.size(),
+		"assignments": assignments}), "", true, true)
 
 ## The page's store is taken up; returns the perspective it was left from, "" without one.
 func _restore() -> String:
-	if not (OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge")):
+	var left_from := take_up_record(WfWebPage.kept_visit())
+	if left_from != "" and WfWebPage.goes_on(left_from):
+		goes_on_in = left_from
+	elif not WfWebPage.reloaded():
+		airlock = {}
+	if left_out != "":
+		WfWebPage.tell(left_out)
+	return left_from
+
+## A kept visit goes on as far as this game can read it (WfVisitRecord); returns the perspective it was left from.
+func take_up_record(text: String) -> String:
+	var record := WfVisitRecord.read(text, (flight as WfVoyage).source_hash() if flight is WfVoyage else "")
+	left_out = record.in_words()
+	if record.visit.is_empty():
 		return ""
-	var raw = JavaScriptBridge.eval("(function () { try { return sessionStorage.getItem(%s) || ''; } catch (e) { return ''; } })()" % JSON.stringify(STORE), true)
-	var d = JSON.parse_string(str(raw)) if raw != null and str(raw) != "" else null
-	if d is Dictionary and int(d.get("schema", 0)) == SCHEMA:
-		_take_up_parts(d)
-		if not WfWebPage.reloaded():
-			airlock = {}
-		assignments = d["assignments"] if d.get("assignments") is Dictionary else {}
-		if d.get("flight", {}) is Dictionary and not (d.get("flight", {}) as Dictionary).is_empty() and flight != null:
-			_restore_flight(d["flight"], str(d.get("flight_kind", "training")))
-		restored = true
-		return str(d.get("perspective", ""))
-	return ""
+	_take_up_parts(record.visit)
+	assignments = record.visit["assignments"]
+	if not record.visit["flight"].is_empty() and flight != null:
+		_restore_flight(record.visit["flight"], record.visit["flight_kind"])
+	restored = true
+	return record.visit["perspective"]
+
+## Everything done aboard is given up: the visitor begins where they are, at the Yard, as on their first day.
+func start_anew() -> void:
+	leave_for(perspective, _begin_anew)
+
+func _begin_anew() -> void:
+	take_up_visit({})
+	assignments = {}
+	arrived_from = {"anew": true}
+	WfWebPage.begin_anew(perspective)
 
 ## The stored flight goes on. A visit from before there was one flight only may hold the other kind: then a new voyage begins.
 func _restore_flight(stored: Dictionary, kind: String) -> void:

@@ -104,7 +104,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goForward(); await page.waitForSelector('#route .route-at');
     console.log('PASS the airlock leads to the first shift aboard, Back returns to it, and nothing heavy was loaded');
 
-    const aboard = session => page.evaluate(session => sessionStorage.setItem('wayfarerSession', JSON.stringify(session)), session);
+    const aboard = session => page.evaluate(session => localStorage.setItem('wayfarerSession', JSON.stringify({ schema: 1, ...session })), session);
     const steps = done => ({ inspection: { steps: Object.fromEntries(done.map(s => [s, 1])) } }), inspect = done => aboard(steps(done));
     await inspect(['select', 'suit', 'exit', 'handrail', 'handoff']);
     await page.reload(); await page.waitForSelector('#route .route-at');
@@ -114,9 +114,9 @@ server.listen(0, '127.0.0.1', async () => {
     await aboard({ ...steps(['select', 'suit', 'exit']), perspective: 'exterior' });
     await page.reload(); await page.waitForSelector('#route .route-at');
     assert.equal(await page.getByRole('link', { name: 'Go there' }).getAttribute('href'), '../exterior/');
-    await page.evaluate(() => sessionStorage.clear());
+    await page.evaluate(() => localStorage.removeItem('wayfarerSession'));
     await page.reload(); await page.waitForSelector('#route .route-at');
-    assert.match(await page.locator('#route').textContent(), /another browser tab/);
+    assert.match(await page.locator('#route').textContent(), /no longer kept here/);
     await inspect(['select', 'suit', 'exit', 'handrail', 'handoff', 'observe', 'return', 'recover', 'reenter']);
     await page.reload(); await page.waitForSelector('#route .route-at');
     assert.deepEqual([(await stored(page)).at, (await stored(page)).outcomes.inspection, await page.locator('#route a').first().getAttribute('href')], ['flight', 'done', '../helm/']);
@@ -124,7 +124,7 @@ server.listen(0, '127.0.0.1', async () => {
     assert.deepEqual([(await stored(page)).at, await forward()], ['habitats', '']);
     await page.goto(`${base}exterior/`); await page.waitForSelector('#route .route-at');
     assert.equal(await page.locator('#route a').first().getAttribute('href'), '../interior/');
-    await page.evaluate(() => sessionStorage.clear());
+    await page.evaluate(() => localStorage.removeItem('wayfarerSession'));
 
     const places = await page.evaluate(async () => (await import('../play/trainee-state.js')).CHECKPOINTS.find(c => c.id === 'habitats').stops);
     const toured = stops => ({ perspective: 'interior', walk: { on: 'RING_B' }, habitat: { tour: { done: Object.fromEntries(stops.map(s => [s, 1])) } } });
@@ -164,7 +164,7 @@ server.listen(0, '127.0.0.1', async () => {
     assert.match(await page.locator('#route').textContent(), /keeps your place: at the helm/);
     await page.goto(`${base}engineering/burn/`); await page.waitForSelector('#ship-place');
     assert.equal(await page.getByRole('link', { name: 'Back aboard' }).getAttribute('href'), '../../helm/');
-    await page.evaluate(() => sessionStorage.clear());
+    await page.evaluate(() => localStorage.removeItem('wayfarerSession'));
     await page.goto(`${base}exterior/`); await page.waitForLoadState('networkidle');
     assert.equal(await page.locator('#route').isVisible(), false);
     await page.goto(`${base}engineering/fusion/`); await page.waitForLoadState('networkidle');

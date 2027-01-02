@@ -546,12 +546,18 @@ capture, conflicts, Controls menu, the Controls button). A playable scene sets `
 `--controls-profile=<path>` points a run at another profile; the `controls` check (`scripts/check_controls.gd`) needs no package.
 
 **Ship session (WF-5, #89).** The `WfSession` autoload (`scripts/session.gd`) is what the walk and EVA Operations share: the session
-clock (ship time since boarding; it survives a perspective change and, in the browser, a reload through `sessionStorage`), the
+clock (ship time since boarding; it survives a perspective change and, in the browser, a reload or a closed browser), the
 visitor's place as the manifest `component_id` (and `WF_` node) of the nearest exported part, and the ship scene and manifest, loaded
 once by the first perspective (`WfSession.ship_scene()`, `manifest()`) and reused by the other. A scene calls
 `WfSession.enter(name, ship, locator)` in `_ready` and changes perspective only with `WfSession.switch("interior" | "exterior")`
 (the walk's Outside behind More on touch or `exc.eva`, EVA's Inside or `evaops.exit`). It publishes `window.wayfarerSession` every 2 s (clock,
 perspective, place, the place left from, switch times, loads); the `walk` part of `web_check.py` checks the round trip on a phone.
+
+**Kept visit (#442).** The same record is the one visit a browser keeps (`web/play/visit.js`, `localStorage`; the tab's `sessionStorage` only where
+the device has no room, and for pages opened with `?arg=`). `WfVisitRecord` (`scripts/visit_record.gd`) measures each part against the shape its owner
+reads: **a change of what `WfSession.visit()` holds needs the same change in its tables**, else that part is left out and named to the visitor. The game
+opened last holds the visit; an older tab stops writing. Checks: `--check-visit` (native, in CI), `tests/test_visit.py`, and on demand
+`node tests/verify_visit_browser.cjs <site> <pictures>` (closed browser, two tabs, older, damaged and full store on three screens).
 
 **Streaming (#122, #204).** `web/play/shell.html` downloads the resource packs and `WfPacks` (`scripts/packs.gd`) mounts them. Ten seconds after the
 start the page fetches the other perspectives' packs into the browser's cache only (one at a time, 16 MB at most, two tries, not on a metered,

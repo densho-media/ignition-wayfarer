@@ -62,6 +62,8 @@ CHECKS = [
     # #203: the visitor's place, the habitat tour, the engineer's lessons and the flight through walk, helm and spacewalk; WF_GODOT_JOURNEY.
     dict(name='journey', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-journey', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
+    dict(name='visit', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '60000', '--', '--check-visit', '--tour'],
+         scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     dict(name='assignments', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '400000', '--', '--check-assignments', '--tour'],
          scene='scenes/excursion.tscn', marker='"result":"PASS"'),
     dict(name='flight-exercises', args=['--fixed-fps', '60', 'res://scenes/excursion.tscn', '--quit-after', '400000', '--', '--check-flight-exercises', '--tour'],
